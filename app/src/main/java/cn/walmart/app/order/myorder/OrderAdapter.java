@@ -1,5 +1,7 @@
 package cn.walmart.app.order.myorder;
 
+import static com.igexin.base.api.GTBase.context;
+
 import android.content.Context;
 import android.os.Handler;
 import android.text.SpannableStringBuilder;
@@ -9,6 +11,8 @@ import android.text.method.LinkMovementMethod;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -116,6 +120,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         TextView tv_yujiTime=holder.getView(R.id.tv_yujiTime);
 
         TextView tv_ShopNameText=holder.getView(R.id.tv_ShopNameText);
+
         if(item.allItems.size()==1){
             tv_ShopNameText.setText(""+item.allItems.get(0).productCname);
             tv_ShopNameText.setVisibility(View.VISIBLE);
@@ -193,7 +198,16 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         holder.getView(R.id.btn_make_invoice).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                onActionListener.goMakeInvoice(item,holder.getLayoutPosition());
+                if(!item.operations.canRequireInvoice.display){//开发票
+                    if(item.operations.canReorderInvoice.display){//判断是否再次开发票
+                        onActionListener.goMakeInvoice(item,holder.getLayoutPosition(),true);
+
+                    }else {
+                        onActionListener.goMakeInvoice(item,holder.getLayoutPosition(),false);
+                    }
+                }else {
+                    onActionListener.goMakeInvoice(item,holder.getLayoutPosition(),false);
+                }
 
             }
         });
@@ -378,8 +392,8 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                     holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
 //                    holder.getView(R.id.tv_shanchudingdan).setVisibility(View.GONE);
                 }
-                if(!item.operations.canRequireInvoice.display){//开发票 判断是否再次开发票
-                    if(item.operations.canReorderInvoice.display){
+                if(!item.operations.canRequireInvoice.display){//开发票
+                    if(item.operations.canReorderInvoice.display){//判断是否再次开发票
                         holder.getView(R.id.btn_make_invoice).setVisibility(View.VISIBLE);
                     }else {
                         holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
@@ -491,7 +505,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         /**
          * 开票或查看发票
          */
-        void goMakeInvoice(OrderListEntity item, int position);
+        void goMakeInvoice(OrderListEntity item, int position,boolean iszaiciOpeng);
 
         /**
          * 再次购买

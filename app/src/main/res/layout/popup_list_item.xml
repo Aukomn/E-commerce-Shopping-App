@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="12dp"
-        android:textColor="@color/white"
+        android:textColor="#111314"
         android:textSize="14sp" />
 
     <View
@@ -19,7 +19,6 @@
         android:layout_height="0.5dp"
         android:layout_marginStart="@dimen/dp_12"
         android:layout_marginEnd="@dimen/dp_12"
-        android:alpha="0.1"
-        android:background="@color/white" />
+        android:background="#EBEDF0" />
 
 </LinearLayout>

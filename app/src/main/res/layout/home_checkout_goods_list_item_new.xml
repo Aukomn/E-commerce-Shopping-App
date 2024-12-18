@@ -7,8 +7,6 @@
     android:layout_height="108dp"
     android:layout_marginLeft="12dp"
     android:layout_marginRight="12dp"
-    android:paddingLeft="@dimen/dp_12"
-    android:paddingRight="@dimen/dp_12"
     android:visibility="gone"
     tools:visibility="visible">
 
@@ -20,7 +18,7 @@
         android:layout_marginTop="14dp"
         android:layout_marginRight="10dp"
         android:scaleType="fitXY"
-        app:riv_corner_radius="5dp"
+        app:riv_corner_radius="8dp"
         app:riv_oval="false"
         tools:src="@mipmap/app_icon" />
 
@@ -106,6 +104,7 @@
     </LinearLayout>
 
     <View
+        android:id="@+id/v_line"
         android:background="#E3E5E6"
         android:layout_width="match_parent"
         android:layout_marginTop="13.5dp"

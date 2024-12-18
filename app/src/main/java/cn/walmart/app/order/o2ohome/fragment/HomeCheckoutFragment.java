@@ -512,7 +512,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         multiFloorOrdersAdapter.setClickCallBackListener(new MultiFloorOrdersAdapter.ClickCallBackListener() {
             @Override
             public void onItemClick(WalmartCheckoutBean.EstimateTimeList data, WalmartCheckoutBean item) {
-                orderId = item.getOrderId();
+                long orderId = item.getOrderId();
                 if(item.getDeliveryInfo() != null){
                     code = item.getDeliveryInfo().getCode();
                     subCode  = item.getDeliveryInfo().getSubCode();
@@ -520,11 +520,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 estimateDate = data.getEstimateDate();
                 estimateStartTime = data.getBeginTime();
                 estimateEndTime = data.getEndTime();
-                deliveryUpdate();
+                deliveryUpdate(orderId);
             }
             @Override
             public void onItemPosition(WalmartCheckoutBean item) {
-                orderId = item.getOrderId();
+               long orderId = item.getOrderId();
                 WalmartCheckoutBean.SpecifyLocation specifyLocation = item.getSpecifyLocation();
                 if(specifyLocation != null){
                     List<WalmartCheckoutBean.PlaceList> placeList = specifyLocation.getPlaceList();
@@ -549,7 +549,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     if(!hasScope){
                         checkScopeItem = null;
                     }
-                    specifyLocationUpdate();
+                    specifyLocationUpdate(orderId);
                 }
             }
             @Override
@@ -2338,7 +2338,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         }
     }
 
-    private void deliveryUpdate() {
+    private void deliveryUpdate(long orderId) {
         DialogUtil.showYJGLoadingDialog(getContext());
         String positioner = ShareInfo.getInstance().getPositioner();
         Map<String, Object> options = getOptions();
@@ -2379,7 +2379,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 .subscribe(httpObserver);
     }
 
-    private void specifyLocationUpdate() {
+    private void specifyLocationUpdate(long orderId) {
         DialogUtil.showYJGLoadingDialog(getContext());
         String positioner = ShareInfo.getInstance().getPositioner();
         Map<String, Object> options = getOptions();
@@ -2567,6 +2567,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onEventMainThread(KeyboardVisibleEvent event) {
         //Toast.makeText(getContext(), event.isVisible ? "键盘弹起" : "键盘收起", Toast.LENGTH_SHORT).show();
+        Log.v("dsaaaaa","reMake==xxx"+event.isVisible);
         if (event.isVisible) {
             return;
         }
@@ -2581,6 +2582,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     }
 
     private void remarkUpdate() {
+        if(orderId==0){
+            return;
+        }
         DialogUtil.showYJGLoadingDialog(getContext());
         String positioner = ShareInfo.getInstance().getPositioner();
         Map<String, Object> options = getOptions();

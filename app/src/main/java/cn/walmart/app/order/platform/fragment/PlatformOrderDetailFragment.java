@@ -531,55 +531,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 break;
             case R.id.btn_apply_after_sales:
                 startWithPop(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
-                //申请售后
-//                if (isJdStore) {
-//                    getReturnDetailByOrderCode(false);
-//                    break;
-//                }
-//                if (detailInfo.getOrderType() == 104) {
-//                    start(ApplyAfterSaleFragment.newInstance(detailInfo.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_RETURN));
-//                } else {
-////                    if (detailInfo.getProductOperateType().getOperateType() != 0) {
-////                        if (detailInfo.getOrderSource() == 17 && "24".equals(detailInfo.getOrders().get(0).getOrderDeliveryMethodId())) {
-////                            List<OrderListBean.Items> OrderListItems = detailInfo.getOrders().get(0).getItems();
-////                            boolean hasVerifyNum = false;
-////                            if (OrderListItems != null && !OrderListItems.isEmpty()) {
-////                                for (OrderListBean.Items orderListItem : OrderListItems) {
-////                                    if (orderListItem.getVerifyNum() > 0) {
-////                                        hasVerifyNum = true;
-////                                    }
-////                                }
-////                            }
-////                            if (hasVerifyNum) {
-////                                showApplyAfterSalesPopup(detailInfo.getOrderCode());
-////                            } else {
-////                                start(ApplyAfterSaleFragment.newInstance(detailInfo.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_HOME));
-////                            }
-////                        } else {
-////                            showApplyAfterSalesPopup(detailInfo.getOrderCode());
-////                        }
-////
-////                    } else {
-////                        start(ApplyAfterSaleFragment.newInstance(detailInfo.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_HOME));
-////                    }
-//                }
                 break;
             case R.id.btn_immediately_rate:
-                //订单评论
-//                int rateType = detailInfo.getProductOperateType().getOperateType();
-                // 0：到家商家1：实物类商家2：跨境购商家3：服务类商家4：全平台
-//                switch (rateType) {
-//                    case 0:
-//                        start(CommentFragment.newInstance(orderCode, storeId, detailInfo.getOrders().get(0).getOrderDeliveryMethodId()));
-//                        break;
-//                    case 1:
-//                    case 2:
-//                    case 3:
-//                    case 4:
-//                        start(PlatformCommentFragment.newInstance(orderCode, storeId, rateType));
-//                        break;
-//                }
-//                startRatePage(detailInfo);
                 break;
             case R.id.btn_add_rate:
                 //订单追评
@@ -746,7 +699,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                 break;
             case R.id.tv_shenqingshou://申请售后
-                startWithPop(ApplySaleListsFragment.newInstance(orderId));
+                start(ApplySaleListsFragment.newInstance(orderId));
 
                 break;
             case R.id.tv_shanchudingdan://删除订单
@@ -1898,6 +1851,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }
         View inflateCard = View.inflate(getActivity(), R.layout.show_order_cdan_carlayout, null);
         popupWindowOrder = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        int listitem=orderList1.size()+orderList2.size()+orderList3.size();
+        if(listitem>3){
+            int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 540, getResources().getDisplayMetrics());
+            popupWindowOrder.setHeight(heightInPx);
+        }
         popupWindowOrder.setFocusable(true);
         popupWindowOrder.setOutsideTouchable(true);
         popupWindowOrder.setAnimationStyle(R.style.anim_menu_bottombar);
@@ -1935,6 +1893,17 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         recyclerView_CDshop.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
         recyclerView_CDshop2.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
         recyclerView_CDshop3.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
+        if(orderList2.size()>0){
+            recyclerView_CDshop2.setVisibility(View.VISIBLE);
+        }else {
+            recyclerView_CDshop2.setVisibility(View.GONE);
+        }
+        if(orderList3.size()>0){
+            recyclerView_CDshop3.setVisibility(View.VISIBLE);
+        }else {
+            recyclerView_CDshop3.setVisibility(View.GONE);
+        }
+
         recyclerView_CDshop.setAdapter(setRecyaAdpter(orderList1));
         recyclerView_CDshop2.setAdapter(setRecyaAdpter(orderList2));
         recyclerView_CDshop3.setAdapter(setRecyaAdpter(orderList3));
@@ -2354,7 +2323,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
 
         SpannableString span6;
-        SpannableString span2 = StringUtil.changTVsize("￥" + result.getProductAmount(), 0.83f);
+        SpannableString span2 = StringUtil.changTVsize("" + PriceUtils.formatPrice(result.getProductAmount()), 0.83f);
         helper.setText(R.id.tv_zonge, span2);
 
         if (!TextUtils.isEmpty(result.getOrderStatusStr())) {
@@ -2391,7 +2360,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             }
         }
         PaymentAmount=result.getPaymentAmount();
-        span6 = StringUtil.changTVsize("￥" + PaymentAmount, 0.7f);
+        span6 = StringUtil.changTVsize("" + PriceUtils.formatPrice(PaymentAmount), 0.7f);
         helper.setText(R.id.tv_sfje_tips, "实际支付:");
         tv_add_comment.setText(span6);
         tv_pay_type.setText(result.getPaymentChannelStr());
@@ -3473,26 +3442,49 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             Log.d("==333=",item.getReturnIngItemNum()+"=="+item.getReturnSuccessItemNum());
             if(item.getReturnOrderNum()>1){
                 if(item.getReturnSuccessItemNum()>0){
-                    tmvalue = "<font color='#5C6163'>" + "已售后" + "</font>"+item.getReturnSuccessItemNum()+"件";
+                    if(item.getReturnSuccessItemNum()==item.getProductItemNum()){
+                        tmvalue = "<font color='#5C6163'>" + "已全部售后" + "</font>";
+                    }else {
+                        tmvalue = "<font color='#5C6163'>" + "已售后" + "</font>"+item.getReturnSuccessItemNum()+"件";
+                    }
                 }
                 if(item.getReturnIngItemNum()>0){
-                    tmvalue = tmvalue+" "+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getReturnIngItemNum()+"件";
+                    if(!TextUtils.isEmpty(tmvalue)){
+                        tmvalue=tmvalue+",";
+                    }
+                    tmvalue = tmvalue+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getReturnIngItemNum()+"件";
                 }
                 if(item.getReturnFailItemNum()>0){
-                    tmvalue = tmvalue+" "+ "<font color='#ED220B'>"+"售后失败 " +  "</font>"+item.getReturnFailItemNum() +"件";
+                    if(!TextUtils.isEmpty(tmvalue)){
+                        tmvalue=tmvalue+",";
+                    }
+                    tmvalue = tmvalue+ "<font color='#ED220B'>"+"售后失败 " +item.getReturnFailItemNum() +"件"+  "</font>";
                 }
                 if(!TextUtils.isEmpty(tmvalue)){
-                    tmvalue= tmvalue+",共"+ item.getReturnOrderNum()+"笔售后订单";
+                    if(!TextUtils.isEmpty(tmvalue)){
+                        tmvalue=tmvalue+",";
+                    }
+                    tmvalue= tmvalue+"共"+ item.getReturnOrderNum()+"笔售后订单";
                 }
             }else {
                 if(item.getReturnSuccessItemNum()>0){
-                    tmvalue = "<font color='#5C6163'>" + "已售后" + "</font>"+item.getReturnSuccessItemNum()+"件";
+                    if(item.getReturnSuccessItemNum()==item.getProductItemNum()){
+                        tmvalue = "<font color='#5C6163'>" + "已全部售后" + "</font>";
+                    }else {
+                        tmvalue = "<font color='#5C6163'>" + "已售后" + "</font>"+item.getReturnSuccessItemNum()+"件";
+                    }
                 }
                 if(item.getReturnIngItemNum()>0){
-                    tmvalue = tmvalue+" "+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getReturnIngItemNum()+"件";
+                    if(!TextUtils.isEmpty(tmvalue)){
+                        tmvalue=tmvalue+",";
+                    }
+                    tmvalue = tmvalue+""+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getReturnIngItemNum()+"件";
                 }
                 if(item.getReturnFailItemNum()>0){
-                    tmvalue = tmvalue+" "+ "<font color='#ED220B'>"+"售后失败" +  "</font>"+item.getReturnFailItemNum() +"件";
+                    if(!TextUtils.isEmpty(tmvalue)){
+                        tmvalue=tmvalue+",";
+                    }
+                    tmvalue = tmvalue+" "+ "<font color='#ED220B'>"+"售后失败" +item.getReturnFailItemNum() +"件"+  "</font>";
                 }
             }
 

@@ -7,6 +7,7 @@ import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
@@ -61,13 +62,35 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
     private boolean isSplitOrder;//是否是拆单
     private boolean isTextChangedProgrammatically;//备注是否是赋值
 
+    private HashMap<String,String> reMakeMap=new HashMap<>();
+
+    private void setReMake(String reMake,WalmartCheckoutBean item) {
+       reMakeMap.put(item.getOrderId()+"",reMake);
+    }
+
+    public HashMap<String, String> getReMakeMap() {
+        return reMakeMap;
+    }
+
     public MultiFloorOrdersAdapter(@Nullable List<WalmartCheckoutBean> data, BaseFragment fragment) {
         super(R.layout.home_checkout_multi_floor_item, data);
         this.fragment = fragment;
     }
 
     @Override
+    protected BaseViewHolderExt onCreateDefViewHolder(ViewGroup parent, int viewType) {
+        return super.onCreateDefViewHolder(parent, viewType);
+    }
+
+    @NonNull
+    @Override
+    public BaseViewHolderExt onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        return super.onCreateViewHolder(parent, viewType);
+    }
+
+    @Override
     protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean item) {
+        helper.setIsRecyclable(false);
         isMultiFloor = getData().size() > 1;
         /*//判断是否是多个商品，展示UI不同
         int hasNotSupportReturnPolicy = item.getHasNotSupportReturnPolicy();
@@ -114,7 +137,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         ll_package_price_sub.setVisibility(isMultiFloor ? View.VISIBLE : View.GONE);
         //订单类型 1极速达
         int deliveryType = item.getDeliveryType();
-        helper.setGone(R.id.iv_reach_time_arrow, deliveryType == 1);
+        helper.setGone(R.id.iv_reach_time_arrow, deliveryType != 3);
         if(deliveryType == 1){
             helper.setBackgroundRes(R.id.tv_shop_type, R.mipmap.delivery_type_1_icon);
         } else if (deliveryType == 2) {
@@ -141,11 +164,18 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         }
         SeaEditText etRemark = helper.getView(R.id.et_remark);
         String note = item.getNote();
+        Log.d("mike_","item.getOrderId11:"+item.getOrderId() +" note:"+note);
         if(!StringUtil.isEmpty(note)){
-            isTextChangedProgrammatically = true;
+            //isTextChangedProgrammatically = true;
             etRemark.setText(note);
         } else {
-            etRemark.setText("");
+            String reMake=reMakeMap.get(item.getOrderId()+"");
+            Log.d("mike_","item.getOrderId11:"+item.getOrderId() +" remake:"+reMake);
+            if(TextUtils.isEmpty(reMake)){
+                etRemark.setText("");
+            }else{
+                etRemark.setText(reMake);
+            }
         }
         etRemark.addTextChangedListener(new TextWatcher() {
             @Override
@@ -162,6 +192,8 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                 if (!isTextChangedProgrammatically) {
                     String reMake = etRemark.getText().toString();
                     callBackListener.onItemRemark(item, reMake);
+                    Log.d("mike_","item.getOrderId:"+item.getOrderId() +" remake:"+reMake);
+                    setReMake(reMake,item);
                 }
                 // 重置标志位，确保下次输入时标志位是false
                 isTextChangedProgrammatically = false;

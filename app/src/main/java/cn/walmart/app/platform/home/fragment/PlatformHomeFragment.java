@@ -610,7 +610,7 @@ public class PlatformHomeFragment extends BaseFragment {
             searchLayoutParams.width = (int) searchLayoutNewWidth;
             ly_search_style_A.setLayoutParams(searchLayoutParams);
             //判断页签组件导航是否滚动到顶部
-            if (dy>500){
+            if (dy > 500) {
                 addRVItemDecorationToMeasure();
             }
             if (!positionList.isEmpty() && tabsTopHeight > 0 && (dy / 0.65f - categoryHeight) > tabsTopHeight) {
@@ -628,7 +628,7 @@ public class PlatformHomeFragment extends BaseFragment {
     /**
      * 添加itemDecoration,测量分栏所在的位置，需要滚动的高度
      */
-    private void addRVItemDecorationToMeasure(){
+    private void addRVItemDecorationToMeasure() {
         if (decorationRecy == null && mCmsHomeAdapter != null) {
             if (mCmsHomeAdapter != null && mCmsHomeAdapter.getData() != null && mCmsHomeAdapter.getData().size() > 0) {
                 List<PlatformPageMultiItem> multiItems = mCmsHomeAdapter.getData();
@@ -711,7 +711,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 @Override
                 public void onChanged(List<AddressListItem> infos) {
                     if (AccountHelper.getInstance().isLogin()) {
-                        if (!mAddressViewModel.hasAddress()) {
+                        if (infos != null && infos.isEmpty()) {//地址为空
                             showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
                         }
                     }
@@ -1224,6 +1224,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
+
     private void cleanTopTabsValues() throws InterruptedException {
         tabsIndex = -1;//页签（需要吸顶的item，position）
         tabsTopHeight = 0;//页签顶部item总高度
@@ -1675,7 +1676,7 @@ public class PlatformHomeFragment extends BaseFragment {
 //            getWidgetsInfo(true);
 //        }
         if (userEvent.getType() == UserEvent.TYPE_LOGIN) {//登录
-            mAddressViewModel.getAddressList(this, null);
+            mAddressViewModel.getAddressList(this);
             //登录成功，不刷新地址，但是要刷新CMS组件
             getWidgetsInfo(true, type, id);
             getUnreadMsg();

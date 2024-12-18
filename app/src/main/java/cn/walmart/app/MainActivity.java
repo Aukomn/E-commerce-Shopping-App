@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.MotionEvent;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -34,6 +35,7 @@ import cn.walmart.app.platform.usercenter.bean.LocalMedia;
 import cn.walmart.app.push.PushAction;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
+import cn.walmart.app.utils.KeyboardUtils;
 import cn.walmart.app.utils.StringUtil;
 import me.yokeyword.fragmentation.ISupportFragment;
 
@@ -198,6 +200,13 @@ public class MainActivity extends BaseActivity {
                 EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_FAIL));
             }
         }
+    }
+
+    //解决点击EditText以外收起键盘问题
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        KeyboardUtils.dispatchTouchHideKeyboard(this, ev);
+        return super.dispatchTouchEvent(ev);
     }
 
 }

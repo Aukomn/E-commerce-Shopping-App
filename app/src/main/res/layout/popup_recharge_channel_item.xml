@@ -53,7 +53,7 @@
                 android:background="@drawable/bg_ff2942_r4_group_bg"
                 android:paddingLeft="4dp"
                 android:paddingRight="4dp"
-                android:textColor="#FF2942"
+                android:textColor="#ED220B"
                 android:textSize="10sp"
                 tools:text="满减" />
 

@@ -10,6 +10,7 @@ import com.blankj.utilcode.util.ObjectUtils;
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -179,9 +180,12 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             if (result != null && result.isSuccess()) {
                                 showToast("优惠券领取成功");
                                 if (result.getData().getCanReceive() != null) {
-                                    if (result.getData().getCanReceive() == 0) {
-                                        receiveCoupon.setValue(position);
-                                    }
+                                    // 已经领取成功的要去显示消费了，不用再判断是否可以领取
+//                                    if (result.getData().getCanReceive() == 0) {
+//                                        receiveCoupon.setValue(position);
+//                                    }
+                                    receiveCoupon.setValue(position);
+
                                 } else {
                                     receiveCoupon.setValue(position);
                                 }

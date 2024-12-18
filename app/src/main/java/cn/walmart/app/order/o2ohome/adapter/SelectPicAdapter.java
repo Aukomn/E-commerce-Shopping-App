@@ -65,10 +65,14 @@ public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.Sele
                       monItemClick.delete(position);
                   }
               });
+
               if(position==0){
-                  holder.tv_num.setText("0/6");
+                  holder.tv_num_xinghao.setVisibility(View.VISIBLE);
+                  holder.tv_num.setText("上传凭证");
               }else {
                   holder.tv_num.setText((position)+"/6");
+                  holder.tv_num_xinghao.setVisibility(View.GONE);
+
               }
 
           }catch (Exception e){
@@ -88,6 +92,7 @@ public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.Sele
         LinearLayoutCompat ly_def;
         TextView tv_num;
         ConstraintLayout ctl_iv;
+        TextView tv_num_xinghao;
         public SelectPicHolder(@NonNull View itemView) {
             super(itemView);
             iv=itemView.findViewById(R.id.iv);
@@ -95,6 +100,7 @@ public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.Sele
             ly_def=itemView.findViewById(R.id.ly_def);
             tv_num=itemView.findViewById(R.id.tv_num);
             ctl_iv=itemView.findViewById(R.id.ctl_iv);
+            tv_num_xinghao=itemView.findViewById(R.id.tv_num_xinghao);
         }
     }
     public interface  OnItemClick{

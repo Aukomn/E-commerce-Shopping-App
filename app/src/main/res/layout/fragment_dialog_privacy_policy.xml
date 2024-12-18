@@ -9,9 +9,7 @@
         android:layout_centerInParent="true"
         android:background="@drawable/bg_ffffff_r12"
         android:orientation="vertical"
-        android:paddingLeft="@dimen/dp_12"
         android:paddingTop="@dimen/dp_16"
-        android:paddingRight="@dimen/dp_12"
         android:paddingBottom="@dimen/dp_16">
 
         <TextView
@@ -19,6 +17,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
+            android:layout_marginStart="@dimen/dp_12"
+            android:layout_marginEnd="@dimen/dp_12"
             android:textColor="@color/color_111314"
             android:textSize="@dimen/sp_16"
             android:textStyle="bold" />
@@ -26,7 +26,9 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/privacy_dialog_content_height"
+            android:layout_marginStart="@dimen/dp_12"
             android:layout_marginTop="@dimen/dp_12"
+            android:layout_marginEnd="@dimen/dp_12"
             android:background="@drawable/bg_line_e3e5e6_r8"
             android:padding="@dimen/dp_12">
 
@@ -40,21 +42,23 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_12">
+            android:layout_marginStart="@dimen/dp_8"
+            android:layout_marginTop="@dimen/dp_12"
+            android:layout_marginEnd="@dimen/dp_12">
 
-            <CheckBox
+            <ImageView
                 android:id="@+id/agree_policy_btn"
-                android:layout_width="@dimen/dp_18"
-                android:layout_height="@dimen/dp_18"
-                android:layout_marginTop="@dimen/dp_2"
-                android:background="@drawable/selector_check_square_blue"
-                android:button="@null" />
+                android:layout_width="@dimen/dp_26"
+                android:layout_height="@dimen/dp_26"
+                android:padding="@dimen/dp_4"
+                android:src="@mipmap/bg_check_square_normal" />
+
 
             <TextView
                 android:id="@+id/policy_tv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/dp_8"
+                android:layout_marginStart="@dimen/dp_4"
                 android:layout_toEndOf="@id/agree_policy_btn"
                 android:gravity="center_vertical"
                 android:textColor="@color/color_888E91"
@@ -64,21 +68,22 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_12">
+            android:layout_marginStart="@dimen/dp_8"
+            android:layout_marginTop="@dimen/dp_12"
+            android:layout_marginEnd="@dimen/dp_12">
 
-            <CheckBox
+            <ImageView
                 android:id="@+id/agree_sdk_btn"
-                android:layout_width="@dimen/dp_18"
-                android:layout_height="@dimen/dp_18"
-                android:layout_marginTop="@dimen/dp_2"
-                android:background="@drawable/selector_check_square_blue"
-                android:button="@null" />
+                android:layout_width="@dimen/dp_26"
+                android:layout_height="@dimen/dp_26"
+                android:padding="@dimen/dp_4"
+                android:src="@mipmap/bg_check_square_normal" />
 
             <TextView
                 android:id="@+id/sdk_tv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/dp_8"
+                android:layout_marginStart="@dimen/dp_4"
                 android:layout_toEndOf="@id/agree_sdk_btn"
                 android:gravity="center_vertical"
                 android:textColor="@color/color_888E91"
@@ -88,7 +93,9 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_16">
+            android:layout_marginStart="@dimen/dp_12"
+            android:layout_marginTop="@dimen/dp_12"
+            android:layout_marginEnd="@dimen/dp_12">
 
             <TextView
                 android:id="@+id/refuse"

@@ -5,11 +5,11 @@
     android:layout_height="wrap_content"
     android:gravity="center"
     android:background="@color/color_F3F5F6"
+    android:layout_marginTop="8dp"
     android:orientation="vertical">
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="74dp"
         android:layout_height="74dp"
-        android:layout_marginTop="8dp"
         android:id="@+id/ctl_iv"
         android:background="@drawable/shape_ffffff_6">
         <ImageView
@@ -54,6 +54,7 @@
         android:id="@+id/ly_def"
         android:layout_width="74dp"
         android:layout_height="74dp"
+        android:background="@drawable/image_ling_bgadd"
         android:gravity="center"
         android:orientation="vertical">
         <ImageView
@@ -61,11 +62,28 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/pic_camera" />
-        <TextView
-            android:layout_gravity="center"
-            android:text="0/6"
-            android:id="@+id/tv_num"
+        <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_gravity="center"
+                android:text="0/6"
+                android:id="@+id/tv_num"
+                android:textSize="@dimen/dp_12"
+                android:textColor="#5C6163"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_gravity="center"
+                android:text="*"
+                android:id="@+id/tv_num_xinghao"
+                android:textSize="@dimen/dp_12"
+                android:textColor="#ED220B"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
     </androidx.appcompat.widget.LinearLayoutCompat>
 </LinearLayout>

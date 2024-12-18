@@ -422,6 +422,13 @@ public class ToEvaluateShopFragment extends BaseFragment {
     private BaseRVAdapter  baseRVAdapterImage;
     private void setRecyCommotView(){
         baseRVAdapterAll= new BaseRVAdapter(getActivity(),orderlist) {
+            private Map<Integer,String> etDataMap = new HashMap<>();
+            private String getEtData(int position){
+                return etDataMap.get(position);
+            }
+            private void setEtData(int position,String content){
+                etDataMap.put(position,content);
+            }
             @Override
             public int getLayoutId(int viewType) {
                 return R.layout.recy_shoppinglist_item_layout;
@@ -446,18 +453,26 @@ public class ToEvaluateShopFragment extends BaseFragment {
                             .into(iv_picture);
                 }
                 EditText et_pingjia=holder.getView(R.id.et_pingjia);
-                editTextInput=et_pingjia;
-                if(position==0){
-                    InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
-                    imm.showSoftInput(et_pingjia, InputMethodManager.SHOW_IMPLICIT);
-                    et_pingjia.setFocusable(true);
-                    et_pingjia.requestFocus();
-                    imm.showSoftInput(et_pingjia,0);
-                }
-                if(!TextUtils.isEmpty(orderlist.get(position).getContentPJ())){
-                    et_pingjia.setText(orderlist.get(position).getContentPJ());
+                String etData = getEtData(position);
+                et_pingjia.setTag(etData);
+                et_pingjia.setText(etData);
+                orderlist.get(position).setContentPJ(etData);
+//                if(!TextUtils.isEmpty(orderlist.get(position).getContentPJ())){
+//                    et_pingjia.setText(orderlist.get(position).getContentPJ());
+//                }else {
+//                    et_pingjia.setText("");
+//                }
 
+                if(position==0){
+                    editTextInput=et_pingjia;
+
+                    InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
+                    imm.showSoftInput(editTextInput, InputMethodManager.SHOW_IMPLICIT);
+                    editTextInput.setFocusable(true);
+                    editTextInput.requestFocus();
+                    imm.showSoftInput(editTextInput,0);
                 }
+
                 TextView tv_wordText=holder.getTextView(R.id.tv_wordText);
                 et_pingjia.addTextChangedListener(new TextWatcher() {
                     @Override
@@ -473,17 +488,20 @@ public class ToEvaluateShopFragment extends BaseFragment {
                             if(s.length()>200){
                                 String content2=et_pingjia.getText().toString();
                                 String sss=content2.substring(0,200);
+                                et_pingjia.setTag(sss);
+                                setEtData(position,sss);
                                 et_pingjia.setText(sss);
                                 orderlist.get(position).setContentPJ(sss);
                                 tv_wordText.setText(""+sss.length()+"/200");
                                 ToastUtil.showToast(getActivity(),"评价字数超出范围");
                                 return;
-                            }else {
-                                orderlist.get(position).setContentPJ(et_pingjia.getText().toString());
-                                tv_wordText.setText(""+content.length()+"/200");
                             }
-
                         }
+                        tv_wordText.setText(""+content.length()+"/200");
+                        et_pingjia.setTag(content);
+                        setEtData(position,content);
+                        orderlist.get(position).setContentPJ(s.toString());
+
                     }
                 });
                 //拦截事件滑动，输入框内容可上下滑动
@@ -673,8 +691,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     @Override
                     public void onClick(View view) {
                         orderlist.get(position).setTypePJ("0");
-                        KeyboardUtils.showSoftInput(et_pingjia);
                         et_pingjia.setText("");
+                        KeyboardUtils.showSoftInput(et_pingjia);
                         if(orderlist.get(position).getEvaluateTagNamesDTOList()!=null){
                             orderlist.get(position).getEvaluateTagNamesDTOList().clear();
                         }
@@ -719,6 +737,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         List<LocalMedia> selectimage = new ArrayList<>();
                         selectimage.add(new LocalMedia());
                         items.get(i).setSelectList(selectimage);
+                        items.get(i).setContentPJ("");
                         orderlist.addAll(items);
 
                     }
@@ -787,6 +806,10 @@ public class ToEvaluateShopFragment extends BaseFragment {
 //                serviceRate=5+"";
                 for (int i=0;i<orderlist.size();i++){
                     orderlist.get(i).setTypePJ("0");
+                    if(orderlist.get(i).getContentPJ()==null){
+                        orderlist.get(i).setContentPJ("");
+                    }
+
                     if(orderlist.get(i).getEvaluateTagNamesDTOList()!=null){
                         orderlist.get(i).getEvaluateTagNamesDTOList().clear();
                     }
@@ -959,7 +982,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
         }
         commentNewAddBean.userMPCommentList=userMPCommentListDTOS;
 
-        Log.d("====评价===","=="+new Gson().toJson(commentNewAddBean));
+        Log.d("====去评价===","=="+new Gson().toJson(commentNewAddBean));
         showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()

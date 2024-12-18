@@ -122,15 +122,15 @@ public class CategoryRefreshFooter extends LinearLayout implements RefreshFooter
         if (mNoMoreData) return;
         switch (newState) {
             case PullUpToLoad:
-//                mTextView.setText("上滑加载更多");
+                mTextView.setText("释放 至下一分类");
                 break;
 
             case Loading:
-//                mTextView.setText("正在加载...");
+                mTextView.setText("上拉 至下一分类");
                 break;
 
             case ReleaseToLoad:
-//                mTextView.setText("已经滑到底了");
+                mTextView.setText("释放 至下一分类");
                 break;
         }
     }

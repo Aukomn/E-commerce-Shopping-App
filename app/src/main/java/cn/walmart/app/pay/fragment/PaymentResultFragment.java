@@ -206,6 +206,8 @@ public class PaymentResultFragment extends BaseFragment {
 
     @BindView(R.id.tv_delivery_desc)
     TextView tv_delivery_desc;
+    @BindView(R.id.iv_pay_result)
+    ImageView iv_pay_result;
 
     //详情
     OrderListBean.Data detailInfo;
@@ -294,7 +296,7 @@ public class PaymentResultFragment extends BaseFragment {
         ImmersionBar.with(this)
                 .titleBarMarginTop(R.id.ly_title_bar)
                 .autoDarkModeEnable(true)
-                .statusBarColor(R.color.color_white)
+                .statusBarColor(R.color.transparentColor)
                 .init();
     }
 
@@ -330,6 +332,7 @@ public class PaymentResultFragment extends BaseFragment {
             tv_pay_fail.setVisibility(View.VISIBLE);
             mPaymentDescTV.setText("支付失败");
             mPaymentState.setImageResource(R.mipmap.icon_pay_fail_new);
+            iv_pay_result.setVisibility(View.GONE);
         }
         if(paySuccess && !StringUtil.isEmpty(deliveryDesc)){
             tv_delivery_desc.setVisibility(View.VISIBLE);

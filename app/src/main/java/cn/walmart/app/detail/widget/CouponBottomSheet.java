@@ -85,7 +85,9 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                 CouponTag couponTag = Objects.requireNonNull(viewModel.couponTag.getValue()).get(0).getCouponTagList().get(it);
                 couponTag.setCouponStatus(2);
                 viewModel.couponTag.setValue(viewModel.couponTag.getValue());
-                adapter.notifyItemChanged(it);
+                if (adapter!=null){
+                    adapter.notifyItemChanged(it);
+                }
             }
         });
 
@@ -146,8 +148,8 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                             itemBinding.tvCouponTagAll.setVisibility(View.GONE);
                         }
                         AmountUtil.formatCouponAmount(itemBinding.tvCouponPrice, couponTag.getDiscountAmount());
-                        itemBinding.tvCouponDesc.setText(couponTag.getTagDesc());
-                        itemBinding.tvCouponDate.setText(formatDate(couponTag));
+                        itemBinding.tvCouponDesc.setText(String.format("满%s可用", couponTag.getUseLimit()));
+                        itemBinding.tvCouponDate.setText(DateUtil.formatData(couponTag.getStartTime(), couponTag.getEndTime()));
                         itemBinding.tvCouponDate.setVisibility(couponTag.getStartTime() != null && couponTag.getEndTime() != null ? View.VISIBLE : View.GONE);
                         if (couponTag.getIsInterestCard() != null && couponTag.getIsInterestCard() == 1) {
 
@@ -198,27 +200,23 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                             baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
                         }
                         if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 2) {
-                            itemBinding.tvCouponButton.setTextColor(0xffed220b);
-                            itemBinding.tvCouponButton.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.shape_goods_coupon_button_bg_2));
-                            itemBinding.tvCouponButton.setText("去使用");
-                            baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
-                        }
-                        if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 2) {
-                            if (!TextUtils.isEmpty(couponTag.getStartTime()) && isEffective(couponTag.getStartTime())) {
+                            if (DateUtil.isEffective(couponTag.getStartTime())) {
                                 itemBinding.tvCouponInvalid.setVisibility(View.VISIBLE);
                                 itemBinding.ivDownSemiCircle.setVisibility(View.GONE);
-                                itemBinding.tvCouponButton.setText("未生效");
-                                itemBinding.tvCouponButton.setTextColor(0xff888E91);
-                                itemBinding.tvCouponButton.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.shape_goods_coupon_button_bg_3));
-                                itemBinding.tvCouponButton.setOnClickListener(null);
+                                itemBinding.tvCouponButton.setText("适用商品");
+                                itemBinding.tvCouponButton.setTextColor(0xffed220b);
+                                itemBinding.tvCouponButton.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.shape_goods_coupon_button_bg_2));
+                                baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
                             } else {
                                 itemBinding.tvCouponInvalid.setVisibility(View.GONE);
                                 itemBinding.ivDownSemiCircle.setVisibility(View.VISIBLE);
+                                itemBinding.tvCouponButton.setTextColor(0xffed220b);
+                                itemBinding.tvCouponButton.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.shape_goods_coupon_button_bg_2));
+                                itemBinding.tvCouponButton.setText("去使用");
+                                baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
                             }
-                        } else {
-                            itemBinding.tvCouponInvalid.setVisibility(View.GONE);
-                            itemBinding.ivDownSemiCircle.setVisibility(View.VISIBLE);
                         }
+
                         baseViewHolder.addOnClickListener(itemBinding.tvCouponRule.getId());
                     }
                 };
@@ -261,24 +259,6 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
 
     }
 
-    private String formatDate(CouponTag couponTag) {
-        String startTime = "未知时间";
-        String endTime = "未知时间";
-        if (!TextUtils.isEmpty(couponTag.getStartTime())) {
-            startTime = DateUtil.formatTime(couponTag.getStartTime(), "yyyy.MM.dd");
-        }
-        if (!TextUtils.isEmpty(couponTag.getEndTime())) {
-            endTime = DateUtil.formatTime(couponTag.getEndTime(), "yyyy.MM.dd");
-        }
-        return String.format(Locale.getDefault(), "%s-%s", startTime, endTime);
-    }
-
-    private boolean isEffective(String startTime) {
-        Calendar now = Calendar.getInstance();
-        Calendar start = Calendar.getInstance();
-        start.setTime(DateUtil.parseTime(startTime, "yyyy-MM-dd HH:mm:ss"));
-        return now.before(start);
-    }
 
     @Override
     public void onStart() {

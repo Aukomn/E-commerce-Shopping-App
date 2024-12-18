@@ -55,9 +55,9 @@ public class ListPopup extends PopupWindow {
 //        //设置SelectPicPopupWindow弹出窗体动画效果
         this.setAnimationStyle(R.style.DialogFadeAnimation);
 //        //实例化一个ColorDrawable颜色为半透明
-        ColorDrawable dw = new ColorDrawable(Color.TRANSPARENT);
+//        ColorDrawable dw = new ColorDrawable(Color.TRANSPARENT);
 //        //设置SelectPicPopupWindow弹出窗体的背景
-        this.setBackgroundDrawable(dw);
+        this.setBackgroundDrawable(context.getDrawable(R.mipmap.bg_pop_white));
         setOutsideTouchable(true);
     }
 

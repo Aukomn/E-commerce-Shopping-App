@@ -45,6 +45,7 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
 import cn.walmart.app.platform.home.bean.LinkBean;
+import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.platform.search.fragment.SearchViewModel;
 import cn.walmart.app.platform.search.widget.FilterView;
@@ -976,15 +977,32 @@ public class CategoryFragment extends BaseFragment {
                 binding.refreshLayout.finishLoadMore();
             }
         });
-        mViewModel.cartCount.observe(getViewLifecycleOwner(), str -> {
-            if (!StringUtil.isEmpty(str) && !str.equals("0")) {
-                binding.tvCartBadge.setVisibility(View.VISIBLE);
-                binding.tvCartBadge.setText(str);
+
+        detailsViewModel = new ViewModelProvider(this).get(GoodsDetailsViewModel.class);
+
+        detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
+            if (success) {
+                showToast("已加入购物车");
+                detailsViewModel.getCartCount(CategoryFragment.this);
             } else {
-                binding.tvCartBadge.setVisibility(View.GONE);
+                showToast("操作失败，请再次尝试");
             }
         });
-
+        detailsViewModel.cartCount.observe(getViewLifecycleOwner(), count -> {
+            if (count > 0) {
+                binding.tvCartBadge.setVisibility(View.VISIBLE);
+                if (count < 100) {
+                    binding.tvCartBadge.setText(String.valueOf(count));
+                } else {
+                    binding.tvCartBadge.setText("99+");
+                }
+                return;
+            }
+            binding.tvCartBadge.setVisibility(View.GONE);
+        });
+        if (AccountHelper.getInstance().isLogin() && showBack) {
+            detailsViewModel.getCartCount(CategoryFragment.this);
+        }
     }
 
     private void setThreeCategoryData(List<SecondaryCategoryEntity> data) {
@@ -1091,8 +1109,8 @@ public class CategoryFragment extends BaseFragment {
 //                    if (isVisible()) {
                     mViewModel.getCateList(this);
                     searchViewModel.getFilter(this);
-                    if (AccountHelper.getInstance().isLogin()) {
-                        mViewModel.updateCartCount();
+                    if (AccountHelper.getInstance().isLogin() && showBack) {
+                        detailsViewModel.getCartCount(CategoryFragment.this);
                     }
 //                    }
                 }

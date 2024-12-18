@@ -11,7 +11,6 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="46dp"
-        android:layout_gravity="center"
         android:orientation="vertical"
         android:paddingTop="@dimen/dp_5"
         android:showDividers="middle">
@@ -28,13 +27,13 @@
             android:textStyle="bold" />
 
         <ImageView
+            android:layout_centerVertical="true"
             android:id="@+id/close"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
             android:layout_alignParentRight="true"
-            android:layout_marginTop="12dp"
             android:layout_marginRight="12dp"
-            android:src="@mipmap/popup_close_icon" />
+            android:src="@mipmap/close_x_black" />
 
     </RelativeLayout>
 
