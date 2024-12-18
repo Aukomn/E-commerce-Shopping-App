@@ -952,7 +952,7 @@ public class OrderListFragment extends BaseFragment {
         popupWindowOrder = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
         int listitem=orderList1.size()+orderList2.size()+orderList3.size();
         if(listitem>3){
-            int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 520, getResources().getDisplayMetrics());
+            int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 540, getResources().getDisplayMetrics());
             popupWindowOrder.setHeight(heightInPx);
         }
         popupWindowOrder.setFocusable(true);
