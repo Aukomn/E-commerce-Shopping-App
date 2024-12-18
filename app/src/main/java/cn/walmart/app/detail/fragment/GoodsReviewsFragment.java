@@ -144,6 +144,7 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
         ArrayList<EvaluateTag> it = getTagList();
         assert it != null;
         if (!it.isEmpty()) {
+            binding.flex.setMoreView(createMore());
             it.stream().filter(obj -> obj.getKey() == 0).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "全部")));
             it.stream().filter(obj -> obj.getKey() == 2).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "图片")));
             it.stream().filter(obj -> obj.getKey() == 3).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "好评")));
@@ -201,6 +202,31 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
         tag.setTag(it);
         return tag;
     }
+
+    private View createMore() {
+        FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
+        ImageView image = new ImageView(getContext());
+        params.bottomMargin = getResources().getDimensionPixelSize(R.dimen.dp_12);
+        params.setMarginEnd(getResources().getDimensionPixelSize(R.dimen.dp_12));
+        image.setPadding(getResources().getDimensionPixelSize(R.dimen.dp_12),
+                getResources().getDimensionPixelSize(R.dimen.dp_4),
+                getResources().getDimensionPixelSize(R.dimen.dp_12),
+                getResources().getDimensionPixelSize(R.dimen.dp_4));
+        image.setLayoutParams(params);
+        image.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.shape_reviews_tag_normal_bg));
+        image.setImageDrawable(ContextCompat.getDrawable(getContext(), R.mipmap.ic_arrow_down));
+        image.setOnClickListener(v -> {
+            binding.flex.clickMore();
+            if (binding.flex.isOpen()){
+                image.setImageDrawable(ContextCompat.getDrawable(getContext(), R.mipmap.ic_arrow_up));
+            }else{
+                image.setImageDrawable(ContextCompat.getDrawable(getContext(), R.mipmap.ic_arrow_down));
+
+            }
+        });
+        return image;
+    }
+
 
     private void initListener() {
         binding.ivBack.setOnClickListener(v -> pop());
