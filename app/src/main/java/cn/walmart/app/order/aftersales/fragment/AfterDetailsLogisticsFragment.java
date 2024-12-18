@@ -4,6 +4,7 @@ import android.Manifest;
 import android.content.ClipData;
 import android.content.Context;
 import android.graphics.BitmapFactory;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
@@ -209,6 +210,12 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                         }else {
                             tv_state_desc.setVisibility(View.GONE);
                         }
+                        if(position==0){
+                            tv_stateText.setTextColor(Color.parseColor("#111314"));
+                        }else {
+                            tv_stateText.setTextColor(Color.parseColor("#888E91"));
+
+                        }
                         tv_stateText.setText(""+logisticsStatusLogsDTOS.get(position).statusName);
                         tv_date_time.setText(""+logisticsStatusLogsDTOS.get(position).opeTime);
 
@@ -220,7 +227,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
             }else {
                 tv_title.setVisibility(View.GONE);
                 mapview.setVisibility(View.VISIBLE);
-                ll_kuaidiGS.setVisibility(View.GONE);
+                ll_kuaidiGS.setVisibility(View.VISIBLE);
                 baseRVAdapter=new BaseRVAdapter(getActivity(),detailVOListDTOS) {
                     @Override
                     public int getLayoutId(int viewType) {
@@ -231,12 +238,15 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                     public void onBind(BaseViewHolder holder, int position) {
                         LinearLayout user_info=holder.getView(R.id.user_info);
                         TextView tv_name_phone_desc=holder.getTextView(R.id.tv_name_phone_desc);
+                        TextView tv_phone_desc=holder.getTextView(R.id.tv_phone_desc);
                         if(position==0){
                             holder.getView(R.id.view_lineLeft).setVisibility(View.INVISIBLE);
                             if(detailVOListDTOS!=null&&!TextUtils.isEmpty(resultData.data.courierName)){
                                 if(!TextUtils.isEmpty(resultData.data.courierName)){
                                     user_info.setVisibility(View.VISIBLE);
-                                    tv_name_phone_desc.setText(""+resultData.data.courierName);
+                                    tv_name_phone_desc.setText("配送员："+resultData.data.courierName);
+                                    tv_phone_desc.setText(""+qsPhone);
+
                                 }else {
                                     user_info.setVisibility(View.GONE);
                                 }
@@ -247,11 +257,13 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                             user_info.setVisibility(View.GONE);
                             holder.getView(R.id.view_lineLeft).setVisibility(View.VISIBLE);
                         }
+
                         if(position==detailVOListDTOS.size()-1){
                             holder.getView(R.id.ly_bottom_line).setVisibility(View.INVISIBLE);
                         }else {
                             holder.getView(R.id.ly_bottom_line).setVisibility(View.VISIBLE);
                         }
+
                         user_info.setOnClickListener(new View.OnClickListener() {
                             @Override
                             public void onClick(View view) {
@@ -262,6 +274,12 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                         TextView tv_state_desc=holder.getTextView(R.id.tv_state_desc);
                         tv_state_desc.setVisibility(View.GONE);
                         TextView tv_date_time=holder.getTextView(R.id.tv_date_time);
+                        if(position==0){
+                            tv_stateText.setTextColor(Color.parseColor("#111314"));
+                        }else {
+                            tv_stateText.setTextColor(Color.parseColor("#888E91"));
+
+                        }
                         tv_stateText.setText(""+detailVOListDTOS.get(position).remark);
                         tv_date_time.setText(""+detailVOListDTOS.get(position).logisticsTime);
 
@@ -291,7 +309,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                     if (result != null && result.code.equals("0")) {
                         resultData=result;
                         qsPhone=result.data.courierPhone;
-                        Log.d("====骑手信息=2222=",result.code+"=="+result.data.toString());
+                        Log.d("====骑手信息=2222=","=="+qsPhone);
                         if (!TextUtils.isEmpty(result.data.extField7)) {
 
                             Marker marker1 = mapviewMap.addMarker(new MarkerOptions()
@@ -334,8 +352,30 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    Log.d("==极速达===","444=="+result.data.deliveryCompanyName);
+                    Log.d("==极速达===","444=="+result.data.toString());
                     if (result != null && result.code.equals("0")) {
+                        Glide.with(getActivity())
+                                .load(result.data.deliveryLogoUrl)
+                                .apply(GlideUtils.circleCrop(8))
+                                .into(iv_logoKDGS);
+                        _tv_kuaidiGS.setText("快递公司："+result.data.deliveryCompanyName);
+                        Log.d("====物流信息==","=="+result.data.detailVOList.toString());
+
+                        tv_order_code.setText("快递单号："+result.data.deliveryExpressNbr);
+                        tv_order_code_copy.setText(" 复制");
+                        tv_order_code_copy.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View view) {
+                                copy(result.data.deliveryExpressNbr);
+                            }
+                        });
+                        if(result.data.deliveryType==230){
+                            mapview.setVisibility(View.GONE);
+                            tv_title.setVisibility(View.VISIBLE);
+
+                        }else {
+                            mapview.setVisibility(View.VISIBLE);
+                        }
                         detailVOListDTOS.clear();
                         detailVOListDTOS.addAll(result.data.detailVOList);
                         baseRVAdapter.notifyDataSetChanged();
@@ -460,7 +500,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
             android.content.ClipboardManager cmb = (android.content.ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
             ClipData mClipData = ClipData.newPlainText("Label", text);
             cmb.setPrimaryClip(mClipData);
-            showToast(text + "复制成功");
+            showToast("复制成功");
         } catch (Exception e) {
 
         }

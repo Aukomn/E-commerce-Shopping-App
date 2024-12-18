@@ -15,6 +15,7 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.util.Log;
@@ -92,6 +93,7 @@ import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.dialog.CornerRound;
+import cn.walmart.app.dialog.MoneyCardDialog;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 
 import cn.walmart.app.event.PictureEntityEvent;
@@ -171,7 +173,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     BadgeValueTextView mCommentOrderBadgeTV;
     @BindView(R.id.tv_refund_after_sales_badge)
     BadgeValueTextView mRefundAfterSalesBadgeTV;
-    WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper ;
+    WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper;
 
 
     @BindView(R.id.iv_avatar2)
@@ -234,6 +236,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     private List<CategoryProductEntity> mCatList = new ArrayList<>(); //  商品列表
     private int mPageNum = 1;
     private HashMap<String, Boolean> flagCartFlagMap = new LinkedHashMap<>();
+    private int round = 0;//轮询次数
 
     @OnClick({R.id.iv_message,
             R.id.my_orderbt, R.id.ly_pre_payment, R.id.clCardView,
@@ -308,7 +311,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 break;
             case R.id.ly_receive_address:
                 if (AccountHelper.getInstance().isLogin()) {
-                    ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(false));
+                    ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(true));
                 } else {
                     AccountHelper.getInstance().doLoginIfNeed(this, null);
                 }
@@ -383,6 +386,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             mLoginWithRegisterTV.setText(getResources().getString(R.string.str_login_register));
         }
         //省钱卡信息
+        round = 0;
         getMoneySaveCardInfo();
         getGoodsShoppingAction(false, false);
     }
@@ -412,7 +416,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
 
                 if (scrollY > 100) {
                     ly_title_bar.setVisibility(View.VISIBLE);
-                }else{
+                } else {
                     ly_title_bar.setVisibility(View.GONE);
                 }
             }
@@ -691,7 +695,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                         }
                         return;
                     }
-                    Log.e("USERCENTER","getPriceStockList");
+                    Log.e("USERCENTER", "getPriceStockList");
                     //获取价格再一起显示
                     getPriceStockList(result.productList, result.isHasMore());
                 }, throwable -> {
@@ -726,13 +730,15 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                             targetList.add(i, choiceSaleAction(listObj, obj, result.getData(), i));
                             i++;
                         }
-                    }       Log.e("USERCENTER","    bindData(targetList, hasMore);");
+                    }
+                    Log.e("USERCENTER", "    bindData(targetList, hasMore);");
 //                    mCatList.clear();
 //                    mCatList.addAll(targetList);
                     bindData(targetList, hasMore);
 //                    mGoodsAdapter.notifyDataSetChanged();
                 }, throwable -> {
-                    Log.e("USERCENTER","    2222bindData(targetList, hasMore);");        bindData(listObj, hasMore);
+                    Log.e("USERCENTER", "    2222bindData(targetList, hasMore);");
+                    bindData(listObj, hasMore);
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
@@ -782,7 +788,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext, 24)) / 2;
                     ImageView imageView = helper.getView(R.id.iv_recommend_goods_picture);
 //                    if(!item.picUrl.equals(imageView.getTag())){
-                        Glide.with(mFragment).asBitmap().load(item.picUrl).into(new SimpleTarget<Bitmap>() {
+                    Glide.with(mFragment).asBitmap().load(item.picUrl).into(new SimpleTarget<Bitmap>() {
                         @Override
                         public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                             int width = resource.getWidth();
@@ -1010,7 +1016,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 }
             };
         } else {
-            Log.e("USERCENTER","  mGoodsAdapter.setNewData(listObj);");
+            Log.e("USERCENTER", "  mGoodsAdapter.setNewData(listObj);");
             mGoodsAdapter.setNewData(listObj);
         }
 
@@ -1362,10 +1368,10 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                 }
                             }
                         }
-                        Log.e("USERCENTER"," mGoodsAdapter.replaceData(mCatList)");
+                        Log.e("USERCENTER", " mGoodsAdapter.replaceData(mCatList)");
                         DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(
-                                new MyDiffCallback(mGoodsAdapter.getData(),mCatList));
-                        mGoodsAdapter.setNewDiffData(diffResult,mCatList);
+                                new MyDiffCallback(mGoodsAdapter.getData(), mCatList));
+                        mGoodsAdapter.setNewDiffData(diffResult, mCatList);
 //                        diffResult.dispatchUpdatesTo(mGoodsAdapter);
 
                     }
@@ -1398,11 +1404,29 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
-
+    /**
+     * 注册成功轮询
+     */
+    Handler mHandler = new Handler() {};
     /**
      * 刷新省钱卡状态
      */
     private void setMoneySaveCard(MoneySaveCardBean cardBean) {
+        if (ShareInfo.getInstance().isNew()) {
+            if (cardBean.getCurrentDetail() == null){
+                if (round < 3) {
+                    mHandler.postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            getMoneySaveCardInfo();
+                            round++;
+                        }
+                    }, 2000);
+                }
+            }else {
+                showMoneyCardInfoDialog(cardBean);
+            }
+        }
         if (cardBean.getCurrentDetail() == null && cardBean.getToApplyDetail() == null) {
             clCardView.setVisibility(View.GONE);
             return;
@@ -1481,6 +1505,21 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     }
 
     /**
+     * 获赠省钱卡到账弹窗
+     */
+    private void showMoneyCardInfoDialog(MoneySaveCardBean bean) {
+        new MoneyCardDialog(requireActivity()).setData(bean)
+                .withNextClick(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        //跳转个人中心
+                        pop();
+                    }
+                }).show();
+        ShareInfo.getInstance().setNew(false);
+    }
+
+    /**
      * 刷新省钱卡优惠券数据
      *
      * @param data
@@ -1515,9 +1554,10 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             getMoneySaveCardInfo();
         }
     }
+
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onUserLoginChange(UserEvent userEvent) {
-        if (userEvent.getType() == UserEvent.TYPE_LOGOUT){
+        if (userEvent.getType() == UserEvent.TYPE_LOGOUT) {
             badgeView.setVisibility(View.GONE);
             //提前设置省钱卡部分信息，避免接口缓慢
             tvCardStatus.setText("");
@@ -1526,7 +1566,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             mTvMoneyCard.setBackground(null);
             llCardDesc.setVisibility(View.VISIBLE);
             clCardNum.setVisibility(View.GONE);
-        }else {
+        } else {
             getMsgCount();
         }
     }
@@ -1570,7 +1610,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         }
         if (mPageNum == 1) {
 //            mGoodsAdapter.setNewData(itemList);
-            mCatList=new ArrayList<>();
+            mCatList = new ArrayList<>();
         } else {
             int start = mGoodsAdapter.getData().size();
             mGoodsAdapter.addData(itemList);
@@ -1583,7 +1623,8 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         }
         if (mCatList != null && !mCatList.isEmpty()) {
             getGoodsCount(mCatList);
-            Log.e("USERCENTER","    getGoodsCount(mCatList);V");     }
+            Log.e("USERCENTER", "    getGoodsCount(mCatList);V");
+        }
     }
 
     /**

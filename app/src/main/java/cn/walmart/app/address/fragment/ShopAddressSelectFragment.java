@@ -530,7 +530,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     }
 
     private void setLocationFailVisible(int source) {
-        if (!hasAddressInfo()) {
+        if (!hasAddressInfo() || formCheckout) {
             ll_location_fail.setVisibility(View.GONE);
             return;
         }

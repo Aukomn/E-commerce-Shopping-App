@@ -218,6 +218,7 @@ public class LoginActivity extends HyperBaseActivity {
                                 if (result.getData().getIsNew()) {
                                     EventBus.getDefault().post(new MoneyCardEvent());
                                 }
+                                ShareInfo.getInstance().setNew(result.getData().getIsNew());
                                 CacheUtil.removePrefs(App.getInstance(), "shareCode");
                                 CacheUtil.removePrefs(App.getInstance(), "sourceType");
                                 CacheUtil.removePrefs(App.getInstance(), "sourceParameter");

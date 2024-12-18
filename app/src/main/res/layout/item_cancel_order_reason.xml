@@ -14,7 +14,7 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:textColor="@color/color_111314"
-        android:textSize="@dimen/sp_14"
+        android:textSize="@dimen/dp_14"
         tools:text="不新鲜/品质差/口味不佳" />
 
     <CheckBox
@@ -22,7 +22,7 @@
         android:layout_width="wrap_content"
         android:clickable="false"
         android:layout_height="wrap_content"
-        android:background="@drawable/select_check_btn"
+        android:background="@drawable/select_check_btn_news"
         android:button="@null"
         android:enabled="true" />
 

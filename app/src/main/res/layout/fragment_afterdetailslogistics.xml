@@ -3,8 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:id="@+id/all_linyout"
-    android:background="@color/white">
+    android:id="@+id/all_linyout">
     <cn.walmart.app.activities.view.JudgeNestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -26,69 +25,76 @@
             </RelativeLayout>
 
             <LinearLayout
-                android:id="@+id/ll_kuaidiGS"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:layout_marginTop="@dimen/dp_16"
-                android:layout_marginBottom="@dimen/dp_16"
-                android:paddingLeft="@dimen/dp_20">
-                <ImageView
-                    android:id="@+id/iv_logoKDGS"
-                    android:layout_width="@dimen/dp_60"
-                    android:layout_height="@dimen/dp_60" />
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:paddingLeft="8dp"
-                    android:orientation="vertical">
-                    <TextView
-                        android:id="@+id/_tv_kuaidiGS"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:text=""
-                        android:textColor="#111314"
-                        android:textSize="14dp" />
-
-                    <LinearLayout
-                        android:id="@+id/ly_order_code"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/dp_36"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/tv_order_code"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text=""
-                            android:textColor="@color/color_111314"
-                            android:textSize="15dp" />
-
-                        <TextView
-                            android:id="@+id/tv_order_code_copy"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:paddingLeft="8dp"
-                            android:paddingRight="8dp"
-                            android:text=""
-                            android:textSize="14dp"
-                            android:textColor="@color/color_111314"
-                            android:visibility="visible"/>
-
-
-                    </LinearLayout>
-
-                </LinearLayout>
-            </LinearLayout>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerview"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_below="@+id/mapview"
-                android:background="@drawable/recy_bg_top_white"/>
+                android:background="@drawable/recy_bg_top_white"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:id="@+id/ll_kuaidiGS"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:layout_marginLeft="@dimen/dp_18"
+                    android:layout_marginTop="@dimen/dp_16">
+                    <ImageView
+                        android:id="@+id/iv_logoKDGS"
+                        android:layout_width="@dimen/dp_60"
+                        android:layout_height="@dimen/dp_60" />
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingLeft="8dp"
+                        android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/_tv_kuaidiGS"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:text=""
+                            android:textColor="#111314"
+                            android:textSize="14dp" />
+
+                        <LinearLayout
+                            android:id="@+id/ly_order_code"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="@dimen/dp_8"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tv_order_code"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text=""
+                                android:textColor="@color/color_111314"
+                                android:textSize="14dp" />
+
+                            <TextView
+                                android:id="@+id/tv_order_code_copy"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingLeft="8dp"
+                                android:paddingRight="8dp"
+                                android:text=""
+                                android:textSize="14dp"
+                                android:textColor="@color/color_111314"
+                                android:visibility="visible"/>
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingTop="@dimen/dp_16"
+                    />
+            </LinearLayout>
+
         </LinearLayout>
     </cn.walmart.app.activities.view.JudgeNestedScrollView>
 

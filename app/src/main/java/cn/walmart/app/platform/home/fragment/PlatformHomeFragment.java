@@ -574,41 +574,43 @@ public class PlatformHomeFragment extends BaseFragment {
                     .setPageType(TabBarEvent.PAGE_HOME)
                     .setEventType(TabBarEvent.EVENT_TYPE_HOLDER)
                     .setHolderStatus(dy > screenHeight));*/
-            float searchLayoutNewTopMargin = LL_SEARCH_MAX_TOP_MARGIN - dy;
+            if (isHomeModel){
+                float searchLayoutNewTopMargin = LL_SEARCH_MAX_TOP_MARGIN - dy;
 //                var searchLayoutNewWidth: Float =
 //                    LL_SEARCH_MAX_WIDTH - dy * 0.5f //此处 * 1.3f 可以设置搜索框宽度缩放的速率  安 居客的效果的代码
-            float searchLayoutNewWidth = LL_SEARCH_MAX_WIDTH - dy * 1.3f; //此处 * 1.3f 可以设置搜索框宽度缩放的速率  京东效果
-            float titleNewTopMargin = (float) (TV_TITLE_MAX_TOP_MARGIN - dy * 0.5);
-            //处理布局的边界问题
-            if (searchLayoutNewWidth < LL_SEARCH_MIN_WIDTH) {
-                searchLayoutNewWidth = LL_SEARCH_MIN_WIDTH;
-            }
-            if (searchLayoutNewTopMargin < LL_SEARCH_MIN_TOP_MARGIN) {//到顶部,滑动停止
-                searchLayoutNewTopMargin = LL_SEARCH_MIN_TOP_MARGIN;
-                clPlatformHomeTop.setVisibility(View.VISIBLE);
-                ly_search_style_A.setVisibility(View.GONE);
-            } else {
-                clPlatformHomeTop.setVisibility(View.GONE);
-                ly_search_style_A.setVisibility(View.VISIBLE);
-                if (dy == 0) {
-                    setStatusBarColor();
-                    mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
-                    iv_location_icon_style_A.setColorFilter(Color.parseColor("#ffffff"), PorterDuff.Mode.SRC_IN);
-                } else {
-                    setTittle(true);
-                    mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.white));
-                    iv_location_icon_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
+                float searchLayoutNewWidth = LL_SEARCH_MAX_WIDTH - dy * 1.3f; //此处 * 1.3f 可以设置搜索框宽度缩放的速率  京东效果
+                float titleNewTopMargin = (float) (TV_TITLE_MAX_TOP_MARGIN - dy * 0.5);
+                //处理布局的边界问题
+                if (searchLayoutNewWidth < LL_SEARCH_MIN_WIDTH) {
+                    searchLayoutNewWidth = LL_SEARCH_MIN_WIDTH;
                 }
-            }
+                if (searchLayoutNewTopMargin < LL_SEARCH_MIN_TOP_MARGIN) {//到顶部,滑动停止
+                    searchLayoutNewTopMargin = LL_SEARCH_MIN_TOP_MARGIN;
+                    clPlatformHomeTop.setVisibility(View.VISIBLE);
+                    ly_search_style_A.setVisibility(View.GONE);
+                } else {
+                    clPlatformHomeTop.setVisibility(View.GONE);
+                    ly_search_style_A.setVisibility(View.VISIBLE);
+                    if (dy == 0) {
+                        setStatusBarColor();
+                        mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
+                        iv_location_icon_style_A.setColorFilter(Color.parseColor("#ffffff"), PorterDuff.Mode.SRC_IN);
+                    } else {
+                        setTittle(true);
+                        mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.white));
+                        iv_location_icon_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
+                    }
+                }
 
-            Float titleAlpha = titleNewTopMargin / TV_TITLE_MAX_TOP_MARGIN;
-            if (titleAlpha < 0) {
-                titleAlpha = 0f;
+                Float titleAlpha = titleNewTopMargin / TV_TITLE_MAX_TOP_MARGIN;
+                if (titleAlpha < 0) {
+                    titleAlpha = 0f;
+                }
+                llLocationAddress.setAlpha(titleAlpha);
+                searchLayoutParams.topMargin = (int) searchLayoutNewTopMargin;
+                searchLayoutParams.width = (int) searchLayoutNewWidth;
+                ly_search_style_A.setLayoutParams(searchLayoutParams);
             }
-            llLocationAddress.setAlpha(titleAlpha);
-            searchLayoutParams.topMargin = (int) searchLayoutNewTopMargin;
-            searchLayoutParams.width = (int) searchLayoutNewWidth;
-            ly_search_style_A.setLayoutParams(searchLayoutParams);
             //判断页签组件导航是否滚动到顶部
             if (dy > 500) {
                 addRVItemDecorationToMeasure();
@@ -770,6 +772,7 @@ public class PlatformHomeFragment extends BaseFragment {
             //adimationShow();
         } else {
             if (getView() == null) return;
+            getView().findViewById(R.id.ly_search_bar).setVisibility(View.GONE);
             getView().findViewById(R.id.ly_search_style_A).setVisibility(View.GONE);
             getView().findViewById(R.id.ly_location_style_A).setVisibility(View.GONE);
             getView().findViewById(R.id.ly_message_style_A).setVisibility(View.GONE);
@@ -1189,6 +1192,8 @@ public class PlatformHomeFragment extends BaseFragment {
                     mRefreshLy.finishRefresh();
                     if (!isHomeModel) {
                         ((TextView) getView().findViewById(R.id.tv_not_home_title)).setText(ReleasePageBeans.getDisplayTitle());
+                    }else {
+
                     }
                     //背景颜色
                     String bgImg = ReleasePageBeans.getBgImg();
@@ -1796,6 +1801,7 @@ public class PlatformHomeFragment extends BaseFragment {
      * @param isEmpty
      */
     private void setTopViewStyle(boolean isEmpty) {
+        if (!isHomeModel) return;
         if (isEmpty) {
             ly_search_style_A.setVisibility(View.GONE);
             clPlatformHomeTop.setVisibility(View.GONE);

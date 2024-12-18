@@ -89,6 +89,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     private static int textSize;//文字大小
     private static boolean showHermesLabel;//是否展示营销标签 控制 ：满促、优惠券 标签
     private static boolean showCorner;//商品角标；（仅控制： 右上角、左上角位置标签）
+    private static boolean showLinePrice;//是否显示划线价
 
     public CustomerNewTryBuyProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;
@@ -120,6 +121,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         TemplateVariableBean templateVariableBean = moduleListBean.getTemplateVariable();
         showCorner = templateVariableBean.isShowCorner();
         showHermesLabel = templateVariableBean.isShowHermesLabel();
+        showLinePrice = templateVariableBean.isShowLinePrice();
         //设置商品列表
         int rowNum = templateVariableBean.getRowNum();//行数
         final RecyclerView rvList = helper.getView(R.id.rvList);
@@ -544,7 +546,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 }
             });
             TextView tvPrice2 = holder.getView(R.id.tv_new_customer_go_shopping_target_price);
-            if (item.getStrikeThroughPrice() != null && !item.getStrikeThroughPrice().isEmpty()) {
+            if (showLinePrice && item.getStrikeThroughPrice() != null && !item.getStrikeThroughPrice().isEmpty()) {
                 tvPrice2.setVisibility(View.VISIBLE);
                 tvPrice2.setText("￥" + item.getStrikeThroughPrice());
             } else {

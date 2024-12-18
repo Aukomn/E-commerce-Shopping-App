@@ -119,7 +119,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="14dp"
-            android:maxLines="4"
+            android:maxLines="2"
             android:ellipsize="end"
             tools:text="维达 山茶花家庭装湿纸巾80片6包"
             android:textColor="#111314"/>
