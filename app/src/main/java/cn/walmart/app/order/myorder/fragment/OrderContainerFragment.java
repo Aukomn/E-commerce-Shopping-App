@@ -27,7 +27,7 @@ import cn.walmart.app.order.myorder.OrderPageAdapter;
 public class OrderContainerFragment extends HyperBaseFragment {
     private FragmentOrderContainerBinding mBinding;
 
-    public static OrderContainerFragment newInstance(@OrderFragment.OrderType int orderType, boolean isGroup, boolean isTabFragment) {
+    public static OrderContainerFragment newInstance(@OnlineOrderFragment.OrderType int orderType, boolean isGroup, boolean isTabFragment) {
         Bundle bundle = new Bundle();
         bundle.putInt(OrderFragment.EXTRA_TYPE, orderType);
         bundle.putBoolean(OrderFragment.EXTRA_IS_TAB, isTabFragment);
@@ -60,7 +60,7 @@ public class OrderContainerFragment extends HyperBaseFragment {
         mBinding.ivGoback.setOnClickListener(v -> pop());
 
         final List<Fragment> pages = new ArrayList<>();
-        pages.add(OnlineOrderFragment.newInstance(OrderFragment.TYPE_ALL, false, false));
+        pages.add(OnlineOrderFragment.newInstance(OnlineOrderFragment.TYPE_ALL, false, false));
         pages.add(new StoreOrderFragment());
         mBinding.orderPages.setAdapter(new OrderPageAdapter(requireActivity(), pages));
         mBinding.orderPages.setUserInputEnabled(false);

@@ -41,21 +41,21 @@ import me.yokeyword.fragmentation.ISupportFragment;
 
 public class OnlineOrderFragment extends BaseFragment {
 
-//    public static final String EXTRA_TYPE = "orderTradeType";
-//    public static final String EXTRA_IS_TAB = "isTabFragment";
-//    public static final String EXTRA_IS_GROUP = "isGroup";
+    public static final String EXTRA_TYPE = "orderTradeType";
+    public static final String EXTRA_IS_TAB = "isTabFragment";
+    public static final String EXTRA_IS_GROUP = "isGroup";
     public static final int TYPE_ALL = 0;//全部订单
-//    public static final int TYPE_WAITE_PAY = 1;//待付款
-//    public static final int TYPE_WAITE_SHIP = 2;//待收货
-//    public static final int TYPE_SHIPPING = 3;//待使用
-//    public static final int TYPE_WAITE_COMMENT = 4;//已完成
+    public static final int TYPE_WAITE_PAY = 1;//待付款
+    public static final int TYPE_WAITE_SHIP = 2;//待收货
+    public static final int TYPE_SHIPPING = 3;//待使用
+    public static final int TYPE_WAITE_COMMENT = 4;//已完成
 
     boolean isTab;
     boolean isGroup;
 
     private FragmentOnlineOrderBinding binding;
 
-    public static OnlineOrderFragment newInstance(@OrderFragment.OrderType int orderType, boolean isTabFragment) {
+    public static OnlineOrderFragment newInstance(@OnlineOrderFragment.OrderType int orderType, boolean isTabFragment) {
         Bundle bundle = new Bundle();
         bundle.putInt(OrderFragment.EXTRA_TYPE, orderType);
         bundle.putBoolean(OrderFragment.EXTRA_IS_TAB, isTabFragment);
@@ -66,7 +66,7 @@ public class OnlineOrderFragment extends BaseFragment {
     }
 
 
-    public static OnlineOrderFragment newInstance(@OrderFragment.OrderType int orderType, boolean isGroup, boolean isTabFragment) {
+    public static OnlineOrderFragment newInstance(@OnlineOrderFragment.OrderType int orderType, boolean isGroup, boolean isTabFragment) {
         Bundle bundle = new Bundle();
         bundle.putInt(OrderFragment.EXTRA_TYPE, orderType);
         bundle.putBoolean(OrderFragment.EXTRA_IS_TAB, isTabFragment);
@@ -204,5 +204,16 @@ public class OnlineOrderFragment extends BaseFragment {
 
     private String[] getTitles() {
         return new String[]{"全部", "待支付", "待发货", "待收货", "待评价"};
+    }
+
+    @IntDef({
+            OnlineOrderFragment.TYPE_ALL,
+            OnlineOrderFragment.TYPE_WAITE_PAY,
+            OnlineOrderFragment.TYPE_WAITE_SHIP,
+            OnlineOrderFragment.TYPE_SHIPPING,
+            OnlineOrderFragment.TYPE_WAITE_COMMENT
+    })
+    @Retention(RetentionPolicy.SOURCE)
+    @interface OrderType {
     }
 }
