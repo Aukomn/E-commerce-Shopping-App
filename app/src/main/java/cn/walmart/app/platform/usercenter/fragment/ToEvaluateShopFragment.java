@@ -982,7 +982,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
         }
         commentNewAddBean.userMPCommentList=userMPCommentListDTOS;
 
-        Log.d("====评价===","=="+new Gson().toJson(commentNewAddBean));
+        Log.d("====去评价===","=="+new Gson().toJson(commentNewAddBean));
         showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()

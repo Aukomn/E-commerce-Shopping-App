@@ -531,55 +531,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 break;
             case R.id.btn_apply_after_sales:
                 startWithPop(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
-                //申请售后
-//                if (isJdStore) {
-//                    getReturnDetailByOrderCode(false);
-//                    break;
-//                }
-//                if (detailInfo.getOrderType() == 104) {
-//                    start(ApplyAfterSaleFragment.newInstance(detailInfo.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_RETURN));
-//                } else {
-////                    if (detailInfo.getProductOperateType().getOperateType() != 0) {
-////                        if (detailInfo.getOrderSource() == 17 && "24".equals(detailInfo.getOrders().get(0).getOrderDeliveryMethodId())) {
-////                            List<OrderListBean.Items> OrderListItems = detailInfo.getOrders().get(0).getItems();
-////                            boolean hasVerifyNum = false;
-////                            if (OrderListItems != null && !OrderListItems.isEmpty()) {
-////                                for (OrderListBean.Items orderListItem : OrderListItems) {
-////                                    if (orderListItem.getVerifyNum() > 0) {
-////                                        hasVerifyNum = true;
-////                                    }
-////                                }
-////                            }
-////                            if (hasVerifyNum) {
-////                                showApplyAfterSalesPopup(detailInfo.getOrderCode());
-////                            } else {
-////                                start(ApplyAfterSaleFragment.newInstance(detailInfo.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_HOME));
-////                            }
-////                        } else {
-////                            showApplyAfterSalesPopup(detailInfo.getOrderCode());
-////                        }
-////
-////                    } else {
-////                        start(ApplyAfterSaleFragment.newInstance(detailInfo.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_HOME));
-////                    }
-//                }
                 break;
             case R.id.btn_immediately_rate:
-                //订单评论
-//                int rateType = detailInfo.getProductOperateType().getOperateType();
-                // 0：到家商家1：实物类商家2：跨境购商家3：服务类商家4：全平台
-//                switch (rateType) {
-//                    case 0:
-//                        start(CommentFragment.newInstance(orderCode, storeId, detailInfo.getOrders().get(0).getOrderDeliveryMethodId()));
-//                        break;
-//                    case 1:
-//                    case 2:
-//                    case 3:
-//                    case 4:
-//                        start(PlatformCommentFragment.newInstance(orderCode, storeId, rateType));
-//                        break;
-//                }
-//                startRatePage(detailInfo);
                 break;
             case R.id.btn_add_rate:
                 //订单追评
@@ -1898,6 +1851,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }
         View inflateCard = View.inflate(getActivity(), R.layout.show_order_cdan_carlayout, null);
         popupWindowOrder = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        int listitem=orderList1.size()+orderList2.size()+orderList3.size();
+        if(listitem>3){
+            int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 520, getResources().getDisplayMetrics());
+            popupWindowOrder.setHeight(heightInPx);
+        }
         popupWindowOrder.setFocusable(true);
         popupWindowOrder.setOutsideTouchable(true);
         popupWindowOrder.setAnimationStyle(R.style.anim_menu_bottombar);
@@ -1945,6 +1903,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }else {
             recyclerView_CDshop3.setVisibility(View.GONE);
         }
+
         recyclerView_CDshop.setAdapter(setRecyaAdpter(orderList1));
         recyclerView_CDshop2.setAdapter(setRecyaAdpter(orderList2));
         recyclerView_CDshop3.setAdapter(setRecyaAdpter(orderList3));

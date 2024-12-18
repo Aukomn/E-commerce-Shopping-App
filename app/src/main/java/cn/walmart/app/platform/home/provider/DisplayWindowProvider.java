@@ -9,7 +9,9 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.AlphaAnimation;
+import android.view.animation.Animation;
 import android.view.animation.AnimationSet;
+import android.view.animation.AnimationUtils;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -625,19 +627,40 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
     }
 
     private void setAlphaAnimation(View view) {
+        Animation fadeOut = AnimationUtils.loadAnimation(mContext, R.anim.fade_out);
+        Animation fadeIn = AnimationUtils.loadAnimation(mContext, R.anim.fade_in);
+        view.startAnimation(fadeOut);
+        fadeOut.setAnimationListener(new Animation.AnimationListener() {
+            @Override
+            public void onAnimationStart(Animation animation) {
+                // 动画开始时不做处理
+            }
+
+            @Override
+            public void onAnimationEnd(Animation animation) {
+                // 淡出动画结束后开始淡入动画
+                view.startAnimation(fadeIn);
+            }
+
+            @Override
+            public void onAnimationRepeat(Animation animation) {
+
+                // 动画重复时不做处理
+            }
+        });
         // 创建一个AnimationSet
-        AnimationSet animationSet = new AnimationSet(true);
-        // 创建第一个淡入动画（AlphaAnimation）
-        AlphaAnimation fadeInAnimation = new AlphaAnimation(0.0f, 1.0f);
-        fadeInAnimation.setDuration(800); // 淡入时间500毫秒
-        // 创建第二个淡出动画（AlphaAnimation）
-        AlphaAnimation fadeOutAnimation = new AlphaAnimation(1.0f, 0.0f);
-        fadeOutAnimation.setDuration(800); // 淡出时间500毫秒
-        fadeOutAnimation.setStartOffset(200); // 开始淡出的时间延迟1000毫秒
-        // 将两个动画添加到AnimationSet中
-        animationSet.addAnimation(fadeInAnimation);
-        animationSet.addAnimation(fadeOutAnimation);
-        // 应用动画到View
-        view.startAnimation(animationSet);
+//        AnimationSet animationSet = new AnimationSet(true);
+//        // 创建第一个淡入动画（AlphaAnimation）
+//        AlphaAnimation fadeInAnimation = new AlphaAnimation(0.0f, 1.0f);
+//        fadeInAnimation.setDuration(800); // 淡入时间500毫秒
+//        // 创建第二个淡出动画（AlphaAnimation）
+//        AlphaAnimation fadeOutAnimation = new AlphaAnimation(1.0f, 0.0f);
+//        fadeOutAnimation.setDuration(800); // 淡出时间500毫秒
+//        fadeOutAnimation.setStartOffset(200); // 开始淡出的时间延迟1000毫秒
+//        // 将两个动画添加到AnimationSet中
+//        animationSet.addAnimation(fadeInAnimation);
+//        animationSet.addAnimation(fadeOutAnimation);
+//        // 应用动画到View
+//        view.startAnimation(animationSet);
     }
 }
