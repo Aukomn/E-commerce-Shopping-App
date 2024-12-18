@@ -55,15 +55,16 @@ public class CategoryRefreshHeader extends RefreshHeader {
         super.onStateChanged(refreshLayout, oldState, newState);
         switch (newState) {
             case PullDownToRefresh:
-//                mRefreshStateTV.setText("下拉刷新");
+                mRefreshStateTV.setText("下拉 至上一分类");
+
 //                Glide.with(getContext()).load(R.mipmap.gif_loading).fitCenter().into(mRefreshGifIV);
                 break;
             case Refreshing:
-//                mRefreshStateTV.setText("刷新中...");
+                mRefreshStateTV.setText("释放 至上一分类");
 //                Glide.with(getContext()).load(R.mipmap.gif_loading).fitCenter().into(mRefreshGifIV);
                 break;
             case ReleaseToRefresh:
-//                mRefreshStateTV.setText("松开后刷新");
+                mRefreshStateTV.setText("释放 至上一分类");
 //                Glide.with(getContext()).load(R.mipmap.gif_loading).fitCenter().into(mRefreshGifIV);
                 break;
         }
