@@ -655,7 +655,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                             tv_address.setText(myorderdetailOrderBean.getData().getFullGoodReceiverAddress());
                             if(returnFlag.equals("1")){
                                 if (!TextUtils.isEmpty(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountShareDeliveryFee())) {
-                                    tv_return_fee.setVisibility(View.VISIBLE);
+//                                    tv_return_fee.setVisibility(View.VISIBLE);
                                     tv_return_fee.setText("(包装费" + PriceUtils.formatPrice(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountSharePackaging()) + ",运费" +PriceUtils.formatPrice(Double.parseDouble(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountShareDeliveryFee()))+ ")");
                                     double peiceall=0;
                                     for (int index = 0; index < selectresultlist.size(); index++) {

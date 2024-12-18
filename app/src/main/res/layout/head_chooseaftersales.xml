@@ -25,6 +25,7 @@
 
                 android:layout_marginTop="12dp"
                 android:text="我要退款(无需退货)"
+                android:textSize="@dimen/dp_14"
                 android:textColor="@color/color_111314"
                 android:textStyle="bold"
                 app:layout_constraintLeft_toLeftOf="parent"
@@ -36,8 +37,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="没收到或与门店协商同意不退货只退款"
-                android:textColor="@color/color_111314"
-                android:textSize="12sp"
+                android:textColor="#888E91"
+                android:textSize="12dp"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tv_refund" />
 
@@ -69,6 +70,7 @@
                 android:layout_marginTop="12dp"
                 android:text="我要退货退款"
                 android:textColor="@color/color_111314"
+                android:textSize="@dimen/dp_14"
                 android:textStyle="bold"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -79,7 +81,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="已收到货，需要退还收到的货物"
-                android:textColor="@color/color_111314"
+                android:textColor="#888E91"
                 android:textSize="12sp"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tv_refund_return" />
