@@ -9,9 +9,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.os.Message;
 import android.util.Log;
-import android.view.MotionEvent;
 import android.view.View;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -41,7 +39,6 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
-import org.w3c.dom.Text;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -242,7 +239,7 @@ public class MoneyCardFragment extends BaseFragment {
                 if (!AccountHelper.getInstance().isLogin()) {
                     // 登录/注册
                     AccountHelper.getInstance().doLoginIfNeed(mFragment, null);
-                }else {
+                } else {
                     //去使用，跳转到优惠券凑单页
                     MoneyCardItemBean bean = mAdapter.getData().get(i);
                     if (bean.getCouponStatus().equals("0")) {
@@ -293,7 +290,8 @@ public class MoneyCardFragment extends BaseFragment {
     /**
      * 注册成功轮询
      */
-    Handler mHandler = new Handler(){};
+    Handler mHandler = new Handler() {
+    };
 
     /**
      * 获取省钱卡信息
@@ -308,41 +306,47 @@ public class MoneyCardFragment extends BaseFragment {
         }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getMoneySaveCardList(positioner,1)
+                .getMoneySaveCardList(positioner, 1)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    if (isRegister){
-                        if (result.getCurrentDetail() != null){
+                    if (isRegister) {
+                        if (result.getCurrentDetail() != null) {
+                            hideLoading();
                             isRegister = false;
+                            setPageView(result);
                             //弹出获得赠送省钱卡信息
                             showMoneyCardInfoDialog(result);
-                        }else {
-                            if (round<3){
+                        } else {
+                            if (round < 3) {
                                 mHandler.postDelayed(new Runnable() {
                                     @Override
                                     public void run() {
                                         getMoneySaveCardInfo();
                                         round++;
                                     }
-                                },2000);
-                            }else {
+                                }, 2000);
+                            } else {
+                                hideLoading();
                                 isRegister = false;
                                 mFragment.showToast("省钱卡到帐中，请稍后查看");
+                                pop();
                             }
                         }
+                    } else {
+                        setPageView(result);
+                        hideLoading();
                     }
-                    setPageView(result);
-                    hideLoading();
                 }, throwable -> {
                     Log.v("dsfdsdss", "==" + throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
                     hideLoading();
                 });
     }
-    private void showMoneyCardInfoDialog(MoneySaveCardBean bean){
+
+    private void showMoneyCardInfoDialog(MoneySaveCardBean bean) {
         if (dialog == null) {
             dialog = new MoneyCardDialog(requireActivity()).setData(bean)
                     .withNextClick(new View.OnClickListener() {
@@ -479,24 +483,33 @@ public class MoneyCardFragment extends BaseFragment {
                 });
     }
 
+    private AskDialog cancelOrderDialog;
+
     /**
      * 存在未支付订单
      *
      * @param orderNo
      */
     private void showErrorDialog(String orderNo, double amount) {
-        new AskDialog(getActivity())
-                .setDialogTitle("你有待支付的省钱卡\n" +
-                        "若购买新订单，需取消原订单")
-                .setContent("")
-                .setLeftText("取消原订单")
-                .setRightText("支付原订单")
-                .withLeftClick(v -> {
-                    cancelOrder(orderNo);
-                })
-                .withRightClick(v -> {
-                    showPaymentPopup(orderNo, amount);
-                }).show();
+        if (cancelOrderDialog == null){
+            cancelOrderDialog = new AskDialog(getActivity())
+                    .setDialogTitle("你有待支付的省钱卡\n" +
+                            "若购买新订单，需取消原订单")
+                    .setContent("")
+                    .setLeftText("取消原订单")
+                    .setRightText("支付原订单")
+                    .withLeftClick(v -> {
+                        cancelOrder(orderNo);
+                        v.dismiss();
+                    })
+                    .withRightClick(v -> {
+                        showPaymentPopup(orderNo, amount);
+                        v.dismiss();
+                    });
+        }
+        if (!cancelOrderDialog.isShowing()){
+            cancelOrderDialog.show();
+        }
     }
 
     /**
@@ -507,9 +520,9 @@ public class MoneyCardFragment extends BaseFragment {
      */
     private void showPaymentPopup(String orderCode, double needPaymentAmount) {
 //        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), false, (BaseFragment) getParentFragment());
-        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), MoneyCardFragment.this,orderCode,needPaymentAmount+"");
+        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), MoneyCardFragment.this, orderCode, needPaymentAmount + "");
         mPaymentPopup.setOnPaymentListener(() -> {
-            startWithPop(PaymentResultFragment.newInstance(orderCode, null, needPaymentAmount+"", true, null));
+            startWithPop(PaymentResultFragment.newInstance(orderCode, null, needPaymentAmount + "", true, null));
         });
         mPaymentPopup.setOrderNoWithPaymentAmount(orderCode, needPaymentAmount);
         mPaymentPopup.showPopupWindow();
@@ -531,12 +544,12 @@ public class MoneyCardFragment extends BaseFragment {
             clLogin.setVisibility(View.GONE);
             clLoginBottom.setVisibility(View.GONE);
         }
-        if (status == 0 ||status == 4) {//未开卡,已过期30天以上
+        if (status == 0 || status == 4) {//未开卡,已过期30天以上
             ivBg.setImageResource(R.mipmap.bg_money_card_top_no);
             tvSale.setVisibility(View.VISIBLE);
-            if (cardBean.getToApplyDetail()!= null && cardBean.getToApplyDetail().getTag() != null){
+            if (cardBean.getToApplyDetail() != null && cardBean.getToApplyDetail().getTag() != null) {
                 tvSale.setText(cardBean.getToApplyDetail().getTag());
-            }else {
+            } else {
                 tvSale.setText("特惠低价");
             }
             ivSaleBottom.setVisibility(View.VISIBLE);
@@ -553,29 +566,29 @@ public class MoneyCardFragment extends BaseFragment {
             //顶部优惠券总信息
             String totalMoney = floatToString(cardBean.getTotalMoney());
             String orderMoney = floatToString(cardBean.getOrderMoney());
-            if (status == 3){
+            if (status == 3) {
                 tvHave1.setText("本月最高可省");
-                if (totalMoney.contains(".")){
-                    MySpannableString total= new MySpannableString(getContext(),totalMoney).first(totalMoney.substring(totalMoney.indexOf("."))).size(20);
+                if (totalMoney.contains(".")) {
+                    MySpannableString total = new MySpannableString(getContext(), totalMoney).first(totalMoney.substring(totalMoney.indexOf("."))).size(20);
                     tvHaveValue.setText(total);
-                }else {
+                } else {
                     tvHaveValue.setText(totalMoney);
                 }
-            }else {
-                if (cardBean.getOrderMoney() >0){
+            } else {
+                if (cardBean.getOrderMoney() > 0) {
                     tvHave1.setText("本月累计已省");
-                    if (orderMoney.contains(".")){
-                        MySpannableString order= new MySpannableString(getContext(),orderMoney).first(orderMoney.substring(orderMoney.indexOf("."))).size(20);
+                    if (orderMoney.contains(".")) {
+                        MySpannableString order = new MySpannableString(getContext(), orderMoney).first(orderMoney.substring(orderMoney.indexOf("."))).size(20);
                         tvHaveValue.setText(order);
-                    }else {
+                    } else {
                         tvHaveValue.setText(orderMoney);
                     }
-                }else {
+                } else {
                     tvHave1.setText("本月最高可省");
-                    if (totalMoney.contains(".")){
-                        MySpannableString total= new MySpannableString(getContext(),totalMoney).first(totalMoney.substring(totalMoney.indexOf("."))).size(20);
+                    if (totalMoney.contains(".")) {
+                        MySpannableString total = new MySpannableString(getContext(), totalMoney).first(totalMoney.substring(totalMoney.indexOf("."))).size(20);
                         tvHaveValue.setText(total);
-                    }else {
+                    } else {
                         tvHaveValue.setText(totalMoney);
                     }
                 }
@@ -626,7 +639,7 @@ public class MoneyCardFragment extends BaseFragment {
                 unBackgroundUrl = applyInfo.getUnbuyBackgroundUrl();
             }
             list = applyInfo.getInterests();
-            if (applyInfo.getDescription()!= null && !applyInfo.getDescription().isEmpty()){
+            if (applyInfo.getDescription() != null && !applyInfo.getDescription().isEmpty()) {
                 desc = applyInfo.getDescription();
             }
             cardNo = applyInfo.getNo();
@@ -634,37 +647,37 @@ public class MoneyCardFragment extends BaseFragment {
             tvCardPriceRealBottom.setTypeface(OtfUtil.getBogleBold());
             tvCardPriceReal.setTypeface(OtfUtil.getBogleBold());
             String saleValue = floatToString(applyInfo.getReceiveValue());
-            if (saleValue.contains(".")){
-                MySpannableString saleValueNew= new MySpannableString(getContext(),saleValue).first(saleValue.substring(saleValue.indexOf("."))).size(20);
+            if (saleValue.contains(".")) {
+                MySpannableString saleValueNew = new MySpannableString(getContext(), saleValue).first(saleValue.substring(saleValue.indexOf("."))).size(20);
                 tvCardPriceRealBottom.setText(saleValueNew);
                 tvCardPriceReal.setText(saleValueNew);
-            }else {
+            } else {
                 tvCardPriceRealBottom.setText(saleValue);
                 tvCardPriceReal.setText(saleValue);
             }
-            if (applyInfo.getCrossedPrice()>0f){
+            if (applyInfo.getCrossedPrice() > 0f) {
                 tvCardPriceBottom.setText("¥" + floatToString(applyInfo.getCrossedPrice()));
                 tvCardPrice.setText("¥" + floatToString(applyInfo.getCrossedPrice()));
-            }else {
+            } else {
                 tvCardPriceBottom.setText("");
                 tvCardPrice.setText("");
             }
         }
         if (status != 3 && currentInfo != null) {//已过期状态，不取currentDetail
-            if (currentInfo.getBackgroundUrl()!= null && !currentInfo.getBackgroundUrl().isEmpty()){
+            if (currentInfo.getBackgroundUrl() != null && !currentInfo.getBackgroundUrl().isEmpty()) {
                 backgroundUrl = currentInfo.getBackgroundUrl();
             }
-            if (currentInfo.getUnbuyBackgroundUrl()!= null && !currentInfo.getUnbuyBackgroundUrl().isEmpty()){
+            if (currentInfo.getUnbuyBackgroundUrl() != null && !currentInfo.getUnbuyBackgroundUrl().isEmpty()) {
                 unBackgroundUrl = currentInfo.getUnbuyBackgroundUrl();
             }
             list = currentInfo.getInterests();
         }
-        if (status == 0 || status == 4){
+        if (status == 0 || status == 4) {
             Glide.with(requireContext()).load(unBackgroundUrl).into(ivCardBg);
-        }else {
+        } else {
             Glide.with(requireContext()).load(backgroundUrl).into(ivCardBg);
         }
-        if (desc!= null && !desc.isEmpty()){
+        if (desc != null && !desc.isEmpty()) {
             WebSettings webSettings = webDesc.getSettings();
             webSettings.setLoadWithOverviewMode(true); // 设置WebView的缩放级别为100%
             webSettings.setUseWideViewPort(true); // 让WebView的宽度默认为屏幕宽度
@@ -704,9 +717,9 @@ public class MoneyCardFragment extends BaseFragment {
             TextView tvCardPrice = helper.getView(R.id.tvCardPrice);
             tvCardPrice.setTypeface(OtfUtil.getBogleBold());
             String faceValue = item.getFaceValue();
-            if (faceValue.contains(".")){
-                tvCardPrice.setText(new MySpannableString(mContext,faceValue).first(faceValue.substring(faceValue.indexOf("."))).size(20));
-            }else {
+            if (faceValue.contains(".")) {
+                tvCardPrice.setText(new MySpannableString(mContext, faceValue).first(faceValue.substring(faceValue.indexOf("."))).size(20));
+            } else {
                 tvCardPrice.setText(faceValue);
             }
 
@@ -792,7 +805,8 @@ public class MoneyCardFragment extends BaseFragment {
      */
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onRegisterSuccess(MoneyCardEvent event) {
-        Log.e("省钱卡注册赠送流程","收到注册成功通知");
+        showLoading();
+        Log.e("省钱卡注册赠送流程", "收到注册成功通知");
         //轮询刷新3次，弹出获取弹窗
         isRegister = true;
         round = 0;

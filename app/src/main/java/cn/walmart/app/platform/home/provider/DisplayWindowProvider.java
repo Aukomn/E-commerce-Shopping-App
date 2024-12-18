@@ -124,8 +124,11 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     List<GoodModuleDataBean.ListObj> list = result.getListObj();
-                    if (list != null) {
+                    //橱窗组件最少要有4个商品，少于4个整个组件不显示
+                    if (list != null && list.size() > 3) {
                         getGoodsPrice(llProvider,templateVariableBean,list);
+                    }else {
+                        llProvider.removeAllViews();
                     }
                 });
     }
@@ -199,19 +202,46 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         }
         ArrayList<Integer> mapKeys = new ArrayList<Integer>(map.keySet());
         llProvider.removeAllViews();
+        //处理数据，大区，数据必须是双的，每个区必须满足最低商品数量，否则整个橱窗组件不显示
         //动态添加view
         for (int i = 0; i < map.size(); i++) {
             int key = mapKeys.get(i);
             List<GoodModuleDataBean.ListObj> moduleData = map.get(key);
-            if (moduleType == 1) {
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
-                lp.setMargins(8, 8, 8, 0);
-                llProvider.addView(setWindowView2(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
-            } else if (moduleType == 2) {
-                if (i == 0 && key == 0) {
+            if (moduleData == null && moduleData.size() == 0){
+                //移除橱窗
+                llProvider.removeAllViews();
+                return;
+            }
+            int goodsSize = moduleData.size();
+            if (moduleType == 1) {//商品数量必须是双的
+                if (goodsSize > 2){
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
                     lp.setMargins(8, 8, 8, 0);
-                    llProvider.addView(setWindowView2(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
+                    if (goodsSize % 2 == 0){
+                        llProvider.addView(setWindowView2(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
+                    }else {//单数,移除最后一个
+                        llProvider.addView(setWindowView2(magicCubes.get(i), moduleData.subList(0,goodsSize - 1),radiusStyle,radius), lp);
+                    }
+                }else {
+                    //移除橱窗
+                    llProvider.removeAllViews();
+                    return;
+                }
+            } else if (moduleType == 2) {
+                if (i == 0 && key == 0) {
+                    if (goodsSize > 2){
+                        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
+                        lp.setMargins(8, 8, 8, 0);
+                        if (goodsSize % 2 == 0){
+                            llProvider.addView(setWindowView2(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
+                        }else {//单数,移除最后一个
+                            llProvider.addView(setWindowView2(magicCubes.get(i), moduleData.subList(0,goodsSize - 1),radiusStyle,radius), lp);
+                        }
+                    }else {
+                        //移除橱窗
+                        llProvider.removeAllViews();
+                        return;
+                    }
                 } else {
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
                     lp.setMargins(8, 8, 8, 0);
@@ -224,7 +254,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             }
         }
         //补全权重
-        if (moduleType == 1){
+        /*if (moduleType == 1){
             int last = 2-map.size();
             for (int i =0;i<last;i++){
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
@@ -259,7 +289,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 lp.setMargins(8, 8, 8, 0);
                 llProvider.addView(new View(mFragment.requireContext()), lp);
             }
-        }
+        }*/
         for (Banner b : bannerList){
             b.isAutoLoop(true);
             b.start();

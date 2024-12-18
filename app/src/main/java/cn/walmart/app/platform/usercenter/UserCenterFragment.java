@@ -91,6 +91,7 @@ import cn.walmart.app.dialog.CornerRound;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.PictureEntityEvent;
+import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
@@ -390,9 +391,9 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         refreshLayout.setRefreshFooter(new DefaultRefreshFooter(getContext()));
 
 
-//        if (!EventBus.getDefault().isRegistered(this)) {
-//            EventBus.getDefault().register(this);
-//        }
+        if (!EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().register(this);
+        }
 
 
 //        getGoodsShoppingAction(false, false);
@@ -1498,6 +1499,21 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     public void onPositionerSuccess(AddressChangeSuccessEvent event) {
         if (event.getType() == AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS) {
             getMoneySaveCardInfo();
+        }
+    }
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onUserLoginChange(UserEvent userEvent) {
+        if (userEvent.getType() == UserEvent.TYPE_LOGOUT){
+            badgeView.setVisibility(View.GONE);
+            //提前设置省钱卡部分信息，避免接口缓慢
+            tvCardStatus.setText("");
+            mTvMoneyCard.setTextColor(getResources().getColor(R.color.white));
+            mTvMoneyCard.setText("注册即送超值省钱卡");
+            mTvMoneyCard.setBackground(null);
+            llCardDesc.setVisibility(View.VISIBLE);
+            clCardNum.setVisibility(View.GONE);
+        }else {
+            getMsgCount();
         }
     }
 

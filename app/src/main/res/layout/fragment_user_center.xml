@@ -105,6 +105,8 @@
                                         app:layout_constraintCircle="@id/iv_message"
                                         app:layout_constraintCircleAngle="45"
                                         app:layout_constraintCircleRadius="12dp"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent"
                                         tools:text="199" />
                                 </androidx.constraintlayout.widget.ConstraintLayout>
                                 <!--                            <RelativeLayout-->
