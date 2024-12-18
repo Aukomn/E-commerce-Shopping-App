@@ -101,6 +101,7 @@ public class PaymentPopup extends BasePopupWindow {
 
     ///最后的点击时间
     private long mLastTouchTime = 0;
+    private String sessionId;//省钱卡用于生成订单的id
 
 
    RechargeChannelItemAdapter mRechargeChannelItemAdapter;
@@ -123,14 +124,30 @@ public class PaymentPopup extends BasePopupWindow {
                     mFragment.showToast("请选择支付方式");
                     return;
                 }
-                if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(mRechargeChannelItemAdapter.getChoiceOuterChannel().getPayChannel())){
-                    payDialog();
-                    return;
+                if (TextUtils.isEmpty(orderCode)){//没有订单号，目前只有省钱卡模块走这里
+                    submitOrder(sessionId);
+                }else {
+                    sendPay();
                 }
-                getItemCateData();
                 break;
         }
     };
+
+    /**
+     * 省钱卡使用的 发起订单需要的id
+     * @param sessionId
+     */
+    public void setSessionId(String sessionId) {
+        this.sessionId = sessionId;
+    }
+
+    private void sendPay(){
+        if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(mRechargeChannelItemAdapter.getChoiceOuterChannel().getPayChannel())){
+            payDialog();
+            return;
+        }
+        getItemCateData();
+    }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPayEvent(PayEvent event) {
@@ -506,6 +523,42 @@ public class PaymentPopup extends BasePopupWindow {
                     }
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
+    /**
+     * 提交省钱卡订单
+     *
+     * @param sessionId
+     */
+    @SuppressLint("CheckResult")
+    public void submitOrder(String sessionId) {
+        String positioner = ShareInfo.getInstance().getPositioner();
+        Map<String, Object> options = new HashMap<>();
+        options.put("activityPlatform", "1");
+        options.put("sessionId", sessionId);
+        options.put("positioner", positioner);
+        options.put("businessType", 32);//省钱卡
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .submitorderPost(options)
+                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    if (result != null){
+                        if (result.getData() != null) {
+                            orderCode = result.getData().getOrderCode();
+                            //double orderAmount = result.getData().getOrderAmount();
+                            sendPay();
+                        }else {
+                            mFragment.showToast(result.getMessage());
+                        }
+                    }else {
+                        mFragment.showToast("发起订单失败");
+                    }
+                }, throwable -> {
+                    mFragment.showToast("发起订单失败");
                 });
     }
 }

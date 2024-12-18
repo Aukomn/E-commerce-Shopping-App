@@ -15,6 +15,7 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.util.Log;
@@ -92,6 +93,7 @@ import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.dialog.CornerRound;
+import cn.walmart.app.dialog.MoneyCardDialog;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 
 import cn.walmart.app.event.PictureEntityEvent;
@@ -234,6 +236,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     private List<CategoryProductEntity> mCatList = new ArrayList<>(); //  商品列表
     private int mPageNum = 1;
     private HashMap<String, Boolean> flagCartFlagMap = new LinkedHashMap<>();
+    private int round = 0;//轮询次数
 
     @OnClick({R.id.iv_message,
             R.id.my_orderbt, R.id.ly_pre_payment, R.id.clCardView,
@@ -383,6 +386,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             mLoginWithRegisterTV.setText(getResources().getString(R.string.str_login_register));
         }
         //省钱卡信息
+        round = 0;
         getMoneySaveCardInfo();
         getGoodsShoppingAction(false, false);
     }
@@ -1400,11 +1404,29 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
-
+    /**
+     * 注册成功轮询
+     */
+    Handler mHandler = new Handler() {};
     /**
      * 刷新省钱卡状态
      */
     private void setMoneySaveCard(MoneySaveCardBean cardBean) {
+        if (ShareInfo.getInstance().isNew()) {
+            if (cardBean.getCurrentDetail() == null){
+                if (round < 3) {
+                    mHandler.postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            getMoneySaveCardInfo();
+                            round++;
+                        }
+                    }, 2000);
+                }
+            }else {
+                showMoneyCardInfoDialog(cardBean);
+            }
+        }
         if (cardBean.getCurrentDetail() == null && cardBean.getToApplyDetail() == null) {
             clCardView.setVisibility(View.GONE);
             return;
@@ -1480,6 +1502,21 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             bindBuyCouponAction(cardBean.getToApplyDetail().getInterests());
         }
 
+    }
+
+    /**
+     * 获赠省钱卡到账弹窗
+     */
+    private void showMoneyCardInfoDialog(MoneySaveCardBean bean) {
+        new MoneyCardDialog(requireActivity()).setData(bean)
+                .withNextClick(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        //跳转个人中心
+                        pop();
+                    }
+                }).show();
+        ShareInfo.getInstance().setNew(false);
     }
 
     /**
