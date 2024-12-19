@@ -245,6 +245,10 @@ public class OrderListFragment extends BaseFragment {
                 getOrderList(false);
             }
         });
+        mAdapter.setOnLoadMoreListener(() -> {
+            params.nextPage();
+            getOrderList(false);
+        });
         yjgEmptyView.setEmptyActionText("去逛逛");
         yjgEmptyView.setEmptyActionBg(Color.parseColor("#FFFFFF"));
         yjgEmptyView.setEmptyActionStroke(Color.parseColor("#ffc9cdcf"));
@@ -369,9 +373,6 @@ public class OrderListFragment extends BaseFragment {
                 mAdapter.addData(data);
             }
             if(data.size()==0){
-                mAdapter.setOnLoadMoreListener(() -> {
-                });
-                mRefreshLy.setEnableLoadMore(false);
                 mAdapter.loadMoreEnd();
 
             }
