@@ -311,7 +311,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 break;
             case R.id.ly_receive_address:
                 if (AccountHelper.getInstance().isLogin()) {
-                    ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(true));
+                    ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(ShopAddressSelectFragment.FROM_USER_CENTER));
                 } else {
                     AccountHelper.getInstance().doLoginIfNeed(this, null);
                 }

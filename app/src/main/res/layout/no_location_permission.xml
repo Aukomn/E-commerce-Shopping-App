@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_f7f7f7">
+    android:background="#F3F5F6">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -38,20 +38,22 @@
             android:gravity="center"
             android:paddingLeft="@dimen/dp_72"
             android:paddingRight="@dimen/dp_72"
-            android:text="无法定位您的所在地区，可在上方搜索地址"
+            android:text="无法定位您的所在地区，可在上方\n搜索地址"
             android:textColor="#888E91"
             android:textSize="14sp" />
 
 
         <TextView
             android:id="@+id/tv_open_positioning"
-            android:layout_width="112dp"
-            android:layout_height="40dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:layout_marginStart="5dp"
-            android:layout_marginEnd="5dp"
             android:background="@drawable/bg_afb4b6_r36"
             android:gravity="center"
+            android:paddingStart="32dp"
+            android:paddingTop="9dp"
+            android:paddingEnd="32dp"
+            android:paddingBottom="9dp"
             android:text="去开启"
             android:textColor="#111314"
             android:textSize="16sp" />
