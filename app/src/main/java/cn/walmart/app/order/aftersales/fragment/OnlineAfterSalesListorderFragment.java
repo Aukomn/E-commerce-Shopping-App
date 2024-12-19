@@ -149,6 +149,17 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
 
             }
         });
+        selectTimeResultDialog.setOnEvenOclickListion(new SelectTimeResultDialog.OnClickEventLisstion() {
+            @Override
+            public void OnClickEvent(boolean isOk) {
+                if(selectTimeResultDialog!=null){
+                    selectTimeResultDialog.dismiss();
+                }
+                if(isOk){
+                    arriveStoreTimeupdate();
+                }
+            }
+        });
         selectTimeDialog.selectTime(new SelectTimeDialog.SelectTime() {
             @Override
             public void selectime(List<String> list) {
@@ -159,7 +170,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                 Log.d("===时间==","=="+list.get(0) +"===="+ list.get(1).split(" ")[1]);
                 Log.d("===时间=22=","=="+list.get(1) +"====");
                 selectTimeResultDialog.selectTime(selectTimeResult);
-                arriveStoreTimeupdate();
+                selectTimeResultDialog.show();
             }
         });
         afterSalesListorderAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
@@ -265,7 +276,6 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                             if (!TextUtils.isEmpty(results)) {
                                 MyreverseordercenterBean commonResultBean = new Gson().fromJson(results, MyreverseordercenterBean.class);
                                 if (commonResultBean.getCode().equals("0")) {
-                                    selectTimeResultDialog.show();
                                     page=1;
                                     dataDTOList.clear();
                                     myreverseordercenterquerylist();

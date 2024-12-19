@@ -226,7 +226,6 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                 getNewDataList();
             }else {
                 tv_title.setVisibility(View.GONE);
-                mapview.setVisibility(View.VISIBLE);
                 ll_kuaidiGS.setVisibility(View.VISIBLE);
                 baseRVAdapter=new BaseRVAdapter(getActivity(),detailVOListDTOS) {
                     @Override

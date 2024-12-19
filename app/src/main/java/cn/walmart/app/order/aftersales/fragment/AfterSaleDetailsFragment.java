@@ -248,13 +248,12 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         tv_arrivestorestarttime.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (tv_arrivestorestarttime.getText().toString().equals("请选择取货时间")) {
+                if (tv_arrivestorestarttime.getText().toString().contains("请选择取货时间")) {
                     selectTimeDialog.show();
-                } else if (tv_arrivestorestarttime.getText().toString().equals("联系门店")) {
+                } else if (tv_arrivestorestarttime.getText().toString().contains("联系门店")) {
                     ShowCallDialog(contactMobileNo);
-                } else if(tv_arrivestorestarttime.getText().toString().equals("查看物流")){
+                }else if((tv_arrivestorestarttime.getText().toString().contains("查看物流"))){
                     start(AfterDetailsLogisticsFragment.newInstance(orderdetailreturnBeandto.getReturnCode(),orderdetailreturnBeandto.getExtField1()));
-
                 }else {
                     //returnStatus  退货状态 4000 待审核；4010 审核通过；4020 审核不通过；4030 待验货；4040 验货通过；4041 验货不通过；4099 已完成；9000 已关闭
                     if (!TextUtils.isEmpty(returnStatus)) {
@@ -309,24 +308,11 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         selectTimeResultDialog.setOnEvenOclickListion(new SelectTimeResultDialog.OnClickEventLisstion() {
             @Override
             public void OnClickEvent(boolean isOk) {
-                if(isOk){
-                    selectTimeResultDialog.selectTime(selectTimeResult);
-                    arriveStoreTimeupdate();
-
-                }else {
+                if(selectTimeResultDialog!=null){
                     selectTimeResultDialog.dismiss();
                 }
-            }
-        });
-        selectTimeResultDialog.setOnEvenOclickListion(new SelectTimeResultDialog.OnClickEventLisstion() {
-            @Override
-            public void OnClickEvent(boolean isOk) {
                 if(isOk){
-                    selectTimeResultDialog.selectTime(selectTimeResult);
                     arriveStoreTimeupdate();
-
-                }else {
-                    selectTimeResultDialog.dismiss();
                 }
             }
         });
@@ -336,6 +322,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 options.put("arriveStoreStartTime", list.get(0));
                 options.put("arriveStoreEndTime", list.get(1));
                 selectTimeResult = list.get(0) + "-" + list.get(1).split(" ")[1];
+                selectTimeResultDialog.selectTime(selectTimeResult);
                 selectTimeResultDialog.show();
 
             }
@@ -423,25 +410,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                         if (orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
                                             tv_arrivestorestarttime.setVisibility(View.VISIBLE);
                                             Log.d("===时间==","=="+orderdetailreturnBean.getData().getArriveStoreStartTime());
-                                            if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getArriveStoreStartTime())) {
-                                                String StartTime=orderdetailreturnBean.getData().getArriveStoreStartTime();
-                                                LocalDate localDate=LocalDate.now();
-                                                LocalDate  tomorrow=  localDate.plusDays(1);
-                                                String startime=StartTime.split(" ")[1];
-                                                String endtime=StartTime.split(" ")[1];
-                                                String startimeD=startime.split(":")[0]+":"+startime.split(":")[1];
-                                                String endtimeD=endtime.split(":")[0]+":"+endtime.split(":")[1];
-                                                if(localDate.toString().equals(StartTime.split(" ")[0])){
-                                                    tv_arrivestorestarttime.setText("今天"+startimeD+"-"+endtimeD+" 上门取件");
-                                                }else if(tomorrow.toString().equals(StartTime.split(" ")[0])){
-                                                    tv_arrivestorestarttime.setText("明天"+startimeD+"-"+endtimeD+" 上门取件");
-                                                }else {
-                                                    tv_arrivestorestarttime.setText(StartTime.split(" ")[0]+" "+startimeD+"-"+endtimeD+"\n上门取件");
-                                                }
-                                            } else {
-                                                tv_arrivestorestarttime.setText("请选择取货时间");
-
-                                            }
+                                            setTimeData(orderdetailreturnBean.getData().getArriveStoreStartTime(),orderdetailreturnBean.getData().getArriveStoreEndTime(),false);
                                         }
                                     }
                                 }
@@ -607,8 +576,8 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 if (!orderdetailreturnBean.getData().getReturnStatus().equals("4020")&&orderdetailreturnBean.getData().getType() == 3) {
                                     if (orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
                                         if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getArriveStoreStartTime())) {
-                                            tv_arrivestorestarttime.setTextColor(Color.parseColor("#0787F3"));
-                                            tv_arrivestorestarttime.setText("查看物流");
+
+                                            setTimeData(orderdetailreturnBean.getData().getArriveStoreStartTime(),orderdetailreturnBean.getData().getArriveStoreEndTime(),true);
                                             if(orderdetailreturnBeandto.getExtField1().equals("1")||orderdetailreturnBeandto.getExtField1().equals("2")){
                                                 tv_arrivestorestarttime.setVisibility(View.VISIBLE);
                                             }
@@ -649,7 +618,48 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                     }
                 });
     }
+    private void setTimeData(String StartTime,String EndTime,boolean isWuliu){
+        if (!TextUtils.isEmpty(StartTime)) {
+            LocalDate localDate=LocalDate.now();
+            LocalDate  tomorrow=  localDate.plusDays(1);
+            String startime=StartTime.split(" ")[1];
+            String endtime=EndTime.split(" ")[1];
+            String startimeD=startime.split(":")[0]+":"+startime.split(":")[1];
+            String endtimeD=endtime.split(":")[0]+":"+endtime.split(":")[1];
+            if(localDate.toString().equals(StartTime.split(" ")[0])){
+                String timeContent="今天"+startimeD+"-"+endtimeD;
+                if(isWuliu){
+                    timeContent=timeContent+"<font color='#0787F3'>"+" 查看物流" + "</font>";
+                }else {
+                    timeContent=timeContent+"<font color='#111314'>"+" 上门取件" + "</font>";
 
+                }
+                tv_arrivestorestarttime.setText(Html.fromHtml(timeContent));
+            }else if(tomorrow.toString().equals(StartTime.split(" ")[0])){
+                String timeContent="明天"+startimeD+"-"+endtimeD;
+                if(isWuliu){
+                    timeContent=timeContent+"<font color='#0787F3'>"+" 查看物流" + "</font>";
+                }else {
+                    timeContent=timeContent+"<font color='#111314'>"+" 上门取件" + "</font>";
+
+                }
+                tv_arrivestorestarttime.setText(Html.fromHtml(timeContent));
+            }else {
+//                tv_arrivestorestarttime.setText(StartTime.split(" ")[0]+" "+startimeD+"-"+endtimeD+"\n上门取件");
+                String timeContent=StartTime.split(" ")[0]+" "+startimeD+"-"+endtimeD;
+                if(isWuliu){
+                    timeContent=timeContent+"<font color='#0787F3'>"+" 查看物流" + "</font>";
+                }else {
+                    timeContent=timeContent+"<font color='#111314'>"+" 上门取件" + "</font>";
+
+                }
+                tv_arrivestorestarttime.setText(Html.fromHtml(timeContent));
+            }
+        } else {
+            tv_arrivestorestarttime.setText("请选择取货时间");
+
+        }
+    }
     private void copy(String text) {
         try {
             android.content.ClipboardManager cmb = (android.content.ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
