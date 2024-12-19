@@ -1,11 +1,14 @@
 package cn.walmart.app.platform.improveorder;
 
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.CheckBox;
 import android.widget.ImageView;
+import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -339,6 +342,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             improveViewModel.getImproveEntityDeliverFee(this, storeId, false);
         }
         sort_saleNum_name.setText(FilterView.SORT_SALE_NUM_FROM_HIGH_TO_LOW);
+        sort_saleNum_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+
         filter_price_name.setText("筛选");
     }
 
@@ -391,33 +396,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 resetAndGetImproveData();
                 break;
             case R.id.improve_detail_icon:
-                BottomDialog bottomDialog = new BottomDialog(getActivity()) {
-                    @NonNull
-                    @Override
-                    protected View createContentView() {
-                        View dialogView = LayoutInflater.from(getContext()).inflate(R.layout.dialog_improve_tip, null);
-                        TextView title = dialogView.findViewById(R.id.policy_title);
-                        title.setText(tagDialogTitle);
-                        TextView bold = dialogView.findViewById(R.id.policy_bold);
-                        if (tagDialogBold == null || tagDialogBold.isEmpty()) {
-                            bold.setVisibility(View.GONE);
-                        } else {
-                            bold.setText(tagDialogBold);
-                        }
-                        TextView content = dialogView.findViewById(R.id.policy_content);
-                        content.setText(tagDialogContent);
-                        dialogView.findViewById(R.id.policy_close).setOnClickListener(new View.OnClickListener() {
-                            @Override
-                            public void onClick(View v) {
-                                dismiss();
-                            }
-                        });
-                        return dialogView;
-                    }
-                };
-                if (tagDialogContent != null && !tagDialogContent.isEmpty()) {
-                    bottomDialog.show();
-                }
+                ShowCallDialog();
                 break;
             case R.id.goto_cart_layout:
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
@@ -459,11 +438,11 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                         return;
                     }
                     sort_saleNum_name.setText(name);
-                    if (fieldType.equals(FieldType.SALE_NUM)) {
-                        sort_saleNum_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                    } else {
+//                    if (fieldType.equals(FieldType.SALE_NUM)) {
+//                        sort_saleNum_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+//                    } else {
                         sort_saleNum_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                    }
+//                    }
 
                     params.setField(fieldType);
                     params.setSortBy(sortType);
@@ -494,7 +473,48 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 break;
         }
     }
-
+    private PopupWindow popupWindowCall;
+    private void ShowCallDialog() {
+        if (popupWindowCall != null) {
+            if (popupWindowCall.isShowing()) {
+                return;
+            }
+        }
+        View inflateCard = View.inflate(getActivity(), R.layout.dialog_improve_tip, null);
+        popupWindowCall = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        popupWindowCall.setFocusable(true);
+        popupWindowCall.setOutsideTouchable(true);
+        popupWindowCall.setAnimationStyle(R.style.anim_menu_bottombar);
+        WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+        lp.alpha = 0.8f;
+        getActivity().getWindow().setAttributes(lp);
+        popupWindowCall.setOnDismissListener(new PopupWindow.OnDismissListener() {
+            @Override
+            public void onDismiss() {
+                WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+                lp.alpha = 1f;
+                getActivity().getWindow().setAttributes(lp);
+            }
+        });
+        TextView title = inflateCard.findViewById(R.id.policy_title);
+        title.setText(tagDialogTitle);
+        TextView bold = inflateCard.findViewById(R.id.policy_bold);
+        if (tagDialogBold == null || tagDialogBold.isEmpty()) {
+            bold.setVisibility(View.GONE);
+        } else {
+            bold.setText(tagDialogBold);
+        }
+        TextView content = inflateCard.findViewById(R.id.policy_content);
+        content.setText(tagDialogContent);
+        inflateCard.findViewById(R.id.policy_close).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                popupWindowCall.dismiss();
+            }
+        });
+        popupWindowCall.showAtLocation(getActivity().findViewById(R.id.all_linyout),
+                Gravity.BOTTOM, 0, 0);
+    }
     private void refreshDeliverImageText(int defaultDeliverCode, boolean selected) {
         switch (defaultDeliverCode) {
             case 1:

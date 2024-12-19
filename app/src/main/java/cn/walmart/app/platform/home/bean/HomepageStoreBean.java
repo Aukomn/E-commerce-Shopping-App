@@ -139,7 +139,7 @@ public class HomepageStoreBean {
         private int deliveryType;
         private double storeLatitude;
         private double storeLongitude;
-        private int storeDistance;
+        private double storeDistance;
         public void setStoreId(long storeId) {
             this.storeId = storeId;
         }
@@ -175,10 +175,10 @@ public class HomepageStoreBean {
             return storeLongitude;
         }
 
-        public void setStoreDistance(int storeDistance) {
+        public void setStoreDistance(double storeDistance) {
             this.storeDistance = storeDistance;
         }
-        public int getStoreDistance() {
+        public double getStoreDistance() {
             return storeDistance;
         }
 

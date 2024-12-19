@@ -642,15 +642,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                         } else {
                             confirmCancelCatDialog(message);
-
                         }
                         break;
                     default:
                         confirmCancelCatDialog(message);
                         break;
                 }
-
-
             }
         };
         //设置网络请求错误不提示toast
@@ -851,11 +848,14 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      * 订单中存在库存不足，已下架或超出限购数量商品，请返回查看
      */
     protected void confirmCancelCatDialog(String message) {
-        promptNewPopup = new PromptNewPopup(getContext())
+        // 130029 表示没有选择任何商品
+        if (message !=null && !message.isEmpty()) {
+            ToastUtil.alertCenter(getContext(), message);
+        }
+        /*promptNewPopup = new PromptNewPopup(getContext())
                 .setImg()
                 .setContent(message)
                 .setRightText("我知道了")
-
                 .withRightClick(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -866,8 +866,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     }
                 })
                 .setNewDismiss(false);
-        promptNewPopup.showPopupWindow();
-
+        promptNewPopup.showPopupWindow();*/
     }
 
     PromptCartWeightPopup cartWeightPopup;
@@ -1100,7 +1099,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     if (mList == null || mList.size() == 0) {
                         DialogUtil.dismissYJGLoadingDialog();
                         mRefreshLy.finishRefresh();
-                        totalPrice.setText(PriceTextUtil.changTVsize("0"));
+                        totalPrice.setText(PriceTextUtil.changTVsize("0.00"));
                         goPay.setText("去结算(0)");
                         bottom_view.setVisibility(View.GONE);
 

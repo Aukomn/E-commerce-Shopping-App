@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:id="@+id/all_linyout"
     android:background="@color/color_F3F5F6"
     android:orientation="vertical">
 
@@ -133,7 +134,7 @@
                 android:background="@color/white"
                 android:orientation="vertical">
 
-                <include layout="@layout/include_list_no_data" />
+                <include layout="@layout/view_empty_list" />
 
                 <include layout="@layout/include_list_network_error" />
 
