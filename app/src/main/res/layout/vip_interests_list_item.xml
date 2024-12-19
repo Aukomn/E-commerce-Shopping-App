@@ -3,16 +3,14 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:minHeight="92dp"
-    android:layout_marginBottom="@dimen/dp_8"
-    android:background="@mipmap/vip_interests_null_bg">
+    android:layout_marginBottom="@dimen/dp_8">
 
     <ImageView
         android:id="@+id/iv_icon"
         android:layout_width="38dp"
         android:layout_height="38dp"
         android:layout_marginLeft="@dimen/dp_12"
-        android:layout_marginTop="25dp"
-        android:src="@mipmap/vip_interests_1_null_icon" />
+        android:layout_marginTop="25dp" />
 
     <TextView
         android:id="@+id/tv_vip"
@@ -88,8 +86,7 @@
         android:layout_alignParentRight="true"
         android:layout_centerVertical="true"
         android:layout_marginRight="@dimen/dp_12"
-        android:visibility="gone"
-        android:background="@drawable/vip_interests_use_selector" />
+        android:visibility="gone"/>
 
     <LinearLayout
         android:id="@+id/ly_call_phone"
@@ -105,8 +102,7 @@
             android:layout_width="72dp"
             android:layout_height="30dp"
             android:layout_alignParentRight="true"
-            android:layout_centerVertical="true"
-            android:background="@drawable/vip_interests_phone_selector" />
+            android:layout_centerVertical="true"/>
 
         <ImageView
             android:id="@+id/iv_use_2"
@@ -114,8 +110,7 @@
             android:layout_height="30dp"
             android:layout_alignParentRight="true"
             android:layout_centerVertical="true"
-            android:layout_marginTop="@dimen/dp_6"
-            android:background="@drawable/vip_interests_use_selector2" />
+            android:layout_marginTop="@dimen/dp_6" />
 
     </LinearLayout>
 

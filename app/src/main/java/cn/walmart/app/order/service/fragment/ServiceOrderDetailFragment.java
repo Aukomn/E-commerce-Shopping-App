@@ -1167,12 +1167,12 @@ public class ServiceOrderDetailFragment extends BaseFragment {
         ImageView mTicketQrCodeIV = quickPopup.findViewById(R.id.tv_ticket_qrcode);
         RelativeLayout rl_ticket_code = quickPopup.findViewById(R.id.rl_ticket_code);
         if("5".equals(extField4)){
-            rl_ticket_code.setBackgroundResource(R.mipmap.popup_ticket_qrcode_group_bg);
+//            rl_ticket_code.setBackgroundResource(R.mipmap.popup_ticket_qrcode_group_bg);
         } else {
-            rl_ticket_code.setBackgroundResource(R.mipmap.popup_ticket_qrcode_bg);
+//            rl_ticket_code.setBackgroundResource(R.mipmap.popup_ticket_qrcode_bg);
         }
         if(detailInfo.getOrderSource() == 6){
-            rl_ticket_code.setBackgroundResource(R.mipmap.popup_ticket_points_qrcode_bg);
+//            rl_ticket_code.setBackgroundResource(R.mipmap.popup_ticket_points_qrcode_bg);
         }
 
         mTicketCodeTV.setText(ticket);
@@ -1590,7 +1590,7 @@ public class ServiceOrderDetailFragment extends BaseFragment {
 
     public Bitmap Rfile2Bitmap() {
         //修改R.drawable.pic为你自己的文件即可
-        return BitmapFactory.decodeResource(getResources(), R.mipmap.order_detail_customer_service);//此处实现文件类型的转换
+        return BitmapFactory.decodeResource(getResources(), R.mipmap.loading_logo);//此处实现文件类型的转换
     }
 
 

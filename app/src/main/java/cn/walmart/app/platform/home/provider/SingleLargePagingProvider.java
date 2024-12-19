@@ -14,7 +14,6 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -35,6 +34,13 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
 import com.study.xuan.library.widget.EasyTextView;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import cn.walmart.app.R;
 import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.App;
@@ -47,7 +53,6 @@ import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
 import cn.walmart.app.platform.home.bean.MinPurchaseQtyBean;
@@ -58,22 +63,13 @@ import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.platform.search.adapter.CouponViewAdapter;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SpanUtils;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-
-import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -565,7 +561,7 @@ public class SingleLargePagingProvider extends BaseItemProvider<PlatformPageMult
                 ImageView iv_recommend_goods_fragment_image=helper.getView(R.id.iv_recommend_goods_fragment_image);
                 if (/*item.getIsLianSheng()*/false) {
                     iv_recommend_goods_fragment_image.setVisibility(View.VISIBLE);
-                    share_price_linear.setBackgroundResource(R.mipmap.liansheng_gorup_border_botton_new_big);
+//                    share_price_linear.setBackgroundResource(R.mipmap.liansheng_gorup_border_botton_new_big);
                     iv_recommend_goods_picture_button.setVisibility(View.VISIBLE);
                     share_price_linear.setVisibility(View.GONE);
                     //shareTitle.setText("团购价 ¥");

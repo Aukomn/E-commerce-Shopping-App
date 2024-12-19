@@ -12,7 +12,6 @@
         android:id="@+id/rl_ticket_code"
         android:layout_width="match_parent"
         android:layout_height="377dp"
-        android:background="@mipmap/popup_ticket_qrcode_bg"
         android:orientation="vertical"
         android:showDividers="middle">
 

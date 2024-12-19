@@ -10,8 +10,7 @@
         android:layout_height="128dp"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="147dp"
-        android:scaleType="fitXY"
-        android:src="@mipmap/icon_no_any_customer" />
+        android:scaleType="fitXY" />
 
     <TextView
         android:layout_width="wrap_content"

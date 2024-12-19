@@ -3,7 +3,6 @@ package cn.walmart.app.platform.usercenter;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -18,23 +17,6 @@ import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.BuildConfig;
-import cn.walmart.app.R;
-import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.bean.MemberInfoBean;
-import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
-import cn.walmart.app.order.o2ohome.fragment.VipAgreementInfoFragment;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.view.BubbleProgressView;
 
 import java.text.DecimalFormat;
 import java.util.HashMap;
@@ -42,6 +24,20 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.BuildConfig;
+import cn.walmart.app.R;
+import cn.walmart.app.base.App;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.bean.MemberInfoBean;
+import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
+import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.view.BubbleProgressView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 
@@ -82,7 +78,7 @@ public class VIPDetailsFragment extends BaseFragment {
     private String czz = "0";
     private String custType = "0";
     private String cmMaxDate;
-    int drawable = R.mipmap.vip_1_bg;
+    int drawable = R.mipmap.bg_action;
     public VIPDetailsFragment(String czz,String custType,String cmMaxDate){
         this.czz = czz;
         this.custType = custType;
@@ -169,35 +165,30 @@ public class VIPDetailsFragment extends BaseFragment {
             case 11:
                 currentFullLevel = 10000;
                 currentVIPGrade = "Lv1·普通会员";
-                drawable = R.mipmap.vip_1_bg;
                 nextLevel = "贵宾会员";
                 break;
             case 12:
                 currentFullLevel = 50000;
                 relegationLevel = 8000;
                 currentVIPGrade = "Lv2・贵宾会员";
-                drawable = R.mipmap.vip_2_bg;
                 nextLevel = "金卡会员";
                 break;
             case 13:
                 currentFullLevel = 100000;
                 relegationLevel = 50000;
                 currentVIPGrade = "Lv3・金卡会员";
-                drawable = R.mipmap.vip_3_bg;
                 nextLevel = "铂金会员";
                 break;
             case 14:
                 currentFullLevel = 150000;
                 relegationLevel = 100000;
                 currentVIPGrade = "Lv4・铂金会员";
-                drawable = R.mipmap.vip_4_bg;
                 nextLevel = "钻石会员";
                 break;
             case 15:
                 currentFullLevel = 1000000;
                 relegationLevel = 150000;
                 currentVIPGrade = "Lv5・钻石会员";
-                drawable = R.mipmap.vip_5_bg;
                 break;
         }
     }

@@ -12,10 +12,11 @@ public interface ICoupon {
         if (TYPE_OVERSEA.equals(couponType)) {
             return R.drawable.sel_coupons_label_oversea;
         } else if (TYPE_MARKETS.equals(couponType)) {
-            return R.drawable.sel_coupons_label_markets;
+//            return R.drawable.sel_coupons_label_markets;
         } else {
-            return R.drawable.sel_coupons_label_shop;
+//            return R.drawable.sel_coupons_label_shop;
         }
+        return 0;
     }
 
 }

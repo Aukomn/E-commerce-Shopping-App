@@ -87,7 +87,7 @@ public class TitleMiaoShaView extends  IGoodItemView{
             }
         }
         if (isStart){
-            holder.setBackgroundRes(R.id.rl_count_down,R.mipmap.bg_miaosha);
+//            holder.setBackgroundRes(R.id.rl_count_down,R.mipmap.bg_miaosha);
             holder.setTextColor(R.id.tv_price, Color.parseColor("#ff4050"));
             holder.setTextColor(R.id.tv_origin_price, Color.parseColor("#ff4050"));
             holder.setText(R.id.tv_promotion_status,"秒杀倒计时");

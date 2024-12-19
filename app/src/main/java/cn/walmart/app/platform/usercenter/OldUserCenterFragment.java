@@ -1088,7 +1088,7 @@ public class OldUserCenterFragment extends BaseFragment {
         serviceNavList.add(new ServiceNavItem("领券中心", R.mipmap.receive_coupon_icon));
         serviceNavList.add(new ServiceNavItem("加入Plus会员", "立享购物返利", R.mipmap.into_plus_icon));
         if (vipType == 11) {
-            serviceNavList.add(new ServiceNavItem("升级VIP会员", "海量福利", R.mipmap.upgrade_vip_icon));
+//            serviceNavList.add(new ServiceNavItem("升级VIP会员", "海量福利", R.mipmap.upgrade_vip_icon));
         }
         serviceNavList.add(new ServiceNavItem("平台客服", R.mipmap.customer_service_icon));
         serviceNavList.add(new ServiceNavItem("评价中心", R.mipmap.ic_message_center));

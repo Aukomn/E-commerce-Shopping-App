@@ -6,8 +6,6 @@ import android.graphics.Color;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -17,6 +15,16 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.amap.api.maps2d.model.LatLng;
 import com.azhon.appupdate.utils.LogUtil;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -48,16 +56,6 @@ import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.TagTextView;
 import cn.walmart.app.widget.business.BuyWidget;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-
-import org.jetbrains.annotations.NotNull;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -117,10 +115,10 @@ public class GoodSearchNewAdapter extends BaseQuickAdapter<GoodsSearchBean.Produ
         //tagTextView.setMaxLines(!StringUtil.isEmpty(bean.getSubtitle()) ? 1 : 2);
 
         if(bean.getProductStatus() != null && "2".equals(bean.getProductStatus())){
-            holder.setBackgroundRes(R.id.rl_price, R.mipmap.period_add_cart_bg_grey);
+//            holder.setBackgroundRes(R.id.rl_price, R.mipmap.period_add_cart_bg_grey);
             holder.setTextColor(R.id.btn_add_cart,Color.parseColor("#99222222"));
         } else {
-            holder.setBackgroundRes(R.id.rl_price, R.mipmap.period_add_cart_bg_new);
+//            holder.setBackgroundRes(R.id.rl_price, R.mipmap.period_add_cart_bg_new);
             holder.setTextColor(R.id.btn_add_cart,Color.parseColor("#FFFFFF"));
         }
 
@@ -174,13 +172,13 @@ public class GoodSearchNewAdapter extends BaseQuickAdapter<GoodsSearchBean.Produ
                     //商品已售罄 库存等于0就是售馨
                     holder.setGone(R.id.ll_shop_sell_out, true);
                     holder.setEnabled(R.id.btn_add_cart, false);
-                    holder.setBackgroundRes(R.id.rl_price, R.mipmap.period_add_cart_bg_grey);
+//                    holder.setBackgroundRes(R.id.rl_price, R.mipmap.period_add_cart_bg_grey);
                     holder.setTextColor(R.id.btn_add_cart,Color.parseColor("#99222222"));
                     //holder.setBackgroundRes(R.id.btn_add_cart, R.drawable.bg_d3d3d3_r28);
                 } else {
                     holder.setGone(R.id.ll_shop_sell_out, false);
                     holder.setEnabled(R.id.btn_add_cart, true);
-                    holder.setBackgroundRes(R.id.rl_price, R.mipmap.period_add_cart_bg_new);
+//                    holder.setBackgroundRes(R.id.rl_price, R.mipmap.period_add_cart_bg_new);
                     holder.setTextColor(R.id.btn_add_cart,Color.parseColor("#FFFFFF"));
                     //holder.setBackgroundRes(R.id.btn_add_cart, R.drawable.bg_ff2942_r28);
                 }

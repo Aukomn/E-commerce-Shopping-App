@@ -16,7 +16,6 @@
         android:layout_height="wrap_content">
     <RelativeLayout
         android:id="@+id/rl_count_down"
-        android:background="@mipmap/bg_miaosha"
         android:layout_width="match_parent"
         android:layout_height="55dp">
 

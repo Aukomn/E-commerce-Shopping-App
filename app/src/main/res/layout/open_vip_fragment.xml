@@ -47,8 +47,7 @@
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="180.45dp"
-                android:layout_marginTop="@dimen/dp_6"
-                android:background="@mipmap/open_vip_bg" />
+                android:layout_marginTop="@dimen/dp_6" />
 
             <ImageView
                 android:id="@+id/not_plus"
@@ -57,7 +56,6 @@
                 android:layout_marginLeft="17dp"
                 android:layout_marginTop="-128dp"
                 android:layout_marginRight="17dp"
-                android:background="@mipmap/plus_bg"
                 android:visibility="gone"
                 tools:visibility="visible" />
 
@@ -68,7 +66,6 @@
                 android:layout_marginLeft="17dp"
                 android:layout_marginTop="-128dp"
                 android:layout_marginRight="17dp"
-                android:background="@mipmap/plus_bg_recharged"
                 android:visibility="gone">
 
                 <RelativeLayout
