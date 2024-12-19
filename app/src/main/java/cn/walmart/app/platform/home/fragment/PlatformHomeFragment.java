@@ -802,6 +802,13 @@ public class PlatformHomeFragment extends BaseFragment {
         mCmsHomeAdapter.setEnableLoadMore(true);
         mCmsHomeAdapter.setHeaderFooterEmpty(false, false);
         mContainerRV.setAdapter(mCmsHomeAdapter);
+        mCmsHomeAdapter.setLoadMoreView(new YJGLoadMoreView());
+        mCmsHomeAdapter.setEnableLoadMore(true);
+        mCmsHomeAdapter.setUpFetchEnable(true);
+
+//        mCmsHomeAdapter.loadMoreEnd();
+
+
         mRefreshLy.setEnableLoadMore(false);
         mRefreshLy.setOnMultiPurposeListener(new SimpleMultiPurposeListener() {
             @Override

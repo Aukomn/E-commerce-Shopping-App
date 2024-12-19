@@ -220,6 +220,7 @@ public class OrderListFragment extends BaseFragment {
         mRefreshLy.setEnableLoadMore(true);
         mRefreshLy.setOnRefreshListener(refreshLayout -> {
             params.firstPage();
+            mRefreshLy.setEnableLoadMore(true);
             getOrderList(false);
         });
         YJGEmptyView yjgEmptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_ORDER_GO);
@@ -227,19 +228,16 @@ public class OrderListFragment extends BaseFragment {
         mAdapter.setLoadMoreView(new YJGLoadMoreView());
         mAdapter.setEnableLoadMore(true);
         mAdapter.setUpFetchEnable(true);
-        mAdapter.setOnLoadMoreListener(() -> {
-            params.nextPage();
-            getOrderList(false);
-        });
+
         retry.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 Log.d("===重新加载==","===");
                 params.nextPage();
+                mRefreshLy.setEnableLoadMore(true);
                 getOrderList(false);
             }
         });
-        mRefreshLy.setEnableLoadMore(true);
         mRefreshLy.setOnLoadMoreListener(new OnLoadMoreListener() {
             @Override
             public void onLoadMore(RefreshLayout refreshLayout) {
@@ -356,6 +354,7 @@ public class OrderListFragment extends BaseFragment {
                 .showLastDivider()
                 .build());
         mOrderListRV.setAdapter(mAdapter);
+
         viewModel.orderList.observe(getViewLifecycleOwner(), data -> {
             if (mRefreshLy != null) {
                 mRefreshLy.finishRefresh();
@@ -370,7 +369,11 @@ public class OrderListFragment extends BaseFragment {
                 mAdapter.addData(data);
             }
             if(data.size()==0){
+                mAdapter.setOnLoadMoreListener(() -> {
+                });
+                mRefreshLy.setEnableLoadMore(false);
                 mAdapter.loadMoreEnd();
+
             }
         });
         viewModel.firstPageSuccess.observe(getViewLifecycleOwner(), success -> {
