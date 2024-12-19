@@ -56,7 +56,7 @@ public class MsgCentreViewModel extends BaseViewModel {
     public void getMsgPage(BaseFragment context, int pageNo, int messageType) {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getMsgPage(pageNo, 10, messageType, false)
+                .getMsgPage(pageNo, 10, messageType, true)
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())

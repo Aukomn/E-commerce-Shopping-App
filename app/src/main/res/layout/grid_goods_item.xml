@@ -42,8 +42,7 @@
                 android:id="@+id/iv_cover"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:scaleType="centerCrop"
-                android:src="@mipmap/iv_goods_default_image" />
+                android:scaleType="centerCrop"/>
 
             <include
                 layout="@layout/share_amount_view_big_left"
@@ -159,7 +158,6 @@
         android:layout_height="wrap_content"
         android:layout_alignLeft="@id/card"
         android:layout_alignTop="@+id/card"
-        android:src="@mipmap/ic_type_logo"
         android:visibility="gone" />
 
     <!--    android:layout_marginBottom="@dimen/dp_10"-->
@@ -459,7 +457,6 @@
         android:layout_width="match_parent"
         android:layout_height="20dp"
         android:layout_alignBottom="@+id/card"
-        android:background="@mipmap/bg_miaosha_item"
         android:orientation="horizontal"
         android:visibility="gone">
 

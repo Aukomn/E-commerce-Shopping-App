@@ -11,7 +11,6 @@
     <LinearLayout
         android:layout_width="228.5dp"
         android:layout_height="45.5dp"
-        android:background="@mipmap/more_shop_bg"
         android:paddingLeft="47.5dp"
         android:orientation="horizontal">
 

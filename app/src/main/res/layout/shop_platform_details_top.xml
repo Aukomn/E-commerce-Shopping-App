@@ -13,8 +13,7 @@
         android:layout_height="55.5dp"
         android:layout_marginLeft="9dp"
         android:layout_marginRight="9dp"
-        android:layout_gravity="center_vertical"
-        android:src="@mipmap/platform_shop_details_icon"/>
+        android:layout_gravity="center_vertical"/>
 
     <LinearLayout
         android:id="@+id/ly_shop_name"

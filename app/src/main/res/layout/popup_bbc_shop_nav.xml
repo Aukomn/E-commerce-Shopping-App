@@ -104,7 +104,6 @@
         <ImageView
             android:layout_width="@dimen/dp_18"
             android:layout_height="@dimen/dp_18"
-            android:src="@mipmap/nav_ic_me"
             />
 
         <TextView

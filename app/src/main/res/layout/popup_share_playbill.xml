@@ -20,7 +20,6 @@
             android:layout_height="wrap_content"
             android:adjustViewBounds="true"
             android:scaleType="centerCrop"
-            android:src="@mipmap/img_playbill_bg"
             android:visibility="visible" />
 
     </RelativeLayout>

@@ -18,7 +18,6 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:background="@mipmap/img_playbill_bg"
             android:gravity="center"
             android:orientation="vertical"
             android:paddingLeft="@dimen/dp_12"

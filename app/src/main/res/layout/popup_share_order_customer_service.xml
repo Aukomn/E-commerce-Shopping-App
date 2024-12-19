@@ -41,7 +41,6 @@
             android:adjustViewBounds="true"
             android:layout_marginTop="@dimen/dp_48"
             android:scaleType="centerCrop"
-            android:src="@mipmap/order_detail_customer_service"
             android:visibility="visible" />
 
     </LinearLayout>

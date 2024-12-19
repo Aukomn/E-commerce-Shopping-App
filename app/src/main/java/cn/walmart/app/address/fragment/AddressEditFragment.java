@@ -690,7 +690,7 @@ public class AddressEditFragment extends BaseFragment {
         mAddressInfo.mobile = mMobileET.getPhoneText();
         //如果重新选了定位
         if (mAutoAddressBean != null) {
-            mAddressInfo.detailAddress = mAutoAddressBean.getProvinceName() + mAutoAddressBean.getCityName() + mAutoAddressBean.getAdName() + " " + mAutoAddressBean.getTitle() + " " + mAddressDetailET.getText().toString().replaceAll(" ", "");
+            mAddressInfo.detailAddress = mAutoAddressBean.getTitle() + " " + mAddressDetailET.getText().toString().replaceAll(" ", "");
             mAddressInfo.latitude = mAutoAddressBean.getLatLng().latitude;
             mAddressInfo.longitude = mAutoAddressBean.getLatLng().longitude;
             mAddressInfo.provinceName = mAutoAddressBean.getProvinceName();
@@ -704,6 +704,8 @@ public class AddressEditFragment extends BaseFragment {
                 String[] split = mAddressInfo.detailAddress.split(" ");
                 if (split.length >= 3) {
                     mAddressInfo.detailAddress = split[0] + " " + split[1] + " " + mAddressDetailET.getText().toString().replaceAll(" ", "");
+                } else if (split.length == 2) {
+                    mAddressInfo.detailAddress = split[0] + " " + mAddressDetailET.getText().toString().replaceAll(" ", "");
                 }
             }
         }

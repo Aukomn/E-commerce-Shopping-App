@@ -69,6 +69,7 @@ import org.greenrobot.eventbus.EventBus;
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -300,6 +301,27 @@ public class PaymentResultFragment extends BaseFragment {
                 .init();
     }
 
+    private String handlerDeliveryDsc(String deliveryDesc){
+        if(!TextUtils.isEmpty(deliveryDesc)){
+            if(!deliveryDesc.contains("-")){ //全程配
+                String day=deliveryDesc.replace("预计最快","").replace("送达","");
+                if("今天".equals(day)){
+                      return "预计送达时间"+day+"("+DateUtil.getWeek(new Date())+")08:00-21:00";
+                }else if("明天".equals(day)){
+                      return "预计送达时间"+day+"("+DateUtil.getWeek(new Date(System.currentTimeMillis()+24*60*60*1000))+")08:00-21:00";
+                }else if("后天".equals(day)){
+                      return "预计送达时间"+day+"("+DateUtil.getWeek(new Date(System.currentTimeMillis()+2*24*60*60*1000))+")08:00-21:00";
+                }else{
+                      return "预计送达时间"+day+" 08:00-21:00";
+                }
+            }else{
+                String day=deliveryDesc.replace("预计最快","").replace("送达","");
+                return "预计送达时间"+day;
+            }
+        }
+        return "";
+    }
+
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
@@ -321,6 +343,7 @@ public class PaymentResultFragment extends BaseFragment {
             }
             mPayAmountMoneyTV.setVisibility(View.VISIBLE);
             deliveryDesc = getArguments().getString(EXTRA_DELIVERY_DESC);
+            deliveryDesc=handlerDeliveryDsc(deliveryDesc);
             checkoutInfo = getArguments().getParcelable(EXTRA_CHECKOUT_BEAN);
             paymentChecked = getArguments().getString(EXTRA_PAYMENT_CHECKED);
             failMessage = getArguments().getString(EXTRA_FAIL_MESSAGE);

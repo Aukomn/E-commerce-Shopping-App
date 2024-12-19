@@ -41,8 +41,7 @@
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="231dp"
-                android:layout_marginTop="-26dp"
-                android:background="@mipmap/open_partners_icon_2" />
+                android:layout_marginTop="-26dp" />
 
             <RelativeLayout
                 android:layout_width="match_parent"
