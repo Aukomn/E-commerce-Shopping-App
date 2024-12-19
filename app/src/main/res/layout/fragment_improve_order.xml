@@ -134,7 +134,7 @@
                 android:background="@color/white"
                 android:orientation="vertical">
 
-                <include layout="@layout/include_list_no_data" />
+                <include layout="@layout/view_empty_list" />
 
                 <include layout="@layout/include_list_network_error" />
 
