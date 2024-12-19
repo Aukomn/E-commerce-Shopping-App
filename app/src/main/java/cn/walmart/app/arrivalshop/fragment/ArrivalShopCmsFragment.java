@@ -28,6 +28,7 @@ import com.amap.api.maps2d.model.LatLng;
 import com.google.android.material.appbar.AppBarLayout;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
@@ -286,10 +287,10 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
                 start(PlatformSearchFragment.newInstance("supermarketHome", TYPE_CHOICE, searchTxt, true));
                 break;
             case R.id.ly_search_choice:
-                if(showChoice){
+                if (showChoice) {
                     start(PlatformSearchFragment.newInstance("supermarketHome", TYPE_CHOICE, searchTxt, true));
-                }else if(showYun){
-                    start(PlatformSearchFragment.newInstance("HomeShopAllCateFragment", mShopId, true ,true));
+                } else if (showYun) {
+                    start(PlatformSearchFragment.newInstance("HomeShopAllCateFragment", mShopId, true, true));
                 }
                 break;
             case R.id.iv_cart:
@@ -301,7 +302,7 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
                 rollBackTop();
                 break;
             case R.id.ly_yun_search_bar:
-                start(PlatformSearchFragment.newInstance("HomeShopAllCateFragment", mShopId, true ,true));
+                start(PlatformSearchFragment.newInstance("HomeShopAllCateFragment", mShopId, true, true));
                 break;
         }
     }
@@ -362,7 +363,7 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
                     ly_title_choice.setVisibility(View.GONE);
                     ly_title_yun.setVisibility(View.GONE);
                     ly_search_bar_choice.setVisibility(View.VISIBLE);
-                } else if(showYun){
+                } else if (showYun) {
                     ly_title_choice.setVisibility(View.GONE);
                     ly_title_yun.setVisibility(View.GONE);
                     ly_search_bar_choice.setVisibility(View.VISIBLE);
@@ -378,7 +379,7 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
                 if (showChoice) {
                     ly_title_choice.setVisibility(View.VISIBLE);
                     ly_search_bar_choice.setVisibility(View.GONE);
-                } else if(showYun){
+                } else if (showYun) {
                     ly_title_yun.setVisibility(View.VISIBLE);
                     ly_search_bar_choice.setVisibility(View.GONE);
                 } else {
@@ -412,7 +413,7 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
                         mContainerRV.setLayoutParams(layoutParams);
                         getShopWidgetsInfo(result.getUrl());
                         showShopSupperMarktPopover();
-                    }else {
+                    } else {
                         if (!StringUtil.isEmpty(result.getActivityCode())) {
                             showChoice = true;
                             choiceId = result.getActivityCode();
@@ -453,8 +454,12 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
                         String detail = "";
                         if (addressItem.getDetailAddress() != null) {
                             String[] arrs = addressItem.getDetailAddress().split(" ");
-                            if (arrs != null && arrs.length >= 3) {
+                            if (arrs.length >= 3) {
                                 detail = arrs[1] + arrs[2];
+                            } else if (arrs.length == 2) {
+                                detail = arrs[0] + arrs[1];
+                            } else if (arrs.length == 1) {
+                                detail = arrs[0];
                             }
                         }
                         //附近有收货地址，需要改变位置
@@ -577,7 +582,7 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
     }
 
     private void initShopInfo() {
-        if(shopInfo != null && !StringUtil.isEmpty(shopInfo.getMerchantShopName())){
+        if (shopInfo != null && !StringUtil.isEmpty(shopInfo.getMerchantShopName())) {
             shop_name.setText(shopInfo.getMerchantShopName());
         }
         if (!TextUtils.isEmpty(shopId)) {
@@ -619,8 +624,8 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
      */
     private void setStorePromotionTags(ArrayList<HomeShopCouponsTagsBean.DataBean> data) {
         if (null != data && data.size() > 0) {
-            for(HomeShopCouponsTagsBean.DataBean dataBean : data){
-                if(dataBean.getPromType() == 9){
+            for (HomeShopCouponsTagsBean.DataBean dataBean : data) {
+                if (dataBean.getPromType() == 9) {
                     setPeiSongForPromotionTags(dataBean.getDescription());
                 }
             }
@@ -628,6 +633,7 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
     }
 
     private int operateType;
+
     /**
      * 获取页面数据
      */
@@ -651,11 +657,11 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
                 .subscribe(restut -> {
                     operateType = restut.getData().getOperateType();
                     setPeiSongInfo(restut.getData());
-                    if(!showYun){
+                    if (!showYun) {
                         double distanceHour = restut.getData().geDistanceHour();
                         setDeliveryTime(distanceHour);
                     }
-                    if(restut != null && restut.getData() != null){
+                    if (restut != null && restut.getData() != null) {
                         tv_yun_title.setText(restut.getData().getOrgName());
                     }
                     setAcceptReservation(restut);
@@ -667,7 +673,7 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
         ly_booking_reminder.setVisibility(View.GONE);
         List<ShopDetailBean.DataBean.StoreCalendarVOListBean> storeCalendarVOList = result.getData().getStoreCalendarVOList();
         List<ShopDetailBean.DataBean.StoreCalendarVOListBean.EffectiveTimeListBean> effectiveTime = new ArrayList<>();
-        if(null != storeCalendarVOList && storeCalendarVOList.size() > 0){
+        if (null != storeCalendarVOList && storeCalendarVOList.size() > 0) {
             ShopDetailBean.DataBean.StoreCalendarVOListBean storeCalendarVOListBean = storeCalendarVOList.get(0);
             effectiveTime = storeCalendarVOListBean.getEffectiveTimeList();
         }
@@ -676,43 +682,43 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
         long nowTime = result.getData().getNowTime();
         boolean isBusinessHours = false;
         String beginTimeStr = "";
-        if(isAcceptReservation && effectiveTime != null && !effectiveTime.isEmpty()){
-            for(ShopDetailBean.DataBean.StoreCalendarVOListBean.EffectiveTimeListBean businessTime : effectiveTime){
+        if (isAcceptReservation && effectiveTime != null && !effectiveTime.isEmpty()) {
+            for (ShopDetailBean.DataBean.StoreCalendarVOListBean.EffectiveTimeListBean businessTime : effectiveTime) {
                 String beginTime = businessTime.getBeginTime();
                 //beginTimeStr = beginTime.substring(0,beginTime.lastIndexOf(":"));
                 String endTime = businessTime.getEndTime();
-                String beginHour = beginTime.substring(0,beginTime.indexOf(":"));
-                String beginMin = beginTime.substring(beginTime.indexOf(":")+1,beginTime.indexOf(":",beginTime.indexOf(":")+1));
-                String endHour = endTime.substring(0,endTime.indexOf(":"));
-                String endMin = endTime.substring(endTime.indexOf(":")+1,endTime.indexOf(":",endTime.indexOf(":")+1));
-                isBusinessHours = TimerHelper.getInstance().isCurrentInTimeScope(nowTime,Integer.parseInt(beginHour)
-                        ,Integer.parseInt(beginMin),Integer.parseInt(endHour),Integer.parseInt(endMin));
-                if(isBusinessHours){
+                String beginHour = beginTime.substring(0, beginTime.indexOf(":"));
+                String beginMin = beginTime.substring(beginTime.indexOf(":") + 1, beginTime.indexOf(":", beginTime.indexOf(":") + 1));
+                String endHour = endTime.substring(0, endTime.indexOf(":"));
+                String endMin = endTime.substring(endTime.indexOf(":") + 1, endTime.indexOf(":", endTime.indexOf(":") + 1));
+                isBusinessHours = TimerHelper.getInstance().isCurrentInTimeScope(nowTime, Integer.parseInt(beginHour)
+                        , Integer.parseInt(beginMin), Integer.parseInt(endHour), Integer.parseInt(endMin));
+                if (isBusinessHours) {
                     break;
                 }
             }
-            if(!isBusinessHours){
+            if (!isBusinessHours) {
                 boolean isBeforeBusinessHours = false;
-                for(ShopDetailBean.DataBean.StoreCalendarVOListBean.EffectiveTimeListBean businessTime : effectiveTime){
+                for (ShopDetailBean.DataBean.StoreCalendarVOListBean.EffectiveTimeListBean businessTime : effectiveTime) {
                     String beginTime = businessTime.getBeginTime();
-                    String beginHour = beginTime.substring(0,beginTime.indexOf(":"));
-                    String beginMin = beginTime.substring(beginTime.indexOf(":")+1,beginTime.indexOf(":",beginTime.indexOf(":")+1));
-                    isBeforeBusinessHours = TimerHelper.getInstance().isNextBusinessTime(nowTime,Integer.parseInt(beginHour)
-                            ,Integer.parseInt(beginMin));
-                    if(isBeforeBusinessHours){
-                        beginTimeStr = beginTime.substring(0,beginTime.lastIndexOf(":"));
+                    String beginHour = beginTime.substring(0, beginTime.indexOf(":"));
+                    String beginMin = beginTime.substring(beginTime.indexOf(":") + 1, beginTime.indexOf(":", beginTime.indexOf(":") + 1));
+                    isBeforeBusinessHours = TimerHelper.getInstance().isNextBusinessTime(nowTime, Integer.parseInt(beginHour)
+                            , Integer.parseInt(beginMin));
+                    if (isBeforeBusinessHours) {
+                        beginTimeStr = beginTime.substring(0, beginTime.lastIndexOf(":"));
                         break;
                     }
                 }
                 //说明今天的时间段，都不在当前时间后面，那只有等明天了
-                if(!isBeforeBusinessHours){
+                if (!isBeforeBusinessHours) {
                     String beginTime = effectiveTime.get(0).getBeginTime();
-                    beginTimeStr = "明天"+beginTime.substring(0,beginTime.lastIndexOf(":"));
+                    beginTimeStr = "明天" + beginTime.substring(0, beginTime.lastIndexOf(":"));
                 }
             }
             ly_booking_reminder.setVisibility((isAcceptReservation && !isBusinessHours) ? View.VISIBLE : View.GONE);
 
-            SpannableStringBuilder builder = new SpannableStringBuilder("接受预定，"+beginTimeStr+"开始配送");
+            SpannableStringBuilder builder = new SpannableStringBuilder("接受预定，" + beginTimeStr + "开始配送");
             builder.setSpan(new ForegroundColorSpan(ContextCompat.getColor(getContext(), R.color.color_2c68ff)), 5, beginTimeStr.length() + 5,
                     Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
 
@@ -720,25 +726,25 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
         }
     }
 
-    public void setDeliveryTime(double distanceHour){
+    public void setDeliveryTime(double distanceHour) {
         iv_delivery_time.setVisibility(View.VISIBLE);
         /*RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams
                 (ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT);
         layoutParams.addRule(RelativeLayout.RIGHT_OF, R.id.iv_back);
         ly_shop_title.setLayoutParams(layoutParams);*/
-        if(distanceHour <= 1){
+        if (distanceHour <= 1) {
             iv_delivery_time.setImageResource(R.mipmap.one_hour_reach);
-        }else if(distanceHour > 1 && distanceHour <= 1.5){
+        } else if (distanceHour > 1 && distanceHour <= 1.5) {
             iv_delivery_time.setImageResource(R.mipmap.one_point_five_hour_reach);
-        }else if(distanceHour > 1.5 && distanceHour <= 2){
+        } else if (distanceHour > 1.5 && distanceHour <= 2) {
             iv_delivery_time.setImageResource(R.mipmap.two_hour_reach);
-        }else if(distanceHour > 2 && distanceHour <= 2.5){
+        } else if (distanceHour > 2 && distanceHour <= 2.5) {
             iv_delivery_time.setImageResource(R.mipmap.two_point_five_hour_reach);
-        }else if(distanceHour > 2.5 && distanceHour <= 3){
+        } else if (distanceHour > 2.5 && distanceHour <= 3) {
             iv_delivery_time.setImageResource(R.mipmap.three_hour_reach);
-        }else if(distanceHour > 3 && distanceHour <= 3.5){
+        } else if (distanceHour > 3 && distanceHour <= 3.5) {
             iv_delivery_time.setImageResource(R.mipmap.three_point_five_hour_reach);
-        }else if(distanceHour > 3.5){
+        } else if (distanceHour > 3.5) {
             iv_delivery_time.setImageResource(R.mipmap.four_hour_reach);
         }
 
@@ -810,14 +816,14 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
     private void getShopWidgetsInfo(String yunId) {
 
         RetrofitClient.getInstance().getNewApiService()
-                .getHomeDetailsReleasePage("zh_CN","1", "0", "11", yunId,"3")
+                .getHomeDetailsReleasePage("zh_CN", "1", "0", "11", yunId, "3")
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(ReleasePageBeans -> {
                     DialogUtil.dismissYJGLoadingDialog();
-                    if(ReleasePageBeans != null && !StringUtil.isEmpty(ReleasePageBeans.getName())){
+                    if (ReleasePageBeans != null && !StringUtil.isEmpty(ReleasePageBeans.getName())) {
                         //tv_yun_title.setText(ReleasePageBeans.getName());
                     }
                     iv_cart.setVisibility(View.GONE);
@@ -1176,7 +1182,7 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
 
         int ly_title_bar_y = tv_location.getBottom();
         int statusBarHeight = SizeUtil.getStatusBarHeight(getContext());
-        quickPopup.showPopupWindow(0, ly_title_bar_y*2 + statusBarHeight - 30);
+        quickPopup.showPopupWindow(0, ly_title_bar_y * 2 + statusBarHeight - 30);
         ImageView imageView = quickPopup.findViewById(R.id.supermarkt_close);
         imageView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -1207,7 +1213,7 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
         return shopId;
     }
 
-    public int getOperateType(){
+    public int getOperateType() {
         return operateType;
     }
 
