@@ -9,15 +9,21 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.amap.api.maps2d.model.LatLng;
 import com.gyf.immersionbar.ImmersionBar;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.FragmentOrderContainerBinding;
+import cn.walmart.app.location.LocationAddressInfo;
+import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.myorder.OrderPageAdapter;
+import io.flutter.embedding.android.FlutterFragment;
 
 /**
  * 订单容器，包含在线和线下订单
@@ -61,7 +67,7 @@ public class OrderContainerFragment extends HyperBaseFragment {
 
         final List<Fragment> pages = new ArrayList<>();
         pages.add(OnlineOrderFragment.newInstance(OnlineOrderFragment.TYPE_ALL, false, false));
-        pages.add(new StoreOrderFragment());
+        pages.add(createStoreFragment());
         mBinding.orderPages.setAdapter(new OrderPageAdapter(requireActivity(), pages));
         mBinding.orderPages.setUserInputEnabled(false);
 
@@ -72,5 +78,24 @@ public class OrderContainerFragment extends HyperBaseFragment {
                 mBinding.orderPages.setCurrentItem(1);
             }
         });
+    }
+
+    private Fragment createStoreFragment() {
+        LatLng latLng = ShareInfo.getInstance().getLatLng();
+        if (latLng == null) {
+            latLng = LocationAddressInfo.buildDefault().latLng;
+        }
+
+        final String uid = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
+        final String token = AccountHelper.getInstance().getToken();
+
+        FlutterFragment.NewEngineFragmentBuilder fragmentBuilder = new FlutterFragment.NewEngineFragmentBuilder(StoreOrderFragment.class);
+        fragmentBuilder.initialRoute("/sgo/order?uid=" + uid + "&token=" + token
+                + "&latitude=" + latLng.latitude
+                + "&longitude=" + latLng.longitude);
+        fragmentBuilder.dartEntrypointArgs(Collections.singletonList("orderList"));
+        fragmentBuilder.shouldAttachEngineToActivity(true);
+
+        return fragmentBuilder.build();
     }
 }
