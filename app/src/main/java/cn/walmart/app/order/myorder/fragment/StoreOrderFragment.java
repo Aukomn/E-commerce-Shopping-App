@@ -52,7 +52,7 @@ public class StoreOrderFragment extends FlutterFragment {
                     lat = LocationAddressInfo.buildDefault().latLng;
                 }
                 String fullRoute = route +
-                        "&uid=" + uid +
+                        getConnectSymbol(route) + "uid=" + uid +
                         "&token=" + token +
                         "&latitude=" + lat.latitude +
                         "&longitude=" + lat.longitude;
@@ -64,4 +64,13 @@ public class StoreOrderFragment extends FlutterFragment {
             }
         });
     }
+
+    private String getConnectSymbol(String route) {
+        if (route.contains("?")) {
+            return "&";
+        }
+
+        return "?";
+    }
+
 }
