@@ -52,6 +52,7 @@ import cn.walmart.app.address.permission.ProxyApplyPermissions;
 import cn.walmart.app.address.viewmodel.AddressViewModel;
 import cn.walmart.app.address.widget.AddressTagUtil;
 import cn.walmart.app.address.widget.ShopAddressSearchBar;
+import cn.walmart.app.address.widget.TagSpan;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
@@ -684,14 +685,16 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             if (item.getIsDefault() == 1) {
                 String defaultText = "默认";
                 spannableStringBuilder.append(defaultText);
-                ImageSpan tagSpan = AddressTagUtil.getTagSpan(getContext(), R.layout.tag_default, defaultText);
+//                ImageSpan tagSpan = AddressTagUtil.getTagSpan(getContext(), R.layout.tag_default, defaultText);
+                TagSpan tagSpan = new TagSpan(getContext(), "#F16E0D", "#FFEFC6", 8);
                 spannableStringBuilder.setSpan(tagSpan, 0, defaultText.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
             if (!TextUtils.isEmpty(item.getAddressLabel())) {
                 int start = spannableStringBuilder.length();
                 spannableStringBuilder.append(item.getAddressLabel());
                 int end = start + item.getAddressLabel().length();
-                ImageSpan tagSpan = AddressTagUtil.getTagSpan(getContext(), R.layout.tag_address_label, item.getAddressLabel());
+//                ImageSpan tagSpan = AddressTagUtil.getTagSpan(getContext(), R.layout.tag_address_label, item.getAddressLabel());
+                TagSpan tagSpan = new TagSpan(getContext(), "#0787F3", "#CFE9FF", 7.5f);
                 spannableStringBuilder.setSpan(tagSpan, start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
             spannableStringBuilder.append(detail);
