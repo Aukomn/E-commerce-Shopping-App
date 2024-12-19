@@ -1101,7 +1101,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         if (canLoadMore) {
             mPageNum++;
         }else {
-
+            cmsHomeAdapter.setOnLoadMoreListener(() -> {
+            });
+            cmsHomeAdapter.loadMoreEnd();
         }
 
         if (recommendGoodsRV == null) {

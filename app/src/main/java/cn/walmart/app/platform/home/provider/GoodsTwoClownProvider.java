@@ -669,6 +669,10 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
         }
         if (canLoadMore) {
             mPageNum++;
+        }else {
+            cmsHomeAdapter.setOnLoadMoreListener(() -> {
+            });
+            cmsHomeAdapter.loadMoreEnd();
         }
 
         if (recommendGoodsRV == null) {
