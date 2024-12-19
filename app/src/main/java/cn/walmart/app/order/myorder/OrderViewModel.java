@@ -21,6 +21,8 @@ import io.reactivex.schedulers.Schedulers;
 @SuppressLint("CheckResult")
 public class OrderViewModel extends BaseViewModel {
     public MutableLiveData<List<OrderListEntity>> orderList = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> firstPageSuccess = new MutableLiveData<>();
+
     public void getOrderList(BaseFragment context, OrderReq data, boolean loading) {
         if (loading) {
             showLoading(context.requireContext());
@@ -38,8 +40,16 @@ public class OrderViewModel extends BaseViewModel {
                             orderList.setValue(result.getData());
 //                            onDataRefreshListener.upDataRefresh();
                         }
+                    }else {
+                        if(data.getCurrentPage()==1){
+                            firstPageSuccess.setValue(false);
+                        }
+
                     }
                 }, throwable -> {
+                    if(data.getCurrentPage()==1){
+                        firstPageSuccess.setValue(false);
+                    }
                     hideLoading();
 
                 });
