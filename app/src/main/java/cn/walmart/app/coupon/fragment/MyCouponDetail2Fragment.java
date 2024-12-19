@@ -331,7 +331,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
             }
         } else {
             tv_coupons_time.setText(DateUtil.formatData(item.getStartTime(), item.getEndTime()));
-
+            tv_coupons_time2.setText(DateUtil.formatData(item.getStartTime(), item.getEndTime()));
             iv_stat.setVisibility(View.GONE);
 
             tv_coupons_time.setTextColor(getResources().getColor(R.color.color_888E91));
