@@ -3,47 +3,34 @@ package cn.walmart.app.popup;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Paint;
-import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.SpannableString;
 import android.text.style.AbsoluteSizeSpan;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.DataSource;
-import com.bumptech.glide.load.engine.GlideException;
 import com.bumptech.glide.load.resource.bitmap.CircleCrop;
-import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.RequestOptions;
 import com.bumptech.glide.request.target.SimpleTarget;
-import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.makeramen.roundedimageview.RoundedImageView;
-import cn.walmart.app.R;
-import cn.walmart.app.base.Constant;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.group.bean.GroupGoodsListBean;
-import cn.walmart.app.group.bean.ShareRequestItem;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.StringUtil;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.group.bean.GroupGoodsListBean;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.bean.UserInfoBean;
+import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.utils.StringUtil;
 import razerdp.basepopup.BasePopupWindow;
 
 public class ShareDrawInvisiblePopup extends BasePopupWindow {
@@ -156,7 +143,7 @@ public class ShareDrawInvisiblePopup extends BasePopupWindow {
                     ViewGroup.LayoutParams layoutParams = playbillLy.getLayoutParams();
                     layoutParams.height = newHeight; // 设置新的高度
                     playbillLy.setLayoutParams(layoutParams); // 应用新的布局参数
-                    playbillLy.setBackgroundResource(R.mipmap.share_new_two_bg);
+//                    playbillLy.setBackgroundResource(R.mipmap.share_new_two_bg);
                 } else if (viewProducts.size() == 3) {
                     tv_goods_name.setMinLines(2);
                     tv_goods_name.setMaxLines(2);
@@ -173,7 +160,7 @@ public class ShareDrawInvisiblePopup extends BasePopupWindow {
                     ViewGroup.LayoutParams layoutParams = playbillLy.getLayoutParams();
                     layoutParams.height = newHeight; // 设置新的高度
                     playbillLy.setLayoutParams(layoutParams); // 应用新的布局参数
-                    playbillLy.setBackgroundResource(R.mipmap.share_new_three_bg);
+//                    playbillLy.setBackgroundResource(R.mipmap.share_new_three_bg);
                 }
 
                 List<String> imageUrls = new ArrayList();

@@ -25,7 +25,7 @@ public class YJGEmptyView extends RelativeLayout {
 
 
 
-    public static final EmptyType TYPE_ADDRESS_MANAGER = new EmptyType(R.mipmap.img_empty_no_address, "您还没有收货地址哦！");
+    public static final EmptyType TYPE_ADDRESS_MANAGER = new EmptyType(R.mipmap.loading_logo, "您还没有收货地址哦！");
 
 //    public static final EmptyType TYPE_WITH_DRAWAL_DETAIL = new EmptyType(R.mipmap.img_empty_no_group_sale, "您还没有提现");
 

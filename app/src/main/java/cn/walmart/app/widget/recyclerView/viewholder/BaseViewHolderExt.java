@@ -10,21 +10,22 @@ import android.widget.Checkable;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.ColorRes;
+import androidx.annotation.DrawableRes;
+import androidx.annotation.IdRes;
+import androidx.annotation.IntDef;
+
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.request.RequestOptions;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.willy.ratingbar.ScaleRatingBar;
-import cn.walmart.app.R;
-import cn.walmart.app.utils.PriceUtils;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-import androidx.annotation.ColorRes;
-import androidx.annotation.DrawableRes;
-import androidx.annotation.IdRes;
-import androidx.annotation.IntDef;
+import cn.walmart.app.R;
+import cn.walmart.app.utils.PriceUtils;
 
 /**
  * 扩展 API 有限调用
@@ -146,7 +147,7 @@ public class BaseViewHolderExt extends BaseViewHolder {
 
     public BaseViewHolderExt loadGoodsImageWithDefault(@IdRes int viewId, Context context, String url) {
         ImageView imageView = getView(viewId);
-        Glide.with(context).load(url).fitCenter().placeholder(R.mipmap.iv_goods_default_image).into(imageView);
+        Glide.with(context).load(url).fitCenter().placeholder(R.drawable.ic_goods_detail_default_svg).into(imageView);
         return this;
     }
 

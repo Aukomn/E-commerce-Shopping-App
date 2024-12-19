@@ -50,7 +50,6 @@
                 android:layout_marginLeft="12dp"
                 android:layout_marginTop="@dimen/dp_12"
                 android:layout_marginRight="12dp"
-                android:background="@mipmap/meng_bao_top_bg"
                 android:scaleType="fitXY">
 
                 <LinearLayout
@@ -143,7 +142,6 @@
                 android:layout_marginLeft="6dp"
                 android:layout_marginTop="-68dp"
                 android:layout_marginRight="6dp"
-                android:background="@mipmap/meng_bao_middle_bg"
                 android:visibility="visible"/>
 
             <include layout="@layout/meng_bao_vip_botton_fragment" />

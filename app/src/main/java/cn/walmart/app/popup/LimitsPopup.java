@@ -4,7 +4,6 @@ import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
@@ -77,9 +76,9 @@ public class LimitsPopup extends PopupWindow {
         confirm.setOnClickListener(onClickListener);
         iv_top = view.findViewById(R.id.iv_top);
         if(flag == 2){
-            iv_top.setImageResource(R.mipmap.limits_2_bg);
+//            iv_top.setImageResource(R.mipmap.limits_2_bg);
         } else if (flag == 3){
-            iv_top.setImageResource(R.mipmap.limits_3_bg);
+//            iv_top.setImageResource(R.mipmap.limits_3_bg);
         }
         if(flag != 1){
             cancel.setText("拒绝");

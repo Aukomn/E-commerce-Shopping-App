@@ -1,11 +1,7 @@
 package cn.walmart.app.pay.fragment;
 
 import android.annotation.SuppressLint;
-import android.content.ComponentName;
-import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.net.Uri;
@@ -41,8 +37,6 @@ import com.gnete.upbc.cashier.GnetePayChannel;
 import com.gnete.upbc.cashier.GnetePayConfig;
 import com.gnete.upbc.cashier.GnetePayPlugin;
 import com.gnete.upbc.cashier.GnetePayRequest;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.gyf.immersionbar.ImmersionBar;
 import com.helipay.sdk.minipay.api.MNApi;
 import com.helipay.sdk.minipay.api.MNApiFailModel;
@@ -58,7 +52,19 @@ import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.MainActivity;
+
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
+import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
@@ -70,7 +76,6 @@ import cn.walmart.app.depositcard.bean.DepositCardItemBean;
 import cn.walmart.app.depositcard.dialog.DepositCardSelectPopup;
 import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.event.PayEvent;
-import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.order.myorder.fragment.OrderFragment;
@@ -88,7 +93,6 @@ import cn.walmart.app.pay.model.LiansPaymentInfo;
 import cn.walmart.app.pay.model.PayGatewayInfo;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.cart.bean.CartAdSourceBean;
-import cn.walmart.app.platform.cart.bean.CartAdSourceItemBean;
 import cn.walmart.app.platform.cart.bean.PlusVipBean;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.platform.usercenter.fragment.OpenSuperVipFragment;
@@ -99,9 +103,7 @@ import cn.walmart.app.popup.RechargePopup;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.H5WebPaymentFragment;
 import cn.walmart.app.utils.JsonHelper;
-import cn.walmart.app.utils.MD5Utils;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
@@ -110,25 +112,9 @@ import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
-
-import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-import org.greenrobot.eventbus.ThreadMode;
-
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
-import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 /**
@@ -1487,7 +1473,6 @@ public class PaymentFragment extends BaseFragment {
 
         vipChannelVO = new LiansPaymentChannelVO();
         vipChannelVO.setApp_pay_type(LiansPaymentChannelVO.TYPE_VIP);
-        vipChannelVO.setIconRes(R.mipmap.vip_pay);
         vipChannelVO.setApp_display_name("九龙金卡");
 
         List paymentChannelInnerItems = new ArrayList<LiansPaymentChannelVO>();

@@ -52,6 +52,11 @@ public class TagSpan extends ReplacementSpan {
 
     @Override
     public void draw(Canvas canvas, CharSequence text, int start, int end, float x, int top, int y, int bottom, Paint paint) {
+
+//        Paint.FontMetricsInt originFontMetrics = new Paint.FontMetricsInt();
+//        paint.getFontMetricsInt(originFontMetrics);
+//        int originTextHeight = originFontMetrics.bottom - originFontMetrics.top;
+
         CharSequence str = text.subSequence(start, end);
         float textWidth = textPaint.measureText(str.toString());
         Paint.FontMetricsInt fontMetrics = new Paint.FontMetricsInt();
@@ -59,6 +64,8 @@ public class TagSpan extends ReplacementSpan {
         int textHeight = fontMetrics.bottom - fontMetrics.top;
         // Calculate the bounds for the background rectangle
         float textY = textHeight + fontMetrics.descent - paddingTopBottom;
+//        float textY = textHeight + fontMetrics.descent - paddingTopBottom + (originTextHeight - textHeight) / 2 + (originFontMetrics.ascent - fontMetrics.ascent) / 2;
+//        float textY = y - originTextHeight / 2 + textHeight / 2 + paddingTopBottom;
         float bgLeft = x;
         float bgTop = textY + fontMetrics.top - paddingTopBottom;
         float bgRight = Math.max(x + textWidth + paddingLeftRight * 2, minBgWidth);
@@ -76,11 +83,14 @@ public class TagSpan extends ReplacementSpan {
 //        Log.i("TagSpan", "text:" + text);
 //        Log.i("TagSpan", "x:" + x + ",y:" + y + ",start:" + start + ",end:" + end + ",top:" + top + ",bottom:" + bottom);
 //        Log.i("TagSpan", "textWidth:" + textWidth + ",textHeight:" + textHeight);
+//        Log.i("TagSpan", "originTextHeight:" + originTextHeight);
 //        Log.i("TagSpan", "paddingLeftRight:" + paddingLeftRight + ",paddingTopBottom:" + paddingTopBottom);
 
         canvas.drawText(str.toString(), textX, textY, textPaint);
 //        Log.i("TagSpan", "fontMetrics:top:" + fontMetrics.top + ",bottom:" + fontMetrics.bottom
 //                + ",leading:" + fontMetrics.leading + ",ascent:" + fontMetrics.ascent + ",descent:" + fontMetrics.descent);
+//        Log.i("TagSpan", "originFontMetrics:top:" + originFontMetrics.top + ",bottom:" + originFontMetrics.bottom
+//                + ",leading:" + originFontMetrics.leading + ",ascent:" + originFontMetrics.ascent + ",descent:" + originFontMetrics.descent);
 //        Log.i("TagSpan", "text:x1:" + textX + ",y1:" + textY);
 //        Log.i("TagSpan", "bgT:top:" + (textY + fontMetrics.ascent + fontMetrics.leading - paddingTopBottom));
 //        Log.i("TagSpan", "-----------------------------------------");

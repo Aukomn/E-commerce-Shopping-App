@@ -50,7 +50,6 @@
                 android:layout_marginLeft="24dp"
                 android:layout_marginTop="@dimen/dp_12"
                 android:layout_marginRight="24dp"
-                android:background="@mipmap/vip_bg"
                 android:visibility="gone"
                 tools:visibility="visible" />
 
@@ -61,7 +60,6 @@
                 android:layout_marginLeft="24dp"
                 android:layout_marginTop="@dimen/dp_12"
                 android:layout_marginRight="24dp"
-                android:background="@mipmap/vip_bg_recharged"
                 android:visibility="gone">
 
                 <RelativeLayout
@@ -141,7 +139,6 @@
                 android:layout_marginLeft="@dimen/dp_24"
                 android:layout_marginRight="@dimen/dp_24"
                 android:layout_marginBottom="92dp"
-                android:background="@mipmap/vip_interests_bg"
                 android:orientation="vertical">
 
                 <androidx.recyclerview.widget.RecyclerView
@@ -154,8 +151,7 @@
                     android:background="@color/transparent"
                     android:overScrollMode="never"
                     android:scrollbars="none"
-                    tools:itemCount="3"
-                    tools:listitem="@layout/vip_interests_list_item"/>
+                    tools:itemCount="3"/>
 
                 <TextView
                     android:id="@+id/tv_use_list"
@@ -188,7 +184,6 @@
             android:layout_marginTop="7dp"
             android:layout_marginRight="24dp"
             android:layout_marginBottom="@dimen/dp_25"
-            android:background="@mipmap/vip_upgrade_bg"
             android:gravity="center"
             android:textColor="#FFFFFF"
             android:textSize="15sp"

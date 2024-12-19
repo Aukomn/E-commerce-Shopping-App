@@ -1,7 +1,5 @@
 package cn.walmart.app.order.platform.fragment;
 
-import static cn.walmart.app.utils.AppCommonValueUtils.setTextPriceNoUnit;
-
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ClipData;
@@ -32,12 +30,10 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 
 import com.amap.api.maps2d.AMap;
 import com.amap.api.maps2d.CameraUpdateFactory;
@@ -3812,9 +3808,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     public Bitmap Rfile2Bitmap() {
         //修改R.drawable.pic为你自己的文件即可
         if (operateType == 0) {
-            return BitmapFactory.decodeResource(getResources(), R.mipmap.order_detail_customer_home);//此处实现文件类型的转换
+            return BitmapFactory.decodeResource(getResources(), R.mipmap.loading_logo);//此处实现文件类型的转换
         } else {
-            return BitmapFactory.decodeResource(getResources(), R.mipmap.order_detail_customer_service);//此处实现文件类型的转换
+            return BitmapFactory.decodeResource(getResources(), R.mipmap.loading_more_icon);//此处实现文件类型的转换
         }
     }
 

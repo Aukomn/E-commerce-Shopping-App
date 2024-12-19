@@ -42,7 +42,6 @@
                     android:layout_width="110dp"
                     android:layout_height="110dp"
                     android:scaleType="fitXY"
-                    android:src="@mipmap/iv_goods_default_image"
                     tool:background="@color/blue" />
 
 
@@ -115,7 +114,6 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:background="@mipmap/bg_miaosha_left"
                 android:gravity="center"
                 android:text="限时秒杀"
                 android:textColor="@color/white"
@@ -186,7 +184,6 @@
             android:layout_height="wrap_content"
             android:layout_alignLeft="@id/iv_recommend_goods_fragment"
             android:layout_alignTop="@+id/iv_recommend_goods_fragment"
-            android:src="@mipmap/ic_type_logo"
             android:visibility="gone" />
 
         <LinearLayout

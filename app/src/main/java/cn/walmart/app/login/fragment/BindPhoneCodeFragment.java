@@ -18,18 +18,7 @@ import androidx.annotation.RequiresApi;
 
 import com.geetest.onelogin.OneLoginHelper;
 import com.gyf.immersionbar.ImmersionBar;
-import cn.walmart.app.utils.VerificationCodeView;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.App;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.event.UserEvent;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.bean.LoginResult;
-import cn.walmart.app.utils.CacheUtil;
-//import cn.walmart.app.utils.PushUtils;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -37,10 +26,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 import butterknife.BindView;
-import io.reactivex.Observable;
+import cn.walmart.app.R;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.event.UserEvent;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.VerificationCodeView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import retrofit2.http.Field;
 import timber.log.Timber;
 
 /**
@@ -77,7 +70,7 @@ public class BindPhoneCodeFragment extends LoginBaseFragment implements View.OnC
 
     @Override
     protected int getLayoutId() {
-        return R.layout.bind_phone_code;
+        return R.layout.activity_login;
     }
 
     @Override

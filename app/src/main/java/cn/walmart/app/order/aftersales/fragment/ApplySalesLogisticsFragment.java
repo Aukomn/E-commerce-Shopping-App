@@ -4,7 +4,6 @@ package cn.walmart.app.order.aftersales.fragment;
 import android.Manifest;
 import android.content.ClipData;
 import android.content.Context;
-import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.text.SpannableStringBuilder;
@@ -21,17 +20,17 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.amap.api.maps2d.AMap;
 import com.amap.api.maps2d.AMapException;
 import com.amap.api.maps2d.CameraUpdateFactory;
 import com.amap.api.maps2d.MapView;
-import com.amap.api.maps2d.model.BitmapDescriptorFactory;
 import com.amap.api.maps2d.model.LatLng;
 import com.amap.api.maps2d.model.LatLngBounds;
 import com.amap.api.maps2d.model.Marker;
-import com.amap.api.maps2d.model.MarkerOptions;
 import com.amap.api.maps2d.model.PolylineOptions;
 import com.amap.api.services.route.BusRouteResult;
 import com.amap.api.services.route.DriveRouteResult;
@@ -40,7 +39,6 @@ import com.amap.api.services.route.RouteSearch;
 import com.amap.api.services.route.WalkRouteResult;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.google.gson.Gson;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.single.BasePermissionListener;
@@ -48,15 +46,18 @@ import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
-import org.greenrobot.eventbus.EventBus;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
 
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.baseadapter.BaseViewHolder;
-import cn.walmart.app.event.OrderButtonEvent;
-import cn.walmart.app.order.aftersales.bean.LogisticInfoBean;
 import cn.walmart.app.order.map.DeliveryPSListtBean;
 import cn.walmart.app.order.map.DeliverySelectBean;
 import cn.walmart.app.order.map.DeliverySelectListtBean;
@@ -69,22 +70,11 @@ import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
 import okhttp3.ResponseBody;
-
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 
 /**
  * 配送详情
@@ -617,13 +607,13 @@ public class ApplySalesLogisticsFragment extends BaseFragment implements RouteSe
             iv_qs_delivery.setVisibility(View.VISIBLE);
             if (!StringUtil.isEmpty(qsPhone)) {
                 if (bean.getStatusCode() == 3020 || bean.getStatusCode() == 3010) {
-                    Glide.with(getContext()).load(R.mipmap.qs_picking_up).into(iv_qs_delivery);
+//                    Glide.with(getContext()).load(R.mipmap.qs_picking_up).into(iv_qs_delivery);
                 }
                 if (bean.getStatusCode() == 3030) {
-                    Glide.with(getContext()).load(R.mipmap.qs_in_delivery).into(iv_qs_delivery);
+//                    Glide.with(getContext()).load(R.mipmap.qs_in_delivery).into(iv_qs_delivery);
                 }
             } else {
-                Glide.with(getContext()).load(R.mipmap.qs_in_delivery).into(iv_qs_delivery);
+//                Glide.with(getContext()).load(R.mipmap.qs_in_delivery).into(iv_qs_delivery);
             }
             if (bean.getStatusCode() > 3030 || bean.getStatusCode() < 3010) {
                 iv_qs_delivery.setVisibility(View.GONE);
@@ -633,51 +623,51 @@ public class ApplySalesLogisticsFragment extends BaseFragment implements RouteSe
 
         //商家
         if (!TextUtils.isEmpty(bean.getStoreLat())) {
-            Marker marker = aMap.addMarker(new MarkerOptions()
-                    .position(new LatLng(Double.parseDouble(bean.getStoreLat()), Double.parseDouble(bean.getStoreLng())))
-                    .icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
-                            .decodeResource(getResources(), R.mipmap.icon_shop_hourse)))
-                    .draggable(true));
+//            Marker marker = aMap.addMarker(new MarkerOptions()
+//                    .position(new LatLng(Double.parseDouble(bean.getStoreLat()), Double.parseDouble(bean.getStoreLng())))
+//                    .icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
+//                            .decodeResource(getResources(), R.mipmap.icon_shop_hourse)))
+//                    .draggable(true));
 
-            if (bean.getStatusCode() <= 3000 && platformDelivery) {
-                marker.setTitle("商家已接单");
-                marker.showInfoWindow();
-            }
+//            if (bean.getStatusCode() <= 3000 && platformDelivery) {
+//                marker.setTitle("商家已接单");
+//                marker.showInfoWindow();
+//            }
         }
 
         //我的
         if (!TextUtils.isEmpty(bean.getCustomerLat())) {
-            Marker marker1 = aMap.addMarker(new MarkerOptions()
-                    .position(new LatLng(Double.parseDouble(bean.getCustomerLat()), Double.parseDouble(bean.getCustomerLng())))
-                    .icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
-                            .decodeResource(getResources(), R.mipmap.icon_my_home)))
-                    .draggable(true));
+//            Marker marker1 = aMap.addMarker(new MarkerOptions()
+//                    .position(new LatLng(Double.parseDouble(bean.getCustomerLat()), Double.parseDouble(bean.getCustomerLng())))
+//                    .icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
+//                            .decodeResource(getResources(), R.mipmap.icon_my_home)))
+//                    .draggable(true));
 
-            if (bean.getStatusCode() == 3040 && platformDelivery) {
-                if (bean.getStatusMsg() != null && !bean.getStatusMsg().isEmpty()) {
-                    marker1.setTitle(bean.getStatusMsg());
-                    marker1.showInfoWindow();
-                }
-            }
+//            if (bean.getStatusCode() == 3040 && platformDelivery) {
+//                if (bean.getStatusMsg() != null && !bean.getStatusMsg().isEmpty()) {
+//                    marker1.setTitle(bean.getStatusMsg());
+//                    marker1.showInfoWindow();
+//                }
+//            }
 
         }
 
         //骑手
         if (!TextUtils.isEmpty(bean.getTransporterLat())) {
-            Marker marker2 = aMap.addMarker(new MarkerOptions()
-                    .position(new LatLng(Double.parseDouble(bean.getTransporterLat()), Double.parseDouble(bean.getTransporterLng())))
-                    .icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
-                            .decodeResource(getResources(), R.mipmap.icon_qishou)))
-                    .draggable(true));
+//            Marker marker2 = aMap.addMarker(new MarkerOptions()
+//                    .position(new LatLng(Double.parseDouble(bean.getTransporterLat()), Double.parseDouble(bean.getTransporterLng())))
+//                    .icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
+//                            .decodeResource(getResources(), R.mipmap.icon_qishou)))
+//                    .draggable(true));
             if (bean.getStatusCode() > 3000 && bean.getStatusCode() < 3030) {
-                marker2.setIcon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
-                        .decodeResource(getResources(), R.mipmap.icon_qishou_nobag)));
+//                marker2.setIcon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
+//                        .decodeResource(getResources(), R.mipmap.icon_qishou_nobag)));
             }
             if (bean.getStatusCode() > 3000 && bean.getStatusCode() < 3040 && platformDelivery) {
-                if (bean.getStatusMsg() != null && !bean.getStatusMsg().isEmpty()) {
-                    marker2.setTitle(bean.getStatusMsg());
-                    marker2.showInfoWindow();
-                }
+//                if (bean.getStatusMsg() != null && !bean.getStatusMsg().isEmpty()) {
+//                    marker2.setTitle(bean.getStatusMsg());
+//                    marker2.showInfoWindow();
+//                }
             }
         }
         if (!TextUtils.isEmpty(bean.getStoreLat()) && !TextUtils.isEmpty(bean.getCustomerLat())) {

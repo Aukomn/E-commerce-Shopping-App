@@ -3,8 +3,7 @@
     android:id="@+id/ll_all"
     android:layout_width="248dp"
     android:layout_height="363dp"
-    android:layout_gravity="center"
-    android:background="@mipmap/lucky_prize_bg">
+    android:layout_gravity="center">
 
     <TextView
         android:id="@+id/tv_name"
