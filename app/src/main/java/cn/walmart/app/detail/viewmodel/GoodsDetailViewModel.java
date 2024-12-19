@@ -327,6 +327,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 })
                 .flatMap(it -> {
                     if (it.isSuccess()) {
+                        it.getData().removeIf(data -> data.getCount() <= 0);
                         return Observable.just(it);
                     }
                     return Observable.error(new RuntimeException(it.getMessage()));
