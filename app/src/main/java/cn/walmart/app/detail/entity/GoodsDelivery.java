@@ -11,6 +11,8 @@ public class GoodsDelivery {
     private String deliveryStartTime;
     private Long storeId;
 
+    private String cutOffTime;
+
     public void setDeliveryEndTime(String deliveryEndTime) {
         this.deliveryEndTime = deliveryEndTime;
     }
@@ -59,5 +61,13 @@ public class GoodsDelivery {
 
     public Long getStoreId() {
         return storeId;
+    }
+
+    public String getCutOffTime() {
+        return cutOffTime;
+    }
+
+    public void setCutOffTime(String cutOffTime) {
+        this.cutOffTime = cutOffTime;
     }
 }

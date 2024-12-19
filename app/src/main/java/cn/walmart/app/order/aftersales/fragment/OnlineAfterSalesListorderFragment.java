@@ -5,10 +5,12 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
+import android.widget.RelativeLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -21,6 +23,8 @@ import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 import com.shuyu.gsyvideoplayer.utils.NetworkUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.greenrobot.eventbus.EventBus;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -42,6 +46,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.FragmentOnlineAftersaleslistorderBinding;
 import cn.walmart.app.databinding.FragmentStoreAftersaleslistorderBinding;
+import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.order.aftersales.bean.AfterOrderBean;
 import cn.walmart.app.order.aftersales.bean.MyorderdetailreturncancelBean;
 import cn.walmart.app.order.aftersales.bean.MyreverseordercenterBean;
@@ -52,8 +57,10 @@ import cn.walmart.app.order.aftersales.dialog.SelectTimeResultDialog;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.order.o2ohome.adapter.OnLineAfterSalesListorderAdapter;
 import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
+import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.BigDecimalUtils;
+import cn.walmart.app.widget.YJGEmptyView;
 import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -75,7 +82,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
     SelectTimeDialog   selectTimeDialog;
     Map<String, Object> options;
     String selectTimeResult = "";
-
+    RelativeLayout networkErrorLayout;
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
@@ -84,9 +91,27 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
         binding.recyclerview.setLayoutManager(new LinearLayoutManager(getContext()));
         afterSalesListorderAdapter=new OnLineAfterSalesListorderAdapter();
         dataDTOList=new ArrayList<>();
+        YJGEmptyView yjgEmptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_ORDER_GO);
+        afterSalesListorderAdapter.setEmptyView(yjgEmptyView);
+        yjgEmptyView.setEmptyActionText("去逛逛");
+        yjgEmptyView.setEmptyActionBg(Color.parseColor("#FFFFFF"));
+        yjgEmptyView.setEmptyActionStroke(Color.parseColor("#ffc9cdcf"));
+        yjgEmptyView.setEmptyActionTextColor(Color.parseColor("#111314"));
+        yjgEmptyView.setEmptyActionBgSe(Color.parseColor("#FFFFFF"));
+        yjgEmptyView.setEmptyActionStrokeSe(Color.parseColor("#ffc9cdcf"));
+        yjgEmptyView.setEmptyActionTextColorSe(Color.parseColor("#111314"));
+        yjgEmptyView.setEmptyActionListener(views -> {
+            EventBus.getDefault().post(new TabBarEvent()
+                    .setPageType(TabBarEvent.PAGE_HOME)
+                    .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                    .setIndex(MainFragment.TAB_INDEX_HOME));
+            ((SupportFragment) getParentFragment()).popTo(MainFragment.class, false);
 
+
+        });
+        networkErrorLayout=view.findViewById(R.id.networkErrorLayout);
         binding.recyclerview.setAdapter(afterSalesListorderAdapter);
-        binding.tvNodata.setOnClickListener(new View.OnClickListener() {
+        view.findViewById(R.id.retry).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 page=1;
@@ -411,13 +436,8 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                                 }else {
                                     binding.smartrefreshlayout.setEnableLoadMore(true);
                                 }
-                                if(dataDTOList.size()>0){
-                                    binding.smartrefreshlayout.setVisibility(View.VISIBLE);
-                                    binding.tvNodata.setVisibility(View.GONE);
-                                }else {
-                                    binding.smartrefreshlayout.setVisibility(View.GONE);
-                                    binding.tvNodata.setVisibility(View.VISIBLE);
-                                }
+                                networkErrorLayout.setVisibility(View.GONE);
+
                             }
                             afterSalesListorderAdapter.setNewData(dataDTOList);
 
@@ -430,8 +450,8 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     @Override
                     public void onError(Throwable e) {
                         Log.v("--->myreverseorde",e.getMessage());
-                        binding.smartrefreshlayout.setVisibility(View.GONE);
-                        binding.tvNodata.setVisibility(View.VISIBLE);
+                        networkErrorLayout.setVisibility(View.VISIBLE);
+//                        binding.tvNodata.setVisibility(View.VISIBLE);
                         hideLoading();
                     }
 

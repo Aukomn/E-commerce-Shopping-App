@@ -20,6 +20,7 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.PopupWindow;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -153,7 +154,11 @@ public class OrderListFragment extends BaseFragment {
 
     @BindView(R.id.rv_order_list)
     RecyclerView mOrderListRV;
+    @BindView(R.id.networkErrorLayout)
+    RelativeLayout networkErrorLayout;
 
+    @BindView(R.id.retry)
+    TextView retry;
     private String payOrder;
 
     private OrderAdapter mAdapter = new OrderAdapter();
@@ -225,6 +230,14 @@ public class OrderListFragment extends BaseFragment {
         mAdapter.setOnLoadMoreListener(() -> {
             params.nextPage();
             getOrderList(false);
+        });
+        retry.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Log.d("===重新加载==","===");
+                params.nextPage();
+                getOrderList(false);
+            }
         });
         mRefreshLy.setEnableLoadMore(true);
         mRefreshLy.setOnLoadMoreListener(new OnLoadMoreListener() {
@@ -348,6 +361,8 @@ public class OrderListFragment extends BaseFragment {
                 mRefreshLy.finishRefresh();
                 mRefreshLy.finishLoadMore();
             }
+            networkErrorLayout.setVisibility(View.GONE);
+            mOrderListRV.setVisibility(View.VISIBLE);
             if (params.getCurrentPage() == 1) {
                 mAdapter.setNewData(data);
                 return;
@@ -356,6 +371,14 @@ public class OrderListFragment extends BaseFragment {
             }
             if(data.size()==0){
                 mAdapter.loadMoreEnd();
+            }
+        });
+        viewModel.firstPageSuccess.observe(getViewLifecycleOwner(), success -> {
+            if (success) {
+                networkErrorLayout.setVisibility(View.GONE);
+                mOrderListRV.setVisibility(View.VISIBLE);
+            } else {
+                networkErrorLayout.setVisibility(View.VISIBLE);
             }
         });
 
