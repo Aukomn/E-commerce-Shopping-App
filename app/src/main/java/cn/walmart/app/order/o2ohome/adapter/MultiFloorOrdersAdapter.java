@@ -277,7 +277,10 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             rlOnceShopInfo.setVisibility(View.VISIBLE);
             WalmartCheckoutBean.MpList productBean = productList.get(0);
 
-            Glide.with(fragment.getContext()).load(productBean.getPicUrl()).fitCenter().into(ivGoodsCover);
+            Glide.with(fragment.getContext()).load(productBean.getPicUrl())
+                    .placeholder(R.mipmap.ic_defualt_picture)
+                    .error(R.mipmap.ic_defualt_picture)
+                    .fitCenter().into(ivGoodsCover);
             tvGoodsName.setText(productBean.getMpName());
 
             //商品价格
@@ -378,7 +381,10 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean.MpList item) {
             RoundedImageView iv_multi_cover_1 = helper.getView(R.id.iv_multi_cover_1);
-            Glide.with(fragment.getContext()).load(item.getPicUrl()).fitCenter().into(iv_multi_cover_1);
+            Glide.with(fragment.getContext()).load(item.getPicUrl())
+                    .placeholder(R.mipmap.ic_defualt_picture)
+                    .error(R.mipmap.ic_defualt_picture)
+                    .fitCenter().into(iv_multi_cover_1);
         }
 
     }

@@ -699,7 +699,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                 break;
             case R.id.tv_shenqingshou://申请售后
-                start(ApplySaleListsFragment.newInstance(orderId));
+                startWithPop(ApplySaleListsFragment.newInstance(orderId));
 
                 break;
             case R.id.tv_shanchudingdan://删除订单
@@ -1383,7 +1383,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     }
 
     @Override
-    protected int getLayoutId() {
+    protected int getLayoutId() {//详情layout
         return R.layout.platform_order_detail_fragment;
     }
 
@@ -2180,15 +2180,19 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //            marker.setTitle("商家已接单");
 //            marker.showInfoWindow();
 //        }
-
-        if(result.operations.canShowInvoice.display) {//查看发票
-            tv_invoice.setText("已开发票");
-            ly_invoice.setVisibility(View.VISIBLE);
-
+        if(!TextUtils.isEmpty(result.getPaymentChannel())&&result.getPaymentChannel().equals("201")){
+            ly_invoice.setVisibility(View.GONE);
         }else {
-            tv_invoice.setText("未开发票");
-            ly_invoice.setVisibility(View.VISIBLE);
+            if(result.operations.canShowInvoice.display) {//查看发票
+                tv_invoice.setText("已开发票");
+                ly_invoice.setVisibility(View.VISIBLE);
+
+            }else {
+                tv_invoice.setText("未开发票");
+                ly_invoice.setVisibility(View.VISIBLE);
+            }
         }
+
 
 
         if(result.getOrderStatus()==1999){

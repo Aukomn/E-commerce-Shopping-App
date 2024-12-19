@@ -29,8 +29,9 @@
             android:layout_centerHorizontal="true"
             android:layout_marginTop="10dp"
             android:text="优惠券详情"
-            android:textColor="#333333"
-            android:textSize="17dp" />
+            android:textColor="@color/color_111314"
+            android:textSize="@dimen/sp_18"
+            android:textStyle="bold" />
 
     </RelativeLayout>
 
@@ -189,8 +190,8 @@
                             android:layout_marginRight="@dimen/dp_12"
                             android:background="@drawable/shape_border_red_co_34"
                             android:gravity="center"
-                            android:visibility="gone"
                             android:textColor="@color/color_ed220b"
+                            android:visibility="gone"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
@@ -371,8 +372,8 @@
                             android:layout_marginRight="@dimen/dp_12"
                             android:background="@drawable/shape_border_red_co_34"
                             android:gravity="center"
-                            android:visibility="gone"
                             android:textColor="@color/color_ed220b"
+                            android:visibility="gone"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"

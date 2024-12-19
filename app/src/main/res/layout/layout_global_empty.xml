@@ -55,7 +55,7 @@
         android:visibility="gone"
         app:normalBackgroundColor="@color/white"
         app:normalStrokeColor="@color/color_c9cdcf"
-        app:normalStrokeWidth="@dimen/dp_1"
+        app:normalStrokeWidth="0.5dp"
         app:normalTextColor="@color/color_111314"
         app:radius="999dp"
         android:text="切换地址"

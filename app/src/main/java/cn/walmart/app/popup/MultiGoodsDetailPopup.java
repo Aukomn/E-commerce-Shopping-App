@@ -93,7 +93,10 @@ public class MultiGoodsDetailPopup extends BasePopupWindow {
         @Override
         protected void convert(@NonNull BaseViewHolderExt holder, WalmartCheckoutBean.MpList productBean) {
             ImageView imageView = holder.getView(R.id.iv_goods_cover);
-            Glide.with(mContext).load(productBean.getPicUrl()).fitCenter().into(imageView);
+            Glide.with(mContext).load(productBean.getPicUrl())
+                    .placeholder(R.mipmap.ic_defualt_picture)
+                    .error(R.mipmap.ic_defualt_picture)
+                    .fitCenter().into(imageView);
             holder.setVisible(R.id.rl_once_shop_info, true);
             holder.setText(R.id.tv_goods_name, productBean.getMpName());
             StringBuilder builderTag = new StringBuilder();

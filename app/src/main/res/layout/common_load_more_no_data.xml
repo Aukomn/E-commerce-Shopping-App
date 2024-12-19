@@ -19,10 +19,9 @@
     <View
         android:layout_width="55dp"
         android:layout_height="4dp"
-        android:layout_centerVertical="true"
+        android:layout_centerInParent="true"
         android:layout_marginRight="5dp"
         android:layout_toLeftOf="@id/text"
-        android:layout_centerInParent="true"
         android:background="@mipmap/icon_left_xian" />
 
     <View
