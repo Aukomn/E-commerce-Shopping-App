@@ -6,8 +6,8 @@ import android.text.style.RelativeSizeSpan;
 
 public class PriceTextUtil {
     public static SpannableString changTVsize(String value) {
-        if (value.equals("0.00")) {
-            value = "0";
+        if (value.equals("0")) {
+            value = "0.00";
         }
         SpannableString spannableString = new SpannableString(value);
 
