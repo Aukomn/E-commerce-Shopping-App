@@ -41,6 +41,7 @@
         app:layout_constraintTop_toTopOf="@+id/iv_food"
         app:layout_constraintRight_toRightOf="parent"
         android:id="@+id/tv_price"
+        android:textSize="@dimen/dp_16"
         android:layout_marginRight="16dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"/>
@@ -49,6 +50,7 @@
         app:layout_constraintRight_toRightOf="parent"
         android:id="@+id/tv_number"
         android:layout_marginEnd="16dp"
+        android:textSize="13dp"
         android:layout_marginTop="4dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"/>

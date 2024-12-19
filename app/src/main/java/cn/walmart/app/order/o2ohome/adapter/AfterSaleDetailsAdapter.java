@@ -1,5 +1,6 @@
 package cn.walmart.app.order.o2ohome.adapter;
 
+import android.text.SpannableString;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
@@ -20,6 +21,8 @@ import cn.walmart.app.order.aftersales.bean.OrderdetailreturnBean;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.StringUtil;
 
 public class AfterSaleDetailsAdapter extends BaseQuickAdapter<OrderdetailreturnBean.DataDTO.ReturnProductDTO, BaseViewHolder> {
 
@@ -35,7 +38,9 @@ public class AfterSaleDetailsAdapter extends BaseQuickAdapter<OrderdetailreturnB
              TextView tv_food_introduce= baseViewHolder.getView(R.id.tv_food_introduce);
              tv_food_introduce.setText(itemsDTO.getName());
              TextView tv_price= baseViewHolder.getView(R.id.tv_price);
-             tv_price.setText(itemsDTO.getProductPriceSale()+"");
+             SpannableString span3 = StringUtil.changTVsize("" + PriceUtils.formatPrice(itemsDTO.getProductPriceSale()), 0.7f);//包装费不显示负号
+
+             tv_price.setText(span3);
              TextView tv_number= baseViewHolder.getView(R.id.tv_number);
              tv_number.setText("×"+itemsDTO.getNum());
              TextView tv_proportion= baseViewHolder.getView(R.id.tv_proportion);

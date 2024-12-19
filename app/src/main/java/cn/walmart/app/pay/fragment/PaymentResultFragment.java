@@ -296,7 +296,7 @@ public class PaymentResultFragment extends BaseFragment {
         ImmersionBar.with(this)
                 .titleBarMarginTop(R.id.ly_title_bar)
                 .autoDarkModeEnable(true)
-                .statusBarColor(R.color.transparentColor)
+                .statusBarColor(R.color.transparent)
                 .init();
     }
 

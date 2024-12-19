@@ -19,4 +19,10 @@ public class MoneyTextUtils {
         String a = format.format(new BigDecimal(f));
         return a;
     }
+
+    public static String to00(double value) {
+        NumberFormat nf = new DecimalFormat("0.00");
+        String str = nf.format(value);
+        return str;
+    }
 }
