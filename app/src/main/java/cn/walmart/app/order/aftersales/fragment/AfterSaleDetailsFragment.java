@@ -628,6 +628,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
             String endtimeD=endtime.split(":")[0]+":"+endtime.split(":")[1];
             if(localDate.toString().equals(StartTime.split(" ")[0])){
                 String timeContent="今天"+startimeD+"-"+endtimeD;
+                Log.d("===getExtField1==","=="+orderdetailreturnBeandto.getExtField1());
                 if(isWuliu){
                     if(orderdetailreturnBeandto.getExtField1().equals("1")||orderdetailreturnBeandto.getExtField1().equals("2")){
                         timeContent=timeContent+"<font color='#0787F3'>"+" 查看物流" + "</font>";

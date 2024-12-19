@@ -262,8 +262,6 @@ public class OrderListFragment extends BaseFragment {
                     .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
                     .setIndex(MainFragment.TAB_INDEX_HOME));
             ((SupportFragment) getParentFragment()).popTo(MainFragment.class, false);
-
-
         });
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             // TODO 进入订单详情

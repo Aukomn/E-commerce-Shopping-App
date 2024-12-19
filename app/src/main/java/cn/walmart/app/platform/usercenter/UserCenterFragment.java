@@ -1553,6 +1553,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 switch (view.getId()) {
                     case R.id.ll_coupon_item:
                         ((SupportFragment) getParentFragment()).start(new MoneyCardFragment());
+                        ticketRecycler.scrollToPosition(0);
                         break;
                 }
             });

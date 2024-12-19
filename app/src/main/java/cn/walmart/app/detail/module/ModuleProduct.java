@@ -442,8 +442,7 @@ public class ModuleProduct {
                     ));
                 } else {
                     binding.tvGoodsTimeTips.setText(
-                            String.format(Locale.getDefault(),
-                                    "%s前下单，预计最快 %s %s 送达，具体以您在结算页选择的配送时间而定",
+                            String.format(Locale.getDefault(), "%s前下单，预计最快 %s %s 送达，具体以您在结算页选择的配送时间而定",
                                     DateUtil.formatDate(new Date(System.currentTimeMillis() + it.getDeliveryday() * 1000 * 60 * 60 * 24),
                                             DateUtil.DateFormatMd),
                                     cutOffTime,it.getDeliveryEndTime()
