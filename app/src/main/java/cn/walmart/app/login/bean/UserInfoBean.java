@@ -21,6 +21,9 @@ public class UserInfoBean {
     }
 
     public Data getData() {
+        if (data == null){
+            data = new Data();
+        }
         return data;
     }
 
