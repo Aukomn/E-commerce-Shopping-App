@@ -16,6 +16,7 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.order.o2ohome.model.PackingTipBean;
 import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
@@ -71,15 +72,15 @@ public class FrightTipsPopup extends BasePopupWindow {
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean.FrightSummary.FrightDa item) {
             helper.setText(R.id.tv_title, item.frightName)
-                    .setText(R.id.tv_price, "¥"+item.fright)
+                    .setText(R.id.tv_price, "¥"+ PriceUtils.zHuan22(item.fright))
                     //.setGone(R.id.rl_base_fright, item.baseFright > 0)
-                    .setText(R.id.tv_base_fright, "+¥"+item.baseFright)
+                    .setText(R.id.tv_base_fright, "+¥"+PriceUtils.zHuan22(item.baseFright))
                     //.setGone(R.id.rl_over_weight_fees, item.overWeightFees > 0)
-                    .setText(R.id.tv_over_weight_fees, "+¥"+item.overWeightFees)
+                    .setText(R.id.tv_over_weight_fees, "+¥"+PriceUtils.zHuan22(item.overWeightFees))
                     //.setGone(R.id.rl_over_distance_fees, item.overDistanceFees > 0)
-                    .setText(R.id.tv_over_distance_fees, "+¥"+item.overDistanceFees)
+                    .setText(R.id.tv_over_distance_fees, "+¥"+PriceUtils.zHuan22(item.overDistanceFees))
                     //.setGone(R.id.rl_full_discount, item.reduce > 0)
-                    .setText(R.id.tv_full_discount, "-¥"+item.reduce)
+                    .setText(R.id.tv_full_discount, "-¥"+PriceUtils.zHuan22(item.reduce))
                     .setGone(R.id.rl_fees_tip, !StringUtil.isEmpty(item.descByCheckout))
                     .setText(R.id.tv_fees_tip, "运费："+item.descByCheckout)
                     .setGone(R.id.rl_other_fees_tip, !StringUtil.isEmpty(item.descByOther))
