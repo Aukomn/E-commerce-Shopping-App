@@ -1424,7 +1424,9 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     }, 2000);
                 }
             }else {
-                showMoneyCardInfoDialog(cardBean);
+                if (cardBean.getCurrentDetail().getReceiveType() == 2){
+                    showMoneyCardInfoDialog(cardBean);
+                }
             }
         }
         if (cardBean.getCurrentDetail() == null && cardBean.getToApplyDetail() == null) {

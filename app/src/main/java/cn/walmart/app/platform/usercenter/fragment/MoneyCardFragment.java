@@ -147,12 +147,17 @@ public class MoneyCardFragment extends BaseFragment {
     TextView tvTipBottom;
     @BindView(R.id.webDesc)
     WebView webDesc;
+    @BindView(R.id.tvLoginTip)
+    TextView tvLoginTip;
+    @BindView(R.id.tvLoginTipBottom)
+    TextView tvLoginTipBottom;
 
     private CouponListAdapter mAdapter;
     private int status;//省钱卡状态
     private String cardNo;//省钱卡编号，用于购买和续费
     private String moneyCardRuleStr;//省钱卡规则Html字符串
     private boolean isRegister = false;//是否注册成功
+    private boolean isLoop;//注册是否赠送省钱卡，赠送需要轮询请求接口刷新数据
     private int round = 0;//轮询次数
     private MoneyCardDialog dialog;
     private BaseFragment mFragment;
@@ -313,7 +318,7 @@ public class MoneyCardFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    if (isRegister) {
+                    if (isLoop && isRegister) {
                         if (result.getCurrentDetail() != null) {
                             hideLoading();
                             isRegister = false;
@@ -332,8 +337,6 @@ public class MoneyCardFragment extends BaseFragment {
                             } else {
                                 hideLoading();
                                 isRegister = false;
-                                mFragment.showToast("省钱卡到帐中，请稍后查看");
-                                pop();
                             }
                         }
                     } else {
@@ -634,6 +637,19 @@ public class MoneyCardFragment extends BaseFragment {
             } else {
                 tvCardPriceBottom.setText("");
                 tvCardPrice.setText("");
+            }
+            if (applyInfo.getReceiveType() == 1){
+                isLoop = false;
+                tvLoginTip.setText("");
+                tvLoginTip.setBackground(null);
+                tvLoginTipBottom.setText("");
+                tvLoginTipBottom.setBackground(null);
+            }else {
+                isLoop = true;
+                tvLoginTip.setText("注册即送省钱卡");
+                tvLoginTip.setBackgroundResource(R.drawable.shape_ed220b_r6_lb2);
+                tvLoginTipBottom.setText("注册即送省钱卡");
+                tvLoginTipBottom.setBackgroundResource(R.drawable.shape_ed220b_r6_lb2);
             }
         }
         if (status != 3 && currentInfo != null) {//已过期状态，不取currentDetail
