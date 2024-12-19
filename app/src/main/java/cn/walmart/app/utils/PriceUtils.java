@@ -154,8 +154,8 @@ public class PriceUtils {
     public static String zHuan22(double f) {
         DecimalFormat df = new DecimalFormat("#,###.00");
         String r=df.format(f);
-        if(".00".equals(r)){
-            return "0.00";
+        if(r.startsWith(".")){
+            return "0"+r;
         }
         return r;
     }
