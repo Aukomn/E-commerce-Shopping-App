@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
+    android:id="@+id/noDataLayout"
     android:layout_height="match_parent">
 
     <ImageView
@@ -29,6 +30,7 @@
         android:layout_centerHorizontal="true"
         android:layout_marginTop="@dimen/dp_8"
         android:text="@string/take_high_quality_products_home"
+        android:visibility="gone"
         android:textColor="@color/color_888E91"
         android:textSize="@dimen/sp_14" />
 
