@@ -104,7 +104,34 @@
         android:layout_marginEnd="@dimen/dp_4"
         android:gravity="center_vertical"
         android:orientation="horizontal">
+        <LinearLayout
+            android:id="@+id/ll_coupon_save"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/dp_2"
+            android:background="@drawable/bg_goods_coupon_info"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            tools:visibility="gone">
 
+            <ImageView
+                android:id="@+id/tv_coupon_save_pre_tag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_saving_card" />
+
+            <TextView
+                android:id="@+id/tv_coupon_save_discout_info"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/dp_16"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingRight="@dimen/dp_3"
+                android:textColor="#ff0a3c66"
+                android:textSize="11sp"
+                tools:text="满29元减5元" />
+        </LinearLayout>
         <LinearLayout
             android:id="@+id/ll_coupon_common"
             android:layout_width="wrap_content"
@@ -112,7 +139,8 @@
             android:background="@drawable/bg_goods_discout_info"
             android:orientation="horizontal"
             android:visibility="gone"
-            tools:visibility="visible">
+            android:layout_marginEnd="@dimen/dp_2"
+            tools:visibility="gone">
 
             <TextView
                 android:id="@+id/tv_coupon_common_pre_tag"
@@ -132,39 +160,41 @@
                 android:gravity="center"
                 android:maxWidth="92dp"
                 android:maxLines="1"
-                android:paddingHorizontal="@dimen/dp_4"
+                android:paddingHorizontal="@dimen/dp_2"
                 android:singleLine="true"
                 android:textColor="#ED220B"
                 android:textSize="11dp"
-                android:visibility="visible"
                 tools:text="满29元减5元" />
         </LinearLayout>
-
         <LinearLayout
-            android:id="@+id/ll_coupon_save"
+            android:id="@+id/llCouponSale"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_goods_coupon_info"
+            android:background="@drawable/bg_goods_discout_info"
             android:orientation="horizontal"
             android:visibility="gone"
             tools:visibility="visible">
-
-            <ImageView
-                android:id="@+id/tv_coupon_save_pre_tag"
+            <TextView
+                android:id="@+id/tvSaleCouponHead"
+                android:layout_width="15dp"
+                android:layout_height="16dp"
+                android:background="@drawable/bg_coupon_pre_tag"
+                android:gravity="center"
+                android:text="券"
+                android:textColor="#ffffffff"
+                android:textSize="11sp" />
+            <TextView
+                android:id="@+id/tvSaleCouponName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_saving_card" />
-
-            <TextView
-                android:id="@+id/tv_coupon_save_discout_info"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/dp_16"
                 android:ellipsize="end"
                 android:gravity="center"
+                android:maxWidth="92dp"
                 android:maxLines="1"
-                android:paddingRight="@dimen/dp_3"
-                android:textColor="#ff0a3c66"
-                android:textSize="11sp"
+                android:paddingHorizontal="@dimen/dp_2"
+                android:singleLine="true"
+                android:textColor="#ED220B"
+                android:textSize="11dp"
                 tools:text="满29元减5元" />
         </LinearLayout>
     </LinearLayout>

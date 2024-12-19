@@ -225,6 +225,15 @@ public class GoodModuleDataBean {
         private int inStoreFlag;//为0就是普通模式，为1是进店模式
 
         private int addCartFlag;//0是不可加购，1是可加购
+        private String unit;
+
+        public String getUnit() {
+            return unit;
+        }
+
+        public void setUnit(String unit) {
+            this.unit = unit;
+        }
 
         // 1:极速达
         //2:准时达
