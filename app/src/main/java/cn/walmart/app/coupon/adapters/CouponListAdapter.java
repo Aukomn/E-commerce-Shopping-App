@@ -146,6 +146,7 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
             }
         } else {
             helper.setText(R.id.tv_coupons_time, DateUtil.formatData(item.getStartTime(), item.getEndTime()));
+            helper.setText(R.id.tv_coupons_time2, DateUtil.formatData(item.getStartTime(), item.getEndTime()));
             helper.setGone(R.id.lila_guize, true);
 
             helper.setGone(R.id.tv_shiyong, true);

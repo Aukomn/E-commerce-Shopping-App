@@ -326,6 +326,8 @@ public class CategoryFragment extends BaseFragment {
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
             //  刷新二级分类列表、三级分类列表 、 商品列表数据
             mViewModel.isNewProduct = 1;
+            mViewModel.isHaveNext = 0;
+            mViewModel.sequenceId = "";
             firstIndex = position;
             updateFirstData();
             Long id = primaryCategoryAdapter.getItem(position).getId();
@@ -349,6 +351,8 @@ public class CategoryFragment extends BaseFragment {
         secondaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
             mViewModel.isNewProduct = 1;
+            mViewModel.isHaveNext = 0;
+            mViewModel.sequenceId = "";
             secondIndex = position;
             updateSecondData();
             if (secondIndex == 0) {
@@ -397,6 +401,8 @@ public class CategoryFragment extends BaseFragment {
         threeCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
             mViewModel.isNewProduct = 1;
+            mViewModel.isHaveNext = 0;
+            mViewModel.sequenceId = "";
             threeIndex = position;
             updateThreeData();
             long id = threeCategoryAdapter.getItem(position).getId();
@@ -1106,6 +1112,10 @@ public class CategoryFragment extends BaseFragment {
                 if (info.getLocationError() == LocationManager.ERROR_NOT) {
                     mViewModel.isHaveNext = 0;
                     mViewModel.isNewProduct = 1;
+                    mViewModel.sequenceId = "";
+                    firstIndex = 0;
+                    secondIndex = -1;
+                    threeIndex = -1;
 //                    if (isVisible()) {
                     mViewModel.getCateList(this);
                     searchViewModel.getFilter(this);
