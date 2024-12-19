@@ -385,7 +385,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         }
 
         if (item.stockNum != null && item.stockNum > 0) {
-            holder.setEnabled(R.id.btn_add, true);
+            holder.setEnabled(R.id.add_cart_layout, true);
             holder.setImageResource(R.id.btn_add, R.drawable.icon_add_cart);
 
             holder.getView(R.id.add_cart_layout).setOnClickListener(view -> {
@@ -394,7 +394,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                 }
             });
         } else {
-            holder.setEnabled(R.id.btn_add, false);
+            holder.setEnabled(R.id.add_cart_layout, false);
             holder.setImageResource(R.id.btn_add, R.drawable.icon_add_cart_disabled);
         }
     }
