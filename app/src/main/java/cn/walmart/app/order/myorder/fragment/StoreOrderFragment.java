@@ -1,8 +1,12 @@
 package cn.walmart.app.order.myorder.fragment;
 
+import android.os.Bundle;
+
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.amap.api.maps2d.model.LatLng;
+import com.chinapay.mobilepayment.utils.Utils;
 
 import java.util.Collections;
 import java.util.Objects;
@@ -21,6 +25,12 @@ import io.flutter.plugin.common.MethodChannel;
  * @author j0d0pdy
  */
 public class StoreOrderFragment extends FlutterFragment {
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        Utils.setPackageName(Objects.requireNonNull(getContext()).getPackageName());
+    }
+
     @Override
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
         super.configureFlutterEngine(flutterEngine);
