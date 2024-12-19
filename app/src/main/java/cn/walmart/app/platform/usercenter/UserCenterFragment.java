@@ -678,10 +678,10 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
-//        if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
-//
-//            return;
-//        }
+        if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
+            initGoodsShoopingView(null);
+            return;
+        }
         RetrofitClient.getInstance().getNewApiService()
                 .reviewSearch(mPageNum, 10, latLng.longitude, latLng.latitude, areaCode, 0, 1, 10, positioner)
                 .map(new ResultCodeTransformFunction<>())
