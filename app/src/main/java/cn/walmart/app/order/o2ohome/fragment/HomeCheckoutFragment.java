@@ -1193,12 +1193,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     isBestCoupon = bestCouponList.equals(currentCouponList);
                 }
                 discountAmount = userCoupon.getDiscountAmount();
+                //discountAmount = walmartCheckoutBean.getCouponShare();
                 //优惠券：
                 couponLayout.setData(discountAmount, isBestCoupon);
-            }else{
-                discountAmount=walmartCheckoutBean.getCouponShare();
             }
-            tv_coupon_price2.setText("-￥" + PriceUtils.zHuan22(discountAmount));
+            tv_coupon_price2.setText("-￥" + PriceUtils.zHuan22(walmartCheckoutBean.getCouponShare()));
             llContainer.setVisibility(View.VISIBLE);
             emptyView.setVisibility(View.GONE);
             sessionId = walmartCheckoutBean.getSessionId();
