@@ -21,6 +21,7 @@
                 <com.amap.api.maps2d.MapView
                     android:id="@+id/mapview"
                     android:layout_width="match_parent"
+                    android:visibility="gone"
                     android:layout_height="368dp" />
             </RelativeLayout>
 
@@ -118,14 +119,16 @@
             android:layout_height="wrap_content"
             android:layout_alignParentLeft="true"
             android:src="@drawable/left_arrow_icon" />
+
         <TextView
             android:id="@+id/tv_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:visibility="gone"
             android:layout_centerInParent="true"
-            android:textSize="@dimen/dp_18"
+            android:text="物流详情"
             android:textColor="@color/black"
-            android:text="物流详情"/>
+            android:textSize="@dimen/dp_18" />
     </RelativeLayout>
 
 

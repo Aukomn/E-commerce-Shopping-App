@@ -686,7 +686,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             case R.id.ll_order_confirm_header:
             case R.id.tv_show_bubble:
                 //选择收货选择地址
-                start(ShopAddressSelectFragment.newInstance(true));
+                start(ShopAddressSelectFragment.newInstance(ShopAddressSelectFragment.FROM_CHECKOUT));
                 if (walmartCheckoutBean != null) {
                     //start(CheckoutAddressFragment.newInstance(walmartCheckoutBean.getReceiveAddress()));
                     /*String receiverId = mCurrentBean.getReceiver().getReceiverId() + "";

@@ -67,7 +67,7 @@ public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.Sele
               });
 
               if(position==0){
-                  holder.tv_num_xinghao.setVisibility(View.VISIBLE);
+                  holder.tv_num_xinghao.setVisibility(View.GONE);
                   holder.tv_num.setText("上传凭证");
               }else {
                   holder.tv_num.setText((position)+"/6");

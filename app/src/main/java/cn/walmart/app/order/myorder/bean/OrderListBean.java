@@ -2379,6 +2379,15 @@ public class OrderListBean {
         private String orderReceiveDateStr;
         private String payNo;
         private String orderRemarkUser;
+        private String paymentChannel;
+
+        public String getPaymentChannel() {
+            return paymentChannel;
+        }
+
+        public void setPaymentChannel(String paymentChannel) {
+            this.paymentChannel = paymentChannel;
+        }
 
         public String getOrderRemarkUser() {
             return orderRemarkUser;

@@ -16,7 +16,7 @@
             android:layout_height="match_parent"/>
     </com.scwang.smartrefresh.layout.SmartRefreshLayout>
     <TextView
-        android:text="您还没有相关订单"
+        android:text="去挑选心仪商品"
         android:drawableTop="@mipmap/img_empty_no_order_zw"
         android:id="@+id/tv_nodata"
         android:drawablePadding="10dp"
