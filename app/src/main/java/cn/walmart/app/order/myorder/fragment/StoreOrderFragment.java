@@ -40,7 +40,7 @@ public class StoreOrderFragment extends FlutterFragment {
                 + "&latitude=" + latLng.latitude
                 + "&longitude=" + latLng.longitude);
         engine.getDartExecutor()
-                .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("order"));
+                .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("orderList"));
 
         registerMethodChannel(engine);
 
@@ -55,6 +55,7 @@ public class StoreOrderFragment extends FlutterFragment {
         orderChannel.setMethodCallHandler((call, result) -> {
             if ("newPage".equals(call.method)) {
                 String route = Objects.requireNonNull(call.argument("route"));
+                String entryPoint = Objects.requireNonNull(call.argument("entryPoint"));
                 LatLng lat = ShareInfo.getInstance().getLatLng();
                 if (lat == null) {
                     lat = LocationAddressInfo.buildDefault().latLng;
@@ -66,7 +67,7 @@ public class StoreOrderFragment extends FlutterFragment {
                         "&longitude=" + lat.longitude;
 
                 startActivity(new FlutterActivity.NewEngineIntentBuilder(StoreOrderFlutterActivity.class)
-                        .dartEntrypointArgs(Collections.singletonList("order"))
+                        .dartEntrypointArgs(Collections.singletonList(entryPoint))
                         .initialRoute(fullRoute)
                         .build(Objects.requireNonNull(getActivity())));
             }
