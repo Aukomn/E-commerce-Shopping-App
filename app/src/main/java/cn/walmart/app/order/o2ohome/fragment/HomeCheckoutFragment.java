@@ -686,7 +686,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             case R.id.ll_order_confirm_header:
             case R.id.tv_show_bubble:
                 //选择收货选择地址
-                start(ShopAddressSelectFragment.newInstance(true));
+                start(ShopAddressSelectFragment.newInstance(ShopAddressSelectFragment.FROM_CHECKOUT));
                 if (walmartCheckoutBean != null) {
                     //start(CheckoutAddressFragment.newInstance(walmartCheckoutBean.getReceiveAddress()));
                     /*String receiverId = mCurrentBean.getReceiver().getReceiverId() + "";
@@ -1217,7 +1217,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             double packageAmount = walmartCheckoutBean.getPackageAmount();
             if(packageAmount > 0){
                 ll_package_price_sub.setVisibility(View.VISIBLE);
-                tv_package_price.setText("￥"+PriceUtils.zHuan22(packageAmount));
+                tv_package_price.setText("+￥"+PriceUtils.zHuan22(packageAmount));
             } else {
                 ll_package_price_sub.setVisibility(View.VISIBLE);
                 tv_package_price.setText("免包装费");
@@ -1225,7 +1225,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             double freightAmount = walmartCheckoutBean.getFreightAmount();
             if(freightAmount > 0){
                 dfl_distribute_fee.setVisibility(View.VISIBLE);
-                tv_distribute_fee.setText("￥"+PriceUtils.zHuan22(freightAmount));
+                tv_distribute_fee.setText("+￥"+PriceUtils.zHuan22(freightAmount));
             } else {
                 dfl_distribute_fee.setVisibility(View.VISIBLE);
                 tv_distribute_fee.setText("免配送费");
@@ -2137,6 +2137,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                                 .setRightText("我知道了")
                                 .showPopupWindow();
                     });
+            helper.setGone(R.id.v_line,helper.getAbsoluteAdapterPosition()!=(mData.size()-1));
         }
 
         public PaymentChannelVO getChoiceOuterChannel() {
@@ -2574,6 +2575,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         try {
             Log.v("dsaaaaa","reMake==");
             if(!StringUtil.isEmpty(reMake)){
+                remarkUpdate();
+            }else{
+                reMake="";
                 remarkUpdate();
             }
         } catch (Exception e) {

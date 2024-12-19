@@ -296,7 +296,7 @@ public class PaymentResultFragment extends BaseFragment {
         ImmersionBar.with(this)
                 .titleBarMarginTop(R.id.ly_title_bar)
                 .autoDarkModeEnable(true)
-                .statusBarColor(R.color.transparentColor)
+                .statusBarColor(R.color.transparent)
                 .init();
     }
 
@@ -313,7 +313,12 @@ public class PaymentResultFragment extends BaseFragment {
             paySuccess = getArguments().getBoolean(EXTRA_PAY_SUCCESS);
             Log.v("dsassss","www=="+orderAmount);
             //String amount = "<font color=\"#757575\">订单金额： </font><font color=\"#FF2832\">" + orderAmount + "</font>";
-            mPayAmountMoneyTV.setText(getPrice("¥" + PriceUtils.zHuan2String2(orderAmount)));
+            try{
+                mPayAmountMoneyTV.setText(getPrice("¥" + PriceUtils.zHuan22(Double.valueOf(orderAmount))));
+            }catch (Exception e){
+                Log.v("dsassss","error=="+orderAmount);
+                mPayAmountMoneyTV.setText("¥0.00");
+            }
             mPayAmountMoneyTV.setVisibility(View.VISIBLE);
             deliveryDesc = getArguments().getString(EXTRA_DELIVERY_DESC);
             checkoutInfo = getArguments().getParcelable(EXTRA_CHECKOUT_BEAN);

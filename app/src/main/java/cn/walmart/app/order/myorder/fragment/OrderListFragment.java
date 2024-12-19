@@ -217,7 +217,7 @@ public class OrderListFragment extends BaseFragment {
             params.firstPage();
             getOrderList(false);
         });
-        YJGEmptyView yjgEmptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_ORDER);
+        YJGEmptyView yjgEmptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_ORDER_GO);
         mAdapter.setEmptyView(yjgEmptyView);
         mAdapter.setLoadMoreView(new YJGLoadMoreView());
         mAdapter.setEnableLoadMore(true);
@@ -234,7 +234,7 @@ public class OrderListFragment extends BaseFragment {
                 getOrderList(false);
             }
         });
-        yjgEmptyView.setEmptyActionText("逛一逛");
+        yjgEmptyView.setEmptyActionText("去逛逛");
         yjgEmptyView.setEmptyActionBg(Color.parseColor("#FFFFFF"));
         yjgEmptyView.setEmptyActionStroke(Color.parseColor("#ffc9cdcf"));
         yjgEmptyView.setEmptyActionTextColor(Color.parseColor("#111314"));
@@ -254,7 +254,6 @@ public class OrderListFragment extends BaseFragment {
             // TODO 进入订单详情
             String orderId = mAdapter.getItem(i).orderCode;
             ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
-
 
         });
         mAdapter.setOnActionListener(new OrderAdapter.OnActionListener() {
@@ -952,7 +951,7 @@ public class OrderListFragment extends BaseFragment {
         popupWindowOrder = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
         int listitem=orderList1.size()+orderList2.size()+orderList3.size();
         if(listitem>3){
-            int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 520, getResources().getDisplayMetrics());
+            int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 540, getResources().getDisplayMetrics());
             popupWindowOrder.setHeight(heightInPx);
         }
         popupWindowOrder.setFocusable(true);

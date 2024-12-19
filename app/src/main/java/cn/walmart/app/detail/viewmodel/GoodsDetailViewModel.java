@@ -181,10 +181,9 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                 showToast("优惠券领取成功");
                                 if (result.getData().getCanReceive() != null) {
                                     // 已经领取成功的要去显示消费了，不用再判断是否可以领取
-//                                    if (result.getData().getCanReceive() == 0) {
-//                                        receiveCoupon.setValue(position);
-//                                    }
-                                    receiveCoupon.setValue(position);
+                                    if (result.getData().getCanReceive() == 0) {
+                                        receiveCoupon.setValue(position);
+                                    }
 
                                 } else {
                                     receiveCoupon.setValue(position);
@@ -328,6 +327,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 })
                 .flatMap(it -> {
                     if (it.isSuccess()) {
+                        it.getData().removeIf(data -> data.getCount() <= 0);
                         return Observable.just(it);
                     }
                     return Observable.error(new RuntimeException(it.getMessage()));

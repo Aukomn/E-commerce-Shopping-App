@@ -9,6 +9,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.webkit.WebSettings;
@@ -62,6 +63,7 @@ import cn.walmart.app.event.MoneyCardEvent;
 import cn.walmart.app.launcher.ProtocolDetailActivity;
 import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
 import cn.walmart.app.pay.fragment.PaymentResultFragment;
 import cn.walmart.app.platform.MainFragment;
@@ -145,12 +147,17 @@ public class MoneyCardFragment extends BaseFragment {
     TextView tvTipBottom;
     @BindView(R.id.webDesc)
     WebView webDesc;
+    @BindView(R.id.tvLoginTip)
+    TextView tvLoginTip;
+    @BindView(R.id.tvLoginTipBottom)
+    TextView tvLoginTipBottom;
 
     private CouponListAdapter mAdapter;
     private int status;//省钱卡状态
     private String cardNo;//省钱卡编号，用于购买和续费
     private String moneyCardRuleStr;//省钱卡规则Html字符串
     private boolean isRegister = false;//是否注册成功
+    private boolean isLoop;//注册是否赠送省钱卡，赠送需要轮询请求接口刷新数据
     private int round = 0;//轮询次数
     private MoneyCardDialog dialog;
     private BaseFragment mFragment;
@@ -290,8 +297,7 @@ public class MoneyCardFragment extends BaseFragment {
     /**
      * 注册成功轮询
      */
-    Handler mHandler = new Handler() {
-    };
+    Handler mHandler = new Handler() {};
 
     /**
      * 获取省钱卡信息
@@ -312,15 +318,15 @@ public class MoneyCardFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    if (isRegister) {
+                    if (isLoop && isRegister) {
                         if (result.getCurrentDetail() != null) {
                             hideLoading();
                             isRegister = false;
                             setPageView(result);
                             //弹出获得赠送省钱卡信息
-                            showMoneyCardInfoDialog(result);
+                            //showMoneyCardInfoDialog(result);
                         } else {
-                            if (round < 3) {
+                            if (round < 5) {
                                 mHandler.postDelayed(new Runnable() {
                                     @Override
                                     public void run() {
@@ -331,8 +337,6 @@ public class MoneyCardFragment extends BaseFragment {
                             } else {
                                 hideLoading();
                                 isRegister = false;
-                                mFragment.showToast("省钱卡到帐中，请稍后查看");
-                                pop();
                             }
                         }
                     } else {
@@ -388,10 +392,9 @@ public class MoneyCardFragment extends BaseFragment {
             public void onSuccess(String result) {
                 hideLoading();
                 WalmartCheckoutBean bean = JSONObject.parseObject(result, WalmartCheckoutBean.class);
-                Log.v("dsaassss", "MoneyCard message==成功");
                 String sessionId = bean.getSessionId();
-                //发起订单，
-                submitOrder(sessionId);
+                List<PayGatewayListBean.PayGatewayList> payWay = bean.getPayGatewayList();
+                showPaymentPopup(payWay,sessionId, "", bean.getOrderAmount());
             }
 
             @Override
@@ -399,8 +402,9 @@ public class MoneyCardFragment extends BaseFragment {
                 super.onFailure(code, message, t);
                 hideLoading();
                 if (code.equals("130408")) {
+                    WalmartCheckoutBean bean = JSONObject.parseObject(t, WalmartCheckoutBean.class);
                     //已有订单，展示弹窗
-                    JSONObject js = JSONObject.parseObject(t);
+                    /*JSONObject js = JSONObject.parseObject(t);
                     String orderCode = "";
                     if (js.containsKey("orderCode")) {
                         orderCode = js.getString("orderCode");
@@ -408,8 +412,9 @@ public class MoneyCardFragment extends BaseFragment {
                     Double orderAmount = 0.0;
                     if (js.containsKey("orderAmount")) {
                         orderAmount = js.getDouble("orderAmount");
-                    }
-                    showErrorDialog(orderCode, orderAmount);
+                    }*/
+
+                    showErrorDialog(bean.getPayGatewayList(),bean.getOrderCode(),bean.getOrderAmount());
                 }
                 Log.v("dsaassss", "code" + code + "message==" + message);
 
@@ -423,38 +428,7 @@ public class MoneyCardFragment extends BaseFragment {
                 .subscribe(HttpObserver2);
     }
 
-    /**
-     * 提交订单
-     *
-     * @param sessionId
-     */
-    @SuppressLint("CheckResult")
-    public void submitOrder(String sessionId) {
-        showLoading();
-        String positioner = ShareInfo.getInstance().getPositioner();
-        Map<String, Object> options = new HashMap<>();
-        options.put("activityPlatform", "1");
-        options.put("sessionId", sessionId);
-        options.put("positioner", positioner);
-        options.put("businessType", 32);//省钱卡
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .submitorderPost(options)
-                .compose(bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    hideLoading();
-                    if (result != null && result.getData() != null) {
-                        String orderCode = result.getData().getOrderCode();
-                        double orderAmount = result.getData().getOrderAmount();
-                        showPaymentPopup(orderCode, orderAmount);
-                    }
 
-                }, throwable -> {
-                    hideLoading();
-                });
-    }
 
     /**
      * 取消订单
@@ -490,7 +464,7 @@ public class MoneyCardFragment extends BaseFragment {
      *
      * @param orderNo
      */
-    private void showErrorDialog(String orderNo, double amount) {
+    private void showErrorDialog(List<PayGatewayListBean.PayGatewayList> payWayList,String orderNo, double amount) {
         if (cancelOrderDialog == null){
             cancelOrderDialog = new AskDialog(getActivity())
                     .setDialogTitle("你有待支付的省钱卡\n" +
@@ -503,7 +477,7 @@ public class MoneyCardFragment extends BaseFragment {
                         v.dismiss();
                     })
                     .withRightClick(v -> {
-                        showPaymentPopup(orderNo, amount);
+                        showPaymentPopup(payWayList, "",orderNo, amount);
                         v.dismiss();
                     });
         }
@@ -515,16 +489,18 @@ public class MoneyCardFragment extends BaseFragment {
     /**
      * 支付弹窗
      *
-     * @param orderCode         订单code
      * @param needPaymentAmount 需要支付的金钱
      */
-    private void showPaymentPopup(String orderCode, double needPaymentAmount) {
-//        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), false, (BaseFragment) getParentFragment());
-        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), MoneyCardFragment.this, orderCode, needPaymentAmount + "");
+    private void showPaymentPopup(List<PayGatewayListBean.PayGatewayList> payWayList, String sessionId,String orderCode,double needPaymentAmount) {
+        PayGatewayListBean bean = new PayGatewayListBean();
+        bean.setPayGatewayList(payWayList);
+        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), bean,MoneyCardFragment.this, orderCode, needPaymentAmount + "");
+        if (!TextUtils.isEmpty(sessionId)){
+            mPaymentPopup.setSessionId(sessionId);
+        }
         mPaymentPopup.setOnPaymentListener(() -> {
-            startWithPop(PaymentResultFragment.newInstance(orderCode, null, needPaymentAmount + "", true, null));
+            start(PaymentResultFragment.newInstance(orderCode, null, needPaymentAmount + "", true, null));
         });
-        mPaymentPopup.setOrderNoWithPaymentAmount(orderCode, needPaymentAmount);
         mPaymentPopup.showPopupWindow();
     }
 
@@ -661,6 +637,19 @@ public class MoneyCardFragment extends BaseFragment {
             } else {
                 tvCardPriceBottom.setText("");
                 tvCardPrice.setText("");
+            }
+            if (applyInfo.getReceiveType() == 1){
+                isLoop = false;
+                tvLoginTip.setText("");
+                tvLoginTip.setBackground(null);
+                tvLoginTipBottom.setText("");
+                tvLoginTipBottom.setBackground(null);
+            }else {
+                isLoop = true;
+                tvLoginTip.setText("注册即送省钱卡");
+                tvLoginTip.setBackgroundResource(R.drawable.shape_ed220b_r6_lb2);
+                tvLoginTipBottom.setText("注册即送省钱卡");
+                tvLoginTipBottom.setBackgroundResource(R.drawable.shape_ed220b_r6_lb2);
             }
         }
         if (status != 3 && currentInfo != null) {//已过期状态，不取currentDetail
@@ -839,6 +828,8 @@ public class MoneyCardFragment extends BaseFragment {
     @Override
     public void onDestroy() {
         super.onDestroy();
-        EventBus.getDefault().unregister(this);
+        if (EventBus.getDefault().isRegistered(this)){
+            EventBus.getDefault().unregister(this);
+        }
     }
 }

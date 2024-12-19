@@ -699,7 +699,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                 break;
             case R.id.tv_shenqingshou://申请售后
-                start(ApplySaleListsFragment.newInstance(orderId));
+                startWithPop(ApplySaleListsFragment.newInstance(orderId));
 
                 break;
             case R.id.tv_shanchudingdan://删除订单
@@ -990,7 +990,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         itemListDTOS.get(position2).isCheckBox=true;
                         tv_shopstatus.setText("库存紧张");
                         checkbox_shop.setChecked(true);
-
                         break;
                     case 4:
                         itemListDTOS.get(position2).isCheckBox=false;
@@ -1003,6 +1002,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     checkbox_shop.setChecked(true);
                     isxuanzheShop++;
                 }else {
+
                     checkbox_shop.setChecked(false);
                     isxuanzheShop--;
                 }
@@ -1383,7 +1383,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     }
 
     @Override
-    protected int getLayoutId() {
+    protected int getLayoutId() {//详情layout
         return R.layout.platform_order_detail_fragment;
     }
 
@@ -2180,15 +2180,19 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //            marker.setTitle("商家已接单");
 //            marker.showInfoWindow();
 //        }
-
-        if(result.operations.canShowInvoice.display) {//查看发票
-            tv_invoice.setText("已开发票");
-            ly_invoice.setVisibility(View.VISIBLE);
-
+        if(!TextUtils.isEmpty(result.getPaymentChannel())&&result.getPaymentChannel().equals("201")){
+            ly_invoice.setVisibility(View.GONE);
         }else {
-            tv_invoice.setText("未开发票");
-            ly_invoice.setVisibility(View.VISIBLE);
+            if(result.operations.canShowInvoice.display) {//查看发票
+                tv_invoice.setText("已开发票");
+                ly_invoice.setVisibility(View.VISIBLE);
+
+            }else {
+                tv_invoice.setText("未开发票");
+                ly_invoice.setVisibility(View.VISIBLE);
+            }
         }
+
 
 
         if(result.getOrderStatus()==1999){
@@ -2292,15 +2296,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }
 //        tv_running_tab.setText(result.geti);
 
-        SpannableString span1 = StringUtil.changTVsize("" + PriceUtils.formatPrice(result.getOrderShareAmount().getAmountShareDeliveryFee()), 0.83f);
+        SpannableString span1 = StringUtil.changTVsize("+" + PriceUtils.formatPrice(result.getOrderShareAmount().getAmountShareDeliveryFee()), 0.83f);
         tv_apple_peisong.setText(span1);//配送费
         //ll_gouwukaView.setVisibility(View.VISIBLE);
         //tv_gouwuka.setText("");//购物卡
-        Log.d("=====配送费=","==="+result.getOrderShareAmount().getAmountShareDeliveryFee());
 
-        Log.d("=====包装费=","==="+result.getOrderShareAmount().getAmountSharePackaging());
         if (!TextUtils.isEmpty(result.getOrderShareAmount().getAmountSharePackaging())) {
-            SpannableString span3 = StringUtil.changTVsize("" + PriceUtils.formatPrice(result.getOrderShareAmount().getAmountSharePackaging()), 0.83f);//包装费不显示负号
+            SpannableString span3 = StringUtil.changTVsize("+" + PriceUtils.formatPrice(result.getOrderShareAmount().getAmountSharePackaging()), 0.83f);//包装费不显示负号
             helper.setText(R.id.tv_baozhuang, span3);//包装费
             helper.getView(R.id.ll_baozhuang).setVisibility(View.VISIBLE);
         } else {

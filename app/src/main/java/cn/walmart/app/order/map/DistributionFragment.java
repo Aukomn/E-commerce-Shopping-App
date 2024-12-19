@@ -254,6 +254,12 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                     }else {
                         tv_state_desc.setVisibility(View.GONE);
                     }
+                    if(position==0){
+                        tv_stateText.setTextColor(Color.parseColor("#111314"));
+                    }else {
+                        tv_stateText.setTextColor(Color.parseColor("#888E91"));
+
+                    }
                     tv_stateText.setText(""+logisticsStatusLogsDTOS.get(position).statusName);
                     tv_date_time.setText(""+logisticsStatusLogsDTOS.get(position).opeTime);
 
@@ -304,6 +310,12 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                     TextView tv_state_desc=holder.getTextView(R.id.tv_state_desc);
                     tv_state_desc.setVisibility(View.GONE);
                     TextView tv_date_time=holder.getTextView(R.id.tv_date_time);
+                    if(position==0){
+                        tv_stateText.setTextColor(Color.parseColor("#111314"));
+                    }else {
+                        tv_stateText.setTextColor(Color.parseColor("#888E91"));
+
+                    }
                     tv_stateText.setText(""+detailVOListDTOS.get(position).remark);
                     tv_date_time.setText(""+detailVOListDTOS.get(position).logisticsTime);
 

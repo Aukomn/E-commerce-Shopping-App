@@ -38,7 +38,7 @@
                 android:layout_height="wrap_content"
                 android:layout_centerHorizontal="true"
                 android:layout_marginTop="12dp"
-                android:text="请选择配送时间"
+                android:text="选择预计送达时间"
                 android:textColor="#111314"
                 android:textSize="16sp" />
 

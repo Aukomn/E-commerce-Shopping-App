@@ -153,7 +153,11 @@ public class PriceUtils {
     //保留两位，末尾0要
     public static String zHuan22(double f) {
         DecimalFormat df = new DecimalFormat("#,###.00");
-        return df.format(f);
+        String r=df.format(f);
+        if(r.startsWith(".")){
+            return "0"+r;
+        }
+        return r;
     }
 
     //保留两位，末尾0不要

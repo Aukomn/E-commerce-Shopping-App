@@ -97,9 +97,17 @@ public class MultiGoodsDetailPopup extends BasePopupWindow {
             holder.setVisible(R.id.rl_once_shop_info, true);
             holder.setText(R.id.tv_goods_name, productBean.getMpName());
             StringBuilder builderTag = new StringBuilder();
-            holder.setText(R.id.tv_goods_price, "￥" + PriceUtils.zHuan22(productBean.getSalePrice()));
+            holder.setText(R.id.tv_goods_price, "￥" + PriceUtils.zHuan2(productBean.getSalePrice()));
             holder.setText(R.id.tv_goods_count, "x" + productBean.getNum());
+            TextView tv_return_goods_type = holder.getView(R.id.tv_return_goods_type);
+            tv_return_goods_type.setVisibility(productBean.getReturnPolicy() == 0 ? View.VISIBLE : View.GONE);
+            ImageView ivNewPrice=holder.getView(R.id.iv_new_price);
+            if ("1400".equals(productBean.getMainHermesType())) {
+                ivNewPrice.setVisibility(View.VISIBLE);
+                holder.setText(R.id.tv_goods_price, "￥" + PriceUtils.zHuan22(Double.valueOf(productBean.getHermesPrice())));
+            }else{
+                ivNewPrice.setVisibility(View.GONE);
+            }
         }
     }
-
 }

@@ -29,7 +29,7 @@
             android:layout_height="wrap_content"
             android:text=""
             android:textColor="@color/color_333333"
-            android:textSize="24sp"
+            android:textSize="24dp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toRightOf="@+id/iv_goback"
@@ -57,7 +57,7 @@
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:id="@+id/ctl_apply"
-        android:layout_marginRight="16dp"
+        android:paddingRight="16dp"
         android:background="@color/white">
 
         <TextView

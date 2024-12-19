@@ -72,6 +72,15 @@ public class ShareInfo {
 
     //当前用户确认订单的门店
     private ShopInfo mConfirmShopInfo;
+    private boolean isNew;//是否是新注册用户
+
+    public boolean isNew() {
+        return isNew;
+    }
+
+    public void setNew(boolean aNew) {
+        isNew = aNew;
+    }
 
     //有咩有地址
     public boolean hasAddress() {

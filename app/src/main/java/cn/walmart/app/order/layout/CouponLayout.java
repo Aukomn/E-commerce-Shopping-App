@@ -68,15 +68,16 @@ public class CouponLayout extends LinearLayout {
      */
     @SuppressLint("SetTextI18n")
     public void setData(double discountAmount, boolean isBestCoupon) {
+        tvChoiceCoupons.setVisibility(isBestCoupon ? VISIBLE : GONE);
         if (discountAmount <= 0) {
             tvCouponsPrice.setText("暂无可用优惠券");
             tvCouponsPrice.setTextColor(Color.parseColor("#888E91"));
+            tvChoiceCoupons.setVisibility(GONE);
         } else {
             tvCouponsPrice.setText("-￥" + PriceUtils.zHuan22(discountAmount));
             tvCouponsPrice.setTextColor(Color.parseColor("#FF4050"));
         }
-        tvChoiceCoupons.setVisibility(isBestCoupon ? VISIBLE : GONE);
-
+        
         /*if (!isSelectCoupon) {
             //未选择
             tvChoiceCoupons.setVisibility(GONE);

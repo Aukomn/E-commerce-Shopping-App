@@ -293,7 +293,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
                 for (int kkk = 0; kkk < selectresultlist.get(index).getSupportedReturnTypes().size(); kkk++) {
                     Log.v("--->selectresultlist", "getSupportedReturnTypes=" + selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType());
-                    if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")) {
+                    if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")||selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("3")) {
                         selectresultlist.get(index).setTotalAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getProductPriceSale(), selectresultlist.get(index).getApplynum()).toString());
                     }
                 }
@@ -520,18 +520,36 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 for (int index = 0; index < selectresultlist.size(); index++) {
                     MyreverseordercenterRequest.ItemListDTO itemListDTO = new MyreverseordercenterRequest.ItemListDTO();
                     for (int kkk = 0; kkk < selectresultlist.get(index).getSupportedReturnTypes().size(); kkk++) {
-                        if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")) {
+                        if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")||selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("3")) {
                             if(!TextUtils.isEmpty(selectresultlist.get(index).getProportion())){
-                                Log.d("===getProportion==","=2="+selectresultlist.get(index).getProportion());
                                 String amount=BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString();
-                                Log.d("===getProportion==","==amount=="+amount);
                                 double amountall=Double.parseDouble(selectresultlist.get(index).getProportion())*Double.parseDouble(amount);
-                                itemListDTO.setApplyUnionReturnAmount(amountall+"");
+                                double shouhou=Double.parseDouble(selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getAvailableReturnProductAmount());
+                                Log.d("====大于可售后金额=1=",amountall+"=="+shouhou);
+                                if(Double.parseDouble(amount)>shouhou){
+                                    itemListDTO.setApplyUnionReturnAmount(shouhou+"");
+                                }else {
+                                    itemListDTO.setApplyUnionReturnAmount(amountall+"");
+                                }
                             }else {
-                                itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString());
+                                String amountall=BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString();
+                                double shouhou=Double.parseDouble(selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getAvailableReturnProductAmount());
+                                Log.d("====大于可售后金额=2=",amountall+"=="+shouhou);
+                                if(Double.parseDouble(amountall)>shouhou){
+                                    itemListDTO.setApplyUnionReturnAmount(shouhou+"");
+                                }else {
+                                    itemListDTO.setApplyUnionReturnAmount(amountall);
+                                }
                             }
                         }else {
-                            itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString());
+                            String amountall=BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString();
+                            double shouhou=Double.parseDouble(selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getAvailableReturnProductAmount());
+                            Log.d("====大于可售后金额=3=",amountall+"=="+shouhou);
+                            if(Double.parseDouble(amountall)>shouhou){
+                                itemListDTO.setApplyUnionReturnAmount(shouhou+"");
+                            }else {
+                                itemListDTO.setApplyUnionReturnAmount(amountall);
+                            }
                         }
                     }
                     Log.d("===getProportion==","==1=="+selectresultlist.get(index).getProportion());
@@ -624,7 +642,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    Log.d("=====STOREID==", "==" + new Gson().toJson(result.data));
+//                    Log.d("=====STOREID==", "==" + new Gson().toJson(result.data));
                     hideLoading();
                     if (result != null && result.code.equals("0")) {
                         tv_store_address.setText("门店地址:" + result.data.provinceName + result.data.cityName + result.data.regionName + result.data.detailAddress + result.data.storeName);

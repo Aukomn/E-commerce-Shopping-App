@@ -13,6 +13,7 @@ import com.gyf.immersionbar.BarHide;
 import com.gyf.immersionbar.ImmersionBar;
 import com.helipay.sdk.minipay.api.MNApi;
 import com.helipay.zsppay_lib.ZSPPayApi;
+import com.huawei.hms.framework.common.NetworkUtil;
 import com.igexin.sdk.PushManager;
 import com.sobot.chat.SobotApi;
 import com.sobot.chat.SobotUIConfig;
@@ -40,6 +41,7 @@ import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.fragment.PrivacyAgreementText;
 import cn.walmart.app.login.onekey.utils.OneLoginUtils;
 import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
@@ -76,6 +78,10 @@ public class LauncherFragment extends BaseFragment {
 //            //getMessageInfo();
 //            privacyAgreementDialog2();
 //        }
+        if(!NetworkUtil.isNetworkAvailable(getContext())){
+            ToastUtils.show("当前网络不可用，请检查后重试！");
+            return;
+        }
         getPrivacyPolicy();
 
 //        privacyAgreementPermissions();

@@ -24,13 +24,14 @@ import cn.walmart.app.R;
 import cn.walmart.app.databinding.LayoutReviewsItemBinding;
 import cn.walmart.app.detail.fragment.GoodsImageFragment;
 import cn.walmart.app.detail.entity.ReviewsData;
+import cn.walmart.app.utils.StringUtil;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class ReviewsUtil {
 
     public static void reviewMapping(SupportFragment fragment, LayoutReviewsItemBinding binding, ReviewsData data, boolean isDetail) {
         binding.viewReviewLine.setVisibility(View.VISIBLE);
-        binding.tvReviewsBody.setText(data.getContent());
+        binding.tvReviewsBody.setText(StringUtil.isEmpty(data.getContent()) ? "该用户未填写评价内容" : data.getContent());
         if (isDetail) {
             binding.tvReviewsBody.setMaxLines(3);
             binding.tvReviewsBody.setEllipsize(TextUtils.TruncateAt.END);
@@ -56,7 +57,7 @@ public class ReviewsUtil {
         }
         binding.clMiddleLayout.setVisibility(binding.tvReviewsBuy.getVisibility() == View.GONE && binding.tvReviewsGood.getVisibility() == View.GONE ? View.GONE : View.VISIBLE);
 
-        binding.tvReviewsDateLocation.setText(String.format(Locale.getDefault(), "%s 发布于 %s", data.getCommentTimeStr() == null ? "" : data.getCommentTimeStr(), TextUtils.isEmpty(data.getCityName()) ? "***" : data.getCityName()));
+        binding.tvReviewsDateLocation.setText(String.format(Locale.getDefault(), "%s 发布于 %s", data.getCommentTimeStr() == null ? "" : data.getCommentTimeStr(), TextUtils.isEmpty(data.getProvinceName()) ? "***" : data.getProvinceName()));
 
         if (binding.recycler.getItemDecorationCount() == 0) {
             binding.recycler.addItemDecoration(new GridSpacingItemDecoration(4, binding.recycler.getContext().getResources().getDimensionPixelSize(R.dimen.dp_6), false));
