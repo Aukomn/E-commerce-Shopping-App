@@ -128,16 +128,16 @@ public class PrivacyDialog extends DialogFragment {
         mBinding.titleTv.setText(mTitle);
 
 
-        WebSettings webSettings = mBinding.content.getSettings();
-        webSettings.setJavaScriptEnabled(true);
+//        WebSettings webSettings = mBinding.content.getSettings();
+//        webSettings.setJavaScriptEnabled(true);
+//
+//        webSettings.setUseWideViewPort(true);
+//        webSettings.setLoadWithOverviewMode(true);
+//
+//        webSettings.setSupportZoom(false);
+//        webSettings.setBuiltInZoomControls(false);
 
-        webSettings.setUseWideViewPort(true);
-        webSettings.setLoadWithOverviewMode(true);
-
-        webSettings.setSupportZoom(false);
-        webSettings.setBuiltInZoomControls(false);
-
-        mBinding.content.loadData(getFullContent(), "text/html; charset=utf-8", "UTF-8");
+        mBinding.content.loadData(mContent.get(1001).getContent(), "text/html; charset=utf-8", "UTF-8");
 
         bindDesc(mBinding.policyTv,
                 mContent.get(1001), getString(R.string.protocol_privacy_policy),
