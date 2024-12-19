@@ -589,15 +589,16 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         List<CartErrorBean> bean = JSONArray.parseArray(data, CartErrorBean.class);
                         if (bean != null && bean.size() > 0) {
 
-                            if (bean.get(0).getCanSubmit() != 1) {
+                            CartErrorBean cartErrorBean = bean.get(0);
+                            if (cartErrorBean.getCanSubmit() != 1) {
                                 //超重
-                                if (bean.size() == 1 && bean.get(0).getGroupList() != null) {
+                                if (bean.size() == 1 && cartErrorBean.getGroupList() != null) {
                                     //单业态订单商品总重：30.99kg，已超过20.99kg
                                     //请调整购物车
-                                    if (bean.get(0).getOverWeight() == 1) {
-                                        List<CartErrorBean.GroupListBean> groupListBean = bean.get(0).getGroupList();
+                                    if (cartErrorBean.getOverWeight() == 1) {
+                                        List<CartErrorBean.GroupListBean> groupListBean = cartErrorBean.getGroupList();
 
-                                        if (bean.get(0).getGroupList().size() == 1) {
+                                        if (cartErrorBean.getMultiGroup() == 0) {
 //                                            availableGrossWeight": 0, // 重量限制， 非全球购时有值，全球购为 null
                                             //   "subGrossWeight": 0, // 汇总的商品重量
                                             //"overGrossWeight": 0, // 超过的重量
