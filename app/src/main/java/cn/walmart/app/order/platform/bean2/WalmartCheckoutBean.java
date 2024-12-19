@@ -3833,6 +3833,8 @@ public class WalmartCheckoutBean implements Parcelable {
         private int platformTypeAvailable;
         private int interestsCoupon;
 
+        private String interestCardTag;
+
         private boolean appCanUse;
         private boolean storeCanUse;
         private String tips;
@@ -4115,6 +4117,13 @@ public class WalmartCheckoutBean implements Parcelable {
             return interestsCoupon;
         }
 
+        public void setInterestCardTag(String interestCardTag) {
+            this.interestCardTag = interestCardTag;
+        }
+
+        public String getInterestCardTag() {
+            return interestCardTag;
+        }
     }
 
 }

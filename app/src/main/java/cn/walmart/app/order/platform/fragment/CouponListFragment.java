@@ -447,15 +447,24 @@ public class CouponListFragment extends BaseFragment {
                 }
             }
             helper.setGone(R.id.iv_stackable_coupons, item.getIsStackable());
-
             if (item.getInterestsCoupon() == 1) {
-                //创建SpannableString对象
-                SpannableString string = new SpannableString(item.getTitle());
-                //创建ImageSpan对象
-                ImageSpan imageSpan2 = new ImageSpan(mContext, R.mipmap.coupon_saving, DynamicDrawableSpan.ALIGN_CENTER);
-                //给SpannableString对象设置ImageSpan
-                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_INCLUSIVE_INCLUSIVE);
-                helper.setText(R.id.tv_coupons_title, string);
+                if (TextUtils.isEmpty(item.getInterestCardTag())) {
+                    //创建SpannableString对象
+                    SpannableString string = new SpannableString("  " + item.getTitle());
+                    //创建ImageSpan对象
+                    ImageSpan imageSpan2 = new ImageSpan(mContext, item.getCouponType()==-1 ? R.mipmap.coupon_saving_xianshi_h : R.mipmap.coupon_saving_xianshi, DynamicDrawableSpan.ALIGN_CENTER);
+                    //给SpannableString对象设置ImageSpan
+                    string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    helper.setText(R.id.tv_coupons_title, string);
+                } else {
+                    //创建SpannableString对象
+                    SpannableString string = new SpannableString("  " + item.getTitle());
+                    //创建ImageSpan对象
+                    ImageSpan imageSpan2 = new ImageSpan(mContext, item.getCouponType()==-1 ? R.mipmap.coupon_saving_h : R.mipmap.coupon_saving, DynamicDrawableSpan.ALIGN_CENTER);
+                    //给SpannableString对象设置ImageSpan
+                    string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    helper.setText(R.id.tv_coupons_title, string);
+                }
             } else {
                 helper.setText(R.id.tv_coupons_title, item.getTitle());
             }
