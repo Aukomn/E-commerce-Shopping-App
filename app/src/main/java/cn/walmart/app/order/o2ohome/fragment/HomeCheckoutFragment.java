@@ -1195,6 +1195,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 discountAmount = userCoupon.getDiscountAmount();
                 //优惠券：
                 couponLayout.setData(discountAmount, isBestCoupon);
+            }else{
+                discountAmount=walmartCheckoutBean.getCouponShare();
             }
             tv_coupon_price2.setText("-￥" + PriceUtils.zHuan22(discountAmount));
             llContainer.setVisibility(View.VISIBLE);
