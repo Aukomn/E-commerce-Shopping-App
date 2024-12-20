@@ -47,6 +47,7 @@ import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
@@ -553,6 +554,7 @@ public class PlatformSearchFragment extends BaseFragment {
 
     private void doSearch(String keyword) {
         if (TextUtils.isEmpty(keyword)) {
+            ToastUtil.alertCenter(requireContext(), "请输入搜索商品");
             return;
         }
 
