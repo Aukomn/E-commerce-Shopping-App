@@ -13,6 +13,19 @@ public class BaseReq<T> {
 
     private T data;
 
+    @Override
+    public String toString() {
+        return "BaseReq{" +
+                "code='" + code + '\'' +
+                ", message='" + message + '\'' +
+                ", success=" + success +
+                ", stackTrace='" + stackTrace + '\'' +
+                ", total=" + total +
+                ", totalPages=" + totalPages +
+                ", data=" + data +
+                '}';
+    }
+
     public T getData() {
         return data;
     }

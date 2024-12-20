@@ -47,6 +47,7 @@ import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
@@ -119,6 +120,8 @@ public class PlatformSearchFragment extends BaseFragment {
     private String searchHint;
     private boolean isNewUi;
     private boolean foldSearchKeywordList = true;
+
+    private boolean layoutByClearHistory = false;
 
     public static SupportFragment newInstance() {
         PlatformSearchFragment fragment = new PlatformSearchFragment();
@@ -259,6 +262,7 @@ public class PlatformSearchFragment extends BaseFragment {
                             .withRightClick(new View.OnClickListener() {
                                 @Override
                                 public void onClick(View v) {
+                                    layoutByClearHistory = true;
                                     clearSearchHistory();
                                     _getSearchHistoryListFromLocalAndRefreshUI();
                                 }
@@ -281,8 +285,11 @@ public class PlatformSearchFragment extends BaseFragment {
             @Override
             public void onLayoutCompleted(RecyclerView.State state) {
                 Log.d("Alex", "onLayoutCompleted");
-                showSoftInputFromWindow(_mActivity, mKeywordET);
-                showSoftInputFromWindow(_mActivity, mKeywordET);
+                if (!layoutByClearHistory) {
+                    showSoftInputFromWindow(_mActivity, mKeywordET);
+                    showSoftInputFromWindow(_mActivity, mKeywordET);
+                    layoutByClearHistory = false;
+                }
                 if (!foldSearchKeywordList) {
                     if (mKeywordVagueRV.getVisibility() == View.INVISIBLE) {
                         mKeywordRecordRV.setVisibility(View.VISIBLE);
@@ -553,6 +560,7 @@ public class PlatformSearchFragment extends BaseFragment {
 
     private void doSearch(String keyword) {
         if (TextUtils.isEmpty(keyword)) {
+            ToastUtil.alertCenter(requireContext(), "请输入搜索商品");
             return;
         }
 

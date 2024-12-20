@@ -1,5 +1,7 @@
 package cn.walmart.app.messagecenter.fragment;
 
+import android.util.Log;
+
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 
@@ -45,6 +47,7 @@ public class AccountMsgFragment extends BaseMsgFragment {
 
     @Override
     protected void onClickMsg(OrderSectionEntity item) {
+        Log.d("===pageType==","=="+item.t.pageType);
         switch (item.t.pageType) {
             case 15:
             case 16:

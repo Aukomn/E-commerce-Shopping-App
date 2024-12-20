@@ -40,10 +40,12 @@ import android.widget.TextView;
 import com.bumptech.glide.Glide;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
+import com.sobot.chat.api.apiUtils.GsonUtil;
 import com.sobot.chat.utils.ToastUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.wanglu.photoviewerlibrary.PhotoViewer;
@@ -84,8 +86,10 @@ import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
 import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.utils.JsonUtil;
 import cn.walmart.app.utils.KeyboardUtils;
 import cn.walmart.app.utils.NewGlideEngine;
+import cn.walmart.app.utils.SharedPreferencesUtils;
 import cn.walmart.app.utils.UrlUtils;
 import cn.walmart.app.view.Round8ImageView;
 import cn.walmart.app.widget.StateButton;
@@ -114,6 +118,7 @@ import org.json.JSONObject;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.Type;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -384,12 +389,10 @@ public class ToEvaluateShopFragment extends BaseFragment {
         };
         reccy_SJMYDView.setAdapter(baseRVAdapterSJ);
         setLayoutVieweHeight();
-
-        getGoodList();
-        getShopFWBiaoQian(1);
-        getShopFWBiaoQian(2);
-
-
+//        getGoodList();
+//        getShopFWBiaoQian(1);
+//        getShopFWBiaoQian(2);
+        getSaveData();
     }
     protected void hideParentSoftKeyborad(){
         //点空白处隐藏软键盘
@@ -444,7 +447,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 TextView tv_ShopName=holder.getView(R.id.tv_ShopName);
                 tv_ShopName.setText(orderlist.get(position).getProductCname());
 
-                if(detailInfo.getOrderSource()==19){
+                if(detailInfo!=null&&detailInfo.getOrderSource()==19){
                     iv_picture.setImageResource(R.mipmap.shengqianka_image);
                 }else {
                     Glide.with(mContext)
@@ -455,7 +458,9 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 EditText et_pingjia=holder.getView(R.id.et_pingjia);
                 String etData = getEtData(position);
                 et_pingjia.setTag(etData);
-                et_pingjia.setText(etData);
+                if(!TextUtils.isEmpty(orderlist.get(position).getContentPJ())){
+                    et_pingjia.setText(orderlist.get(position).getContentPJ());
+                }
                 orderlist.get(position).setContentPJ(etData);
 //                if(!TextUtils.isEmpty(orderlist.get(position).getContentPJ())){
 //                    et_pingjia.setText(orderlist.get(position).getContentPJ());
@@ -752,16 +757,78 @@ public class ToEvaluateShopFragment extends BaseFragment {
     }
     private void OnBackDialog(){
         new PromptNewPopup(getContext())
-                .setTitle("确认退出评价吗？已编辑的内容将自动清空")
-                .setLeftText("残忍离开")
-                .setRightText("继续评价")
+                .setTitle("真的要离开吗？大家很需要您的体验分享")
+                .setLeftText("退出评价")
+                .setRightText("继续填写")
                 .withLeftClick(v->{
+                    String evaluate=new Gson().toJson(orderlist);
+                    Log.d("===evaluate==","=="+evaluate);
+                    SharedPreferencesUtils.saveString(getActivity(),mParam1,evaluate);
+                    String evaluateQS=new Gson().toJson(satisfactionDataBeanListQS);
+                    Log.d("===evaluate==","=QS="+evaluate);
+                    SharedPreferencesUtils.saveString(getActivity(),mParam1+"QS",evaluateQS);
+                    String evaluateSJ=new Gson().toJson(satisfactionDataBeanListSJ);
+                    Log.d("===evaluate==","=QS="+evaluateSJ);
+                    SharedPreferencesUtils.saveString(getActivity(),mParam1+"SJ",evaluateSJ);
                     pop();
                 })
                 .withRightClick(v -> {
+
                 })
                 .setOutSideDismiss(false)
                 .showPopupWindow();
+    }
+    /**
+     *          if(tv_NMPingJ.isSelected()){
+     *             storeCommentDTO.isHideUserName=0;
+     *         }else {
+     *             storeCommentDTO.isHideUserName=1;
+     *         }
+     *         storeCommentDTO.logisticsRate=logisticsRate;
+     *         storeCommentDTO.serviceRate=serviceRate;
+     *         detailInfo.getOrderSource()
+     * 数据已经保存，剩余骑手 商家 星级 是否匿名  是否是省钱卡订单 字段没保存
+     */
+
+    private void getSaveData(){
+        String  evaluateData=SharedPreferencesUtils.getString(getActivity(),mParam1,"");
+        Log.d("===evaluateData==","=="+evaluateData);
+        if(!TextUtils.isEmpty(evaluateData)){
+            Type listType = new TypeToken<List<OrderListBean.Items>>() {}.getType();
+            List<OrderListBean.Items> itemsList = new Gson().fromJson(evaluateData, listType);
+            orderlist.clear();
+            orderlist.addAll(itemsList);
+            baseRVAdapterAll.notifyDataSetChanged();
+            Log.d("===evaluate==","=Data="+itemsList.size());
+        }else {
+            getGoodList();
+        }
+
+        String  evaluateQS=SharedPreferencesUtils.getString(getActivity(),mParam1+"QS","");
+        if(!TextUtils.isEmpty(evaluateQS)){
+            Type BeanListQS = new TypeToken<List<SATISFACTIONDataBean>>() {}.getType();
+            List<SATISFACTIONDataBean> itemsListQS = new Gson().fromJson(evaluateQS, BeanListQS);
+            satisfactionDataBeanListQS.clear();
+            satisfactionDataBeanListQS.addAll(itemsListQS);
+            Log.d("===evaluate==","=Data=QS="+satisfactionDataBeanListQS.size());
+            baseRVAdapterSJ.notifyDataSetChanged();
+            reccy_SJMYDView.setVisibility(View.VISIBLE);
+        }else {
+            getShopFWBiaoQian(1);
+        }
+        String  evaluateSJ=SharedPreferencesUtils.getString(getActivity(),mParam1+"SJ","");
+        if(!TextUtils.isEmpty(evaluateSJ)){
+            Type BeanListSJ = new TypeToken<List<SATISFACTIONDataBean>>() {}.getType();
+            List<SATISFACTIONDataBean> itemsListSJ = new Gson().fromJson(evaluateSJ, BeanListSJ);
+            satisfactionDataBeanListSJ.clear();
+            satisfactionDataBeanListSJ.addAll(itemsListSJ);
+            Log.d("===evaluate==","=Data=SJ="+satisfactionDataBeanListQS.size());
+            baseRVAdapterQS.notifyDataSetChanged();
+            reccy_QSMYDView.setVisibility(View.VISIBLE);
+        }else {
+            getShopFWBiaoQian(2);
+        }
+
     }
     private void bumpProtocolPage(int protocolId) {
         showLoading();

@@ -408,12 +408,13 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 //
 
                                 }
-                                if (orderdetailreturnBean.getData().getReturnStatus().equals("4030")) {
+                                if (orderdetailreturnBean.getData().getReturnStatus().equals("4030")||orderdetailreturnBean.getData().getReturnStatus().equals("4040") ) {
                                     if (orderdetailreturnBean.getData().getType() == 3) {
-                                        if (orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
+                                        if (orderdetailreturnBean.getData().getGoodsReturnType() == 1) { //退款退货且选择商家上门取货
                                             tv_arrivestorestarttime.setVisibility(View.VISIBLE);
                                             Log.d("===时间==","=="+orderdetailreturnBean.getData().getArriveStoreStartTime());
-                                            setTimeData(orderdetailreturnBean.getData().getArriveStoreStartTime(),orderdetailreturnBean.getData().getArriveStoreEndTime(),false);
+                                            //待验货状态下且没有选择取货时间显示选择取货时间按钮
+                                            setTimeData(orderdetailreturnBean.getData().getArriveStoreStartTime(),orderdetailreturnBean.getData().getArriveStoreEndTime(),true);
                                         }
                                     }
                                 }
@@ -443,17 +444,15 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                         }
                                     }else  if (orderdetailreturnBean.getData().getType() == 3){//退货退款
                                         tv_arrivestorestarttime.setTextColor(Color.parseColor("#111314"));
-                                        setTimeData(orderdetailreturnBean.getData().getArriveStoreStartTime(),orderdetailreturnBean.getData().getArriveStoreEndTime(),true);
 
                                         if (orderdetailreturnBean.getData().getGoodsReturnType() == 0) {//退款成功
                                             ctl_address.setVisibility(View.GONE);
                                         }else if (orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
                                             if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getArriveStoreStartTime())) {
-
-                                                if(orderdetailreturnBeandto.getExtField1().equals("1")||orderdetailreturnBeandto.getExtField1().equals("2")){
-                                                    tv_arrivestorestarttime.setText("查看物流");
-                                                    tv_arrivestorestarttime.setTextColor(Color.parseColor("#0787F3"));
+                                                if(!orderdetailreturnBeandto.getExtField1().equals("3")){
                                                     tv_arrivestorestarttime.setVisibility(View.VISIBLE);
+                                                    setTimeData(orderdetailreturnBean.getData().getArriveStoreStartTime(),orderdetailreturnBean.getData().getArriveStoreEndTime(),true);
+
                                                 }else {
                                                     tv_arrivestorestarttime.setVisibility(View.GONE);
                                                 }
@@ -629,13 +628,13 @@ public class AfterSaleDetailsFragment extends BaseFragment {
             if(localDate.toString().equals(StartTime.split(" ")[0])){
                 String timeContent="今天"+startimeD+"-"+endtimeD;
                 Log.d("===getExtField1==","=="+orderdetailreturnBeandto.getExtField1());
-                if(isWuliu){
-                    if(orderdetailreturnBeandto.getExtField1().equals("1")||orderdetailreturnBeandto.getExtField1().equals("2")){
+                if(isWuliu){////极速达，准时达显示时间和查看物流按钮
+                    if(orderdetailreturnBeandto.getExtField1().equals("1")||orderdetailreturnBeandto.getExtField1().equals("2")){//显示时间 查看物流
                         timeContent=timeContent+"<font color='#0787F3'>"+" 查看物流" + "</font>";
                     }
                 }else {
-                    timeContent=timeContent+"<font color='#111314'>"+" 上门取件" + "</font>";
-
+//                    timeContent=timeContent+"<font color='#111314'>"+" 上门取件" + "</font>";
+                //全城配 显示时间
                 }
                 tv_arrivestorestarttime.setText(Html.fromHtml(timeContent));
             }else if(tomorrow.toString().equals(StartTime.split(" ")[0])){
@@ -645,7 +644,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                         timeContent=timeContent+"<font color='#0787F3'>"+" 查看物流" + "</font>";
                     }
                 }else {
-                    timeContent=timeContent+"<font color='#111314'>"+" 上门取件" + "</font>";
+//                    timeContent=timeContent+"<font color='#111314'>"+" 上门取件" + "</font>";
 
                 }
                 tv_arrivestorestarttime.setText(Html.fromHtml(timeContent));
@@ -657,7 +656,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                         timeContent=timeContent+"<font color='#0787F3'>"+" 查看物流" + "</font>";
                     }
                 }else {
-                    timeContent=timeContent+"<font color='#111314'>"+" 上门取件" + "</font>";
+//                    timeContent=timeContent+"<font color='#111314'>"+" 上门取件" + "</font>";
 
                 }
                 tv_arrivestorestarttime.setText(Html.fromHtml(timeContent));
