@@ -122,6 +122,8 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     TextView tv_pick_time = baseViewHolder.getView(R.id.tv_pick_time);
                     TextView tv_hintTime=baseViewHolder.getView(R.id.tv_hintTime);
                     TextView tv_hint = baseViewHolder.getView(R.id.tv_hint);
+                    tv_apply.setVisibility(View.GONE);
+                    ctl_apply.setVisibility(View.GONE);
                     tv_hintTime.setVisibility(View.GONE);
                     tv_hintTime.setText(dataDTO.getReturnStatusNote()+"");
                     String result = "0";
@@ -137,6 +139,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                         tv_pick_time.setVisibility(View.GONE);
                         tv_hint.setVisibility(View.GONE);
                     }
+
                     TextView tv_goods_name = baseViewHolder.getView(R.id.tv_goods_name);
 
                     RecyclerView pic_ry = baseViewHolder.getView(R.id.pic_ry);
@@ -218,7 +221,6 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                         }
                     }
                     if (dataDTO.getReturnStatus() == 4000) {
-
                         tv_apply.setText("取消申请");
                         if (dataDTO.getReturnReason().equals("1009")) {
                             tv_apply.setText("缺货");
@@ -313,9 +315,6 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                         tv_apply.setText(R.string.immediate_order);
                         tv_apply.setVisibility(View.VISIBLE);
                         ctl_apply.setVisibility(View.VISIBLE);
-                    } else {
-                        tv_apply.setVisibility(View.GONE);
-                        ctl_apply.setVisibility(View.GONE);
                     }
                 } catch (Exception e) {
                     e.printStackTrace();
