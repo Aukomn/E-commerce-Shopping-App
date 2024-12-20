@@ -50,19 +50,19 @@
         android:layout_marginBottom="@dimen/dp_12"
         android:orientation="horizontal">
         <LinearLayout
+            android:id="@+id/ll_allXZ"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:paddingLeft="@dimen/dp_12"
             android:layout_weight="1">
-            <CheckBox
+            <ImageView
                 android:id="@+id/checkbox_shopAll"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/select_check_btn"
-                android:button="@null"
-                android:enabled="false" />
+                android:src="@drawable/select_check_new_btn"
+                />
             <TextView
                 android:id="@+id/tv_yixuanNum"
                 android:layout_width="match_parent"
