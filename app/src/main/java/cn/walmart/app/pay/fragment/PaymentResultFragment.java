@@ -303,20 +303,20 @@ public class PaymentResultFragment extends BaseFragment {
 
     private String handlerDeliveryDsc(String deliveryDesc){
         if(!TextUtils.isEmpty(deliveryDesc)){
+            String day=deliveryDesc.replace("预计最快","").replace("送达","");
+            String desc="预计送达时间:"+day;
             if(!deliveryDesc.contains("-")){ //全程配
-                String day=deliveryDesc.replace("预计最快","").replace("送达","");
                 if("今天".equals(day)){
-                      return "预计送达时间"+day+"("+DateUtil.getWeek(new Date())+")08:00-21:00";
+                      return desc+"("+DateUtil.getWeek(new Date())+")08:00-21:00";
                 }else if("明天".equals(day)){
-                      return "预计送达时间"+day+"("+DateUtil.getWeek(new Date(System.currentTimeMillis()+24*60*60*1000))+")08:00-21:00";
+                      return desc+"("+DateUtil.getWeek(new Date(System.currentTimeMillis()+24*60*60*1000))+")08:00-21:00";
                 }else if("后天".equals(day)){
-                      return "预计送达时间"+day+"("+DateUtil.getWeek(new Date(System.currentTimeMillis()+2*24*60*60*1000))+")08:00-21:00";
+                      return desc+"("+DateUtil.getWeek(new Date(System.currentTimeMillis()+2*24*60*60*1000))+")08:00-21:00";
                 }else{
-                      return "预计送达时间"+day+" 08:00-21:00";
+                      return desc+" 08:00-21:00";
                 }
             }else{
-                String day=deliveryDesc.replace("预计最快","").replace("送达","");
-                return "预计送达时间"+day;
+                return desc;
             }
         }
         return "";
