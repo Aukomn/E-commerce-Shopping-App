@@ -494,6 +494,9 @@ public class PlatformHomeFragment extends BaseFragment {
                 isChangeAddressNoRefresh = false;
             }
         }
+        if (isHomeModel) {//每次都要刷新一下送达时间
+            getDeliveryTime();
+        }
 
     }
 
@@ -509,9 +512,6 @@ public class PlatformHomeFragment extends BaseFragment {
      * 获取/切换地址后，才可以请求首页组件和送达时间
      */
     private void requestHomeData() {
-        if (isHomeModel) {
-            getDeliveryTime();
-        }
         getWidgetsInfo(true, type, id);
     }
 
