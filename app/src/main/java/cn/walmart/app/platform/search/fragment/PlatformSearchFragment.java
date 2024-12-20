@@ -121,6 +121,8 @@ public class PlatformSearchFragment extends BaseFragment {
     private boolean isNewUi;
     private boolean foldSearchKeywordList = true;
 
+    private boolean layoutByClearHistory = false;
+
     public static SupportFragment newInstance() {
         PlatformSearchFragment fragment = new PlatformSearchFragment();
         return fragment;
@@ -260,6 +262,7 @@ public class PlatformSearchFragment extends BaseFragment {
                             .withRightClick(new View.OnClickListener() {
                                 @Override
                                 public void onClick(View v) {
+                                    layoutByClearHistory = true;
                                     clearSearchHistory();
                                     _getSearchHistoryListFromLocalAndRefreshUI();
                                 }
@@ -282,8 +285,11 @@ public class PlatformSearchFragment extends BaseFragment {
             @Override
             public void onLayoutCompleted(RecyclerView.State state) {
                 Log.d("Alex", "onLayoutCompleted");
-                showSoftInputFromWindow(_mActivity, mKeywordET);
-                showSoftInputFromWindow(_mActivity, mKeywordET);
+                if (!layoutByClearHistory) {
+                    showSoftInputFromWindow(_mActivity, mKeywordET);
+                    showSoftInputFromWindow(_mActivity, mKeywordET);
+                    layoutByClearHistory = false;
+                }
                 if (!foldSearchKeywordList) {
                     if (mKeywordVagueRV.getVisibility() == View.INVISIBLE) {
                         mKeywordRecordRV.setVisibility(View.VISIBLE);
