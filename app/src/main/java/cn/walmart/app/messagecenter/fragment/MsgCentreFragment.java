@@ -29,6 +29,7 @@ import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDe
 
 /**
  * @author j0d0pdy
+ * 消息通知
  */
 public class MsgCentreFragment extends BaseFragment {
     private static final String SP_KEY_NOTIFICATION_HINT_DATE = "notification_permission_hint_time";
