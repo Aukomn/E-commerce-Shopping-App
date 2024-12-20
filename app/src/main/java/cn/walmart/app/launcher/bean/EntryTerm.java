@@ -17,6 +17,7 @@ public class EntryTerm implements Parcelable {
     private boolean requireUpdate;
     private long entryTermsId;
     private String title;
+    private String fileUrl;
 
     public EntryTerm() {
     }
@@ -30,6 +31,7 @@ public class EntryTerm implements Parcelable {
         requireUpdate = in.readByte() != 0;
         entryTermsId = in.readLong();
         title = in.readString();
+        fileUrl = in.readString();
     }
 
     public static final Creator<EntryTerm> CREATOR = new Creator<EntryTerm>() {
@@ -108,6 +110,14 @@ public class EntryTerm implements Parcelable {
         this.title = title;
     }
 
+    public String getFileUrl() {
+        return fileUrl;
+    }
+
+    public void setFileUrl(String fileUrl) {
+        this.fileUrl = fileUrl;
+    }
+
     @Override
     public int describeContents() {
         return 0;
@@ -123,5 +133,6 @@ public class EntryTerm implements Parcelable {
         dest.writeByte((byte) (requireUpdate ? 1 : 0));
         dest.writeLong(entryTermsId);
         dest.writeString(title);
+        dest.writeString(fileUrl);
     }
 }
