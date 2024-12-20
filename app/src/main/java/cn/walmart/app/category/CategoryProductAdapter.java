@@ -118,7 +118,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                 holder.setGone(R.id.spend_save_tv, false);
 
                 holder.setText(R.id.saving_card_tv, couponTag.tagDesc);
-                return;
+                //return;
 
             } else if (couponTag.isInterestCard == 0 && !TextUtils.isEmpty(couponTag.tagDesc)) {
                 // 优惠券
@@ -127,7 +127,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                 holder.setGone(R.id.spend_save_tv, false);
 
                 holder.setText(R.id.coupon_tv, couponTag.tagDesc);
-                return;
+                //return;
             }
 
         } else {

@@ -64,11 +64,8 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
 
         ImageView ivPriceTag = holder.getView(R.id.ivPriceTag);
         TextView tvPrice = holder.getView(R.id.tvPrice);
-        TextView tvPriceUnit = holder.getView(R.id.tvPriceUnit);
-        TextView tvGoodsUnit = holder.getView(R.id.tvGoodsUnit);
         TextView tvStickPrice = holder.getView(R.id.tvStickPrice);
         ImageView ivAddBtn = holder.getView(R.id.ivAddBtn);
-        TextView tvAddCount = holder.getView(R.id.tvAddCount);
         int screenWidth = ScreenUtils.getScreenWidthNew();
         int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext, 24)) / 2;
         if (!TextUtils.isEmpty(item.getPictureUrl())) {
@@ -138,7 +135,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         }
         tvPrice.setTypeface(OtfUtil.getBogleBold());
         tvPrice.setText(mySpan);
-        setText(tvGoodsUnit, item.getGoodsUnit());
+        setText(holder.getView(R.id.tvGoodsUnit), item.getGoodsUnit());
         setText(tvStickPrice, PriceUtils.zHuan2(item.getStrikePrice()));
         tvStickPrice.setPaintFlags(tvStickPrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         if (item.getStockNum() > 0){
@@ -150,7 +147,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             holder.setGone(R.id.tvNoStock,true);
             holder.setGone(R.id.noStockView,true);
         }
-        setText(tvAddCount, item.getAddNum() > 0 ? String.valueOf(item.getAddNum()) : "");
+        setText(holder.getView(R.id.tvAddCount), item.getAddNum() > 0 ? String.valueOf(item.getAddNum()) : "");
         holder.addOnClickListener(R.id.ivPicture,R.id.ivAddBtn);
     }
 

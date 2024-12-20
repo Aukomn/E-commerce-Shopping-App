@@ -2,6 +2,7 @@ package cn.walmart.app.base.network.interceptor;
 
 
 import android.net.Uri;
+import android.text.TextUtils;
 import android.util.Log;
 
 import com.google.gson.Gson;
@@ -80,24 +81,30 @@ public class AppendParamsInterceptor implements Interceptor {
                 assert originalBody != null;
                 originalBody.writeTo(buffer);
                 String jsonString = buffer.readUtf8();
+                Log.d("===jsonString==","=="+jsonString);
+                if(!TextUtils.isEmpty(jsonString)){
+                    Log.d("===jsonString==","=222="+originalBody.contentType());
+                    if(!originalBody.contentType().toString().contains("form-data")){
+                        Gson gson = new Gson();
+                        // 解析JSON字符串为JsonObject
+                        JsonObject jsonObject = JsonParser.parseString(jsonString).getAsJsonObject();
 
-                Gson gson = new Gson();
-                // 解析JSON字符串为JsonObject
-                JsonObject jsonObject = JsonParser.parseString(jsonString).getAsJsonObject();
+                        // 修改JSON对象（这里只是示例，你可以根据需要进行修改）
+                        JsonArray jsonArray = new Gson().toJsonTree(ShareInfo.getInstance().getSids().split(",")).getAsJsonArray();
+                        jsonObject.add("sids", jsonArray);
+                        // 将修改后的JsonObject转换回字符串
+                        String modifiedJsonString = gson.toJson(jsonObject);
 
-                // 修改JSON对象（这里只是示例，你可以根据需要进行修改）
-                JsonArray jsonArray = new Gson().toJsonTree(ShareInfo.getInstance().getSids().split(",")).getAsJsonArray();
-                jsonObject.add("sids", jsonArray);
-                // 将修改后的JsonObject转换回字符串
-                String modifiedJsonString = gson.toJson(jsonObject);
+                        // 创建新的请求体
+                        RequestBody modifiedBody = RequestBody.create(Objects.requireNonNull(originalBody.contentType()), modifiedJsonString);
 
-                // 创建新的请求体
-                RequestBody modifiedBody = RequestBody.create(Objects.requireNonNull(originalBody.contentType()), modifiedJsonString);
+                        // 创建新的请求（复制原始请求并替换请求体）
+                        request = request.newBuilder()
+                                .post(modifiedBody)
+                                .build();
+                    }
 
-                // 创建新的请求（复制原始请求并替换请求体）
-                request = request.newBuilder()
-                        .post(modifiedBody)
-                        .build();
+                }
 
 
             }
