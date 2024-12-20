@@ -38,7 +38,7 @@ import java.util.Map;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.widget.view.textview.ImageTextHelper;
+import cn.walmart.app.widget.view.textview.FixedImageTextHelper;
 
 
 public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryProductEntity, BaseViewHolder> {
@@ -239,15 +239,12 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     /**
      * 商品标签及商品名称
      */
-    private void setProductName(TextView textView, String name,
-                                List<CategoryProductEntity.ScriptsDTO> scriptsDTOList) {
+    private void setProductName(TextView textView, String name, List<CategoryProductEntity.ScriptsDTO> scriptsDTOList) {
         CategoryProductEntity.ScriptsDTO tag = findTag(scriptsDTOList, 3);
-
         if (tag == null || TextUtils.isEmpty(tag.scriptIconUrl)) {
             textView.setText(name);
-
         } else {
-            new ImageTextHelper(textView).insertNetworkImage(tag.scriptIconUrl, name);
+            new FixedImageTextHelper(textView, ConvertUtils.dp2px(30)).insertNetworkImage(tag.scriptIconUrl, name);
         }
     }
 
@@ -385,7 +382,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         }
 
         if (item.stockNum != null && item.stockNum > 0) {
-            holder.setEnabled(R.id.btn_add, true);
+            holder.setEnabled(R.id.add_cart_layout, true);
             holder.setImageResource(R.id.btn_add, R.drawable.icon_add_cart);
 
             holder.getView(R.id.add_cart_layout).setOnClickListener(view -> {
@@ -394,7 +391,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                 }
             });
         } else {
-            holder.setEnabled(R.id.btn_add, false);
+            holder.setEnabled(R.id.add_cart_layout, false);
             holder.setImageResource(R.id.btn_add, R.drawable.icon_add_cart_disabled);
         }
     }

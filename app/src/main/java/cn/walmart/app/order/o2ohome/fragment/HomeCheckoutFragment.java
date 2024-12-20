@@ -686,7 +686,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             case R.id.ll_order_confirm_header:
             case R.id.tv_show_bubble:
                 //选择收货选择地址
-                start(ShopAddressSelectFragment.newInstance(true));
+                start(ShopAddressSelectFragment.newInstance(ShopAddressSelectFragment.FROM_CHECKOUT));
                 if (walmartCheckoutBean != null) {
                     //start(CheckoutAddressFragment.newInstance(walmartCheckoutBean.getReceiveAddress()));
                     /*String receiverId = mCurrentBean.getReceiver().getReceiverId() + "";
@@ -746,7 +746,13 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     new Handler().postDelayed(new Runnable() {
                         @Override
                         public void run() {
-                            showPopupAboveView(cb_checkbox_exchange_goods);
+                            var popup=showPopupAboveView(cb_checkbox_exchange_goods);
+                            ll_channel_list_popup.postDelayed(new Runnable() {
+                                @Override
+                                public void run() {
+                                    popup.dismiss();
+                                }
+                            },2000);
                         }
                     }, 300); // 延时300毫秒
                     return;
@@ -1193,10 +1199,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     isBestCoupon = bestCouponList.equals(currentCouponList);
                 }
                 discountAmount = userCoupon.getDiscountAmount();
+                //discountAmount = walmartCheckoutBean.getCouponShare();
                 //优惠券：
                 couponLayout.setData(discountAmount, isBestCoupon);
             }
-            tv_coupon_price2.setText("-￥" + PriceUtils.zHuan22(discountAmount));
+            tv_coupon_price2.setText("-￥" + PriceUtils.zHuan22(walmartCheckoutBean.getCouponShare()));
             llContainer.setVisibility(View.VISIBLE);
             emptyView.setVisibility(View.GONE);
             sessionId = walmartCheckoutBean.getSessionId();
@@ -2481,7 +2488,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     }
 
     // 假设这是你的Activity或Fragment中的方法
-    private void showPopupAboveView(View anchorView) {
+    private PopupWindow showPopupAboveView(View anchorView) {
         // 加载自定义布局
         LayoutInflater inflater = LayoutInflater.from(getContext());
         View popupView = inflater.inflate(R.layout.check_the_prompt, null);
@@ -2521,6 +2528,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
         // 设置PopupWindow的触摸事件监听器（可选）
         // ...
+        return popupWindow;
     }
 
     private PayPassDialog dialog;

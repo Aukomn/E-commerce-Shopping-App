@@ -13,7 +13,6 @@
         android:id="@+id/iv_empty_image"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:paddingBottom="@dimen/dp_16"
         android:src="@mipmap/img_empty_not_found" />
 
     <TextView
@@ -50,12 +49,11 @@
         android:paddingTop="@dimen/dp_9"
         android:paddingEnd="@dimen/dp_32"
         android:paddingBottom="@dimen/dp_9"
-        android:textSize="@dimen/sp_16"
-        android:textStyle="bold"
+        android:textSize="@dimen/dp_16"
         android:visibility="gone"
         app:normalBackgroundColor="@color/white"
         app:normalStrokeColor="@color/color_c9cdcf"
-        app:normalStrokeWidth="@dimen/dp_1"
+        app:normalStrokeWidth="0.5dp"
         app:normalTextColor="@color/color_111314"
         app:radius="999dp"
         android:text="切换地址"

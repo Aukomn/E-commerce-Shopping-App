@@ -12,6 +12,5 @@
         android:layout_width="281dp"
         android:layout_height="367dp"
         android:layout_gravity="center_horizontal"
-        android:scaleType="fitCenter"
-        android:src="@mipmap/recharge_reminder_icon" />
+        android:scaleType="fitCenter"/>
 </LinearLayout>

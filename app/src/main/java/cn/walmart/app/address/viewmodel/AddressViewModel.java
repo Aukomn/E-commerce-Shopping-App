@@ -8,7 +8,6 @@ import android.util.Log;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.MutableLiveData;
 
-import com.amap.api.maps2d.model.LatLng;
 import com.google.gson.Gson;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -267,6 +266,7 @@ public class AddressViewModel extends BaseViewModel {
                             }
                         }
                     }
+                    Log.i("AddressViewModel", "positioner:" + positioner);
                     ShareInfo info = ShareInfo.getInstance();
                     info.setPositioner(positioner);
                     info.setSids(sids.toString());

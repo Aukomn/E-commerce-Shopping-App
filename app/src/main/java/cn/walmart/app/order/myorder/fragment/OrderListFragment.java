@@ -20,6 +20,7 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.PopupWindow;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -153,7 +154,11 @@ public class OrderListFragment extends BaseFragment {
 
     @BindView(R.id.rv_order_list)
     RecyclerView mOrderListRV;
+    @BindView(R.id.networkErrorLayout)
+    RelativeLayout networkErrorLayout;
 
+    @BindView(R.id.retry)
+    TextView retry;
     private String payOrder;
 
     private OrderAdapter mAdapter = new OrderAdapter();
@@ -215,18 +220,24 @@ public class OrderListFragment extends BaseFragment {
         mRefreshLy.setEnableLoadMore(true);
         mRefreshLy.setOnRefreshListener(refreshLayout -> {
             params.firstPage();
+            mRefreshLy.setEnableLoadMore(true);
             getOrderList(false);
         });
-        YJGEmptyView yjgEmptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_ORDER);
+        YJGEmptyView yjgEmptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_ORDER_GO);
         mAdapter.setEmptyView(yjgEmptyView);
         mAdapter.setLoadMoreView(new YJGLoadMoreView());
         mAdapter.setEnableLoadMore(true);
         mAdapter.setUpFetchEnable(true);
-        mAdapter.setOnLoadMoreListener(() -> {
-            params.nextPage();
-            getOrderList(false);
+
+        retry.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Log.d("===重新加载==","===");
+                params.nextPage();
+                mRefreshLy.setEnableLoadMore(true);
+                getOrderList(false);
+            }
         });
-        mRefreshLy.setEnableLoadMore(true);
         mRefreshLy.setOnLoadMoreListener(new OnLoadMoreListener() {
             @Override
             public void onLoadMore(RefreshLayout refreshLayout) {
@@ -234,7 +245,11 @@ public class OrderListFragment extends BaseFragment {
                 getOrderList(false);
             }
         });
-        yjgEmptyView.setEmptyActionText("逛一逛");
+        mAdapter.setOnLoadMoreListener(() -> {
+            params.nextPage();
+            getOrderList(false);
+        });
+        yjgEmptyView.setEmptyActionText("去逛逛");
         yjgEmptyView.setEmptyActionBg(Color.parseColor("#FFFFFF"));
         yjgEmptyView.setEmptyActionStroke(Color.parseColor("#ffc9cdcf"));
         yjgEmptyView.setEmptyActionTextColor(Color.parseColor("#111314"));
@@ -247,14 +262,11 @@ public class OrderListFragment extends BaseFragment {
                     .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
                     .setIndex(MainFragment.TAB_INDEX_HOME));
             ((SupportFragment) getParentFragment()).popTo(MainFragment.class, false);
-
-
         });
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             // TODO 进入订单详情
             String orderId = mAdapter.getItem(i).orderCode;
             ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
-
 
         });
         mAdapter.setOnActionListener(new OrderAdapter.OnActionListener() {
@@ -344,11 +356,14 @@ public class OrderListFragment extends BaseFragment {
                 .showLastDivider()
                 .build());
         mOrderListRV.setAdapter(mAdapter);
+
         viewModel.orderList.observe(getViewLifecycleOwner(), data -> {
             if (mRefreshLy != null) {
                 mRefreshLy.finishRefresh();
                 mRefreshLy.finishLoadMore();
             }
+            networkErrorLayout.setVisibility(View.GONE);
+            mOrderListRV.setVisibility(View.VISIBLE);
             if (params.getCurrentPage() == 1) {
                 mAdapter.setNewData(data);
                 return;
@@ -357,6 +372,15 @@ public class OrderListFragment extends BaseFragment {
             }
             if(data.size()==0){
                 mAdapter.loadMoreEnd();
+
+            }
+        });
+        viewModel.firstPageSuccess.observe(getViewLifecycleOwner(), success -> {
+            if (success) {
+                networkErrorLayout.setVisibility(View.GONE);
+                mOrderListRV.setVisibility(View.VISIBLE);
+            } else {
+                networkErrorLayout.setVisibility(View.VISIBLE);
             }
         });
 
@@ -443,7 +467,7 @@ public class OrderListFragment extends BaseFragment {
         });
         RecyclerView recyclerView_shop=inflateCard.findViewById(R.id.recyclerView_shop);
         recyclerView_shop.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
-        CheckBox checkbox_shopAll=inflateCard.findViewById(R.id.checkbox_shopAll);
+        ImageView checkbox_shopAll=inflateCard.findViewById(R.id.checkbox_shopAll);
 
         TextView tv_yixuanNum=inflateCard.findViewById(R.id.tv_yixuanNum);
 //        int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 400, getResources().getDisplayMetrics());
@@ -454,7 +478,7 @@ public class OrderListFragment extends BaseFragment {
             public void onClick(View view) {
                 int image=0;
                 for (int i=0;i<itemListDTOS.size();i++){
-                    if(itemListDTOS.get(i).isCheckBox) {
+                    if(itemListDTOS.get(i).isCheckBox==1) {
                         image++;
                     }
                 }
@@ -471,7 +495,7 @@ public class OrderListFragment extends BaseFragment {
 //                isxuanzheShop=isxuanzheShop+itemListDTOS.get(i).num;
 //            }
 //        }
-        recyclerView_shop.setAdapter(new BaseRVAdapter(getActivity(),itemListDTOS) {
+        BaseRVAdapter baseRVAdapter1= new BaseRVAdapter(getActivity(),itemListDTOS) {
             @Override
             public int getLayoutId(int viewType) {
                 return R.layout.item_item_order_reason;
@@ -490,118 +514,132 @@ public class OrderListFragment extends BaseFragment {
                         .apply(GlideUtils.circleCrop(8))
                         .into(iv_picture_shop);
                 tv_title_shop.setText(itemListDTOS.get(position2).chineseName);
-                CheckBox checkbox_shop=holder.getView(R.id.checkbox_shop);
+                ImageView checkbox_shop=holder.getView(R.id.checkbox_shop);
                 tv_count_shop.setText("x"+itemListDTOS.get(position2).num);
                 TextView tv_shopstatus=holder.getTextView(R.id.tv_shopstatus);
                 tv_shopstatus.setVisibility(View.VISIBLE);
                 switch (itemListDTOS.get(position2).status){//商品状态 1-正常，2-无货，3-库存紧张，4-失效
                     case 1:
-                        itemListDTOS.get(position2).isCheckBox=true;
-                        checkbox_shop.setChecked(true);
+                        if(itemListDTOS.get(position2).isCheckBox==-1){
+                            itemListDTOS.get(position2).isCheckBox=1;
+                        }
+                        checkbox_shop.setImageResource(R.drawable.ic_checked);
                         tv_shopstatus.setVisibility(View.GONE);
                         break;
                     case 2:
-                        itemListDTOS.get(position2).isCheckBox=false;
+                        if(itemListDTOS.get(position2).isCheckBox==-1){
+                            itemListDTOS.get(position2).isCheckBox=2;
+                        }
                         tv_shopstatus.setText("无货");
-                        checkbox_shop.setChecked(false);
+                        checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
 
                         break;
                     case 3:
-                        itemListDTOS.get(position2).isCheckBox=true;
+                        if(itemListDTOS.get(position2).isCheckBox==-1){
+                        itemListDTOS.get(position2).isCheckBox=0;
+                        }
                         tv_shopstatus.setText("库存紧张");
-                        checkbox_shop.setChecked(true);
+                        checkbox_shop.setImageResource(R.mipmap.icon_uncheck);
 
                         break;
                     case 4:
-                        itemListDTOS.get(position2).isCheckBox=false;
+                        if(itemListDTOS.get(position2).isCheckBox==-1){
+                        itemListDTOS.get(position2).isCheckBox=2;
+                        }
                         tv_shopstatus.setText("已失效");
-                        checkbox_shop.setChecked(false);
+                        checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
 
                         break;
                 }
-                if(itemListDTOS.get(position2).isCheckBox){
-                    checkbox_shop.setChecked(true);
+                if(itemListDTOS.get(position2).isCheckBox==1){
                     isxuanzheShop++;
-                }else {
-                    checkbox_shop.setChecked(false);
+                    checkbox_shop.setImageResource(R.drawable.ic_checked);
+                }else  if(itemListDTOS.get(position2).isCheckBox==0){
+                    checkbox_shop.setImageResource(R.mipmap.icon_uncheck);
                     isxuanzheShop--;
+                }else {
+                    checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
                 }
+
                 if(isxuanzheShop>0){
-                    checkbox_shopAll.setChecked(true);
+                    checkbox_shopAll.setSelected(true);
                     tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
                 }else {
-                    checkbox_shopAll.setChecked(false);
+                    checkbox_shopAll.setSelected(false);
                     tv_yixuanNum.setText("已选0件");
                 }
-                checkbox_shop.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-                        checkbox_shop.setChecked(false);
-                        if(itemListDTOS.get(position2).status==4){
-                            showToast("商品已失效");
-                            return;
-                        }else if(itemListDTOS.get(position2).status==2){
-                            showToast("商品库存不足");
-                            return;
-                        }
-                        if(itemListDTOS.get(position2).isCheckBox){
-//                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
-                            isxuanzheShop=isxuanzheShop-1;
 
-                            checkbox_shop.setChecked(false);
-                            itemListDTOS.get(position2).isCheckBox=false;
-                        }else {
-//                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
-                            isxuanzheShop=isxuanzheShop+1;
-
-                            checkbox_shop.setChecked(true);
-                            itemListDTOS.get(position2).isCheckBox=true;
-                        }
-                        if(isxuanzheShop>0){
-                            checkbox_shopAll.setChecked(true);
-                            tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
-                        }else {
-                            checkbox_shopAll.setChecked(false);
-                            tv_yixuanNum.setText("已选0件");
-                        }
-                    }
-                });
                 holder.getView(R.id.ll_itemOnclick).setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
                         if(itemListDTOS.get(position2).status==4){
                             showToast("商品已失效");
+                            itemListDTOS.get(position2).isCheckBox=2;
                             return;
                         }else if(itemListDTOS.get(position2).status==2){
                             showToast("商品库存不足");
+                            itemListDTOS.get(position2).isCheckBox=2;
                             return;
                         }
-                        if(itemListDTOS.get(position2).isCheckBox){
+
+                        if(itemListDTOS.get(position2).isCheckBox==1){
 //                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
                             isxuanzheShop=isxuanzheShop-1;
-
-                            checkbox_shop.setChecked(false);
-                            itemListDTOS.get(position2).isCheckBox=false;
-                        }else {
+                            checkbox_shop.setImageResource(R.mipmap.icon_uncheck);
+                            itemListDTOS.get(position2).isCheckBox=0;
+                        }else if(itemListDTOS.get(position2).isCheckBox==0){
 //                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
                             isxuanzheShop=isxuanzheShop+1;
-
-                            checkbox_shop.setChecked(true);
-                            itemListDTOS.get(position2).isCheckBox=true;
+                            checkbox_shop.setImageResource(R.drawable.ic_checked);
+                            itemListDTOS.get(position2).isCheckBox=1;
                         }
-
                         if(isxuanzheShop>0){
-                            checkbox_shopAll.setChecked(true);
+                            checkbox_shopAll.setSelected(true);
                             tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
                         }else {
-                            checkbox_shopAll.setChecked(false);
+                            checkbox_shopAll.setSelected(false);
                             tv_yixuanNum.setText("已选0件");
                         }
                     }
                 });
             }
 
+        };
+        inflateCard.findViewById(R.id.ll_allXZ).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                isxuanzheShop=0;
+                if(checkbox_shopAll.isSelected()){
+                    checkbox_shopAll.setSelected(false);
+                    for (int i=0;i<itemListDTOS.size();i++){
+                        if(itemListDTOS.get(i).status==1){
+                            itemListDTOS.get(i).isCheckBox=0;
+                        }else if(itemListDTOS.get(i).status==3){
+                            itemListDTOS.get(i).isCheckBox=0;
+                        }else {
+                            itemListDTOS.get(i).isCheckBox=2;
+                        }
+                    }
+
+                }else {
+                    checkbox_shopAll.setSelected(true);
+                    for (int i=0;i<itemListDTOS.size();i++){
+                        if(itemListDTOS.get(i).status==1){
+                            itemListDTOS.get(i).isCheckBox=1;
+                        }else if(itemListDTOS.get(i).status==3){
+                            itemListDTOS.get(i).isCheckBox=0;
+                        }else {
+                            itemListDTOS.get(i).isCheckBox=2;
+                        }
+                    }
+
+                }
+
+                baseRVAdapter1.notifyDataSetChanged();
+            }
         });
+
+        recyclerView_shop.setAdapter(baseRVAdapter1);
         popupWindowCard.showAtLocation(getActivity().findViewById(R.id.ly_pull_refresh),
                 Gravity.BOTTOM, 0, 0);
 
@@ -652,7 +690,7 @@ public class OrderListFragment extends BaseFragment {
         AddCartReq params = AddCartReq.getParams();
         List<AddCartReq.GoodsReq> goodsReqList=new ArrayList<>();
         for (int i=0;i<itemListDTOS.size();i++){
-            if(itemListDTOS.get(i).isCheckBox){
+            if(itemListDTOS.get(i).isCheckBox==1){
                 AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(
                         0, itemListDTOS.get(i).num, itemListDTOS.get(i).storeMpId+""
                 );
@@ -1363,7 +1401,7 @@ public class OrderListFragment extends BaseFragment {
                             itemListDTOS.addAll(result.data.itemList);
                             isxuanzheShopAdd=0;
                             for (int i=0;i<itemListDTOS.size();i++){
-                                itemListDTOS.get(i).isCheckBox=true;
+                                itemListDTOS.get(i).isCheckBox=1;
 //                                isxuanzheShopAdd=isxuanzheShopAdd+itemListDTOS.get(i).num;
                                 isxuanzheShopAdd=isxuanzheShopAdd+1;
 

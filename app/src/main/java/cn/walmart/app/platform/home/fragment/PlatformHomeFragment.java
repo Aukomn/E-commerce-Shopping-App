@@ -316,6 +316,7 @@ public class PlatformHomeFragment extends BaseFragment {
     private boolean isHomeModel = true;
     private String type = "1";
     private String id = null;
+    private boolean isChangeAddressNoRefresh = false;
 
     public static PlatformHomeFragment newInstance(String id) {
         Bundle args = new Bundle();
@@ -488,9 +489,13 @@ public class PlatformHomeFragment extends BaseFragment {
         }
 
         if (ShareInfo.getInstance().isPositionerInited()) {
-            if (mCmsHomeAdapter == null || mCmsHomeAdapter.getData().isEmpty()) {
+            if (mCmsHomeAdapter == null || mCmsHomeAdapter.getData().isEmpty() || isChangeAddressNoRefresh) {
                 requestHomeData();
+                isChangeAddressNoRefresh = false;
             }
+        }
+        if (isHomeModel) {//每次都要刷新一下送达时间
+            getDeliveryTime();
         }
 
     }
@@ -507,9 +512,6 @@ public class PlatformHomeFragment extends BaseFragment {
      * 获取/切换地址后，才可以请求首页组件和送达时间
      */
     private void requestHomeData() {
-        if (isHomeModel) {
-            getDeliveryTime();
-        }
         getWidgetsInfo(true, type, id);
     }
 
@@ -542,6 +544,8 @@ public class PlatformHomeFragment extends BaseFragment {
                 setRlNewLocationVisible();
                 if (isVisible()) {
                     requestHomeData();
+                }else {
+                    isChangeAddressNoRefresh = true;
                 }
                 break;
         }
@@ -802,6 +806,13 @@ public class PlatformHomeFragment extends BaseFragment {
         mCmsHomeAdapter.setEnableLoadMore(true);
         mCmsHomeAdapter.setHeaderFooterEmpty(false, false);
         mContainerRV.setAdapter(mCmsHomeAdapter);
+        mCmsHomeAdapter.setLoadMoreView(new YJGLoadMoreView());
+        mCmsHomeAdapter.setEnableLoadMore(true);
+        mCmsHomeAdapter.setUpFetchEnable(true);
+
+//        mCmsHomeAdapter.loadMoreEnd();
+
+
         mRefreshLy.setEnableLoadMore(false);
         mRefreshLy.setOnMultiPurposeListener(new SimpleMultiPurposeListener() {
             @Override
@@ -1177,10 +1188,12 @@ public class PlatformHomeFragment extends BaseFragment {
         String positioner = ShareInfo.getInstance().getPositioner();
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
             //TODO 加载兜底图
+            hideLoading();
             mCmsHomeAdapter.setEmptyView(getEmptyView());
             mCmsHomeAdapter.setNewData(null);
             return;
         }
+        mRefreshLy.setEnableLoadMore(true);
         showLoadingDialog(getContext());
         RetrofitClient.getInstance().getNewApiService()
                 .getPageWidget("zh_CN", type, cityCode, areaCode, latLng.latitude, latLng.longitude, positioner, id, null, null)
@@ -1824,6 +1837,7 @@ public class PlatformHomeFragment extends BaseFragment {
      * 兜底图
      */
     private YJGEmptyView getEmptyView() {
+        mRefreshLy.setEnableLoadMore(false);
         layoutCategoryFilter.setVisibility(View.GONE);
         setTopViewStyle(true);
         if (emptyView == null) {

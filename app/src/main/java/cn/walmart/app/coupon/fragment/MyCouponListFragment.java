@@ -3,44 +3,28 @@ package cn.walmart.app.coupon.fragment;
 import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.Toast;
+import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.blankj.utilcode.util.GsonUtils;
-import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
-import com.sobot.chat.api.apiUtils.GsonUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
-import org.greenrobot.eventbus.EventBus;
-import org.json.JSONObject;
-
+import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.coupon.adapters.CouponListAdapter;
-import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
-import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
-import cn.walmart.app.utils.JsonHelper;
-import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import butterknife.BindView;
-import io.flutter.Log;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -70,10 +54,9 @@ public class MyCouponListFragment extends BaseFragment {
 
     @BindView(R.id.rv_coupons_list)
     RecyclerView rv_coupons_list;
-
     CouponListAdapter couponsItemAdapter;
     private int mCurPageNum = 1;
-    private int mPageSize = 12;
+    private int mPageSize = 10;
     private String mCurSelectCate = "";
 
 
@@ -128,6 +111,9 @@ public class MyCouponListFragment extends BaseFragment {
         rv_coupons_list.setAdapter(couponsItemAdapter);
 //        mRefreshLy.setEnableRefresh(true);
         mRefreshLy.setOnRefreshListener(refreshLayout -> {
+            if (couponsItemAdapter.getFooterLayoutCount() > 0) {
+                couponsItemAdapter.removeAllFooterView();
+            }
             if (null != couponsItemAdapter) couponsItemAdapter.setEnableLoadMore(false);
             mCurPageNum = 1;
             getCouponListByType(false, false);
@@ -166,6 +152,9 @@ public class MyCouponListFragment extends BaseFragment {
     private void setPageData(MyCouponItemBean resultBean, boolean isLoadMore) {
         mRefreshLy.finishRefresh();
 
+        if (couponsItemAdapter.getFooterLayoutCount() > 0) {
+            couponsItemAdapter.removeAllFooterView();
+        }
         if (mCurPageNum == 1) {
             couponsItemAdapter.setNewData(resultBean.getData());
         } else {
@@ -183,7 +172,10 @@ public class MyCouponListFragment extends BaseFragment {
     private void checkNoMoreData(int total) {
         couponsItemAdapter.loadMoreComplete();
         if (mPageSize > total) {
+            couponsItemAdapter.addFooterView(LayoutInflater.from(requireContext()).inflate(R.layout.footer_no_more, null));
             couponsItemAdapter.setEnableLoadMore(false);
+            mRefreshLy.finishLoadMore();
+            mRefreshLy.setEnableLoadMore(false);
         } else {
             couponsItemAdapter.setEnableLoadMore(true);
         }

@@ -9,7 +9,6 @@ import android.text.Html;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
-import android.text.style.ImageSpan;
 import android.util.Log;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -50,8 +49,8 @@ import cn.walmart.app.address.model.PoiInfo;
 import cn.walmart.app.address.permission.ApplyPermission;
 import cn.walmart.app.address.permission.ProxyApplyPermissions;
 import cn.walmart.app.address.viewmodel.AddressViewModel;
-import cn.walmart.app.address.widget.AddressTagUtil;
 import cn.walmart.app.address.widget.ShopAddressSearchBar;
+import cn.walmart.app.address.widget.TagSpan;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
@@ -80,24 +79,20 @@ import pub.devrel.easypermissions.EasyPermissions;
 public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch.OnPoiSearchListener,
         LocationManager.LocationHandler, ApplyPermission {
 
-    //是否从确认订单页跳入
-    boolean formCheckout = false;
-    String hideNearby = "0";
-    public static final String EXTRA_CHECKOUT_TYPE = "formCheckout";
-    public static final String EXTRA_HIDENEARBY_TYPE = "formCheckout";
+    public static final String EXTRA_FROM_PAGE_TYPE = "formPageType";
+    /** 从默认进入的 */
+    public static final int FROM_DEFAULT = 0;
+    /** 从结算页进入的 */
+    public static final int FROM_CHECKOUT = 1;
+    /** 从用户中心进入的 */
+    public static final int FROM_USER_CENTER = 2;
     private Gson mGson;
+    //默认首页进入
+    private int fromPage = FROM_DEFAULT;
 
-    public static ShopAddressSelectFragment newInstance(boolean formCheckout) {
+    public static ShopAddressSelectFragment newInstance(int fromType) {
         Bundle bundle = new Bundle();
-        bundle.putBoolean(EXTRA_CHECKOUT_TYPE, formCheckout);
-        ShopAddressSelectFragment fragment = new ShopAddressSelectFragment();
-        fragment.setArguments(bundle);
-        return fragment;
-    }
-
-    public static ShopAddressSelectFragment newInstance(String formCheckout) {
-        Bundle bundle = new Bundle();
-        bundle.putString(EXTRA_HIDENEARBY_TYPE, formCheckout);
+        bundle.putInt(EXTRA_FROM_PAGE_TYPE, fromType);
         ShopAddressSelectFragment fragment = new ShopAddressSelectFragment();
         fragment.setArguments(bundle);
         return fragment;
@@ -162,6 +157,9 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     /** 配送手机号 */
     @BindView(R.id.tv_address_mobile)
     TextView tv_address_mobile;
+    /** 收货地址标题 */
+    @BindView(R.id.address_title_tv)
+    TextView address_title_tv;
 
     @BindView(R.id.ll_harvest_address)
     LinearLayout ll_harvest_address;
@@ -185,6 +183,12 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     /** 定位失败提示 */
     @BindView(R.id.tv_location_fail)
     TextView tv_location_fail;
+    /** 标题 */
+    @BindView(R.id.appbar_title)
+    TextView appbar_title;
+    /** 用户中心收货地址空列表展示 */
+    @BindView(R.id.no_address_empty)
+    LinearLayout no_address_empty;
 
 
     /** 附近地址adapter */
@@ -196,6 +200,17 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     private boolean mIsPop;
     private boolean mIsFirst = true;
     private ProxyApplyPermissions mProxyApplyPermissions;
+
+    //是否从确认订单页跳入
+    private boolean isFormCheckout() {
+        return fromPage == FROM_CHECKOUT;
+    }
+
+    //是否从个人中心页跳入
+    private boolean isFormUserCenter() {
+        return fromPage == FROM_USER_CENTER;
+    }
+
 
     @Override
     protected int getLayoutId() {
@@ -308,8 +323,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
         if (getArguments() != null) {
-            formCheckout = getArguments().getBoolean(EXTRA_CHECKOUT_TYPE);
-            hideNearby = getArguments().getString(EXTRA_HIDENEARBY_TYPE);
+            fromPage = getArguments().getInt(EXTRA_FROM_PAGE_TYPE, FROM_DEFAULT);
         }
 
 
@@ -353,15 +367,17 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         });
 
         mSearchBar = findViewById(R.id.search_bar);
-        if (formCheckout) {
+        if (isFormCheckout()) {
             mAddressExpand = true;
             mSearchBar.setVisibility(View.GONE);
             ll_nearby_addresses.setVisibility(View.GONE);
         }
-        if (!TextUtils.isEmpty(hideNearby)) {
-            if (hideNearby.equals("1")) {
-                ll_nearby_addresses.setVisibility(View.GONE);
-            }
+        if (isFormUserCenter()) {
+            appbar_title.setText("收货地址");
+            mAddressExpand = true;
+            mSearchBar.setVisibility(View.GONE);
+            ll_nearby_addresses.setVisibility(View.GONE);
+            ll_current_address.setVisibility(View.GONE);
         }
 
         city_name = findViewById(R.id.city_name);
@@ -386,15 +402,16 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         rv_shipping_list.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
         addressListItemAdapter = new AddressListItemAdapter(null);
         rv_shipping_list.setAdapter(addressListItemAdapter);
-        addressListItemAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
-            @Override
-            public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-
-                AddressListItem info = (AddressListItem) addressListItemAdapter.getData().get(i);
-                AddressInfo addressInfo = AddressInfo.buildAddressInfo(info);
-                generateDeliveryAddress(addressInfo, true);
-            }
-        });
+        if (!isFormUserCenter()) {//个人中心的收货地址列表不能点击换地址
+            addressListItemAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
+                @Override
+                public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+                    AddressListItem info = (AddressListItem) addressListItemAdapter.getData().get(i);
+                    AddressInfo addressInfo = AddressInfo.buildAddressInfo(info);
+                    generateDeliveryAddress(addressInfo, true);
+                }
+            });
+        }
         addressListItemAdapter.setOnItemChildClickListener(getOnItemChildClickListener());
         rv_location_list.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
         locationListItemAdapter = new LocationListItemAdapter(null);
@@ -407,11 +424,15 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 generateLocationAddress(new LatLng(point.getLatitude(), point.getLongitude()), info, 2, true);
             }
         });
-        refreshUI();
+        refreshUI(true);
         loadAddressList();
     }
 
     private void setDeliveryAddress(int source) {
+        if (isFormUserCenter()) {
+            ll_current_address.setVisibility(View.GONE);
+            return;
+        }
         CurrentAddressInfo addressInfo = ShareInfo.getInstance().getAddressInfo();
         if (addressInfo != null && addressInfo.deliveryAddressInfo != null) {
             ll_delivery_info.setVisibility(View.VISIBLE);
@@ -422,7 +443,8 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             ll_delivery_info.setVisibility(View.GONE);
         }
         String address = ShareInfo.getInstance().getAddress(true);
-        if (!TextUtils.isEmpty(address) && !ShareInfo.getInstance().isDefaultLocation()) {
+        if (!TextUtils.isEmpty(address) && ShareInfo.getInstance().hasAddress()
+                && !ShareInfo.getInstance().isDefaultLocation()) {
             ll_current_address.setVisibility(View.VISIBLE);
             tv_shipping_address.setText(address);
         } else {
@@ -431,16 +453,29 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     }
 
     public void refreshUI() {
+        refreshUI(false);
+    }
+
+    public void refreshUI(boolean init) {
         setDeliveryAddress(7);
         setLocationFailVisible(2);
         setNoPermissionVisible(4);
         if (hasAddressInfo()) {
+            if (isFormUserCenter()) {
+                address_title_tv.setVisibility(View.GONE);
+                no_address_empty.setVisibility(View.GONE);
+            }
             ll_harvest_address.setVisibility(View.VISIBLE);
             setAddressData();
         } else if (addressVOList != null && addressVOList.size() == 0) {
             addressListItemAdapter.setNewData(addressVOList);
             ll_harvest_address.setVisibility(View.GONE);
             rl_expand.setVisibility(View.GONE);
+            if (!init && isFormUserCenter()) {
+                no_address_empty.setVisibility(View.VISIBLE);
+            } else {
+                no_address_empty.setVisibility(View.GONE);
+            }
         }
     }
 
@@ -488,7 +523,6 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     @Override
     public void applyPermissionSuccess() {
         setNoPermissionVisible(1);
-        showLoading();
         startLocation(5);
     }
 
@@ -522,6 +556,10 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     }
 
     private void setNoPermissionVisible(int source) {
+        if (fromPage != FROM_DEFAULT) {
+            no_permission.setVisibility(View.GONE);
+            return;
+        }
         if (locationAndGpsEnable() || hasAddressInfo()) {
             no_permission.setVisibility(View.GONE);
         } else {
@@ -530,7 +568,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     }
 
     private void setLocationFailVisible(int source) {
-        if (!hasAddressInfo() || formCheckout) {
+        if (!hasAddressInfo() || fromPage != FROM_DEFAULT) {
             ll_location_fail.setVisibility(View.GONE);
             return;
         }
@@ -561,7 +599,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     private void editAddress(AddressListItem info) {
         if (info != null) {
             AddressInfo addressInfo = AddressInfo.buildAddressInfo(info);
-            startForResult(AddressEditFragment.newInstance(addressInfo, formCheckout), EDIT_ADDRESS);
+            startForResult(AddressEditFragment.newInstance(addressInfo, isFormCheckout()), EDIT_ADDRESS);
         } else {
             startForResult(AddressEditFragment.newInstance(null), EDIT_ADDRESS);
         }
@@ -570,21 +608,22 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
     //定位
     private void locate(boolean isFirst) {
-        mIsFirst = false;
-        if (mLocating)
+        if (fromPage != FROM_DEFAULT) return;
+        if (mLocating) {
             return;
+        }
+        mIsFirst = false;
         setNoPermissionVisible(3);
         if (!locationAndGpsEnable()) {
             if (isFirst) {
                 setLocationFailVisible(2);
             }
         } else {
-            if (isFirst && !hasAddressInfo()) {
-                startLocation(4);
-            } else {
-                showLoading();
-                startLocation(4);
-            }
+//            if (isFirst && !hasAddressInfo()) {
+//                startLocation(4);
+//            } else {
+            startLocation(4);
+//            }
         }
     }
 
@@ -599,10 +638,11 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     }
 
     public void startLocation(int source) {
-        if (formCheckout) {
-            hideLoading();
+        if (fromPage != FROM_DEFAULT) {
             return;
         }
+        Log.i("AddressSelect", "startLocation:" + source);
+        showLoading();
         LocationManager.getInstance().addLocationHandler(this);
         LocationManager.getInstance().startLocation(false, new LocationManager.LocationPermissionHandler() {
             @Override
@@ -684,14 +724,16 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             if (item.getIsDefault() == 1) {
                 String defaultText = "默认";
                 spannableStringBuilder.append(defaultText);
-                ImageSpan tagSpan = AddressTagUtil.getTagSpan(getContext(), R.layout.tag_default, defaultText);
+//                ImageSpan tagSpan = AddressTagUtil.getTagSpan(getContext(), R.layout.tag_default, defaultText);
+                TagSpan tagSpan = new TagSpan(getContext(), "#F16E0D", "#FFEFC6", 8);
                 spannableStringBuilder.setSpan(tagSpan, 0, defaultText.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
             if (!TextUtils.isEmpty(item.getAddressLabel())) {
                 int start = spannableStringBuilder.length();
                 spannableStringBuilder.append(item.getAddressLabel());
                 int end = start + item.getAddressLabel().length();
-                ImageSpan tagSpan = AddressTagUtil.getTagSpan(getContext(), R.layout.tag_address_label, item.getAddressLabel());
+//                ImageSpan tagSpan = AddressTagUtil.getTagSpan(getContext(), R.layout.tag_address_label, item.getAddressLabel());
+                TagSpan tagSpan = new TagSpan(getContext(), "#0787F3", "#CFE9FF", 7.5f);
                 spannableStringBuilder.setSpan(tagSpan, start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
             spannableStringBuilder.append(detail);
@@ -708,6 +750,8 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             String[] arrs = detailAddress.split(" ");
             if (arrs.length >= 3) {
                 return arrs[1] + arrs[2];
+            } else if (arrs.length >= 2) {
+                return arrs[0] + arrs[1];
             }
             return "";
         }
@@ -724,7 +768,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             setSelectLocationCity();
         }
         if (!StringUtil.isEmpty(ShareInfo.getInstance().getAddress())) {
-            ll_current_address.setVisibility(View.VISIBLE);
+//            ll_current_address.setVisibility(View.VISIBLE);
 //            tv_shipping_address.setText(ShareInfo.getInstance().getAddress());
 //            setDeliveryAddress(2);
             refreshUI();
@@ -843,14 +887,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 }
             }
             if (mPoiInfos != null && mPoiInfos.size() > 0) {
-                if (!formCheckout) {
-                    ll_nearby_addresses.setVisibility(View.VISIBLE);
-                    if (!TextUtils.isEmpty(hideNearby)) {
-                        if (hideNearby.equals("1")) {
-                            ll_nearby_addresses.setVisibility(View.GONE);
-                        }
-                    }
-                }
+                ll_nearby_addresses.setVisibility(fromPage != FROM_DEFAULT ? View.GONE : View.VISIBLE);
                 locationListItemAdapter.setNewData(mPoiInfos);
                 if (!StringUtil.isEmpty(ShareInfo.getInstance().getAddress())) {
                     ll_current_address.setVisibility(View.VISIBLE);

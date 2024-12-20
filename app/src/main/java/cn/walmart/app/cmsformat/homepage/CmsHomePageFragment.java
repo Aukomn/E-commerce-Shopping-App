@@ -512,8 +512,12 @@ public class CmsHomePageFragment extends HomeShopBaseFragment implements Locatio
                         String detail = "";
                         if (addressItem.getDetailAddress() != null) {
                             String[] arrs = addressItem.getDetailAddress().split(" ");
-                            if (arrs != null && arrs.length >= 3) {
+                            if (arrs.length >= 3) {
                                 detail = arrs[1] + arrs[2];
+                            } else if (arrs.length == 2) {
+                                detail = arrs[0] + arrs[1];
+                            } else if (arrs.length == 1) {
+                                detail = arrs[0];
                             }
                         }
                         //附近有收货地址，需要改变位置

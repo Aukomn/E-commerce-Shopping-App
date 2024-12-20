@@ -1,7 +1,5 @@
 package cn.walmart.app.order.platform.fragment;
 
-import static cn.walmart.app.utils.AppCommonValueUtils.setTextPriceNoUnit;
-
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ClipData;
@@ -32,12 +30,10 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 
 import com.amap.api.maps2d.AMap;
 import com.amap.api.maps2d.CameraUpdateFactory;
@@ -244,8 +240,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     TextView contactMerchantLine;
     @BindView(R.id.tv_stateOrder)
     TextView tv_stateOrder;
-    @BindView(R.id.view_lineOrderTwo)
-    View view_lineOrderTwo;
     @BindView(R.id.view_lineOrder)
     View view_lineOrder;
 
@@ -307,7 +301,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     @BindView(R.id.cardview_more)
     LinearLayout cardview_more;
     @BindView(R.id.tv_ZaiCiOpen)
-    TextView tv_ZaiCiOpen;
+    StateButton tv_ZaiCiOpen;
     @BindView(R.id.tv_shenqingshou)
     TextView tv_shenqingshou;
     @BindView(R.id.btn_MoreOrBtn)
@@ -699,7 +693,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                 break;
             case R.id.tv_shenqingshou://申请售后
-                start(ApplySaleListsFragment.newInstance(orderId));
+                startWithPop(ApplySaleListsFragment.newInstance(orderId));
 
                 break;
             case R.id.tv_shanchudingdan://删除订单
@@ -923,7 +917,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         });
         RecyclerView recyclerView_shop=inflateCard.findViewById(R.id.recyclerView_shop);
         recyclerView_shop.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
-        CheckBox checkbox_shopAll=inflateCard.findViewById(R.id.checkbox_shopAll);
+        ImageView checkbox_shopAll=inflateCard.findViewById(R.id.checkbox_shopAll);
 
         TextView tv_yixuanNum=inflateCard.findViewById(R.id.tv_yixuanNum);
 
@@ -932,7 +926,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             public void onClick(View view) {
                 int image=0;
                 for (int i=0;i<itemListDTOS.size();i++){
-                    if(itemListDTOS.get(i).isCheckBox) {
+                    if(itemListDTOS.get(i).isCheckBox==1) {
                         image++;
                     }
                 }
@@ -951,7 +945,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //
 //            }
 //        }
-        recyclerView_shop.setAdapter(new BaseRVAdapter(getActivity(),itemListDTOS) {
+        BaseRVAdapter baseRVAdapter1= new BaseRVAdapter(getActivity(),itemListDTOS) {
             @Override
             public int getLayoutId(int viewType) {
                 return R.layout.item_item_order_reason;
@@ -970,116 +964,132 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         .apply(GlideUtils.circleCrop(8))
                         .into(iv_picture_shop);
                 tv_title_shop.setText(itemListDTOS.get(position2).chineseName);
-                CheckBox checkbox_shop=holder.getView(R.id.checkbox_shop);
+                ImageView checkbox_shop=holder.getView(R.id.checkbox_shop);
                 tv_count_shop.setText("x"+itemListDTOS.get(position2).num);
                 TextView tv_shopstatus=holder.getTextView(R.id.tv_shopstatus);
                 tv_shopstatus.setVisibility(View.VISIBLE);
                 switch (itemListDTOS.get(position2).status){//商品状态 1-正常，2-无货，3-库存紧张，4-失效
                     case 1:
-                        itemListDTOS.get(position2).isCheckBox=true;
-                        checkbox_shop.setChecked(true);
+                        if(itemListDTOS.get(position2).isCheckBox==-1){
+                            itemListDTOS.get(position2).isCheckBox=1;
+                        }
+                        checkbox_shop.setImageResource(R.drawable.ic_checked);
                         tv_shopstatus.setVisibility(View.GONE);
                         break;
                     case 2:
-                        itemListDTOS.get(position2).isCheckBox=false;
+                        if(itemListDTOS.get(position2).isCheckBox==-1){
+                            itemListDTOS.get(position2).isCheckBox=2;
+                        }
                         tv_shopstatus.setText("无货");
-                        checkbox_shop.setChecked(false);
+                        checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
 
                         break;
                     case 3:
-                        itemListDTOS.get(position2).isCheckBox=true;
+                        if(itemListDTOS.get(position2).isCheckBox==-1){
+                            itemListDTOS.get(position2).isCheckBox=0;
+                        }
                         tv_shopstatus.setText("库存紧张");
-                        checkbox_shop.setChecked(true);
+                        checkbox_shop.setImageResource(R.mipmap.icon_uncheck);
+
                         break;
                     case 4:
-                        itemListDTOS.get(position2).isCheckBox=false;
+                        if(itemListDTOS.get(position2).isCheckBox==-1){
+                            itemListDTOS.get(position2).isCheckBox=2;
+                        }
                         tv_shopstatus.setText("已失效");
-                        checkbox_shop.setChecked(false);
+                        checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
 
                         break;
                 }
-                if(itemListDTOS.get(position2).isCheckBox){
-                    checkbox_shop.setChecked(true);
+                if(itemListDTOS.get(position2).isCheckBox==1){
                     isxuanzheShop++;
-                }else {
-
-                    checkbox_shop.setChecked(false);
+                    checkbox_shop.setImageResource(R.drawable.ic_checked);
+                }else  if(itemListDTOS.get(position2).isCheckBox==0){
+                    checkbox_shop.setImageResource(R.mipmap.icon_uncheck);
                     isxuanzheShop--;
+                }else {
+                    checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
                 }
+
                 if(isxuanzheShop>0){
-                    checkbox_shopAll.setChecked(true);
+                    checkbox_shopAll.setSelected(true);
                     tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
                 }else {
-                    checkbox_shopAll.setChecked(false);
+                    checkbox_shopAll.setSelected(false);
                     tv_yixuanNum.setText("已选0件");
                 }
 
-                checkbox_shop.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-                        checkbox_shop.setChecked(false);
-                        if(itemListDTOS.get(position2).status==4){
-                            showToast("商品已失效");
-                            return;
-                        }else if(itemListDTOS.get(position2).status==2){
-                            showToast("商品库存不足");
-                            return;
-                        }
-                        if(itemListDTOS.get(position2).isCheckBox){
-//                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
-                            isxuanzheShop=isxuanzheShop-1;
-
-                            checkbox_shop.setChecked(false);
-                            itemListDTOS.get(position2).isCheckBox=false;
-                        }else {
-//                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
-                            isxuanzheShop=isxuanzheShop+1;
-                            checkbox_shop.setChecked(true);
-                            itemListDTOS.get(position2).isCheckBox=true;
-                        }
-                        if(isxuanzheShop>0){
-                            checkbox_shopAll.setChecked(true);
-                            tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
-                        }else {
-                            checkbox_shopAll.setChecked(false);
-                            tv_yixuanNum.setText("已选0件");
-                        }
-                    }
-                });
                 holder.getView(R.id.ll_itemOnclick).setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
                         if(itemListDTOS.get(position2).status==4){
                             showToast("商品已失效");
+                            itemListDTOS.get(position2).isCheckBox=2;
                             return;
                         }else if(itemListDTOS.get(position2).status==2){
                             showToast("商品库存不足");
+                            itemListDTOS.get(position2).isCheckBox=2;
                             return;
                         }
-                        if(itemListDTOS.get(position2).isCheckBox){
+
+                        if(itemListDTOS.get(position2).isCheckBox==1){
 //                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
                             isxuanzheShop=isxuanzheShop-1;
-
-                            checkbox_shop.setChecked(false);
-                            itemListDTOS.get(position2).isCheckBox=false;
-                        }else {
+                            checkbox_shop.setImageResource(R.mipmap.icon_uncheck);
+                            itemListDTOS.get(position2).isCheckBox=0;
+                        }else if(itemListDTOS.get(position2).isCheckBox==0){
 //                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
                             isxuanzheShop=isxuanzheShop+1;
-                            checkbox_shop.setChecked(true);
-                            itemListDTOS.get(position2).isCheckBox=true;
+                            checkbox_shop.setImageResource(R.drawable.ic_checked);
+                            itemListDTOS.get(position2).isCheckBox=1;
                         }
                         if(isxuanzheShop>0){
-                            checkbox_shopAll.setChecked(true);
+                            checkbox_shopAll.setSelected(true);
                             tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
                         }else {
-                            checkbox_shopAll.setChecked(false);
+                            checkbox_shopAll.setSelected(false);
                             tv_yixuanNum.setText("已选0件");
                         }
                     }
                 });
             }
 
+        };
+        inflateCard.findViewById(R.id.ll_allXZ).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                isxuanzheShop=0;
+                if(checkbox_shopAll.isSelected()){
+                    checkbox_shopAll.setSelected(false);
+                    for (int i=0;i<itemListDTOS.size();i++){
+                        if(itemListDTOS.get(i).status==1){
+                            itemListDTOS.get(i).isCheckBox=0;
+                        }else if(itemListDTOS.get(i).status==3){
+                            itemListDTOS.get(i).isCheckBox=0;
+                        }else {
+                            itemListDTOS.get(i).isCheckBox=2;
+                        }
+                    }
+
+                }else {
+                    checkbox_shopAll.setSelected(true);
+                    for (int i=0;i<itemListDTOS.size();i++){
+                        if(itemListDTOS.get(i).status==1){
+                            itemListDTOS.get(i).isCheckBox=1;
+                        }else if(itemListDTOS.get(i).status==3){
+                            itemListDTOS.get(i).isCheckBox=0;
+                        }else {
+                            itemListDTOS.get(i).isCheckBox=2;
+                        }
+                    }
+
+                }
+
+                baseRVAdapter1.notifyDataSetChanged();
+            }
         });
+
+        recyclerView_shop.setAdapter(baseRVAdapter1);
         popupWindowCard.showAtLocation(getActivity().findViewById(R.id.all_linyout),
                 Gravity.BOTTOM, 0, 0);
 
@@ -1131,7 +1141,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         AddCartReq params = AddCartReq.getParams();
         List<AddCartReq.GoodsReq> goodsReqList=new ArrayList<>();
         for (int i=0;i<itemListDTOS.size();i++){
-            if(itemListDTOS.get(i).isCheckBox){
+            if(itemListDTOS.get(i).isCheckBox==1){
                 AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(
                         0, itemListDTOS.get(i).num, itemListDTOS.get(i).storeMpId+""
                 );
@@ -1383,7 +1393,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     }
 
     @Override
-    protected int getLayoutId() {
+    protected int getLayoutId() {//详情layout
         return R.layout.platform_order_detail_fragment;
     }
 
@@ -1759,30 +1769,17 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         groupOrderDetailSun.setVisibility(View.VISIBLE);
                         lyContactMerchant.setVisibility(View.VISIBLE);
                         contactMerchantLine.setVisibility(View.VISIBLE);
-//                        ll_right.setVisibility(View.GONE);
                     } else {
                         lyContactMerchant.setVisibility(View.GONE);
                         contactMerchantLine.setVisibility(View.GONE);
-//                        ll_right.setVisibility(View.VISIBLE);
                     }
-//                    if (result.getProductOperateType() != null && result.getProductOperateType().getOperateType() == 0) {
-//                        lyContactMerchant.setVisibility(View.VISIBLE);
-//                        contactMerchantLine.setVisibility(View.VISIBLE);
-//                    }
                     ordersList.clear();
                     ordersList.addAll(result.getOrders());
                     baseRVAdapter.notifyDataSetChanged();
 
                     bindData(result);
 
-//                    if (result.getOrders().get(0).getSoCommunityGroupon() != null) {
-//                        if (!TextUtils.isEmpty(result.getOrders().get(0).getSoCommunityGroupon().getCaptainId())) {
-//                            groupOrderDetailSun.setVisibility(View.VISIBLE);
-//                        } else {
-//                        }
-//                    } else {
-//                        groupOrderDetailSun.setVisibility(View.GONE);
-//                    }
+
                     if (!isDestroyed && ll_all != null) {
                         ll_all.setVisibility(View.VISIBLE);
                     }
@@ -2141,10 +2138,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         if(result.operations.canReorderInvoice.display){//再次开票
             tv_ZaiCiOpen.setVisibility(View.VISIBLE);
-            view_lineOrderTwo.setVisibility(View.VISIBLE);
         }else {
             tv_ZaiCiOpen.setVisibility(View.GONE);
-            view_lineOrderTwo.setVisibility(View.GONE);
 
         }
 
@@ -2180,24 +2175,24 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //            marker.setTitle("商家已接单");
 //            marker.showInfoWindow();
 //        }
-
-        if(result.operations.canShowInvoice.display) {//查看发票
-            tv_invoice.setText("已开发票");
-            ly_invoice.setVisibility(View.VISIBLE);
-
+        if(!TextUtils.isEmpty(result.getPaymentChannel())&&result.getPaymentChannel().equals("201")){
+            ly_invoice.setVisibility(View.GONE);
         }else {
-            tv_invoice.setText("未开发票");
-            ly_invoice.setVisibility(View.VISIBLE);
+            if(result.operations.canShowInvoice.display) {//查看发票
+                tv_invoice.setText("已开发票");
+                ly_invoice.setVisibility(View.VISIBLE);
+
+            }else {
+                tv_invoice.setText("未开发票");
+                ly_invoice.setVisibility(View.VISIBLE);
+            }
         }
+
 
 
         if(result.getOrderStatus()==1999){
            btn_MoreOrBtn.setVisibility(View.VISIBLE);
-            if(result.operations.canReorderInvoice.display){//再次开票
-                tv_ZaiCiOpen.setVisibility(View.VISIBLE);
-            }else {
-                tv_ZaiCiOpen.setVisibility(View.GONE);
-            }
+
             if(result.operations.canAfterSale.display){//申请售后
                 tv_shenqingshou.setVisibility(View.VISIBLE);
                 view_lineOrder.setVisibility(View.VISIBLE);
@@ -3163,7 +3158,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                             itemListDTOS.addAll(result.data.itemList);
                             isxuanzheShopAdd=0;
                             for (int i=0;i<itemListDTOS.size();i++){
-                                itemListDTOS.get(i).isCheckBox=true;
+                                itemListDTOS.get(i).isCheckBox=1;
 //                                isxuanzheShopAdd=isxuanzheShopAdd+itemListDTOS.get(i).num;
                                 isxuanzheShopAdd=isxuanzheShopAdd+1;
 
@@ -3808,9 +3803,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     public Bitmap Rfile2Bitmap() {
         //修改R.drawable.pic为你自己的文件即可
         if (operateType == 0) {
-            return BitmapFactory.decodeResource(getResources(), R.mipmap.order_detail_customer_home);//此处实现文件类型的转换
+            return BitmapFactory.decodeResource(getResources(), R.mipmap.loading_logo);//此处实现文件类型的转换
         } else {
-            return BitmapFactory.decodeResource(getResources(), R.mipmap.order_detail_customer_service);//此处实现文件类型的转换
+            return BitmapFactory.decodeResource(getResources(), R.mipmap.loading_more_icon);//此处实现文件类型的转换
         }
     }
 

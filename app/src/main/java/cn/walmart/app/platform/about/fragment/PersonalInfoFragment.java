@@ -36,6 +36,7 @@ import cn.walmart.app.platform.usercenter.personinfo.PersonInfoBean;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.GlideUtils;
+
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -78,19 +79,20 @@ public class PersonalInfoFragment extends BaseFragment {
     }
 
     private void initInfo() {
-        UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
+        try {
+            UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
 
-        Glide.with(_mActivity).load(userInfoBean.getHeadPicUrl()).error(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(avatar);
-        try {
-            final String moblie = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
-            personalInfoPhone.setText(moblie);
-        } catch (NullPointerException e) {
-            e.printStackTrace();
-        }
-        try {
+            Glide.with(_mActivity).load(userInfoBean.getHeadPicUrl()).error(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(avatar);
+            try {
+                final String moblie = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
+                personalInfoPhone.setText(moblie);
+            } catch (NullPointerException e) {
+                e.printStackTrace();
+            }
+
             final String user_id = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.id", "");
             personalInfoUid.setText(user_id);
-        } catch (NullPointerException e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }

@@ -55,7 +55,7 @@ public class IndividualViewModel extends BaseViewModel {
 
                 }, throwable -> {
                     hideLoading();
-                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+//                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                 });
 
     }

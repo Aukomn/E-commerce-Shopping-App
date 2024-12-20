@@ -25,6 +25,7 @@ public class CartErrorBean implements Serializable {
     private int canSubmit;
     private String group;
     private int summaryItem;
+    private int multiGroup;
     private int overAmount;
     private int overWeight;
     private int passed;
@@ -36,6 +37,14 @@ public class CartErrorBean implements Serializable {
     private List<GroupListBean> groupList;
     private List<?> itemIdSet;
     private List<?> storeMpIdSet;
+
+    public void setMultiGroup(int multiGroup) {
+        this.multiGroup = multiGroup;
+    }
+
+    public int getMultiGroup() {
+        return multiGroup;
+    }
 
     public int getCanSubmit() {
         return canSubmit;

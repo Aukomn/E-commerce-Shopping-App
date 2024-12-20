@@ -114,7 +114,6 @@
             android:layout_height="wrap_content"
             android:layout_alignLeft="@id/card"
             android:layout_alignTop="@+id/card"
-            android:src="@mipmap/ic_type_logo"
             android:visibility="gone" />
 
         <cn.walmart.app.widget.TagTextView
@@ -225,7 +224,6 @@
             android:layout_height="42dp"
             android:layout_below="@+id/card"
             android:layout_marginTop="@dimen/dp_8"
-            android:background="@mipmap/period_add_cart_bg_new"
             android:minHeight="@dimen/dp_22"
             android:orientation="horizontal">
 

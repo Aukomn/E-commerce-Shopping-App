@@ -19,8 +19,7 @@
         <ImageView
             android:id="@+id/tv_content_share"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:src="@mipmap/red_envelope_bg" />
+            android:layout_height="match_parent"/>
     </LinearLayout>
 
 

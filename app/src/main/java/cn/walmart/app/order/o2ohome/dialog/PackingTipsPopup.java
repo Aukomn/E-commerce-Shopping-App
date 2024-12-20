@@ -16,6 +16,7 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.order.o2ohome.model.PackingTipBean;
 import cn.walmart.app.order.o2ohome.model.StoreInfoItemBean;
+import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import razerdp.basepopup.BasePopupWindow;
@@ -70,7 +71,7 @@ public class PackingTipsPopup extends BasePopupWindow {
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, PackingTipBean item) {
             helper.setText(R.id.tv_title, item.getPackingName())
-                    .setText(R.id.tv_price, "¥"+item.getFee());
+                    .setText(R.id.tv_price, "¥"+ PriceUtils.zHuan22(Double.valueOf(item.getFee())));
 
             RecyclerView rv_packing_list_item = helper.getView(R.id.rv_packing_list_item);
             PackingItemAdapter packingItemAdapter = new PackingItemAdapter(item.getInfo());

@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.graphics.Rect;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewTreeObserver;
 
@@ -62,6 +63,7 @@ import timber.log.Timber;
 
 @SuppressLint("CheckResult")
 public abstract class CheckoutBaseFragment extends BaseFragment {
+    public static final String TAG="Checkout_";
     protected static final String EXTRA_CART_IDS = "cartIds";
     protected static final String EXTRA_GROUPON_ID = "communityGrouponId";
     public static final String EXTRA_CART_SKUS_VALUE = "skus_value";
@@ -316,6 +318,7 @@ public abstract class CheckoutBaseFragment extends BaseFragment {
      * 订单中存在库存不足，已下架或超出限购数量商品，请返回查看
      */
     protected void confirmCancelCatDialog(String code, String message) {
+        Log.d(TAG,"error code:"+code+" isResumed:"+this.isResumed());
         if (TextUtils.isEmpty(message)) {
             message = "订单中存在库存不足，已下架或超出限购数量商品，请返回查看";
         }
@@ -326,6 +329,9 @@ public abstract class CheckoutBaseFragment extends BaseFragment {
             message = "商品信息有变化，请返回购物车重新确认";
         }
         if("280094".equals(code)){
+            if(!this.isResumed()){
+                return;
+            }
             message = "结算页停留时间过长，请返回购物车，重新提交";
         }
         new PromptNewPopup(getContext())

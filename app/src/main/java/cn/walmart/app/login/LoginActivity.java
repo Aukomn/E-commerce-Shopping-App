@@ -223,6 +223,7 @@ public class LoginActivity extends HyperBaseActivity {
                                 CacheUtil.removePrefs(App.getInstance(), "sourceType");
                                 CacheUtil.removePrefs(App.getInstance(), "sourceParameter");
                                 UserInfoBean userInfoBean = getUserInfoBean(phone);
+
                                 AccountHelper.getInstance().setUserInfo(userInfoBean);
                                 EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
                             } else {

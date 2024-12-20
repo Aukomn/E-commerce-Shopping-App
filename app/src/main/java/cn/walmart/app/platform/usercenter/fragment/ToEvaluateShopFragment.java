@@ -392,7 +392,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
     }
     protected void hideParentSoftKeyborad(){
-        //以前的：点空白处隐藏软键盘
+        //点空白处隐藏软键盘
         scrollview.setOnTouchListener(new View.OnTouchListener() {
             @Override
             public boolean onTouch(View v, MotionEvent event) {
@@ -760,6 +760,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 })
                 .withRightClick(v -> {
                 })
+                .setOutSideDismiss(false)
                 .showPopupWindow();
     }
     private void bumpProtocolPage(int protocolId) {
@@ -792,6 +793,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
     }
+    private int ScrollService;
     @OnClick({R.id.iv_goback,R.id.tv_NMPingJ,R.id.commit_btn,R.id.btn_yijianHP,R.id.ll_pingjiaGZ})
     public void OnEvenView(View view) {
         switch (view.getId()) {
@@ -839,8 +841,21 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         return;
                     }
                 }
-                if(TextUtils.isEmpty(logisticsRate)||TextUtils.isEmpty(serviceRate)){
-                    showToast("请完成服务评价");
+                if(TextUtils.isEmpty(logisticsRate)){
+                    showToast("请完成骑手服务评价");
+
+                    int[] location = new int[2];
+                    shop_QSscore.getLocationOnScreen(location);
+                    int offset = location[1] - scrollview.getScrollY();
+                    if(ScrollService>0){
+                        scrollview.smoothScrollTo(0, ScrollService);
+                    }
+                    if (offset < 0) {
+                        return;
+                    }
+                    ScrollService=offset;
+                    scrollview.smoothScrollTo(0, offset);
+
                     return;
                 }
                 int QiShouBQ=0;
@@ -850,7 +865,19 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     }
                 }
                 if(QiShouBQ==0){
-                    showToast("请完成服务评价");
+                    showToast("请选择骑手服务标签");
+
+                    return;
+                }
+                if(TextUtils.isEmpty(serviceRate)){
+                    showToast("请完成商家服务评价");
+                    int[] location = new int[2];
+                    logistics_SJscore.getLocationOnScreen(location);
+                    int offset = location[1] - scrollview.getScrollY();
+                    if (offset < 0) {
+                        offset=0;
+                    }
+                    scrollview.smoothScrollTo(0, offset);
                     return;
                 }
                 int SJBQ=0;
@@ -860,7 +887,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     }
                 }
                 if(SJBQ==0){
-                    showToast("请完成服务评价");
+                    showToast("请选择商家服务标签");
                     return;
                 }
 

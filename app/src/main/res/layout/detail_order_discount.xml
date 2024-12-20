@@ -175,7 +175,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="8.5dp"
                 android:gravity="center_vertical"
-                android:text="满折满减"
+                android:text="满减满折"
                 android:textColor="@color/color_5c6163"
                 android:textSize="@dimen/sp_14" />
 

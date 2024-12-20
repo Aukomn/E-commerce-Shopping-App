@@ -254,7 +254,7 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
                 });
                 break;
             case R.id.ly_receive_address:
-                ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(true));
+                ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(ShopAddressSelectFragment.FROM_USER_CENTER));
                 break;
             case R.id.ly_about:
                 startAbout();
@@ -734,32 +734,32 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     this.hideLoading();
-                    if (result == null || result.productList == null || result.productList.isEmpty()) {
-                        if (mGoodsAdapter != null) {
-                            mGoodsAdapter.setNewData(null);
-                        }
-                        return;
-                    }
-                    //更新数据到适配器上
-                    Map<String, Integer> cartCountMap = new HashMap<>();
-                    // 获取值的集合的迭代器
-                    for (Map.Entry<String, Integer> entry : cartCountMap.entrySet()) {
-                        LogUtils.d(TAG, "getGoodsCount " + entry.getKey() + ":" + entry.getValue());
-                    }
-                    //获取价格再一起显示
-                    getPriceStockList(result.productList);
-                  /*  if (result.productList != null && !cartCountMap.isEmpty()) {
-                        for (CategoryProductEntity entity : mCatList) {
-                            String key = entity.mpId+"";
-                            if (cartCountMap.containsKey(key)) {
-                                if(cartCountMap.get(key) != null){
-                                    entity.quantityInCart = (cartCountMap.get(key).intValue());
-                                }
-                            }
-                        }
-                        mGoodsAdapter.notifyDataSetChanged();
-                    }*/
-                    mGoodsAdapter.notifyDataSetChanged();
+//                    if (result == null || result.productList == null || result.productList.isEmpty()) {
+//                        if (mGoodsAdapter != null) {
+//                            mGoodsAdapter.setNewData(null);
+//                        }
+//                        return;
+//                    }
+//                    //更新数据到适配器上
+//                    Map<String, Integer> cartCountMap = new HashMap<>();
+//                    // 获取值的集合的迭代器
+//                    for (Map.Entry<String, Integer> entry : cartCountMap.entrySet()) {
+//                        LogUtils.d(TAG, "getGoodsCount " + entry.getKey() + ":" + entry.getValue());
+//                    }
+//                    //获取价格再一起显示
+//                    getPriceStockList(result.productList);
+//                  /*  if (result.productList != null && !cartCountMap.isEmpty()) {
+//                        for (CategoryProductEntity entity : mCatList) {
+//                            String key = entity.mpId+"";
+//                            if (cartCountMap.containsKey(key)) {
+//                                if(cartCountMap.get(key) != null){
+//                                    entity.quantityInCart = (cartCountMap.get(key).intValue());
+//                                }
+//                            }
+//                        }
+//                        mGoodsAdapter.notifyDataSetChanged();
+//                    }*/
+//                    mGoodsAdapter.notifyDataSetChanged();
                 }, throwable -> {
                     Log.v("daasssaa", "==" + throwable.getMessage());
                     DialogUtil.dismissYJGLoadingDialog();

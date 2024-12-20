@@ -25,8 +25,7 @@
             android:layout_marginRight="@dimen/dp_16"
             app:riv_oval="false"
             android:scaleType="fitXY"
-            app:riv_corner_radius="@dimen/dp_5"
-            android:src="@mipmap/platform_shop_details_icon" />
+            app:riv_corner_radius="@dimen/dp_5" />
 
         <RelativeLayout
             android:id="@+id/ly_shop_name"

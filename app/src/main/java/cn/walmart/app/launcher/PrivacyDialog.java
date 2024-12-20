@@ -16,6 +16,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.webkit.WebSettings;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -127,7 +128,16 @@ public class PrivacyDialog extends DialogFragment {
         mBinding.titleTv.setText(mTitle);
 
 
-        mBinding.content.loadData(getFullContent(), "text/html; charset=utf-8", "UTF-8");
+//        WebSettings webSettings = mBinding.content.getSettings();
+//        webSettings.setJavaScriptEnabled(true);
+//
+//        webSettings.setUseWideViewPort(true);
+//        webSettings.setLoadWithOverviewMode(true);
+//
+//        webSettings.setSupportZoom(false);
+//        webSettings.setBuiltInZoomControls(false);
+
+        mBinding.content.loadData(mContent.get(1001).getContent(), "text/html; charset=utf-8", "UTF-8");
 
         bindDesc(mBinding.policyTv,
                 mContent.get(1001), getString(R.string.protocol_privacy_policy),

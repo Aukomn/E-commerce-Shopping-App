@@ -16,6 +16,8 @@ import com.google.android.flexbox.FlexDirection;
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
 
+import org.greenrobot.eventbus.EventBus;
+
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -28,6 +30,7 @@ import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.detail.entity.Standard;
 import cn.walmart.app.detail.entity.StandardStepView;
 import cn.walmart.app.detail.entity.StandardView;
+import cn.walmart.app.event.AddCartEvent;
 import cn.walmart.app.utils.ThreadUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
@@ -103,7 +106,10 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
                     if (errorToast != null) {
                         ToastUtil.alertCenter(v.getContext(), errorToast);
                     }
-                    if (item.isCheck()) return;
+                    if (item.isCheck()){
+                        ToastUtil.alertCenter(v.getContext(), "至少选择一个项");
+                        return;
+                    }
                     if (item.isStockZero()) return;
                     if (!item.isEnable()) return;
                     viewModel.standardUI.getValue().setCheck(item);
@@ -127,17 +133,27 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
                 updateImageIcon(itemStepBinding, stepView);
                 itemStepBinding.ivStepAdd.setOnClickListener(v -> {
                     stepView.autoAdd();
-                    StandardUI mStandardUI = viewModel.standardUI.getValue();
-                    mStandardUI.step.setValue(stepView.getValue());
-                    viewModel.standardUI.setValue(mStandardUI);
+
+//                    StandardUI mStandardUI = viewModel.standardUI.getValue();
+//                    mStandardUI.step.setValue(stepView.getValue());
+//                    viewModel.standardUI.setValue(mStandardUI);
+
+                    EventBus.getDefault().post(stepView);
+
+
                     itemStepBinding.editStepValue.setText(String.valueOf(stepView.getValue()));
                     updateImageIcon(itemStepBinding, stepView);
                 });
                 itemStepBinding.ivStepRemove.setOnClickListener(v -> {
                     stepView.autoRemove();
-                    StandardUI mStandardUI = viewModel.standardUI.getValue();
-                    mStandardUI.step.setValue(stepView.getValue());
-                    viewModel.standardUI.setValue(mStandardUI);
+
+//                    StandardUI mStandardUI = viewModel.standardUI.getValue();
+//                    mStandardUI.step.setValue(stepView.getValue());
+//                    viewModel.standardUI.setValue(mStandardUI);
+
+                    EventBus.getDefault().post(stepView);
+
+
                     itemStepBinding.editStepValue.setText(String.valueOf(stepView.getValue()));
                     updateImageIcon(itemStepBinding, stepView);
                 });
@@ -153,9 +169,12 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
                                 itemStepBinding.editStepValue.setSelection(itemStepBinding.editStepValue.getText().toString().length());
                             }
                             stepView.setValue(value);
-                            StandardUI mStandardUI = viewModel.standardUI.getValue();
-                            mStandardUI.step.setValue(stepView.getValue());
-                            viewModel.standardUI.setValue(mStandardUI);
+//                            StandardUI mStandardUI = viewModel.standardUI.getValue();
+//                            mStandardUI.step.setValue(stepView.getValue());
+//                            viewModel.standardUI.setValue(mStandardUI);
+
+                            EventBus.getDefault().post(stepView);
+
                         } catch (Exception e) {
                             itemStepBinding.editStepValue.setText("0");
                         }

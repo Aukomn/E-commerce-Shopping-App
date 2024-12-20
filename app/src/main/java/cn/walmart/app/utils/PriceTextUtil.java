@@ -5,9 +5,17 @@ import android.text.Spanned;
 import android.text.style.RelativeSizeSpan;
 
 public class PriceTextUtil {
+
+    public static String addPointForZero(String value) {
+        if (value.equals("0")) {
+            value = "0.00";
+        }
+        return value;
+    }
+
     public static SpannableString changTVsize(String value) {
-        if (value.equals("0.00")) {
-            value = "0";
+        if (value.equals("0")) {
+            value = "0.00";
         }
         SpannableString spannableString = new SpannableString(value);
 

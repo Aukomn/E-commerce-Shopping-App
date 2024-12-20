@@ -57,8 +57,7 @@ public class MsgListAdapter extends BaseMultiItemQuickAdapter<UnreadMsg, BaseVie
         if (unreadMsg.unReadMsgCount > 0) {
             baseViewHolder.setVisible(R.id.unread_count_tv, true);
             baseViewHolder.setText(R.id.unread_count_tv,
-                    unreadMsg.unReadMsgCount > 99
-                            ? "99+" : String.valueOf(unreadMsg.unReadMsgCount));
+                    unreadMsg.unReadMsgCount > 99 ? "99+" : String.valueOf(unreadMsg.unReadMsgCount));
 
         } else {
             baseViewHolder.setVisible(R.id.unread_count_tv, false);

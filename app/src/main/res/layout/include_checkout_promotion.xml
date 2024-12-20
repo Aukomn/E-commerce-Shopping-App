@@ -14,7 +14,7 @@
         android:layout_gravity="center_vertical"
         android:textColor="#111314"
         android:textSize="@dimen/sp_14"
-        android:text="满折满减" />
+        android:text="满减满折" />
 
     <View style="@style/view_weight_horizontal" />
 

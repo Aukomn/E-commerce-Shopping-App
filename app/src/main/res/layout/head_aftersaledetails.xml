@@ -26,7 +26,7 @@
                 android:layout_marginLeft="16dp"
                 android:gravity="center"
                 android:textColor="@color/color_111314"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:textStyle="bold"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -39,10 +39,10 @@
                 android:drawableRight="@drawable/iv_arrow"
                 android:drawablePadding="4dp"
                 android:gravity="center"
+                android:visibility="gone"
                 android:text=""
                 android:textColor="@color/color_111314"
-                android:textSize="14sp"
-                android:textStyle="bold"
+                android:textSize="14dp"
                 app:layout_constraintRight_toRightOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -93,7 +93,7 @@
             android:layout_marginBottom="@dimen/dp_12"
             android:layout_marginRight="16dp"
             android:text=""
-            android:textColor="@color/color_5c6163"
+            android:textColor="#5C6163"
             android:textSize="14dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"

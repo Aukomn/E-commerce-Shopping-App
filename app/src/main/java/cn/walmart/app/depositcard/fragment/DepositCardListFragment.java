@@ -15,6 +15,16 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -32,16 +42,6 @@ import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-
-import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-import org.greenrobot.eventbus.ThreadMode;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import butterknife.BindView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -229,7 +229,7 @@ public class DepositCardListFragment extends BaseFragment {
 
             LinearLayout cardBackView = helper.getView(R.id.card_back);
 
-            int drawable = R.mipmap.my_entity_cards_default;
+//            int drawable = R.mipmap.my_entity_cards_default;
             String titleName = "通用储值卡";
 //            switch (item.getCardType()) {
 //                case DepositCardItemBean.TykList.CARD_TYPE_SAVINGS:
@@ -249,7 +249,7 @@ public class DepositCardListFragment extends BaseFragment {
 //                    titleName = "通用兑换卡";
 //                    break;
 //            }
-            cardBackView.setBackground(mContext.getResources().getDrawable(drawable));
+//            cardBackView.setBackground(mContext.getResources().getDrawable(drawable));
             TextView cardTitle = helper.getView(R.id.card_title);
             cardTitle.setText(titleName);
         }

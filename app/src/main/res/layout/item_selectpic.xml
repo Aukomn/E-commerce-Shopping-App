@@ -80,6 +80,7 @@
                 android:text="*"
                 android:id="@+id/tv_num_xinghao"
                 android:textSize="@dimen/dp_12"
+                android:visibility="gone"
                 android:textColor="#ED220B"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" />

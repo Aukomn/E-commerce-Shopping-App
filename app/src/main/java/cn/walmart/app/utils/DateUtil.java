@@ -126,6 +126,41 @@ public class DateUtil {
     }
 
     /**
+     * 获取星期几
+     *
+     * @param date 输入日期
+     * @return
+     */
+    public static int getWeekOfDate(Date date) {
+        int wd = 0;
+        Calendar cd = Calendar.getInstance();
+        cd.setTime(date);
+        wd = cd.get(Calendar.DAY_OF_WEEK) - 1;
+        return wd;
+    }
+    public static String getWeek(Date date) {
+        int wd=getWeekOfDate(date);
+        String name="";
+        if(wd==0){
+            name="周日";
+        }else if(wd==1){
+            name="周一";
+        }else if(wd==2){
+            name="周二";
+        }else if(wd==3){
+            name="周三";
+        }else if(wd==4){
+            name="周四";
+        }else if(wd==5){
+            name="周五";
+        }else if(wd==6){
+            name="周六";
+        }
+        return name;
+    }
+
+
+    /**
      * 获取时间戳
      *
      * @param time   时间字符串
