@@ -970,42 +970,45 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 tv_shopstatus.setVisibility(View.VISIBLE);
                 switch (itemListDTOS.get(position2).status){//商品状态 1-正常，2-无货，3-库存紧张，4-失效
                     case 1:
-                        itemListDTOS.get(position2).isCheckBox=1;
+                        if(itemListDTOS.get(position2).isCheckBox==-1){
+                            itemListDTOS.get(position2).isCheckBox=1;
+                        }
                         checkbox_shop.setImageResource(R.drawable.ic_checked);
                         tv_shopstatus.setVisibility(View.GONE);
                         break;
                     case 2:
-                        itemListDTOS.get(position2).isCheckBox=2;
+                        if(itemListDTOS.get(position2).isCheckBox==-1){
+                            itemListDTOS.get(position2).isCheckBox=2;
+                        }
                         tv_shopstatus.setText("无货");
                         checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
 
                         break;
                     case 3:
-                        itemListDTOS.get(position2).isCheckBox=0;
+                        if(itemListDTOS.get(position2).isCheckBox==-1){
+                            itemListDTOS.get(position2).isCheckBox=0;
+                        }
                         tv_shopstatus.setText("库存紧张");
                         checkbox_shop.setImageResource(R.mipmap.icon_uncheck);
 
                         break;
                     case 4:
-                        itemListDTOS.get(position2).isCheckBox=2;
+                        if(itemListDTOS.get(position2).isCheckBox==-1){
+                            itemListDTOS.get(position2).isCheckBox=2;
+                        }
                         tv_shopstatus.setText("已失效");
                         checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
 
                         break;
                 }
-                switch (itemListDTOS.get(position2).isCheckBox){
-                    case 0:
-                        isxuanzheShop--;
-                        checkbox_shop.setImageResource(R.mipmap.icon_uncheck);
-                        break;
-                    case 1:
-                        isxuanzheShop++;
-                        checkbox_shop.setImageResource(R.drawable.ic_checked);
-
-                        break;
-                    case 2:
-                        checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
-                        break;
+                if(itemListDTOS.get(position2).isCheckBox==1){
+                    isxuanzheShop++;
+                    checkbox_shop.setImageResource(R.drawable.ic_checked);
+                }else  if(itemListDTOS.get(position2).isCheckBox==0){
+                    checkbox_shop.setImageResource(R.mipmap.icon_uncheck);
+                    isxuanzheShop--;
+                }else {
+                    checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
                 }
 
                 if(isxuanzheShop>0){
@@ -1056,7 +1059,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             @Override
             public void onClick(View view) {
                 isxuanzheShop=0;
-                Log.d("===点击==","=="+checkbox_shopAll.isSelected());
                 if(checkbox_shopAll.isSelected()){
                     checkbox_shopAll.setSelected(false);
                     for (int i=0;i<itemListDTOS.size();i++){
@@ -1068,11 +1070,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                             itemListDTOS.get(i).isCheckBox=2;
                         }
                     }
+
                 }else {
                     checkbox_shopAll.setSelected(true);
                     for (int i=0;i<itemListDTOS.size();i++){
                         if(itemListDTOS.get(i).status==1){
-//                            isxuanzheShop=isxuanzheShop+1;
                             itemListDTOS.get(i).isCheckBox=1;
                         }else if(itemListDTOS.get(i).status==3){
                             itemListDTOS.get(i).isCheckBox=0;
