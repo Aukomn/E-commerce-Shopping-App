@@ -62,8 +62,6 @@ public class KeyboardVisibilityObserver {
 
                             activityRoot.getWindowVisibleDisplayFrame(r);
                             int heightDiff = activityRoot.getRootView().getHeight() - r.height();
-                            Log.d("mike_","heightDiff:"+heightDiff);
-                            Log.d("mike_","visibleThreshold:"+visibleThreshold);
                             boolean isOpen = heightDiff > visibleThreshold;
 
                             if (isOpen == wasOpened) {
