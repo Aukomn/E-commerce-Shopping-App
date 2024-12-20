@@ -233,17 +233,17 @@ public class MainFragment extends BaseFragment {
 
     @Override
     public boolean onBackPressedSupport() {
-        new PromptNewPopup(getContext()).setImg()
-                .setContent("是否退出沃尔玛")
-                .setLeftText("取消")
-                .setRightText("确认")
-                .withRightClick(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
+//        new PromptNewPopup(getContext()).setImg()
+//                .setContent("是否退出沃尔玛")
+//                .setLeftText("取消")
+//                .setRightText("确认")
+//                .withRightClick(new View.OnClickListener() {
+//                    @Override
+//                    public void onClick(View v) {
                         getActivity().moveTaskToBack(true);
-                    }
-                })
-                .showPopupWindow();
+//                    }
+//                })
+//                .showPopupWindow();
         return true;
     }
 
