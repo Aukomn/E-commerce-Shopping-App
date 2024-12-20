@@ -262,7 +262,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         addToCartAnimator.startAnimation(
                 binding.btnAddCart,
                 R.drawable.bg_0787f3,
-                () -> viewModel.addCart(getGoodsId(), 1),
+                () -> viewModel.addCart(getGoodsId(), viewModel.standardUI.getValue().step.getValue()),
                 AddToCartAnimator.TYPE_DETAIL
         );
     }
