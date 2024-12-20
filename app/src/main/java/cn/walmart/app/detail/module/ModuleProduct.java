@@ -41,6 +41,9 @@ import com.youth.banner.Banner;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
@@ -426,8 +429,15 @@ public class ModuleProduct {
                     // 格式化Date对象为仅包含时间部分的字符串
                     cutOffTime = outputFormat.format(date);
 
+
+                    if (!isBeforeOneDay(cutOffTime)){
+                        cutOffTime="明天"+cutOffTime;
+                    }
+
                 } catch (ParseException e) {
+
                 }
+
 
                 if (it.getDeliveryday() == 0) {
                     binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快%s前送达(大家电除外)，具体以您在结算页选择的配送时间而定",
@@ -465,6 +475,31 @@ public class ModuleProduct {
 
     private void startToImageActivity(ArrayList<GoodsBannerBean> list, int index) {
         fragment.start(GoodsImageFragment.newInstance(new ArrayList<>(list.stream().map(it -> it.pictureUrl).limit(8).collect(Collectors.toList())), index));
+    }
+
+    public  boolean isBeforeOneDay(String timeStr) {
+
+// 获取当前时间
+        LocalTime currentTime = LocalTime.now();
+
+        // 获取当前小时
+        int hour = currentTime.getHour();
+
+        // 获取当前分钟
+        int minute = currentTime.getMinute();
+
+        if (hour<Integer.parseInt(timeStr.split(":")[0])){
+            return true;
+        }else if (hour==Integer.parseInt(timeStr.split(":")[0])){
+            if (minute<Integer.parseInt(timeStr.split(":")[1])){
+                return true;
+            }else {
+                return false;
+            }
+        }else {
+            return false;
+        }
+
     }
 
 }
