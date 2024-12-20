@@ -10,6 +10,7 @@ import java.util.Locale;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.ModuleFeatureBinding;
 import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
+import cn.walmart.app.utils.ScreenUtil;
 
 public class ModuleFeature {
 
@@ -46,12 +47,15 @@ public class ModuleFeature {
                 builder.append("<br/>");
             }
             if (viewModel.productInfoVO.getValue() != null) {
-                if (!TextUtils.isEmpty(viewModel.productInfoVO.getValue().specialProductDescUrl)) {
-                    builder.append(String.format(Locale.getDefault(), "<img src='%s' />", viewModel.productInfoVO.getValue().specialProductDescUrl));
-                }
                 if (!TextUtils.isEmpty(viewModel.productInfoVO.getValue().complianceDesc)) {
-                    builder.append(String.format(Locale.getDefault(), "<div><b>%s</b></div>", viewModel.productInfoVO.getValue().complianceDesc));
+                    builder.append(String.format(Locale.getDefault(), "<img src='%s' />", viewModel.productInfoVO.getValue().complianceDesc));
                 }
+                if (!TextUtils.isEmpty(viewModel.productInfoVO.getValue().specialProductDescUrl)) {
+                    builder.append(String.format(Locale.getDefault(), "<div style=\"font-size: "
+                            +ScreenUtil.dp2px(6)
+                            +"px; color: rgb(136, 142, 145);\"><b>%s</b></div>", viewModel.productInfoVO.getValue().specialProductDescUrl));
+                }
+
             }
             WebView webView = new WebView(fragment.getContext());
             webView.loadDataWithBaseURL(null, builder.toString(), "text/html", "UTF-8", null);
