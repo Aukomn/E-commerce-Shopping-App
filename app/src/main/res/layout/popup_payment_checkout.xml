@@ -44,13 +44,14 @@
                     android:textStyle="bold" />
 
                 <ImageView
+                    android:rotation="90"
                     android:id="@+id/iv_close_popup"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
                     android:layout_alignParentRight="true"
                     android:layout_centerVertical="true"
                     android:padding="@dimen/dp_12"
-                    android:src="@mipmap/ic_arrow_down" />
+                    android:src="@mipmap/arrow_dark" />
             </RelativeLayout>
 
             <androidx.recyclerview.widget.RecyclerView
