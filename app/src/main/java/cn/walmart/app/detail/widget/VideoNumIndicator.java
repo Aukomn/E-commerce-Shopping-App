@@ -40,6 +40,9 @@ public class VideoNumIndicator extends BaseIndicator {
     private final RectF whiteBackgroundRect = new RectF();
 
     private ArrayList<GoodsBannerBean> list;
+    private ArrayList<String> positionIndicator;
+    private int videoCount = 0;
+
 
     public VideoNumIndicator(Context context) {
         this(context, null);
@@ -120,11 +123,15 @@ public class VideoNumIndicator extends BaseIndicator {
 
         int padding = innerPadding;
         boolean isVideoPosition = getVideoPosition(config.getCurrentPosition());
-
+        String imageText;
         if (isVideoPosition) {
             whiteBackgroundRect.set(padding, padding, videoIndicatorWidth - padding, videoIndicatorHeight - padding);
+            imageText = "图片(" +  (count - videoCount) + ")";
+
         } else {
             whiteBackgroundRect.set(videoIndicatorWidth + spacing + padding, padding, videoIndicatorWidth + spacing + indicatorWidth - padding, indicatorHeight - padding);
+            imageText = "图片(" + positionIndicator.get(config.getCurrentPosition()) + "/" + (count - videoCount) + ")";
+
         }
         mPaint.setColor(videoIndicatorInnerBackgroundColor);
         canvas.drawRoundRect(whiteBackgroundRect, videoIndicatorRadius - padding, videoIndicatorRadius - padding, mPaint);
@@ -134,7 +141,7 @@ public class VideoNumIndicator extends BaseIndicator {
         textPaint.setColor(isVideoPosition ? videoIndicatorTextColor : videoIndicatorInnerBackgroundColor);
         drawCenteredText(canvas, videoText, videoIndicatorWidth / 2f, videoIndicatorHeight / 2f, textPaint);
 
-        String imageText = "图片(" + (config.getCurrentPosition() + 1) + "/" + count + ")";
+
         textPaint.setTextSize(indicatorTextSize);
         textPaint.setColor(isVideoPosition ? videoIndicatorInnerBackgroundColor : videoIndicatorTextColor);
         drawCenteredText(canvas, imageText, videoIndicatorWidth + spacing + indicatorWidth / 2f, indicatorHeight / 2f, textPaint);
@@ -154,6 +161,15 @@ public class VideoNumIndicator extends BaseIndicator {
 
     public void setList(ArrayList<GoodsBannerBean> list) {
         this.list = list;
+        positionIndicator = new ArrayList<>();
+        for (int i = 0; i < list.size(); i++) {
+            if (getVideoPosition(i)) {
+                videoCount++;
+                positionIndicator.add(String.valueOf(videoCount));
+            } else {
+                positionIndicator.add(String.valueOf(i - videoCount + 1));
+            }
+        }
     }
 
 }
