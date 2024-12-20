@@ -48,6 +48,7 @@ import cn.walmart.app.popup.StoreInfoPopup;
 import cn.walmart.app.popup.TemporaryStoragePopup;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.SeaEditText;
 import cn.walmart.app.widget.keyboad.KeyboardVisibleEvent;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
@@ -164,7 +165,10 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                 TextView tv=helper.getView(R.id.tv_location_index);
                 tv.setHint("请选择");
                 tv.setText("");
-                //helper.setText(R.id.tv_location_index, "请选择");
+                if(isSureClick){
+                    isSureClick=false;
+                    ToastUtil.alertCenter(mContext,"已取消设置，下单后请保持手机畅通");
+                }
             }
         }
         SeaEditText etRemark = helper.getView(R.id.et_remark);
@@ -210,9 +214,8 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                 .setOnClickListener(R.id.tv_location_index, v -> {
                     WalmartCheckoutBean.SpecifyLocation sp=specifyLocation;
                     if(isSureClick){
-                        isSureClick=false;
                     }else{
-                        sp=gson.fromJson(oldSpJson,WalmartCheckoutBean.SpecifyLocation.class);;
+                        sp=gson.fromJson(oldSpJson,WalmartCheckoutBean.SpecifyLocation.class);
                     }
                     TemporaryStoragePopup temporaryStoragePopup = new TemporaryStoragePopup(fragment.getContext(), fragment, sp);
                     WalmartCheckoutBean.SpecifyLocation finalSp = sp;
