@@ -62,25 +62,23 @@
 
             <ImageView
                 android:id="@+id/iv_tag_left"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="@dimen/dp_36"
+                android:layout_height="@dimen/dp_36"
                 android:layout_alignParentTop="true"
                 android:layout_marginStart="@dimen/dp_3"
                 android:layout_marginTop="@dimen/dp_3"
                 android:visibility="gone"
-                tools:src="@mipmap/ic_refrigerate"
                 tools:visibility="visible" />
 
             <ImageView
                 android:id="@+id/iv_tag_right"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="@dimen/dp_36"
+                android:layout_height="@dimen/dp_36"
                 android:layout_alignParentTop="true"
                 android:layout_alignParentEnd="true"
                 android:layout_marginTop="@dimen/dp_3"
                 android:layout_marginEnd="@dimen/dp_3"
                 android:visibility="gone"
-                tools:src="@mipmap/ic_refrigerate"
                 tools:visibility="visible" />
 
             <ImageView
@@ -283,5 +281,4 @@
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-
 </RelativeLayout>

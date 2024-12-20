@@ -162,6 +162,7 @@
             android:layout_height="wrap_content"
             android:text="请保持手机畅通,等待骑手上门取货"
             android:textColor="@color/color_5c6163"
+            android:visibility="gone"
             android:gravity="right"
             android:textSize="12dp"
             app:layout_constraintRight_toRightOf="parent"
@@ -199,11 +200,10 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/ctl_apply"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="32dp"
         android:layout_marginTop="12dp"
         android:visibility="gone"
-        app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/ctl_state">
 
@@ -215,7 +215,7 @@
             android:gravity="center"
             android:text="取消申请"
             android:textColor="@color/color_0787f3"
-            android:textSize="14sp"
+            android:textSize="14dp"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 

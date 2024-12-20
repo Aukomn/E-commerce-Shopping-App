@@ -133,19 +133,31 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 }
             }
             if (dataDTO.getReturnStatus() == 4000) {
+                Log.d("==状态==",dataDTO.getReturnStatus()+"=111=");
+
                 tv_apply.setText("取消申请");
-                if (dataDTO.getType() != 1 && !dataDTO.getReturnReason().equals("3009")&&!TextUtils.isEmpty(dataDTO.getReturnReason())
-                        &&dataDTO.getReturnReason().equals("1")) {
-                    tv_apply.setText("取消申请");
-                }
                 if (dataDTO.getReturnReason().equals("1009")) {
                     tv_apply.setText("缺货");
                 }
                 if (dataDTO.getReturnReason().equals("3009")) {
                     tv_apply.setText("拒收");
                 }
-                tv_apply.setVisibility(View.VISIBLE);
-                ctl_apply.setVisibility(View.VISIBLE);
+                if(dataDTO.getType()!=1&& !dataDTO.getReturnReason().equals("3009")){
+                    Log.d("==状态==",dataDTO.getReturnStatus()+"=222=");
+                    if(!TextUtils.isEmpty(dataDTO.getIsCancel())&&dataDTO.getIsCancel().equals("1")){
+                        tv_apply.setVisibility(View.GONE);
+                        ctl_apply.setVisibility(View.GONE);
+                    }else {
+                        Log.d("==状态==",dataDTO.getReturnStatus()+"=222=");
+
+                        tv_apply.setVisibility(View.VISIBLE);
+                        ctl_apply.setVisibility(View.VISIBLE);
+                    }
+                }else {
+                    Log.d("==状态==",dataDTO.getReturnStatus()+"=222=");
+
+                    ctl_apply.setVisibility(View.GONE);
+                }
             } else if (dataDTO.getReturnStatus() == 4010) {
                 tv_apply.setVisibility(View.GONE);
                 ctl_apply.setVisibility(View.GONE);
@@ -207,6 +219,7 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                     }
 
                 }else {
+                    tv_hint.setVisibility(View.GONE);
                     tv_hintTime.setVisibility(View.VISIBLE);
                     tv_pick_time.setVisibility(View.GONE);
                     tv_hintTime.setOnClickListener(new View.OnClickListener() {
@@ -222,14 +235,19 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 tv_apply.setText(R.string.immediate_order);
                 tv_apply.setVisibility(View.VISIBLE);
                 ctl_apply.setVisibility(View.VISIBLE);
-            } else if (dataDTO.getReturnStatus() == 9000) {
+            } else if(dataDTO.getReturnStatus() == 4099){
+                tv_pick_time.setVisibility(View.GONE);
+                ctl_address.setVisibility(View.GONE);
+                tv_hint.setVisibility(View.GONE);
+            }if (dataDTO.getReturnStatus() == 9000) {
                 tv_apply.setText(R.string.immediate_order);
                 tv_apply.setVisibility(View.VISIBLE);
                 ctl_apply.setVisibility(View.VISIBLE);
-            } else {
-                tv_apply.setVisibility(View.GONE);
-                ctl_apply.setVisibility(View.GONE);
             }
+//            else {
+//                tv_apply.setVisibility(View.GONE);
+//                ctl_apply.setVisibility(View.GONE);
+//            }
 //            baseViewHolder.addOnClickListener(R.id.tv_apply);
             baseViewHolder.addOnClickListener(R.id.pic_ly);
             baseViewHolder.addOnClickListener(R.id.tv_apply);

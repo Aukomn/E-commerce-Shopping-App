@@ -351,6 +351,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 break;
             case R.id.clCardView:
                 ((SupportFragment) getParentFragment()).start(new MoneyCardFragment());
+                ticketRecycler.scrollToPosition(0);
                 break;
 
         }
