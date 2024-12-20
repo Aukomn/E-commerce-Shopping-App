@@ -62,10 +62,12 @@
         android:id="@+id/price_description_root"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="@dimen/dp_18"
-        android:background="@drawable/bg_ffffff_r12"
+        android:background="@color/white"
         android:orientation="vertical"
-        android:padding="@dimen/dp_12"
+        android:paddingStart="@dimen/dp_16"
+        android:paddingEnd="@dimen/dp_16"
+        android:paddingBottom="@dimen/dp_12"
+        android:paddingTop="@dimen/dp_8"
         app:layout_constraintTop_toBottomOf="@id/web_feature_layout">
 
         <TextView
