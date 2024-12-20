@@ -39,6 +39,7 @@
                 android:drawableRight="@drawable/iv_arrow"
                 android:drawablePadding="4dp"
                 android:gravity="center"
+                android:visibility="gone"
                 android:text=""
                 android:textColor="@color/color_111314"
                 android:textSize="14dp"

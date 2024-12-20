@@ -55,6 +55,8 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.FileWriteUtils;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.baseadapter.BaseRVAdapter;
+import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.order.aftersales.bean.MyorderdetailreturncancelBean;
 import cn.walmart.app.order.aftersales.bean.MyreverseordercenterBean;
 import cn.walmart.app.order.aftersales.bean.OrderdetailreturnBean;
@@ -167,6 +169,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         returnProductList1 = new ArrayList<>();
         recyclerview.setLayoutManager(new LinearLayoutManager(getContext()));
         afterSaleDetailsAdapter = new AfterSaleDetailsAdapter();
+
         recyclerview.setAdapter(afterSaleDetailsAdapter);
         View foot_aftersaledetails = LayoutInflater.from(getContext()).inflate(R.layout.foot_aftersaledetails, null);
         View head_aftersaledetails = LayoutInflater.from(getContext()).inflate(R.layout.head_aftersaledetails, null);

@@ -16,7 +16,7 @@ public class ReturnAgainCartDataBean {
         public List<ItemListDTO> itemList;
 
         public static class ItemListDTO {
-            public boolean isCheckBox=false;
+            public int isCheckBox;
             public Object itemId;
             public Object checked;
             public long storeMpId;

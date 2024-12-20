@@ -251,9 +251,11 @@ public class PlatformSearchFragment extends BaseFragment {
             switch (view.getId()) {
                 case R.id.tv_clear_search_record:
                     new PromptNewPopup(getContext()).setImg()
-                            .setContent("是否清空历史记录")
+                            .setTitle("提示")
+                            .setContent("是否清空历史记录？")
                             .setLeftText("取消")
                             .setRightText("清空")
+                            .setImgGone()
                             .withRightClick(new View.OnClickListener() {
                                 @Override
                                 public void onClick(View v) {
@@ -261,6 +263,7 @@ public class PlatformSearchFragment extends BaseFragment {
                                     _getSearchHistoryListFromLocalAndRefreshUI();
                                 }
                             })
+                            .setOutSideDismiss(false)
                             .showPopupWindow();
                     break;
                 case R.id.tv_keyword:
@@ -555,7 +558,7 @@ public class PlatformSearchFragment extends BaseFragment {
 
         Timber.i("Keyword: %s", keyword);
 
-        hideSoftInput();
+//        hideSoftInput();
 
         appendSearchHistoryToLocal(keyword);
 
