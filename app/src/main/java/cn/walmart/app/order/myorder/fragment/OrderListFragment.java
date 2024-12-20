@@ -220,6 +220,7 @@ public class OrderListFragment extends BaseFragment {
         mRefreshLy.setEnableLoadMore(true);
         mRefreshLy.setOnRefreshListener(refreshLayout -> {
             params.firstPage();
+            mRefreshLy.setEnableLoadMore(true);
             getOrderList(false);
         });
         YJGEmptyView yjgEmptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_ORDER_GO);
@@ -227,25 +228,26 @@ public class OrderListFragment extends BaseFragment {
         mAdapter.setLoadMoreView(new YJGLoadMoreView());
         mAdapter.setEnableLoadMore(true);
         mAdapter.setUpFetchEnable(true);
-        mAdapter.setOnLoadMoreListener(() -> {
-            params.nextPage();
-            getOrderList(false);
-        });
+
         retry.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 Log.d("===重新加载==","===");
                 params.nextPage();
+                mRefreshLy.setEnableLoadMore(true);
                 getOrderList(false);
             }
         });
-        mRefreshLy.setEnableLoadMore(true);
         mRefreshLy.setOnLoadMoreListener(new OnLoadMoreListener() {
             @Override
             public void onLoadMore(RefreshLayout refreshLayout) {
                 params.nextPage();
                 getOrderList(false);
             }
+        });
+        mAdapter.setOnLoadMoreListener(() -> {
+            params.nextPage();
+            getOrderList(false);
         });
         yjgEmptyView.setEmptyActionText("去逛逛");
         yjgEmptyView.setEmptyActionBg(Color.parseColor("#FFFFFF"));
@@ -260,8 +262,6 @@ public class OrderListFragment extends BaseFragment {
                     .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
                     .setIndex(MainFragment.TAB_INDEX_HOME));
             ((SupportFragment) getParentFragment()).popTo(MainFragment.class, false);
-
-
         });
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             // TODO 进入订单详情
@@ -356,6 +356,7 @@ public class OrderListFragment extends BaseFragment {
                 .showLastDivider()
                 .build());
         mOrderListRV.setAdapter(mAdapter);
+
         viewModel.orderList.observe(getViewLifecycleOwner(), data -> {
             if (mRefreshLy != null) {
                 mRefreshLy.finishRefresh();
@@ -371,6 +372,7 @@ public class OrderListFragment extends BaseFragment {
             }
             if(data.size()==0){
                 mAdapter.loadMoreEnd();
+
             }
         });
         viewModel.firstPageSuccess.observe(getViewLifecycleOwner(), success -> {

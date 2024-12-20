@@ -415,6 +415,7 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         //notifyItemRemoved(item);
     }
 
+
     @Override
     public void setNewData(@Nullable List<PlatformPageMultiItem> data) {
         super.setNewData(data);

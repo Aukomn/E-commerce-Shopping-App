@@ -790,7 +790,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                         }
                                     });
                         } else {
-                            cardView.setLayoutParams(params);
+                            /*params.height = ScreenUtils.dp2px(176);
+                            cardView.setLayoutParams(params);*/
+                            Glide.with(imageView).load(R.drawable.image_product_placeholder).override(itemWidth,itemWidth).centerCrop().into(imageView);
                         }
                         //业态（极速达，次日达）
                         ImageView ivSendType = helper.getView(R.id.iv_send_type);
@@ -1098,6 +1100,10 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         }
         if (canLoadMore) {
             mPageNum++;
+        }else {
+            cmsHomeAdapter.setOnLoadMoreListener(() -> {
+            });
+            cmsHomeAdapter.loadMoreEnd();
         }
 
         if (recommendGoodsRV == null) {

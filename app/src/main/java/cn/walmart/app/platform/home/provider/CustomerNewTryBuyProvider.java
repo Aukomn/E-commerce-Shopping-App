@@ -358,9 +358,9 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             if (null != item.getPicUrl() && !"null".equals(item.getPicUrl())) {
                 if (picRadius > 0) {
                     RequestOptions options = new RequestOptions().transform(new RoundedCorners(picRadius));
-                    Glide.with(mContext).applyDefaultRequestOptions(options).load(item.getPicUrl()).into(imageView);
+                    Glide.with(mContext).applyDefaultRequestOptions(options).load(item.getPicUrl()).placeholder(R.drawable.image_product_placeholder).into(imageView);
                 } else {
-                    Glide.with(mContext).load(item.getPicUrl()).into(imageView);
+                    Glide.with(mContext).load(item.getPicUrl()).placeholder(R.drawable.image_product_placeholder).into(imageView);
                 }
             }
             ImageView ivAddCart = holder.getView(R.id.ivAddBack);

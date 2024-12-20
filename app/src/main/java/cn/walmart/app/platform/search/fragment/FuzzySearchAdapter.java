@@ -44,7 +44,8 @@ public class FuzzySearchAdapter extends BaseQuickAdapter<FuzzySearchEntity, Base
         SpannableString spannableString = new SpannableString(item.keyword);
         spannableString.setSpan(new ForegroundColorSpan(Color.parseColor("#0787F3")), start, end, SpannableString.SPAN_INCLUSIVE_INCLUSIVE);
         textView.setText(spannableString);
-        textView.setMovementMethod(LinkMovementMethod.getInstance());
+        //会拦截点击事件
+//        textView.setMovementMethod(LinkMovementMethod.getInstance());
 
     }
 }

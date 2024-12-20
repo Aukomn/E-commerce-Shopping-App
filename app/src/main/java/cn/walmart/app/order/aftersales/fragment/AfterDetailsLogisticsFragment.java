@@ -332,6 +332,8 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                             mapviewMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(result.data.latitude,
                                     result.data.longitude), 15));
                         }
+                        mapview.setVisibility(View.VISIBLE);
+
                         ordergetLogisticInfo();
                     }
                 }, throwable -> {
@@ -343,6 +345,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
         HashMap<String, Object> map = new HashMap<>();
         map.put("orderCode",EXTRA_ORDER_orderCode);
         showLoading();
+        Log.d("==极速达===","333==");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .ordergetLogisticInfo(map)
@@ -358,8 +361,6 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                                 .apply(GlideUtils.circleCrop(8))
                                 .into(iv_logoKDGS);
                         _tv_kuaidiGS.setText("快递公司："+result.data.deliveryCompanyName);
-                        Log.d("====物流信息==","=="+result.data.detailVOList.toString());
-
                         tv_order_code.setText("快递单号："+result.data.deliveryExpressNbr);
                         tv_order_code_copy.setText(" 复制");
                         tv_order_code_copy.setOnClickListener(new View.OnClickListener() {
@@ -368,10 +369,11 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                                 copy(result.data.deliveryExpressNbr);
                             }
                         });
+                        Log.d("====物流信息==","=="+result.data.deliveryType);
+
                         if(result.data.deliveryType==230){
                             mapview.setVisibility(View.GONE);
                             tv_title.setVisibility(View.VISIBLE);
-
                         }else {
                             mapview.setVisibility(View.VISIBLE);
                         }
@@ -381,6 +383,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
 
                     }
                 }, throwable -> {
+                    Log.d("==极速达===","555=="+throwable.getMessage());
 
                     hideLoading();
                 });

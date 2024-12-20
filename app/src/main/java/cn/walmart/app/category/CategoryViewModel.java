@@ -1,6 +1,7 @@
 package cn.walmart.app.category;
 
 import android.annotation.SuppressLint;
+import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.Log;
 import android.util.Pair;
@@ -48,6 +49,10 @@ public class CategoryViewModel extends BaseViewModel {
     public String sequenceId = "";
 
     public void getCateList(BaseFragment context) { //获取分类列表
+        if (TextUtils.isEmpty(ShareInfo.getInstance().getPositioner())){
+            categoryData.postValue(new CategoryEntity());
+            return;
+        }
         showLoading(context.requireContext());
         Map<String, Object> params = new ArrayMap<>();
         params.put("type", 1);

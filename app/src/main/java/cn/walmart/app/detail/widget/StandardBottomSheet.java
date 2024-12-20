@@ -1,8 +1,11 @@
 package cn.walmart.app.detail.widget;
 
+import android.content.DialogInterface;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,15 +22,21 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.Arrays;
 
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.LayoutStandardBottomSheetBinding;
+import cn.walmart.app.detail.entity.StandardStepView;
+import cn.walmart.app.detail.entity.StandardUI;
 import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.detail.adapter.StandardAdapter;
 import cn.walmart.app.detail.utils.AmountUtil;
 import cn.walmart.app.event.AddCartEvent;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 public class StandardBottomSheet extends BottomSheetDialogFragment {
@@ -36,6 +45,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
     private final GoodsDetailViewModel viewModel;
 
     private StandardAdapter adapter;
+    private int stepValue=1;
 
     public StandardBottomSheet(GoodsDetailViewModel viewModel) {
         this.viewModel = viewModel;
@@ -51,7 +61,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
+        EventBus.getDefault().register(this);
         if (getContext() == null) return;
 
         binding.ivClose.setOnClickListener(v -> dismiss());
@@ -62,6 +72,10 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
 
         binding.btnAddCart.setOnClickListener(v -> {
             if (viewModel.standardUI.getValue() != null) {
+                StandardUI mStandardUI = viewModel.standardUI.getValue();
+                mStandardUI.step.setValue(stepValue);
+                viewModel.standardUI.setValue(mStandardUI);
+
                 dismiss();
                 EventBus.getDefault().post(new AddCartEvent().setType(1));
             }
@@ -138,9 +152,17 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
         }
     }
 
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onAddCartEvent(StandardStepView stepView) {
+        stepValue=stepView.getValue();
+    }
+
+
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        EventBus.getDefault().unregister(this);
         viewModel.standardTitle.setValue(viewModel.standardUI.getValue().getStandardBuild());
         binding = null;
     }

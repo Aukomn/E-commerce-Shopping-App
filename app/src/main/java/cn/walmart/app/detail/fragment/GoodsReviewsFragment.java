@@ -147,7 +147,7 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
             binding.flex.setMoreView(createMore());
             it.stream().filter(obj -> obj.getKey() == 0).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "全部")));
             it.stream().filter(obj -> obj.getKey() == 2).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "图片")));
-            it.stream().filter(obj -> obj.getKey() == 3).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "赞")));
+            it.stream().filter(obj -> obj.getKey() == 3).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "点赞")));
             it.stream().filter(obj -> obj.getKey() == 4).collect(Collectors.toList()).forEach(obj -> binding.flex.addView(createTag(obj, obj.getEvaluateTagName())));
             setStyle(it.get(0));
         }

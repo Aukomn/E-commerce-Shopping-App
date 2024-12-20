@@ -18,6 +18,7 @@ import cn.walmart.app.utils.CacheUtil;
 import java.io.IOException;
 import java.util.Objects;
 
+import cn.walmart.app.utils.StringUtil;
 import okhttp3.FormBody;
 import okhttp3.HttpUrl;
 import okhttp3.Interceptor;
@@ -55,10 +56,10 @@ public class AppendParamsInterceptor implements Interceptor {
             request = request.newBuilder().url(httpUrl).build();
         }
 
-        if (request.method().equalsIgnoreCase("POST")){
+        if (request.method().equalsIgnoreCase("POST")) {
             RequestBody originalBody = request.body();
 
-            if (AccountHelper.getInstance().isLogin()) {
+            if (AccountHelper.getInstance().isLogin() && !StringUtil.isEmpty(ShareInfo.getInstance().getSids())) {
 
 //                final FormBody.Builder formBodyBuilder = new FormBody.Builder();
 //
@@ -80,7 +81,7 @@ public class AppendParamsInterceptor implements Interceptor {
                 originalBody.writeTo(buffer);
                 String jsonString = buffer.readUtf8();
 
-                 Gson gson = new Gson();
+                Gson gson = new Gson();
                 // 解析JSON字符串为JsonObject
                 JsonObject jsonObject = JsonParser.parseString(jsonString).getAsJsonObject();
 
@@ -91,7 +92,7 @@ public class AppendParamsInterceptor implements Interceptor {
                 String modifiedJsonString = gson.toJson(jsonObject);
 
                 // 创建新的请求体
-                RequestBody modifiedBody = RequestBody.create(Objects.requireNonNull(originalBody.contentType()),modifiedJsonString);
+                RequestBody modifiedBody = RequestBody.create(Objects.requireNonNull(originalBody.contentType()), modifiedJsonString);
 
                 // 创建新的请求（复制原始请求并替换请求体）
                 request = request.newBuilder()
@@ -101,8 +102,6 @@ public class AppendParamsInterceptor implements Interceptor {
 
             }
         }
-
-
 
 
         if (ShareInfo.getInstance().getLatLng() != null && ShareInfo.getInstance().getLatLng().longitude != 0.0 && ShareInfo.getInstance().getLatLng().latitude != 0.0) {

@@ -268,7 +268,7 @@
     <string name="coupon_title">满%1$d元可用</string>
     <string name="network_errormsg">没有连接到网络</string>
     <string name="immediate_order">返回订单</string>
-    <string name="price_description">划线价；所展示商品展示的被比较价格（如有），将会划上横线钱或以其他类似方式
+    <string name="price_description">划线价：所展示商品展示的被比较价格（如有），将会划上横线钱或以其他类似方式
         以示与当下销售价格的区别，该等被比较价格非原价。展示的被比较价格为您在线下单时对应的沃尔玛线下门厂店当天向
         顾客展示或发布的销售价，或者线上促销活动开始前一日被最多的全国沃尔玛线下门店所使用的最后系统设定价，
         以二者较高者为准。如所展示的划线价为多个商品构成的组合，则该划线价为组合内所有单个商品按照前述定义的被

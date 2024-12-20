@@ -431,22 +431,22 @@ public class ModuleProduct {
 
                 if (it.getDeliveryday() == 0) {
                     binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快%s前送达(大家电除外)，具体以您在结算页选择的配送时间而定",
-                           cutOffTime, it.getDeliveryEndTime()));
+                           cutOffTime, it.getDeliveryStartTime()));
                 } else if (it.getDeliveryday() == 1) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快 明天 %s 送达，具体以您在结算页选择的配送时间而定",
-                            cutOffTime,it.getDeliveryEndTime()
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "明天%s前下单，预计最快明天 %s 送达(大家电除外)，具体以您在结算页选择的配送时间而定",
+                            cutOffTime,it.getDeliveryStartTime()
                     ));
                 } else if (it.getDeliveryday() == 2) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快 后天 %s 送达，具体以您在结算页选择的配送时间而定",
-                            cutOffTime,it.getDeliveryEndTime()
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "后天%s前下单，预计最快后天 %s 送达(大家电除外)，具体以您在结算页选择的配送时间而定",
+                            cutOffTime,it.getDeliveryStartTime()
                     ));
                 } else {
                     binding.tvGoodsTimeTips.setText(
                             String.format(Locale.getDefault(),
-                                    "%s前下单，预计最快 %s %s 送达，具体以您在结算页选择的配送时间而定",
+                                    "%s前下单，预计最快 %s %s 送达(大家电除外)，具体以您在结算页选择的配送时间而定",
                                     DateUtil.formatDate(new Date(System.currentTimeMillis() + it.getDeliveryday() * 1000 * 60 * 60 * 24),
                                             DateUtil.DateFormatMd),
-                                    cutOffTime,it.getDeliveryEndTime()
+                                    cutOffTime,it.getDeliveryStartTime()
                             )
                     );
                 }
