@@ -47,6 +47,7 @@ import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
+import com.sobot.chat.widget.statusbar.StatusBarTools;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -740,8 +741,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     return;
                 }
                 if(ll_exchange_goods_describe.getVisibility() == View.VISIBLE && !cb_checkbox_exchange_goods.isChecked()){
-                    ll_channel_list_popup.setVisibility(View.GONE);
-                    ns_view.smoothScrollTo(0, ns_view.getBottom());
+                     hideSelectPayModePopup();
+                     ns_view.smoothScrollTo(0, ns_view.getBottom());
                     // 延时300毫秒后显示弹窗
                     new Handler().postDelayed(new Runnable() {
                         @Override
@@ -810,12 +811,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 outStockPopup.showPopupWindow();
                 break;
             case R.id.rl_pay_tip:
-                ll_channel_list_popup.setVisibility(View.VISIBLE);
-                //showPaymentPopup();
+                showSelectPayModePopup();
                 break;
             case R.id.iv_close_popup:
             case R.id.bg_view:
-                ll_channel_list_popup.setVisibility(View.GONE);
+                hideSelectPayModePopup();
                 break;
             case R.id.tv_distribute_fee_title:
                 WalmartCheckoutBean.FrightSummary frightSummary = walmartCheckoutBean.getFrightSummary();
@@ -885,6 +885,25 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     OutStockPopup outStockPopup;
     String selectLeakGoodsString;
+
+    private void  showSelectPayModePopup(){
+        ll_channel_list_popup.setVisibility(View.VISIBLE);
+        ImmersionBar.with(this)
+                .titleBarMarginTop(R.id.ly_title_bar)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.color_03000000)
+                .init();
+        ImmersionBar.hideStatusBar(_mActivity.getWindow());
+    }
+    private void hideSelectPayModePopup(){
+        ll_channel_list_popup.setVisibility(View.GONE);
+        ImmersionBar.with(this)
+                .titleBarMarginTop(R.id.ly_title_bar)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.color_F3F5F6)
+                .init();
+        ImmersionBar.showStatusBar(_mActivity.getWindow());
+    }
 
     private void CheckStore() {
         DialogUtil.showYJGLoadingDialog(getContext());

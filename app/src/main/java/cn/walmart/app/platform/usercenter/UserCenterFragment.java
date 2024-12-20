@@ -1556,12 +1556,13 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                         ((SupportFragment) getParentFragment()).start(new MoneyCardFragment());
                         ticketRecycler.scrollToPosition(0);
                         break;
-                }
+                }   
             });
             ticketRecycler.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
             ticketRecycler.setAdapter(couponListAdapter);
         }
         couponListAdapter.setNewData(data);
+        ticketRecycler.scrollToPosition(0);
         couponListAdapter.notifyDataSetChanged();
 
     }
