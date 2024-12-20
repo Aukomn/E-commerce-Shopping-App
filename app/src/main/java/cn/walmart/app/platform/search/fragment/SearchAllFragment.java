@@ -764,7 +764,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             hideLoading();
             Log.e("szfdzf", throwable.toString());
             Timber.e(throwable, throwable.getMessage());
-            showToast(throwable.getMessage());
+//            showToast(throwable.getMessage());
         });
     }
 

@@ -12,7 +12,6 @@
         android:id="@+id/rl_count_down"
         android:layout_width="match_parent"
         android:layout_height="55dp"
-        android:background="@mipmap/bg_miaosha"
         android:visibility="gone">
 
         <TextView

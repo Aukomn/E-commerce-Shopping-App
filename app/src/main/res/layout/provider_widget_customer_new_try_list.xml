@@ -34,11 +34,11 @@
                 android:id="@+id/tvTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="新人尝鲜价"
+                tools:text="新人尝鲜价"
                 android:textColor="@color/black"
                 android:textStyle="bold"
                 android:visibility="visible"
-                android:textSize="@dimen/sp_18"
+                android:textSize="@dimen/dp_18"
                 android:singleLine="true"/>
         </LinearLayout>
 

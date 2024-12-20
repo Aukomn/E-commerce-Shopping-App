@@ -10,7 +10,6 @@
         android:layout_height="160dp"
         android:layout_marginLeft="5dp"
         android:layout_marginRight="5dp"
-        android:background="@mipmap/my_entity_cards_0408"
         android:orientation="horizontal"
         android:scaleType="fitXY">
 

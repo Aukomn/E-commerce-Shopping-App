@@ -230,7 +230,7 @@ public class AfterSalesDetailFragment extends BaseFragment {
 
     @Override
     protected int getLayoutId() {
-        return R.layout.after_sales_detail_fragment;
+        return R.layout.activity_login;
     }
 
     @Override

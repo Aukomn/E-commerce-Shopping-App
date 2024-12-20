@@ -86,7 +86,6 @@
         android:layout_toLeftOf="@id/edit"
         android:background="@color/sold_out_background_color"
         android:scaleType="center"
-        android:src="@mipmap/address_not_support"
         android:visibility="gone" />
 
     <View

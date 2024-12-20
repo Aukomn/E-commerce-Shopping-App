@@ -83,6 +83,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
     private String mModuleId;
     private int mBgStyle;
     private CmsHomeAdapter mCmsHomeAdapter;
+    private int position;
 
     public CouponProvider(BaseFragment mFragment ) {
         this.mFragment = mFragment;
@@ -105,6 +106,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
     @Override
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
         this.mHelper = helper;
+        this.position = position;
         ReleasePageBean.ModuleListBean module = item.getModuleListBean();
         final TemplateVariableBean templateVariableBean = module.getTemplateVariable();
         this.mModuleId = String.valueOf(module.getId());
@@ -201,12 +203,12 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
         }
 //        setCouponAdapter(listObj,helper);
         if (CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
-            getCouponInfoById(String.valueOf(module.getId()),helper,rowCouponNum,item);
+            getCouponInfoById(String.valueOf(module.getId()),helper,rowCouponNum,item,position);
         }
     }
 
     @SuppressLint("CheckResult")
-    public void getCouponInfoById(String moduleId,BaseViewHolderExt helper,int rowCouponNum,PlatformPageMultiItem multiItem) {
+    public void getCouponInfoById(String moduleId,BaseViewHolderExt helper,int rowCouponNum,PlatformPageMultiItem multiItem,int position) {
         LogUtils.d(TAG,"CouponInfo getCouponInfoById start");
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -505,7 +507,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
 
     // 重新拉取优惠券
     private void reFreshCouponList(int rowCouponNum){
-        getCouponInfoById(mModuleId,mHelper,rowCouponNum,null);
+        getCouponInfoById(mModuleId,mHelper,rowCouponNum,null,position);
     }
 
     public void getCoupon(CmsCouponBean.ListObj item) {

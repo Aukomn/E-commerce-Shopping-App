@@ -13,8 +13,7 @@
         android:layout_width="281dp"
         android:layout_height="367dp"
         android:layout_gravity="center_horizontal"
-        android:scaleType="fitCenter"
-        tools:src="@mipmap/plus_bg" />
+        android:scaleType="fitCenter"/>
 
     <ImageView
         android:layout_width="25dp"

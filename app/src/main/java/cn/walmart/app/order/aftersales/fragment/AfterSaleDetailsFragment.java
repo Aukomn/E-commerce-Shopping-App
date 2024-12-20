@@ -628,8 +628,11 @@ public class AfterSaleDetailsFragment extends BaseFragment {
             String endtimeD=endtime.split(":")[0]+":"+endtime.split(":")[1];
             if(localDate.toString().equals(StartTime.split(" ")[0])){
                 String timeContent="今天"+startimeD+"-"+endtimeD;
+                Log.d("===getExtField1==","=="+orderdetailreturnBeandto.getExtField1());
                 if(isWuliu){
-                    timeContent=timeContent+"<font color='#0787F3'>"+" 查看物流" + "</font>";
+                    if(orderdetailreturnBeandto.getExtField1().equals("1")||orderdetailreturnBeandto.getExtField1().equals("2")){
+                        timeContent=timeContent+"<font color='#0787F3'>"+" 查看物流" + "</font>";
+                    }
                 }else {
                     timeContent=timeContent+"<font color='#111314'>"+" 上门取件" + "</font>";
 
@@ -638,7 +641,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
             }else if(tomorrow.toString().equals(StartTime.split(" ")[0])){
                 String timeContent="明天"+startimeD+"-"+endtimeD;
                 if(isWuliu){
-                    timeContent=timeContent+"<font color='#0787F3'>"+" 查看物流" + "</font>";
+                    if(orderdetailreturnBeandto.getExtField1().equals("1")||orderdetailreturnBeandto.getExtField1().equals("2")){
+                        timeContent=timeContent+"<font color='#0787F3'>"+" 查看物流" + "</font>";
+                    }
                 }else {
                     timeContent=timeContent+"<font color='#111314'>"+" 上门取件" + "</font>";
 
@@ -648,7 +653,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 //                tv_arrivestorestarttime.setText(StartTime.split(" ")[0]+" "+startimeD+"-"+endtimeD+"\n上门取件");
                 String timeContent=StartTime.split(" ")[0]+" "+startimeD+"-"+endtimeD;
                 if(isWuliu){
-                    timeContent=timeContent+"<font color='#0787F3'>"+" 查看物流" + "</font>";
+                    if(orderdetailreturnBeandto.getExtField1().equals("1")||orderdetailreturnBeandto.getExtField1().equals("2")){
+                        timeContent=timeContent+"<font color='#0787F3'>"+" 查看物流" + "</font>";
+                    }
                 }else {
                     timeContent=timeContent+"<font color='#111314'>"+" 上门取件" + "</font>";
 

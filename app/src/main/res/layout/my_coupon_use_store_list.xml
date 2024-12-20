@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
             android:layout_marginTop="10dp"
-            android:text="适用商店"
+            android:text="适用门店"
             android:textStyle="bold"
             android:textColor="@color/color_111314"
             android:textSize="@dimen/sp_18" />

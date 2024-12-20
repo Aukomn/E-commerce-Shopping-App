@@ -877,7 +877,12 @@ public class CategoryFragment extends BaseFragment {
                 }
                 primaryCategoryAdapter.setNewData(list);
                 updateFirstData();
-
+            }else {
+                primaryCategoryAdapter.setNewData(null);
+                secondaryCategoryAdapter.setNewData(null);
+                threeCategoryAdapter.setNewData(null);
+                productAdapter.setNewData(null);
+                productAdapter.setEmptyView(R.layout.view_empty_list, binding.rvProduct);
             }
         });
 

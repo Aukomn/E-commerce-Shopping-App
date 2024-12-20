@@ -87,6 +87,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.category.CategoryFragment;
 import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.constant.SysGlobal;
@@ -98,6 +99,7 @@ import cn.walmart.app.event.AddressChangeSuccessEvent;
 
 import cn.walmart.app.event.PictureEntityEvent;
 import cn.walmart.app.event.UserEvent;
+import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
@@ -143,6 +145,7 @@ import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.widget.CenteredImageSpan;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.widget.refresh.CategoryRefreshNextFooter;
 import cn.walmart.app.widget.refresh.DefaultRefreshFooter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -229,6 +232,11 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     NestedScrollView nestedScrollView;
     @BindView(R.id.ly_title_bar)
     RelativeLayout ly_title_bar;
+
+    @BindView(R.id.lila_tuijian_title)
+    LinearLayout lila_tuijian_title;
+    @BindView(R.id.ll_cart_no_more)
+    LinearLayout ll_cart_no_more;
 
     private UserMoneyCardListAdapter couponListAdapter;
     private BaseQuickAdapter<CategoryProductEntity, BaseViewHolderExt> mGoodsAdapter;
@@ -399,7 +407,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         refreshLayout.setEnableLoadMore(false);
         refreshLayout.setOnLoadMoreListener(this);
         refreshLayout.setOnRefreshListener(this);
-        refreshLayout.setRefreshFooter(new DefaultRefreshFooter(getContext()));
+        refreshLayout.setRefreshFooter(new CategoryRefreshNextFooter(getContext()));
 
         widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
         if (!EventBus.getDefault().isRegistered(this)) {
@@ -460,9 +468,9 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
-        if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
-            return;
-        }
+//        if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
+//            return;
+//        }
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getPageUserCenterAd("zh_CN", "26", cityCode, areaCode, latLng.longitude, latLng.latitude, positioner)
@@ -673,7 +681,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
-
+            initGoodsShoopingView(null);
             return;
         }
         RetrofitClient.getInstance().getNewApiService()
@@ -686,6 +694,9 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     hideLoading();
 //                    mPageNum++;
                     if (result == null || result.productList == null || result.productList.isEmpty()) {
+                        lila_tuijian_title.setVisibility(View.GONE);
+                        ll_cart_no_more.setVisibility(View.VISIBLE);
+
                         if (mGoodsAdapter != null) {
                             /*page--;*/
                             if (mPageNum == 1) {
@@ -697,6 +708,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                         }
                         return;
                     }
+
                     Log.e("USERCENTER", "getPriceStockList");
                     //获取价格再一起显示
                     getPriceStockList(result.productList, result.isHasMore());
@@ -733,6 +745,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                             i++;
                         }
                     }
+
                     Log.e("USERCENTER", "    bindData(targetList, hasMore);");
 //                    mCatList.clear();
 //                    mCatList.addAll(targetList);
@@ -1042,7 +1055,8 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     }
 
     public void refreshCarInfo() {
-
+        lila_tuijian_title.setVisibility(View.VISIBLE);
+        ll_cart_no_more.setVisibility(View.GONE);
         getGoodsShoppingAction(false, false);
 
 
@@ -1391,7 +1405,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         if (positioner == null) {
             positioner = "";
         }
-        if (positioner.isEmpty()) return;
+//        if (positioner.isEmpty()) return;
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getMoneySaveCardList(positioner, 0)
@@ -1406,16 +1420,19 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
+
     /**
      * 注册成功轮询
      */
-    Handler mHandler = new Handler() {};
+    Handler mHandler = new Handler() {
+    };
+
     /**
      * 刷新省钱卡状态
      */
     private void setMoneySaveCard(MoneySaveCardBean cardBean) {
         if (ShareInfo.getInstance().isNew()) {
-            if (cardBean.getCurrentDetail() == null){
+            if (cardBean.getCurrentDetail() == null) {
                 if (round < 3) {
                     mHandler.postDelayed(new Runnable() {
                         @Override
@@ -1425,8 +1442,8 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                         }
                     }, 2000);
                 }
-            }else {
-                if (cardBean.getCurrentDetail().getReceiveType() == 2){
+            } else {
+                if (cardBean.getCurrentDetail().getReceiveType() == 2) {
                     showMoneyCardInfoDialog(cardBean);
                 }
             }
@@ -1538,6 +1555,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 switch (view.getId()) {
                     case R.id.ll_coupon_item:
                         ((SupportFragment) getParentFragment()).start(new MoneyCardFragment());
+                        ticketRecycler.scrollToPosition(0);
                         break;
                 }
             });
@@ -1555,6 +1573,8 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPositionerSuccess(AddressChangeSuccessEvent event) {
         if (event.getType() == AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS) {
+            getUserCenterAdInfo();
+            refreshCarInfo();
             getMoneySaveCardInfo();
         }
     }
@@ -1596,11 +1616,14 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             refreshLayout.finishRefresh();
             if (mPageNum == 1) {
                 mGoodsAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_DEFAULT));
+            } else {
+                ll_cart_no_more.setVisibility(View.VISIBLE);
             }
         } else {
             if (hasMore) {
                 refreshLayout.setEnableLoadMore(true);
             } else {
+                ll_cart_no_more.setVisibility(View.VISIBLE);
                 refreshLayout.setEnableLoadMore(false);
             }
 
@@ -1784,6 +1807,5 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         }
         return false;
     }
-
 
 }

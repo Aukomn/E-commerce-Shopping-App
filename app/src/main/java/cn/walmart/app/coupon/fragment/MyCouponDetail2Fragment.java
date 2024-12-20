@@ -1,18 +1,18 @@
 package cn.walmart.app.coupon.fragment;
 
-import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.DynamicDrawableSpan;
 import android.text.style.ImageSpan;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
+
+import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.blankj.utilcode.util.GsonUtils;
 import com.bumptech.glide.Glide;
@@ -21,35 +21,20 @@ import com.bumptech.glide.request.RequestOptions;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
-import java.util.Calendar;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import androidx.annotation.Nullable;
-import androidx.cardview.widget.CardView;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.coupon.bean.CouponUseRecordBean;
 import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
-import cn.walmart.app.coupon.bean.MyCouponDetailBean;
-import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.detail.utils.AmountUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
-import cn.walmart.app.platform.search.fragment.classify.CouponGoodsFragment;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.OtfUtil;
 import cn.walmart.app.utils.StringUtil;
-import io.flutter.Log;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 
 public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClickListener {
     @BindView(R.id.iv_goback)
@@ -331,7 +316,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
             }
         } else {
             tv_coupons_time.setText(DateUtil.formatData(item.getStartTime(), item.getEndTime()));
-
+            tv_coupons_time2.setText(DateUtil.formatData(item.getStartTime(), item.getEndTime()));
             iv_stat.setVisibility(View.GONE);
 
             tv_coupons_time.setTextColor(getResources().getColor(R.color.color_888E91));

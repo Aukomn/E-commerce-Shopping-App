@@ -31,6 +31,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:gravity="center"
+        android:maxLength="4"
         android:textColor="@color/color_323638"
         android:textSize="@dimen/sp_13"
         tools:text="为您推荐" />

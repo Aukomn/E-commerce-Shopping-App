@@ -750,6 +750,8 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             String[] arrs = detailAddress.split(" ");
             if (arrs.length >= 3) {
                 return arrs[1] + arrs[2];
+            } else if (arrs.length >= 2) {
+                return arrs[0] + arrs[1];
             }
             return "";
         }

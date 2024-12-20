@@ -8,14 +8,22 @@
     android:orientation="vertical"
     app:srlReboundDuration="600">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_order_list"
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:overScrollMode="never"
-        android:scrollbars="none"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        tools:itemCount="1"
-        tools:listitem="@layout/item_order" />
+        android:layout_height="match_parent">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_order_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:itemCount="1"
+            tools:listitem="@layout/item_order" />
+        <include layout="@layout/include_list_network_error" />
+
+    </RelativeLayout>
+
 
 </com.scwang.smartrefresh.layout.SmartRefreshLayout>

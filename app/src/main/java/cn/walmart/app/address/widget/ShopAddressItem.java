@@ -95,27 +95,27 @@ public class ShopAddressItem extends RelativeLayout {
         }
     }
 
-    public void setAddressInfo(AddressListItem addressInfo) {
-        mAddressInfo = addressInfo;
-        if (mAddressInfo.getExactAddress() == null) {
-
-            String[] arrs = mAddressInfo.getDetailAddress().split(" ");
-            String detail = "";
-            if(arrs != null && arrs.length >= 3){
-                detail = arrs[1];
-            }
-            mAddressTextView.setText(detail);
-        } else {
-            mAddressTextView.setText(String.format(Locale.getDefault(), "%s  %s", mAddressInfo.getExactAddress(), mAddressInfo.getDetailAddress()));
-        }
-        mNameTextView.setText(mAddressInfo.getUserName());
-        try {
-            mSexTextView.setText(getSexString(Integer.parseInt(mAddressInfo.getSex())));
-        } catch (Exception e) {
-            mSexTextView.setText(getSexString(0));
-        }
-        mMobileTextView.setText(mAddressInfo.getMobile());
-    }
+//    public void setAddressInfo(AddressListItem addressInfo) {
+//        mAddressInfo = addressInfo;
+//        if (mAddressInfo.getExactAddress() == null) {
+//
+//            String[] arrs = mAddressInfo.getDetailAddress().split(" ");
+//            String detail = "";
+//            if(arrs != null && arrs.length >= 3){
+//                detail = arrs[1];
+//            }
+//            mAddressTextView.setText(detail);
+//        } else {
+//            mAddressTextView.setText(String.format(Locale.getDefault(), "%s  %s", mAddressInfo.getExactAddress(), mAddressInfo.getDetailAddress()));
+//        }
+//        mNameTextView.setText(mAddressInfo.getUserName());
+//        try {
+//            mSexTextView.setText(getSexString(Integer.parseInt(mAddressInfo.getSex())));
+//        } catch (Exception e) {
+//            mSexTextView.setText(getSexString(0));
+//        }
+//        mMobileTextView.setText(mAddressInfo.getMobile());
+//    }
 
     //性别字符串
     public String getSexString(int sex) {

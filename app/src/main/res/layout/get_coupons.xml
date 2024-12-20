@@ -28,8 +28,7 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_centerInParent="true"
-            android:layout_marginTop="10dp"
-            android:src="@mipmap/get_coupons_title_bg" />
+            android:layout_marginTop="10dp"/>
 
     </RelativeLayout>
 
@@ -55,8 +54,7 @@
                 android:layout_centerInParent="true"
                 android:layout_marginTop="@dimen/dp_12"
                 android:visibility="gone"
-                android:scaleType="fitXY"
-                android:src="@mipmap/get_coupon_banner_bg" />
+                android:scaleType="fitXY" />
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cv_coupons_online"

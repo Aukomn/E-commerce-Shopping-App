@@ -48,8 +48,7 @@
         android:layout_width="174dp"
         android:layout_height="174dp"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="135dp"
-        android:src="@mipmap/qs_picking_up" />
+        android:layout_marginTop="135dp"/>
     <LinearLayout
         android:id="@+id/ll_kuaidiGS"
         android:layout_width="match_parent"
@@ -120,7 +119,6 @@
             android:layout_height="38dp"
             android:scaleType="centerCrop"
             android:layout_centerVertical="true"
-            android:src="@mipmap/transporter_icon"
             android:layout_marginLeft="13.5dp"/>
 
         <RelativeLayout

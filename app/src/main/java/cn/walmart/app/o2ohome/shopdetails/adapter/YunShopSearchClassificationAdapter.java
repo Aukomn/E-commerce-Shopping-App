@@ -46,7 +46,7 @@ public class YunShopSearchClassificationAdapter extends BaseQuickAdapter<GoodsSe
         RoundedImageView iv_goods_cover = helper.getView(R.id.iv_goods_cover);
         tvName.setText(item.getName());
         if(StringUtil.isEmpty(item.getPictureUrl())){
-            iv_goods_cover.setImageResource(R.mipmap.cate_all_pic);
+//            iv_goods_cover.setImageResource(R.mipmap.cate_all_pic);
         }else {
             Glide.with(mContext).load(item.getPictureUrl()).into(iv_goods_cover);
         }

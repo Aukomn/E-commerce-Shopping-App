@@ -296,6 +296,9 @@ public class AccountHelper {
     }
 
     public UserInfoBean getUserInfo() {
+        if (userInfo == null){
+            userInfo = new UserInfoBean();
+        }
         return userInfo;
     }
 

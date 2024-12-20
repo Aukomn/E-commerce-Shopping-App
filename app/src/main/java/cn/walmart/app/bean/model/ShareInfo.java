@@ -172,11 +172,17 @@ public class ShareInfo {
             String detail = mAddressInfo.deliveryAddressInfo.detailAddress;
             if (detail != null) {
                 String[] arrs = detail.split(" ");
-                if (arrs != null && arrs.length >= 3) {
+                if (arrs.length >= 3) {
                     if (needDetailAddress) {
                         detail = arrs[1] + arrs[2];
                     } else {
                         detail = arrs[1];
+                    }
+                } else if (arrs.length == 2) {
+                    if (needDetailAddress) {
+                        detail = arrs[0] + arrs[1];
+                    } else {
+                        detail = arrs[0];
                     }
                 }
             }

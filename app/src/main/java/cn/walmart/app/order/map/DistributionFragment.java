@@ -23,6 +23,8 @@ import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.amap.api.maps2d.AMap;
@@ -42,28 +44,12 @@ import com.amap.api.services.route.RouteSearch;
 import com.amap.api.services.route.WalkRouteResult;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.google.gson.Gson;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-
-import org.greenrobot.eventbus.EventBus;
-
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.baseadapter.BaseRVAdapter;
-import cn.walmart.app.baseadapter.BaseViewHolder;
-import cn.walmart.app.popup.PromptPopup;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.GlideUtils;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -72,10 +58,19 @@ import java.util.List;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.baseadapter.BaseRVAdapter;
+import cn.walmart.app.baseadapter.BaseViewHolder;
+import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 /**
  * 配送详情
  */
@@ -609,13 +604,13 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
             iv_qs_delivery.setVisibility(View.VISIBLE);
             if(!StringUtil.isEmpty(qsPhone)){
                 if (bean.getStatusCode() == 3020 || bean.getStatusCode() == 3010) {
-                    Glide.with(getContext()).load(R.mipmap.qs_picking_up).into(iv_qs_delivery);
+//                    Glide.with(getContext()).load(R.mipmap.qs_picking_up).into(iv_qs_delivery);
                 }
                 if (bean.getStatusCode() == 3030) {
-                    Glide.with(getContext()).load(R.mipmap.qs_in_delivery).into(iv_qs_delivery);
+//                    Glide.with(getContext()).load(R.mipmap.qs_in_delivery).into(iv_qs_delivery);
                 }
             }else {
-                Glide.with(getContext()).load(R.mipmap.qs_in_delivery).into(iv_qs_delivery);
+//                Glide.with(getContext()).load(R.mipmap.qs_in_delivery).into(iv_qs_delivery);
             }
             if(bean.getStatusCode() > 3030 || bean.getStatusCode() <3010){
                 iv_qs_delivery.setVisibility(View.GONE);
@@ -625,16 +620,16 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
 
         //商家
         if (!TextUtils.isEmpty(bean.getStoreLat())) {
-            Marker marker = aMap.addMarker(new MarkerOptions()
-                    .position(new LatLng(Double.parseDouble(bean.getStoreLat()), Double.parseDouble(bean.getStoreLng())))
-                    .icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
-                            .decodeResource(getResources(), R.mipmap.icon_shop_hourse)))
-                    .draggable(true));
-
-            if (bean.getStatusCode() <= 3000 && platformDelivery) {
-                marker.setTitle("商家已接单");
-                marker.showInfoWindow();
-            }
+//            Marker marker = aMap.addMarker(new MarkerOptions()
+//                    .position(new LatLng(Double.parseDouble(bean.getStoreLat()), Double.parseDouble(bean.getStoreLng())))
+//                    .icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
+//                            .decodeResource(getResources(), R.mipmap.icon_shop_hourse)))
+//                    .draggable(true));
+//
+//            if (bean.getStatusCode() <= 3000 && platformDelivery) {
+//                marker.setTitle("商家已接单");
+//                marker.showInfoWindow();
+//            }
         }
 
         //我的
@@ -642,7 +637,7 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
             Marker marker1 = aMap.addMarker(new MarkerOptions()
                     .position(new LatLng(Double.parseDouble(bean.getCustomerLat()), Double.parseDouble(bean.getCustomerLng())))
                     .icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
-                            .decodeResource(getResources(), R.mipmap.icon_my_home)))
+                            .decodeResource(getResources(), R.mipmap.loading_logo)))
                     .draggable(true));
 
             if (bean.getStatusCode() == 3040 && platformDelivery) {
@@ -659,11 +654,11 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
             Marker marker2 = aMap.addMarker(new MarkerOptions()
                     .position(new LatLng(Double.parseDouble(bean.getTransporterLat()), Double.parseDouble(bean.getTransporterLng())))
                     .icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
-                            .decodeResource(getResources(), R.mipmap.icon_qishou)))
+                            .decodeResource(getResources(), R.mipmap.loading_logo)))
                     .draggable(true));
             if(bean.getStatusCode() > 3000 && bean.getStatusCode() < 3030){
                 marker2.setIcon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
-                        .decodeResource(getResources(), R.mipmap.icon_qishou_nobag)));
+                        .decodeResource(getResources(), R.mipmap.loading_logo)));
             }
             if (bean.getStatusCode() > 3000 && bean.getStatusCode() < 3040 && platformDelivery) {
                 if (bean.getStatusMsg()!=null&&!bean.getStatusMsg().isEmpty()){

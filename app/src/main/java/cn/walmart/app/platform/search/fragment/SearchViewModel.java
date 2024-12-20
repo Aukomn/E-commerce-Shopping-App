@@ -101,7 +101,7 @@ public class SearchViewModel extends BaseViewModel {
                             hideLoading();
                         }
                         if (params.getPageNum() == 1 && !isRecommended) {
-                            ToastUtil.alertCenter(context.requireContext(), "没搜到相关数据");
+//                            ToastUtil.alertCenter(context.requireContext(), "没搜到相关数据");
                         }
                         if (isRecommended) {
                             recommendedData.setValue(new ArrayList<>());

@@ -94,7 +94,6 @@
             android:layout_alignParentRight="true"
             android:layout_alignParentBottom="true"
             android:layout_marginBottom="64dp"
-            android:src="@mipmap/red_bag_small"
             android:visibility="gone"
             tools:visibility="visible" />
 

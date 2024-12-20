@@ -4,6 +4,10 @@ package cn.walmart.app.base.network.interceptor;
 import android.net.Uri;
 import android.util.Log;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.tencent.bugly.crashreport.CrashReport;
 
 import cn.walmart.app.base.App;
@@ -12,14 +16,16 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.utils.CacheUtil;
 
 import java.io.IOException;
-import java.net.URL;
-import java.net.URLEncoder;
+import java.util.Objects;
 
+import cn.walmart.app.utils.StringUtil;
 import okhttp3.FormBody;
 import okhttp3.HttpUrl;
 import okhttp3.Interceptor;
 import okhttp3.Request;
+import okhttp3.RequestBody;
 import okhttp3.Response;
+import okio.Buffer;
 
 /**
  * 追加公共参数
@@ -50,28 +56,60 @@ public class AppendParamsInterceptor implements Interceptor {
             request = request.newBuilder().url(httpUrl).build();
         }
 
-        // 登录状态请求接口
-        if (request.body() instanceof FormBody) {
+        if (request.method().equalsIgnoreCase("POST")) {
+            RequestBody originalBody = request.body();
 
-            if (AccountHelper.getInstance().isLogin()) {
+            if (AccountHelper.getInstance().isLogin() && !StringUtil.isEmpty(ShareInfo.getInstance().getSids())) {
+
+//                final FormBody.Builder formBodyBuilder = new FormBody.Builder();
+//
+//                //formBodyBuilder.add("accessToken", token);
+//
+//                FormBody body = (FormBody) request.body();
+//                for (int i = 0; i < body.size(); i++) {
+//                    formBodyBuilder.add(body.encodedName(i), body.encodedValue(i));
+//                }
+//
+//                final FormBody formBody = formBodyBuilder.build();
+//
+//                request = request.newBuilder().post(formBody).build();
 
 
-                final FormBody.Builder formBodyBuilder = new FormBody.Builder();
+                // 读取请求体为字符串
+                Buffer buffer = new Buffer();
+                assert originalBody != null;
+                originalBody.writeTo(buffer);
+                String jsonString = buffer.readUtf8();
 
-                //formBodyBuilder.add("accessToken", token);
+                Gson gson = new Gson();
+                // 解析JSON字符串为JsonObject
+                JsonObject jsonObject = JsonParser.parseString(jsonString).getAsJsonObject();
 
-                FormBody body = (FormBody) request.body();
-                for (int i = 0; i < body.size(); i++) {
-                    formBodyBuilder.add(body.encodedName(i), body.encodedValue(i));
-                }
+                // 修改JSON对象（这里只是示例，你可以根据需要进行修改）
+                JsonArray jsonArray = new Gson().toJsonTree(ShareInfo.getInstance().getSids().split(",")).getAsJsonArray();
+                jsonObject.add("sids", jsonArray);
+                // 将修改后的JsonObject转换回字符串
+                String modifiedJsonString = gson.toJson(jsonObject);
 
-                final FormBody formBody = formBodyBuilder.build();
+                // 创建新的请求体
+                RequestBody modifiedBody = RequestBody.create(Objects.requireNonNull(originalBody.contentType()), modifiedJsonString);
 
-                request = request.newBuilder().post(formBody).build();
+                // 创建新的请求（复制原始请求并替换请求体）
+                request = request.newBuilder()
+                        .post(modifiedBody)
+                        .build();
+
+
             }
         }
+
+
         if (ShareInfo.getInstance().getLatLng() != null && ShareInfo.getInstance().getLatLng().longitude != 0.0 && ShareInfo.getInstance().getLatLng().latitude != 0.0) {
-            request = request.newBuilder().addHeader("CLIENTTYPE", "android").addHeader("longitude", String.valueOf(ShareInfo.getInstance().getLatLng().longitude)).addHeader("latitude", String.valueOf(ShareInfo.getInstance().getLatLng().latitude)).addHeader("device_id", CrashReport.getDeviceID(App.getInstance())).build();
+            request = request.newBuilder()
+                    .addHeader("CLIENTTYPE", "android")
+                    .addHeader("longitude", String.valueOf(ShareInfo.getInstance().getLatLng().longitude))
+                    .addHeader("latitude", String.valueOf(ShareInfo.getInstance().getLatLng().latitude))
+                    .addHeader("device_id", CrashReport.getDeviceID(App.getInstance())).build();
         } else {
             request = request.newBuilder().addHeader("CLIENTTYPE", "android").build();
         }
