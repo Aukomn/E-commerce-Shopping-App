@@ -2,6 +2,7 @@ package cn.walmart.app.messagecenter.fragment;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -141,7 +142,7 @@ public class MsgCentreFragment extends BaseFragment {
 
         mViewModel.clearLiveData.observe(this, response -> {
             if (response != null) {
-                ToastUtil.alertCenter(requireContext(), getString(R.string.cleared));
+                showToast(getString(R.string.cleared));
                 mViewModel.getUnreadMsgList(this);
             }
         });

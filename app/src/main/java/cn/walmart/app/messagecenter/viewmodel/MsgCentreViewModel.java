@@ -1,6 +1,7 @@
 package cn.walmart.app.messagecenter.viewmodel;
 
 import android.annotation.SuppressLint;
+import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 

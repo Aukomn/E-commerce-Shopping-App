@@ -1258,6 +1258,7 @@ public class OrderListFragment extends BaseFragment {
                             .subscribeOn(Schedulers.io())
                             .subscribe(result -> {
                                 DialogUtil.dismissYJGLoadingDialog();
+                                Log.d("===删除===",orderNo+"=="+result.toString());
                                 if (result.getCode() == 0) {
                                     mAdapter.remove(position);
                                     showToast("删除订单成功");
@@ -1265,6 +1266,8 @@ public class OrderListFragment extends BaseFragment {
                             }, throwable -> {
                                 DialogUtil.dismissYJGLoadingDialog();
                                 showToast(throwable.getMessage());
+                                Log.d("===删除===",orderNo+"=="+throwable.getMessage());
+
                                 Timber.e(throwable, throwable.getMessage());
                             });
                 })
