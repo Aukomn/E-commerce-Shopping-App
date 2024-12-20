@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.google.gson.Gson;
 import com.makeramen.roundedimageview.RoundedImageView;
 
 import org.greenrobot.eventbus.EventBus;
@@ -90,7 +91,8 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
     public BaseViewHolderExt onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         return super.onCreateViewHolder(parent, viewType);
     }
-
+     private boolean isSureClick=false;
+     private String oldSpJson;
     @Override
     protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean item) {
         helper.setIsRecyclable(false);
@@ -202,12 +204,23 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                 isTextChangedProgrammatically = false;
             }
         });
+        Gson gson = new Gson();
+        oldSpJson= gson.toJson(specifyLocation);
         helper.setText(R.id.tv_shop_name, item.getStoreName())
                 .setOnClickListener(R.id.tv_location_index, v -> {
-                    TemporaryStoragePopup temporaryStoragePopup = new TemporaryStoragePopup(fragment.getContext(), fragment, specifyLocation);
+                    WalmartCheckoutBean.SpecifyLocation sp=specifyLocation;
+                    if(isSureClick){
+                        isSureClick=false;
+                    }else{
+                        sp=gson.fromJson(oldSpJson,WalmartCheckoutBean.SpecifyLocation.class);;
+                    }
+                    TemporaryStoragePopup temporaryStoragePopup = new TemporaryStoragePopup(fragment.getContext(), fragment, sp);
+                    WalmartCheckoutBean.SpecifyLocation finalSp = sp;
                     temporaryStoragePopup.mCallBack = new TemporaryStoragePopup.CallBack() {
                         @Override
                         public void callBack() {
+                            isSureClick=true;
+                            item.setSpecifyLocation(finalSp);
                             callBackListener.onItemPosition(item);
                         }
                     };
@@ -284,7 +297,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             tvGoodsName.setText(productBean.getMpName());
 
             //商品价格
-            tvGoodsPrice.setText(PriceUtils.zHuan2(productBean.getSalePrice()));
+            tvGoodsPrice.setText("￥"+PriceUtils.zHuan2(productBean.getSalePrice()));
 
             //划线价
             /*if (productBean.getSalePrice() > productBean.getFinalPrice()) {

@@ -86,6 +86,11 @@ public class HttpDownloadManager extends BaseHttpDownloadManager {
      * 全部下载
      */
     private void fullDownload() {
+        //处理代码扫描安全漏洞
+        if(apkUrl != null || !apkUrl.startsWith("https://cos-hyper-app.walmartmobile.cn/")){
+            LogUtil.d(TAG, "非法链接！");
+            return;
+        }
         if (listener != null) listener.start();
         try {
             URL url = new URL(apkUrl);
@@ -124,7 +129,7 @@ public class HttpDownloadManager extends BaseHttpDownloadManager {
                 //重定向
             } else if (con.getResponseCode() == HttpURLConnection.HTTP_MOVED_PERM ||
                     con.getResponseCode() == HttpURLConnection.HTTP_MOVED_TEMP) {
-                apkUrl = con.getHeaderField("Location");
+                //apkUrl = con.getHeaderField("Location");
                 con.disconnect();
                 LogUtil.d(TAG, "fullDownload: 当前地址是重定向Url，定向后的地址：" + apkUrl);
                 fullDownload();

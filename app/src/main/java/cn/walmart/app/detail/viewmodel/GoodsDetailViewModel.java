@@ -178,7 +178,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                         result -> {
                             dismissLoading();
                             if (result != null && result.isSuccess()) {
-                                showToast("优惠券领取成功");
+                                showToast("领取成功");
                                 if (result.getData().getCanReceive() != null) {
                                     // 已经领取成功的要去显示消费了，不用再判断是否可以领取
                                     if (result.getData().getCanReceive() == 0) {
