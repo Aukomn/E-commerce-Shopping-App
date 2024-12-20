@@ -760,6 +760,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 })
                 .withRightClick(v -> {
                 })
+                .setOutSideDismiss(false)
                 .showPopupWindow();
     }
     private void bumpProtocolPage(int protocolId) {

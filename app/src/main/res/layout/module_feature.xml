@@ -58,28 +58,35 @@
         app:layout_constraintTop_toTopOf="@id/iv_goods_detail_bottom_tips" />
 
 
-    <TextView
+    <LinearLayout
+        android:id="@+id/price_description_root"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="价格说明"
-        android:textColor="#111314"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:layout_marginStart="12dp"
-        android:id="@+id/price_description_title"
-        app:layout_constraintTop_toBottomOf="@id/web_feature_layout"/>
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/dp_16"
+        android:paddingEnd="@dimen/dp_16"
+        android:paddingBottom="@dimen/dp_12"
+        android:paddingTop="@dimen/dp_8"
+        app:layout_constraintTop_toBottomOf="@id/web_feature_layout">
 
-    <TextView
-        android:id="@+id/price_description"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="#888E91"
-        android:textSize="12sp"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="12dp"
-        android:text="@string/price_description"
-        app:layout_constraintTop_toBottomOf="@id/price_description_title"
-        />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="价格说明"
+            android:textColor="#111314"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/price_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/price_description"
+            android:textColor="#888E91"
+            android:textSize="12sp"
+            android:layout_marginTop="@dimen/dp_5"/>
+    </LinearLayout>
 
 
     <ImageView
@@ -93,7 +100,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/price_description" />
+        app:layout_constraintTop_toBottomOf="@id/price_description_root" />
 
     <View
         android:layout_width="88dp"

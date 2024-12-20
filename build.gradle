@@ -36,7 +36,6 @@ allprojects {
         google()
         maven { url 'https://maven.aliyun.com/repository/public/' }
         mavenCentral()
-        maven { url 'https://jitpack.io' }
         maven {
             allowInsecureProtocol = true
             url "http://lib.gcssloop.com:8081/repository/gcssloop-central/"
@@ -53,6 +52,8 @@ allprojects {
         maven {
             url "$storageUrl/download.flutter.io"
         }
+        jcenter()
+        maven {            url 'https://jitpack.io'}
     }
 }
 
