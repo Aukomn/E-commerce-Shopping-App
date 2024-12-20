@@ -746,7 +746,13 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     new Handler().postDelayed(new Runnable() {
                         @Override
                         public void run() {
-                            showPopupAboveView(cb_checkbox_exchange_goods);
+                            var popup=showPopupAboveView(cb_checkbox_exchange_goods);
+                            ll_channel_list_popup.postDelayed(new Runnable() {
+                                @Override
+                                public void run() {
+                                    popup.dismiss();
+                                }
+                            },2000);
                         }
                     }, 300); // 延时300毫秒
                     return;
@@ -2482,7 +2488,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     }
 
     // 假设这是你的Activity或Fragment中的方法
-    private void showPopupAboveView(View anchorView) {
+    private PopupWindow showPopupAboveView(View anchorView) {
         // 加载自定义布局
         LayoutInflater inflater = LayoutInflater.from(getContext());
         View popupView = inflater.inflate(R.layout.check_the_prompt, null);
@@ -2522,6 +2528,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
         // 设置PopupWindow的触摸事件监听器（可选）
         // ...
+        return popupWindow;
     }
 
     private PayPassDialog dialog;
