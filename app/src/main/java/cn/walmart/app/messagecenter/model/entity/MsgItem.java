@@ -16,4 +16,5 @@ public class MsgItem {
     public int isRead;
     public String sendTypeStr;
     public String appUrl;
+    public String h5Url;
 }
