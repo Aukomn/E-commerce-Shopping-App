@@ -433,11 +433,11 @@ public class ModuleProduct {
                     binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快%s前送达(大家电除外)，具体以您在结算页选择的配送时间而定",
                            cutOffTime, it.getDeliveryStartTime()));
                 } else if (it.getDeliveryday() == 1) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "明天%s前下单，预计最快明天%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快明天%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
                             cutOffTime,it.getDeliveryStartTime()
                     ));
                 } else if (it.getDeliveryday() == 2) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "后天%s前下单，预计最快后天%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快后天%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
                             cutOffTime,it.getDeliveryStartTime()
                     ));
                 } else {
