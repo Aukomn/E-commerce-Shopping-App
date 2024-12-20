@@ -555,7 +555,7 @@ public class PlatformSearchFragment extends BaseFragment {
 
         Timber.i("Keyword: %s", keyword);
 
-        hideSoftInput();
+//        hideSoftInput();
 
         appendSearchHistoryToLocal(keyword);
 
