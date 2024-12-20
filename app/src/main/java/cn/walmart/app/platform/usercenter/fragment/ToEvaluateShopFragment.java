@@ -1248,8 +1248,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
            List<LocalMedia> localList=event.getSelectList();
            Log.d("====回掉==","=333="+localList.size());
            for (int img=0;img<localList.size();img++) {
-//               doUploadPhoto(localList.get(img).getUriPath(),img);
-               doUploadPhoto(localList.get(img).getUriPath(),localList.get(img).getPath(),img);
+               doUploadPhoto(localList.get(img).getUriPath(),img);
 
            }
            for (int i = 0; i < orderlist.get(imageSelPosinfather).getSelectList().size(); i++) {
@@ -1282,7 +1281,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
         }
     }
     @SuppressLint("CheckResult")
-    private void doUploadPhoto(Uri photoUri,String path,int imgposinon) {
+    private void doUploadPhoto(Uri photoUri,int imgposinon) {
         DialogUtil.showLoadingDialog(getContext());
         Observable.just(photoUri)
                 .flatMap(new Function<Uri, Observable<GetUrlPicBean>>() {

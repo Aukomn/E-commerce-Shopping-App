@@ -109,14 +109,12 @@ public class MsgCentreViewModel extends BaseViewModel {
                 .subscribeOn(Schedulers.io())
                 .subscribe(objectBaseReq -> {
                     hideLoading();
-                    Log.d("===未读==","=1="+objectBaseReq.toString());
                     if (objectBaseReq.isSuccess()) {
                         clearLiveData.setValue(true);
                     } else {
                         clearLiveData.setValue(null);
                     }
                 }, throwable -> {
-                    Log.d("===未读==","=2="+throwable.getMessage());
                     hideLoading();
                     clearLiveData.setValue(null);
                 });
