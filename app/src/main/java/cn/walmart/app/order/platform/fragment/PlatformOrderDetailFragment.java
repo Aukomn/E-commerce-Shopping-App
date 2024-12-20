@@ -2970,7 +2970,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         tv_peisongren_desc.setText("快递公司："+result.data.orderInfoDelivery.deliverySheetCompanyName);
                         if(result.data.logisticsStatusLogs.size()>0){
                             if(detailInfo.getOrderStatus()==1999){
-                                tv_delivery_details.setVisibility(View.GONE);
+                                tv_delivery_details.setVisibility(View.VISIBLE);
                             }else {
                                 tv_delivery_details.setVisibility(View.VISIBLE);
 

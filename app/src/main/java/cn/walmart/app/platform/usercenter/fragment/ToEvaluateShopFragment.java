@@ -116,6 +116,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Type;
@@ -389,10 +391,10 @@ public class ToEvaluateShopFragment extends BaseFragment {
         };
         reccy_SJMYDView.setAdapter(baseRVAdapterSJ);
         setLayoutVieweHeight();
-//        getGoodList();
-//        getShopFWBiaoQian(1);
-//        getShopFWBiaoQian(2);
-        getSaveData();
+        getGoodList();
+        getShopFWBiaoQian(1);
+        getShopFWBiaoQian(2);
+//        getSaveData();
     }
     protected void hideParentSoftKeyborad(){
         //点空白处隐藏软键盘
@@ -1246,7 +1248,9 @@ public class ToEvaluateShopFragment extends BaseFragment {
            List<LocalMedia> localList=event.getSelectList();
            Log.d("====回掉==","=333="+localList.size());
            for (int img=0;img<localList.size();img++) {
-               doUploadPhoto(localList.get(img).getUriPath(),img);
+//               doUploadPhoto(localList.get(img).getUriPath(),img);
+               doUploadPhoto(localList.get(img).getUriPath(),localList.get(img).getPath(),img);
+
            }
            for (int i = 0; i < orderlist.get(imageSelPosinfather).getSelectList().size(); i++) {
                LocalMedia localMedia2 = orderlist.get(imageSelPosinfather).getSelectList().get(i);
@@ -1278,7 +1282,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
         }
     }
     @SuppressLint("CheckResult")
-    private void doUploadPhoto(Uri photoUri,int imgposinon) {
+    private void doUploadPhoto(Uri photoUri,String path,int imgposinon) {
         DialogUtil.showLoadingDialog(getContext());
         Observable.just(photoUri)
                 .flatMap(new Function<Uri, Observable<GetUrlPicBean>>() {
@@ -1292,16 +1296,16 @@ public class ToEvaluateShopFragment extends BaseFragment {
                             urlType = uri.toString().substring(uri.toString().lastIndexOf("."));
                         }
                         final byte[] bytes = FileUtil.bmpToByteArray(bm,urlType);
+//                        final byte[] bytes = FileUtil.toByteArray(inputStream);
                         final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
 
                         StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);
                         String str = stringBuilder.toString();
                         Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
-
                         HashMap<String, String> map = new HashMap<>();
                         map.put("file", str);
 
-                        Log.v("accv", "photoBase64==" + photoBase64);
+                        Log.v("accv", "photoBase64==" + str);
                         return RetrofitClient.getInstance().getNewApiService()
                                 .putStringWithForm(map)
                                 .map(new ResultCodeTransformFunction<>());
@@ -1334,6 +1338,32 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
                     Timber.e(throwable, throwable.getMessage());
                 });
+    }
+    public static String fileBase64String(String path){
+        String base64 = null;
+        InputStream in = null;
+        try {
+            in = new FileInputStream(path);
+            byte[] bytes = new byte[in.available()];
+            int length = in.read(bytes);
+            base64 = Base64.encodeToString(bytes, 0, length, Base64.NO_WRAP);
+        } catch (FileNotFoundException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        } finally {
+            try {
+                if (in != null) {
+                    in.close();
+                }
+            } catch (IOException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
+        }
+        return base64;
     }
 
     //添加图片

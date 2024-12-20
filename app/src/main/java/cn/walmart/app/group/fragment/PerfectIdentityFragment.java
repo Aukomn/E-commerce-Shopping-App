@@ -55,6 +55,8 @@ import org.greenrobot.eventbus.EventBus;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.text.SimpleDateFormat;
@@ -447,7 +449,6 @@ public class PerfectIdentityFragment extends BaseFragment implements View.OnClic
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
-
     public byte[] bmpToByteArray(final Bitmap bmp, String urlType) {
         ByteArrayOutputStream output = new ByteArrayOutputStream();
 
