@@ -459,9 +459,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         mFragment.hideLoading();
                         if (result == null || result.getListObj() == null || result.getListObj().isEmpty()) {
                             canLoadMore = false;
-                            if (mPageNum == 1 && mGoodsAdapter != null) {
-                                mGoodsAdapter.setNewData(null);
-                                mGoodsAdapter.setEmptyView(R.layout.view_empty_list, recommendGoodsRV);
+                            if (mPageNum == 1 && mGoodsListAdapter != null) {
+                                mGoodsListAdapter.setNewData(null);
+                                mGoodsListAdapter.setEmptyView(R.layout.view_empty_list, recommendGoodsRV);
                             }
                             return;
                         }
@@ -470,8 +470,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         //获取价格再一起显示
                         getPriceStockList(helper, result.getListObj());
                     }, throwable -> {
-                        if (mPageNum == 1 && mGoodsAdapter != null) {
-                            mGoodsAdapter.setNewData(null);
+                        if (mPageNum == 1 && mGoodsListAdapter != null) {
+                            mGoodsListAdapter.setNewData(null);
                         }
                         mFragment.hideLoading();
                         Timber.e(throwable, throwable.getMessage());
