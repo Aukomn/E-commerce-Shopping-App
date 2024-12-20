@@ -92,7 +92,7 @@
             android:layout_marginBottom="@dimen/dp_12"
             android:layout_marginRight="16dp"
             android:text=""
-            android:textColor="@color/color_111314"
+            android:textColor="#5C6163"
             android:textSize="14dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"

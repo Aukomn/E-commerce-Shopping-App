@@ -25,7 +25,7 @@
             android:layout_marginTop="@dimen/dp_8"
             android:gravity="center"
             android:paddingBottom="@dimen/dp_4"
-            android:text="暂无收获地址"
+            android:text="暂无收货地址"
             android:textColor="#111314"
             android:textSize="16sp"
             android:textStyle="bold" />

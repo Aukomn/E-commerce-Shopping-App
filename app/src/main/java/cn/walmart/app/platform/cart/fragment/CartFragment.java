@@ -113,6 +113,7 @@ import io.reactivex.internal.functions.Functions;
 import io.reactivex.plugins.RxJavaPlugins;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
+import retrofit2.http.HEAD;
 import timber.log.Timber;
 
 /**
@@ -1110,7 +1111,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                        bindEmptyView();
                     } else {
                         bottom_view.setVisibility(View.VISIBLE);
-                        totalPrice.setText(PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2((result.getCartSummary().getTotalAmount()) + "")));
+                        String priceValue = MoneyTextUtils.formatPriceValue(result.getCartSummary().getTotalAmount() + "", true);
+                        totalPrice.setText(PriceTextUtil.changTVsize(priceValue));
                         discount_money.setText("已减¥" + PriceTextUtil.addPointForZero(MoneyTextUtils.toMoney2(result.getCartSummary().getTotalDiscountAmount())));
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");

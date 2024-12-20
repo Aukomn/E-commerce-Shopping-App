@@ -431,11 +431,11 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                                 if(!afterOrderBean.getData().isEmpty()&&afterOrderBean.getData().size()>0){
                                     dataDTOList.addAll(afterOrderBean.getData());
                                 }
-                                if(dataDTOList.size()>=afterOrderBean.getTotal()){
-                                    binding.smartrefreshlayout.setEnableLoadMore(false);
-                                }else {
-                                    binding.smartrefreshlayout.setEnableLoadMore(true);
-                                }
+//                                if(dataDTOList.size()>=afterOrderBean.getTotal()){
+//                                    binding.smartrefreshlayout.setEnableLoadMore(false);
+//                                }else {
+//                                    binding.smartrefreshlayout.setEnableLoadMore(true);
+//                                }
                                 networkErrorLayout.setVisibility(View.GONE);
 
                             }
