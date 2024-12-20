@@ -240,8 +240,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     TextView contactMerchantLine;
     @BindView(R.id.tv_stateOrder)
     TextView tv_stateOrder;
-    @BindView(R.id.view_lineOrderTwo)
-    View view_lineOrderTwo;
     @BindView(R.id.view_lineOrder)
     View view_lineOrder;
 
@@ -303,7 +301,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     @BindView(R.id.cardview_more)
     LinearLayout cardview_more;
     @BindView(R.id.tv_ZaiCiOpen)
-    TextView tv_ZaiCiOpen;
+    StateButton tv_ZaiCiOpen;
     @BindView(R.id.tv_shenqingshou)
     TextView tv_shenqingshou;
     @BindView(R.id.btn_MoreOrBtn)
@@ -1755,30 +1753,17 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         groupOrderDetailSun.setVisibility(View.VISIBLE);
                         lyContactMerchant.setVisibility(View.VISIBLE);
                         contactMerchantLine.setVisibility(View.VISIBLE);
-//                        ll_right.setVisibility(View.GONE);
                     } else {
                         lyContactMerchant.setVisibility(View.GONE);
                         contactMerchantLine.setVisibility(View.GONE);
-//                        ll_right.setVisibility(View.VISIBLE);
                     }
-//                    if (result.getProductOperateType() != null && result.getProductOperateType().getOperateType() == 0) {
-//                        lyContactMerchant.setVisibility(View.VISIBLE);
-//                        contactMerchantLine.setVisibility(View.VISIBLE);
-//                    }
                     ordersList.clear();
                     ordersList.addAll(result.getOrders());
                     baseRVAdapter.notifyDataSetChanged();
 
                     bindData(result);
 
-//                    if (result.getOrders().get(0).getSoCommunityGroupon() != null) {
-//                        if (!TextUtils.isEmpty(result.getOrders().get(0).getSoCommunityGroupon().getCaptainId())) {
-//                            groupOrderDetailSun.setVisibility(View.VISIBLE);
-//                        } else {
-//                        }
-//                    } else {
-//                        groupOrderDetailSun.setVisibility(View.GONE);
-//                    }
+
                     if (!isDestroyed && ll_all != null) {
                         ll_all.setVisibility(View.VISIBLE);
                     }
@@ -2137,10 +2122,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         if(result.operations.canReorderInvoice.display){//再次开票
             tv_ZaiCiOpen.setVisibility(View.VISIBLE);
-            view_lineOrderTwo.setVisibility(View.VISIBLE);
         }else {
             tv_ZaiCiOpen.setVisibility(View.GONE);
-            view_lineOrderTwo.setVisibility(View.GONE);
 
         }
 
@@ -2193,11 +2176,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         if(result.getOrderStatus()==1999){
            btn_MoreOrBtn.setVisibility(View.VISIBLE);
-            if(result.operations.canReorderInvoice.display){//再次开票
-                tv_ZaiCiOpen.setVisibility(View.VISIBLE);
-            }else {
-                tv_ZaiCiOpen.setVisibility(View.GONE);
-            }
+
             if(result.operations.canAfterSale.display){//申请售后
                 tv_shenqingshou.setVisibility(View.VISIBLE);
                 view_lineOrder.setVisibility(View.VISIBLE);
