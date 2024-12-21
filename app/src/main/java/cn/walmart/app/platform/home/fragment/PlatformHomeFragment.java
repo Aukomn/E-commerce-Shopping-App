@@ -4,7 +4,6 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -84,7 +83,6 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.HomeContainerEvent;
-import cn.walmart.app.event.LoginSuccessEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.event.TabSelectEvent;
 import cn.walmart.app.event.UserEvent;
@@ -148,7 +146,9 @@ public class PlatformHomeFragment extends BaseFragment {
 
     public static final int REQUEST_CODE_SELECT_CITY = 1;
     private static final int REQUEST_CODE_OPEN_GPS = 2;
-    /** 手动点击关闭定位提醒 */
+    /**
+     * 手动点击关闭定位提醒
+     */
     private static final String MANUAL_CLOSE_LOCATION_KEY = "manualCloseLocation";
 
     private PushViewModel mPushViewModel;
@@ -544,7 +544,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 setRlNewLocationVisible();
                 if (isVisible()) {
                     requestHomeData();
-                }else {
+                } else {
                     isChangeAddressNoRefresh = true;
                 }
                 break;
@@ -560,6 +560,14 @@ public class PlatformHomeFragment extends BaseFragment {
     private int tabsTopHeight = 0;//页签顶部item总高度
     List<Integer> positionList = new ArrayList<>();//已计算过的item，position集合
     private RecyclerViewItemHeightDecoration decorationRecy = null;
+
+    // 顶部条的y
+    private int categoryFilterY = 0;
+    // tabsIndex的y
+    private int tabsIndexY = 1;
+
+    // 列表的长度
+    private int recyclerCount = 0;
 
     //搜索框平滑动效
     private void adimationShow() {
@@ -578,7 +586,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     .setPageType(TabBarEvent.PAGE_HOME)
                     .setEventType(TabBarEvent.EVENT_TYPE_HOLDER)
                     .setHolderStatus(dy > screenHeight));*/
-            if (isHomeModel){
+            if (isHomeModel) {
                 float searchLayoutNewTopMargin = LL_SEARCH_MAX_TOP_MARGIN - dy;
 //                var searchLayoutNewWidth: Float =
 //                    LL_SEARCH_MAX_WIDTH - dy * 0.5f //此处 * 1.3f 可以设置搜索框宽度缩放的速率  安 居客的效果的代码
@@ -615,11 +623,48 @@ public class PlatformHomeFragment extends BaseFragment {
                 searchLayoutParams.width = (int) searchLayoutNewWidth;
                 ly_search_style_A.setLayoutParams(searchLayoutParams);
             }
+
+
+            if (categoryFilterY <= 0) {
+                int[] location = new int[2];
+                layoutCategoryFilter.getLocationOnScreen(location);
+                categoryFilterY = location[1] - layoutCategoryFilter.getHeight();
+                tabsIndexY = categoryFilterY + 1;
+            }
+
+
             //判断页签组件导航是否滚动到顶部
             if (dy > 500) {
-                addRVItemDecorationToMeasure();
+//                addRVItemDecorationToMeasure();
+
+                if (decorationRecy == null && mCmsHomeAdapter != null
+                        && mCmsHomeAdapter.getData() != null
+                        && !mCmsHomeAdapter.getData().isEmpty()
+                        && recyclerCount != mCmsHomeAdapter.getData().size()) {
+                    recyclerCount=mCmsHomeAdapter.getData().size();
+                    List<PlatformPageMultiItem> multiItems = mCmsHomeAdapter.getData();
+
+                    for (int i = 0; i < mCmsHomeAdapter.getData().size(); i++) {
+                        Log.e("plaframHome", "position--" + i + "--type" + multiItems.get(i).getItemType());
+                        if (multiItems.get(i).getItemType() == CmsHomeAdapter.ITEM_TABS) {
+                            tabsIndex = i;
+                        }
+                    }
+                }
+
+                LinearLayoutManager layoutManager = (LinearLayoutManager) mContainerRV.getLayoutManager();
+                View tabsIndexView = layoutManager.getChildAt(tabsIndex);
+                if (tabsIndexView != null) {
+                    int[] location = new int[2];
+                    tabsIndexView.getLocationOnScreen(location);
+                    tabsIndexY = location[1];
+                } else {
+                    tabsIndexY = categoryFilterY + 1;
+                }
+
             }
-            if (!positionList.isEmpty() && tabsTopHeight > 0 && (dy / 0.65f - categoryHeight) > tabsTopHeight) {
+//            if (!positionList.isEmpty() && tabsTopHeight > 0 && (dy / 0.65f - categoryHeight) > tabsTopHeight) {
+            if (categoryFilterY > 0 && categoryFilterY > tabsIndexY) {
                 Log.e("==position--", dy + "-----" + tabsIndex + "----height---------" + tabsTopHeight + "----" + categoryHeight);
                 if (layoutCategoryFilter != null) {
                     showTab();
@@ -1189,7 +1234,7 @@ public class PlatformHomeFragment extends BaseFragment {
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
             //TODO 加载兜底图
             hideLoading();
-            if (mCmsHomeAdapter != null){
+            if (mCmsHomeAdapter != null) {
                 mCmsHomeAdapter.setEmptyView(getEmptyView());
                 mCmsHomeAdapter.setNewData(null);
             }
@@ -1207,7 +1252,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     mRefreshLy.finishRefresh();
                     if (!isHomeModel) {
                         ((TextView) getView().findViewById(R.id.tv_not_home_title)).setText(ReleasePageBeans.getDisplayTitle());
-                    }else {
+                    } else {
 
                     }
                     //背景颜色
@@ -1789,7 +1834,7 @@ public class PlatformHomeFragment extends BaseFragment {
                                     data = "明天";
                                 } else if ("2".equals(day)) {
                                     data = "后天";
-                                }else {
+                                } else {
                                     data = DateUtil.getAfterTime(Integer.valueOf(day), "MM月dd日");
                                 }
                             }
