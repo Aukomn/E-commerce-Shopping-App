@@ -1785,12 +1785,12 @@ public class PlatformHomeFragment extends BaseFragment {
                         case 2:
                         case 3:
                             if (!TextUtils.isEmpty(day)) {
-                                if ("0".equals(day)) {
-                                    data = "今天";
-                                } else if ("1".equals(day)) {
+                                if ("1".equals(day)) {
                                     data = "明天";
                                 } else if ("2".equals(day)) {
                                     data = "后天";
+                                }else {
+                                    data = DateUtil.getAfterTime(Integer.valueOf(day), "MM月dd日");
                                 }
                             }
                             if (!TextUtils.isEmpty(time) || !TextUtils.isEmpty(data)) {
