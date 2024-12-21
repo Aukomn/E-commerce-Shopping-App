@@ -1201,7 +1201,7 @@ public class UserCenterFragment extends BaseFragment {
                 }
             }
         }
-        if (cardBean.getCurrentDetail() == null && cardBean.getToApplyDetail() == null) {
+        if (cardBean.getToApplyDetail() == null) {
             clCardView.setVisibility(View.GONE);
             return;
         } else {
