@@ -116,6 +116,17 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         return fragment;
     }
 
+    public static ImproveOrderFragment newInstancePromotionWithStoreId(String promotionId, String promotionType,String storeId) {
+        ImproveOrderFragment fragment = new ImproveOrderFragment();
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_TYPE, "8");
+        bundle.putString(EXTRA_STORE_ID, storeId);
+        bundle.putString(EXTRA_PROMOTION_ID, promotionId);
+        bundle.putString(EXTRA_PROMOTION_TYPE, promotionType);
+        fragment.setArguments(bundle);
+        return fragment;
+    }
+
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_improve_order;
@@ -180,6 +191,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 params.setSearchRequestType(8);
                 promotionId = getArguments().getString(EXTRA_PROMOTION_ID);
                 promotionType = getArguments().getString(EXTRA_PROMOTION_TYPE);
+                storeId = getArguments().getString(EXTRA_STORE_ID);
                 params.setPromotionId(promotionId);
                 params.setPromotionType(promotionType);
                 break;
@@ -342,7 +354,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             improveViewModel.getImproveEntityDeliverFee(this, storeId, false);
         }
         sort_saleNum_name.setText(FilterView.SORT_SALE_NUM_FROM_HIGH_TO_LOW);
-        sort_saleNum_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+        //sort_saleNum_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
 
         filter_price_name.setText("筛选");
     }
@@ -356,7 +368,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             improve_type.setVisibility(View.GONE);
         } else {
             improve_type.setVisibility(View.VISIBLE);
-            improve_type.setText(data.tagDesc);
+            improve_type.setText(data.tag);
         }
         if (data.tagDesc == null || data.tagDesc.isEmpty()) {
             improve_desc.setText("");
@@ -366,19 +378,19 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         switch (improveType) {
             case "11":
                 tagDialogTitle = "运费优惠说明";
-                tagDialogBold = data.tag ;
+                tagDialogBold = null ;
 //                tagDialogBold = "运费" + data.deliverAmount + "元，" + improve_desc.getText().toString();
                 tagDialogContent = "实际运费优惠，以订单结算页结果为准。";
                 break;
             case "8":
                 int value = Integer.parseInt(promotionType);
                 if (value >= 3500 && value <= 4600) {//优惠券
-                    tagDialogTitle = "优惠券说明";
+                    tagDialogTitle = "凑单优惠说明";
                     tagDialogBold = data.tag;
                     tagDialogContent = "实际是否满足券使用条件，以结算页结果为准。";
                 } else {
                     tagDialogTitle = "通用促销优惠说明";
-                    tagDialogBold = data.tag;
+                    tagDialogBold = null;
                     tagDialogContent = "按参加促销的所有商品计算优惠。";
                 }
                 break;
@@ -544,7 +556,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private void resetAndGetImproveData() {
         mAdapter.setNewData(new ArrayList<>());
         noDataLayout.setVisibility(View.GONE);
-        improveViewModel.getImproveData(ImproveOrderFragment.this, params, true);
+        improveViewModel.getImproveData(ImproveOrderFragment.this, params, storeId,true);
     }
 
     @Override
@@ -564,7 +576,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     @Override
     public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
         params.nextPage();
-        improveViewModel.getImproveData(ImproveOrderFragment.this, params, true);
+        improveViewModel.getImproveData(ImproveOrderFragment.this, params, storeId,true);
         refreshLayout.finishLoadMore();
     }
 }

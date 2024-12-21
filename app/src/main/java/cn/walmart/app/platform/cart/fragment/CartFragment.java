@@ -49,9 +49,11 @@ import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.function.Consumer;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -1631,8 +1633,23 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         return;
                     }
                     //活动传100,优惠券200
-                    ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion("" + hermesListBean.get(baseViewHolder.getAdapterPosition()).getHermesId(),
-                            hermesListBean.get(baseViewHolder.getAdapterPosition()).getType() + ""));
+
+                    String storeId ="";
+                    for (NewCartBean.CartStoreListBean cartStoreListBean :mList){
+                        for (NewCartBean.CartStoreListBean.CartStoreHermesListBean cartStoreHermesListBean : cartStoreListBean.getCartStoreHermesList()) {
+                            for (NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean listBean : cartStoreHermesListBean.getItemList()) {
+                                if(Objects.equals(listBean.getItemId(), itemListBean.getItemId())){
+                                    storeId = String.valueOf(cartStoreListBean.getStoreId());
+                                }
+                            }
+                        }
+                    }
+                    NewCartBean.CartStoreListBean.CartStoreHermesListBean.HermesListBean bean = hermesListBean.get(baseViewHolder.getAdapterPosition());
+                    ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotionWithStoreId(
+                            "" + bean.getHermesId(),
+                            hermesListBean.get(baseViewHolder.getAdapterPosition()).getType() + "",
+                            storeId
+                    ));
                 }
             });
 

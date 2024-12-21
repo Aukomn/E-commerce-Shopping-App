@@ -732,6 +732,20 @@ public class UserCenterFragment extends BaseFragment {
                     List<CategoryProductsPriceEntity> productsPrice = result.getData();
                     for (GoodModuleDataBean.ListObj obj : listObj) { //商品列表匹配价格
                         String id = obj.getMpId();
+                        if (obj.getDeliveryTags()!= null && obj.getDeliveryTags().size() > 0){
+                            String tagName = obj.getDeliveryTags().get(0);
+                            if ("极速达".equals(tagName)){
+                                obj.setDeliveryType(1);
+                            }else if ("准时达".equals(tagName)){
+                                obj.setDeliveryType(2);
+                            } else if ("全城配".equals(tagName)){
+                                obj.setDeliveryType(3);
+                            }else if ("全球购".equals(tagName)){
+                                obj.setDeliveryType(4);
+                            }else if ("沃选购".equals(tagName)){
+                                obj.setDeliveryType(5);
+                            }
+                        }
                         for (CategoryProductsPriceEntity entity : productsPrice) {
                             String id2 = String.valueOf(entity.getMpId());
                             if (id2.equals(id)) {

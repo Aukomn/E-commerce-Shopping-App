@@ -142,11 +142,12 @@
         </LinearLayout>
 
         <TextView
+            android:gravity="center"
             android:id="@+id/tv_location_index"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
-            android:drawableRight="@mipmap/arrow_dark_big"
+            android:drawableEnd="@mipmap/arrow_dark_big"
             android:drawablePadding="4dp"
             android:hint="请选择"
             android:textColorHint="#888E91"
