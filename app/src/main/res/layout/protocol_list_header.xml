@@ -4,10 +4,13 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
+    android:paddingLeft="10dp"
+    android:paddingRight="10dp"
+    android:paddingBottom="2dp"
+    android:paddingTop="2dp"
     tools:ignore="WebViewLayout">
     <WebView
         android:id="@+id/detail_wb"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="16dp" />
+        android:layout_height="wrap_content"/>
 </LinearLayout>
