@@ -46,6 +46,7 @@ import cn.walmart.app.platform.search.widget.MaxLineFlexboxLayoutManager;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.KeyboardUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
@@ -286,8 +287,7 @@ public class PlatformSearchFragment extends BaseFragment {
             public void onLayoutCompleted(RecyclerView.State state) {
                 Log.d("Alex", "onLayoutCompleted");
                 if (!layoutByClearHistory) {
-                    showSoftInputFromWindow(_mActivity, mKeywordET);
-                    showSoftInputFromWindow(_mActivity, mKeywordET);
+                    showSoftInput(mKeywordET);
                     layoutByClearHistory = false;
                 }
                 if (!foldSearchKeywordList) {
@@ -399,7 +399,7 @@ public class PlatformSearchFragment extends BaseFragment {
                     _getSearchHistoryListFromLocalAndRefreshUI();
                 } else {
                     doSearch(key);
-                    hideSoftInput();
+                    KeyboardUtils.hideSoftInput(mKeywordET);
                 }
             }
         });
@@ -566,7 +566,7 @@ public class PlatformSearchFragment extends BaseFragment {
 
         Timber.i("Keyword: %s", keyword);
 
-//        hideSoftInput();
+        KeyboardUtils.hideSoftInput(mKeywordET);
 
         appendSearchHistoryToLocal(keyword);
 
@@ -729,18 +729,6 @@ public class PlatformSearchFragment extends BaseFragment {
                     .addOnClickListener(R.id.ly_item);
         }
 
-    }
-
-    /**
-     * EditText获取焦点并显示软键盘
-     */
-    public void showSoftInputFromWindow(Activity activity, EditText editText) {
-        editText.setFocusable(true);
-        editText.setFocusableInTouchMode(true);
-        editText.requestFocus();
-
-        InputMethodManager imm = (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
-        imm.toggleSoftInput(InputMethodManager.SHOW_IMPLICIT, InputMethodManager.HIDE_NOT_ALWAYS);
     }
 
     private String mPromotionIds;
