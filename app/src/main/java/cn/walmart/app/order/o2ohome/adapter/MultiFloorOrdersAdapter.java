@@ -168,7 +168,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                 tv.setText("");
                 if(isSureClick){
                     isSureClick=false;
-                    ToastUtil.alertCenter(mContext,"已取消设置，下单后请保持手机畅通");
+                    ToastUtil.alertCenter(mContext,"已关闭设置，下单后请保持手机畅通");
                 }
             }
         }
