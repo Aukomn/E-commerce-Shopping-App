@@ -1,6 +1,7 @@
 package cn.walmart.app.adapter;
 
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -229,16 +230,19 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             llCoupon.setBackgroundResource(R.drawable.bg_goods_coupon_info);
             tvCouponHead.setBackgroundResource(R.drawable.ic_saving_card);
             tvCouponName.setPadding(0,0,4,0);
+            tvCouponName.setTextColor(Color.parseColor("#0a3c66"));
             tvCouponHead.setVisibility(View.VISIBLE);
         }else if (bean.getType() == 2){
             llCoupon.setBackgroundResource(R.drawable.bg_goods_discout_info);
             tvCouponHead.setBackgroundResource(R.drawable.bg_coupon_pre_tag);
             tvCouponName.setPadding(2,0,4,0);
+            tvCouponName.setTextColor(Color.parseColor("#ed220b"));
             tvCouponHead.setText("券");
             tvCouponHead.setVisibility(View.VISIBLE);
         }else {
             llCoupon.setBackgroundResource(R.drawable.bg_goods_discout_info);
             tvCouponName.setPadding(2,0,4,0);
+            tvCouponName.setTextColor(Color.parseColor("#ed220b"));
             tvCouponHead.setVisibility(View.GONE);
         }
         tvCouponName.setText(bean.getDesc());
