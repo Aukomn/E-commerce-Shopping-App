@@ -15,6 +15,7 @@ import cn.walmart.app.address.bean.AddressListBean;
 import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.arrivalshop.bean.MsgCountBean;
 import cn.walmart.app.base.BaseReq;
+import cn.walmart.app.bean.GoodsListItemBean;
 import cn.walmart.app.bean.Result;
 import cn.walmart.app.bean.Result2;
 import cn.walmart.app.bean.ResultCode;
@@ -249,6 +250,7 @@ import cn.walmart.app.platform.usercenter.bean.ReleaseUserBeanPageBean;
 import cn.walmart.app.platform.usercenter.bean.SetPayPasswordBean;
 import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianBean;
 import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
+import cn.walmart.app.platform.usercenter.bean.UserCenterTuiJianBean;
 import cn.walmart.app.platform.usercenter.bean.VIPCouponBean;
 import cn.walmart.app.platform.usercenter.bean.VipInterestsBean;
 import cn.walmart.app.platform.usercenter.bean.ZiTiOrderListBean;
@@ -2780,7 +2782,7 @@ public interface ApiService2 {
     Observable<BaseReq<SearchEntity>> search(@QueryMap Map<String, Object> params);
 
     @GET("/search/frontapi/search/list")
-    Observable<ResultCode<SearchEntity>> reviewSearch(
+    Observable<ResultCode<UserCenterTuiJianBean>> reviewSearch(
             @Query("pageNum") int pageNum,
             @Query("pageSize") int pageSize,
             @Query("longitude") double longitude,

@@ -99,6 +99,7 @@ public class MsgCentreViewModel extends BaseViewModel {
     }
 
     public void clearUnread(BaseFragment context) {
+        showLoading(context.getContext());
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .clearAllMsg()
@@ -107,15 +108,14 @@ public class MsgCentreViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(objectBaseReq -> {
-//                    Log.d("===未读==","=1="+objectBaseReq.toString());
+                    hideLoading();
                     if (objectBaseReq.isSuccess()) {
                         clearLiveData.setValue(true);
                     } else {
                         clearLiveData.setValue(null);
                     }
                 }, throwable -> {
-//                    Log.d("===未读==","=2="+throwable.getMessage());
-
+                    hideLoading();
                     clearLiveData.setValue(null);
                 });
     }
