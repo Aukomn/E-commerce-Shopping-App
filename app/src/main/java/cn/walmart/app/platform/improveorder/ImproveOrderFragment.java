@@ -354,7 +354,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             improveViewModel.getImproveEntityDeliverFee(this, storeId, false);
         }
         sort_saleNum_name.setText(FilterView.SORT_SALE_NUM_FROM_HIGH_TO_LOW);
-        sort_saleNum_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+        //sort_saleNum_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
 
         filter_price_name.setText("筛选");
     }
