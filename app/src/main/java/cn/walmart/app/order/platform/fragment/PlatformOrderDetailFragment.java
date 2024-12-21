@@ -3130,9 +3130,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     hideLoading();
-//                    Log.d("===取消原因==","=="+new Gson().toJson(result.getData()));
+                    Log.d("===取消原因==","=="+new Gson().toJson(result.getData()));
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
-//                        Log.d("===取消原因==","=="+new Gson().toJson(result.getData().getCancelReasonList()));
+                        Log.d("===取消原因==","=="+new Gson().toJson(result.getData().getCancelReasonList()));
                         showCancelDialog(orderNo, result.getData().getCancelReasonList(),detailInfo.getOrderSource());
                     }else {
                         showToast(""+result.getMessage());
