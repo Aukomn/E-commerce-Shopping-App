@@ -371,7 +371,7 @@ public class UserCenterFragment extends BaseFragment {
         smartRefreshLayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {
             @Override
             public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
-                getGoodsShoppingAction(false);
+                getGoodsShoppingAction();
             }
 
             @Override
@@ -387,7 +387,7 @@ public class UserCenterFragment extends BaseFragment {
         }
         initRecycler();
 
-        getGoodsShoppingAction(false, false);
+        getGoodsShoppingAction();
 //        initGoodsShoopingView(null);
         //广告轮播图banner广告
         getUserCenterAdInfo();
@@ -667,7 +667,7 @@ public class UserCenterFragment extends BaseFragment {
      * 获取好物推荐信息
      */
     @SuppressLint("CheckResult")
-    private void getGoodsShoppingAction(boolean isShowLoading) {
+    private void getGoodsShoppingAction() {
 //        if (mPageNum == 1) {
 //            showLoading();
 //        }
@@ -796,7 +796,7 @@ public class UserCenterFragment extends BaseFragment {
 
     public void refreshCarInfo() {
         ll_cart_no_more.setVisibility(View.GONE);
-        getGoodsShoppingAction(false);
+        getGoodsShoppingAction();
 
     }
 
