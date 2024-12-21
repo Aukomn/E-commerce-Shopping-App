@@ -482,6 +482,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
             if (!mLocationEnable && goToLocation && locationEnable()) {
                 goToLocation = false;
+                LogUtils.i(TAG, "onSupportVisible startLocationByEnable mLocationEnable:" + mLocationEnable + ",goToLocation:" + goToLocation);
                 startLocationByEnable();
 //            getPositioner();
             }
@@ -641,7 +642,7 @@ public class PlatformHomeFragment extends BaseFragment {
                         && mCmsHomeAdapter.getData() != null
                         && !mCmsHomeAdapter.getData().isEmpty()
                         && recyclerCount != mCmsHomeAdapter.getData().size()) {
-                    recyclerCount=mCmsHomeAdapter.getData().size();
+                    recyclerCount = mCmsHomeAdapter.getData().size();
                     List<PlatformPageMultiItem> multiItems = mCmsHomeAdapter.getData();
 
                     for (int i = 0; i < mCmsHomeAdapter.getData().size(); i++) {
@@ -1040,7 +1041,7 @@ public class PlatformHomeFragment extends BaseFragment {
 //        LocationManager.getInstance().addLocationHandler(mLocationHandler = getLocationHandlerListener());
 //        if (reqAddress) {
         mLocationEnable = true;
-        mAddressViewModel.initAddress(this, LocationManager.getInstance().locationAndGpsEnable());
+        mAddressViewModel.initAddress(2, this, LocationManager.getInstance().locationAndGpsEnable());
 //        } else {
 //            LocationManager.getInstance().fetchAddress(() -> {
 //                return PlatformHomeFragment.this;
@@ -1751,7 +1752,7 @@ public class PlatformHomeFragment extends BaseFragment {
             //退出登录,清除当前配送地址,
             ShareInfo.getInstance().reset();
             if (mAddressViewModel != null) {
-                mAddressViewModel.initAddress(this, LocationManager.getInstance().locationAndGpsEnable());
+                mAddressViewModel.initAddress(3, this, LocationManager.getInstance().locationAndGpsEnable());
             }
         }
     }

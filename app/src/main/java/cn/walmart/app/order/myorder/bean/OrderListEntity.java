@@ -41,7 +41,6 @@ public class OrderListEntity implements Serializable {
     public Object soVerificationCodeList;
     public String countDownEndTimeStr;
     public int newPriceFlag;
-
     public boolean isSelectMore;
 
     public boolean isSelectMore() {

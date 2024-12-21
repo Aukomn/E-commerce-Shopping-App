@@ -769,7 +769,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     }
                 }, throwable -> {
                     hideLoading();
-                    Log.e("=====resultgetMessage==","=="+throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
@@ -3181,7 +3180,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     }
                 }, throwable -> {
                     hideLoading();
-                    Log.e("=====resultgetMessage==","=="+throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
                 });
     }

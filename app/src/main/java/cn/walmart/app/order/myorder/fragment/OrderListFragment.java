@@ -345,8 +345,25 @@ public class OrderListFragment extends BaseFragment {
                 ((SupportFragment) getParentFragment()).start(InvoicingNewFragment.newInstance(item.orderCode,"2"));
             }
             @Override
-            public void onMore() {
+            public void onMoreIsShowDialog(int itempos) {
+                Log.d("====itempos==",viewModel.orderList.getValue().size()+"=="+itempos+"===");
 
+                for (int i=0;i< mAdapter.getData().size();i++){
+
+                    if(itempos==i){
+                        OrderListEntity itementiy=mAdapter.getData().get(i);
+
+                        if(itementiy.isSelectMore()){
+                            itementiy.setSelectMore(false);
+                        }else {
+                            itementiy.setSelectMore(true);
+                        }
+                    }else {
+                        mAdapter.getData().get(i).setSelectMore(false);
+                    }
+
+                }
+                mAdapter.notifyDataSetChanged();
             }
         });
         mOrderListRV.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
@@ -386,7 +403,7 @@ public class OrderListFragment extends BaseFragment {
 
     }
 
-    private List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS = new ArrayList<>();
+    private List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDts = new ArrayList<>();
 
     //再次购买
     private void getCartAgainPay(String orderCode) {
@@ -407,13 +424,15 @@ public class OrderListFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    Log.d("=====result==", "==" + result.data.itemList.size());
+                    Log.d("=====result==", result.data.itemList.size()+"==" +new Gson().toJson(result) );
                     hideLoading();
                     if (result != null && result.code.equals("0")) {
                         if (result.data.itemList != null && result.data.itemList.size() > 0) {
-                            itemListDTOS.clear();
-                            itemListDTOS.addAll(result.data.itemList);
-                            ShowCarPayDialog(itemListDTOS);
+                            itemListDts.clear();
+                            itemListDts.addAll(result.data.itemList);
+                            Log.d("=====result==", "=222=" + result.data.itemList.size());
+
+                            ShowCarPayDialog(result.data.itemList);
                         } else {
                             ShowDialogShopNull();
                         }
@@ -423,7 +442,7 @@ public class OrderListFragment extends BaseFragment {
                 }, throwable -> {
                     hideLoading();
                     ShowDialogShopNull();
-                    Log.e("=====resultgetMessage==", "==" + throwable.getMessage());
+                    Log.e("=====resultgetMessage==", "=22=" + throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
@@ -646,7 +665,7 @@ public class OrderListFragment extends BaseFragment {
         });
 
         recyclerView_shop.setAdapter(baseRVAdapter1);
-        popupWindowCard.showAtLocation(getActivity().findViewById(R.id.all_linyout),
+        popupWindowCard.showAtLocation(getActivity().findViewById(R.id.ly_pull_refresh),
                 Gravity.BOTTOM, 0, 0);
 
     }
@@ -695,10 +714,10 @@ public class OrderListFragment extends BaseFragment {
         showLoading();
         AddCartReq params = AddCartReq.getParams();
         List<AddCartReq.GoodsReq> goodsReqList=new ArrayList<>();
-        for (int i=0;i<itemListDTOS.size();i++){
-            if(itemListDTOS.get(i).isCheckBox==1){
+        for (int i=0;i<itemListDts.size();i++){
+            if(itemListDts.get(i).isCheckBox==1){
                 AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(
-                        0, itemListDTOS.get(i).num, itemListDTOS.get(i).storeMpId+""
+                        0, itemListDts.get(i).num, itemListDts.get(i).storeMpId+""
                 );
                 goodsReqList.add(req);
             }
@@ -1406,11 +1425,11 @@ public class OrderListFragment extends BaseFragment {
                     hideLoading();
                     if (result != null && result.code.equals("0")) {
                         if(result.data.itemList!=null&&result.data.itemList.size()>0){
-                            itemListDTOS.clear();
-                            itemListDTOS.addAll(result.data.itemList);
+                            itemListDts.clear();
+                            itemListDts.addAll(result.data.itemList);
                             isxuanzheShopAdd=0;
-                            for (int i=0;i<itemListDTOS.size();i++){
-                                itemListDTOS.get(i).isCheckBox=1;
+                            for (int i=0;i<itemListDts.size();i++){
+                                itemListDts.get(i).isCheckBox=1;
 //                                isxuanzheShopAdd=isxuanzheShopAdd+itemListDTOS.get(i).num;
                                 isxuanzheShopAdd=isxuanzheShopAdd+1;
 

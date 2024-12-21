@@ -790,7 +790,7 @@ public class AddressEditFragment extends BaseFragment {
         if (isSaveLocation) {
             resultInfo = info;
             showLoading();
-            mAddressViewModel.callAddressChange(this, null, currentAddressInfo);
+            mAddressViewModel.callAddressChange(7, this, null, currentAddressInfo);
         } else {
             popResult(info);
         }
