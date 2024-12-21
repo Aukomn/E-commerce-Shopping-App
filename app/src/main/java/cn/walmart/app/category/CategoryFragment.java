@@ -1144,7 +1144,6 @@ public class CategoryFragment extends BaseFragment {
      * 兜底图
      */
     private YJGEmptyView getEmptyView() {
-        binding.refreshLayout.setEnableLoadMore(false);
         if (emptyView == null) {
             emptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_HOME_NO_STORE);
             emptyView.setEmptyActionListener(new View.OnClickListener() {
