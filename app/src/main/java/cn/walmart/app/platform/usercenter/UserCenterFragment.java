@@ -387,7 +387,7 @@ public class UserCenterFragment extends BaseFragment {
         }
         initRecycler();
 
-//        getGoodsShoppingAction(false, false);
+        getGoodsShoppingAction(false, false);
 //        initGoodsShoopingView(null);
         //广告轮播图banner广告
         getUserCenterAdInfo();
@@ -415,20 +415,22 @@ public class UserCenterFragment extends BaseFragment {
                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper((BaseFragment) getParentFragment());
                     widgetsGoodsCommonsHelper.clickItem(String.valueOf(bean.getId()));
                 } else if (view.getId() == R.id.ivAddBtn) {
-                    if (AccountHelper.getInstance().isLogin()) {
-                        WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper((BaseFragment) getParentFragment());
-                        int[] rlAddLocation = new int[2];
-                        view.getLocationOnScreen(rlAddLocation);
-                        widgetsGoodsCommonsHelper.addCartNew(String.valueOf(bean.getId()), rlAddLocation, bean.isShowNewCustomer() ? "1400" : "");
-                    } else {
-                        // 暂时使用 Activity 跳转（Fragment）
-                        final Activity activity = App.getInstance().getTopActivity();
-                        //防止连点两次登录
-                        if (activity instanceof LoginBaseActivity) {
-                            return;
-                        }
-                        if (activity != null) {
-                            activity.startActivity(new Intent(activity, LoginActivity.class));
+                    if (bean.getStockNum() > 0) {
+                        if (AccountHelper.getInstance().isLogin()) {
+                            WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper((BaseFragment) getParentFragment());
+                            int[] rlAddLocation = new int[2];
+                            view.getLocationOnScreen(rlAddLocation);
+                            widgetsGoodsCommonsHelper.addCartNew(String.valueOf(bean.getId()), rlAddLocation, bean.isShowNewCustomer() ? "1400" : "");
+                        } else {
+                            // 暂时使用 Activity 跳转（Fragment）
+                            final Activity activity = App.getInstance().getTopActivity();
+                            //防止连点两次登录
+                            if (activity instanceof LoginBaseActivity) {
+                                return;
+                            }
+                            if (activity != null) {
+                                activity.startActivity(new Intent(activity, LoginActivity.class));
+                            }
                         }
                     }
                 }
@@ -1421,7 +1423,7 @@ public class UserCenterFragment extends BaseFragment {
     private void setMultiItem2(List<GoodModuleDataBean.ListObj> listObj) {
         ArrayList<GoodsListItemBean> goodsList = new ArrayList();
         if (listObj != null) {
-            for (int i = 0; i < listObj.size() - 1; i++) {
+            for (int i = 0; i < listObj.size(); i++) {
                 GoodModuleDataBean.ListObj data = listObj.get(i);
                 GoodsListItemBean bean = new GoodsListItemBean();
                 if (!TextUtils.isEmpty(data.getMpId())) {
