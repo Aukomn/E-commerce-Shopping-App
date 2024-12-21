@@ -120,7 +120,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         ImageView iv_newpeopleicon=holder.getView(R.id.iv_newpeopleicon);
         if(item.allItems.size()==1){
             tv_ShopNameText.setText(""+item.allItems.get(0).productCname);
-            if(item.getNewPriceFlag()==1){
+            if(item.allItems.get(0).newPriceFlag==1){
                 iv_newpeopleicon.setVisibility(View.VISIBLE);
             }else {
                 iv_newpeopleicon.setVisibility(View.GONE);
