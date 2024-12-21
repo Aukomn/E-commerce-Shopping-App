@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.text.Html;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextPaint;
@@ -150,6 +151,7 @@ public class PrivacyDialog extends DialogFragment {
                 .replace("&rdquo;", "”")
                 .replaceAll("<[^>]*>", "");
         mBinding.tvContent.setText(noHtmlTags);
+//        mBinding.tvContent.setText(Html.fromHtml(content));
         mBinding.content.setVisibility(View.GONE);
 //        mBinding.content.loadData(mContent.get(1001).getContent(), "text/html; charset=utf-8", "UTF-8");
 
