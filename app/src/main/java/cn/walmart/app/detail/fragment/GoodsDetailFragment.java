@@ -34,6 +34,7 @@ import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.detail.widget.OnSimpleTabSelectedListener;
 import cn.walmart.app.detail.widget.StandardBottomSheet;
 import cn.walmart.app.event.AddCartEvent;
+import cn.walmart.app.event.AddCartSuccessEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
@@ -249,6 +250,17 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         });
     }
 
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onAddCartEvent(AddCartSuccessEvent event) {
+        AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), binding.getRoot(), binding.viewCartIcon);
+        addToCartAnimator.startAnimation(
+                binding.btnAddCart,
+                R.drawable.bg_0787f3,
+                () ->{} ,
+                AddToCartAnimator.TYPE_DETAIL
+        );
+    }
+
     private void addCart() {
         if (viewModel.productVO.getValue() != null &&
                 viewModel.productVO.getValue().hermesType != null &&
@@ -258,13 +270,8 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         ) {
 //            showToast("新人价商品限购" + viewModel.productVO.getValue().hermesStockNum.intValue() + "件，超出将以原价加入购物车");
         }
-        AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), binding.getRoot(), binding.viewCartIcon);
-        addToCartAnimator.startAnimation(
-                binding.btnAddCart,
-                R.drawable.bg_0787f3,
-                () -> viewModel.addCart(getGoodsId(), viewModel.standardUI.getValue()==null?1:viewModel.standardUI.getValue().step.getValue()),
-                AddToCartAnimator.TYPE_DETAIL
-        );
+        // 加车成功再显示动画
+        viewModel.addCart(getGoodsId(), viewModel.standardUI.getValue()==null?1:viewModel.standardUI.getValue().step.getValue());
     }
 
     private void updateTabSelection(int scrollY) {
