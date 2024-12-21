@@ -432,19 +432,20 @@ public class OrderListFragment extends BaseFragment {
     private int isxuanzheShop;
 
     //再次购买
-    private void ShowCarPayDialog(List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS) {
-        if (popupWindowCard != null) {
-            if (popupWindowCard.isShowing()) {
+    private void ShowCarPayDialog(List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS){
+        if(popupWindowCard!=null){
+            if(popupWindowCard.isShowing()){
                 return;
             }
         }
-        isxuanzheShop = 0;
+        isxuanzheShop=0;
         View inflateCard = View.inflate(getActivity(), R.layout.show_activity_carlayout, null);
         popupWindowCard = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
 //        if(itemListDTOS.size()>=4){
         int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 520, getResources().getDisplayMetrics());
         popupWindowCard.setHeight(heightInPx);
-//        }
+//       }
+//        LinearLayout.LayoutParams layoutParams=new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,500);
         popupWindowCard.setFocusable(true);
         popupWindowCard.setOutsideTouchable(true);
         popupWindowCard.setAnimationStyle(R.style.anim_menu_bottombar);
@@ -470,9 +471,7 @@ public class OrderListFragment extends BaseFragment {
         ImageView checkbox_shopAll=inflateCard.findViewById(R.id.checkbox_shopAll);
 
         TextView tv_yixuanNum=inflateCard.findViewById(R.id.tv_yixuanNum);
-//        int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 400, getResources().getDisplayMetrics());
-//        recyclerView_shop.getLayoutParams().height = heightInPx;
-//        recyclerView_shop.requestLayout();
+
         inflateCard.findViewById(R.id.btn_submit_shop).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -493,6 +492,8 @@ public class OrderListFragment extends BaseFragment {
 //        for (int i=0;i<itemListDTOS.size();i++){
 //            if(itemListDTOS.get(i).status==1||itemListDTOS.get(i).status==3){
 //                isxuanzheShop=isxuanzheShop+itemListDTOS.get(i).num;
+////                isxuanzheShop+=isxuanzheShop;
+//
 //            }
 //        }
         BaseRVAdapter baseRVAdapter1= new BaseRVAdapter(getActivity(),itemListDTOS) {
@@ -518,6 +519,7 @@ public class OrderListFragment extends BaseFragment {
                 tv_count_shop.setText("x"+itemListDTOS.get(position2).num);
                 TextView tv_shopstatus=holder.getTextView(R.id.tv_shopstatus);
                 tv_shopstatus.setVisibility(View.VISIBLE);
+                View view_mengceng=holder.getView(R.id.view_mengceng);
                 switch (itemListDTOS.get(position2).status){//商品状态 1-正常，2-无货，3-库存紧张，4-失效
                     case 1:
                         if(itemListDTOS.get(position2).isCheckBox==-1){
@@ -525,6 +527,7 @@ public class OrderListFragment extends BaseFragment {
                         }
                         checkbox_shop.setImageResource(R.drawable.ic_checked);
                         tv_shopstatus.setVisibility(View.GONE);
+                        view_mengceng.setVisibility(View.GONE);
                         break;
                     case 2:
                         if(itemListDTOS.get(position2).isCheckBox==-1){
@@ -532,22 +535,25 @@ public class OrderListFragment extends BaseFragment {
                         }
                         tv_shopstatus.setText("无货");
                         checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
+                        view_mengceng.setVisibility(View.VISIBLE);
 
                         break;
                     case 3:
                         if(itemListDTOS.get(position2).isCheckBox==-1){
-                        itemListDTOS.get(position2).isCheckBox=0;
+                            itemListDTOS.get(position2).isCheckBox=0;
                         }
                         tv_shopstatus.setText("库存紧张");
                         checkbox_shop.setImageResource(R.mipmap.icon_uncheck);
+                        view_mengceng.setVisibility(View.GONE);
 
                         break;
                     case 4:
                         if(itemListDTOS.get(position2).isCheckBox==-1){
-                        itemListDTOS.get(position2).isCheckBox=2;
+                            itemListDTOS.get(position2).isCheckBox=2;
                         }
                         tv_shopstatus.setText("已失效");
                         checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
+                        view_mengceng.setVisibility(View.VISIBLE);
 
                         break;
                 }
@@ -640,7 +646,7 @@ public class OrderListFragment extends BaseFragment {
         });
 
         recyclerView_shop.setAdapter(baseRVAdapter1);
-        popupWindowCard.showAtLocation(getActivity().findViewById(R.id.ly_pull_refresh),
+        popupWindowCard.showAtLocation(getActivity().findViewById(R.id.all_linyout),
                 Gravity.BOTTOM, 0, 0);
 
     }
