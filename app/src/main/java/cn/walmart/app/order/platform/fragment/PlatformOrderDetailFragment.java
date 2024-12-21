@@ -2461,8 +2461,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 if(extField1.equals("3")){//全城配
                     getNewDataList();
                 }else {
-                    getetLogisticInfoType();
                     ordergetLogisticInfo();
+                    getetLogisticInfoType();
                 }
                 binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
             }
@@ -2879,6 +2879,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         }
                         if(result.data.receiveFinishImgList.size()>0){
                             recy_imageView.setVisibility(View.VISIBLE);
+                            tv_delivery_details.setVisibility(View.GONE);
                         }else {
                             recy_imageView.setVisibility(View.GONE);
                         }
@@ -2943,13 +2944,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     Log.d("==极速达===","444=="+result.data.deliveryCompanyName);
                     if (result != null && result.code.equals("0")) {
                         if(result.data.detailVOList.size()>0){
-//                            if(detailInfo.getOrderStatus()==1999){
-//                                tv_delivery_details.setVisibility(View.GONE);
-//
-//                            }else {
+                            if(detailInfo.getOrderStatus()==1999){
+                                tv_delivery_details.setVisibility(View.GONE);
+
+                            }else {
                                 tv_delivery_details.setVisibility(View.VISIBLE);
 
-//                            }
+                            }
                         }else {
                             tv_delivery_details.setVisibility(View.GONE);
                         }
@@ -2977,12 +2978,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     if (result != null && result.code.equals("0")) {
                         tv_peisongren_desc.setText("快递公司："+result.data.orderInfoDelivery.deliverySheetCompanyName);
                         if(result.data.logisticsStatusLogs.size()>0){
-                            if(detailInfo.getOrderStatus()==1999){
-                                tv_delivery_details.setVisibility(View.GONE);
-                            }else {
+//                            if(detailInfo.getOrderStatus()==1999){
+//                                tv_delivery_details.setVisibility(View.GONE);
+//                            }else {
                                 tv_delivery_details.setVisibility(View.VISIBLE);
 
-                            }
+//                            }
                             if(!TextUtils.isEmpty(result.data.orderInfoDelivery.deliverySheetCompanyName)){
                                 ll_user_info_PS.setVisibility(View.VISIBLE);
                             }
