@@ -50,6 +50,12 @@
                     android:text="补货中"
                     android:background="@drawable/buhuo_zhuantai_bg"
                     android:layout_centerInParent="true"/>
+                <View
+                    android:id="@+id/view_mengceng"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@drawable/white_8dp_bgmengc"/>
             </RelativeLayout>
 
 

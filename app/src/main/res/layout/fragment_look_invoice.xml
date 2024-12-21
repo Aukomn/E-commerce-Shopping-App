@@ -31,8 +31,7 @@
             android:layout_centerVertical="true"
             android:text="发票详情"
             android:textColor="#111314"
-            android:textSize="18dp"
-            android:textStyle="bold" />
+            android:textSize="18dp" />
 
     </RelativeLayout>
 

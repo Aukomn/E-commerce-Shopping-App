@@ -441,14 +441,14 @@ public class ModuleProduct {
 
                 if (it.getDeliveryday() == 0) {
                     binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快%s前送达(大家电除外)，具体以您在结算页选择的配送时间而定",
-                           cutOffTime, it.getDeliveryStartTime()));
+                           cutOffTime, it.getDeliveryEndTime()));
                 } else if (it.getDeliveryday() == 1) {
                     binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快明天%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
-                            cutOffTime,it.getDeliveryStartTime()
+                            cutOffTime,it.getDeliveryEndTime()
                     ));
                 } else if (it.getDeliveryday() == 2) {
                     binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快后天%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
-                            cutOffTime,it.getDeliveryStartTime()
+                            cutOffTime,it.getDeliveryEndTime()
                     ));
                 } else {
                     binding.tvGoodsTimeTips.setText(
@@ -456,7 +456,7 @@ public class ModuleProduct {
                                     "%s前下单，预计最快%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
                                     DateUtil.formatDate(new Date(System.currentTimeMillis() + it.getDeliveryday() * 1000 * 60 * 60 * 24),
                                             DateUtil.DateFormatMd),
-                                    cutOffTime,it.getDeliveryStartTime()
+                                    cutOffTime,it.getDeliveryEndTime()
                             )
                     );
                 }

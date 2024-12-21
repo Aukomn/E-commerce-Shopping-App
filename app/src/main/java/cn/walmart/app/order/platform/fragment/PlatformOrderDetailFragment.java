@@ -314,6 +314,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     TimerWidget tw_activeNew_timer;
     @BindView(R.id.map_Newview)
     MapView map_Newview;
+    @BindView(R.id.view_topMap)
+    View view_topMap;
     @BindView(R.id.ll_ordertiltlems)
     LinearLayout ll_ordertiltlems;
     @BindView(R.id.ll_pay_type)
@@ -968,6 +970,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 tv_count_shop.setText("x"+itemListDTOS.get(position2).num);
                 TextView tv_shopstatus=holder.getTextView(R.id.tv_shopstatus);
                 tv_shopstatus.setVisibility(View.VISIBLE);
+                View view_mengceng=holder.getView(R.id.view_mengceng);
                 switch (itemListDTOS.get(position2).status){//商品状态 1-正常，2-无货，3-库存紧张，4-失效
                     case 1:
                         if(itemListDTOS.get(position2).isCheckBox==-1){
@@ -975,6 +978,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         }
                         checkbox_shop.setImageResource(R.drawable.ic_checked);
                         tv_shopstatus.setVisibility(View.GONE);
+                        view_mengceng.setVisibility(View.GONE);
                         break;
                     case 2:
                         if(itemListDTOS.get(position2).isCheckBox==-1){
@@ -982,6 +986,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         }
                         tv_shopstatus.setText("无货");
                         checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
+                        view_mengceng.setVisibility(View.VISIBLE);
 
                         break;
                     case 3:
@@ -990,6 +995,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         }
                         tv_shopstatus.setText("库存紧张");
                         checkbox_shop.setImageResource(R.mipmap.icon_uncheck);
+                        view_mengceng.setVisibility(View.GONE);
 
                         break;
                     case 4:
@@ -998,6 +1004,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         }
                         tv_shopstatus.setText("已失效");
                         checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
+                        view_mengceng.setVisibility(View.VISIBLE);
 
                         break;
                 }
@@ -2216,6 +2223,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }else if(result.getOrderStatus()==1060){
             ll_peisongXQ.setVisibility(View.VISIBLE);
             map_Newview.setVisibility(View.VISIBLE);
+            view_topMap.setVisibility(View.VISIBLE);
             ll_ordertiltlems.setVisibility(View.GONE);
             title_status.setVisibility(View.GONE);
             btn_MoreOrBtn.setVisibility(View.GONE);
@@ -2453,8 +2461,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 if(extField1.equals("3")){//全城配
                     getNewDataList();
                 }else {
-                    getetLogisticInfoType();
                     ordergetLogisticInfo();
+                    getetLogisticInfoType();
                 }
                 binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
             }
@@ -2871,6 +2879,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         }
                         if(result.data.receiveFinishImgList.size()>0){
                             recy_imageView.setVisibility(View.VISIBLE);
+                            tv_delivery_details.setVisibility(View.GONE);
                         }else {
                             recy_imageView.setVisibility(View.GONE);
                         }
@@ -2969,12 +2978,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     if (result != null && result.code.equals("0")) {
                         tv_peisongren_desc.setText("快递公司："+result.data.orderInfoDelivery.deliverySheetCompanyName);
                         if(result.data.logisticsStatusLogs.size()>0){
-                            if(detailInfo.getOrderStatus()==1999){
-                                tv_delivery_details.setVisibility(View.VISIBLE);
-                            }else {
+//                            if(detailInfo.getOrderStatus()==1999){
+//                                tv_delivery_details.setVisibility(View.GONE);
+//                            }else {
                                 tv_delivery_details.setVisibility(View.VISIBLE);
 
-                            }
+//                            }
                             if(!TextUtils.isEmpty(result.data.orderInfoDelivery.deliverySheetCompanyName)){
                                 ll_user_info_PS.setVisibility(View.VISIBLE);
                             }

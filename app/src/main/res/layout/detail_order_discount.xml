@@ -285,8 +285,9 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/dp_48"
+            android:layout_height="wrap_content"
             android:gravity="center_vertical|right"
+            android:paddingBottom="@dimen/dp_5"
             android:orientation="horizontal">
 
 
@@ -303,7 +304,7 @@
                     android:layout_height="wrap_content"
                     android:text="已优惠："
                     android:textColor="#333333"
-                    android:textSize="12sp"
+                    android:textSize="12dp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -312,7 +313,7 @@
                     android:layout_height="wrap_content"
                     android:text="￥30"
                     android:textColor="#FF4050"
-                    android:textSize="12sp"
+                    android:textSize="12dp"
                     android:textStyle="bold" />
 
             </LinearLayout>
@@ -325,15 +326,15 @@
                 android:gravity="center"
                 android:text="实付金额:"
                 android:textColor="@color/color_5c6163"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 tools:visibility="visible" />
 
             <TextView
                 android:id="@+id/tv_add_comment"
                 android:layout_width="wrap_content"
                 android:layout_height="28dp"
-                android:layout_marginTop="3dp"
                 android:layout_marginRight="@dimen/dp_6"
+                android:layout_marginTop="@dimen/dp_3"
                 android:textColor="@color/color_ed220b"
                 android:textSize="16dp"
                 android:textStyle="bold"
