@@ -304,7 +304,7 @@ public class PaymentResultFragment extends BaseFragment {
     private String handlerDeliveryDsc(String deliveryDesc){
         if(!TextUtils.isEmpty(deliveryDesc)){
             String day=deliveryDesc.replace("预计最快","").replace("送达","");
-            String desc="预计送达时间:"+day;
+            String desc="预计送达时间: "+day;
             if(!deliveryDesc.contains("-")){ //全程配
                 if("今天".equals(day)){
                       return desc+"("+DateUtil.getWeek(new Date())+")08:00-21:00";
@@ -375,6 +375,36 @@ public class PaymentResultFragment extends BaseFragment {
                 addOrderArrivalWithTx();
             }
         }
+        getDetailInfo();
+    }
+
+
+    /**
+     * 订单详情接口
+     */
+    @SuppressLint("CheckResult")
+    private void getDetailInfo() {
+        Map<String, Object> options = new HashMap<>();
+        options.put("flag", "fdpimcsr");
+        options.put("orderCode", orderCode);
+        options.put("platformId", 3);
+        //showLoading();
+        RetrofitClient.getInstance().getNewApiService()
+                .getOrderDetails(options)
+                .map(new ResultCodeTransformFunction<>())
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    //hideLoading();
+                    if(result!=null&&paySuccess && !StringUtil.isEmpty(result.getExpectArrivalTimeStr())){
+                        tv_delivery_desc.setVisibility(View.VISIBLE);
+                        tv_delivery_desc.setText(result.getExpectArrivalTimeStr()+"");
+                    }
+                }, throwable -> {
+                    //hideLoading();
+                    Timber.e(throwable, throwable.getMessage());
+                });
 
     }
 
@@ -486,48 +516,6 @@ public class PaymentResultFragment extends BaseFragment {
 
 
     /**
-     * 订单详情接口调用
-     */
-    @SuppressLint("CheckResult")
-    private void getGoodList() {
-        Map<String, Object> options = new HashMap<>();
-        options.put("flag", "fdpimcsr");
-        options.put("orderCode", orderCode);
-        options.put("platformId", 3);
-        showLoading();
-        RetrofitClient.getInstance().getNewApiService()
-                .getOrderDetails(options)
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    hideLoading();
-                    parentOrderCode = result.getOrderCode();
-                    detailInfo = result;
-                    if (detailInfo.getOrders().get(0).getSoCommunityGroupon() != null) {
-                        if (!TextUtils.isEmpty(detailInfo.getOrders().get(0).getSoCommunityGroupon().getCaptainId())) {
-                            mGoToShare.setVisibility(View.VISIBLE);
-                        } else {
-                            mGoToShare.setVisibility(View.GONE);
-                        }
-                    } else {
-                        mGoToShare.setVisibility(View.GONE);
-                    }
-
-
-                    bindData(result);
-
-
-                }, throwable -> {
-                    hideLoading();
-                    ToastUtil.alert(getContext(), "系统异常！");
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
-
-
-    /**
      * 是否弹出领红包
      * @param result
      */
@@ -595,39 +583,6 @@ public class PaymentResultFragment extends BaseFragment {
         });
 
 //
-    }
-
-
-    private void bindData(OrderListBean.Data result) {
-
-        final List<OrderListBean.Orders> ordersBeanList = result.getOrders();
-        OrderListBean.Orders ordersBean = ordersBeanList.get(0);
-        orderId = result.getOrderCode();
-        //商品信息列表
-        goodsBeanList = ordersBean.getItems();
-        if (goodsBeanList == null && goodsBeanList.isEmpty()) {
-            return;
-        }
-
-        List<SoVerificationCodeBean> soVerificationCodeList = ordersBean.getSoVerificationCodeList();
-
-
-        if (soVerificationCodeList != null && !soVerificationCodeList.isEmpty()) {
-            for (OrderListBean.Items item : goodsBeanList) {
-                int getRefundedNumCount = 0;
-                int getRefundingNumCount = 0;
-                for (SoVerificationCodeBean soVerification : soVerificationCodeList) {
-                    if (soVerification.getBusinessId() == item.getSoItemId()) {
-                        item.setCanVerifyNum(soVerification.getCanVerifyNum() - soVerification.getRefundingNum());
-                        getRefundingNumCount = getRefundingNumCount + soVerification.getRefundingNum();
-                        getRefundedNumCount = getRefundedNumCount + soVerification.getRefundedNum();
-                        item.setRefundingNum(getRefundingNumCount);
-                        item.setRefundedNum(getRefundedNumCount);
-                    }
-                }
-            }
-        }
-//        orderDetailItemAdapter.setNewData(goodsBeanList);
     }
 
 
