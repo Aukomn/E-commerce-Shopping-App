@@ -2698,7 +2698,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     binding.tvTips.setText(result.headerVO.statusDescribe+"");
                 }else {
                     tw_activeNew_timer.setVisibility(View.VISIBLE);
-                    binding.tvTips.setText("后订单关闭,请及时付款");
+                    binding.tvTips.setText("后订单关闭,请及时支付");
                 }
                 tw_activeNew_timer.start(longEndTime - System.currentTimeMillis());
                 tw_activeNew_timer.setOnCountdownEndListener(cv -> new Handler().postDelayed(() -> {
@@ -3130,9 +3130,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     hideLoading();
-                    Log.d("===取消原因==","=="+new Gson().toJson(result.getData()));
+//                    Log.d("===取消原因==","=="+new Gson().toJson(result.getData()));
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
-                        Log.d("===取消原因==","=="+new Gson().toJson(result.getData().getCancelReasonList()));
+//                        Log.d("===取消原因==","=="+new Gson().toJson(result.getData().getCancelReasonList()));
                         showCancelDialog(orderNo, result.getData().getCancelReasonList(),detailInfo.getOrderSource());
                     }else {
                         showToast(""+result.getMessage());
