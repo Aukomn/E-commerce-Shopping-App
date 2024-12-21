@@ -126,6 +126,10 @@ public class ProtocolDetailActivity extends AppCompatActivity {
                     "text/html; charset=utf-8", "UTF-8");
             listView.addHeaderView(headerView);
         }
+
+        if(protocolList.size()<=0){
+            protocolList.add(new ProtocolBean("", ""));
+        }
         protocolAdapter = new ProtocolAdapter(protocolList, this);
         listView.setAdapter(protocolAdapter);
         findViewById(R.id.back_iv).setOnClickListener(v -> finish());
@@ -178,8 +182,14 @@ public class ProtocolDetailActivity extends AppCompatActivity {
         public View getView(int position, View convertView, ViewGroup parent) {
             convertView = LayoutInflater.from(context).inflate(R.layout.protocol_item_view, null);
             TextView tv_content = convertView.findViewById(R.id.tv_content);
+            ImageView iv_icon = convertView.findViewById(R.id.iv_icon);
             ProtocolBean protocolBean = protocolList.get(position);
             tv_content.setText(protocolBean.name);
+            if(TextUtils.isEmpty(protocolBean.name)&&TextUtils.isEmpty(protocolBean.url)){
+                iv_icon.setVisibility(View.INVISIBLE);
+            }else{
+                iv_icon.setVisibility(View.VISIBLE);
+            }
             tv_content.getPaint().setFlags(Paint.UNDERLINE_TEXT_FLAG);
             tv_content.getPaint().setAntiAlias(true);
 

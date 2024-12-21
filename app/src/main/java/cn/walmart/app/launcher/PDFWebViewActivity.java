@@ -19,6 +19,7 @@ import android.webkit.WebViewClient;
 import android.widget.TextView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.activity.HyperBaseActivity;
+import cn.walmart.app.utils.DialogUtil;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -116,14 +117,14 @@ public class PDFWebViewActivity extends HyperBaseActivity implements View.OnClic
             @Override
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
                 if (!PDFWebViewActivity.this.isFinishing()){
-                    showLoading();
+                    DialogUtil.showYJGLoadingDialog(PDFWebViewActivity.this);
                 }
             }
 
             @Override
             public void onPageFinished(WebView view, String url) {
                 try {
-                    hideLoading();
+                    DialogUtil.dismissYJGLoadingDialog();
                 } catch (Exception e) {
                     if (e != null) {
                         e.toString();
