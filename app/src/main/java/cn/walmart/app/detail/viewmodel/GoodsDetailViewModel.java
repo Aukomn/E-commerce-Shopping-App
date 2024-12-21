@@ -361,7 +361,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
 
 
     public void addCart(String goodsId, int num) {
-        showLoading();
+//        showLoading();
         AddCartReq params = AddCartReq.getParams();
         params.detail = new AddCartReq.GoodsReq((productVO.getValue() != null && productVO.getValue().hermesType != null) && productVO.getValue().hermesType == 1400 ? 8 : 0, num, goodsId);
         Disposable subscribe = RetrofitClient.getInstance()
@@ -378,10 +378,10 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 .flatMap(it -> getCartItem(goodsId).doOnNext(cartItemCount::setValue))
                 .subscribe(result -> {
                     EventBus.getDefault().post(new AddCartSuccessEvent());
-                    dismissLoading();
+//                    dismissLoading();
                 }, throwable -> {
                     showToast(throwable.getMessage());
-                    dismissLoading();
+//                    dismissLoading();
                 });
     }
 

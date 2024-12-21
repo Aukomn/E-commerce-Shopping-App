@@ -940,6 +940,13 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
             layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
             recommendGoodsRV.setLayoutManager(layoutManager);
+            recommendGoodsRV.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                @Override
+                public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
+                    super.onScrollStateChanged(recyclerView, newState);
+                    layoutManager.invalidateSpanAssignments();
+                }
+            });
             if (recommendGoodsRV.getItemDecorationCount() == 0) {
                 recommendGoodsRV.addItemDecoration(
                         new StaggeredDividerItemDecoration(8, 0x00000000)

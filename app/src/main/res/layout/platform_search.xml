@@ -43,7 +43,6 @@
                     android:id="@+id/et_keyword"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
-                    android:layout_alignWithParentIfMissing="true"
                     android:layout_weight="1"
                     android:background="@drawable/bg_transparent"
                     android:drawableLeft="@mipmap/ic_search"

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/clItem"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <cn.walmart.app.widget.RatioImageView
@@ -11,9 +12,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toStartOf="@id/ivImage2"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:scaleType="fitCenter"
-        app:riv_ratio="8"/>
+        android:scaleType="fitXY"/>
     <cn.walmart.app.widget.RatioImageView
         android:id="@+id/ivImage2"
         android:layout_width="78dp"
@@ -22,7 +21,46 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/ivImage1"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:scaleType="fitCenter"
-        app:riv_ratio="8"/>
+        android:scaleType="fitXY" />
+
+    <LinearLayout
+        android:layout_width="@dimen/dp_0"
+        android:layout_weight="1"
+        android:gravity="center_horizontal"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="74dp"
+        app:layout_constraintStart_toStartOf="@id/ivImage1"
+        app:layout_constraintEnd_toEndOf="@id/ivImage1"
+        app:layout_constraintTop_toTopOf="parent">
+        <TextView
+            android:id="@+id/tvValue1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="¥46.9"
+            android:textSize="@dimen/dp_14"
+            android:textColor="@color/color_ed220b"
+            android:textStyle="bold"
+            android:paddingHorizontal="@dimen/dp_4"/>
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="@dimen/dp_0"
+        android:layout_weight="1"
+        android:layout_marginStart="@dimen/dp_8"
+        android:gravity="center_horizontal"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="74dp"
+        app:layout_constraintStart_toStartOf="@id/ivImage2"
+        app:layout_constraintEnd_toEndOf="@id/ivImage2"
+        app:layout_constraintTop_toTopOf="parent">
+        <TextView
+            android:id="@+id/tvValue2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="¥46.9"
+            android:textSize="@dimen/dp_14"
+            android:textColor="@color/color_ed220b"
+            android:textStyle="bold"
+            android:paddingHorizontal="@dimen/dp_4"/>
+    </LinearLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>
