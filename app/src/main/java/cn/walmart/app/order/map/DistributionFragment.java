@@ -94,6 +94,8 @@ public class DistributionFragment extends BaseFragment {
     LinearLayout ll_kuaidiGS;
     @BindView(R.id.iv_logoKDGS)
     ImageView iv_logoKDGS;
+    @BindView(R.id.tv_title)
+    TextView tv_title;
     private List<DeliveryPSListtBean.DataDTO.LogisticsStatusLogsDTO> logisticsStatusLogsDTOS=new ArrayList<>();
     private  TransportDataBean resultData;
     private String extField1;
@@ -163,6 +165,7 @@ public class DistributionFragment extends BaseFragment {
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
         if(!TextUtils.isEmpty(extField1)&&extField1.equals("3")){//全城配
+            tv_title.setText("物流详情");
             baseRVAdapter=new BaseRVAdapter(getActivity(),logisticsStatusLogsDTOS) {
                 @Override
                 public int getLayoutId(int viewType) {
@@ -236,6 +239,7 @@ public class DistributionFragment extends BaseFragment {
             };
             getNewDataList();
         }else {
+            tv_title.setText("配送详情");
             ll_kuaidiGS.setVisibility(View.GONE);
             baseRVAdapter=new BaseRVAdapter(getActivity(),detailVOListDTOS) {
                 @Override
