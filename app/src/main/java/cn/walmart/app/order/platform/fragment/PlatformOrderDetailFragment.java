@@ -2452,8 +2452,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 binding.viewDelivery.tvDeliveryTime.setText("" + result.getExpectArrivalTimeStr());
                 if(result.getOrderStatus()==1999){
                     binding.viewDelivery.tvDeliveryTime.setText("商品已送达："+result.getOrderReceiveDateStr());
-
-                    tv_stateOrder.setText("已为您放在指定位置");
+                    tv_stateOrder.setText("");
 
                 }else {
                     if(result.getOrderStatus()==1050){
@@ -3132,7 +3131,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     hideLoading();
+//                    Log.d("===取消原因==","=="+new Gson().toJson(result.getData()));
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
+//                        Log.d("===取消原因==","=="+new Gson().toJson(result.getData().getCancelReasonList()));
                         showCancelDialog(orderNo, result.getData().getCancelReasonList(),detailInfo.getOrderSource());
                     }else {
                         showToast(""+result.getMessage());

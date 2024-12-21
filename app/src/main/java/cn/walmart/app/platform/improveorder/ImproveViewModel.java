@@ -37,13 +37,13 @@ public class ImproveViewModel extends BaseViewModel {
     public final MutableLiveData<Boolean> firstPageSuccess = new MutableLiveData<>();
     public final MutableLiveData<ImproveEntity> improveEntity = new MutableLiveData<>();
 
-    public void getImproveData(BaseFragment context, CategoryProductReq params, boolean isLoading) {
+    public void getImproveData(BaseFragment context, CategoryProductReq params, String storeId, boolean isLoading) {
         if (isLoading) {
             showLoading(context.requireContext());
         }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .search(params.getImproveParams())
+                .search(params.getImproveParams(storeId))
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
