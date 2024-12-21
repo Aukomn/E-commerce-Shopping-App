@@ -200,8 +200,11 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         String deliveryFangshis = "";
         if (item.getDeliveryTypeList() != null && item.getDeliveryTypeList().size() > 0 && !item.getDeliveryTypeList().equals("[]")) {
             for (String item1 : item.getDeliveryTypeList()) {
-                deliveryFangshis += item1 + ";";
+                deliveryFangshis += item1 + "，";
             }
+        }
+        if (!StringUtil.isEmpty(deliveryFangshis)) {
+            deliveryFangshis = deliveryFangshis.substring(0, deliveryFangshis.length() - 1);
         }
         tv_peisongfangshi_content.setText(deliveryFangshis);
 
