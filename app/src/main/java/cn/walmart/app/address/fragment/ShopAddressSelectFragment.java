@@ -535,7 +535,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                     case EDIT_ADDRESS:
                         if (data != null && data.getBoolean(AddressEditFragment.IS_DELETE_CURRENT_LOCATION, false)) {
                             ShareInfo.getInstance().setCurrentAddressInfo(null);
-                            mAddressViewModel.initAddress(this, locationAndGpsEnable());
+                            mAddressViewModel.initAddress(1, this, locationAndGpsEnable());
                         } else {
                             loadAddressList();
 //                            mAddressViewModel.getAddressList(this, mLatLng);
@@ -956,7 +956,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         setFragmentResult(RESULT_OK, bundle);
         showLoading();
         mIsPop = isPop;
-        mAddressViewModel.callAddressChange(this, locationAddressInfo, currentAddressInfo);
+        mAddressViewModel.callAddressChange(6, this, locationAddressInfo, currentAddressInfo);
     }
 
 }

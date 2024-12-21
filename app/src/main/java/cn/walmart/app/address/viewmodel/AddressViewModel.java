@@ -64,7 +64,8 @@ public class AddressViewModel extends BaseViewModel {
 
     /** 初始化地址 */
     @SuppressLint("CheckResult")
-    public void initAddress(BaseFragment fragment, boolean isOpenLocation) {
+    public void initAddress(int source, BaseFragment fragment, boolean isOpenLocation) {
+        LogUtils.i(TAG, "initAddress source:" + source);
         hasDefaultAddress = false;
         //默认收货地址>实时地址>最近一次历史实物订单地址>最近一次地址薄登记地址>临时地址>平台兜底地址
         if (!AccountHelper.getInstance().isLogin()) {
@@ -82,7 +83,7 @@ public class AddressViewModel extends BaseViewModel {
                         if (addressInfo.getIsDefault() == 1) {
                             //默认收货地址
                             hasDefaultAddress = true;
-                            callAddressChange(fragment, null, CurrentAddressInfo.buildCurrentAddressInfo(addressInfo));
+                            callAddressChange(1, fragment, null, CurrentAddressInfo.buildCurrentAddressInfo(addressInfo));
                             return;
                         }
                     }
@@ -117,7 +118,7 @@ public class AddressViewModel extends BaseViewModel {
                 if (error == LocationManager.ERROR_NOT) {//定位成功
                     LocationAddressInfo locationAddressInfo = LocationManager.getInstance().generateLocationAddressInfo();
                     if (!hasDefaultAddress) {//无默认地址,定位成功后,取定位成功的地址
-                        callAddressChange(fragment, locationAddressInfo, null);
+                        callAddressChange(2, fragment, locationAddressInfo, null);
                     } else {
                         locationFail(fragment, addressInfos);
                     }
@@ -140,17 +141,17 @@ public class AddressViewModel extends BaseViewModel {
         //最近一次的添加地址
         AddressListItem recentAddress = getRecentAddress(addressInfos);
         if (recentAddress != null) {
-            callAddressChange(fragment, null, CurrentAddressInfo.buildCurrentAddressInfo(recentAddress));
+            callAddressChange(3, fragment, null, CurrentAddressInfo.buildCurrentAddressInfo(recentAddress));
             return;
         }
         //临时缓存地址
         LocationAddressInfo cacheLocationAddressInfo = getCacheLocation(fragment.getContext());
         if (cacheLocationAddressInfo != null) {
-            callAddressChange(fragment, cacheLocationAddressInfo, null);
+            callAddressChange(4, fragment, cacheLocationAddressInfo, null);
             return;
         }
         //平台兜底地址, 默认1059店定位
-        callAddressChange(fragment, LocationAddressInfo.buildDefault(), null);
+        callAddressChange(5, fragment, LocationAddressInfo.buildDefault(), null);
     }
 
     /** 缓存最后一次24小时内的地址 */
@@ -199,8 +200,9 @@ public class AddressViewModel extends BaseViewModel {
     }
 
     /** 更改定位,拉取商铺信息,同时发送通知 */
-    public void callAddressChange(BaseFragment fragment, LocationAddressInfo locationAddressInfo,
+    public void callAddressChange(int source, BaseFragment fragment, LocationAddressInfo locationAddressInfo,
                                   CurrentAddressInfo currentAddressInfo) {
+        LogUtils.i(TAG, "callAddressChange source:" + source);
         LocationAddressInfo defaultLocationAddressInfo = LocationAddressInfo.buildDefault();
         double latitude = defaultLocationAddressInfo.latLng.latitude;
         double longitude = defaultLocationAddressInfo.latLng.longitude;
