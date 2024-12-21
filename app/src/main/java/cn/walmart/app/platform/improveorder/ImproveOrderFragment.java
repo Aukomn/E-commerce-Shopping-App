@@ -366,7 +366,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         switch (improveType) {
             case "11":
                 tagDialogTitle = "运费优惠说明";
-                tagDialogBold = data.tagDesc;
+                tagDialogBold = data.tag ;
 //                tagDialogBold = "运费" + data.deliverAmount + "元，" + improve_desc.getText().toString();
                 tagDialogContent = "实际运费优惠，以订单结算页结果为准。";
                 break;
@@ -374,11 +374,11 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 int value = Integer.parseInt(promotionType);
                 if (value >= 3500 && value <= 4600) {//优惠券
                     tagDialogTitle = "优惠券说明";
-                    tagDialogBold = data.tagDesc;
+                    tagDialogBold = data.tag;
                     tagDialogContent = "实际是否满足券使用条件，以结算页结果为准。";
                 } else {
                     tagDialogTitle = "通用促销优惠说明";
-                    tagDialogBold = data.tagDesc;
+                    tagDialogBold = data.tag;
                     tagDialogContent = "按参加促销的所有商品计算优惠。";
                 }
                 break;

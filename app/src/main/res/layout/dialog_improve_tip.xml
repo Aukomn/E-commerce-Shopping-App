@@ -34,10 +34,6 @@
             android:layout_height="18dp"
             android:src="@drawable/icon_close" />
     </LinearLayout>
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="0.5dp"
-        android:background="#E3E5E6"/>
 
     <TextView
         android:id="@+id/policy_bold"
