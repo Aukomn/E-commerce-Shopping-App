@@ -150,10 +150,13 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
 
         LinearLayout saving_card_layout = holder.getView(R.id.saving_card_layout);
+//        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams)saving_card_layout.getLayoutParams();
+//        layoutParams.width = 0;
+//        saving_card_layout.setLayoutParams(layoutParams);
         LinearLayout coupon_layout = holder.getView(R.id.coupon_layout);
         if (saving_card_layout.getVisibility() == View.VISIBLE) {
             if (((TextView) holder.getView(R.id.saving_card_tv)).getText().length() == 4) {
-                if (CollectionUtils.isNotEmpty(item.optionTagList) && item.optionTagList.get(0).tagDesc.length() == 4) {
+                if (CollectionUtils.isNotEmpty(item.optionTagList) && !StringUtil.isEmpty(item.optionTagList.get(0).tagDesc)&& item.optionTagList.get(0).tagDesc.length() == 4) {
                     holder.setGone(R.id.spend_save_tv, true);
                 } else {
                     holder.setGone(R.id.spend_save_tv, false);
@@ -164,7 +167,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             }
         } else if (coupon_layout.getVisibility() == View.VISIBLE) {
             if (((TextView) holder.getView(R.id.saving_card_tv)).getText().length() == 4) {
-                if (CollectionUtils.isNotEmpty(item.optionTagList) && item.optionTagList.get(0).tagDesc.length() == 4) {
+                if (CollectionUtils.isNotEmpty(item.optionTagList) && !StringUtil.isEmpty(item.optionTagList.get(0).tagDesc) && item.optionTagList.get(0).tagDesc.length() == 4) {
                     holder.setGone(R.id.spend_save_tv, true);
                 } else {
                     holder.setGone(R.id.spend_save_tv, false);
