@@ -342,7 +342,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             });
         });
         resetAndGetImproveData();
-        searchViewModel.getFilter(this);
+        searchViewModel.getFilter(this, storeId);
         detailsViewModel.getCartCount(this);
 
         improveViewModel.improveEntity.observe(getViewLifecycleOwner(), improveEntity -> {
@@ -380,18 +380,18 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 tagDialogTitle = "运费优惠说明";
                 tagDialogBold = null ;
 //                tagDialogBold = "运费" + data.deliverAmount + "元，" + improve_desc.getText().toString();
-                tagDialogContent = "实际运费优惠，以订单结算页结果为准。";
+                tagDialogContent = "实际运费优惠，以订单结算页结果为准";
                 break;
             case "8":
                 int value = Integer.parseInt(promotionType);
                 if (value >= 3500 && value <= 4600) {//优惠券
                     tagDialogTitle = "凑单优惠说明";
                     tagDialogBold = data.tag;
-                    tagDialogContent = "实际是否满足券使用条件，以结算页结果为准。";
+                    tagDialogContent = "实际是否满足券使用条件，以结算页结果为准";
                 } else {
                     tagDialogTitle = "通用促销优惠说明";
-                    tagDialogBold = null;
-                    tagDialogContent = "按参加促销的所有商品计算优惠。";
+                    tagDialogBold = data.tag;
+                    tagDialogContent = "按参加促销的所有商品计算优惠";
                 }
                 break;
         }
