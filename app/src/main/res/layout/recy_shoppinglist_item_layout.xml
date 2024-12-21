@@ -55,7 +55,7 @@
             android:id="@+id/recy_PJBQView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            tools:itemCount="2"
+            tools:itemCount="1"
             tools:listitem="@layout/recy_shoppingjia_item_layout" >
         </androidx.recyclerview.widget.RecyclerView>
 

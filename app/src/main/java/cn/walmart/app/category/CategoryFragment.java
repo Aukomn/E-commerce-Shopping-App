@@ -332,6 +332,7 @@ public class CategoryFragment extends BaseFragment {
             mViewModel.isNewProduct = 1;
             mViewModel.isHaveNext = 0;
             mViewModel.sequenceId = "";
+            params.setSequenceId("");
             firstIndex = position;
             updateFirstData();
             Long id = primaryCategoryAdapter.getItem(position).getId();
@@ -357,6 +358,7 @@ public class CategoryFragment extends BaseFragment {
             mViewModel.isNewProduct = 1;
             mViewModel.isHaveNext = 0;
             mViewModel.sequenceId = "";
+            params.setSequenceId("");
             secondIndex = position;
             updateSecondData();
             if (secondIndex == 0) {
@@ -407,6 +409,7 @@ public class CategoryFragment extends BaseFragment {
             mViewModel.isNewProduct = 1;
             mViewModel.isHaveNext = 0;
             mViewModel.sequenceId = "";
+            params.setSequenceId("");
             threeIndex = position;
             updateThreeData();
             long id = threeCategoryAdapter.getItem(position).getId();
@@ -660,6 +663,8 @@ public class CategoryFragment extends BaseFragment {
         // 下拉刷新时，加载前一个三级分类数据，如果没有三级分类或者三级分类已加载完，
         // 就加载二级分类前一个类的数据（此时三级分类默认加载第一个）
         //如果二级分类加载完就加载一级分类前一个分类的数据
+        mViewModel.sequenceId="";
+        params.setSequenceId("");
         if (!threeCategoryAdapter.getData().isEmpty()) {  //第三级有数据的情况
             if (threeIndex > 0) {
                 refreshThird();
@@ -1126,6 +1131,7 @@ public class CategoryFragment extends BaseFragment {
                     mViewModel.isHaveNext = 0;
                     mViewModel.isNewProduct = 1;
                     mViewModel.sequenceId = "";
+                    params.setSequenceId("");
                     firstIndex = 0;
                     secondIndex = -1;
                     threeIndex = -1;

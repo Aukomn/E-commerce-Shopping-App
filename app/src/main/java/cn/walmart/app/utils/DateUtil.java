@@ -328,7 +328,7 @@ public class DateUtil {
 
     public static boolean isEffective(String startTime) {
         if (StringUtil.isEmpty(startTime)) {
-            ToastUtils.show("时间格式不对");
+//            ToastUtils.show("时间格式不对");
             return false;
         }
         Calendar now = Calendar.getInstance();
