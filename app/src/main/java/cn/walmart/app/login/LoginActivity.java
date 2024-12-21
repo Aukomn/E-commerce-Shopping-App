@@ -284,8 +284,13 @@ public class LoginActivity extends HyperBaseActivity {
                                         },
                                         () -> {
                                             binding.tvLoginSmsCode.setText("重新获取");
-                                            binding.tvLoginSmsCode.setTextColor(Color.parseColor("#0787F3"));
-                                            binding.tvLoginSmsCode.setOnClickListener(this::fetchSmsCode);
+                                            if (binding.editPhoneNumber.getText().toString().length() == 11) {
+                                                binding.tvLoginSmsCode.setTextColor(Color.parseColor("#0787F3"));
+                                                binding.tvLoginSmsCode.setOnClickListener(this::fetchSmsCode);
+                                            } else {
+                                                binding.tvLoginSmsCode.setOnClickListener(null);
+                                                binding.tvLoginSmsCode.setTextColor(Color.parseColor("#888E91"));
+                                            }
                                         }
                                 );
                             }
