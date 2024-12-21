@@ -857,6 +857,7 @@ public class CategoryFragment extends BaseFragment {
             List<CategoryEntity.CategoryList> list = data.getCategoryList();
             if (list != null && list.size() > 0) {
                 binding.rela.removeView(getEmptyView());
+                binding.refreshLayout.setEnableLoadMore(true);
                 Long id = 0L;
                 if (!StringUtil.isEmpty(categoryCode)) {
                     for (int i = 0; i < list.size(); i++) {
@@ -1144,6 +1145,7 @@ public class CategoryFragment extends BaseFragment {
      * 兜底图
      */
     private YJGEmptyView getEmptyView() {
+        binding.refreshLayout.setEnableLoadMore(false);
         if (emptyView == null) {
             emptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_HOME_NO_STORE);
             emptyView.setEmptyActionListener(new View.OnClickListener() {
