@@ -367,8 +367,8 @@ public interface ApiService2 {
             @Query("type") String type,
             @Query("cityCode") String cityCode,
             @Query("areaCode") String areaCode,
-            @Query("longitude") double longitude,
-            @Query("latitude") double latitude,
+            @Query("longitude") String longitude,
+            @Query("latitude") String latitude,
             @Query("positioner") String positioner
     );
 
