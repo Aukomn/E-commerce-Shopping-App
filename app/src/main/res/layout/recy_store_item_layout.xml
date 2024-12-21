@@ -13,9 +13,10 @@
         <LinearLayout
             android:id="@+id/ll_ShopView"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/dp_36"
+            android:layout_height="wrap_content"
             android:gravity="center_vertical"
-
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
             android:orientation="horizontal"
             android:paddingLeft="@dimen/dp_12"
             android:paddingRight="@dimen/dp_12">
@@ -131,7 +132,9 @@
                 android:gravity="center"
                 android:visibility="gone"
                 android:orientation="horizontal"
-                android:layout_height="40dp">
+                android:paddingTop="@dimen/dp_8"
+                android:paddingBottom="@dimen/dp_18"
+                android:layout_height="wrap_content">
                 <TextView
                     android:id="@+id/tv_AllShopNum_New"
                     android:layout_width="wrap_content"
