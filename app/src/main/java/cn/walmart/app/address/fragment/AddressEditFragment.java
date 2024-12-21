@@ -104,7 +104,7 @@ public class AddressEditFragment extends BaseFragment {
     @BindView(R.id.ll_tips)
     LinearLayout ll_tips;
     @BindView(R.id.number)
-    EditText mAddressDetailET;
+    SeaEditText mAddressDetailET;
     @BindView(R.id.save_btn)
     StateButton mActionBtn;
     @BindView(R.id.delete_btn)
@@ -415,6 +415,8 @@ public class AddressEditFragment extends BaseFragment {
 
         mNicknameET.setFilters(new InputFilter[]{typeFilter, new InputFilter.LengthFilter(10)});
         mAddressDetailET.setFilters(new InputFilter[]{typeFilter, new InputFilter.LengthFilter(200)});
+        setEditSelection(mAddressDetailET);
+        setEditSelection(mMobileET);
 
         getEncryption();
 
@@ -449,10 +451,25 @@ public class AddressEditFragment extends BaseFragment {
                                         mMobileET.setText(info.getMobile());
                                     }
                                 }).showAsDropDown(mNicknameET, -76, -96);
+                    } else {
+                        mNicknameET.setSelection(mNicknameET.getText().length());
                     }
                 }
             });
+        } else {
+            setEditSelection(mNicknameET);
         }
+    }
+
+    private void setEditSelection(SeaEditText set) {
+        set.addOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                if (hasFocus) {
+                    set.setSelection(set.getText().length());
+                }
+            }
+        });
     }
 
     private void setLocationTagList() {
