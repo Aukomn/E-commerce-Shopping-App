@@ -20,6 +20,7 @@ public class GoodsListItemBean {
     private List<String> nameTags;//名称前标签url
     private String addBtnColor;//加车按钮颜色
     private List<GoodsCouponItemBean> goodsCoupons;//显示的标签
+    private boolean isAddAction;//是否是购物车数量变化，防止大的刷新，闪动
 
     private int addNum;//加购数量
 
@@ -165,6 +166,14 @@ public class GoodsListItemBean {
 
     public void setAddNum(int addNum) {
         this.addNum = addNum;
+    }
+
+    public boolean isAddAction() {
+        return isAddAction;
+    }
+
+    public void setAddAction(boolean addAction) {
+        isAddAction = addAction;
     }
 
     public class GoodsCouponItemBean{
