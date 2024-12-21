@@ -367,8 +367,8 @@ public interface ApiService2 {
             @Query("type") String type,
             @Query("cityCode") String cityCode,
             @Query("areaCode") String areaCode,
-            @Query("longitude") double longitude,
-            @Query("latitude") double latitude,
+            @Query("longitude") String longitude,
+            @Query("latitude") String latitude,
             @Query("positioner") String positioner
     );
 
@@ -2785,6 +2785,7 @@ public interface ApiService2 {
     Observable<ResultCode<UserCenterTuiJianBean>> reviewSearch(
             @Query("pageNum") int pageNum,
             @Query("pageSize") int pageSize,
+            @Query("sequenceId") String sequenceId,
             @Query("longitude") double longitude,
             @Query("latitude") double latitude,
             @Query("areaCode") String areaCode,

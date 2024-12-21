@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.text.Html;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextPaint;
@@ -16,7 +17,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
-import android.webkit.WebSettings;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -136,8 +136,24 @@ public class PrivacyDialog extends DialogFragment {
 //
 //        webSettings.setSupportZoom(false);
 //        webSettings.setBuiltInZoomControls(false);
-
-        mBinding.content.loadData(mContent.get(1001).getContent(), "text/html; charset=utf-8", "UTF-8");
+//        String script = getScript();
+        mBinding.content.setVisibility(View.GONE);
+        mBinding.tvContent.setVisibility(View.VISIBLE);
+        String content = mContent.get(1001).getContent();
+        int count = 0;
+        while (content.indexOf("<li>") != -1) {
+            count++;
+            content = content.replaceFirst("<li>", "    " + count + ".    ");
+        }
+        String noHtmlTags = content.replace("&nbsp;", " ")
+                .replace("&middot;", "·")
+                .replace("&ldquo;", "“")
+                .replace("&rdquo;", "”")
+                .replaceAll("<[^>]*>", "");
+        mBinding.tvContent.setText(noHtmlTags);
+//        mBinding.tvContent.setText(Html.fromHtml(content));
+        mBinding.content.setVisibility(View.GONE);
+//        mBinding.content.loadData(mContent.get(1001).getContent(), "text/html; charset=utf-8", "UTF-8");
 
         bindDesc(mBinding.policyTv,
                 mContent.get(1001), getString(R.string.protocol_privacy_policy),
@@ -185,6 +201,53 @@ public class PrivacyDialog extends DialogFragment {
         });
 
         return mBinding.getRoot();
+    }
+
+
+    private String getScript() {
+        return "<script>\n" +
+                " \n" +
+                "    var docEl = document.documentElement,\n" +
+                " \n" +
+                "        resizeEvt = 'orientationchange' in window ? 'orientationchange' : 'resize',\n" +
+                " \n" +
+                "        recalc = function () {\n" +
+                " \n" +
+                "            var limitWidth = 375;\n" +
+                " \n" +
+                "            var clientWidth = docEl.clientWidth || limitWidth;\n" +
+                " \n" +
+                "            clientWidth > limitWidth ? clientWidth = limitWidth : clientWidth = clientWidth;\n" +
+                " \n" +
+                "            if (clientWidth) {\n" +
+                " \n" +
+                "                const fz = docEl.style.fontSize = 20 * (clientWidth / limitWidth);\n" +
+                " \n" +
+                "                docEl.style.fontSize = 20 * (clientWidth / limitWidth) + 'px';\n" +
+                " \n" +
+                "                window.remscale = clientWidth / limitWidth;\n" +
+                " \n" +
+                "                var realfz = ~~(+window.getComputedStyle(document.getElementsByTagName(\"html\")[0]).fontSize.replace('px', '') * 10000) / 10000\n" +
+                " \n" +
+                "                if (fz !== realfz) {\n" +
+                " \n" +
+                "                    document.getElementsByTagName(\"html\")[0].style.cssText = 'font-size: ' + fz * (fz / realfz) + \"px\";\n" +
+                " \n" +
+                "                }\n" +
+                " \n" +
+                "            }\n" +
+                " \n" +
+                "        };\n" +
+                " \n" +
+                "    if (document.addEventListener) {\n" +
+                " \n" +
+                "        window.addEventListener(resizeEvt, recalc, false);\n" +
+                " \n" +
+                "        document.addEventListener('DOMContentLoaded', recalc, false);\n" +
+                " \n" +
+                "    }\n" +
+                " \n" +
+                "</script>";
     }
 
     @Override
