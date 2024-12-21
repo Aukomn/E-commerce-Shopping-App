@@ -663,7 +663,7 @@ public class CategoryFragment extends BaseFragment {
         // 下拉刷新时，加载前一个三级分类数据，如果没有三级分类或者三级分类已加载完，
         // 就加载二级分类前一个类的数据（此时三级分类默认加载第一个）
         //如果二级分类加载完就加载一级分类前一个分类的数据
-        mViewModel.sequenceId="";
+        mViewModel.sequenceId = "";
         params.setSequenceId("");
         if (!threeCategoryAdapter.getData().isEmpty()) {  //第三级有数据的情况
             if (threeIndex > 0) {
@@ -771,7 +771,8 @@ public class CategoryFragment extends BaseFragment {
             params.setSearchRequestType(4);
             binding.lilaThree.setVisibility(View.GONE);
 
-        } else if (!threeCategoryAdapter.getData().isEmpty()) {
+        } else {
+            threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
             threeIndex = threeCategoryAdapter.getData().size() - 1;
             updateThreeData();
 
@@ -781,14 +782,16 @@ public class CategoryFragment extends BaseFragment {
             params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
             params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
             params.setThirdFrontCateIds(String.valueOf(id));
-        } else {
-            threeIndex = -1;
-            params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
-            params.setSearchRequestType(4);
-            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
-            params.setThirdFrontCateIds("");
-            params.setSecondFrontCateIds("");
-            binding.lilaThree.setVisibility(View.GONE);
+//        } else {
+//            threeIndex = -1;
+//            threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
+//            params.setThirdFrontCateIdList(getThirdFrontCateIdList());
+//            params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
+//            params.setSearchRequestType(4);
+//            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+//            params.setThirdFrontCateIds("");
+//            params.setSecondFrontCateIds("");
+//            binding.lilaThree.setVisibility(View.GONE);
         }
         getProducts();
     }
