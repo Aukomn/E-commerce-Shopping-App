@@ -1968,8 +1968,13 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         DialogUtil.dismissYJGLoadingDialog();
                         // 刷新购物车列表
                         if (o.getCode() != 0) {
-                            confirmCancelCatDialog(o.getMessage());
-//                            ToastUtil.alertCenter(getContext(), o.getMessage());
+                            // 返回格式：{"errorMessage":"库存不足:永安莴笋永安莴笋1","code":"130180","message":"库存不足:永安莴笋永安莴笋1","data":null}
+                            // 要求：弹层提示【库存不足】
+                            if (130180 == o.getCode()) {
+                                ToastUtil.alertCenter(requireContext(),"库存不足");
+                            }else {
+                                confirmCancelCatDialog(o.getMessage());
+                            }
                         } else {
                             //通知首页刷新对应商品的购买数量
                             EventBus.getDefault().post(new CartNumberEvent());
