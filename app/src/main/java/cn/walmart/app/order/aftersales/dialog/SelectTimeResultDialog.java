@@ -3,6 +3,7 @@ package cn.walmart.app.order.aftersales.dialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
+import android.text.Html;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
@@ -10,6 +11,8 @@ import android.view.WindowManager;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+
+import java.time.LocalDate;
 
 import cn.walmart.app.R;
 
@@ -56,7 +59,22 @@ public class SelectTimeResultDialog extends Dialog {
     public void show() {
         super.show();
         try {
-            tv.setText("取货人员将于"+result+"联系您取货，取货时间选定无法修改");
+            LocalDate localDate=LocalDate.now();
+            LocalDate  tomorrow=  localDate.plusDays(1);
+            String startime=result.split(" ")[1];
+            String endtime=result.split(" ")[1];
+            String startimeD=startime.split(":")[0]+":"+startime.split(":")[1];
+            String endtimeD=endtime.split(":")[0]+":"+endtime.split(":")[1];
+            String TimeContent="";
+            if(localDate.toString().equals(result.split(" ")[0])){
+                TimeContent="今天"+startimeD+"-"+endtimeD;
+            }else if(tomorrow.toString().equals(result.split(" ")[0])){
+                TimeContent="明天"+startimeD+"-"+endtimeD;
+            }else {
+                TimeContent=result.split(" ")[0]+startimeD+"-"+endtimeD;
+            }
+            String htmlTime="取货人员将于"+"<font color='#0787F3'>"+TimeContent+ "</font>"+"联系您取货，取货时间选定无法修改";
+            tv.setText(Html.fromHtml(htmlTime));
         }catch (Exception e){
             e.printStackTrace();
         }
@@ -67,4 +85,6 @@ public class SelectTimeResultDialog extends Dialog {
         attributes.gravity= Gravity.CENTER;
         window.setAttributes(attributes);
     }
+
+
 }

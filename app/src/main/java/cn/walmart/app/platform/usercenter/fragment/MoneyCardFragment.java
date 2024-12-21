@@ -70,6 +70,7 @@ import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
 import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
+import cn.walmart.app.popup.PaymentMoneyCardPopup;
 import cn.walmart.app.popup.PaymentPopup;
 import cn.walmart.app.utils.MySpannableString;
 import cn.walmart.app.utils.OtfUtil;
@@ -494,7 +495,7 @@ public class MoneyCardFragment extends BaseFragment {
     private void showPaymentPopup(List<PayGatewayListBean.PayGatewayList> payWayList, String sessionId,String orderCode,double needPaymentAmount) {
         PayGatewayListBean bean = new PayGatewayListBean();
         bean.setPayGatewayList(payWayList);
-        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), bean,MoneyCardFragment.this, orderCode, needPaymentAmount + "");
+        PaymentMoneyCardPopup mPaymentPopup = new PaymentMoneyCardPopup(getContext(), bean,MoneyCardFragment.this, orderCode, needPaymentAmount + "");
         if (!TextUtils.isEmpty(sessionId)){
             mPaymentPopup.setSessionId(sessionId);
         }

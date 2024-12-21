@@ -235,6 +235,15 @@ public class GoodModuleDataBean {
         private boolean showHermesLabel;//是否展示营销标签 控制 ：满促、优惠券 标签
         private boolean showCorner;//商品角标；（仅控制： 右上角、左上角位置标签）
         private boolean showLinePrice;//是否显示划线价
+        private List<String> deliveryTags;
+
+        public List<String> getDeliveryTags() {
+            return deliveryTags;
+        }
+
+        public void setDeliveryTags(List<String> deliveryTags) {
+            this.deliveryTags = deliveryTags;
+        }
 
         public int getItemRadius() {
             return itemRadius;

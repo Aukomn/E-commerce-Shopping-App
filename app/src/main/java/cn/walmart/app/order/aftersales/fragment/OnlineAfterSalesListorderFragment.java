@@ -10,7 +10,9 @@ import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -175,10 +177,19 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                         }
                         }
                     });
+                    LinearLayout ll_recyImage=baseViewHolder.getView(R.id.ll_recyImage);
                     if (!dataDTO.getReturnProduct().isEmpty() && dataDTO.getReturnProduct().size() > 0) {
                         pic_ry.setLayoutManager(new LinearLayoutManager(baseViewHolder.itemView.getContext(), LinearLayoutManager.HORIZONTAL, false));
                         StoreAfterListSonAdapter storeAfterListSonAdapter = new StoreAfterListSonAdapter();
                         pic_ry.setAdapter(storeAfterListSonAdapter);
+                        if(dataDTO.getReturnProduct().size()>=3){
+                            int width = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 216, mContext.getResources().getDisplayMetrics());
+                            ll_recyImage.setLayoutParams(new LinearLayout.LayoutParams(width, LinearLayout.LayoutParams.WRAP_CONTENT));
+                        }else {
+                            ll_recyImage.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
+                        }
+
                         storeAfterListSonAdapter.setNewData(dataDTO.getReturnProduct());
                         pic_ry.setVisibility(View.VISIBLE);
 
@@ -262,7 +273,6 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                             String endtime=dataDTO.getArriveStoreEndTime().split(" ")[1];
                             String startimeD=startime.split(":")[0]+":"+startime.split(":")[1];
                             String endtimeD=endtime.split(":")[0]+":"+endtime.split(":")[1];
-
                             if(localDate.toString().equals(dataDTO.getArriveStoreStartTime().split(" ")[0])){
                                 tv_pick_time.setText("今天"+startimeD+"-"+endtimeD+" 上门取件");
                             }else if(tomorrow.toString().equals(dataDTO.getArriveStoreStartTime().split(" ")[0])){

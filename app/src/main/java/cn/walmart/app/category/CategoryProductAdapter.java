@@ -8,6 +8,7 @@ import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.ImageView;
@@ -50,6 +51,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     private static final int TEXT_GRAY = Color.parseColor("#AFB4B6");
     @ColorInt
     private static final int TEXT_RED = Color.parseColor("#ED220B");
+
 
     static {
         mPriceTagMap.put(1400, R.drawable.ic_new_price);
@@ -116,7 +118,6 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                 holder.setGone(R.id.saving_card_layout, true);
                 holder.setGone(R.id.coupon_layout, false);
                 holder.setGone(R.id.spend_save_tv, false);
-
                 holder.setText(R.id.saving_card_tv, couponTag.tagDesc);
                 //return;
 
@@ -135,6 +136,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             holder.setGone(R.id.coupon_layout, false);
         }
 
+
         // 满减
         if (CollectionUtils.isNotEmpty(item.optionTagList)) {
             CategoryProductsPriceEntity.OptionTag optionTag = item.optionTagList.get(0);
@@ -143,6 +145,40 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
         } else {
             holder.setGone(R.id.spend_save_tv, false);
+        }
+
+
+        LinearLayout saving_card_layout = holder.getView(R.id.saving_card_layout);
+        LinearLayout coupon_layout = holder.getView(R.id.coupon_layout);
+        if (saving_card_layout.getVisibility() == View.VISIBLE) {
+            if (((TextView) holder.getView(R.id.saving_card_tv)).getText().length() == 4) {
+                if (CollectionUtils.isNotEmpty(item.optionTagList) && item.optionTagList.get(0).tagDesc.length() == 4) {
+                    holder.setGone(R.id.spend_save_tv, true);
+                } else {
+                    holder.setGone(R.id.spend_save_tv, false);
+                }
+            } else {
+                holder.setGone(R.id.spend_save_tv, false);
+
+            }
+        } else if (coupon_layout.getVisibility() == View.VISIBLE) {
+            if (((TextView) holder.getView(R.id.saving_card_tv)).getText().length() == 4) {
+                if (CollectionUtils.isNotEmpty(item.optionTagList) && item.optionTagList.get(0).tagDesc.length() == 4) {
+                    holder.setGone(R.id.spend_save_tv, true);
+                } else {
+                    holder.setGone(R.id.spend_save_tv, false);
+                }
+            } else {
+                holder.setGone(R.id.spend_save_tv, false);
+
+            }
+        } else {
+            if (item.optionTagList.get(0).tagDesc.length() < 10) {
+                holder.setGone(R.id.spend_save_tv, true);
+            } else {
+                holder.setGone(R.id.spend_save_tv, false);
+            }
+
         }
     }
 
@@ -241,7 +277,8 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     /**
      * 商品标签及商品名称
      */
-    private void setProductName(TextView textView, String name, List<CategoryProductEntity.ScriptsDTO> scriptsDTOList) {
+    private void setProductName(TextView textView, String
+            name, List<CategoryProductEntity.ScriptsDTO> scriptsDTOList) {
         CategoryProductEntity.ScriptsDTO tag = findTag(scriptsDTOList, 3);
         if (tag == null || TextUtils.isEmpty(tag.scriptIconUrl)) {
             textView.setText(name);
@@ -251,7 +288,8 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     }
 
     @Nullable
-    private CategoryProductEntity.ScriptsDTO findTag(List<CategoryProductEntity.ScriptsDTO> scriptsDTOList, int type) {
+    private CategoryProductEntity.ScriptsDTO findTag
+            (List<CategoryProductEntity.ScriptsDTO> scriptsDTOList, int type) {
         if (CollectionUtils.isEmpty(scriptsDTOList)) {
             return null;
         }

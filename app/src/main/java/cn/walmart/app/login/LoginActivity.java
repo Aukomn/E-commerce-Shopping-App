@@ -68,7 +68,6 @@ import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.login.bean.WXAccessTokenBean;
 import cn.walmart.app.login.bean.WXLoginResultBean;
 import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.CodeCountDownTimer;
 import cn.walmart.app.utils.NetworkUtils;
 import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
@@ -89,7 +88,6 @@ public class LoginActivity extends HyperBaseActivity {
     private String shareCode;
     private String sourceType;
     private String sourceParameter;
-    private CodeCountDownTimer codeCountDownTimer;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -117,7 +115,6 @@ public class LoginActivity extends HyperBaseActivity {
     private void initListener() {
         binding.ivLoginBack.setOnClickListener(v -> finish());
         binding.btnLogin.setOnClickListener(this::login);
-        binding.tvLoginSmsCode.setOnClickListener(this::fetchSmsCode);
         binding.ivLoginWechat.setOnClickListener(this::wechatClick);
         binding.tvLoginWechat.setOnClickListener(this::wechatClick);
         binding.editPhoneNumber.addTextChangedListener(new OnSimpleTextWatcher() {
@@ -125,10 +122,16 @@ public class LoginActivity extends HyperBaseActivity {
             public void afterTextChanged(Editable s) {
                 binding.btnLogin.setEnabled(s.length() == 11 && Objects.requireNonNull(binding.editPhoneSmsCode.getText()).length() == 6);
                 if (s.length() == 11) {
-                    binding.tvLoginSmsCode.setTextColor(Color.parseColor("#0787F3"));
+                    if (smsCodeDisposable == null || smsCodeDisposable.isDisposed()) {
+                        binding.tvLoginSmsCode.setOnClickListener(LoginActivity.this::fetchSmsCode);
+                        binding.tvLoginSmsCode.setTextColor(Color.parseColor("#0787F3"));
+                    }
                     binding.tvMobileError.setVisibility(StringUtil.isMoile(s.toString()) ? View.GONE : View.VISIBLE);
                 } else {
-                    binding.tvLoginSmsCode.setTextColor(Color.parseColor("#888E91"));
+                    if (smsCodeDisposable == null || smsCodeDisposable.isDisposed()) {
+                        binding.tvLoginSmsCode.setOnClickListener(null);
+                        binding.tvLoginSmsCode.setTextColor(Color.parseColor("#888E91"));
+                    }
                     binding.tvMobileError.setVisibility(View.GONE);
                 }
                 if (s.length() > 0 && s.charAt(0) != '1') {
@@ -272,28 +275,24 @@ public class LoginActivity extends HyperBaseActivity {
                                 showToast(result.getErrorMessage());
                             } else {
                                 binding.tvLoginSmsCode.setTextColor(Color.parseColor("#111314"));
-                                codeCountDownTimer = new CodeCountDownTimer(LoginActivity.this, 60000, 1000, binding.tvLoginSmsCode);
-                                codeCountDownTimer.start();
-                                codeCountDownTimer.setOnListeertionEnd(new CodeCountDownTimer.SendCodeEndTimeLisiton() {
-                                    @Override
-                                    public void onFinishEnd() {
-                                        //Log.e("===结束==","setOnListeertionEnd");
-
-                                        binding.tvLoginSmsCode.setEnabled(true);
-                                    }
-                                });
-//                                smsCodeDisposable = createSmsCodeDisposable().subscribe(
-//                                        timeLeft -> {
-//                                            binding.tvLoginSmsCode.setText(String.format(Locale.getDefault(), "%d S", timeLeft));
-//                                        },
-//                                        t -> {
-//                                        },
-//                                        () -> {
-//                                            binding.tvLoginSmsCode.setText("重新获取");
-//                                            binding.tvLoginSmsCode.setTextColor(Color.parseColor("#0787F3"));
-//                                            binding.tvLoginSmsCode.setOnClickListener(this::fetchSmsCode);
-//                                        }
-//                                );
+                                binding.tvLoginSmsCode.setOnClickListener(null);
+                                smsCodeDisposable = createSmsCodeDisposable().subscribe(
+                                        timeLeft -> {
+                                            binding.tvLoginSmsCode.setText(String.format(Locale.getDefault(), "%d S", timeLeft));
+                                        },
+                                        t -> {
+                                        },
+                                        () -> {
+                                            binding.tvLoginSmsCode.setText("重新获取");
+                                            if (binding.editPhoneNumber.getText().toString().length() == 11) {
+                                                binding.tvLoginSmsCode.setTextColor(Color.parseColor("#0787F3"));
+                                                binding.tvLoginSmsCode.setOnClickListener(this::fetchSmsCode);
+                                            } else {
+                                                binding.tvLoginSmsCode.setOnClickListener(null);
+                                                binding.tvLoginSmsCode.setTextColor(Color.parseColor("#888E91"));
+                                            }
+                                        }
+                                );
                             }
                             hideLoading();
                         }, throwable -> {
@@ -393,17 +392,7 @@ public class LoginActivity extends HyperBaseActivity {
                             Objects.requireNonNull(binding.editPhoneNumber.getText()).toString()
                     );
                     String phoneCode = Objects.requireNonNull(binding.editPhoneSmsCode.getText()).toString();
-                    Map<String, Object> options = new HashMap<>();
-                    String positioner = ShareInfo.getInstance().getPositioner();
-                    if (positioner == null) {
-                        positioner = "";
-                    }
-                    options.put("positioner", positioner);
-                    options.put("mobile", mobile);
-                    options.put("shareCode", shareCode);
-                    options.put("captchas", phoneCode);
-                    options.put("bpId", "");
-                    options.put("deviceInfo", getDeviceInfo());
+                    Map<String, Object> options = getStringObjectMap(mobile, phoneCode);
                     return RetrofitClient.getInstance()
                             .getNewApiService()
                             .updateLogin(options)
@@ -411,6 +400,22 @@ public class LoginActivity extends HyperBaseActivity {
                             .subscribeOn(Schedulers.io())
                             .observeOn(AndroidSchedulers.mainThread());
                 });
+    }
+
+    @NonNull
+    private Map<String, Object> getStringObjectMap(String mobile, String phoneCode) {
+        Map<String, Object> options = new HashMap<>();
+        String positioner = ShareInfo.getInstance().getPositioner();
+        if (positioner == null) {
+            positioner = "";
+        }
+        options.put("positioner", positioner);
+        options.put("mobile", mobile);
+        options.put("shareCode", shareCode);
+        options.put("captchas", phoneCode);
+        options.put("bpId", "");
+        options.put("deviceInfo", getDeviceInfo());
+        return options;
     }
 
     public Observable<LoginResult> getSmsCode(int scene) {
@@ -609,5 +614,6 @@ public class LoginActivity extends HyperBaseActivity {
         textView.setMovementMethod(LinkMovementMethod.getInstance());
         textView.setHighlightColor(Color.TRANSPARENT);
     }
+
 
 }
