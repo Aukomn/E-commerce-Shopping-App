@@ -35,8 +35,11 @@ import com.youth.banner.Banner;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
@@ -421,44 +424,66 @@ public class ModuleProduct {
         viewModel.goodsDelivery.observe(fragment, it -> {
 
             if (it != null && it.getDeliveryday() != null) {
-                String cutOffTime = it.getCutOffTime();
-
-                String day = "";
-                if (isAfter(cutOffTime, "yyyy-MM-dd HH:mm:ss")) {
-                    day = "明天";
-                }
                 try {
-                    SimpleDateFormat outputFormat = new SimpleDateFormat("HH:mm");
-                    // 解析日期时间字符串为Date对象
-                    Date date = SobotWheelTime.dateFormat.parse(cutOffTime);
-                    // 格式化Date对象为仅包含时间部分的字符串
-                    cutOffTime = day + outputFormat.format(date);
+                    String cutOffTime = it.getCutOffTime();
 
+                    String dateFormat = "yyyy-MM-dd";
+                    String timeFormat = "HH:mm";
+
+                    String givenDateTimeStr = changeCutOffTime(cutOffTime, dateFormat);
+                    String timeString = changeCutOffTime(cutOffTime, timeFormat);
+
+                    if (getDay(givenDateTimeStr, dateFormat) < 0) {
+                        if (isAfterTime(timeString, timeFormat)) {
+                            cutOffTime = "明天" + timeString;
+                        } else {
+                            cutOffTime = timeString;
+                        }
+                    } else {
+                        String dayString = getDayString(givenDateTimeStr, dateFormat);
+                        cutOffTime = dayString + timeString;
+                    }
+
+
+//                String day = "";
+//                if (isAfter(cutOffTime, "yyyy-MM-dd HH:mm:ss")) {
+//                    day = "明天";
+//                }
+//                try {
+//                    SimpleDateFormat outputFormat = new SimpleDateFormat("HH:mm");
+//                    // 解析日期时间字符串为Date对象
+//                    Date date = SobotWheelTime.dateFormat.parse(cutOffTime);
+//                    // 格式化Date对象为仅包含时间部分的字符串
+//                    cutOffTime = day + outputFormat.format(date);
+//
+//                } catch (ParseException e) {
+//
+//                }
+
+
+                    if (it.getDeliveryday() == 0) {
+                        binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快%s前送达(大家电除外)，具体以您在结算页选择的配送时间而定",
+                                cutOffTime, it.getDeliveryEndTime()));
+                    } else if (it.getDeliveryday() == 1) {
+                        binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快明天%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
+                                cutOffTime, it.getDeliveryEndTime()
+                        ));
+                    } else if (it.getDeliveryday() == 2) {
+                        binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快后天%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
+                                cutOffTime, it.getDeliveryEndTime()
+                        ));
+                    } else {
+                        binding.tvGoodsTimeTips.setText(
+                                String.format(Locale.getDefault(),
+                                        "%s前下单，预计最快%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
+                                        DateUtil.formatDate(new Date(System.currentTimeMillis() + it.getDeliveryday() * 1000 * 60 * 60 * 24),
+                                                DateUtil.DateFormatMd),
+                                        cutOffTime, it.getDeliveryEndTime()
+                                )
+                        );
+                    }
                 } catch (ParseException e) {
 
-                }
-
-
-                if (it.getDeliveryday() == 0) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快%s前送达(大家电除外)，具体以您在结算页选择的配送时间而定",
-                            cutOffTime, it.getDeliveryEndTime()));
-                } else if (it.getDeliveryday() == 1) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快明天%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
-                            cutOffTime, it.getDeliveryEndTime()
-                    ));
-                } else if (it.getDeliveryday() == 2) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快后天%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
-                            cutOffTime, it.getDeliveryEndTime()
-                    ));
-                } else {
-                    binding.tvGoodsTimeTips.setText(
-                            String.format(Locale.getDefault(),
-                                    "%s前下单，预计最快%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
-                                    DateUtil.formatDate(new Date(System.currentTimeMillis() + it.getDeliveryday() * 1000 * 60 * 60 * 24),
-                                            DateUtil.DateFormatMd),
-                                    cutOffTime, it.getDeliveryEndTime()
-                            )
-                    );
                 }
             } else {
                 binding.tvGoodsTimeTips.setText("");
@@ -483,6 +508,48 @@ public class ModuleProduct {
         LocalDateTime targetTime = LocalDateTime.parse(cutOffTime, formatter);
         LocalDateTime currentTime = LocalDateTime.now();
         return currentTime.isAfter(targetTime);
+    }
+
+    private boolean isAfterTime(String cutOffTime, String format) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(format);
+        LocalTime targetTime = LocalTime.parse(cutOffTime, formatter);
+        LocalTime currentTime = LocalTime.now();
+        return currentTime.isAfter(targetTime);
+    }
+
+    private String changeCutOffTime(String cutOffTime, String format) throws ParseException {
+//        SimpleDateFormat outputFormat = new SimpleDateFormat("HH:mm");
+        SimpleDateFormat outputFormat = new SimpleDateFormat(format);
+
+        // 解析日期时间字符串为Date对象
+        Date date = SobotWheelTime.dateFormat.parse(cutOffTime);
+        // 格式化Date对象为仅包含时间部分的字符串
+        return outputFormat.format(date);
+    }
+
+
+    private int getDay(String givenDateTimeStr, String format) throws ParseException {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(format);
+        LocalDate givenDateTime = LocalDate.parse(givenDateTimeStr, formatter);
+        LocalDate currentDateTime = LocalDate.now();
+        return (int) ChronoUnit.DAYS.between(currentDateTime, givenDateTime);
+
+    }
+
+
+    private String getDayString(String givenDateTimeStr, String format) throws ParseException {
+
+        int day = getDay(givenDateTimeStr, format);
+        switch (day) {
+            case 0:
+                return "";
+            case 1:
+                return "明天";
+            case 2:
+                return "后天";
+            default:
+                return givenDateTimeStr;
+        }
     }
 
 
