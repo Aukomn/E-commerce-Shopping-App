@@ -17,7 +17,7 @@
         <cn.walmart.app.widget.RatioImageView
             android:id="@+id/iv_picture"
             android:layout_width="@dimen/dp_80"
-            android:layout_height="85dp"
+            android:layout_height="80dp"
             android:scaleType="fitCenter"
             app:riv_ratio="0"
             tools:src="@drawable/image_placeholder" />

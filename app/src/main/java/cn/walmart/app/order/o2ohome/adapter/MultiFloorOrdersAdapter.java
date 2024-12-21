@@ -18,6 +18,7 @@ import android.widget.TextView;
 import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
@@ -167,11 +168,12 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                 tv.setText("");
                 if(isSureClick){
                     isSureClick=false;
-                    ToastUtil.alertCenter(mContext,"已取消设置，下单后请保持手机畅通");
+                    ToastUtil.alertCenter(mContext,"已关闭设置，下单后请保持手机畅通");
                 }
             }
         }
         SeaEditText etRemark = helper.getView(R.id.et_remark);
+        etRemark.setHintTextColor(ContextCompat.getColor(mContext, R.color.color_888E91));
         String note = item.getNote();
         Log.d("mike_","item.getOrderId11:"+item.getOrderId() +" note:"+note);
         if(!StringUtil.isEmpty(note)){

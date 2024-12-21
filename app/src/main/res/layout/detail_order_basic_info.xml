@@ -30,7 +30,7 @@
                 android:gravity="center_vertical"
                 android:text="交易流水"
                 android:textColor="@color/color_5c6163"
-                android:textSize="@dimen/sp_14" />
+                android:textSize="@dimen/dp_14" />
 
             <TextView
                 android:id="@+id/tv_running_tab"
@@ -58,7 +58,7 @@
                 android:gravity="center_vertical"
                 android:text="订单编号"
                 android:textColor="@color/color_5c6163"
-                android:textSize="@dimen/sp_14" />
+                android:textSize="@dimen/dp_14" />
 
             <TextView
                 android:id="@+id/tv_order_code"
@@ -69,7 +69,7 @@
                 android:gravity="right"
                 android:text=""
                 android:textColor="@color/color_111314"
-                android:textSize="@dimen/sp_15" />
+                android:textSize="@dimen/dp_14" />
 
             <TextView
                 android:id="@+id/tv_order_code_copy"
@@ -77,7 +77,7 @@
                 android:layout_height="wrap_content"
                 android:text="复制"
                 android:layout_marginRight="@dimen/dp_6"
-                android:textSize="@dimen/sp_14"
+                android:textSize="@dimen/dp_14"
                 android:textColor="@color/color_111314"
                 android:visibility="visible"/>
 
@@ -96,7 +96,7 @@
                 android:gravity="center_vertical"
                 android:text="主订单号"
                 android:textColor="@color/color_5c6163"
-                android:textSize="@dimen/sp_14"  />
+                android:textSize="@dimen/dp_14"  />
 
             <TextView
                 android:id="@+id/tv_orderZDDH"
@@ -107,7 +107,7 @@
                 android:gravity="right"
                 tools:text=""
                 android:textColor="@color/color_111314"
-                android:textSize="@dimen/sp_15" />
+                android:textSize="@dimen/dp_14" />
 
         </LinearLayout>
         <LinearLayout
@@ -123,7 +123,7 @@
                 android:gravity="center_vertical"
                 android:text="下单时间"
                 android:textColor="@color/color_5c6163"
-                android:textSize="@dimen/sp_14"  />
+                android:textSize="@dimen/dp_14"  />
 
             <TextView
                 android:id="@+id/tv_order_time"
@@ -134,7 +134,7 @@
                 android:gravity="right"
                 android:text=""
                 android:textColor="@color/color_111314"
-                android:textSize="@dimen/sp_15"  />
+                android:textSize="@dimen/dp_14"  />
 
         </LinearLayout>
         <LinearLayout
@@ -150,7 +150,7 @@
                 android:gravity="center_vertical"
                 android:text="支付时间"
                 android:textColor="@color/color_5c6163"
-                android:textSize="@dimen/sp_14"  />
+                android:textSize="@dimen/dp_14"  />
 
             <TextView
                 android:id="@+id/tv_pay_time"
@@ -161,7 +161,7 @@
                 android:gravity="right"
                 tools:text=""
                 android:textColor="@color/color_111314"
-                android:textSize="@dimen/sp_15" />
+                android:textSize="@dimen/dp_14" />
 
         </LinearLayout>
         <LinearLayout
@@ -177,7 +177,7 @@
                 android:gravity="center_vertical"
                 android:text="取消时间"
                 android:textColor="@color/color_5c6163"
-                android:textSize="@dimen/sp_14"  />
+                android:textSize="@dimen/dp_14"  />
 
             <TextView
                 android:id="@+id/tv_Cancle_time"
@@ -188,7 +188,7 @@
                 android:gravity="right"
                 tools:text=""
                 android:textColor="@color/color_111314"
-                android:textSize="@dimen/sp_15" />
+                android:textSize="@dimen/dp_14" />
 
         </LinearLayout>
 
@@ -205,7 +205,7 @@
                 android:gravity="center_vertical"
                 android:text="支付方式"
                 android:textColor="@color/color_5c6163"
-                android:textSize="@dimen/sp_14"  />
+                android:textSize="@dimen/dp_14"  />
 
             <TextView
                 android:id="@+id/tv_pay_type"
@@ -216,7 +216,7 @@
                 android:gravity="right"
                 tools:text="支付宝"
                 android:textColor="@color/color_111314"
-                android:textSize="@dimen/sp_15" />
+                android:textSize="@dimen/dp_14" />
 
         </LinearLayout>
         <LinearLayout
@@ -232,7 +232,7 @@
                 android:gravity="center_vertical"
                 android:text="交易单号"
                 android:textColor="@color/color_5c6163"
-                android:textSize="@dimen/sp_14"  />
+                android:textSize="@dimen/dp_14"  />
 
             <TextView
                 android:id="@+id/tv_OderJYDH"
@@ -243,7 +243,7 @@
                 android:gravity="right"
                 tools:text=""
                 android:textColor="@color/color_111314"
-                android:textSize="@dimen/sp_15" />
+                android:textSize="@dimen/dp_14" />
 
         </LinearLayout>
         <LinearLayout
@@ -259,7 +259,7 @@
                 android:gravity="center_vertical"
                 android:text="收货时间"
                 android:textColor="@color/color_5c6163"
-                android:textSize="@dimen/sp_14"  />
+                android:textSize="@dimen/dp_14"  />
 
             <TextView
                 android:id="@+id/tv_QRSHTime"
@@ -270,7 +270,7 @@
                 android:gravity="right"
                 tools:text=""
                 android:textColor="@color/color_111314"
-                android:textSize="@dimen/sp_15" />
+                android:textSize="@dimen/dp_14" />
 
         </LinearLayout>
 
@@ -320,7 +320,7 @@
                 android:gravity="center_vertical"
                 android:text="可获积分"
                 android:textColor="@color/color_5c6163"
-                android:textSize="@dimen/sp_14"  />
+                android:textSize="@dimen/dp_14"  />
 
             <TextView
                 android:id="@+id/tv_integral"
@@ -331,7 +331,7 @@
                 android:gravity="right"
                 android:text=""
                 android:textColor="@color/color_111314"
-                android:textSize="@dimen/sp_15"  />
+                android:textSize="@dimen/dp_14"  />
 
         </LinearLayout>
 
@@ -348,7 +348,7 @@
                 android:gravity="center_vertical"
                 android:text="发票"
                 android:textColor="@color/color_5c6163"
-                android:textSize="@dimen/sp_14"  />
+                android:textSize="@dimen/dp_14"  />
 
             <TextView
                 android:id="@+id/tv_invoice"
@@ -359,7 +359,7 @@
                 android:gravity="right"
                 android:text=""
                 android:textColor="@color/color_111314"
-                android:textSize="@dimen/sp_15" />
+                android:textSize="@dimen/dp_14" />
 
         </LinearLayout>
         <LinearLayout
@@ -419,7 +419,7 @@
                 android:gravity="right"
                 android:text=""
                 android:textColor="@color/color_111314"
-                android:textSize="@dimen/sp_15"  />
+                android:textSize="@dimen/dp_14"  />
 
         </LinearLayout>
 

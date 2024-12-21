@@ -940,6 +940,13 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
             layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
             recommendGoodsRV.setLayoutManager(layoutManager);
+            recommendGoodsRV.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                @Override
+                public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
+                    super.onScrollStateChanged(recyclerView, newState);
+                    layoutManager.invalidateSpanAssignments();
+                }
+            });
             if (recommendGoodsRV.getItemDecorationCount() == 0) {
                 recommendGoodsRV.addItemDecoration(
                         new StaggeredDividerItemDecoration(8, 0x00000000)
@@ -987,7 +994,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 }
 
                 bean.setMoreStyle(false);
-                bean.setShowNewCustomer("1400".equals(data.getHermesType()));
+                //bean.setShowNewCustomer("1400".equals(data.getHermesType()));
                 bean.setGoodsUnit(data.getUnit());
                 ArrayList<String> nameTags = new ArrayList<>();
                 ArrayList<String> priceTags = new ArrayList<>();
@@ -1098,6 +1105,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         if (recommendGoodsRV == null) {
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
             layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
+            //layoutManager.setGapStrategy(StaggeredGridLayoutManager.GAP_HANDLING_NONE);
             recommendGoodsRV.setLayoutManager(layoutManager);
             if (recommendGoodsRV.getItemDecorationCount() == 0) {
                 recommendGoodsRV.addItemDecoration(

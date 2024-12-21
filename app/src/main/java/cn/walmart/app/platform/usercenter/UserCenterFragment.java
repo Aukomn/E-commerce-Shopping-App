@@ -210,6 +210,7 @@ public class UserCenterFragment extends BaseFragment {
     private BaseFragment mFragment;
     private List<GoodModuleDataBean.ListObj> mCatList = new ArrayList<>(); //  商品列表
     private int mPageNum = 1;
+    private String sequenceId = "";
     private HashMap<String, Boolean> flagCartFlagMap = new LinkedHashMap<>();
     private int round = 0;//轮询次数
 
@@ -682,14 +683,15 @@ public class UserCenterFragment extends BaseFragment {
             return;
         }
         RetrofitClient.getInstance().getNewApiService()
-                .reviewSearch(mPageNum, 10, latLng.longitude, latLng.latitude, areaCode, 0, 1, 10, positioner)
+                .reviewSearch(mPageNum, 10, sequenceId, latLng.longitude, latLng.latitude, areaCode, 0, 1, 10, positioner)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     hideLoading();
-                    if (result == null || result.getProductList() == null || result.getProductList().isEmpty()) {
+                    sequenceId = StringUtil.isEmpty(result.getSequenceId()) ? "" : result.getSequenceId();
+                    if (result.getProductList() == null || result.getProductList().isEmpty()) {
                         ll_cart_no_more.setVisibility(View.VISIBLE);
                         smartRefreshLayout.finishLoadMore();
                         if (mPageNum == 1) {
@@ -1438,7 +1440,7 @@ public class UserCenterFragment extends BaseFragment {
                 }
 
                 bean.setMoreStyle(false);
-                bean.setShowNewCustomer("1400".equals(data.getHermesType()));
+                //bean.setShowNewCustomer("1400".equals(data.getHermesType()));
                 bean.setGoodsUnit(data.getUnit());
                 ArrayList<String> nameTags = new ArrayList<>();
                 ArrayList<String> priceTags = new ArrayList<>();

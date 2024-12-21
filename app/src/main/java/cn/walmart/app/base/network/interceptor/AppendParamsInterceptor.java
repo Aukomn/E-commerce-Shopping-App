@@ -81,10 +81,10 @@ public class AppendParamsInterceptor implements Interceptor {
                 assert originalBody != null;
                 originalBody.writeTo(buffer);
                 String jsonString = buffer.readUtf8();
-                Log.d("===jsonString==","=="+jsonString);
+//                Log.d("===jsonString==","=="+jsonString);
                 if(!TextUtils.isEmpty(jsonString)){
-                    Log.d("===jsonString==","=222="+originalBody.contentType());
-                    if(!originalBody.contentType().toString().contains("form-data")){
+//                    Log.d("===jsonString==","=222="+originalBody.contentType().subtype());
+                    if(!originalBody.contentType().subtype().contains("form-data")){
                         Gson gson = new Gson();
                         // 解析JSON字符串为JsonObject
                         JsonObject jsonObject = JsonParser.parseString(jsonString).getAsJsonObject();

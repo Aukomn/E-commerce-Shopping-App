@@ -84,118 +84,132 @@
                         android:id="@+id/rl_mapTop"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
-                        <View
-                            android:id="@+id/view_top"
+                        <RelativeLayout
+                            android:id="@+id/rl_top"
                             android:layout_width="match_parent"
-                            android:layout_height="60dp"/>
-                        <com.amap.api.maps2d.MapView
-                            android:id="@+id/map_Newview"
-                            android:layout_width="match_parent"
-                            android:visibility="gone"
-                            android:layout_height="426dp" />
+                            android:layout_height="wrap_content">
 
-                    </RelativeLayout>
+                            <View
+                                android:id="@+id/view_top"
+                                android:layout_width="match_parent"
+                                android:layout_height="60dp"/>
+                            <View
+                                android:id="@+id/view_topMap"
+                                android:layout_width="match_parent"
+                                android:visibility="gone"
+                                android:layout_height="358dp"/>
+                            <com.amap.api.maps2d.MapView
+                                android:id="@+id/map_Newview"
+                                android:layout_width="match_parent"
+                                android:visibility="gone"
+                                android:layout_height="368dp" />
+                        </RelativeLayout>
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:showDividers="middle|end">
+
                         <LinearLayout
-                            android:id="@+id/ll_ordertiltlems"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:paddingTop="12dp"
-                            android:paddingBottom="12dp"
-                            android:gravity="center_vertical"
-                            android:paddingLeft="40dp"
-                            android:orientation="horizontal">
-                            <cn.walmart.app.widget.timber.TimerWidget
-                                android:id="@+id/tw_activeNew_timer"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:paddingTop="@dimen/dp_2"
-                                android:paddingBottom="@dimen/dp_2"
-                                app:dayBgColor="@color/color_transparent"
-                                app:dayUnit="天"
-                                app:isHideTimeBackground="true"
-                                android:visibility="gone"
-                                app:isShowDay="false"
-                                app:isShowHour="true"
-                                app:isShowMillisecond="false"
-                                app:isShowMinute="true"
-                                app:isShowSecond="true"
-                                app:isShowTimeBgDivisionLine="false"
-                                app:isShowUnit="true"
-                                app:suffixGravity="center"
-                                app:suffixHour=":"
-                                app:suffixMinute=":"
-                                app:suffixSecond=""
-                                app:suffixTextColor="#ED220B"
-                                app:suffixTextSize="16sp"
-                                app:timeBgBorderRadius="4dp"
-                                app:timeBgColor="#ffffff"
-                                app:timeBgDivisionLineColor="#ED220B"
-                                app:timeBgDivisionLineSize="1dp"
-                                app:timeBgRadius="4dp"
-                                app:timeBgSize="20dp"
-                                android:layout_marginRight="5dp"
-                                app:timeTextColor="#ED220B"
-                                app:timeTextSize="14dp" />
-                            <TextView
-                                android:id="@+id/tv_tips"
+                            android:orientation="vertical"
+                            android:layout_below="@+id/rl_top"
+                            android:showDividers="middle|end">
+                            <LinearLayout
+                                android:id="@+id/ll_ordertiltlems"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                tools:text="支付超时已取消，欢迎再次光临"
-                                android:textColor="@color/color_111314"
-                                android:textSize="@dimen/sp_14" />
+                                android:paddingTop="14dp"
+                                android:paddingBottom="10dp"
+                                android:gravity="center_vertical"
+                                android:paddingLeft="40dp"
+                                android:orientation="horizontal">
+                                <cn.walmart.app.widget.timber.TimerWidget
+                                    android:id="@+id/tw_activeNew_timer"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingTop="4dp"
+                                    android:paddingBottom="@dimen/dp_2"
+                                    app:dayBgColor="@color/color_transparent"
+                                    app:dayUnit="天"
+                                    app:isHideTimeBackground="true"
+                                    android:visibility="gone"
+                                    app:isShowDay="false"
+                                    app:isShowHour="true"
+                                    app:isShowMillisecond="false"
+                                    app:isShowMinute="true"
+                                    app:isShowSecond="true"
+                                    app:isShowTimeBgDivisionLine="false"
+                                    app:isShowUnit="true"
+                                    app:suffixGravity="center"
+                                    app:suffixHour=":"
+                                    app:suffixMinute=":"
+                                    app:suffixSecond=""
+                                    app:suffixTextColor="#ED220B"
+                                    app:suffixTextSize="16sp"
+                                    app:timeBgBorderRadius="4dp"
+                                    app:timeBgColor="#ffffff"
+                                    app:timeBgDivisionLineColor="#ED220B"
+                                    app:timeBgDivisionLineSize="1dp"
+                                    app:timeBgRadius="4dp"
+                                    app:timeBgSize="20dp"
+                                    android:layout_marginRight="5dp"
+                                    app:timeTextColor="#ED220B"
+                                    app:timeTextSize="14dp" />
+                                <TextView
+                                    android:id="@+id/tv_tips"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    tools:text="支付超时已取消，欢迎再次光临"
+                                    android:textColor="@color/color_111314"
+                                    android:textSize="@dimen/dp_14" />
+
+                            </LinearLayout>
+
+                            <include
+                                android:id="@+id/view_delivery"
+                                layout="@layout/view_delivery_order_details" />
+
+                            <include
+                                android:id="@+id/view_address"
+                                layout="@layout/view_order_details_address" />
+
+
+                            <include
+                                layout="@layout/detail_order_picked_up"
+                                android:visibility="gone" />
+
+                            <include
+                                layout="@layout/detail_order_express_delivery_tab"
+                                android:visibility="gone" />
+
+                            <include
+                                layout="@layout/detail_order_express_delivery"
+                                android:visibility="gone" />
+
+                            <include
+                                layout="@layout/detail_order_express"
+                                android:visibility="gone" />
+
+                            <include
+                                android:id="@+id/platform_order_detail_goods_list_new"
+                                layout="@layout/platform_order_detail_goods_list_new"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content" />
+
+                            <!--<不断扩展里面要的数据，可以通用，参考platform_order_detail.xml>-->
+
+                            <include
+                                layout="@layout/include_order_jjbao"
+                                android:visibility="gone" />
+
+                            <include
+                                android:id="@+id/view_order_info"
+                                layout="@layout/detail_order_basic_info" />
+
+
 
                         </LinearLayout>
 
-                        <include
-                            android:id="@+id/view_delivery"
-                            layout="@layout/view_delivery_order_details" />
+                    </RelativeLayout>
 
-                        <include
-                            android:id="@+id/view_address"
-                            layout="@layout/view_order_details_address" />
-
-
-                        <include
-                            layout="@layout/detail_order_picked_up"
-                            android:visibility="gone" />
-
-                        <include
-                            layout="@layout/detail_order_express_delivery_tab"
-                            android:visibility="gone" />
-
-                        <include
-                            layout="@layout/detail_order_express_delivery"
-                            android:visibility="gone" />
-
-                        <include
-                            layout="@layout/detail_order_express"
-                            android:visibility="gone" />
-
-                        <include
-                            android:id="@+id/platform_order_detail_goods_list_new"
-                            layout="@layout/platform_order_detail_goods_list_new"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content" />
-
-                        <!--<不断扩展里面要的数据，可以通用，参考platform_order_detail.xml>-->
-
-                        <include
-                            layout="@layout/include_order_jjbao"
-                            android:visibility="gone" />
-
-                        <include
-                            android:id="@+id/view_order_info"
-                            layout="@layout/detail_order_basic_info" />
-
-
-
-                    </LinearLayout>
 
                     <View
                         android:layout_width="match_parent"
@@ -348,13 +362,13 @@
                 android:layout_toRightOf="@id/iv_goback"
                 android:text=""
                 android:textColor="@color/color_111314"
-                android:textSize="24sp" />
+                android:textSize="24dp" />
             <ImageView
                 android:id="@+id/iv_kefuBtn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
-                android:padding="@dimen/dp_10"
+                android:padding="@dimen/dp_12"
                 android:layout_alignParentRight="true"
                 android:src="@mipmap/icon_kefu"/>
         </RelativeLayout>

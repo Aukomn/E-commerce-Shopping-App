@@ -2785,6 +2785,7 @@ public interface ApiService2 {
     Observable<ResultCode<UserCenterTuiJianBean>> reviewSearch(
             @Query("pageNum") int pageNum,
             @Query("pageSize") int pageSize,
+            @Query("sequenceId") String sequenceId,
             @Query("longitude") double longitude,
             @Query("latitude") double latitude,
             @Query("areaCode") String areaCode,

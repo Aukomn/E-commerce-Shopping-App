@@ -282,7 +282,7 @@ public class CouponListFragment extends BaseFragment {
 
         boolean areEqual = bestCouponList.equals(currentCouponList);
         if(areEqual){
-            tv_use_best.setText(bestCouponList.size() > 1 ? "已使用最佳优惠组合" : "已使用最佳优惠");
+            tv_use_best.setText(bestCouponList.size() > 1 ? getString(R.string.already_best_coupon_group) : getString(R.string.already_best_coupon));
             tv_use_best.setTextColor(Color.parseColor("#FFC9C3"));
             tv_use_best.setBackgroundResource(R.drawable.bg_ffc9c3_round);
         } else {
