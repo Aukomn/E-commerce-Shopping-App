@@ -53,7 +53,7 @@ public class StaggeredDividerItemDecoration extends RecyclerView.ItemDecoration 
     public void onDraw(@NonNull Canvas c, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
         super.onDraw(c, parent, state);
 
-        /*RecyclerView.LayoutManager layoutManager = parent.getLayoutManager();
+        RecyclerView.LayoutManager layoutManager = parent.getLayoutManager();
         if (!(layoutManager instanceof StaggeredGridLayoutManager)) {
             return;
         }
@@ -102,7 +102,7 @@ public class StaggeredDividerItemDecoration extends RecyclerView.ItemDecoration 
                     child.getBottom() + (isLastRow(position, state.getItemCount(), spanCount, staggeredLayoutManager) ? 0 : dividerHeight / 2f),
                     dividerPaint
             );
-        }*/
+        }
     }
 
     private boolean isFirstRow(int position, int spanCount) {
