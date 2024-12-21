@@ -204,6 +204,8 @@ public class UserCenterFragment extends BaseFragment {
     @BindView(R.id.ly_user_center_goods_shopping_pull_refresh)
     SmartRefreshLayout smartRefreshLayout;
 
+    //修改个人信息接口
+
     private UserMoneyCardListAdapter couponListAdapter;
     private BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> mGoodsAdapter;
     private String TAG = "UserCenterFragment";
@@ -345,7 +347,7 @@ public class UserCenterFragment extends BaseFragment {
                 String phoneNumber = mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
                 mLoginWithRegisterTV.setText(phoneNumber);
 
-                Glide.with(getActivity()).load(userInfoBean.getHeadPicUrl()).error(R.mipmap.picture1).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
+                Glide.with(getActivity()).load(userInfoBean.getHeadPicUrl()).placeholder(R.mipmap.picture1).error(R.mipmap.picture1).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
             } catch (NullPointerException e) {
                 e.printStackTrace();
             }
