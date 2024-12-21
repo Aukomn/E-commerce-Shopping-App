@@ -40,6 +40,8 @@ public class OrderListEntity implements Serializable {
     public Object delayReceiveDays;
     public Object soVerificationCodeList;
     public String countDownEndTimeStr;
+    public int newPriceFlag;
+
     public boolean isSelectMore;
 
     public boolean isSelectMore() {
@@ -48,6 +50,14 @@ public class OrderListEntity implements Serializable {
 
     public void setSelectMore(boolean selectMore) {
         isSelectMore = selectMore;
+    }
+
+    public int getNewPriceFlag() {
+        return newPriceFlag;
+    }
+
+    public void setNewPriceFlag(int newPriceFlag) {
+        this.newPriceFlag = newPriceFlag;
     }
 
     public int getItemsTotalCount() {

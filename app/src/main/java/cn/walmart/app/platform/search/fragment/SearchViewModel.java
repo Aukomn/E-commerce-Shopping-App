@@ -1,6 +1,7 @@
 package cn.walmart.app.platform.search.fragment;
 
 import android.annotation.SuppressLint;
+import android.text.TextUtils;
 import android.util.ArrayMap;
 
 import androidx.lifecycle.MutableLiveData;
@@ -243,9 +244,29 @@ public class SearchViewModel extends BaseViewModel {
     }
 
     public void getFilter(BaseFragment context) {
+        getFilter(context, "");
+    }
+
+    private String searchPositionerByStoreId(String storeId) {
+        for (String positioner : ShareInfo.getInstance().getPositioner().split(",")) {
+            if (positioner.contains(storeId)) {
+                return positioner;
+            }
+        }
+        return ShareInfo.getInstance().getPositioner();
+    }
+
+    public void getFilter(BaseFragment context, String storeId) {
+        String positioner;
+        if (!TextUtils.isEmpty(storeId)) {
+            positioner = searchPositionerByStoreId(storeId);
+        } else {
+            positioner = ShareInfo.getInstance().getPositioner();
+        }
+
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getFilterList(ShareInfo.getInstance().getPositioner())
+                .getFilterList(positioner)
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())

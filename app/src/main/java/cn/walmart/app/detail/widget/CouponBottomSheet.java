@@ -7,7 +7,6 @@ import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.Spannable;
 import android.text.SpannableString;
-import android.text.TextUtils;
 import android.text.style.ImageSpan;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -28,8 +27,6 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
-import java.util.Calendar;
-import java.util.Locale;
 import java.util.Objects;
 
 import cn.walmart.app.R;
@@ -199,7 +196,6 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                             itemBinding.tvCouponButton.setText("立即领取");
                             baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
                         }
-//                        if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 2) { //未到时间的优惠券 显示适用商品跳转到凑单页
                         if (DateUtil.isEffective(couponTag.getStartTime())) {
                             itemBinding.tvCouponInvalid.setVisibility(View.VISIBLE);
                             itemBinding.ivDownSemiCircle.setVisibility(View.GONE);
@@ -215,7 +211,6 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                             itemBinding.tvCouponButton.setText("去使用");
                             baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
                         }
-//                        }
 
                         baseViewHolder.addOnClickListener(itemBinding.tvCouponRule.getId());
                     }
@@ -239,18 +234,16 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                         if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 1) {
                             viewModel.getCouponById(String.valueOf(couponTag.getId()), i);
                         }
-//                        if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 2) {  //未到时间的优惠券 显示适用商品跳转到凑单页
-                            if (getParentFragment() != null) {
-                                dismiss();
-                                ((SupportFragment) getParentFragment())
-                                        .start(ImproveOrderFragment.newInstancePromotion(
-                                                        String.valueOf(couponTag.getId()),
-                                                        String.valueOf(couponTag.getType())
-                                                )
-                                        );
-                            }
+                        if (getParentFragment() != null) {
+                            dismiss();
+                            ((SupportFragment) getParentFragment())
+                                    .start(ImproveOrderFragment.newInstancePromotion(
+                                                    String.valueOf(couponTag.getId()),
+                                                    String.valueOf(couponTag.getType())
+                                            )
+                                    );
+                        }
 
-//                        }
                     }
                 });
             }
