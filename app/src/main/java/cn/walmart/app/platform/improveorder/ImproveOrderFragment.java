@@ -385,7 +385,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             case "8":
                 int value = Integer.parseInt(promotionType);
                 if (value >= 3500 && value <= 4600) {//优惠券
-                    tagDialogTitle = "优惠券说明";
+                    tagDialogTitle = "凑单优惠说明";
                     tagDialogBold = data.tag;
                     tagDialogContent = "实际是否满足券使用条件，以结算页结果为准。";
                 } else {
