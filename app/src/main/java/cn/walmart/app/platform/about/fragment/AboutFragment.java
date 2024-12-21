@@ -23,6 +23,7 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.launcher.AptitudeActivity;
 import cn.walmart.app.launcher.ProtocolDetailActivity;
 import cn.walmart.app.launcher.bean.EntryTerm;
 import io.reactivex.Observable;
@@ -116,7 +117,7 @@ public class AboutFragment extends BaseFragment {
                                 showToast("获取协议内容失败");
                                 return;
                             }
-                            Intent intent = new Intent(getActivity(), ProtocolDetailActivity.class);
+                            Intent intent = new Intent(getActivity(), AptitudeActivity.class);
                             intent.putExtra("detail", result.get(0));
                             startActivity(intent);
                         }, throwable -> {
