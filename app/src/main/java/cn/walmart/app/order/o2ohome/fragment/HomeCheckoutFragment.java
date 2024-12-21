@@ -808,6 +808,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         }
                     };
                 }
+                outStockPopup.setSelectLeakGoodsInfo(selectLeakGoodsString);
                 outStockPopup.showPopupWindow();
                 break;
             case R.id.rl_pay_tip:
@@ -1237,6 +1238,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 if(outStockList != null && outStockList.size() > 0){
                     if(StringUtil.isEmpty(selectLeakGoodsString)){
                         tv_out_stock_tips.setText(outStockList.get(0).getLeakGoodInfo());
+                        selectLeakGoodsString=outStockList.get(0).getLeakGoodInfo();
                     }
                 }
             }

@@ -422,17 +422,17 @@ public class ModuleProduct {
 
             if (it != null && it.getDeliveryday() != null) {
                 String cutOffTime=it.getCutOffTime();
-                SimpleDateFormat outputFormat = new SimpleDateFormat("HH:mm");
+
+                String day="";
+                if (isAfter(cutOffTime,"yyyy-MM-dd HH:mm:ss")){
+                    day="明天";
+                }
                 try {
+                    SimpleDateFormat outputFormat = new SimpleDateFormat("HH:mm");
                     // 解析日期时间字符串为Date对象
                     Date date = SobotWheelTime.dateFormat.parse(cutOffTime);
                     // 格式化Date对象为仅包含时间部分的字符串
-                    cutOffTime = outputFormat.format(date);
-
-
-                    if (!isBeforeOneDay(cutOffTime)){
-                        cutOffTime="明天"+cutOffTime;
-                    }
+                    cutOffTime = day+outputFormat.format(date);
 
                 } catch (ParseException e) {
 
@@ -477,29 +477,13 @@ public class ModuleProduct {
         fragment.start(GoodsImageFragment.newInstance(new ArrayList<>(list.stream().map(it -> it.pictureUrl).limit(8).collect(Collectors.toList())), index));
     }
 
-    public  boolean isBeforeOneDay(String timeStr) {
 
-// 获取当前时间
-        LocalTime currentTime = LocalTime.now();
-
-        // 获取当前小时
-        int hour = currentTime.getHour();
-
-        // 获取当前分钟
-        int minute = currentTime.getMinute();
-
-        if (hour<Integer.parseInt(timeStr.split(":")[0])){
-            return true;
-        }else if (hour==Integer.parseInt(timeStr.split(":")[0])){
-            if (minute<Integer.parseInt(timeStr.split(":")[1])){
-                return true;
-            }else {
-                return false;
-            }
-        }else {
-            return false;
-        }
-
+    private  boolean isAfter(String cutOffTime, String format) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(format);
+        LocalDateTime targetTime = LocalDateTime.parse(cutOffTime, formatter);
+        LocalDateTime currentTime = LocalDateTime.now();
+        return currentTime.isAfter(targetTime);
     }
+
 
 }
