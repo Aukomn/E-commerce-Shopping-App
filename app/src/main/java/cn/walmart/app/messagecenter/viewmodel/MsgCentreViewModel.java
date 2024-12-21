@@ -1,6 +1,7 @@
 package cn.walmart.app.messagecenter.viewmodel;
 
 import android.annotation.SuppressLint;
+import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
@@ -98,6 +99,7 @@ public class MsgCentreViewModel extends BaseViewModel {
     }
 
     public void clearUnread(BaseFragment context) {
+        showLoading(context.getContext());
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .clearAllMsg()
@@ -106,12 +108,14 @@ public class MsgCentreViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(objectBaseReq -> {
+                    hideLoading();
                     if (objectBaseReq.isSuccess()) {
                         clearLiveData.setValue(true);
                     } else {
                         clearLiveData.setValue(null);
                     }
                 }, throwable -> {
+                    hideLoading();
                     clearLiveData.setValue(null);
                 });
     }

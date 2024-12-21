@@ -14,7 +14,7 @@
     <RelativeLayout
         android:id="@+id/ll_card"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent">
 
 
         <RelativeLayout
@@ -70,7 +70,7 @@
         <RelativeLayout
             android:id="@+id/checkbox_rl"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_below="@id/rl_manjian"
            >
 

@@ -2,6 +2,8 @@ package cn.walmart.app.messagecenter.fragment;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Handler;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -103,6 +105,12 @@ public class MsgCentreFragment extends BaseFragment {
             } else if (item.messageType == PrivateMsgType.MARKETING.value) {
                 start(new MarketingMsgFragment());
             }
+            new Handler().postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    mViewModel.getUnreadMsgList(MsgCentreFragment.this);
+                }
+            },1000);
         });
         mViewBinding.msgListRv.setLayoutManager(new LinearLayoutManager(getContext()));
         mViewBinding.msgListRv.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
@@ -141,7 +149,7 @@ public class MsgCentreFragment extends BaseFragment {
 
         mViewModel.clearLiveData.observe(this, response -> {
             if (response != null) {
-                ToastUtil.alertCenter(requireContext(), getString(R.string.cleared));
+                showToast(getString(R.string.cleared));
                 mViewModel.getUnreadMsgList(this);
             }
         });

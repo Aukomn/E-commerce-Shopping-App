@@ -298,7 +298,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                                 public void onClick(View view) {
                                     selectTimeDialog.show();
                                     options = new HashMap<>();
-                                    options.put("id",dataDTOList.get(baseViewHolder.getLayoutPosition()).getId());
+                                    options.put("id",dataDTOList.get(position).getId());
                                 }
                             });
 
