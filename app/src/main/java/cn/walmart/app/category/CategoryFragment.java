@@ -32,6 +32,7 @@ import java.util.Objects;
 
 import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
+import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
@@ -51,6 +52,7 @@ import cn.walmart.app.platform.search.fragment.SearchViewModel;
 import cn.walmart.app.platform.search.widget.FilterView;
 import cn.walmart.app.utils.AddToCartAnimator;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.CenterLinearLayoutManager;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
@@ -91,6 +93,8 @@ public class CategoryFragment extends BaseFragment {
     private CenterLinearLayoutManager rvFirstLayoutManager;
     private CenterLinearLayoutManager rvSecondLayoutManager;
     private CenterLinearLayoutManager rvThirdLayoutManager;
+
+    private YJGEmptyView emptyView = null;
 
     public static CategoryFragment newInstance(boolean showBack, String categoryCode) {
         CategoryFragment fragment = new CategoryFragment();
@@ -852,6 +856,8 @@ public class CategoryFragment extends BaseFragment {
         mViewModel.categoryData.observe(getViewLifecycleOwner(), data -> {
             List<CategoryEntity.CategoryList> list = data.getCategoryList();
             if (list != null && list.size() > 0) {
+                binding.rela.removeView(getEmptyView());
+                binding.refreshLayout.setEnableLoadMore(true);
                 Long id = 0L;
                 if (!StringUtil.isEmpty(categoryCode)) {
                     for (int i = 0; i < list.size(); i++) {
@@ -877,7 +883,9 @@ public class CategoryFragment extends BaseFragment {
                 }
                 primaryCategoryAdapter.setNewData(list);
                 updateFirstData();
-            }else {
+            } else {
+                binding.rela.removeView(getEmptyView());
+                binding.rela.addView(getEmptyView());
                 primaryCategoryAdapter.setNewData(null);
                 secondaryCategoryAdapter.setNewData(null);
                 threeCategoryAdapter.setNewData(null);
@@ -1131,6 +1139,23 @@ public class CategoryFragment extends BaseFragment {
                 }
                 break;
         }
+    }
+
+    /**
+     * 兜底图
+     */
+    private YJGEmptyView getEmptyView() {
+        binding.refreshLayout.setEnableLoadMore(false);
+        if (emptyView == null) {
+            emptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_HOME_NO_STORE);
+            emptyView.setEmptyActionListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
+                }
+            });
+        }
+        return emptyView;
     }
 
     @Override

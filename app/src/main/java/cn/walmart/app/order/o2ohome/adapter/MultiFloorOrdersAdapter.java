@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.google.gson.Gson;
 import com.makeramen.roundedimageview.RoundedImageView;
 
 import org.greenrobot.eventbus.EventBus;
@@ -47,6 +48,7 @@ import cn.walmart.app.popup.StoreInfoPopup;
 import cn.walmart.app.popup.TemporaryStoragePopup;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.SeaEditText;
 import cn.walmart.app.widget.keyboad.KeyboardVisibleEvent;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
@@ -90,7 +92,8 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
     public BaseViewHolderExt onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         return super.onCreateViewHolder(parent, viewType);
     }
-
+     private boolean isSureClick=false;
+     private String oldSpJson;
     @Override
     protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean item) {
         helper.setIsRecyclable(false);
@@ -162,7 +165,10 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                 TextView tv=helper.getView(R.id.tv_location_index);
                 tv.setHint("请选择");
                 tv.setText("");
-                //helper.setText(R.id.tv_location_index, "请选择");
+                if(isSureClick){
+                    isSureClick=false;
+                    ToastUtil.alertCenter(mContext,"已取消设置，下单后请保持手机畅通");
+                }
             }
         }
         SeaEditText etRemark = helper.getView(R.id.et_remark);
@@ -202,12 +208,22 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                 isTextChangedProgrammatically = false;
             }
         });
+        Gson gson = new Gson();
+        oldSpJson= gson.toJson(specifyLocation);
         helper.setText(R.id.tv_shop_name, item.getStoreName())
                 .setOnClickListener(R.id.tv_location_index, v -> {
-                    TemporaryStoragePopup temporaryStoragePopup = new TemporaryStoragePopup(fragment.getContext(), fragment, specifyLocation);
+                    WalmartCheckoutBean.SpecifyLocation sp=specifyLocation;
+                    if(isSureClick){
+                    }else{
+                        sp=gson.fromJson(oldSpJson,WalmartCheckoutBean.SpecifyLocation.class);
+                    }
+                    TemporaryStoragePopup temporaryStoragePopup = new TemporaryStoragePopup(fragment.getContext(), fragment, sp);
+                    WalmartCheckoutBean.SpecifyLocation finalSp = sp;
                     temporaryStoragePopup.mCallBack = new TemporaryStoragePopup.CallBack() {
                         @Override
                         public void callBack() {
+                            isSureClick=true;
+                            item.setSpecifyLocation(finalSp);
                             callBackListener.onItemPosition(item);
                         }
                     };
@@ -284,7 +300,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             tvGoodsName.setText(productBean.getMpName());
 
             //商品价格
-            tvGoodsPrice.setText(PriceUtils.zHuan2(productBean.getSalePrice()));
+            tvGoodsPrice.setText("￥"+PriceUtils.zHuan2(productBean.getSalePrice()));
 
             //划线价
             /*if (productBean.getSalePrice() > productBean.getFinalPrice()) {

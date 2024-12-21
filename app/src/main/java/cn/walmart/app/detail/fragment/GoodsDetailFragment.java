@@ -256,7 +256,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
                 viewModel.cartItemCount.getValue() != null &&
                 viewModel.cartItemCount.getValue() > viewModel.productVO.getValue().hermesStockNum.intValue()
         ) {
-            showToast("新人价商品限购" + viewModel.productVO.getValue().hermesStockNum.intValue() + "件，超出将以原价加入购物车");
+//            showToast("新人价商品限购" + viewModel.productVO.getValue().hermesStockNum.intValue() + "件，超出将以原价加入购物车");
         }
         AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), binding.getRoot(), binding.viewCartIcon);
         addToCartAnimator.startAnimation(

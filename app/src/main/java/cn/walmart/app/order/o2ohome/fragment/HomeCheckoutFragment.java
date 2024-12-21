@@ -47,6 +47,7 @@ import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
+import com.sobot.chat.widget.statusbar.StatusBarTools;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -740,13 +741,19 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     return;
                 }
                 if(ll_exchange_goods_describe.getVisibility() == View.VISIBLE && !cb_checkbox_exchange_goods.isChecked()){
-                    ll_channel_list_popup.setVisibility(View.GONE);
-                    ns_view.smoothScrollTo(0, ns_view.getBottom());
+                     hideSelectPayModePopup();
+                     ns_view.smoothScrollTo(0, ns_view.getBottom());
                     // 延时300毫秒后显示弹窗
                     new Handler().postDelayed(new Runnable() {
                         @Override
                         public void run() {
-                            showPopupAboveView(cb_checkbox_exchange_goods);
+                            var popup=showPopupAboveView(cb_checkbox_exchange_goods);
+                            ll_channel_list_popup.postDelayed(new Runnable() {
+                                @Override
+                                public void run() {
+                                    popup.dismiss();
+                                }
+                            },2000);
                         }
                     }, 300); // 延时300毫秒
                     return;
@@ -801,15 +808,15 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         }
                     };
                 }
+                outStockPopup.setSelectLeakGoodsInfo(selectLeakGoodsString);
                 outStockPopup.showPopupWindow();
                 break;
             case R.id.rl_pay_tip:
-                ll_channel_list_popup.setVisibility(View.VISIBLE);
-                //showPaymentPopup();
+                showSelectPayModePopup();
                 break;
             case R.id.iv_close_popup:
             case R.id.bg_view:
-                ll_channel_list_popup.setVisibility(View.GONE);
+                hideSelectPayModePopup();
                 break;
             case R.id.tv_distribute_fee_title:
                 WalmartCheckoutBean.FrightSummary frightSummary = walmartCheckoutBean.getFrightSummary();
@@ -879,6 +886,25 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     OutStockPopup outStockPopup;
     String selectLeakGoodsString;
+
+    private void  showSelectPayModePopup(){
+        ll_channel_list_popup.setVisibility(View.VISIBLE);
+        ImmersionBar.with(this)
+                .titleBarMarginTop(R.id.ly_title_bar)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.color_03000000)
+                .init();
+        ImmersionBar.hideStatusBar(_mActivity.getWindow());
+    }
+    private void hideSelectPayModePopup(){
+        ll_channel_list_popup.setVisibility(View.GONE);
+        ImmersionBar.with(this)
+                .titleBarMarginTop(R.id.ly_title_bar)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.color_F3F5F6)
+                .init();
+        ImmersionBar.showStatusBar(_mActivity.getWindow());
+    }
 
     private void CheckStore() {
         DialogUtil.showYJGLoadingDialog(getContext());
@@ -1212,6 +1238,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 if(outStockList != null && outStockList.size() > 0){
                     if(StringUtil.isEmpty(selectLeakGoodsString)){
                         tv_out_stock_tips.setText(outStockList.get(0).getLeakGoodInfo());
+                        selectLeakGoodsString=outStockList.get(0).getLeakGoodInfo();
                     }
                 }
             }
@@ -2482,7 +2509,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     }
 
     // 假设这是你的Activity或Fragment中的方法
-    private void showPopupAboveView(View anchorView) {
+    private PopupWindow showPopupAboveView(View anchorView) {
         // 加载自定义布局
         LayoutInflater inflater = LayoutInflater.from(getContext());
         View popupView = inflater.inflate(R.layout.check_the_prompt, null);
@@ -2522,6 +2549,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
         // 设置PopupWindow的触摸事件监听器（可选）
         // ...
+        return popupWindow;
     }
 
     private PayPassDialog dialog;

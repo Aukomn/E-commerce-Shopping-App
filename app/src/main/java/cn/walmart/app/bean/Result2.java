@@ -8,6 +8,15 @@ public class Result2 {
 
     private String errorMessage;
 
+    @Override
+    public String toString() {
+        return "Result2{" +
+                "code=" + code +
+                ", message='" + message + '\'' +
+                ", errorMessage='" + errorMessage + '\'' +
+                '}';
+    }
+
     public String getErrorMessage() {
         return errorMessage;
     }

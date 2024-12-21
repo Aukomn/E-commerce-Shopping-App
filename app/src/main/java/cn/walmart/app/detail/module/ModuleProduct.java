@@ -41,6 +41,9 @@ import com.youth.banner.Banner;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
@@ -419,31 +422,38 @@ public class ModuleProduct {
 
             if (it != null && it.getDeliveryday() != null) {
                 String cutOffTime=it.getCutOffTime();
-                SimpleDateFormat outputFormat = new SimpleDateFormat("HH:mm");
+
+                String day="";
+                if (isAfter(cutOffTime,"yyyy-MM-dd HH:mm:ss")){
+                    day="明天";
+                }
                 try {
+                    SimpleDateFormat outputFormat = new SimpleDateFormat("HH:mm");
                     // 解析日期时间字符串为Date对象
                     Date date = SobotWheelTime.dateFormat.parse(cutOffTime);
                     // 格式化Date对象为仅包含时间部分的字符串
-                    cutOffTime = outputFormat.format(date);
+                    cutOffTime = day+outputFormat.format(date);
 
                 } catch (ParseException e) {
+
                 }
+
 
                 if (it.getDeliveryday() == 0) {
                     binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快%s前送达(大家电除外)，具体以您在结算页选择的配送时间而定",
                            cutOffTime, it.getDeliveryStartTime()));
                 } else if (it.getDeliveryday() == 1) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "明天%s前下单，预计最快明天 %s 送达(大家电除外)，具体以您在结算页选择的配送时间而定",
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快明天%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
                             cutOffTime,it.getDeliveryStartTime()
                     ));
                 } else if (it.getDeliveryday() == 2) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "后天%s前下单，预计最快后天 %s 送达(大家电除外)，具体以您在结算页选择的配送时间而定",
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快后天%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
                             cutOffTime,it.getDeliveryStartTime()
                     ));
                 } else {
                     binding.tvGoodsTimeTips.setText(
                             String.format(Locale.getDefault(),
-                                    "%s前下单，预计最快 %s %s 送达(大家电除外)，具体以您在结算页选择的配送时间而定",
+                                    "%s前下单，预计最快%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
                                     DateUtil.formatDate(new Date(System.currentTimeMillis() + it.getDeliveryday() * 1000 * 60 * 60 * 24),
                                             DateUtil.DateFormatMd),
                                     cutOffTime,it.getDeliveryStartTime()
@@ -466,5 +476,14 @@ public class ModuleProduct {
     private void startToImageActivity(ArrayList<GoodsBannerBean> list, int index) {
         fragment.start(GoodsImageFragment.newInstance(new ArrayList<>(list.stream().map(it -> it.pictureUrl).limit(8).collect(Collectors.toList())), index));
     }
+
+
+    private  boolean isAfter(String cutOffTime, String format) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(format);
+        LocalDateTime targetTime = LocalDateTime.parse(cutOffTime, formatter);
+        LocalDateTime currentTime = LocalDateTime.now();
+        return currentTime.isAfter(targetTime);
+    }
+
 
 }

@@ -1,10 +1,12 @@
 package cn.walmart.app.messagecenter.fragment;
 
 import android.text.TextUtils;
+import android.util.Log;
 
 import cn.walmart.app.R;
 import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
 import cn.walmart.app.messagecenter.model.entity.OrderSectionEntity;
+import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
 import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.utils.ToastUtil;
 
@@ -42,8 +44,6 @@ public class OrderMsgFragment extends BaseMsgFragment {
             case 10:
             case 11:
             case 12:
-            case 13:
-            case 14:
                 if (TextUtils.isEmpty(item.t.appUrl)) {
                     ToastUtil.alertCenter(requireContext(), "订单信息错误");
                     return;
@@ -62,6 +62,17 @@ public class OrderMsgFragment extends BaseMsgFragment {
                 }
 
                 start(PlatformOrderDetailFragment.newInstance(orderId, false));
+                break;
+            case 13:
+            case 14:
+                String[] orderData2 = item.t.appUrl.split("=");
+
+                String orderId2 = orderData2[1];
+                if (TextUtils.isEmpty(orderId2)) {
+                    ToastUtil.alertCenter(requireContext(), "订单信息错误");
+                    return;
+                }
+                start(AfterSaleDetailsFragment.newInstance(orderId2+""));
                 break;
         }
     }

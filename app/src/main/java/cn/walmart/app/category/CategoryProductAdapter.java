@@ -38,7 +38,7 @@ import java.util.Map;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.widget.view.textview.ImageTextHelper;
+import cn.walmart.app.widget.view.textview.FixedImageTextHelper;
 
 
 public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryProductEntity, BaseViewHolder> {
@@ -91,12 +91,14 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     private void setSubTitle(BaseViewHolder holder, CategoryProductEntity item) {
         View deliverySalesLayout = holder.getView(R.id.delivery_sales_layout);
         LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) deliverySalesLayout.getLayoutParams();
+        TextView tv_title = holder.getView(R.id.tv_title);
         if (!TextUtils.isEmpty(item.subtitle)) {
             holder.setGone(R.id.tv_dec, true);
             holder.setText(R.id.tv_dec, item.subtitle);
             layoutParams.topMargin = mContext.getResources().getDimensionPixelSize(R.dimen.dp_8);
-
+            tv_title.setMaxLines(1);
         } else {
+            tv_title.setMaxLines(2);
             holder.setGone(R.id.tv_dec, false);
             layoutParams.topMargin = mContext.getResources().getDimensionPixelSize(R.dimen.dp_20);
         }
@@ -116,7 +118,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                 holder.setGone(R.id.spend_save_tv, false);
 
                 holder.setText(R.id.saving_card_tv, couponTag.tagDesc);
-                return;
+                //return;
 
             } else if (couponTag.isInterestCard == 0 && !TextUtils.isEmpty(couponTag.tagDesc)) {
                 // 优惠券
@@ -125,7 +127,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                 holder.setGone(R.id.spend_save_tv, false);
 
                 holder.setText(R.id.coupon_tv, couponTag.tagDesc);
-                return;
+                //return;
             }
 
         } else {
@@ -239,15 +241,12 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     /**
      * 商品标签及商品名称
      */
-    private void setProductName(TextView textView, String name,
-                                List<CategoryProductEntity.ScriptsDTO> scriptsDTOList) {
+    private void setProductName(TextView textView, String name, List<CategoryProductEntity.ScriptsDTO> scriptsDTOList) {
         CategoryProductEntity.ScriptsDTO tag = findTag(scriptsDTOList, 3);
-
         if (tag == null || TextUtils.isEmpty(tag.scriptIconUrl)) {
             textView.setText(name);
-
         } else {
-            new ImageTextHelper(textView).insertNetworkImage(tag.scriptIconUrl, name);
+            new FixedImageTextHelper(textView, ConvertUtils.dp2px(30)).insertNetworkImage(tag.scriptIconUrl, name);
         }
     }
 

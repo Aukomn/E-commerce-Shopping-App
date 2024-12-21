@@ -3,6 +3,9 @@ package cn.walmart.app.coupon.fragment;
 import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -51,10 +54,9 @@ public class MyCouponListFragment extends BaseFragment {
 
     @BindView(R.id.rv_coupons_list)
     RecyclerView rv_coupons_list;
-
     CouponListAdapter couponsItemAdapter;
     private int mCurPageNum = 1;
-    private int mPageSize = 12;
+    private int mPageSize = 10;
     private String mCurSelectCate = "";
 
 
@@ -109,6 +111,9 @@ public class MyCouponListFragment extends BaseFragment {
         rv_coupons_list.setAdapter(couponsItemAdapter);
 //        mRefreshLy.setEnableRefresh(true);
         mRefreshLy.setOnRefreshListener(refreshLayout -> {
+            if (couponsItemAdapter.getFooterLayoutCount() > 0) {
+                couponsItemAdapter.removeAllFooterView();
+            }
             if (null != couponsItemAdapter) couponsItemAdapter.setEnableLoadMore(false);
             mCurPageNum = 1;
             getCouponListByType(false, false);
@@ -147,6 +152,9 @@ public class MyCouponListFragment extends BaseFragment {
     private void setPageData(MyCouponItemBean resultBean, boolean isLoadMore) {
         mRefreshLy.finishRefresh();
 
+        if (couponsItemAdapter.getFooterLayoutCount() > 0) {
+            couponsItemAdapter.removeAllFooterView();
+        }
         if (mCurPageNum == 1) {
             couponsItemAdapter.setNewData(resultBean.getData());
         } else {
@@ -164,7 +172,10 @@ public class MyCouponListFragment extends BaseFragment {
     private void checkNoMoreData(int total) {
         couponsItemAdapter.loadMoreComplete();
         if (mPageSize > total) {
+            couponsItemAdapter.addFooterView(LayoutInflater.from(requireContext()).inflate(R.layout.footer_no_more, null));
             couponsItemAdapter.setEnableLoadMore(false);
+            mRefreshLy.finishLoadMore();
+            mRefreshLy.setEnableLoadMore(false);
         } else {
             couponsItemAdapter.setEnableLoadMore(true);
         }

@@ -256,7 +256,7 @@ public class AddressViewModel extends BaseViewModel {
                         }
                         positioner = String.join(",", positioners);
                         //升序排序,然后获取storeCoverageId
-                        Collections.sort(storeDeliveryTypeList);
+//                        Collections.sort(storeDeliveryTypeList);
                         for (int i = 0; i < storeDeliveryTypeList.size(); i++) {
                             if (i == 0) {
                                 sids.append(storeCoverageIdMap.get(storeDeliveryTypeList.get(i)));

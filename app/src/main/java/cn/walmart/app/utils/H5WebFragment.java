@@ -2,6 +2,7 @@ package cn.walmart.app.utils;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.app.Dialog;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -55,6 +56,8 @@ import java.util.List;
 import java.util.Map;
 
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.JsRO;
@@ -62,6 +65,7 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryFragment;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.dialog.AskDialog;
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.location.LocationManager;
@@ -330,6 +334,7 @@ public class H5WebFragment extends BaseFragment {
 
                         break;
                     case JsRO.TYPE_GET_LOCATION://定位
+
 
                         if (locationEnable() && isGpsOPen(getContext())) {
                             getLocation(result.getData().getString("callback"));
@@ -720,6 +725,25 @@ public class H5WebFragment extends BaseFragment {
      * 申请定位权限
      */
     private void doApplyPermissions(String result) {
+
+        new AskDialog(getActivity())
+                .setDialogTitle("提示")
+                .setContent("获取当前地理位置失败，请确定您已打开定位服务")
+                .setLeftText("取消")
+                .setRightText("设置")
+                .withRightClick(new AskDialog.ClickListener() {
+                    @Override
+                    public void onClick(Dialog dialog) {
+                        dialog.dismiss();
+                        doApplyPermissions2(result);
+                    }
+                })
+                .show();
+
+
+    }
+
+    private void doApplyPermissions2(String result) {
         Dexter.withActivity(getActivity())
                 .withPermissions(
                         Manifest.permission.ACCESS_COARSE_LOCATION,

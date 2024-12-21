@@ -2,6 +2,7 @@ package cn.walmart.app.popup;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
@@ -61,18 +62,18 @@ public class OutStockPopup extends BasePopupWindow {
             }
         }
     };
-
+ private OutStockItemAdapter adapter;
     private void initViews() {
         Log.v("结算页","leakGoodsMap==="+leakGoodsMap);
         findViewById(R.id.iv_close).setOnClickListener(mOnClickListener);
         findViewById(R.id.tv_sure).setOnClickListener(mOnClickListener);
         rv_store_info_list = findViewById(R.id.rv_store_info_list);
-        if(outStockList != null && outStockList.size() > 0){
+        if(outStockList != null && !outStockList.isEmpty()){
             outStockList.get(0).setChecked(1);
             selectLeakGoodsCode = outStockList.get(0).getLeakGoodCode();
             selectLeakGoodsInfo = outStockList.get(0).getLeakGoodInfo();
         }
-        OutStockItemAdapter adapter = new OutStockItemAdapter(outStockList);
+        adapter = new OutStockItemAdapter(outStockList);
         rv_store_info_list.setAdapter(adapter);
 
         adapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
@@ -89,8 +90,37 @@ public class OutStockPopup extends BasePopupWindow {
         return createPopupById(R.layout.popup_out_stock);
     }
 
+    @Override
+    public void showPopupWindow() {
+        super.showPopupWindow();
+        for (int i = 0; i <outStockList.size() ; i++) {
+            var outStock= outStockList.get(i);
+            outStock.setChecked(0);
+            if(TextUtils.isEmpty(selectLeakGoodsInfo)){
+                if(i==0){
+                    outStock.setChecked(1);
+                    selectLeakGoodsCode=outStock.getLeakGoodCode();
+                    selectLeakGoodsInfo=outStock.getLeakGoodInfo();
+                }
+            }else{
+                if(outStock.getLeakGoodInfo().equals(selectLeakGoodsInfo)){
+                    outStock.setChecked(1);
+                    selectLeakGoodsCode=outStock.getLeakGoodCode();
+                    selectLeakGoodsInfo=outStock.getLeakGoodInfo();
+                }
+            }
+        }
+        if(adapter!=null){
+            adapter.notifyDataSetChanged();
+        }
+    }
 
-    String selectLeakGoodsCode, selectLeakGoodsInfo;
+    private String selectLeakGoodsCode, selectLeakGoodsInfo;
+
+    public void setSelectLeakGoodsInfo(String selectLeakGoodsInfo) {
+        this.selectLeakGoodsInfo = selectLeakGoodsInfo;
+    }
+
     class OutStockItemAdapter extends BaseQuickAdapter<OutStockBean, BaseViewHolderExt> {
         public OutStockItemAdapter(@Nullable List<OutStockBean> data) {
             super(R.layout.popup_out_stock_item, data);
@@ -121,7 +151,6 @@ public class OutStockPopup extends BasePopupWindow {
             }
         }
     }
-
 
 
     public interface CallBack {
