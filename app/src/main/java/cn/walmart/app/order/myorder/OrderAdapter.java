@@ -247,12 +247,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         holder.getView(R.id.btn_more).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(item.isSelectMore()){
-                    item.setSelectMore(false);
-                }else {
-                    item.setSelectMore(true);
-                }
-                notifyItemChanged(holder.getLayoutPosition());
+                onActionListener.onMoreIsShowDialog(holder.getLayoutPosition());
             }
         });
 
@@ -515,8 +510,6 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         void onImageClick(int itempos);
         void onLookInvoiceClick(OrderListEntity item);
         void onOpenInvoiceClick(OrderListEntity item);
-
-
-        void onMore();
+        void onMoreIsShowDialog( int position);
     }
 }

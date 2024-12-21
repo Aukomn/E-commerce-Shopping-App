@@ -493,7 +493,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     tv_returnstatusstr.setText(orderdetailreturnBean.getData().getReturnStatusNote());
                                 }else {
                                     if(orderdetailreturnBean.getData().getReturnStatus().equals("4020")){
-                                        tv_returnstatusstr.setText("与顾客协商一致，取消售后单");
+                                        tv_returnstatusstr.setText(""+orderdetailreturnBean.getData().getAuditReason());
                                     }else if(orderdetailreturnBean.getData().getReturnStatus().equals("9000")){
                                         tv_returnstatusstr.setText("您已撤销本次退款申请");
                                     }
