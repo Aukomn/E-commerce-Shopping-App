@@ -368,7 +368,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             improve_type.setVisibility(View.GONE);
         } else {
             improve_type.setVisibility(View.VISIBLE);
-            improve_type.setText(data.tagDesc);
+            improve_type.setText(data.tag);
         }
         if (data.tagDesc == null || data.tagDesc.isEmpty()) {
             improve_desc.setText("");
@@ -378,7 +378,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         switch (improveType) {
             case "11":
                 tagDialogTitle = "运费优惠说明";
-                tagDialogBold = data.tag ;
+                tagDialogBold = null ;
 //                tagDialogBold = "运费" + data.deliverAmount + "元，" + improve_desc.getText().toString();
                 tagDialogContent = "实际运费优惠，以订单结算页结果为准。";
                 break;
@@ -390,7 +390,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                     tagDialogContent = "实际是否满足券使用条件，以结算页结果为准。";
                 } else {
                     tagDialogTitle = "通用促销优惠说明";
-                    tagDialogBold = data.tag;
+                    tagDialogBold = null;
                     tagDialogContent = "按参加促销的所有商品计算优惠。";
                 }
                 break;
