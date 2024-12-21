@@ -196,14 +196,15 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                             itemBinding.tvCouponButton.setText("立即领取");
                             baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
                         }
-                        if (DateUtil.isEffective(couponTag.getStartTime())) {
+                        if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 3) {
                             itemBinding.tvCouponInvalid.setVisibility(View.VISIBLE);
                             itemBinding.ivDownSemiCircle.setVisibility(View.GONE);
                             itemBinding.tvCouponButton.setText("适用商品");
                             itemBinding.tvCouponButton.setTextColor(0xffed220b);
                             itemBinding.tvCouponButton.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.shape_goods_coupon_button_bg_2));
                             baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
-                        } else {
+                        }
+                        if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 2) {
                             itemBinding.tvCouponInvalid.setVisibility(View.GONE);
                             itemBinding.ivDownSemiCircle.setVisibility(View.VISIBLE);
                             itemBinding.tvCouponButton.setTextColor(0xffed220b);
