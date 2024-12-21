@@ -116,6 +116,17 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         return fragment;
     }
 
+    public static ImproveOrderFragment newInstancePromotionWithStoreId(String promotionId, String promotionType,String storeId) {
+        ImproveOrderFragment fragment = new ImproveOrderFragment();
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_TYPE, "8");
+        bundle.putString(EXTRA_STORE_ID, storeId);
+        bundle.putString(EXTRA_PROMOTION_ID, promotionId);
+        bundle.putString(EXTRA_PROMOTION_TYPE, promotionType);
+        fragment.setArguments(bundle);
+        return fragment;
+    }
+
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_improve_order;
@@ -180,6 +191,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 params.setSearchRequestType(8);
                 promotionId = getArguments().getString(EXTRA_PROMOTION_ID);
                 promotionType = getArguments().getString(EXTRA_PROMOTION_TYPE);
+                storeId = getArguments().getString(EXTRA_STORE_ID);
                 params.setPromotionId(promotionId);
                 params.setPromotionType(promotionType);
                 break;
@@ -544,7 +556,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private void resetAndGetImproveData() {
         mAdapter.setNewData(new ArrayList<>());
         noDataLayout.setVisibility(View.GONE);
-        improveViewModel.getImproveData(ImproveOrderFragment.this, params, true);
+        improveViewModel.getImproveData(ImproveOrderFragment.this, params, storeId,true);
     }
 
     @Override
@@ -564,7 +576,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     @Override
     public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
         params.nextPage();
-        improveViewModel.getImproveData(ImproveOrderFragment.this, params, true);
+        improveViewModel.getImproveData(ImproveOrderFragment.this, params, storeId,true);
         refreshLayout.finishLoadMore();
     }
 }

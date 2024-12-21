@@ -2,6 +2,7 @@ package cn.walmart.app.category;
 
 import android.text.TextUtils;
 import android.util.ArrayMap;
+import android.util.Log;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -154,7 +155,7 @@ public class CategoryProductReq {
         return createMap();
     }
 
-    public Map<String, Object> getImproveParams() {
+    public Map<String, Object> getImproveParams(String storeId) {
         Map<String, Object> params = new ArrayMap<>();
 //        params.put("is_point_mp", 0);
         params.put("pageNum", pageNum);
@@ -199,18 +200,22 @@ public class CategoryProductReq {
         if (promotionType != null) {
             params.put("promotionType", promotionType);
         }
-
-        List<StoreIdTypeBean> stores = ShareInfo.getInstance().getStoreIdTypeList();
-        if (stores != null && !stores.isEmpty()) {
-            //替换deliverCode方式
+        Log.d("getImproveParams", "getImproveParams. storeId: " + storeId);
+        if(!TextUtils.isEmpty(storeId)){
+            params.put("positioner", searchPositionerByStoreId(storeId));
+        }else{
+            List<StoreIdTypeBean> stores = ShareInfo.getInstance().getStoreIdTypeList();
+            if (stores != null && !stores.isEmpty()) {
+                //替换deliverCode方式
 //            positioner = replaceDeliverCode(positioner, deliveryCode);
-            //筛选deliverCode方式
+                //筛选deliverCode方式
 //            positioner = searchDeliverCode(positioner, deliveryCode);
-            //筛选deliverCode方式
-            positioner = searchDeliverCode(stores, deliveryCode);
-            params.put("positioner", positioner);
-        } else {
-            params.put("positioner", ShareInfo.getInstance().getPositioner());
+                //筛选deliverCode方式
+                positioner = searchDeliverCode(stores, deliveryCode);
+                params.put("positioner", positioner);
+            } else {
+                params.put("positioner", ShareInfo.getInstance().getPositioner());
+            }
         }
         if (!TextUtils.isEmpty(priceRange) && !priceRange.equals("0,")) {
             params.put("priceRange", priceRange);
@@ -219,6 +224,15 @@ public class CategoryProductReq {
             params.put("sequenceId", sequenceId);
         }
         return params;
+    }
+
+    private String searchPositionerByStoreId(String storeId) {
+        for (String positioner : ShareInfo.getInstance().getPositioner().split(",")) {
+            if (positioner.contains(storeId)) {
+                return positioner;
+            }
+        }
+        return ShareInfo.getInstance().getPositioner();
     }
 
     public Map<String, Object> getSearchParams(String deviceId) {
