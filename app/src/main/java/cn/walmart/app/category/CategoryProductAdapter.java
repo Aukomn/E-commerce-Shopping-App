@@ -39,6 +39,7 @@ import java.util.Map;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
+import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.view.textview.FixedImageTextHelper;
 
 
@@ -173,7 +174,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
             }
         } else {
-            if (item.optionTagList.get(0).tagDesc.length() < 10) {
+            if (item.optionTagList != null && !StringUtil.isEmpty(item.optionTagList.get(0).tagDesc) && item.optionTagList.get(0).tagDesc.length() < 10) {
                 holder.setGone(R.id.spend_save_tv, true);
             } else {
                 holder.setGone(R.id.spend_save_tv, false);
