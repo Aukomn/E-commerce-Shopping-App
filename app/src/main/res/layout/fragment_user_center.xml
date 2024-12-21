@@ -3,8 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:ignore="MissingPrefix">
+    android:layout_height="match_parent">
 
 
     <com.scwang.smartrefresh.layout.SmartRefreshLayout
@@ -18,7 +17,7 @@
         <androidx.core.widget.NestedScrollView
             android:id="@+id/nsl_user_center"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:background="#F5F5F5"
             android:fillViewport="true"
             android:overScrollMode="never"
@@ -45,11 +44,10 @@
                     <LinearLayout
                         android:id="@+id/top_layout"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/dp_0"
+                        android:layout_height="wrap_content"
                         android:layout_marginLeft="@dimen/dp_12"
                         android:layout_marginTop="@dimen/dp_28"
                         android:layout_marginRight="@dimen/dp_12"
-                        android:layout_weight="1"
                         android:orientation="vertical"
                         android:paddingLeft="@dimen/dp_10"
                         android:paddingBottom="@dimen/dp_8">

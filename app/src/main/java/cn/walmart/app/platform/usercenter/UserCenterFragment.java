@@ -367,16 +367,16 @@ public class UserCenterFragment extends BaseFragment {
         super.onLazyInitView(savedInstanceState);
 
 
-//        smartRefreshLayout.setRefreshFooter(new CategoryRefreshNextFooter(getContext()));
+        smartRefreshLayout.setRefreshFooter(new CategoryRefreshNextFooter(getContext()));
         smartRefreshLayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {
             @Override
             public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
-                getGoodsShoppingAction(false, false);
-                refreshLayout.setEnableLoadMore(false);
+                getGoodsShoppingAction();
             }
 
             @Override
-            public void onRefresh(@NonNull RefreshLayout refreshLayout) {}
+            public void onRefresh(@NonNull RefreshLayout refreshLayout) {
+            }
         });
 
         smartRefreshLayout.setEnableRefresh(false);
@@ -387,7 +387,7 @@ public class UserCenterFragment extends BaseFragment {
         }
         initRecycler();
 
-//        getGoodsShoppingAction(false, false);
+        getGoodsShoppingAction();
 //        initGoodsShoopingView(null);
         //广告轮播图banner广告
         getUserCenterAdInfo();
@@ -415,20 +415,22 @@ public class UserCenterFragment extends BaseFragment {
                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper((BaseFragment) getParentFragment());
                     widgetsGoodsCommonsHelper.clickItem(String.valueOf(bean.getId()));
                 } else if (view.getId() == R.id.ivAddBtn) {
-                    if (AccountHelper.getInstance().isLogin()) {
-                        WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper((BaseFragment) getParentFragment());
-                        int[] rlAddLocation = new int[2];
-                        view.getLocationOnScreen(rlAddLocation);
-                        widgetsGoodsCommonsHelper.addCartNew(String.valueOf(bean.getId()), rlAddLocation, bean.isShowNewCustomer() ? "1400" : "");
-                    } else {
-                        // 暂时使用 Activity 跳转（Fragment）
-                        final Activity activity = App.getInstance().getTopActivity();
-                        //防止连点两次登录
-                        if (activity instanceof LoginBaseActivity) {
-                            return;
-                        }
-                        if (activity != null) {
-                            activity.startActivity(new Intent(activity, LoginActivity.class));
+                    if (bean.getStockNum() > 0) {
+                        if (AccountHelper.getInstance().isLogin()) {
+                            WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper((BaseFragment) getParentFragment());
+                            int[] rlAddLocation = new int[2];
+                            view.getLocationOnScreen(rlAddLocation);
+                            widgetsGoodsCommonsHelper.addCartNew(String.valueOf(bean.getId()), rlAddLocation, bean.isShowNewCustomer() ? "1400" : "");
+                        } else {
+                            // 暂时使用 Activity 跳转（Fragment）
+                            final Activity activity = App.getInstance().getTopActivity();
+                            //防止连点两次登录
+                            if (activity instanceof LoginBaseActivity) {
+                                return;
+                            }
+                            if (activity != null) {
+                                activity.startActivity(new Intent(activity, LoginActivity.class));
+                            }
                         }
                     }
                 }
@@ -484,7 +486,7 @@ public class UserCenterFragment extends BaseFragment {
         String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
-//            return;
+//            return;  经确认没有数据都加载，前端不做拦截处理
         }
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -665,21 +667,18 @@ public class UserCenterFragment extends BaseFragment {
      * 获取好物推荐信息
      */
     @SuppressLint("CheckResult")
-    private void getGoodsShoppingAction(boolean isShowLoading, boolean isLoadMore) {
-        if (isShowLoading) {
-            showLoading();
-        }
-        if (!isLoadMore) {
-            mPageNum = 1;
-        }
+    private void getGoodsShoppingAction() {
+//        if (mPageNum == 1) {
+//            showLoading();
+//        }
         String cityCode = ShareInfo.getInstance().getCityCode();
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
-//            mGoodsListAdapter.setNewData(null);
-//            mGoodsListAdapter.setEnableLoadMore(true);
-//            ll_cart_no_more.setVisibility(View.VISIBLE);
+            mGoodsListAdapter.setNewData(null);
+            smartRefreshLayout.setEnableLoadMore(false);
+            ll_cart_no_more.setVisibility(View.VISIBLE);
             return;
         }
         RetrofitClient.getInstance().getNewApiService()
@@ -691,8 +690,8 @@ public class UserCenterFragment extends BaseFragment {
                 .subscribe(result -> {
                     hideLoading();
                     if (result == null || result.getProductList() == null || result.getProductList().isEmpty()) {
-//                        ll_cart_no_more.setVisibility(View.VISIBLE);
-                        smartRefreshLayout.setEnableLoadMore(false);
+                        ll_cart_no_more.setVisibility(View.VISIBLE);
+                        smartRefreshLayout.finishLoadMore();
                         if (mPageNum == 1) {
                             mGoodsListAdapter.setNewData(null);
                         }
@@ -785,15 +784,11 @@ public class UserCenterFragment extends BaseFragment {
 ////                            i++;
 ////                        }
 //                    }
-
-                    Log.e("USERCENTER", "    bindData(targetList, hasMore);");
 //                    mCatList.clear();
 //                    mCatList.addAll(targetList);
                     setMultiItem2(listObj);
                     getGoodsCount(listObj);
-//                    mGoodsAdapter.notifyDataSetChanged();
                 }, throwable -> {
-                    Log.e("USERCENTER", "    2222bindData(targetList, hasMore);");
                     setMultiItem2(listObj);
                     Timber.e(throwable, throwable.getMessage());
                 });
@@ -801,8 +796,7 @@ public class UserCenterFragment extends BaseFragment {
 
     public void refreshCarInfo() {
         ll_cart_no_more.setVisibility(View.GONE);
-        getGoodsShoppingAction(false, false);
-
+        getGoodsShoppingAction();
 
     }
 
@@ -1313,6 +1307,8 @@ public class UserCenterFragment extends BaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPositionerSuccess(AddressChangeSuccessEvent event) {
         if (event.getType() == AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS) {
+            smartRefreshLayout.setEnableLoadMore(true);
+            mPageNum = 1;
             getUserCenterAdInfo();
             getMoneySaveCardInfo();
             refreshCarInfo();
@@ -1421,7 +1417,7 @@ public class UserCenterFragment extends BaseFragment {
     private void setMultiItem2(List<GoodModuleDataBean.ListObj> listObj) {
         ArrayList<GoodsListItemBean> goodsList = new ArrayList();
         if (listObj != null) {
-            for (int i = 0; i < listObj.size() - 1; i++) {
+            for (int i = 0; i < listObj.size(); i++) {
                 GoodModuleDataBean.ListObj data = listObj.get(i);
                 GoodsListItemBean bean = new GoodsListItemBean();
                 if (!TextUtils.isEmpty(data.getMpId())) {
@@ -1526,14 +1522,12 @@ public class UserCenterFragment extends BaseFragment {
             mGoodsListAdapter.notifyItemRangeInserted(start, listObj.size());
         }
         mCatList.addAll(listObj);
+        smartRefreshLayout.finishLoadMore();
         if (canLoadMore) {
             mPageNum++;
-            smartRefreshLayout.setEnableLoadMore(true);
-//            mGoodsListAdapter.setEnableLoadMore(true);
         } else {
             smartRefreshLayout.setEnableLoadMore(false);
-//            mGoodsListAdapter.setEnableLoadMore(false);
-//            ll_cart_no_more.setVisibility(View.VISIBLE);
+            ll_cart_no_more.setVisibility(View.VISIBLE);
         }
     }
 }
