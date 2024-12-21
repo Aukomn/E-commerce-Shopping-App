@@ -95,12 +95,6 @@ public class RemarkLayout extends LinearLayout {
                 isInputReMarkEnd = true;
             }
         });
-        etRemark.post(new Runnable() {
-            @Override
-            public void run() {
-                etRemark.setHintTextColor(Color.parseColor("#888E91"));
-            }
-        });
     }
 
     /**

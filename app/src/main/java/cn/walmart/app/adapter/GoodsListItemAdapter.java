@@ -70,21 +70,26 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext, 24)) / 2;
         Glide.with(ivPic).clear(ivPic);
         if (!TextUtils.isEmpty(item.getPictureUrl())) {
-            CardView cardView = holder.getView(R.id.card);
-            ViewGroup.LayoutParams params = cardView.getLayoutParams();
+            //Glide.with(mContext).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
+            ViewGroup.LayoutParams params = ivPic.getLayoutParams();
             params.width = itemWidth;
+            params.height = itemWidth;
+            ivPic.setImageResource(R.drawable.image_product_placeholder);
             Glide.with(mContext).asBitmap().load(item.getPictureUrl())
-                    .placeholder(R.drawable.image_product_placeholder).into(new SimpleTarget<Bitmap>() {
+                    .placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder).into(new SimpleTarget<Bitmap>() {
                         @Override
                         public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+                            //CardView cardView = holder.getView(R.id.card);
+
                             int width = resource.getWidth();
                             int height = resource.getHeight();
                             params.height = (int) (((float) itemWidth) / width * height);
-                            cardView.setLayoutParams(params);
+
                             resource = BitmapUtils.zoomImg(resource, params.width, params.height);
                             Glide.with(mContext).load(resource).into(ivPic);
                         }
                     });
+            ivPic.setLayoutParams(params);
         } else {
             Glide.with(mContext).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
         }
@@ -117,12 +122,12 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             } else {
                 llCoupon3.setVisibility(View.GONE);
             }
-            if (resId == -1 && item.getGoodsCoupons().size() > 2) {
+            /*if (resId == -1 && item.getGoodsCoupons().size() > 2) {
                 GoodsListItemBean.GoodsCouponItemBean coupon = item.getGoodsCoupons().get(2);
                 setCouponView(coupon, llCoupon3, tvCouponHead3, tvCouponName3);
             } else {
                 llCoupon3.setVisibility(View.GONE);
-            }
+            }*/
         } else {
             llCoupon1.setVisibility(View.GONE);
             llCoupon2.setVisibility(View.GONE);

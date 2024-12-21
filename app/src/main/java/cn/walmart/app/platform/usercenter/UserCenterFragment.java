@@ -1438,7 +1438,7 @@ public class UserCenterFragment extends BaseFragment {
                 }
 
                 bean.setMoreStyle(false);
-                bean.setShowNewCustomer("1400".equals(data.getHermesType()));
+                //bean.setShowNewCustomer("1400".equals(data.getHermesType()));
                 bean.setGoodsUnit(data.getUnit());
                 ArrayList<String> nameTags = new ArrayList<>();
                 ArrayList<String> priceTags = new ArrayList<>();

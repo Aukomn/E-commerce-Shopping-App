@@ -1189,8 +1189,10 @@ public class PlatformHomeFragment extends BaseFragment {
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
             //TODO 加载兜底图
             hideLoading();
-            mCmsHomeAdapter.setEmptyView(getEmptyView());
-            mCmsHomeAdapter.setNewData(null);
+            if (mCmsHomeAdapter != null){
+                mCmsHomeAdapter.setEmptyView(getEmptyView());
+                mCmsHomeAdapter.setNewData(null);
+            }
             return;
         }
         mRefreshLy.setEnableLoadMore(true);
