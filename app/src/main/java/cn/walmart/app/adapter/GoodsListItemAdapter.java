@@ -84,9 +84,9 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
                             int width = resource.getWidth();
                             int height = resource.getHeight();
                             params.height = (int) (((float) itemWidth) / width * height);
-
-                            resource = BitmapUtils.zoomImg(resource, params.width, params.height);
-                            Glide.with(mContext).load(resource).into(ivPic);
+                            ivPic.setLayoutParams(params);
+                            //resource = BitmapUtils.zoomImg(resource, params.width, params.height);
+                            Glide.with(mContext).load(item.getPictureUrl()).into(ivPic);
                         }
                     });
             ivPic.setLayoutParams(params);
