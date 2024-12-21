@@ -2698,7 +2698,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     binding.tvTips.setText(result.headerVO.statusDescribe+"");
                 }else {
                     tw_activeNew_timer.setVisibility(View.VISIBLE);
-                    binding.tvTips.setText("后订单关闭,请及时付款");
+                    binding.tvTips.setText("后订单关闭,请及时支付");
                 }
                 tw_activeNew_timer.start(longEndTime - System.currentTimeMillis());
                 tw_activeNew_timer.setOnCountdownEndListener(cv -> new Handler().postDelayed(() -> {

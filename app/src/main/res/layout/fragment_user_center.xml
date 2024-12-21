@@ -130,7 +130,7 @@
                                     android:id="@+id/iv_avatar2"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
-                                    android:src="@mipmap/default_avatar_icon" />
+                                    android:src="@mipmap/picture1" />
 
                             </androidx.cardview.widget.CardView>
 
@@ -309,12 +309,12 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginBottom="@dimen/dp_3"
-                                android:text="张"
                                 android:textColor="@color/white"
                                 android:textSize="12sp"
                                 app:layout_constraintBottom_toBottomOf="@id/tvCardNum"
                                 app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toEndOf="@id/tvCardNum" />
+                                app:layout_constraintStart_toEndOf="@id/tvCardNum"
+                                tools:text="张" />
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
                         <androidx.recyclerview.widget.RecyclerView

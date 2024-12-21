@@ -33,7 +33,7 @@
             android:id="@+id/avatar"
             android:layout_width="@dimen/dp_80"
             android:layout_height="@dimen/dp_80"
-            android:src="@mipmap/default_avatar_icon" />
+            android:src="@mipmap/picture1" />
 
         <RelativeLayout
             android:id="@+id/edit_ava"

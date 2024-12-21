@@ -288,7 +288,8 @@ public class ModuleProduct {
                 binding.tvGoodsDeliveryType.setVisibility(View.VISIBLE);
                 int type;
                 try {
-                    type = Integer.parseInt(it.deliveryTypes.split(",")[0]);
+//                    type = Integer.parseInt(it.deliveryTypes.split(",")[0]);
+                    type = Integer.parseInt(it.deliveryTypes);
                 } catch (Exception e) {
                     binding.tvGoodsDeliveryType.setVisibility(View.GONE);
                     return;

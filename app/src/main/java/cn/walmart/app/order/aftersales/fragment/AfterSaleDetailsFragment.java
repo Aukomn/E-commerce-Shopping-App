@@ -359,9 +359,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                             //returnStatus  退货状态 4000 待审核；4010 审核通过；4020 审核不通过；4030 待验货；4040 验货通过；4041 验货不通过；4099 已完成；9000 已关闭
                             if (orderdetailreturnBean.getCode().equals("0")) {
 
-                               if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getReturnStatus())){
-                                   Log.d("====--->Myorderdetail", "getReturnStatus==" + orderdetailreturnBean.getData().getReturnStatus() + ",getType=" + orderdetailreturnBean.getData().getType() + "," + ",getGoodsReturnType=" + orderdetailreturnBean.getData().getGoodsReturnType());
-                               }
+
                                 tv_apply.setVisibility(View.GONE);
                                 ctl_apply.setVisibility(View.GONE);
                                 actualReturnExtField1 = orderdetailreturnBean.getData().getActualReturnExtField1();
@@ -369,7 +367,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 orderCode = orderdetailreturnBean.getData().getOrderCode();
                                 returnStatus = orderdetailreturnBean.getData().getReturnStatus();
                                 ShStoreId=orderdetailreturnBean.getData().getStoreId();
-
+                                if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getReturnStatus())){
+                                    Log.d("====--->Myorderdetail", orderdetailreturnBeandto.getExtField1()+"===getReturnStatus==" + orderdetailreturnBean.getData().getReturnStatus() + ",getType=" + orderdetailreturnBean.getData().getType() + "," + ",getGoodsReturnType=" + orderdetailreturnBean.getData().getGoodsReturnType());
+                                }
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("4000")) {
                                     tv_arrivestorestarttime.setVisibility(View.GONE);
                                     tv_apply.setText("取消申请");
@@ -454,7 +454,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                         tv_arrivestorestarttime.setTextColor(Color.parseColor("#111314"));
 
                                         if (orderdetailreturnBean.getData().getGoodsReturnType() == 0) {//退款成功
-                                            ctl_address.setVisibility(View.GONE);
+                                            ctl_address.setVisibility(View.VISIBLE);
                                         }else if (orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
                                             if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getArriveStoreStartTime())) {
                                                 if(!orderdetailreturnBeandto.getExtField1().equals("3")){

@@ -82,7 +82,7 @@ public class PersonalInfoFragment extends BaseFragment {
         try {
             UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
 
-            Glide.with(_mActivity).load(userInfoBean.getHeadPicUrl()).error(R.mipmap.picture1).apply(GlideUtils.circleCrop(4)).into(avatar);
+            Glide.with(_mActivity).load(userInfoBean.getHeadPicUrl()).error(R.mipmap.picture1).placeholder(R.mipmap.picture1).apply(GlideUtils.circleCrop(4)).into(avatar);
             try {
                 final String moblie = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
                 personalInfoPhone.setText(moblie);
