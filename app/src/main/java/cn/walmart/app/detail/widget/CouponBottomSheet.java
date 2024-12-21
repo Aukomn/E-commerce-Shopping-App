@@ -85,7 +85,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                 CouponTag couponTag = Objects.requireNonNull(viewModel.couponTag.getValue()).get(0).getCouponTagList().get(it);
                 couponTag.setCouponStatus(2);
                 viewModel.couponTag.setValue(viewModel.couponTag.getValue());
-                if (adapter!=null){
+                if (adapter != null) {
                     adapter.notifyItemChanged(it);
                 }
             }
@@ -199,23 +199,23 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                             itemBinding.tvCouponButton.setText("立即领取");
                             baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
                         }
-                        if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 2) {
-                            if (DateUtil.isEffective(couponTag.getStartTime())) {
-                                itemBinding.tvCouponInvalid.setVisibility(View.VISIBLE);
-                                itemBinding.ivDownSemiCircle.setVisibility(View.GONE);
-                                itemBinding.tvCouponButton.setText("适用商品");
-                                itemBinding.tvCouponButton.setTextColor(0xffed220b);
-                                itemBinding.tvCouponButton.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.shape_goods_coupon_button_bg_2));
-                                baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
-                            } else {
-                                itemBinding.tvCouponInvalid.setVisibility(View.GONE);
-                                itemBinding.ivDownSemiCircle.setVisibility(View.VISIBLE);
-                                itemBinding.tvCouponButton.setTextColor(0xffed220b);
-                                itemBinding.tvCouponButton.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.shape_goods_coupon_button_bg_2));
-                                itemBinding.tvCouponButton.setText("去使用");
-                                baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
-                            }
+//                        if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 2) { //未到时间的优惠券 显示适用商品跳转到凑单页
+                        if (DateUtil.isEffective(couponTag.getStartTime())) {
+                            itemBinding.tvCouponInvalid.setVisibility(View.VISIBLE);
+                            itemBinding.ivDownSemiCircle.setVisibility(View.GONE);
+                            itemBinding.tvCouponButton.setText("适用商品");
+                            itemBinding.tvCouponButton.setTextColor(0xffed220b);
+                            itemBinding.tvCouponButton.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.shape_goods_coupon_button_bg_2));
+                            baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
+                        } else {
+                            itemBinding.tvCouponInvalid.setVisibility(View.GONE);
+                            itemBinding.ivDownSemiCircle.setVisibility(View.VISIBLE);
+                            itemBinding.tvCouponButton.setTextColor(0xffed220b);
+                            itemBinding.tvCouponButton.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.shape_goods_coupon_button_bg_2));
+                            itemBinding.tvCouponButton.setText("去使用");
+                            baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
                         }
+//                        }
 
                         baseViewHolder.addOnClickListener(itemBinding.tvCouponRule.getId());
                     }
@@ -239,7 +239,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                         if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 1) {
                             viewModel.getCouponById(String.valueOf(couponTag.getId()), i);
                         }
-                        if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 2) {
+//                        if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 2) {  //未到时间的优惠券 显示适用商品跳转到凑单页
                             if (getParentFragment() != null) {
                                 dismiss();
                                 ((SupportFragment) getParentFragment())
@@ -250,7 +250,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                                         );
                             }
 
-                        }
+//                        }
                     }
                 });
             }

@@ -13,8 +13,9 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recy_StoreView"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
+            android:layout_height="wrap_content"
+            tools:itemCount="1"
+            tools:listitem="@layout/recy_store_item_layout">
         </androidx.recyclerview.widget.RecyclerView>
 
     </LinearLayout>

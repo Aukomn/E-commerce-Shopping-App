@@ -5,12 +5,14 @@
     <cn.walmart.app.view.Round8ImageView
         android:id="@+id/image_show"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"/>
     <ImageView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentRight="true"
         android:layout_alignParentBottom="true"
-        android:layout_margin="@dimen/dp_12"
+        android:layout_marginRight="2dp"
+        android:layout_marginBottom="2dp"
         android:src="@mipmap/fangda_iconss"/>
 </RelativeLayout>
