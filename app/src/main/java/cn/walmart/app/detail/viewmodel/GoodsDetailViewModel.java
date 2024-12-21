@@ -221,6 +221,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
         Map<String, Object> params = new HashMap<>();
         params.put("mpId", productId);
         params.put("type", "1,2,3,4,5,6,7,8,9,10");
+        params.put("positioner",ShareInfo.getInstance().getPositioner());
         return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProductDetails(params)

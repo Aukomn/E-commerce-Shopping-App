@@ -99,7 +99,9 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         setGoodsTitle(tvTitle, item);
         setText(tvSecondTitle, item.getSecondName());
         int resId = AppCommonValueUtils.getResID(item.getDeliveryType());
+        int deW = 0;
         if (resId != -1) {
+            deW = ScreenUtils.dp2px(40);
             ivSendType.setImageResource(resId);
             ivSendType.setVisibility(View.VISIBLE);
         } else {
@@ -107,29 +109,42 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         }
         if (item.getGoodsCoupons() != null) {
             boolean isMoneyCard = false;
+            float w1 = 0;
             if (item.getGoodsCoupons().size() > 0) {
                 GoodsListItemBean.GoodsCouponItemBean coupon = item.getGoodsCoupons().get(0);
                 isMoneyCard = coupon.getType() == 1;
-                setCouponView(coupon, llCoupon1, tvCouponHead1, tvCouponName1);
+                w1 = setCouponView(coupon, llCoupon1, tvCouponHead1, tvCouponName1);
             } else {
                 llCoupon1.setVisibility(View.GONE);
             }
-            if (!isMoneyCard && item.getGoodsCoupons().size() > 1) {
+            float w2  = 0;
+            if (item.getGoodsCoupons().size() > 1) {
                 GoodsListItemBean.GoodsCouponItemBean coupon = item.getGoodsCoupons().get(1);
                 if (coupon.getType() == 1) {
                     llCoupon2.setVisibility(View.GONE);
                 } else {
-                    setCouponView(coupon, llCoupon2, tvCouponHead2, tvCouponName2);
+                    w2 = setCouponView(coupon, llCoupon2, tvCouponHead2, tvCouponName2);
                 }
             } else {
                 llCoupon2.setVisibility(View.GONE);
             }
-            /*if (resId == -1 && item.getGoodsCoupons().size() > 2) {
+            float w3  = 0;
+            if (item.getGoodsCoupons().size() > 2) {
                 GoodsListItemBean.GoodsCouponItemBean coupon = item.getGoodsCoupons().get(2);
-                setCouponView(coupon, llCoupon3, tvCouponHead3, tvCouponName3);
+                w3 = setCouponView(coupon, llCoupon3, tvCouponHead3, tvCouponName3);
             } else {
                 llCoupon3.setVisibility(View.GONE);
-            }*/
+            }
+
+            if (deW+w1+w2+w3 > itemWidth){
+                llCoupon3.setVisibility(View.GONE);
+            }
+            if (deW+w1+w2 > itemWidth){
+                llCoupon2.setVisibility(View.GONE);
+            }
+            if (deW+w1 > itemWidth){
+                llCoupon1.setVisibility(View.GONE);
+            }
         } else {
             llCoupon1.setVisibility(View.GONE);
             llCoupon2.setVisibility(View.GONE);
@@ -240,8 +255,10 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         }
     }
 
-    private void setCouponView(GoodsListItemBean.GoodsCouponItemBean bean, LinearLayout llCoupon, TextView tvCouponHead, TextView tvCouponName) {
+    private float setCouponView(GoodsListItemBean.GoodsCouponItemBean bean, LinearLayout llCoupon, TextView tvCouponHead, TextView tvCouponName) {
+        float w = tvCouponName.getPaint().measureText(bean.getDesc());
         if (bean.getType() == 1) {
+            w += ScreenUtils.dp2px(49);
             tvCouponHead.setText("");
             llCoupon.setBackgroundResource(R.drawable.bg_goods_coupon_info);
             tvCouponHead.setBackgroundResource(R.drawable.ic_saving_card);
@@ -249,6 +266,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             tvCouponName.setTextColor(Color.parseColor("#0a3c66"));
             tvCouponHead.setVisibility(View.VISIBLE);
         } else if (bean.getType() == 2) {
+            w += ScreenUtils.dp2px(21);
             llCoupon.setBackgroundResource(R.drawable.bg_goods_discout_info);
             tvCouponHead.setBackgroundResource(R.drawable.bg_coupon_pre_tag);
             tvCouponName.setPadding(ScreenUtils.dp2px(2), 0, ScreenUtils.dp2px(4), 0);
@@ -256,6 +274,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             tvCouponHead.setText("券");
             tvCouponHead.setVisibility(View.VISIBLE);
         } else {
+            w += ScreenUtils.dp2px(6);
             llCoupon.setBackgroundResource(R.drawable.bg_goods_discout_info);
             tvCouponName.setPadding(ScreenUtils.dp2px(2), 0, ScreenUtils.dp2px(4), 0);
             tvCouponName.setTextColor(Color.parseColor("#ed220b"));
@@ -263,6 +282,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         }
         tvCouponName.setText(bean.getDesc());
         llCoupon.setVisibility(View.VISIBLE);
+        return w;
     }
 
     private void setImage(ImageView iv, String str) {
