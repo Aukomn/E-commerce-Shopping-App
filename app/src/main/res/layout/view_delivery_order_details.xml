@@ -123,12 +123,12 @@
             android:drawablePadding="@dimen/dp_4"
             android:text="配送详情"
             android:textColor="@color/color_0787f3"
-            android:textSize="13sp" />
+            android:textSize="13dp" />
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recy_imageView"
             android:layout_width="@dimen/dp_50"
-            android:layout_height="@dimen/dp_50"
             android:layout_marginTop="@dimen/dp_10"
+            android:layout_height="@dimen/dp_50"
             android:visibility="gone"
             android:layout_alignParentRight="true"/>
 

@@ -2,49 +2,35 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#ffffff"
     android:orientation="vertical">
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="80dp"
-        android:background="#f8f8f8">
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="30dp"
-            android:layout_alignParentBottom="true"
-            android:layout_marginBottom="6dp">
-            <ImageView
-                android:id="@+id/back_iv"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_centerVertical="true"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:padding="10dp"
-                android:src="@mipmap/ic_goback" />
+        android:layout_marginTop="@dimen/dp_24"
+        android:layout_height="@dimen/dp_48">
 
-            <TextView
-                android:id="@+id/title_tv"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerInParent="true"
-                android:text="经营资质"
-                android:textColor="#000000"
-                android:textSize="16dp"
-                android:textStyle="bold" />
-        </RelativeLayout>
+        <ImageView
+            android:id="@+id/back_iv"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_centerVertical="true"
+            android:paddingStart="@dimen/dp_16"
+            android:paddingEnd="@dimen/dp_16"
+            android:src="@drawable/ic_goback" />
+
+        <TextView
+            android:id="@+id/title_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:textColor="@color/color_111314"
+            android:textSize="@dimen/sp_18"
+            android:textStyle="bold" />
     </RelativeLayout>
 
-    <LinearLayout
+    <WebView
+        android:id="@+id/detail_wb"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
-        <ListView
-            android:id="@+id/protocol_list_view"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:divider="@null"
-            />
-    </LinearLayout>
+        android:padding="@dimen/dp_16" />
 </LinearLayout>
