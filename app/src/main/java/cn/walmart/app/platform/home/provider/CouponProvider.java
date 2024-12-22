@@ -172,6 +172,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                     LogUtils.d(TAG,"CouponInfo getCouponInfoById success");
                     if (result.isSuccessful()) {
                         if (result.getData() != null && result.getData().getListObj() != null && result.getData().getListObj().size() > 0){
+                            helper.setGone(R.id.ly_item,true);
                             setCouponAdapter(result.getData().getListObj(),helper,rowCouponNum);
                         }else {
                             LogUtils.d(TAG,"CouponInfo listObj is null");
