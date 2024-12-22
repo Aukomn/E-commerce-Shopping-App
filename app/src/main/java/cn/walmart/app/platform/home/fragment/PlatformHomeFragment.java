@@ -344,7 +344,7 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     @SuppressLint("WrongConstant")
-    @OnClick({R.id.iv_scan, R.id.ly_search, R.id.ly_search_style_A, R.id.clPlatformHomeTop,
+    @OnClick({R.id.iv_scan, R.id.ly_search, R.id.ly_search_style_A, R.id.vSearch,R.id.ivLocation,
             R.id.ly_message, R.id.ly_message_style_A, R.id.tv_location_open,
             R.id.city_name, R.id.city_name_style_A, R.id.location_view_close,
             R.id.iv_location_icon_style_A, R.id.tvDeliveryTime,
@@ -357,7 +357,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 break;*/
             case R.id.ly_search:
             case R.id.ly_search_style_A:
-            case R.id.clPlatformHomeTop:
+            case R.id.vSearch:
                 ((SupportFragment) getParentFragment()).start(PlatformSearchFragment.newInstance("platformHome"));
                 break;
             case R.id.ly_message:
@@ -381,6 +381,7 @@ public class PlatformHomeFragment extends BaseFragment {
             case R.id.iv_location_icon_style_A:
             case R.id.iv_down_icon_style_A:
             case R.id.tvDeliveryTime:
+            case R.id.ivLocation:
 //            case R.id.tv_open_positioning:
 //                goToLocation = true;
                 ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
@@ -502,11 +503,17 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     private void setStatusBarColor() {
-        if (!StringUtil.isEmpty(statusBarColor)) {
-            ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(statusBarColor).init();
-        } else {
-            ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#0787F3").init();
+        if (clPlatformHomeTop.getVisibility() == View.VISIBLE){
+            ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#ffffff").init();
+        }else {
+            if (!StringUtil.isEmpty(statusBarColor)) {
+                ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(statusBarColor).init();
+                mSearchBarLy_style_A.setBackgroundColor(Color.parseColor(statusBarColor));
+            } else {
+                ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#0787F3").init();
+            }
         }
+
     }
 
     /**
@@ -1430,11 +1437,11 @@ public class PlatformHomeFragment extends BaseFragment {
                 String color = backgroundBean.getColor();
                 if (!StringUtil.isEmpty(color)) {
                     statusBarColor = color;
-                    ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(color).init();
-                    mSearchBarLy_style_A.setBackgroundColor(Color.parseColor(color));
+                    setStatusBarColor();
                 } else {
                     ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#ffffff").init();
                 }
+
             }
 
             if (!StringUtil.isEmpty(searchIcon)) {
