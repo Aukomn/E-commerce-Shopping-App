@@ -114,10 +114,10 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     private ArrayList<GoodsListItemBean.GoodsCouponItemBean> fixCouponData(CategoryProductEntity data) {
         ArrayList<GoodsListItemBean.GoodsCouponItemBean> couponList = new ArrayList<>();
-        int count = 3;
+        int count = 2;//最多显示2张券
         if (data.couponTagList != null) {
             if (data.optionTagList != null && data.optionTagList.size() > 0) {
-                count = 2;
+                count--;
             }
             for (CategoryProductsPriceEntity.CouponTag coupon : data.couponTagList) {
                 if (count > 0) {
@@ -138,7 +138,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             }
         }
         if (data.optionTagList != null) {
-            count = 3 - couponList.size();
+            count = 2 - couponList.size();
             for (CategoryProductsPriceEntity.OptionTag optionTag : data.optionTagList) {
                 if (count > 0) {
                     GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
@@ -157,7 +157,6 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     }
 
     private void setDeliveryAndCouponLayout(BaseViewHolder holder, CategoryProductEntity item) {
-        View deliverySalesLayout = holder.getView(R.id.llTags);
         int screenWidth = ScreenUtils.getScreenWidthNew();
         int itemWidth = (screenWidth - ScreenUtils.dp2px(104));
         int deW = 0;

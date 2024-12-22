@@ -381,17 +381,15 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                 bean.setPriceTags(priceTags);
                 bean.setNameTags(nameTags);
                 ArrayList<GoodsListItemBean.GoodsCouponItemBean> couponList = new ArrayList<>();
-                int count = 3;
+                int count = 2;
                 if (data.getCouponTagList() != null){
                     if (data.optionTagList != null && data.optionTagList.size() > 0){
-                        count = 2;
+                        count--;
                     }
-                    boolean isHavaCard = false;
                     for (CategoryProductsPriceEntity.CouponTag coupon : data.getCouponTagList()){
                         if (count > 0){
                             GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
                             if (coupon.isInterestCard == 1){
-                                isHavaCard = true;
                                 option.setType(1);
                             }else {
                                 option.setType(2);
@@ -407,7 +405,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                     }
                 }
                 if (data.optionTagList != null){
-                    count = 3 - couponList.size();
+                    count = 2 - couponList.size();
                     for (CategoryProductsPriceEntity.OptionTag optionTag : data.optionTagList){
                         if (count > 0){
                             GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
