@@ -126,6 +126,7 @@ public class CategoryViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
+                    hideLoading();
                     if (result.isSuccess()) {
                         if (!ObjectUtils.isEmpty(result) && result.getData().containsKey(body.getNavCategoryIds())) {
                             String str = result.getData().get(body.getNavCategoryIds());

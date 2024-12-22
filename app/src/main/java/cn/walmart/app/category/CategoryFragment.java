@@ -834,7 +834,6 @@ public class CategoryFragment extends BaseFragment {
             isPositionerSuccess = false;
         } else {
             mViewModel.getCateList(this);
-            searchViewModel.getFilter(CategoryFragment.this);
             if (AccountHelper.getInstance().isLogin()) {
                 mViewModel.updateCartCount();
             }
@@ -842,7 +841,7 @@ public class CategoryFragment extends BaseFragment {
     }
 
     private void getProducts() {
-//        Log.d(CategoryFragment.class.getName(), "get product with param:" + JsonHelper.parseObj2Json(params));
+        showLoading();
         mViewModel.getProducts(CategoryFragment.this, params);
     }
 
@@ -1027,6 +1026,7 @@ public class CategoryFragment extends BaseFragment {
         if (AccountHelper.getInstance().isLogin() && showBack) {
             detailsViewModel.getCartCount(CategoryFragment.this);
         }
+        searchViewModel.getFilter(CategoryFragment.this);
     }
 
     private void setThreeCategoryData(List<SecondaryCategoryEntity> data) {
