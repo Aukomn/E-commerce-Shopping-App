@@ -51,13 +51,20 @@
         android:paddingTop="@dimen/dp_12"
         android:orientation="vertical"
         tools:visibility="visible">
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recy_PJBQView"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            tools:itemCount="1"
-            tools:listitem="@layout/recy_shoppingjia_item_layout" >
-        </androidx.recyclerview.widget.RecyclerView>
+            android:layout_height="wrap_content">
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recy_PJBQView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none"
+                android:nestedScrollingEnabled="false"
+                tools:itemCount="1"
+                tools:listitem="@layout/recy_shoppingjia_item_layout" >
+            </androidx.recyclerview.widget.RecyclerView>
+
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"

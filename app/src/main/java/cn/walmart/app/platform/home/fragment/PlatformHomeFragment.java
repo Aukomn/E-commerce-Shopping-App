@@ -638,14 +638,13 @@ public class PlatformHomeFragment extends BaseFragment {
             if (dy > 500) {
 //                addRVItemDecorationToMeasure();
 
-                if (decorationRecy == null && mCmsHomeAdapter != null
+                if (mCmsHomeAdapter != null
                         && mCmsHomeAdapter.getData() != null
                         && !mCmsHomeAdapter.getData().isEmpty()
-                        && recyclerCount != mCmsHomeAdapter.getData().size()) {
-                    recyclerCount = mCmsHomeAdapter.getData().size();
+                        && (recyclerCount != mCmsHomeAdapter.getData().size()||recyclerCount==0 || tabsIndex == -1)) {
                     List<PlatformPageMultiItem> multiItems = mCmsHomeAdapter.getData();
-
-                    for (int i = 0; i < mCmsHomeAdapter.getData().size(); i++) {
+                    recyclerCount = multiItems.size();
+                    for (int i = 0; i < multiItems.size(); i++) {
                         Log.e("plaframHome", "position--" + i + "--type" + multiItems.get(i).getItemType());
                         if (multiItems.get(i).getItemType() == CmsHomeAdapter.ITEM_TABS) {
                             tabsIndex = i;
@@ -1298,7 +1297,6 @@ public class PlatformHomeFragment extends BaseFragment {
         for (int i = 0; i < itemDecorationCount; i++) {
             mContainerRV.removeItemDecorationAt(i);
         }
-        decorationRecy = null;
         positionList.clear();
         defaultTab = 0;
         adimationShow();
@@ -1824,14 +1822,9 @@ public class PlatformHomeFragment extends BaseFragment {
                     }
                     switch (type) {
                         case 1:
-                            if (!TextUtils.isEmpty(time)) {
-                                tvDeliveryTime.setText("最快" + time + "送达");
-                            }
-                            break;
                         case 2:
-                        case 3:
                             if (!TextUtils.isEmpty(day)) {
-                                if ("1".equals(day)) {
+                                if("0".equals(day)){} else if ("1".equals(day)) {
                                     data = "明天";
                                 } else if ("2".equals(day)) {
                                     data = "后天";
@@ -1841,6 +1834,20 @@ public class PlatformHomeFragment extends BaseFragment {
                             }
                             if (!TextUtils.isEmpty(time) || !TextUtils.isEmpty(data)) {
                                 tvDeliveryTime.setText("最快" + data + time + "送达");
+                            }
+                            break;
+                        case 3:
+                            if (!TextUtils.isEmpty(day)) {
+                                if("0".equals(day)){} else if ("1".equals(day)) {
+                                    data = "明天";
+                                } else if ("2".equals(day)) {
+                                    data = "后天";
+                                } else {
+                                    data = DateUtil.getAfterTime(Integer.valueOf(day), "MM月dd日");
+                                }
+                            }
+                            if (!TextUtils.isEmpty(data)) {
+                                tvDeliveryTime.setText("最快" + data + "送达");
                             }
                             break;
                         case 4:

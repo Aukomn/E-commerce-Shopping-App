@@ -253,7 +253,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         tv_arrivestorestarttime.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (tv_arrivestorestarttime.getText().toString().contains("请选择取货时间")) {
+                if (tv_arrivestorestarttime.getText().toString().contains("时间")) {
                     selectTimeDialog.show();
                 } else if (tv_arrivestorestarttime.getText().toString().contains("联系门店")) {
                     getShopData(ShStoreId);
@@ -327,6 +327,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 options.put("arriveStoreStartTime", list.get(0));
                 options.put("arriveStoreEndTime", list.get(1));
                 selectTimeResult = list.get(0) + "-" + list.get(1).split(" ")[1];
+                Log.d("===时间==","=="+selectTimeResult);
                 selectTimeResultDialog.selectTime(selectTimeResult);
                 selectTimeResultDialog.show();
 
@@ -528,25 +529,40 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 SpannableString span3 = StringUtil.changTVsize("" + PriceUtils.formatPrice(result_total_money), 0.7f);//包装费不显示负号
                                 tv_total_money.setText(span3);
                                 if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getActualReturnPackagingFee())&&!TextUtils.isEmpty(orderdetailreturnBean.getData().getFreight())) {
-                                    tv_freight.setText("(含包装费" + PriceUtils.formatPrice(orderdetailreturnBean.getData().getActualReturnPackagingFee() )+ ",运费" + PriceUtils.formatPrice(orderdetailreturnBean.getData().getFreight()) + ")");
-                                    double price=Double.parseDouble(orderdetailreturnBean.getData().getActualReturnPackagingFee())+Double.parseDouble(orderdetailreturnBean.getData().getFreight());
-                                    double pricess=Double.parseDouble(result_total_money)+price;
-                                    SpannableString span1 = StringUtil.changTVsize("" + PriceUtils.formatPrice(pricess), 0.7f);//包装费不显示负号
-                                    tv_total_money.setText(span1);
-                                    if(pricess>0){
-                                        tv_freight.setVisibility(View.VISIBLE);
+                                   String baozhuangtext="";
+                                    String yunfeiText="";
+                                    double baoozhuan=Double.parseDouble(orderdetailreturnBean.getData().getActualReturnPackagingFee());
+                                    if(baoozhuan>0){
+                                        baozhuangtext= "包装费"+PriceUtils.formatPrice(orderdetailreturnBean.getData().getActualReturnPackagingFee() );
+                                    }
+                                    double yunfeiPrice=Double.parseDouble(orderdetailreturnBean.getData().getFreight());
+                                    if(yunfeiPrice>0){
+                                        yunfeiText= "运费"+PriceUtils.formatPrice(orderdetailreturnBean.getData().getFreight() );
+                                    }
+                                    tv_freight.setVisibility(View.VISIBLE);
+                                    if(baoozhuan>0&&yunfeiPrice>0){
+                                        tv_freight.setText("(含" +baozhuangtext+ "," + yunfeiText+ ")");
+                                    }else if(baoozhuan>0){
+                                        tv_freight.setText("(含" +baozhuangtext+ ")");
+                                    }else if(yunfeiPrice>0){
+                                        tv_freight.setText("(含" +baozhuangtext+ ")");
                                     }else {
                                         tv_freight.setVisibility(View.GONE);
                                     }
 
-                                }else if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getActualReturnPackagingFee())){
-                                    tv_freight.setVisibility(View.VISIBLE);
-                                    tv_freight.setText("(含包装费" +PriceUtils.formatPrice(orderdetailreturnBean.getData().getActualReturnPackagingFee())+")" );
-                                    double price=Double.parseDouble(orderdetailreturnBean.getData().getActualReturnPackagingFee());
+                                    double price=Double.parseDouble(orderdetailreturnBean.getData().getActualReturnPackagingFee())+Double.parseDouble(orderdetailreturnBean.getData().getFreight());
                                     double pricess=Double.parseDouble(result_total_money)+price;
                                     SpannableString span1 = StringUtil.changTVsize("" + PriceUtils.formatPrice(pricess), 0.7f);//包装费不显示负号
                                     tv_total_money.setText(span1);
-                                    if(pricess>0){
+
+                                }else if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getActualReturnPackagingFee())){
+                                    tv_freight.setVisibility(View.VISIBLE);
+                                    tv_freight.setText("(含包装费" +PriceUtils.formatPrice(orderdetailreturnBean.getData().getActualReturnPackagingFee())+")" );
+                                    double baozhuanprice=Double.parseDouble(orderdetailreturnBean.getData().getActualReturnPackagingFee());
+                                    double pricess=Double.parseDouble(result_total_money)+baozhuanprice;
+                                    SpannableString span1 = StringUtil.changTVsize("" + PriceUtils.formatPrice(pricess), 0.7f);//包装费不显示负号
+                                    tv_total_money.setText(span1);
+                                    if(baozhuanprice>0){
                                         tv_freight.setVisibility(View.VISIBLE);
                                     }else {
                                         tv_freight.setVisibility(View.GONE);
@@ -555,11 +571,11 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 }else  if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getFreight())){
                                     tv_freight.setVisibility(View.VISIBLE);
                                     tv_freight.setText("(含运费" + orderdetailreturnBean.getData().getFreight() + ")");
-                                    double price=Double.parseDouble(orderdetailreturnBean.getData().getFreight());
-                                    double pricess=Double.parseDouble(result_total_money)+price;
+                                    double yunfeiprice=Double.parseDouble(orderdetailreturnBean.getData().getFreight());
+                                    double pricess=Double.parseDouble(result_total_money)+yunfeiprice;
                                     SpannableString span1 = StringUtil.changTVsize("" + PriceUtils.formatPrice(pricess), 0.7f);//包装费不显示负号
                                     tv_total_money.setText(span1);
-                                    if(pricess>0){
+                                    if(yunfeiprice>0){
                                         tv_freight.setVisibility(View.VISIBLE);
                                     }else {
                                         tv_freight.setVisibility(View.GONE);
@@ -606,6 +622,8 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     tv_returnremark.setText("拒收");
                                 }else if(orderdetailreturnBean.getData().getReturnReason().equals("1009")){
                                     tv_returnremark.setText("缺货");
+                                }else  if(orderdetailreturnBean.getData().getReturnReason().equals("2007")){
+                                    tv_returnremark.setText("其他");
                                 }
                                 tv_returnreason.setText(orderdetailreturnBean.getData().getReturnRemark());
 
@@ -685,7 +703,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 tv_arrivestorestarttime.setText(Html.fromHtml(timeContent));
             }
         } else {
-            tv_arrivestorestarttime.setText("请选择取货时间");
+            tv_arrivestorestarttime.setText(""+orderdetailreturnBeandto.getReturnStatusNote());
 
         }
     }

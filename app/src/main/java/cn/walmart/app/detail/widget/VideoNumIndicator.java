@@ -9,6 +9,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.text.TextPaint;
 import android.util.AttributeSet;
+import android.view.MotionEvent;
 
 import androidx.annotation.NonNull;
 
@@ -42,6 +43,8 @@ public class VideoNumIndicator extends BaseIndicator {
     private ArrayList<GoodsBannerBean> list;
     private ArrayList<String> positionIndicator;
     private int videoCount = 0;
+
+    private VideoNumIndicatorCallBack callBack;
 
 
     public VideoNumIndicator(Context context) {
@@ -172,4 +175,25 @@ public class VideoNumIndicator extends BaseIndicator {
         }
     }
 
+    @Override
+    public boolean onTouchEvent(MotionEvent event) {
+
+        if (event.getAction() == MotionEvent.ACTION_DOWN) {
+            float x = event.getX();
+
+            if (x <=(videoIndicatorWidth + spacing + indicatorWidth)/2) {
+                callBack.click(0);
+                return true;
+            }else {
+                callBack.click(1);
+
+                return true;
+            }
+        }
+        return super.onTouchEvent(event);
+    }
+
+    public void setCallBack(VideoNumIndicatorCallBack callBack) {
+        this.callBack = callBack;
+    }
 }

@@ -4,6 +4,7 @@ import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
 import android.text.Html;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
@@ -25,6 +26,7 @@ public class SelectTimeResultDialog extends Dialog {
     }
     String result;
     public void  selectTime(String result){
+        Log.d("===result==","=="+result);
         this.result=result;
     }
     @Override
@@ -61,14 +63,21 @@ public class SelectTimeResultDialog extends Dialog {
         try {
             LocalDate localDate=LocalDate.now();
             LocalDate  tomorrow=  localDate.plusDays(1);
-            String startime=result.split(" ")[1];
-            String endtime=result.split(" ")[1];
+            String datatime=result.split(" ")[0];
+            String datatimeHour=result.split(" ")[1];
+
+            String startime=datatimeHour.split("-")[0];
+            String endtime=datatimeHour.split("-")[1];
+
+//            String endtime1=result.split(" ")[1].split("-")[0];
+//            String endtime2=result.split(" ")[1].split("-")[1];
             String startimeD=startime.split(":")[0]+":"+startime.split(":")[1];
+
             String endtimeD=endtime.split(":")[0]+":"+endtime.split(":")[1];
             String TimeContent="";
-            if(localDate.toString().equals(result.split(" ")[0])){
+            if(localDate.toString().equals(datatime)){
                 TimeContent="今天"+startimeD+"-"+endtimeD;
-            }else if(tomorrow.toString().equals(result.split(" ")[0])){
+            }else if(tomorrow.toString().equals(datatime)){
                 TimeContent="明天"+startimeD+"-"+endtimeD;
             }else {
                 TimeContent=result.split(" ")[0]+startimeD+"-"+endtimeD;

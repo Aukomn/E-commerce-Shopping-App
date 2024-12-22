@@ -439,7 +439,6 @@ public class CategoryFragment extends BaseFragment {
 
         productAdapter.setOnAddShoppingListener((item, position)
                 -> AccountHelper.getInstance().doLoginIfNeed(CategoryFragment.this, currentFragment -> {
-
             if (showBack) {
                 AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
                 AddCartReq params = AddCartReq.getParams();
@@ -475,6 +474,7 @@ public class CategoryFragment extends BaseFragment {
         }));
 
         productAdapter.setOnItemClickListener((baseQuickAdapter, v, i) -> {
+            isPositionerSuccess = true;
             // 进入商品详情
             long mpId = Objects.requireNonNull(productAdapter.getItem(i)).mpId;
 //            start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
@@ -837,7 +837,6 @@ public class CategoryFragment extends BaseFragment {
             isPositionerSuccess = false;
         } else {
             mViewModel.getCateList(this);
-            searchViewModel.getFilter(CategoryFragment.this);
             if (AccountHelper.getInstance().isLogin()) {
                 mViewModel.updateCartCount();
             }
@@ -845,7 +844,7 @@ public class CategoryFragment extends BaseFragment {
     }
 
     private void getProducts() {
-//        Log.d(CategoryFragment.class.getName(), "get product with param:" + JsonHelper.parseObj2Json(params));
+        showLoading();
         mViewModel.getProducts(CategoryFragment.this, params);
     }
 
@@ -1030,6 +1029,7 @@ public class CategoryFragment extends BaseFragment {
         if (AccountHelper.getInstance().isLogin() && showBack) {
             detailsViewModel.getCartCount(CategoryFragment.this);
         }
+        searchViewModel.getFilter(CategoryFragment.this);
     }
 
     private void setThreeCategoryData(List<SecondaryCategoryEntity> data) {
