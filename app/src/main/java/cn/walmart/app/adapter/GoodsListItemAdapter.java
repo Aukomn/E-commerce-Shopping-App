@@ -108,11 +108,9 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             ivSendType.setVisibility(View.GONE);
         }
         if (item.getGoodsCoupons() != null) {
-            boolean isMoneyCard = false;
             float w1 = 0;
             if (item.getGoodsCoupons().size() > 0) {
                 GoodsListItemBean.GoodsCouponItemBean coupon = item.getGoodsCoupons().get(0);
-                isMoneyCard = coupon.getType() == 1;
                 w1 = setCouponView(coupon, llCoupon1, tvCouponHead1, tvCouponName1);
             } else {
                 llCoupon1.setVisibility(View.GONE);
@@ -128,17 +126,17 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             } else {
                 llCoupon2.setVisibility(View.GONE);
             }
-            float w3  = 0;
+            /*float w3  = 0;
             if (item.getGoodsCoupons().size() > 2) {
                 GoodsListItemBean.GoodsCouponItemBean coupon = item.getGoodsCoupons().get(2);
                 w3 = setCouponView(coupon, llCoupon3, tvCouponHead3, tvCouponName3);
             } else {
                 llCoupon3.setVisibility(View.GONE);
-            }
+            }*/
 
-            if (deW+w1+w2+w3 > itemWidth){
+            /*if (deW+w1+w2+w3 > itemWidth){
                 llCoupon3.setVisibility(View.GONE);
-            }
+            }*/
             if (deW+w1+w2 > itemWidth){
                 llCoupon2.setVisibility(View.GONE);
             }
