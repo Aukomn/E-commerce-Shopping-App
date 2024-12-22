@@ -57,7 +57,7 @@ public class AppCommonValueUtils {
                 imageView.setImageResource(R.mipmap.send_fast);
                 break;
             case 2:
-                imageView.setImageResource(R.mipmap.mine_half_day_delivery);
+                imageView.setImageResource(R.mipmap.send_half_day);
                 break;
             case 3:
                 imageView.setImageResource(R.mipmap.send_whole_city);
@@ -83,7 +83,7 @@ public class AppCommonValueUtils {
                 imageView.setImageResource(R.mipmap.send_fast);
                 break;
             case "准时达":
-                imageView.setImageResource(R.mipmap.mine_half_day_delivery);
+                imageView.setImageResource(R.mipmap.send_half_day);
                 break;
             case "全城配":
                 imageView.setImageResource(R.mipmap.send_whole_city);
