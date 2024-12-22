@@ -409,7 +409,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 //                                            ctl_address.setVisibility(View.GONE);
 //                                        }
 //                                    }
-                                    tv_arrivestorestarttime.setVisibility(View.GONE);
+                                    ctl_address.setVisibility(View.GONE);
 //
 
                                 }
@@ -421,8 +421,10 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                             //待验货状态下且没有选择取货时间显示选择取货时间按钮
                                             setTimeData(orderdetailreturnBean.getData().getArriveStoreStartTime(),orderdetailreturnBean.getData().getArriveStoreEndTime(),true);
                                         }else if (orderdetailreturnBean.getData().getGoodsReturnType() == 0){//前往门店退货
+                                            tv_name_phone.setVisibility(View.GONE);
                                             tv_arrivestorestarttime.setText("联系门店");
                                             tv_arrivestorestarttime.setTextColor(Color.parseColor("#0787F3"));
+                                            tv_arrivestorestarttime.setCompoundDrawables(null, null, null, null);
                                             tv_arrivestorestarttime.setVisibility(View.VISIBLE);
                                         }
                                     }
@@ -439,12 +441,14 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("4099")) {
                                     tv_arrivestorestarttime.setText("联系门店");
+                                    tv_arrivestorestarttime.setCompoundDrawables(null, null, null, null);
                                     tv_arrivestorestarttime.setTextColor(Color.parseColor("#0787F3"));
                                     tv_arrivestorestarttime.setVisibility(View.VISIBLE);
                                     if (orderdetailreturnBean.getData().getType() == 1) {//仅退款
                                         if (orderdetailreturnBean.getData().getGoodsReturnType() == 0) {//退款成功
                                             tv_name_phone.setVisibility(View.GONE);
-                                            tv_consigneeAddress.setText("" + orderdetailreturnBean.getData().getFullGoodReceiverAddress());
+                                            tv_consigneeAddress.setText("门店地址：" + orderdetailreturnBean.getData().getFullGoodReceiverAddress());
+                                            tv_consigneeAddress.setTextColor(Color.parseColor("#111314"));
                                             tv_consigneeAddress.setVisibility(View.VISIBLE);
                                             ctl_address.setVisibility(View.GONE);
                                         }else {
@@ -452,13 +456,14 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                                         }
                                     }else  if (orderdetailreturnBean.getData().getType() == 3){//退货退款
-                                        tv_arrivestorestarttime.setTextColor(Color.parseColor("#111314"));
 
                                         if (orderdetailreturnBean.getData().getGoodsReturnType() == 0) {//退款成功
+                                            tv_name_phone.setVisibility(View.GONE);
                                             ctl_address.setVisibility(View.VISIBLE);
                                         }else if (orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
                                             if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getArriveStoreStartTime())) {
                                                 if(!orderdetailreturnBeandto.getExtField1().equals("3")){
+                                                    tv_arrivestorestarttime.setTextColor(Color.parseColor("#111314"));
                                                     tv_arrivestorestarttime.setVisibility(View.VISIBLE);
                                                     setTimeData(orderdetailreturnBean.getData().getArriveStoreStartTime(),orderdetailreturnBean.getData().getArriveStoreEndTime(),true);
                                                 }else {
@@ -481,6 +486,15 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     tv_arrivestorestarttime.setVisibility(View.GONE);
                                     if(orderdetailreturnBean.getData().getType() == 1&&orderdetailreturnBean.getData().getGoodsReturnType() == 0){//已取消售后
                                         ctl_address.setVisibility(View.GONE);
+                                    }else if(orderdetailreturnBean.getData().getType() == 3&&orderdetailreturnBean.getData().getGoodsReturnType() == 0){
+                                        tv_name_phone.setVisibility(View.GONE);
+                                        ctl_address.setVisibility(View.VISIBLE);
+                                        ctl_pick_time.setVisibility(View.VISIBLE);
+                                        tv_arrivestorestarttime.setCompoundDrawables(null, null, null, null);
+                                        tv_arrivestorestarttime.setTextColor(Color.parseColor("#0787F3"));
+                                        tv_arrivestorestarttime.setText("联系门店");
+                                        tv_arrivestorestarttime.setVisibility(View.VISIBLE);
+
                                     }
                                 }
 
@@ -631,6 +645,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     tv_name_phone.setText(orderdetailreturnBean.getData().getGoodReceiverName() + "  " + orderdetailreturnBean.getData().getGoodReceiverMobile());
                                     tv_consigneeAddress.setText("" + orderdetailreturnBean.getData().getFullGoodReceiverAddress());
                                 }
+
 
                                 if (!orderdetailreturnBean.getData().getStoreId().isEmpty()) {
                                     storeInfo(orderdetailreturnBean.getData().getStoreId());
@@ -793,7 +808,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 contactMobileNo = storeInfoBean.getData().getContactMobileNo();
                                 tv_storeid.setText(storeInfoBean.getData().getStoreName());
                                 if (orderdetailreturnBeandto.getType() == 3 && orderdetailreturnBeandto.getGoodsReturnType() == 0) {
-                                    tv_consigneeAddress.setText(""+storeInfoBean.getData().getProvinceName() + storeInfoBean.getData().getCityName() + storeInfoBean.getData().getRegionName() + storeInfoBean.getData().getDetailAddress());
+                                    tv_consigneeAddress.setText("门店地址："+storeInfoBean.getData().getProvinceName() + storeInfoBean.getData().getCityName() + storeInfoBean.getData().getRegionName() + storeInfoBean.getData().getDetailAddress());
+                                    tv_consigneeAddress.setTextColor(Color.parseColor("#111314"));
+
                                 }
                             }
                         } catch (Exception e) {
