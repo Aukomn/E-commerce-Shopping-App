@@ -444,7 +444,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     if (orderdetailreturnBean.getData().getType() == 1) {//仅退款
                                         if (orderdetailreturnBean.getData().getGoodsReturnType() == 0) {//退款成功
                                             tv_name_phone.setVisibility(View.GONE);
-                                            tv_consigneeAddress.setText("门店地址:" + orderdetailreturnBean.getData().getFullGoodReceiverAddress());
+                                            tv_consigneeAddress.setText("" + orderdetailreturnBean.getData().getFullGoodReceiverAddress());
                                             tv_consigneeAddress.setVisibility(View.VISIBLE);
                                             ctl_address.setVisibility(View.GONE);
                                         }else {
@@ -541,7 +541,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     }
                                     tv_freight.setVisibility(View.VISIBLE);
                                     if(baoozhuan>0&&yunfeiPrice>0){
-                                        tv_freight.setText("(含" +baozhuangtext+ "," + yunfeiText+ ")");
+                                        tv_freight.setText("(含" +baozhuangtext+ "，" + yunfeiText+ ")");
                                     }else if(baoozhuan>0){
                                         tv_freight.setText("(含" +baozhuangtext+ ")");
                                     }else if(yunfeiPrice>0){
@@ -629,7 +629,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                                 if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getGoodReceiverName())) {
                                     tv_name_phone.setText(orderdetailreturnBean.getData().getGoodReceiverName() + "  " + orderdetailreturnBean.getData().getGoodReceiverMobile());
-                                    tv_consigneeAddress.setText("门店地址:" + orderdetailreturnBean.getData().getFullGoodReceiverAddress());
+                                    tv_consigneeAddress.setText("" + orderdetailreturnBean.getData().getFullGoodReceiverAddress());
                                 }
 
                                 if (!orderdetailreturnBean.getData().getStoreId().isEmpty()) {
@@ -789,12 +789,11 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                             Log.v("--->storeInfo", "storeInfo=" + reuslt);
                             StoreInfoBean storeInfoBean = JSON.parseObject(reuslt, StoreInfoBean.class);
                             if (storeInfoBean.getCode().equals("0")) {
-
                                 tv_detailAddress.setText(storeInfoBean.getData().getProvinceName() + storeInfoBean.getData().getCityName() + storeInfoBean.getData().getRegionName() + storeInfoBean.getData().getDetailAddress());
                                 contactMobileNo = storeInfoBean.getData().getContactMobileNo();
                                 tv_storeid.setText(storeInfoBean.getData().getStoreName());
                                 if (orderdetailreturnBeandto.getType() == 3 && orderdetailreturnBeandto.getGoodsReturnType() == 0) {
-                                    tv_consigneeAddress.setText("门店地址："+storeInfoBean.getData().getProvinceName() + storeInfoBean.getData().getCityName() + storeInfoBean.getData().getRegionName() + storeInfoBean.getData().getDetailAddress());
+                                    tv_consigneeAddress.setText(""+storeInfoBean.getData().getProvinceName() + storeInfoBean.getData().getCityName() + storeInfoBean.getData().getRegionName() + storeInfoBean.getData().getDetailAddress());
                                 }
                             }
                         } catch (Exception e) {
@@ -874,9 +873,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                             String results = responseBody.string();
                             Log.v("--->orderdetailcancel", "results=" + results);
                             SelectTimeBean selectTimeBean = new Gson().fromJson(results, SelectTimeBean.class);
-                            for (int index = 0; index < selectTimeBean.getData().getArriveStoreTimeList().size(); index++) {
-                                selectTimeBean.getData().getArriveStoreTimeList().get(index).setCanChoice(false);
-                            }
+//                            for (int index = 0; index < selectTimeBean.getData().getArriveStoreTimeList().size(); index++) {
+//                                selectTimeBean.getData().getArriveStoreTimeList().get(index).setCanChoice(false);
+//                            }
                             selectTimeDialog.setList(selectTimeBean.getData().getArriveStoreTimeList(), selectTimeBean.getData().getDate());
 
                         } catch (Exception e) {

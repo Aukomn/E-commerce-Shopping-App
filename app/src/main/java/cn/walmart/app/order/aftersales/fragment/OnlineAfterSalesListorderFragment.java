@@ -425,9 +425,9 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                             String results = responseBody.string();
                             Log.d("====时间--->", "results=" + results);
                             SelectTimeBean selectTimeBean = new Gson().fromJson(results, SelectTimeBean.class);
-                            for (int index = 0; index < selectTimeBean.getData().getArriveStoreTimeList().size(); index++) {
-                                selectTimeBean.getData().getArriveStoreTimeList().get(index).setCanChoice(false);
-                            }
+//                            for (int index = 0; index < selectTimeBean.getData().getArriveStoreTimeList().size(); index++) {
+//                                selectTimeBean.getData().getArriveStoreTimeList().get(index).setCanChoice(false);
+//                            }
                             Log.d("====时间--->", "results=" + selectTimeBean.getData().getArriveStoreTimeList().size());
                             selectTimeDialog.setList(selectTimeBean.getData().getArriveStoreTimeList(), selectTimeBean.getData().getDate());
 
