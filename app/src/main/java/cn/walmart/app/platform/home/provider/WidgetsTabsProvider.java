@@ -1104,6 +1104,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         }
         if (recommendGoodsRV == null) {
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
+            recommendGoodsRV.setHasFixedSize(true);
             layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
             //layoutManager.setGapStrategy(StaggeredGridLayoutManager.GAP_HANDLING_NONE);
             recommendGoodsRV.setLayoutManager(layoutManager);

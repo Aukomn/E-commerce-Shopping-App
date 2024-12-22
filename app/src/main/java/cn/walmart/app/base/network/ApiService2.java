@@ -16,6 +16,7 @@ import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.arrivalshop.bean.MsgCountBean;
 import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.bean.GoodsListItemBean;
+import cn.walmart.app.bean.MainCouponResultBean;
 import cn.walmart.app.bean.Result;
 import cn.walmart.app.bean.Result2;
 import cn.walmart.app.bean.ResultCode;
@@ -3110,9 +3111,9 @@ public interface ApiService2 {
                                                           @Query("itemsPerPage") int itemsPerPage,
                                                           @Query("preview") int preview);
 
-    //领取优惠券
+    //领取优惠券--首页组件
     @POST("/hermes-web/frontapi/common/user/coupon/receive")
-    Observable<ResultCode> receiveCouponById(@Body Map<String, Object> options);
+    Observable<ResultCode<MainCouponResultBean>> receiveCouponById(@Body Map<String, Object> options);
 
     @POST("/hermes-web/frontapi/common/user/coupon/receive")
     Observable<BaseReq<ReceiveCoupon>> receiveCouponByIdNew(@Body Map<String, Object> options);
