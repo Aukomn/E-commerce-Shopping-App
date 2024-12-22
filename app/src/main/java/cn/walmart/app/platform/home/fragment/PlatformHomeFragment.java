@@ -641,7 +641,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 if (decorationRecy == null && mCmsHomeAdapter != null
                         && mCmsHomeAdapter.getData() != null
                         && !mCmsHomeAdapter.getData().isEmpty()
-                        && recyclerCount != mCmsHomeAdapter.getData().size()) {
+                        && (recyclerCount != mCmsHomeAdapter.getData().size()||recyclerCount==0)) {
                     recyclerCount = mCmsHomeAdapter.getData().size();
                     List<PlatformPageMultiItem> multiItems = mCmsHomeAdapter.getData();
 
