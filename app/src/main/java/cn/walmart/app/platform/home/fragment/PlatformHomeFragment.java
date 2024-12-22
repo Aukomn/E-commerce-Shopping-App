@@ -498,6 +498,7 @@ public class PlatformHomeFragment extends BaseFragment {
         }
         if (isHomeModel) {//每次都要刷新一下送达时间
             getDeliveryTime();
+            getUnreadMsg();
         }
 
     }
