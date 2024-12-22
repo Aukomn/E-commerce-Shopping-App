@@ -160,7 +160,11 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         }
         tvPrice.setTypeface(OtfUtil.getBogleBold());
         tvPrice.setText(mySpan);
-        setText(holder.getView(R.id.tvGoodsUnit), item.getGoodsUnit());
+        if (!TextUtils.isEmpty(item.getGoodsUnit())){
+            setText(holder.getView(R.id.tvGoodsUnit), "/"+item.getGoodsUnit());
+        }else {
+            setText(holder.getView(R.id.tvGoodsUnit), "");
+        }
         if (0 < item.getStrikePrice()) {
             setText(tvStickPrice, PriceUtils.zHuan2(item.getStrikePrice()));
         } else {
