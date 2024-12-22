@@ -64,6 +64,7 @@ import cn.walmart.app.detail.widget.GoodsControlVideo;
 import cn.walmart.app.detail.widget.ImageNumIndicator;
 import cn.walmart.app.detail.widget.StandardBottomSheet;
 import cn.walmart.app.detail.widget.VideoNumIndicator;
+import cn.walmart.app.detail.widget.VideoNumIndicatorCallBack;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
 import cn.walmart.app.utils.DateUtil;
@@ -80,6 +81,9 @@ public class ModuleProduct {
 
     private String mRestricDesc;
     int maxPictureCount = 8;
+    int videoStart=-1;
+    int pictureStart=-1;
+
 
 
     public ModuleProduct(HyperBaseFragment fragment, GoodsDetailViewModel viewModel, ModuleProductBinding binding) {
@@ -159,12 +163,18 @@ public class ModuleProduct {
 
     public void initViewModel() {
         viewModel.bannerList.observe(fragment, list -> {
-
             int videoCount = 0;
 
             for (int i = 0; i < list.size(); i++) {
                 if (list.get(i).type == 7) {
                     videoCount++;
+                    if (videoStart<0){
+                        videoStart=i;
+                    }
+                }else {
+                    if (pictureStart<0){
+                        pictureStart=i;
+                    }
                 }
 
                 if (i - videoCount == maxPictureCount) {
@@ -183,6 +193,16 @@ public class ModuleProduct {
                 VideoNumIndicator videoNumIndicator = new VideoNumIndicator(fragment.getContext());
                 videoNumIndicator.setList(new ArrayList<>(Objects.requireNonNull(viewModel.bannerList.getValue()).stream().limit(maxPictureCount).collect(Collectors.toList())));
                 banner.setIndicator(videoNumIndicator);
+                videoNumIndicator.setCallBack(new VideoNumIndicatorCallBack() {
+                    @Override
+                    public void click(int index) {
+                        if (index==0){
+                            banner.setCurrentItem(videoStart+1);
+                        }else {
+                            banner.setCurrentItem(pictureStart+1);
+                        }
+                    }
+                });
                 banner.setOnBannerListener((data, position) -> {
                     ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
                     startToImageActivity(new ArrayList<>(newList.stream().limit(maxPictureCount).filter(it -> it.type != 7).collect(Collectors.toList())), position);
