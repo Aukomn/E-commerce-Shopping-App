@@ -777,8 +777,8 @@ public class MemberCodeFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    BadgeValueTextView valueTextView = findViewById(R.id.coupones_count);
-                    valueTextView.setText(result.getTotalCount() + "");
+//                    BadgeValueTextView valueTextView = findViewById(R.id.coupones_count);
+//                    valueTextView.setText(result.getTotalCount() + "");
                 }, throwable -> {
                     DialogUtil.dismissYJGLoadingDialog();
                     Timber.e(throwable, throwable.getMessage());

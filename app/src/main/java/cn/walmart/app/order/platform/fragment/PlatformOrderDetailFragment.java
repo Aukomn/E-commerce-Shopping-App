@@ -555,11 +555,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getPaymentAmount(),true);
 //                }
                 break;
-            case R.id.btn_nav:
-                if (!TextUtils.isEmpty(captainMobile)) {
-                    doContractService(captainMobile);
-                }
-                break;
+//            case R.id.btn_nav:
+//                if (!TextUtils.isEmpty(captainMobile)) {
+//                    doContractService(captainMobile);
+//                }
+//                break;
             case R.id.btn_delivery_check:
                 //查询到家订单，配送详情
                 start(DistributionFragment.newInstance(orderId,extField1));

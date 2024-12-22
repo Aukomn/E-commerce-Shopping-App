@@ -30,15 +30,12 @@
     <dimen name="dp_35">35dp</dimen>
     <dimen name="dp_36">36dp</dimen>
     <dimen name="dp_38">38dp</dimen>
-    <dimen name="dp_39">39dp</dimen>
     <dimen name="dp_40">40dp</dimen>
-    <dimen name="dp_42">42dp</dimen>
     <dimen name="dp_44">44dp</dimen>
     <dimen name="dp_45">45dp</dimen>
     <dimen name="dp_48">48dp</dimen>
     <dimen name="dp_50">50dp</dimen>
     <dimen name="dp_52">52dp</dimen>
-    <dimen name="dp_54">54dp</dimen>
     <dimen name="dp_55">55dp</dimen>
     <dimen name="dp_56">56dp</dimen>
     <dimen name="dp_58">58dp</dimen>
@@ -48,21 +45,12 @@
     <dimen name="dp_72">72dp</dimen>
     <dimen name="dp_80">80dp</dimen>
     <dimen name="dp_86">86dp</dimen>
-    <dimen name="dp_88">88dp</dimen>
     <dimen name="dp_100">100dp</dimen>
     <dimen name="dp_102">102dp</dimen>
     <dimen name="dp_104">104dp</dimen>
-    <dimen name="dp_196">196dp</dimen>
     <dimen name="dp_127">127dp</dimen>
     <dimen name="dp_136">136dp</dimen>
-    <dimen name="dp_193">193dp</dimen>
-    <dimen name="dp_200">200dp</dimen>
-    <dimen name="dp_205">205dp</dimen>
-    <dimen name="dp_220">220dp</dimen>
-    <dimen name="dp_241">241dp</dimen>
-    <dimen name="dp_250">250dp</dimen>
     <dimen name="dp_300">300dp</dimen>
-    <dimen name="dp_350">350dp</dimen>
     <dimen name="dp_730">730dp</dimen>
 
     <dimen name="sp_8">8sp</dimen>
@@ -86,9 +74,6 @@
     <dimen name="di_separator_line">@dimen/dp_1_half</dimen>
 
     <!--长按钮高度-->
-    <dimen name="long_btn_height">45dip</dimen>
-    <dimen name="long_btn_textSize">16sp</dimen>
-    <dimen name="long_btn_corner_radius">10dp</dimen>
 
     <dimen name="divider_size">0.5dip</dimen>
 
@@ -98,10 +83,8 @@
     <!--    <dimen name="long_btn_corner_radius">10dp</dimen>-->
 
     <!--media 每行数量-->
-    <integer name="media_count_per_row">3</integer>
 
     <!--media item 间距-->
-    <dimen name="media_item_spacing">5dip</dimen>
 
 
     <!--    &lt;!&ndash;导航栏高度&ndash;&gt;-->
@@ -117,7 +100,6 @@
     <!--    <dimen name="web_progress_height_dp">2dp</dimen>-->
 
     <!--状态栏内容颜色 true浅色，false深色-->
-    <bool name="status_bar_is_light">false</bool>
 
     <!--    &lt;!&ndash;AlertController 样式&ndash;&gt;-->
 
@@ -159,6 +141,5 @@
     <dimen name="dp_line">0.5dp</dimen>
     <dimen name="dp_17">17dp</dimen>
     <dimen name="dp_19">19dp</dimen>
-    <dimen name="sp_42">42sp</dimen>
 
 </resources>

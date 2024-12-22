@@ -440,9 +440,9 @@ public class AfterSalesDetailFragment extends BaseFragment {
         } else if (TextUtils.equals("已同意退货", result.getReturnStatusStr())) {
             time_remaining.setText("退货商品请尽快寄回，收到您的退货后，我们会尽快处理");
             ((ImageView) helper.getView(R.id.left_icon)).setImageResource(R.mipmap.icon_orther);
-            helper.setGone(R.id.cv_layout, true);
-            helper.setText(R.id.tv_thdz, result.getConsigneeAddress());
-            helper.setText(R.id.tv_sjdh, result.getConsigneeName() + "（收）" + result.getConsigneeMobile());
+//            helper.setGone(R.id.cv_layout, true);
+//            helper.setText(R.id.tv_thdz, result.getConsigneeAddress());
+//            helper.setText(R.id.tv_sjdh, result.getConsigneeName() + "（收）" + result.getConsigneeMobile());
 //            helper.setText(R.id.tv_yysj,result.getConsigneeAddress());
             helper.setGone(R.id.cv_packing_fee, true);
             helper.setGone(R.id.ll_tkmx, true);
