@@ -28,6 +28,7 @@ import timber.log.Timber;
 @SuppressLint("CheckResult")
 public class PrivacyViewModel extends BaseViewModel {
     public final MutableLiveData<List<EntryTerm>> termsLiveData = new MutableLiveData<>();
+    public final MutableLiveData<List<EntryTerm>> bigRoundLiveData = new MutableLiveData<>();
 
     public void getPrivacy(BaseFragment context) {
         showLoading(context.requireContext());
@@ -49,6 +50,31 @@ public class PrivacyViewModel extends BaseViewModel {
                             ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                             hideLoading();
                             termsLiveData.setValue(null);
+                        },
+                        () -> Timber.tag("privacy").d("get content of privacy policy finished")
+                );
+    }
+
+    public void getBigRoundPrivacy(BaseFragment context) {
+        showLoading(context.requireContext());
+
+        RetrofitClient.getInstance().getNewApiService()
+                .getEntryTermsList(1, 1, new int[]{1008, 1009, 1010})
+                .map(new ResultCodeTransformFunction<>())
+                .timeout(5, TimeUnit.SECONDS)
+                .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(entryTerms -> {
+                            hideLoading();
+                            CacheUtil.savePrefs(App.getInstance(), "big_round_entry_protocol", new Gson().toJson(entryTerms));
+                            bigRoundLiveData.setValue(entryTerms);
+                        },
+                        throwable -> {
+                            Timber.tag("privacy").e(throwable);
+                            ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+                            hideLoading();
+                            bigRoundLiveData.setValue(null);
                         },
                         () -> Timber.tag("privacy").d("get content of privacy policy finished")
                 );

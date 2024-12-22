@@ -495,7 +495,7 @@ public class UserCenterFragment extends BaseFragment {
         String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
-            return;  //经确认没有数据都加载，前端不做拦截处理
+//            return;  //经确认没有数据都加载，前端不做拦截处理
         }
         //java.lang.NullPointerException: Attempt to read from field 'double com.amap.api.maps2d.model.LatLng.longitude'
         //LatLng  为null时  直接取空指针
@@ -690,10 +690,10 @@ public class UserCenterFragment extends BaseFragment {
             mGoodsListAdapter.setNewData(null);
             smartRefreshLayout.setEnableLoadMore(false);
             ll_cart_no_more.setVisibility(View.VISIBLE);
-            return;
+//            return;
         }
         RetrofitClient.getInstance().getNewApiService()
-                .reviewSearch(mPageNum, 10, sequenceId, latLng.longitude, latLng.latitude, areaCode, 0, 1, 10, positioner)
+                .reviewSearch(mPageNum, 10, sequenceId, latLng == null ? 0 : latLng.longitude, latLng == null ? 0 : latLng.latitude, areaCode, 0, 1, 10, positioner)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -1354,12 +1354,15 @@ public class UserCenterFragment extends BaseFragment {
             mTvMoneyCard.setBackground(null);
             llCardDesc.setVisibility(View.VISIBLE);
             clCardNum.setVisibility(View.GONE);
-            getGoodsShoppingAction();
             //省钱卡信息
             round = 0;
         } else {
             getMsgCount();
+            getMoneySaveCardInfo();
         }
+        mPageNum = 1;
+        getUserCenterAdInfo();
+        refreshCarInfo();
 
     }
 
@@ -1502,7 +1505,7 @@ public class UserCenterFragment extends BaseFragment {
                 int count = 2;
                 if (data.getCouponTagList() != null) {
                     if (data.optionTagList != null && data.optionTagList.size() > 0) {
-                        count --;
+                        count--;
                     }
                     boolean isHavaCard = false;
                     for (CategoryProductsPriceEntity.CouponTag coupon : data.getCouponTagList()) {

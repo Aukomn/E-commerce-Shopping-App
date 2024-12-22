@@ -68,6 +68,7 @@ import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.login.bean.WXAccessTokenBean;
 import cn.walmart.app.login.bean.WXLoginResultBean;
 import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.ClipboardManagerUtil;
 import cn.walmart.app.utils.NetworkUtils;
 import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
@@ -225,6 +226,7 @@ public class LoginActivity extends HyperBaseActivity {
                                 CacheUtil.removePrefs(App.getInstance(), "shareCode");
                                 CacheUtil.removePrefs(App.getInstance(), "sourceType");
                                 CacheUtil.removePrefs(App.getInstance(), "sourceParameter");
+                                ClipboardManagerUtil.clearFirstClipboard(this);
                                 UserInfoBean userInfoBean = getUserInfoBean(phone);
 
                                 AccountHelper.getInstance().setUserInfo(userInfoBean);
