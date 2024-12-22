@@ -638,14 +638,13 @@ public class PlatformHomeFragment extends BaseFragment {
             if (dy > 500) {
 //                addRVItemDecorationToMeasure();
 
-                if (decorationRecy == null && mCmsHomeAdapter != null
+                if (mCmsHomeAdapter != null
                         && mCmsHomeAdapter.getData() != null
                         && !mCmsHomeAdapter.getData().isEmpty()
-                        && (recyclerCount != mCmsHomeAdapter.getData().size()||recyclerCount==0)) {
-                    recyclerCount = mCmsHomeAdapter.getData().size();
+                        && (recyclerCount != mCmsHomeAdapter.getData().size()||recyclerCount==0 || tabsIndex == -1)) {
                     List<PlatformPageMultiItem> multiItems = mCmsHomeAdapter.getData();
-
-                    for (int i = 0; i < mCmsHomeAdapter.getData().size(); i++) {
+                    recyclerCount = multiItems.size();
+                    for (int i = 0; i < multiItems.size(); i++) {
                         Log.e("plaframHome", "position--" + i + "--type" + multiItems.get(i).getItemType());
                         if (multiItems.get(i).getItemType() == CmsHomeAdapter.ITEM_TABS) {
                             tabsIndex = i;
@@ -1298,7 +1297,6 @@ public class PlatformHomeFragment extends BaseFragment {
         for (int i = 0; i < itemDecorationCount; i++) {
             mContainerRV.removeItemDecorationAt(i);
         }
-        decorationRecy = null;
         positionList.clear();
         defaultTab = 0;
         adimationShow();
