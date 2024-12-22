@@ -1716,7 +1716,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                 }
             });
-
+            Log.d("====getPicUrl==","=="+itemListBean.getPicUrl());
             Glide.with(getContext()).load(itemListBean.getPicUrl())
                     .placeholder(R.mipmap.ic_defualt_picture)
                     .error(R.mipmap.ic_defualt_picture)
