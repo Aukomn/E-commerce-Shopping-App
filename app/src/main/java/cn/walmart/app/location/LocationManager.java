@@ -226,6 +226,7 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
                 if (!StringUtil.isEmpty(aMapLocation.getCityCode()) && aMapLocation.getCityCode().length() > 4) {
                     cityCode = aMapLocation.getCityCode();
                 }
+                provinceCode=aMapLocation.getProvince();
                 if (!StringUtil.isEmpty(aMapLocation.getAdCode()) && aMapLocation.getAdCode().length() > 4) {
                     //区域编码转化为城市编码（暂用区域编码）
                     areaCode = aMapLocation.getAdCode()/*.substring(0, 4) + "00"*/;

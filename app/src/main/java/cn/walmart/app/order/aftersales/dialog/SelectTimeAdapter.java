@@ -1,6 +1,7 @@
 package cn.walmart.app.order.aftersales.dialog;
 
 import android.graphics.Color;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -28,12 +29,18 @@ public class SelectTimeAdapter   extends BaseQuickAdapter<SelectTimeBean.DataDTO
           ConstraintLayout ll_timeView=baseViewHolder.getView(R.id.ll_timeView);
           TextView  tv_time= baseViewHolder.getView(R.id.tv_time);
           tv_time.setText(arriveStoreTimeListDTO.getTimeStr());
-          Calendar calendar = Calendar.getInstance();
-          Date currentTime = calendar.getTime();
-          SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-          Date   anotherTime = sdf.parse(arriveStoreTimeListDTO.getTimeList().get(1));
-          int result = currentTime.compareTo(anotherTime);
-          if(result < 0) {
+//          Calendar calendar = Calendar.getInstance();
+//          Date currentTime = calendar.getTime();
+//          SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+//          Date   anotherTime = sdf.parse(arriveStoreTimeListDTO.getTimeList().get(1));
+//          int result = currentTime.compareTo(anotherTime);
+//          if(result < 0) {
+//              ll_timeView.setVisibility(View.VISIBLE);
+//          }else {
+//              ll_timeView.setVisibility(View.GONE);
+//          }
+          Log.d("====isCanChoice==","=="+arriveStoreTimeListDTO.isCanChoice());
+          if(arriveStoreTimeListDTO.isCanChoice()) {
               ll_timeView.setVisibility(View.VISIBLE);
           }else {
               ll_timeView.setVisibility(View.GONE);

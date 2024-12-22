@@ -68,6 +68,8 @@ import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.launcher.ProtocolDetailActivity;
 import cn.walmart.app.launcher.bean.EntryTerm;
+import cn.walmart.app.location.LocationAddressInfo;
+import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
 import cn.walmart.app.order.comment.bean.AddCommentGoodsBean;
 import cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView;
@@ -774,6 +776,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     SharedPreferencesUtils.saveString(getActivity(),mParam1+"SJ",evaluateSJ);
                     pop();
                 })
+
                 .withRightClick(v -> {
 
                 })
@@ -1018,12 +1021,13 @@ public class ToEvaluateShopFragment extends BaseFragment {
             }else {
                 userMPCommentListDTO.isHideUserName=1;
             }
-            userMPCommentListDTO.areaCode= ShareInfo.getInstance().getAreaCode();
-            userMPCommentListDTO.areaName=ShareInfo.getInstance().getAreaName();
-            userMPCommentListDTO.cityCode=ShareInfo.getInstance().getCityCode();
-            userMPCommentListDTO.cityName=ShareInfo.getInstance().getCityName();
-            userMPCommentListDTO.provinceCode=ShareInfo.getInstance().getProvinceCode();
-            userMPCommentListDTO.provinceName=ShareInfo.getInstance().getProvinceName();
+
+            userMPCommentListDTO.areaCode= LocationManager.getInstance().getAreaCode();
+            userMPCommentListDTO.areaName=LocationManager.getInstance().getAreaName();
+            userMPCommentListDTO.cityCode=ShareInfo.getInstance().getCityCode()+"";
+            userMPCommentListDTO.cityName=LocationManager.getInstance().getCity();
+            userMPCommentListDTO.provinceCode=ShareInfo.getInstance().getProvinceCode()+"";
+            userMPCommentListDTO.provinceName=LocationManager.getInstance().getProvinceName()+"";
             userMPCommentListDTO.mainMpId=orderlist.get(i).getStoreMpId();
             userMPCommentListDTO.soItemId=orderlist.get(i).getSoItemId();
             userMPCommentListDTO.type=orderlist.get(i).getTypePJ();

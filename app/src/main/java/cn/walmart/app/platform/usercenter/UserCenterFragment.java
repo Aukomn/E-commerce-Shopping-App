@@ -687,7 +687,7 @@ public class UserCenterFragment extends BaseFragment {
         String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
-            mGoodsListAdapter.setNewData(null);
+//            mGoodsListAdapter.setNewData(null);
             smartRefreshLayout.setEnableLoadMore(false);
             ll_cart_no_more.setVisibility(View.VISIBLE);
             return;
@@ -1499,10 +1499,10 @@ public class UserCenterFragment extends BaseFragment {
                 bean.setPriceTags(priceTags);
                 bean.setNameTags(nameTags);
                 ArrayList<GoodsListItemBean.GoodsCouponItemBean> couponList = new ArrayList<>();
-                int count = 3;
+                int count = 2;
                 if (data.getCouponTagList() != null) {
                     if (data.optionTagList != null && data.optionTagList.size() > 0) {
-                        count = 2;
+                        count --;
                     }
                     boolean isHavaCard = false;
                     for (CategoryProductsPriceEntity.CouponTag coupon : data.getCouponTagList()) {
@@ -1525,7 +1525,7 @@ public class UserCenterFragment extends BaseFragment {
                     }
                 }
                 if (data.optionTagList != null) {
-                    count = 3 - couponList.size();
+                    count = 2 - couponList.size();
                     for (CategoryProductsPriceEntity.OptionTag optionTag : data.optionTagList) {
                         if (count > 0) {
                             GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();

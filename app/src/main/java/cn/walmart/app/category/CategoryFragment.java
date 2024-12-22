@@ -848,6 +848,29 @@ public class CategoryFragment extends BaseFragment {
         mViewModel.getProducts(CategoryFragment.this, params);
     }
 
+    /**
+     * 重置筛选相关view的状态
+     */
+    private void setSelectTagNewStatue(){
+        binding.sortSaleNumName.setText("综合");
+        binding.sortSaleNumName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+        binding.filterPriceName.setText("筛选");
+        binding.filterPriceName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+        binding.sortSaleNumNameCheckBox.setChecked(false);
+        binding.filterPriceNameCheckBox.setChecked(false);
+        int defaultDeliverCode;
+        if (searchViewModel.defaultDelivery.getValue() == null) {
+            defaultDeliverCode = 1;
+        } else {
+            defaultDeliverCode = searchViewModel.defaultDelivery.getValue().deliveryCode;
+        }
+        refreshDeliverImageText(defaultDeliverCode, false);
+        params.setPriceRange("");
+        params.setField(getContext().getString(R.string.sort_default));
+        params.setSortBy(SortType.ASC);
+        params.firstPage();
+    }
+
     @Override
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
@@ -861,6 +884,8 @@ public class CategoryFragment extends BaseFragment {
         });
 
         mViewModel.categoryData.observe(getViewLifecycleOwner(), data -> {
+            //获取分类刷新筛选标签
+            setSelectTagNewStatue();
             List<CategoryEntity.CategoryList> list = data.getCategoryList();
             if (list != null && list.size() > 0) {
                 binding.rela.removeView(getEmptyView());
