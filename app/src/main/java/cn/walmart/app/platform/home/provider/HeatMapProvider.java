@@ -172,6 +172,7 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
             heatMapCoordinate.setX2(x2);
             heatMapCoordinate.setY1(y1);
             heatMapCoordinate.setY2(y2);
+            heatMapCoordinate.setOpen(heatMapDataBean.isOpen());
             heatMapCoordinate.setLink(heatMapDataBean.getLink());
 
             heatMapCoordinatesList.add(heatMapCoordinate);
@@ -202,7 +203,7 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         List<HeatMapCoordinate> heatMapCoordinatesList = getCoordinateList(iv,heatMapDataList);
         LinkBean link = null;
         for(HeatMapCoordinate heatMapCoordinate : heatMapCoordinatesList){
-            if((heatMapCoordinate.getX2() >= dstX && dstX >= heatMapCoordinate.getX1())&&(heatMapCoordinate.getY2() >= dstY && dstY >= heatMapCoordinate.getY1())) {
+            if(heatMapCoordinate.isOpen() && (heatMapCoordinate.getX2() >= dstX && dstX >= heatMapCoordinate.getX1())&&(heatMapCoordinate.getY2() >= dstY && dstY >= heatMapCoordinate.getY1())) {
                 WidgetsSkipHelper widgetsSkipHelper = new WidgetsSkipHelper(mFragment);
                 link = heatMapCoordinate.getLink();
                 /*link.setShowChoice(showChoice);

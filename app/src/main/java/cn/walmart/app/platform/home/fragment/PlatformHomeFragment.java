@@ -1822,14 +1822,9 @@ public class PlatformHomeFragment extends BaseFragment {
                     }
                     switch (type) {
                         case 1:
-                            if (!TextUtils.isEmpty(time)) {
-                                tvDeliveryTime.setText("最快" + time + "送达");
-                            }
-                            break;
                         case 2:
-                        case 3:
                             if (!TextUtils.isEmpty(day)) {
-                                if ("1".equals(day)) {
+                                if("0".equals(day)){} else if ("1".equals(day)) {
                                     data = "明天";
                                 } else if ("2".equals(day)) {
                                     data = "后天";
@@ -1839,6 +1834,20 @@ public class PlatformHomeFragment extends BaseFragment {
                             }
                             if (!TextUtils.isEmpty(time) || !TextUtils.isEmpty(data)) {
                                 tvDeliveryTime.setText("最快" + data + time + "送达");
+                            }
+                            break;
+                        case 3:
+                            if (!TextUtils.isEmpty(day)) {
+                                if("0".equals(day)){} else if ("1".equals(day)) {
+                                    data = "明天";
+                                } else if ("2".equals(day)) {
+                                    data = "后天";
+                                } else {
+                                    data = DateUtil.getAfterTime(Integer.valueOf(day), "MM月dd日");
+                                }
+                            }
+                            if (!TextUtils.isEmpty(data)) {
+                                tvDeliveryTime.setText("最快" + data + "送达");
                             }
                             break;
                         case 4:

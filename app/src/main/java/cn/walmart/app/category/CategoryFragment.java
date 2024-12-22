@@ -439,7 +439,6 @@ public class CategoryFragment extends BaseFragment {
 
         productAdapter.setOnAddShoppingListener((item, position)
                 -> AccountHelper.getInstance().doLoginIfNeed(CategoryFragment.this, currentFragment -> {
-
             if (showBack) {
                 AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
                 AddCartReq params = AddCartReq.getParams();
@@ -475,6 +474,7 @@ public class CategoryFragment extends BaseFragment {
         }));
 
         productAdapter.setOnItemClickListener((baseQuickAdapter, v, i) -> {
+            isPositionerSuccess = true;
             // 进入商品详情
             long mpId = Objects.requireNonNull(productAdapter.getItem(i)).mpId;
 //            start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
@@ -663,7 +663,7 @@ public class CategoryFragment extends BaseFragment {
         // 下拉刷新时，加载前一个三级分类数据，如果没有三级分类或者三级分类已加载完，
         // 就加载二级分类前一个类的数据（此时三级分类默认加载第一个）
         //如果二级分类加载完就加载一级分类前一个分类的数据
-        mViewModel.sequenceId="";
+        mViewModel.sequenceId = "";
         params.setSequenceId("");
         if (!threeCategoryAdapter.getData().isEmpty()) {  //第三级有数据的情况
             if (threeIndex > 0) {

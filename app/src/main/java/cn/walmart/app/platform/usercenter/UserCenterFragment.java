@@ -204,6 +204,8 @@ public class UserCenterFragment extends BaseFragment {
     @BindView(R.id.ly_user_center_goods_shopping_pull_refresh)
     SmartRefreshLayout smartRefreshLayout;
 
+    private boolean isPositionerSuccess = false;
+
     //修改个人信息接口
 
     private UserMoneyCardListAdapter couponListAdapter;
@@ -337,7 +339,6 @@ public class UserCenterFragment extends BaseFragment {
                 .statusBarColor(R.color.color_2Effffff)
                 .init();
 
-
         mFragment = this;
         if (AccountHelper.getInstance().isLogin()) {
             try {
@@ -351,18 +352,22 @@ public class UserCenterFragment extends BaseFragment {
             } catch (NullPointerException e) {
                 e.printStackTrace();
             }
-            //未读消息
-            getMsgCount();
+
         } else {
             mLoginWithRegisterTV.setClickable(true);
             mAvatarIV2.setImageResource(R.mipmap.picture1);
             mLoginWithRegisterTV.setText(getResources().getString(R.string.str_login_register));
         }
-        //省钱卡信息
-        round = 0;
-        getMoneySaveCardInfo();
-//        getGoodsShoppingAction(false, false);
-
+        if (isPositionerSuccess) {
+            isPositionerSuccess = false;
+        } else {
+            //未读消息
+            getMsgCount();
+            //省钱卡信息
+            round = 0;
+            getMoneySaveCardInfo();
+            getGoodsShoppingAction();
+        }
     }
 
     @Override
@@ -390,10 +395,10 @@ public class UserCenterFragment extends BaseFragment {
         }
         initRecycler();
 
-        getGoodsShoppingAction();
+//        getGoodsShoppingAction();
 //        initGoodsShoopingView(null);
         //广告轮播图banner广告
-        getUserCenterAdInfo();
+//        getUserCenterAdInfo();
         nestedScrollView.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() {
             @Override
             public void onScrollChange(NestedScrollView v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
@@ -415,6 +420,7 @@ public class UserCenterFragment extends BaseFragment {
             public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                 GoodsListItemBean bean = mGoodsListAdapter.getData().get(i);
                 if (view.getId() == R.id.ivPicture) {
+                    isPositionerSuccess = true;
                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper((BaseFragment) getParentFragment());
                     widgetsGoodsCommonsHelper.clickItem(String.valueOf(bean.getId()));
                 } else if (view.getId() == R.id.ivAddBtn) {
@@ -495,7 +501,7 @@ public class UserCenterFragment extends BaseFragment {
         //LatLng  为null时  直接取空指针
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getPageUserCenterAd("zh_CN", "26", cityCode, areaCode, latLng.longitude+"", latLng.latitude+"", positioner)
+                .getPageUserCenterAd("zh_CN", "26", cityCode, areaCode, latLng.longitude + "", latLng.latitude + "", positioner)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -695,6 +701,7 @@ public class UserCenterFragment extends BaseFragment {
                 .subscribe(result -> {
                     hideLoading();
                     sequenceId = StringUtil.isEmpty(result.getSequenceId()) ? "" : result.getSequenceId();
+                    canLoadMore = result.isHasMore();
                     if (result.getProductList() == null || result.getProductList().isEmpty()) {
                         ll_cart_no_more.setVisibility(View.VISIBLE);
                         smartRefreshLayout.finishLoadMore();
@@ -702,7 +709,6 @@ public class UserCenterFragment extends BaseFragment {
                             mGoodsListAdapter.setNewData(null);
                         }
                     } else {
-                        canLoadMore = result.isHasMore();
                         getPriceStockList(result.getProductList());
                     }
                 }, throwable -> {
@@ -732,17 +738,17 @@ public class UserCenterFragment extends BaseFragment {
                     List<CategoryProductsPriceEntity> productsPrice = result.getData();
                     for (GoodModuleDataBean.ListObj obj : listObj) { //商品列表匹配价格
                         String id = obj.getMpId();
-                        if (obj.getDeliveryTags()!= null && obj.getDeliveryTags().size() > 0){
+                        if (obj.getDeliveryTags() != null && obj.getDeliveryTags().size() > 0) {
                             String tagName = obj.getDeliveryTags().get(0);
-                            if ("极速达".equals(tagName)){
+                            if ("极速达".equals(tagName)) {
                                 obj.setDeliveryType(1);
-                            }else if ("准时达".equals(tagName)){
+                            } else if ("准时达".equals(tagName)) {
                                 obj.setDeliveryType(2);
-                            } else if ("全城配".equals(tagName)){
+                            } else if ("全城配".equals(tagName)) {
                                 obj.setDeliveryType(3);
-                            }else if ("全球购".equals(tagName)){
+                            } else if ("全球购".equals(tagName)) {
                                 obj.setDeliveryType(4);
-                            }else if ("沃选购".equals(tagName)){
+                            } else if ("沃选购".equals(tagName)) {
                                 obj.setDeliveryType(5);
                             }
                         }
@@ -1327,6 +1333,7 @@ public class UserCenterFragment extends BaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPositionerSuccess(AddressChangeSuccessEvent event) {
         if (event.getType() == AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS) {
+            isPositionerSuccess = true;
             smartRefreshLayout.setEnableLoadMore(true);
             mPageNum = 1;
             getUserCenterAdInfo();
@@ -1337,6 +1344,7 @@ public class UserCenterFragment extends BaseFragment {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onUserLoginChange(UserEvent userEvent) {
+        isPositionerSuccess = true;
         if (userEvent.getType() == UserEvent.TYPE_LOGOUT) {
             badgeView.setVisibility(View.GONE);
             //提前设置省钱卡部分信息，避免接口缓慢
@@ -1346,9 +1354,13 @@ public class UserCenterFragment extends BaseFragment {
             mTvMoneyCard.setBackground(null);
             llCardDesc.setVisibility(View.VISIBLE);
             clCardNum.setVisibility(View.GONE);
+            getGoodsShoppingAction();
+            //省钱卡信息
+            round = 0;
         } else {
             getMsgCount();
         }
+
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
