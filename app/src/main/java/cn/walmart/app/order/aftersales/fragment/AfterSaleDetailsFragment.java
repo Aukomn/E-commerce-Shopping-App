@@ -253,7 +253,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         tv_arrivestorestarttime.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (tv_arrivestorestarttime.getText().toString().contains("请选择取货时间")) {
+                if (tv_arrivestorestarttime.getText().toString().contains("时间")) {
                     selectTimeDialog.show();
                 } else if (tv_arrivestorestarttime.getText().toString().contains("联系门店")) {
                     getShopData(ShStoreId);
@@ -327,6 +327,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 options.put("arriveStoreStartTime", list.get(0));
                 options.put("arriveStoreEndTime", list.get(1));
                 selectTimeResult = list.get(0) + "-" + list.get(1).split(" ")[1];
+                Log.d("===时间==","=="+selectTimeResult);
                 selectTimeResultDialog.selectTime(selectTimeResult);
                 selectTimeResultDialog.show();
 
@@ -606,6 +607,8 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     tv_returnremark.setText("拒收");
                                 }else if(orderdetailreturnBean.getData().getReturnReason().equals("1009")){
                                     tv_returnremark.setText("缺货");
+                                }else  if(orderdetailreturnBean.getData().getReturnReason().equals("2007")){
+                                    tv_returnremark.setText("其他");
                                 }
                                 tv_returnreason.setText(orderdetailreturnBean.getData().getReturnRemark());
 
@@ -685,7 +688,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 tv_arrivestorestarttime.setText(Html.fromHtml(timeContent));
             }
         } else {
-            tv_arrivestorestarttime.setText("请选择取货时间");
+            tv_arrivestorestarttime.setText(""+orderdetailreturnBeandto.getReturnStatusNote());
 
         }
     }

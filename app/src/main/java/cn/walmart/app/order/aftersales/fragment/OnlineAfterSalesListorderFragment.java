@@ -429,7 +429,6 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                                 selectTimeBean.getData().getArriveStoreTimeList().get(index).setCanChoice(false);
                             }
                             Log.d("====时间--->", "results=" + selectTimeBean.getData().getArriveStoreTimeList().size());
-
                             selectTimeDialog.setList(selectTimeBean.getData().getArriveStoreTimeList(), selectTimeBean.getData().getDate());
 
                         } catch (Exception e) {

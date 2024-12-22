@@ -86,6 +86,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                 tw_active_timer.setOnCountdownEndListener(new TimerWidget.OnCountdownEndListener() {
                     @Override
                     public void onEnd(TimerWidget cv) {
+
                         tw_active_timer.setVisibility(View.GONE);
                         Log.d("====EndTimeStr=","=22="+longEndTime);
 //                        onActionListener.onCancel(item,holder.getLayoutPosition());
