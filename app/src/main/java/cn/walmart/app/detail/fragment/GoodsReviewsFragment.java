@@ -46,11 +46,13 @@ import me.yokeyword.fragmentation.SupportFragment;
 
 public class GoodsReviewsFragment extends HyperBaseFragment {
 
-    public static SupportFragment newInstance(String goodsId, ArrayList<EvaluateTag> tags) {
+    public static SupportFragment newInstance(String goodsId, ArrayList<EvaluateTag> tags,Integer canSale,Double stockNum) {
         GoodsReviewsFragment fragment = new GoodsReviewsFragment();
         Bundle bundle = new Bundle();
         bundle.putString("goodsId", goodsId);
         bundle.putParcelableArrayList("tags", tags);
+        bundle.putInt("canSale",canSale);
+        bundle.putDouble("stockNum",stockNum);
         fragment.setArguments(bundle);
         return fragment;
     }
@@ -111,6 +113,15 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
         return getArguments().getParcelableArrayList("tags");
     }
 
+    private Integer getCanSale(){
+        if (getArguments() == null) return null;
+        return getArguments().getInt("canSale");
+    }
+    private Double getStockNum(){
+        if (getArguments() == null) return null;
+        return getArguments().getDouble("stockNum");
+    }
+
     private void initViewModel() {
         viewModel = new ViewModelProvider(this).get(GoodsReviewsViewModel.class);
         viewModel.reviewsList.observe(this, it -> {
@@ -138,6 +149,17 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
             }
         };
         binding.recycler.setAdapter(adapter);
+
+        if (getCanSale() != null && getCanSale()  == 0) {
+            binding.btnAddCart.setEnabled(false);
+            binding.btnAddCart.setText("商品已下架");
+        } else if (getStockNum() != null && getStockNum() == 0) {
+            binding.btnAddCart.setEnabled(false);
+            binding.btnAddCart.setText("商品补货中");
+        } else {
+            binding.btnAddCart.setEnabled(true);
+            binding.btnAddCart.setText("加入购物车");
+        }
     }
 
     private void initData() {

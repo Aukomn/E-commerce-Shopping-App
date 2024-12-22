@@ -85,7 +85,14 @@ public class ModuleReviews {
                 if (viewModel.evaluateList.getValue() == null || viewModel.evaluateList.getValue().isEmpty()) {
                     viewModel.evaluateList.setValue(new ArrayList<>());
                 }
-                fragment.start(GoodsReviewsFragment.newInstance(viewModel.productVO.getValue().id.toString(), viewModel.evaluateList.getValue()));
+
+
+                fragment.start(GoodsReviewsFragment.newInstance(
+                        viewModel.productVO.getValue().id.toString(),
+                        viewModel.evaluateList.getValue(),
+                        viewModel.productVO.getValue().canSale,
+                        viewModel.productVO.getValue().stockNum
+                ));
             }
         });
     }

@@ -79,6 +79,8 @@ public class ModuleProduct {
     private final GoodsDetailViewModel viewModel;
 
     private String mRestricDesc;
+    int maxPictureCount = 8;
+
 
     public ModuleProduct(HyperBaseFragment fragment, GoodsDetailViewModel viewModel, ModuleProductBinding binding) {
         this.binding = binding;
@@ -157,24 +159,33 @@ public class ModuleProduct {
 
     public void initViewModel() {
         viewModel.bannerList.observe(fragment, list -> {
-            Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
-            BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list.stream().limit(8).collect(Collectors.toList()), this::videoFullWindows);
-            banner.setAdapter(adapter);
-            boolean hasVideo = false;
-            for (int i = 0; i < list.stream().limit(8).collect(Collectors.toList()).size(); i++) {
+
+            int videoCount = 0;
+
+            for (int i = 0; i < list.size(); i++) {
                 if (list.get(i).type == 7) {
-                    hasVideo = true;
+                    videoCount++;
+                }
+
+                if (i - videoCount == maxPictureCount) {
                     break;
                 }
             }
+
+            maxPictureCount+=videoCount;
+
+            Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
+            BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list.stream().limit(maxPictureCount).collect(Collectors.toList()), this::videoFullWindows);
+            banner.setAdapter(adapter);
+
             banner.removeIndicator();
-            if (hasVideo) {
+            if (videoCount > 0) {
                 VideoNumIndicator videoNumIndicator = new VideoNumIndicator(fragment.getContext());
-                videoNumIndicator.setList(new ArrayList<>(Objects.requireNonNull(viewModel.bannerList.getValue()).stream().limit(8).collect(Collectors.toList())));
+                videoNumIndicator.setList(new ArrayList<>(Objects.requireNonNull(viewModel.bannerList.getValue()).stream().limit(maxPictureCount).collect(Collectors.toList())));
                 banner.setIndicator(videoNumIndicator);
                 banner.setOnBannerListener((data, position) -> {
                     ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
-                    startToImageActivity(new ArrayList<>(newList.stream().limit(8).filter(it -> it.type != 7).collect(Collectors.toList())), position);
+                    startToImageActivity(new ArrayList<>(newList.stream().limit(maxPictureCount).filter(it -> it.type != 7).collect(Collectors.toList())), position);
                 });
                 banner.addOnPageChangeListener(new OnSimplePageChangeListener() {
                     @Override
@@ -495,12 +506,12 @@ public class ModuleProduct {
 
     private void videoFullWindows(String videoUrl) {
         if (viewModel.bannerList.getValue() == null) return;
-        ArrayList<String> images = new ArrayList<>(viewModel.bannerList.getValue().stream().limit(8).filter(it -> it.type != 7).map(it -> it.pictureUrl).collect(Collectors.toList()));
+        ArrayList<String> images = new ArrayList<>(viewModel.bannerList.getValue().stream().limit(maxPictureCount).filter(it -> it.type != 7).map(it -> it.pictureUrl).collect(Collectors.toList()));
         fragment.start(GoodsFullFragment.newInstance(videoUrl, images, 0, 0));
     }
 
     private void startToImageActivity(ArrayList<GoodsBannerBean> list, int index) {
-        fragment.start(GoodsImageFragment.newInstance(new ArrayList<>(list.stream().map(it -> it.pictureUrl).limit(8).collect(Collectors.toList())), index));
+        fragment.start(GoodsImageFragment.newInstance(new ArrayList<>(list.stream().map(it -> it.pictureUrl).limit(maxPictureCount).collect(Collectors.toList())), index));
     }
 
 
