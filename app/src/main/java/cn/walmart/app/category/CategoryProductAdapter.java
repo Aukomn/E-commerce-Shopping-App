@@ -8,7 +8,6 @@ import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.ImageView;
@@ -33,12 +32,17 @@ import com.bumptech.glide.request.RequestOptions;
 import com.chad.library.adapter.base.BaseMultiItemQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
+import cn.walmart.app.bean.GoodsListItemBean;
+import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
+import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
+import cn.walmart.app.utils.AppCommonValueUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.view.textview.FixedImageTextHelper;
 
@@ -79,7 +83,8 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             setSubTitle(holder, item);
 
             // 配送和活动
-            setDeliveryAndCoupon(holder, item);
+            //setDeliveryAndCoupon(holder, item);
+            setDeliveryAndCouponLayout(holder, item);
 
             // 价格相关 View
             setPriceViews(holder, item);
@@ -92,7 +97,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     }
 
     private void setSubTitle(BaseViewHolder holder, CategoryProductEntity item) {
-        View deliverySalesLayout = holder.getView(R.id.delivery_sales_layout);
+        View deliverySalesLayout = holder.getView(R.id.llTags);
         LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) deliverySalesLayout.getLayoutParams();
         TextView tv_title = holder.getView(R.id.tv_title);
         if (!TextUtils.isEmpty(item.subtitle)) {
@@ -105,6 +110,122 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             holder.setGone(R.id.tv_dec, false);
             layoutParams.topMargin = mContext.getResources().getDimensionPixelSize(R.dimen.dp_20);
         }
+    }
+
+    private ArrayList<GoodsListItemBean.GoodsCouponItemBean> fixCouponData(CategoryProductEntity data) {
+        ArrayList<GoodsListItemBean.GoodsCouponItemBean> couponList = new ArrayList<>();
+        int count = 3;
+        if (data.couponTagList != null) {
+            if (data.optionTagList != null && data.optionTagList.size() > 0) {
+                count = 2;
+            }
+            for (CategoryProductsPriceEntity.CouponTag coupon : data.couponTagList) {
+                if (count > 0) {
+                    GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
+                    if (coupon.isInterestCard == 1) {
+                        option.setType(1);
+                    } else {
+                        option.setType(2);
+                    }
+                    option.setId(coupon.id);
+                    option.setDesc(coupon.tagDesc);
+                    option.setName(coupon.tagName);
+                    couponList.add(option);
+                    count--;
+                } else {
+                    break;
+                }
+            }
+        }
+        if (data.optionTagList != null) {
+            count = 3 - couponList.size();
+            for (CategoryProductsPriceEntity.OptionTag optionTag : data.optionTagList) {
+                if (count > 0) {
+                    GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
+                    option.setType(3);
+                    option.setId(optionTag.id);
+                    option.setDesc(optionTag.tagDesc);
+                    option.setName(optionTag.tagName);
+                    couponList.add(option);
+                    count++;
+                } else {
+                    break;
+                }
+            }
+        }
+        return couponList;
+    }
+
+    private void setDeliveryAndCouponLayout(BaseViewHolder holder, CategoryProductEntity item) {
+        View deliverySalesLayout = holder.getView(R.id.llTags);
+        int screenWidth = ScreenUtils.getScreenWidthNew();
+        int itemWidth = (screenWidth - ScreenUtils.dp2px(104));
+        int deW = 0;
+        ImageView ivSendType = holder.getView(R.id.ivSendType);
+        if (item.deliveryTags != null && item.deliveryTags.size() > 0) {
+            AppCommonValueUtils.setDeliveryLabel(ivSendType, item.deliveryTags.get(0));
+            deW = ScreenUtils.dp2px(40);
+            ivSendType.setVisibility(View.VISIBLE);
+        } else {
+            ivSendType.setVisibility(View.GONE);
+        }
+        ArrayList<GoodsListItemBean.GoodsCouponItemBean> couponList = fixCouponData(item);
+        float w1 = 0;
+        if (couponList.size() > 0) {
+            GoodsListItemBean.GoodsCouponItemBean coupon = couponList.get(0);
+            w1 = setCouponView(coupon, holder.getView(R.id.llCoupon1), holder.getView(R.id.tvCouponHead1), holder.getView(R.id.tvCouponName1));
+        }
+        float w2 = 0;
+        if (couponList.size() > 1) {
+            GoodsListItemBean.GoodsCouponItemBean coupon = couponList.get(1);
+            w2 = setCouponView(coupon, holder.getView(R.id.llCoupon2), holder.getView(R.id.tvCouponHead2), holder.getView(R.id.tvCouponName2));
+        }
+        /*float w3 = 0;
+        if (couponList.size() > 2) {
+            GoodsListItemBean.GoodsCouponItemBean coupon = couponList.get(2);
+            w3 = setCouponView(coupon, holder.getView(R.id.llCoupon3), holder.getView(R.id.tvCouponHead3), holder.getView(R.id.tvCouponName3));
+        }*/
+
+        /*if (deW + w1 + w2 + w3 > itemWidth) {
+            holder.getView(R.id.llCoupon3).setVisibility(View.GONE);
+        }*/
+        if (deW + w1 + w2 > itemWidth) {
+            holder.getView(R.id.llCoupon2).setVisibility(View.GONE);
+        }
+        if (deW + w1 > itemWidth) {
+            holder.getView(R.id.llCoupon1).setVisibility(View.GONE);
+        }
+
+    }
+
+    private float setCouponView(GoodsListItemBean.GoodsCouponItemBean bean, LinearLayout llCoupon, TextView tvCouponHead, TextView tvCouponName) {
+        float w = tvCouponName.getPaint().measureText(bean.getDesc());
+        if (bean.getType() == 1) {
+            w += ScreenUtils.dp2px(49);
+            tvCouponHead.setText("");
+            llCoupon.setBackgroundResource(R.drawable.bg_goods_coupon_info);
+            tvCouponHead.setBackgroundResource(R.drawable.ic_saving_card);
+            tvCouponName.setPadding(0, 0, ScreenUtils.dp2px(4), 0);
+            tvCouponName.setTextColor(Color.parseColor("#0a3c66"));
+            tvCouponHead.setVisibility(View.VISIBLE);
+        } else if (bean.getType() == 2) {
+            w += ScreenUtils.dp2px(21);
+            llCoupon.setBackgroundResource(R.drawable.bg_goods_discout_info);
+            tvCouponHead.setBackgroundResource(R.drawable.bg_coupon_pre_tag);
+            tvCouponName.setPadding(ScreenUtils.dp2px(2), 0, ScreenUtils.dp2px(4), 0);
+            tvCouponName.setTextColor(Color.parseColor("#ed220b"));
+            tvCouponHead.setText("券");
+            tvCouponHead.setVisibility(View.VISIBLE);
+        } else {
+            w += ScreenUtils.dp2px(6);
+            llCoupon.setBackgroundResource(R.drawable.bg_goods_discout_info);
+            tvCouponName.setPadding(ScreenUtils.dp2px(2), 0, ScreenUtils.dp2px(4), 0);
+            tvCouponName.setTextColor(Color.parseColor("#ed220b"));
+            tvCouponHead.setVisibility(View.GONE);
+        }
+        tvCouponName.setText(bean.getDesc());
+        llCoupon.setVisibility(View.VISIBLE);
+        return w;
     }
 
     private void setDeliveryAndCoupon(BaseViewHolder holder, CategoryProductEntity item) {
@@ -156,7 +277,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         LinearLayout coupon_layout = holder.getView(R.id.coupon_layout);
         if (saving_card_layout.getVisibility() == View.VISIBLE) {
             if (((TextView) holder.getView(R.id.saving_card_tv)).getText().length() == 4) {
-                if (CollectionUtils.isNotEmpty(item.optionTagList) && !StringUtil.isEmpty(item.optionTagList.get(0).tagDesc)&& item.optionTagList.get(0).tagDesc.length() == 4) {
+                if (CollectionUtils.isNotEmpty(item.optionTagList) && !StringUtil.isEmpty(item.optionTagList.get(0).tagDesc) && item.optionTagList.get(0).tagDesc.length() == 4) {
                     holder.setGone(R.id.spend_save_tv, true);
                 } else {
                     holder.setGone(R.id.spend_save_tv, false);
@@ -189,10 +310,10 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     /**
      * 配送方式  eg：极速达、准时达、全城送...
      */
-    private void setDeliveryLabel(TextView textView, List<String> deliveryTags) {
+    private boolean setDeliveryLabel(TextView textView, List<String> deliveryTags) {
         if (CollectionUtils.isEmpty(deliveryTags)) {
-            textView.setVisibility(View.INVISIBLE);
-            return;
+            textView.setVisibility(View.GONE);
+            return false;
         }
 
         textView.setVisibility(View.VISIBLE);
@@ -224,6 +345,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                 textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7f6a00b4_r3));
                 break;
         }
+        return true;
     }
 
     private void setProductImage(BaseViewHolder holder, CategoryProductEntity item) {
