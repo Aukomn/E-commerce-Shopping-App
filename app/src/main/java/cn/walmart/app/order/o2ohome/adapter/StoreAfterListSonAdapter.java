@@ -21,7 +21,12 @@ public class StoreAfterListSonAdapter  extends BaseQuickAdapter<AfterOrderBean.D
               try {
                 ImageView imageView= baseViewHolder.getView(R.id.iv);
                 String productPicPath=  returnProductDTO.getProductPicPath();
-                  Glide.with(mContext).load(productPicPath).apply(GlideUtils.circleCrop(4)).into(imageView);
+
+                  if(returnProductDTO.getOrderSource()==19){
+                      imageView.setImageResource(R.mipmap.shengqianka_image);
+                  }else {
+                      Glide.with(mContext).load(productPicPath).apply(GlideUtils.circleCrop(4)).into(imageView);
+                  }
               }catch (Exception e){
                   e.printStackTrace();
               }

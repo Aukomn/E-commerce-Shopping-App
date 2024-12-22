@@ -515,6 +515,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 }
                                 tv_returnstatusnote.setText(orderdetailreturnBean.getData().getReturnStatusStr());
                                 if (!orderdetailreturnBean.getData().getReturnProduct().isEmpty() && orderdetailreturnBean.getData().getReturnProduct().size() > 0) {
+                                   if(orderdetailreturnBean.getData().getReturnProduct().size()>0){
+                                       orderdetailreturnBean.getData().getReturnProduct().get(0).setOrderSource(orderdetailreturnBean.getData().getOrderSource());
+                                   }
                                     returnProductList.addAll(orderdetailreturnBean.getData().getReturnProduct());
                                     if (orderdetailreturnBean.getData().getReturnProduct().size() > 3) {
                                         for (int index = 0; index < 3; index++) {
