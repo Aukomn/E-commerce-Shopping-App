@@ -687,7 +687,7 @@ public class UserCenterFragment extends BaseFragment {
         String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
-            mGoodsListAdapter.setNewData(null);
+//            mGoodsListAdapter.setNewData(null);
             smartRefreshLayout.setEnableLoadMore(false);
             ll_cart_no_more.setVisibility(View.VISIBLE);
 //            return;
