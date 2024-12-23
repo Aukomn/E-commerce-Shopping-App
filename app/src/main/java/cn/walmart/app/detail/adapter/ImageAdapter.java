@@ -3,6 +3,7 @@ package cn.walmart.app.detail.adapter;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -12,7 +13,6 @@ import com.bumptech.glide.Glide;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.detail.widget.PhotoView;
 
 public class ImageAdapter extends RecyclerView.Adapter<ImageAdapter.ImageViewHolder> {
 
@@ -42,7 +42,7 @@ public class ImageAdapter extends RecyclerView.Adapter<ImageAdapter.ImageViewHol
     }
 
     public static class ImageViewHolder extends RecyclerView.ViewHolder {
-        PhotoView photoView;
+        ImageView photoView;
 
         public ImageViewHolder(@NonNull View itemView) {
             super(itemView);
