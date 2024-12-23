@@ -75,6 +75,7 @@ public class AddressViewModel extends BaseViewModel {
         }
         getAddressInfosObservable(fragment)
                 .subscribe(addressInfos -> {
+                    addressInfosLiveData.setValue(addressInfos);
                     if (addressInfos.isEmpty()) {//无收货地址
                         startLocation(fragment, isOpenLocation, addressInfos);
                         return;
@@ -202,7 +203,7 @@ public class AddressViewModel extends BaseViewModel {
     /** 更改定位,拉取商铺信息,同时发送通知 */
     public void callAddressChange(int source, BaseFragment fragment, LocationAddressInfo locationAddressInfo,
                                   CurrentAddressInfo currentAddressInfo) {
-        LogUtils.i(TAG, "callAddressChange source:" + source);
+        LogUtils.e(TAG, "callAddressChange source:" + source);
         LocationAddressInfo defaultLocationAddressInfo = LocationAddressInfo.buildDefault();
         double latitude = defaultLocationAddressInfo.latLng.latitude;
         double longitude = defaultLocationAddressInfo.latLng.longitude;
@@ -268,7 +269,7 @@ public class AddressViewModel extends BaseViewModel {
                             }
                         }
                     }
-                    Log.i("AddressViewModel", "positioner:" + positioner);
+                    Log.i(TAG, "positioner:" + positioner);
                     ShareInfo info = ShareInfo.getInstance();
                     info.setPositioner(positioner);
                     info.setSids(sids.toString());

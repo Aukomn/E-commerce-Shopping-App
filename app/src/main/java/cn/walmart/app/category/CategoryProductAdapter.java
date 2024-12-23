@@ -158,7 +158,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     private void setDeliveryAndCouponLayout(BaseViewHolder holder, CategoryProductEntity item) {
         int screenWidth = ScreenUtils.getScreenWidthNew();
-        int itemWidth = (screenWidth - ScreenUtils.dp2px(104));
+        int itemWidth = (screenWidth - ScreenUtils.dp2px(154));
         int deW = 0;
         ImageView ivSendType = holder.getView(R.id.ivSendType);
         if (item.deliveryTags != null && item.deliveryTags.size() > 0) {
@@ -200,7 +200,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     private float setCouponView(GoodsListItemBean.GoodsCouponItemBean bean, LinearLayout llCoupon, TextView tvCouponHead, TextView tvCouponName) {
         float w = tvCouponName.getPaint().measureText(bean.getDesc());
         if (bean.getType() == 1) {
-            w += ScreenUtils.dp2px(49);
+            w += ScreenUtils.dp2px(51);
             tvCouponHead.setText("");
             llCoupon.setBackgroundResource(R.drawable.bg_goods_coupon_info);
             tvCouponHead.setBackgroundResource(R.drawable.ic_saving_card);
@@ -208,7 +208,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             tvCouponName.setTextColor(Color.parseColor("#0a3c66"));
             tvCouponHead.setVisibility(View.VISIBLE);
         } else if (bean.getType() == 2) {
-            w += ScreenUtils.dp2px(21);
+            w += ScreenUtils.dp2px(23);
             llCoupon.setBackgroundResource(R.drawable.bg_goods_discout_info);
             tvCouponHead.setBackgroundResource(R.drawable.bg_coupon_pre_tag);
             tvCouponName.setPadding(ScreenUtils.dp2px(2), 0, ScreenUtils.dp2px(4), 0);
@@ -216,7 +216,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             tvCouponHead.setText("券");
             tvCouponHead.setVisibility(View.VISIBLE);
         } else {
-            w += ScreenUtils.dp2px(6);
+            w += ScreenUtils.dp2px(8);
             llCoupon.setBackgroundResource(R.drawable.bg_goods_discout_info);
             tvCouponName.setPadding(ScreenUtils.dp2px(2), 0, ScreenUtils.dp2px(4), 0);
             tvCouponName.setTextColor(Color.parseColor("#ed220b"));

@@ -8,7 +8,6 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -20,6 +19,8 @@ import com.tencent.bugly.crashreport.CrashReport;
 import com.zhihu.matisse.Matisse;
 
 import org.greenrobot.eventbus.EventBus;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,10 +38,10 @@ import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.usercenter.bean.LocalMedia;
 import cn.walmart.app.push.PushAction;
 import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.ClipboardManagerUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.KeyboardUtils;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
 import me.yokeyword.fragmentation.ISupportFragment;
 
 /**
@@ -55,6 +56,33 @@ public class MainActivity extends BaseActivity {
         setTheme(R.style.splashTheme_content);
         super.onCreate(savedInstanceState);
         handleIntent(false);
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            List<String> clipboardStrs = ClipboardManagerUtil.getClipboardStrs(this);
+            for (String str : clipboardStrs) {
+                Log.e("bringData", str);
+                if (str.contains("bringData")) {
+                    try {
+                        if (str.contains("sourceType") && str.contains("sourceParameter")) {
+                            JSONObject jsonObject = new JSONObject(str);
+                            JSONObject JSONObjectParameter = jsonObject.getJSONObject("bringData");
+                            CacheUtil.savePrefs(App.getInstance(), "sourceType", JSONObjectParameter.getString("sourceType"));
+                            CacheUtil.savePrefs(App.getInstance(), "sourceParameter", JSONObjectParameter.getString("sourceParameter"));
+                        } else if (str.contains("shareCode")) {
+                            JSONObject jsonObject = new JSONObject(str);
+                            JSONObject JSONObjectParameter = jsonObject.getJSONObject("bringData");
+                            CacheUtil.savePrefs(App.getInstance(), "shareCode", JSONObjectParameter.getString("shareCode"));
+                        }
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+        }
     }
 
     @Override
@@ -74,7 +102,6 @@ public class MainActivity extends BaseActivity {
         if (CacheUtil.loadPrefsBoolean(this, Constant.prefs.KEY_PRIVACY_AGREEMENT, false)) {
             loadRootFragment(R.id.ly_container, new LauncherFragment());
         } else {
-
             loadRootFragment(R.id.ly_container, new PrivacyEmptyFragment());
         }
 //        loadRootFragment(R.id.ly_container, new LauncherFragment());
@@ -83,6 +110,7 @@ public class MainActivity extends BaseActivity {
 //        JPushInterface.setBadgeNumber(this, 0);
         // 只有在测试环境才打开bugly
         CrashReport.initCrashReport(this, "2fcd91acd3", true);
+
     }
 
     @Override
@@ -134,7 +162,8 @@ public class MainActivity extends BaseActivity {
             CacheUtil.savePrefs(App.getInstance(), "com.yijiago.jiguang.data", data);
         }
 
-        if (!StringUtil.isEmpty(data) && data.startsWith("lianshenghlb://cn.walmart.app")) {
+
+        if (!StringUtil.isEmpty(data) && data.startsWith("lianshenghlb://cn.walmart.app") && data.contains("=") && data.split("=").length > 0) {
             CacheUtil.savePrefs(App.getInstance(), "shareCode", data.split("=")[1]);
         }
 

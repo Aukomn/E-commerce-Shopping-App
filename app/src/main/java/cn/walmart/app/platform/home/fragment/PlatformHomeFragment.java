@@ -157,7 +157,7 @@ public class PlatformHomeFragment extends BaseFragment {
     @BindView(R.id.ly_search_bar)
     View mSearchBarLy;
 
-    @BindView(R.id.ly_search_bar_style_A)
+    @BindView(R.id.searchLayoutBg)
     View mSearchBarLy_style_A;
 
     @BindView(R.id.city_name)
@@ -344,7 +344,7 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     @SuppressLint("WrongConstant")
-    @OnClick({R.id.iv_scan, R.id.ly_search, R.id.ly_search_style_A, R.id.clPlatformHomeTop,
+    @OnClick({R.id.iv_scan, R.id.ly_search, R.id.ly_search_style_A, R.id.vSearch,R.id.ivLocation,
             R.id.ly_message, R.id.ly_message_style_A, R.id.tv_location_open,
             R.id.city_name, R.id.city_name_style_A, R.id.location_view_close,
             R.id.iv_location_icon_style_A, R.id.tvDeliveryTime,
@@ -357,7 +357,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 break;*/
             case R.id.ly_search:
             case R.id.ly_search_style_A:
-            case R.id.clPlatformHomeTop:
+            case R.id.vSearch:
                 ((SupportFragment) getParentFragment()).start(PlatformSearchFragment.newInstance("platformHome"));
                 break;
             case R.id.ly_message:
@@ -381,6 +381,7 @@ public class PlatformHomeFragment extends BaseFragment {
             case R.id.iv_location_icon_style_A:
             case R.id.iv_down_icon_style_A:
             case R.id.tvDeliveryTime:
+            case R.id.ivLocation:
 //            case R.id.tv_open_positioning:
 //                goToLocation = true;
                 ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
@@ -497,16 +498,23 @@ public class PlatformHomeFragment extends BaseFragment {
         }
         if (isHomeModel) {//每次都要刷新一下送达时间
             getDeliveryTime();
+            getUnreadMsg();
         }
 
     }
 
     private void setStatusBarColor() {
-        if (!StringUtil.isEmpty(statusBarColor)) {
-            ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(statusBarColor).init();
-        } else {
-            ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#0787F3").init();
+        if (clPlatformHomeTop.getVisibility() == View.VISIBLE){
+            ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#ffffff").init();
+        }else {
+            if (!StringUtil.isEmpty(statusBarColor)) {
+                ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(statusBarColor).init();
+                mSearchBarLy_style_A.setBackgroundColor(Color.parseColor(statusBarColor));
+            } else {
+                ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#0787F3").init();
+            }
         }
+
     }
 
     /**
@@ -592,7 +600,7 @@ public class PlatformHomeFragment extends BaseFragment {
 //                var searchLayoutNewWidth: Float =
 //                    LL_SEARCH_MAX_WIDTH - dy * 0.5f //此处 * 1.3f 可以设置搜索框宽度缩放的速率  安 居客的效果的代码
                 float searchLayoutNewWidth = LL_SEARCH_MAX_WIDTH - dy * 1.3f; //此处 * 1.3f 可以设置搜索框宽度缩放的速率  京东效果
-                float titleNewTopMargin = (float) (TV_TITLE_MAX_TOP_MARGIN - dy * 0.5);
+                float titleNewTopMargin = (float) (TV_TITLE_MAX_TOP_MARGIN - dy * 0.25);
                 //处理布局的边界问题
                 if (searchLayoutNewWidth < LL_SEARCH_MIN_WIDTH) {
                     searchLayoutNewWidth = LL_SEARCH_MIN_WIDTH;
@@ -620,6 +628,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     titleAlpha = 0f;
                 }
                 llLocationAddress.setAlpha(titleAlpha);
+                mSearchBarLy_style_A.setAlpha(1f-titleAlpha);
                 searchLayoutParams.topMargin = (int) searchLayoutNewTopMargin;
                 searchLayoutParams.width = (int) searchLayoutNewWidth;
                 ly_search_style_A.setLayoutParams(searchLayoutParams);
@@ -761,9 +770,10 @@ public class PlatformHomeFragment extends BaseFragment {
             mAddressViewModel.addressInfosLiveData.observe(this, new Observer<List<AddressListItem>>() {
                 @Override
                 public void onChanged(List<AddressListItem> infos) {
+                    LogUtils.i(TAG, "addressInfosLiveData addressInfoSize:" + (infos == null ? "null" : infos.size()));
                     if (AccountHelper.getInstance().isLogin()) {
                         if (infos != null && infos.isEmpty()) {//地址为空
-                            showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
+                            showNoAddressLocationPopup(1, LocationManager.getInstance().locationAndGpsEnable());
                         }
                     }
                 }
@@ -771,6 +781,7 @@ public class PlatformHomeFragment extends BaseFragment {
             mAddressViewModel.callAddressChangeLiveData.observe(this, new Observer<Boolean>() {
                 @Override
                 public void onChanged(Boolean success) {
+                    LogUtils.i(TAG, "callAddressChangeLiveData success:" + success);
                     mLocationEnable = false;
                     ShareInfo.getInstance().setPositionerInited(true);
                     if (success == null) return;
@@ -781,9 +792,9 @@ public class PlatformHomeFragment extends BaseFragment {
                     }
                     if (AccountHelper.getInstance().isLogin()) {
                         EventBus.getDefault().post(new CartNumberEvent());
-                        if (!mAddressViewModel.hasAddress()) {
-                            showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
-                        }
+//                        if (!mAddressViewModel.hasAddress()) {
+//                            showNoAddressLocationPopup(2, LocationManager.getInstance().locationAndGpsEnable());
+//                        }
                     }
                 }
             });
@@ -879,7 +890,8 @@ public class PlatformHomeFragment extends BaseFragment {
         });
     }
 
-    private void showNoAddressLocationPopup(boolean isOpenLocation) {
+    private void showNoAddressLocationPopup(int source, boolean isOpenLocation) {
+        LogUtils.e(TAG, "showNoAddressLocationPopup source:" + source);
         //每天弹一次
         String noAddressPopRecordKey = "noAddressPopRecord";
         long noAddressPopRecordDate = PreferenceUtil.getLong(getContext(), noAddressPopRecordKey, 0);
@@ -1430,11 +1442,11 @@ public class PlatformHomeFragment extends BaseFragment {
                 String color = backgroundBean.getColor();
                 if (!StringUtil.isEmpty(color)) {
                     statusBarColor = color;
-                    ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(color).init();
-                    mSearchBarLy_style_A.setBackgroundColor(Color.parseColor(color));
+                    setStatusBarColor();
                 } else {
                     ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#ffffff").init();
                 }
+
             }
 
             if (!StringUtil.isEmpty(searchIcon)) {

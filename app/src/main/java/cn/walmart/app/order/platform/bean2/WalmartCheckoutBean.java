@@ -57,7 +57,7 @@ public class WalmartCheckoutBean implements Parcelable {
     private InvoiceConfigVO invoiceConfigVO;
     private List<String> couponShareList;
     private List<String> referralShareList;
-    private int couponShare;
+    private double couponShare;
     private int referralShare;
     private PointShare pointShare;
     private int commissionAmount;
@@ -69,7 +69,7 @@ public class WalmartCheckoutBean implements Parcelable {
     private String orderWeight;
     private String taxAmount;
     private double hermesAmount;
-    private int exchangeHermesAmount;
+    private double exchangeHermesAmount;
     private int num;
     private String bargainOrderId;
     private String groupBuyId;
@@ -165,7 +165,7 @@ public class WalmartCheckoutBean implements Parcelable {
         flowCode = in.readString();
         couponShareList = in.createStringArrayList();
         referralShareList = in.createStringArrayList();
-        couponShare = in.readInt();
+        couponShare = in.readDouble();
         referralShare = in.readInt();
         commissionAmount = in.readInt();
         giftCardAmount = in.readInt();
@@ -177,7 +177,7 @@ public class WalmartCheckoutBean implements Parcelable {
         orderWeight = in.readString();
         taxAmount = in.readString();
         hermesAmount = in.readDouble();
-        exchangeHermesAmount = in.readInt();
+        exchangeHermesAmount = in.readDouble();
         num = in.readInt();
         bargainOrderId = in.readString();
         groupBuyId = in.readString();
@@ -615,10 +615,10 @@ public class WalmartCheckoutBean implements Parcelable {
         return referralShareList;
     }
 
-    public void setCouponShare(int couponShare) {
+    public void setCouponShare(double couponShare) {
         this.couponShare = couponShare;
     }
-    public int getCouponShare() {
+    public double getCouponShare() {
         return couponShare;
     }
 
@@ -706,10 +706,10 @@ public class WalmartCheckoutBean implements Parcelable {
         return hermesAmount;
     }
 
-    public void setExchangeHermesAmount(int exchangeHermesAmount) {
+    public void setExchangeHermesAmount(double exchangeHermesAmount) {
         this.exchangeHermesAmount = exchangeHermesAmount;
     }
-    public int getExchangeHermesAmount() {
+    public double getExchangeHermesAmount() {
         return exchangeHermesAmount;
     }
 
@@ -956,7 +956,7 @@ public class WalmartCheckoutBean implements Parcelable {
         parcel.writeString(flowCode);
         parcel.writeStringList(couponShareList);
         parcel.writeStringList(referralShareList);
-        parcel.writeInt(couponShare);
+        parcel.writeDouble(couponShare);
         parcel.writeInt(referralShare);
         parcel.writeInt(commissionAmount);
         parcel.writeInt(giftCardAmount);
@@ -968,7 +968,7 @@ public class WalmartCheckoutBean implements Parcelable {
         parcel.writeString(orderWeight);
         parcel.writeString(taxAmount);
         parcel.writeDouble(hermesAmount);
-        parcel.writeInt(exchangeHermesAmount);
+        parcel.writeDouble(exchangeHermesAmount);
         parcel.writeInt(num);
         parcel.writeString(bargainOrderId);
         parcel.writeString(groupBuyId);

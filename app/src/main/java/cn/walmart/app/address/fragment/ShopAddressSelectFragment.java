@@ -263,7 +263,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     }
 
     private void setAddressData() {
-        if (!mAddressExpand && addressVOList.size() > EXPAND_SIZE) {
+        if (!mAddressExpand && addressVOList != null && addressVOList.size() > EXPAND_SIZE) {
             tv_expand.setText("展开更多地址");
             rl_expand.setVisibility(View.VISIBLE);
             int showItem = mAddressExpand ? addressVOList.size() : EXPAND_SIZE;

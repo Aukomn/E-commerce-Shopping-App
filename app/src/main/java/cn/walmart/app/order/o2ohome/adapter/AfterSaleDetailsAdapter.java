@@ -34,7 +34,13 @@ public class AfterSaleDetailsAdapter extends BaseQuickAdapter<OrderdetailreturnB
     protected void convert(@NonNull BaseViewHolder baseViewHolder,OrderdetailreturnBean.DataDTO.ReturnProductDTO itemsDTO) {
          try {
              ImageView iv_food= baseViewHolder.getView(R.id.iv_food);
-             Glide.with(mContext).load(itemsDTO.getPicUrl()).apply(GlideUtils.circleCrop(8)).into(iv_food);
+
+             if(itemsDTO.getOrderSource()==19){
+                 iv_food.setImageResource(R.mipmap.shengqianka_image);
+             }else {
+                 Glide.with(mContext).load(itemsDTO.getPicUrl()).apply(GlideUtils.circleCrop(8)).into(iv_food);
+             }
+
              TextView tv_food_introduce= baseViewHolder.getView(R.id.tv_food_introduce);
              tv_food_introduce.setText(itemsDTO.getName());
              TextView tv_price= baseViewHolder.getView(R.id.tv_price);
