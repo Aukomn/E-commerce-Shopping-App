@@ -36,6 +36,8 @@ import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 
 import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -55,6 +57,7 @@ import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.dialog.AskDialog;
+import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.location.LocationAddressInfo;
@@ -325,7 +328,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         if (getArguments() != null) {
             fromPage = getArguments().getInt(EXTRA_FROM_PAGE_TYPE, FROM_DEFAULT);
         }
-
+        EventBus.getDefault().register(this);
 
         mProxyApplyPermissions = new ProxyApplyPermissions(this);
         mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
@@ -552,6 +555,14 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             } catch (Exception e) {
                 e.printStackTrace();
             }
+        }
+    }
+
+    //登录登出需要刷新首页，更新团长状态
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onLogoutSuccess(UserEvent userEvent) {
+        if (userEvent.getType() == UserEvent.TYPE_LOGIN) {//登录
+            loadAddressList();
         }
     }
 
