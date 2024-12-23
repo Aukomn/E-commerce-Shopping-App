@@ -2278,15 +2278,16 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }else {
             binding.viewOrderInfo.llJYdanhao.setVisibility(View.GONE);
         }
+        Log.d("===已完成==","=="+result.getOrderReceiveDateStr());
         if(!TextUtils.isEmpty(result.getOrderReceiveDateStr())){
             binding.viewOrderInfo.tvQRSHTime.setText(""+result.getOrderReceiveDateStr());
-            binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
 
         }else {
             binding.viewOrderInfo.llQeshTime.setVisibility(View.GONE);
-            binding.viewDelivery.rootLayout.setVisibility(View.GONE);
 
         }
+        Log.d("===ReceiveDateStr==",result.getOrderStatus()+"=="+result.getOrderReceiveDateStr());
+
         OrderListBean.Orders ordersBean = ordersBeanList.get(0);
         orderId = result.getOrderCode();
         extField1=result.getExtField1();
@@ -2480,7 +2481,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
             }
         }
-
+        if(!TextUtils.isEmpty(result.getOrderReceiveDateStr())&&result.getOrderStatus()==1999){
+            binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
+        }else {
+            binding.viewDelivery.rootLayout.setVisibility(View.GONE);
+        }
 
 //        helper.setGone(R.id.ll_duct, !TextUtils.isEmpty(result.getDeductType()));
         if (!TextUtils.isEmpty(result.getDeductType())) {
