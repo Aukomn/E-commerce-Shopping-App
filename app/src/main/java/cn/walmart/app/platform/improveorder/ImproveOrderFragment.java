@@ -1,5 +1,6 @@
 package cn.walmart.app.platform.improveorder;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -19,6 +20,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
@@ -38,6 +40,7 @@ import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.category.FieldType;
 import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.dialog.BaseBottomSheetDialog;
 import cn.walmart.app.dialog.BottomDialog;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
@@ -485,29 +488,15 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 break;
         }
     }
-    private PopupWindow popupWindowCall;
+
+    private BaseBottomSheetDialog bottomSheetDialog;
+
     private void ShowCallDialog() {
-        if (popupWindowCall != null) {
-            if (popupWindowCall.isShowing()) {
-                return;
-            }
+        if(bottomSheetDialog !=null && bottomSheetDialog.isShowing()) {
+            return;
         }
+        bottomSheetDialog = new BaseBottomSheetDialog(requireContext());
         View inflateCard = View.inflate(getActivity(), R.layout.dialog_improve_tip, null);
-        popupWindowCall = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
-        popupWindowCall.setFocusable(true);
-        popupWindowCall.setOutsideTouchable(true);
-        popupWindowCall.setAnimationStyle(R.style.anim_menu_bottombar);
-        WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
-        lp.alpha = 0.8f;
-        getActivity().getWindow().setAttributes(lp);
-        popupWindowCall.setOnDismissListener(new PopupWindow.OnDismissListener() {
-            @Override
-            public void onDismiss() {
-                WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
-                lp.alpha = 1f;
-                getActivity().getWindow().setAttributes(lp);
-            }
-        });
         TextView title = inflateCard.findViewById(R.id.policy_title);
         title.setText(tagDialogTitle);
         TextView bold = inflateCard.findViewById(R.id.policy_bold);
@@ -518,15 +507,13 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         }
         TextView content = inflateCard.findViewById(R.id.policy_content);
         content.setText(tagDialogContent);
-        inflateCard.findViewById(R.id.policy_close).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                popupWindowCall.dismiss();
-            }
-        });
-        popupWindowCall.showAtLocation(getActivity().findViewById(R.id.all_linyout),
-                Gravity.BOTTOM, 0, 0);
+        inflateCard.findViewById(R.id.policy_close).setOnClickListener(v -> bottomSheetDialog.dismiss());
+
+        bottomSheetDialog.setContentView(inflateCard);
+        bottomSheetDialog.setOnDismissListener(dialog -> bottomSheetDialog = null);
+        bottomSheetDialog.show();
     }
+
     private void refreshDeliverImageText(int defaultDeliverCode, boolean selected) {
         switch (defaultDeliverCode) {
             case 1:
@@ -579,4 +566,5 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         improveViewModel.getImproveData(ImproveOrderFragment.this, params, storeId,true);
         refreshLayout.finishLoadMore();
     }
+
 }

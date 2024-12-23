@@ -74,6 +74,7 @@ public class SelectTimeBean {
             private String timeStr;
 
             private Boolean canChoice;
+            private Boolean isXZcanChoice;
 
             private List<String> timeList;
 
@@ -87,6 +88,14 @@ public class SelectTimeBean {
 
             public String getTimeStr() {
                 return timeStr;
+            }
+
+            public Boolean getXZcanChoice() {
+                return isXZcanChoice;
+            }
+
+            public void setXZcanChoice(Boolean XZcanChoice) {
+                isXZcanChoice = XZcanChoice;
             }
 
             public void setTimeStr(String timeStr) {

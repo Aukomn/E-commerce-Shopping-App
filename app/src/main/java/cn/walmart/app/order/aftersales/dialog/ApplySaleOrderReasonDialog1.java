@@ -28,8 +28,8 @@ public class ApplySaleOrderReasonDialog1 extends Dialog {
     public ApplySaleOrderReasonDialog1(@NonNull Context context, List<CancelOrderReason> list,String returnReason) {
         super(context, R.style.custom_dialog2);
         setContentView(binding.getRoot());
-        setCancelable(false);
-        setCanceledOnTouchOutside(false);
+        setCancelable(true);
+        setCanceledOnTouchOutside(true);
         Window window = getWindow();
         if (window != null) {
             int height = (int) (ScreenUtils.getScreenHeight() * 0.7);

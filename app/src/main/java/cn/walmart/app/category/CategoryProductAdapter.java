@@ -56,18 +56,18 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     private static final int TEXT_GRAY = Color.parseColor("#AFB4B6");
     @ColorInt
     private static final int TEXT_RED = Color.parseColor("#ED220B");
-
+    private int type = 0;
 
     static {
         mPriceTagMap.put(1400, R.drawable.ic_new_price);
         mPriceTagMap.put(1500, R.drawable.ic_instant_price);
     }
 
-    public CategoryProductAdapter(List<CategoryProductEntity> data) {
+    public CategoryProductAdapter(List<CategoryProductEntity> data, int type) {
         super(data);
         addItemType(0, R.layout.item_category_product2);
         addItemType(1, R.layout.item_category_product);
-
+        this.type = type;
         mPriceTypeface = Typeface.createFromAsset(App.getInstance().getAssets(), "fonts/Bogle-Bold_576244641.otf");
     }
 
@@ -158,7 +158,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     private void setDeliveryAndCouponLayout(BaseViewHolder holder, CategoryProductEntity item) {
         int screenWidth = ScreenUtils.getScreenWidthNew();
-        int itemWidth = (screenWidth - ScreenUtils.dp2px(154));
+        int itemWidth = (screenWidth - ScreenUtils.dp2px(type == 1 ? 182 : 96));
         int deW = 0;
         ImageView ivSendType = holder.getView(R.id.ivSendType);
         if (item.deliveryTags != null && item.deliveryTags.size() > 0) {

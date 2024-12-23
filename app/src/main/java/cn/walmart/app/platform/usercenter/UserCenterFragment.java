@@ -328,47 +328,7 @@ public class UserCenterFragment extends BaseFragment {
         return R.layout.fragment_user_center;
     }
 
-    @Override
-    public void onSupportVisible() {
-        super.onSupportVisible();
-        Log.v("---》UserCenterFragment", "onSupportVisible");
 
-        ImmersionBar.with(this)
-                .autoDarkModeEnable(true)
-                .statusBarDarkFont(false)
-                .statusBarColor(R.color.color_2Effffff)
-                .init();
-
-        mFragment = this;
-        if (AccountHelper.getInstance().isLogin()) {
-            try {
-                //final String moblie = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
-                UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
-                String mobile = userInfoBean.getMobile();
-                String phoneNumber = mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
-                mLoginWithRegisterTV.setText(phoneNumber);
-
-                Glide.with(getActivity()).load(userInfoBean.getHeadPicUrl()).placeholder(R.mipmap.picture1).error(R.mipmap.picture1).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
-            } catch (NullPointerException e) {
-                e.printStackTrace();
-            }
-
-        } else {
-            mLoginWithRegisterTV.setClickable(true);
-            mAvatarIV2.setImageResource(R.mipmap.picture1);
-            mLoginWithRegisterTV.setText(getResources().getString(R.string.str_login_register));
-        }
-        if (isPositionerSuccess) {
-            isPositionerSuccess = false;
-        } else {
-            //未读消息
-            getMsgCount();
-            //省钱卡信息
-            round = 0;
-            getMoneySaveCardInfo();
-            getGoodsShoppingAction();
-        }
-    }
 
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
@@ -495,14 +455,19 @@ public class UserCenterFragment extends BaseFragment {
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
+        double longitude;
+        double latitude;
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
-//            return;  //经确认没有数据都加载，前端不做拦截处理
+            longitude=0;
+            latitude=0;
+        }else {
+            longitude=latLng.longitude;
+            latitude=latLng.latitude;
         }
-        //java.lang.NullPointerException: Attempt to read from field 'double com.amap.api.maps2d.model.LatLng.longitude'
         //LatLng  为null时  直接取空指针
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getPageUserCenterAd("zh_CN", "26", cityCode, areaCode, latLng.longitude + "", latLng.latitude + "", positioner)
+                .getPageUserCenterAd("zh_CN", "26", cityCode, areaCode, longitude + "", latitude + "", positioner)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -1369,6 +1334,49 @@ public class UserCenterFragment extends BaseFragment {
         LogUtils.d(TAG, "首页商品列表: onCartNumberEvent");
         if (mCatList != null && !mCatList.isEmpty()) {
             getGoodsCount(mCatList);
+        }
+    }
+
+    @Override
+    public void onSupportVisible() {
+        super.onSupportVisible();
+        Log.v("---》UserCenterFragment", "onSupportVisible");
+
+        ImmersionBar.with(this)
+                .autoDarkModeEnable(true)
+                .statusBarDarkFont(false)
+                .statusBarColor(R.color.color_2Effffff)
+                .init();
+
+        mFragment = this;
+        if (AccountHelper.getInstance().isLogin()) {
+            try {
+                //final String moblie = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
+                UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
+                String mobile = userInfoBean.getMobile();
+                String phoneNumber = mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+                mLoginWithRegisterTV.setText(phoneNumber);
+
+                Glide.with(getActivity()).load(userInfoBean.getHeadPicUrl()).placeholder(R.mipmap.picture1).error(R.mipmap.picture1).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
+            } catch (NullPointerException e) {
+                e.printStackTrace();
+            }
+
+        } else {
+            mLoginWithRegisterTV.setClickable(true);
+            mAvatarIV2.setImageResource(R.mipmap.picture1);
+            mLoginWithRegisterTV.setText(getResources().getString(R.string.str_login_register));
+        }
+        if (isPositionerSuccess) {
+            isPositionerSuccess = false;
+        } else {
+            //未读消息
+            getMsgCount();
+            //省钱卡信息
+            round = 0;
+            getUserCenterAdInfo();
+            getMoneySaveCardInfo();
+            getGoodsShoppingAction();
         }
     }
 
