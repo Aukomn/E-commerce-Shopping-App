@@ -42,9 +42,9 @@ public class ApplySaleListAdapter extends BaseQuickAdapter<MyorderdetailOrderBea
                   MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO supportedReturnTypesDTO=  itemsDTO.getSupportedReturnTypes().get(0);
                   tv_price.setText(itemsDTO.getProductPriceSale());
                   if(Integer.parseInt(itemsDTO.getApplynum())<Integer.parseInt(supportedReturnTypesDTO.getAvailableReturnProductItemNum())){
-
-                  }else {
-                      iv_reduce.setImageResource(R.mipmap.jianjian_shop_icons);
+//
+//                  }else {
+//                      iv_reduce.setImageResource(R.mipmap.jianjian_shop_icons);
                   }
                    if(BigDecimalUtils.compareBig1(supportedReturnTypesDTO.getReturnedReturnProductItemNum(),"0")){
                        tv_applyreturnamount.setText("已售后"+new BigDecimal(supportedReturnTypesDTO.getReturnedReturnProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString()+"件");
