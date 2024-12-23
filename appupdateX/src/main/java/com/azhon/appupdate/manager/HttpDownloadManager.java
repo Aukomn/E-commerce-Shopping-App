@@ -87,7 +87,9 @@ public class HttpDownloadManager extends BaseHttpDownloadManager {
      */
     private void fullDownload() {
         //处理代码扫描安全漏洞
-        if(apkUrl == null || !apkUrl.startsWith("https://cos-hyper-app.walmartmobile.cn/")){
+        if(apkUrl == null || !(apkUrl.startsWith("https://cos-hyper-app.walmartmobile.cn/")
+                || apkUrl.startsWith("https://cos-qa-hyper-app.walmartmobile.cn/"))
+        ){
             LogUtil.d(TAG, "非法链接！");
             return;
         }
