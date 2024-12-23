@@ -96,7 +96,7 @@ public class DistributionFragment extends BaseFragment {
     ImageView iv_logoKDGS;
     @BindView(R.id.tv_title)
     TextView tv_title;
-    private List<DeliveryPSListtBean.DataDTO.LogisticsStatusLogsDTO> logisticsStatusLogsDTOS=new ArrayList<>();
+    private final List<DeliveryPSListtBean.DataDTO.LogisticsStatusLogsDTO> logisticsStatusLogsDTOS=new ArrayList<>();
     private  TransportDataBean resultData;
     private String extField1;
 
@@ -160,7 +160,7 @@ public class DistributionFragment extends BaseFragment {
         return R.layout.fragment_order_map;
     }
     private  BaseRVAdapter baseRVAdapter;
-    private List<LogisticInfoDataBean.DataDTO.DetailVOListDTO> detailVOListDTOS=new ArrayList<>();
+    private final List<LogisticInfoDataBean.DataDTO.DetailVOListDTO> detailVOListDTOS=new ArrayList<>();
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
@@ -194,7 +194,7 @@ public class DistributionFragment extends BaseFragment {
                             user_info.setVisibility(View.VISIBLE);
                             tv_name_phone_desc.setText("配送员："+logisticsStatusLogsDTOS.get(position).opeName);
                             if(!TextUtils.isEmpty(logisticsStatusLogsDTOS.get(position).courierTel)){
-                                tv_phone_desc.setText(""+logisticsStatusLogsDTOS.get(position).courierTel);
+                                tv_phone_desc.setText(logisticsStatusLogsDTOS.get(position).courierTel);
                             }
                         }else {
                             user_info.setVisibility(View.GONE);
@@ -220,7 +220,7 @@ public class DistributionFragment extends BaseFragment {
 
                     TextView tv_date_time=holder.getTextView(R.id.tv_date_time);
                     if(!TextUtils.isEmpty(logisticsStatusLogsDTOS.get(position).opeRemark)){
-                        tv_state_desc.setText(""+logisticsStatusLogsDTOS.get(position).opeRemark);
+                        tv_state_desc.setText(logisticsStatusLogsDTOS.get(position).opeRemark);
                         tv_state_desc.setVisibility(View.VISIBLE);
                     }else {
                         tv_state_desc.setVisibility(View.GONE);
@@ -231,8 +231,8 @@ public class DistributionFragment extends BaseFragment {
                         tv_stateText.setTextColor(Color.parseColor("#888E91"));
 
                     }
-                    tv_stateText.setText(""+logisticsStatusLogsDTOS.get(position).statusName);
-                    tv_date_time.setText(""+logisticsStatusLogsDTOS.get(position).opeTime);
+                    tv_stateText.setText(logisticsStatusLogsDTOS.get(position).statusName);
+                    tv_date_time.setText(logisticsStatusLogsDTOS.get(position).opeTime);
 
                 }
 
@@ -258,7 +258,7 @@ public class DistributionFragment extends BaseFragment {
                         if(detailVOListDTOS!=null&&!TextUtils.isEmpty(resultData.data.courierName)){
                             if(!TextUtils.isEmpty(resultData.data.courierName)){
                                 user_info.setVisibility(View.VISIBLE);
-                                tv_name_phone_desc.setText(""+resultData.data.courierName);
+                                tv_name_phone_desc.setText(resultData.data.courierName);
                             }else {
                                 user_info.setVisibility(View.GONE);
                             }
@@ -293,8 +293,8 @@ public class DistributionFragment extends BaseFragment {
                         tv_stateText.setTextColor(Color.parseColor("#888E91"));
 
                     }
-                    tv_stateText.setText(""+detailVOListDTOS.get(position).remark);
-                    tv_date_time.setText(""+detailVOListDTOS.get(position).logisticsTime);
+                    tv_stateText.setText(detailVOListDTOS.get(position).remark);
+                    tv_date_time.setText(detailVOListDTOS.get(position).logisticsTime);
 
                 }
 
@@ -389,12 +389,12 @@ public class DistributionFragment extends BaseFragment {
                         }
                         baseRVAdapter.notifyDataSetChanged();
                     } else {
-                        showToast(result.message+"");
+                        showToast(result.message);
                     }
 
                 }, throwable -> {
                     hideLoading();
-                    Log.d("====物流信息=getMessage=",""+throwable.getMessage());
+                    Log.d("====物流信息=getMessage=", throwable.getMessage());
 
 //                    showToast(throwable.getMessage());
                 });

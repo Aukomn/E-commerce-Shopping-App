@@ -24,6 +24,15 @@ import com.flyco.tablayout.listener.CustomTabEntity;
 import com.flyco.tablayout.listener.OnTabSelectListener;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+import com.youth.banner.Banner;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
@@ -50,15 +59,6 @@ import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.widget.tabBar.ScrollerTabLayout;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
-import com.youth.banner.Banner;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -693,11 +693,7 @@ public class GroupHomeNewFragment extends BaseFragment {
                     group_open_underline.setVisibility(View.VISIBLE);
                     group_close_underline.setVisibility(View.GONE);
                     int status = mVpList.getCurrentItem() == 0 ? 1 : 0;
-                    if (status == 1) {
-                        active = true;
-                    } else {
-                        active = false;
-                    }
+                    active = status == 1;
                     getCommunityGrouponCategory(active);
 
                     if (fragments != null && fragments.size() > mVpList.getCurrentItem()) {
@@ -723,11 +719,7 @@ public class GroupHomeNewFragment extends BaseFragment {
                     group_close_underline.setVisibility(View.VISIBLE);
 
                     int status = mVpList.getCurrentItem() == 0 ? 1 : 0;
-                    if (status == 1) {
-                        active = true;
-                    } else {
-                        active = false;
-                    }
+                    active = status == 1;
                     getCommunityGrouponCategory(active);
                     if (fragments != null && fragments.size() > mVpList.getCurrentItem()) {
                         Fragment fragment = fragments.get(mVpList.getCurrentItem());

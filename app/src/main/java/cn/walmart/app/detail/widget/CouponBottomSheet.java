@@ -52,7 +52,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
     private LayoutCouponBottomSheetBinding binding;
     private final GoodsDetailViewModel viewModel;
     private BaseQuickAdapter<CouponTag, BaseViewHolder> adapter;
-    private List<RespCouponTag> respCouponTagData = new ArrayList<>();
+    private final List<RespCouponTag> respCouponTagData = new ArrayList<>();
 
     public CouponBottomSheet(GoodsDetailViewModel viewModel) {
         this.viewModel = viewModel;

@@ -30,11 +30,9 @@ public class RSAEncryption {
     public static String getMd5Decode(String content) {
         byte[] hash;
         try {
-            hash = MessageDigest.getInstance("MD5").digest(content.getBytes("UTF-8"));
+            hash = MessageDigest.getInstance("MD5").digest(content.getBytes(StandardCharsets.UTF_8));
         } catch (NoSuchAlgorithmException e) {
             throw new RuntimeException("NoSuchAlgorithmException", e);
-        } catch (UnsupportedEncodingException e) {
-            throw new RuntimeException("UnsupportedEncodingException", e);
         }
         //对生成的16字节数组进行补零操作
         StringBuilder hex = new StringBuilder(hash.length * 2);
@@ -53,7 +51,7 @@ public class RSAEncryption {
             System.out.println("====测试11" +publicKey.getEncoded().toString()); // 输出加密后的结果
             String encryptedPhone = encrypt(phone, publicKey);
 
-            System.out.println("测试22" +encryptedPhone.toString());
+            System.out.println("测试22" + encryptedPhone);
             String result = version + encryptedPhone;
             System.out.println("测试333" +result); // 输出加密后的结果
             return result;

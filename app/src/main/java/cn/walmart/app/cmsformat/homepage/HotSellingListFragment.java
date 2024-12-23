@@ -58,7 +58,7 @@ public class HotSellingListFragment extends BaseFragment {
 
     HotSellingAdapter hotSellingAdapter;
     private int page = 1;
-    private int PAGE_SIZE = 10;
+    private final int PAGE_SIZE = 10;
     private int mTotalCount = 0;
 
     @Override

@@ -44,7 +44,7 @@ public class GlobalShopHomeTabFragment extends BaseFragment {
     @BindView(R.id.vp_page)
     ViewPager vpPage;
 
-    private ArrayList<Fragment> fragments = new ArrayList<>();
+    private final ArrayList<Fragment> fragments = new ArrayList<>();
 
     private BaseFragment mFragment;
 

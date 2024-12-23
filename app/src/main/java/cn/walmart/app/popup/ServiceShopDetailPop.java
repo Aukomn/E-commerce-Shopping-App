@@ -25,10 +25,10 @@ import razerdp.basepopup.BasePopupWindow;
  * 服务店铺详情
  */
 public class ServiceShopDetailPop extends BasePopupWindow {
-    private Fragment fragment;
-    private ServiceShopInfoBean shopInfoBean;
-    private ShopDetailBean shopDetailBean;
-    private ShopSearchBean mShopGoodsData;
+    private final Fragment fragment;
+    private final ServiceShopInfoBean shopInfoBean;
+    private final ShopDetailBean shopDetailBean;
+    private final ShopSearchBean mShopGoodsData;
 
     public ServiceShopDetailPop(Fragment fragment, ServiceShopInfoBean result, ShopDetailBean shopDetailBean, ShopSearchBean mShopGoodsData) {
         super(fragment);
@@ -41,7 +41,7 @@ public class ServiceShopDetailPop extends BasePopupWindow {
     }
 
     private void initView() {
-        ImageLoaderUtil.displayImage((ImageView) findViewById(R.id.iv_logo), shopDetailBean.getData().getLogoUrl());
+        ImageLoaderUtil.displayImage(findViewById(R.id.iv_logo), shopDetailBean.getData().getLogoUrl());
         ((TextView) findViewById(R.id.tv_name)).setText(shopDetailBean.getData().getDepartmentName());
         ((ScaleRatingBar) findViewById(R.id.ly_rating)).setRating(Float.parseFloat(shopDetailBean.getData().getMerchantRate()));
         ((TextView) findViewById(R.id.tv_rate_count)).setText(shopDetailBean.getData().getMerchantRate());

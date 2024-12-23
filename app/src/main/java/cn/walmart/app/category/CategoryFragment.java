@@ -573,7 +573,7 @@ public class CategoryFragment extends BaseFragment {
                                 params.setSearchRequestType(5);
                                 params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
                                 params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
-                                params.setThirdFrontCateIds(String.valueOf("0"));
+                                params.setThirdFrontCateIds("0");
                             }
                         }
                         getProducts();
@@ -617,7 +617,7 @@ public class CategoryFragment extends BaseFragment {
                             params.setSearchRequestType(5);
                             params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
                             params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
-                            params.setThirdFrontCateIds(String.valueOf("0"));
+                            params.setThirdFrontCateIds("0");
                             binding.lilaThree.setVisibility(View.GONE);
                         }
                         threeIndex = -1;

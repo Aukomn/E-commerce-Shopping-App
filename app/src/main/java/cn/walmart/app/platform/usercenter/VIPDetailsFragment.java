@@ -135,7 +135,7 @@ public class VIPDetailsFragment extends BaseFragment {
 
     public void initView(){
         setVipState(Integer.parseInt(custType));
-        growth_value.setText(""+zHuan2(Double.parseDouble(czz)));
+        growth_value.setText(zHuan2(Double.parseDouble(czz)));
         if(Integer.parseInt(custType) < 15){
             next_growth_value.setText("/"+currentFullLevel);
             residual_growth.setText("再获得"+zHuan2((currentFullLevel - Double.parseDouble(czz)))+"成长值，可成为"+nextLevel);
@@ -231,10 +231,7 @@ public class VIPDetailsFragment extends BaseFragment {
      */
     public static boolean isEMUI() {
         String manufacturer = Build.MANUFACTURER;
-        if ("HUAWEI".equalsIgnoreCase(manufacturer)) {
-            return true;
-        }
-        return false;
+        return "HUAWEI".equalsIgnoreCase(manufacturer);
     }
 
     //现金券

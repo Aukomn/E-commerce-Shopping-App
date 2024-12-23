@@ -82,7 +82,7 @@ public class CompanyQueryPopup extends BasePopupWindow {
         adapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-                CompanyListBean.Data companyData = adapter.getItem(i);;
+                CompanyListBean.Data companyData = adapter.getItem(i);
                 mCallBack.callBack(companyData.getName());
                 dismiss();
             }

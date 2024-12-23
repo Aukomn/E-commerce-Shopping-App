@@ -44,7 +44,7 @@ public class RemarkLayout extends LinearLayout {
     /**
      * 记录多个备注
      */
-    private HashMap<Long, String> remarkMap = new HashMap<>();
+    private final HashMap<Long, String> remarkMap = new HashMap<>();
 
     private EditText etRemark;
 
@@ -56,7 +56,7 @@ public class RemarkLayout extends LinearLayout {
     /**
      * 主动保持
      */
-    private boolean isActiveSave = false;
+    private final boolean isActiveSave = false;
 
     private CheckoutBean.MerchantList mCurMerchantList;
 

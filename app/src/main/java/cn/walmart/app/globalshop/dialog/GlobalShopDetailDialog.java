@@ -68,8 +68,8 @@ public class GlobalShopDetailDialog extends BaseDialog {
     private TextView tvShopIntroduce;
     private TextView tvShopDesc;
 
-    private SupportFragment mFragment;
-    private String mStoreId;
+    private final SupportFragment mFragment;
+    private final String mStoreId;
 
     public GlobalShopDetailDialog(SupportFragment fragment, Context context, String storeId) {
         super(context);
@@ -186,7 +186,7 @@ public class GlobalShopDetailDialog extends BaseDialog {
             }
             GlobalShopDetailDialog.this.dismiss();
             if (mFragment != null) {
-                ((SupportFragment) mFragment).start(ServiceShopQualificationsFragment.getInstance(fileUrls));
+                mFragment.start(ServiceShopQualificationsFragment.getInstance(fileUrls));
             }
         } catch (Exception e) {
             e.printStackTrace();

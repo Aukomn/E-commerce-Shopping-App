@@ -54,7 +54,7 @@ public abstract class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerV
     private View mEmptyView;
 
     ///上下文
-    private Context mContext;
+    private final Context mContext;
 
     ///是否显示空视图
     private boolean mShouldDisplayEmptyView = true;

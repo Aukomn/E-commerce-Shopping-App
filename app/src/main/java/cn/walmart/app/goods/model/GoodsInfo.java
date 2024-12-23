@@ -4,12 +4,11 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.util.Log;
 
-import cn.walmart.app.order.comment.model.ImageUploadInfo;
-
-import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+
+import cn.walmart.app.order.comment.model.ImageUploadInfo;
 
 //商品信息
 public class GoodsInfo implements Parcelable {

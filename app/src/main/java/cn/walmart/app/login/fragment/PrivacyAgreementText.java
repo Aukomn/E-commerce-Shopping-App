@@ -99,7 +99,7 @@ public class PrivacyAgreementText {
             return null;
         }
 
-        StringBuilder s = new StringBuilder("");
+        StringBuilder s = new StringBuilder();
         try {
             InputStreamReader in = new InputStreamReader(context.getClass().getClassLoader().getResourceAsStream("assets/" + fileName));
             BufferedReader br = new BufferedReader(in);

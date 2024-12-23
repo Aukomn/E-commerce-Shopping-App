@@ -47,8 +47,8 @@ public class GoodsDetailPromotionPopup extends BasePopupWindow {
     private PromotionInfoAdapter mAdapter;
     private String storeId;
     //促销类型等于这些的可以跳转 '1001', '1002', '1003', '1004', '1016', '1017'
-    private List<Integer> list = new ArrayList<Integer>();
-    private boolean daoJiaType;
+    private final List<Integer> list = new ArrayList<Integer>();
+    private final boolean daoJiaType;
 
     public GoodsDetailPromotionPopup(Context context, String goodsId,SupportFragment fragment,boolean daoJiaType) {
         super(context);

@@ -18,7 +18,7 @@ import java.util.ArrayList;
  * Description: 楼层店铺搜索结果
  */
 public class FloorSearchAdapter extends BaseQuickAdapter<FloorStoreListBean.Data, BaseViewHolderExt> {
-    private Context mContext;
+    private final Context mContext;
 
     public FloorSearchAdapter(Context context, ArrayList<FloorStoreListBean.Data> data) {
         super(R.layout.item_floor_search, data);

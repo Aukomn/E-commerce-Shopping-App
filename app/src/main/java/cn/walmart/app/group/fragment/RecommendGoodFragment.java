@@ -8,14 +8,12 @@ import android.widget.RelativeLayout;
 import androidx.annotation.Nullable;
 
 import com.gyf.immersionbar.ImmersionBar;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.popup.CreateGoodsListPopup;
-import cn.walmart.app.popup.GoodItemsListPopup;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.popup.CreateGoodsListPopup;
 
 //推荐好物
 public class RecommendGoodFragment extends BaseFragment {

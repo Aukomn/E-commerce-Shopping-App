@@ -1263,10 +1263,7 @@ public class OldUserCenterFragment extends BaseFragment {
      */
     public static boolean isEMUI() {
         String manufacturer = Build.MANUFACTURER;
-        if ("HUAWEI".equalsIgnoreCase(manufacturer)) {
-            return true;
-        }
-        return false;
+        return "HUAWEI".equalsIgnoreCase(manufacturer);
     }
 
 }

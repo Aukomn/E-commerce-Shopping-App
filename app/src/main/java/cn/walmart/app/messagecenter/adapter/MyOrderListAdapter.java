@@ -31,7 +31,7 @@ import java.util.List;
  * @date 2021/7/17 10:35 PM
  */
 public class MyOrderListAdapter extends BaseQuickAdapter<OrderListBean.Data, BaseViewHolderExt> {
-    private Context mContext;
+    private final Context mContext;
 
     public MyOrderListAdapter(Context context, List<OrderListBean.Data> data) {
         super(R.layout.fragment_order_list_item_1, data);

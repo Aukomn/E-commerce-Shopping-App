@@ -12,6 +12,7 @@ import org.greenrobot.eventbus.EventBus;
 import org.json.JSONObject;
 
 import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -43,7 +44,7 @@ import io.reactivex.schedulers.Schedulers;
 //弹窗跳转
 public class WidgetPopupHelper {
 
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public WidgetPopupHelper(BaseFragment fragment) {
         mFragment = fragment;
@@ -55,7 +56,7 @@ public class WidgetPopupHelper {
         }
 
         try {
-            linkUrl = URLDecoder.decode(linkUrl, "utf-8");
+            linkUrl = URLDecoder.decode(linkUrl, StandardCharsets.UTF_8);
             JSONObject jsonObject = new JSONObject(linkUrl);
             String type = (String) jsonObject.get("type");
             String type2 = "";
@@ -75,9 +76,9 @@ public class WidgetPopupHelper {
                     if (data.length() <= 7) {
                         return;
                     }
-                    String goodsId = data.substring(data.indexOf("itemId=") + 7, data.length());
+                    String goodsId = data.substring(data.indexOf("itemId=") + 7);
 //                    mFragment.start(GoodsDetailFragment.newInstance(goodsId));
-                    GoodsDetailFragment.startFragment(mFragment, String.valueOf(goodsId));
+                    GoodsDetailFragment.startFragment(mFragment, goodsId);
                 }
             } else if (type.contains("搜索页")) {
                 String keyword = type2;
@@ -110,7 +111,7 @@ public class WidgetPopupHelper {
                         //String getUserName = appData.substring(appData.indexOf("appid2=") + 7, appData.length());
                         checkoutCmbWXPayApplet(getPath, getUserName);
                     } else {
-                        String getPath = appData.substring(appData.indexOf("xcx:") + 4, appData.length());
+                        String getPath = appData.substring(appData.indexOf("xcx:") + 4);
                         checkoutCmbWXPay(getPath);
                     }
                     return;
@@ -128,7 +129,7 @@ public class WidgetPopupHelper {
 
             } else if (type.contains("页面")) {
                 String appData = (String) jsonObject.get("appData");
-                String pageId = appData.substring(appData.indexOf("id=") + 3, appData.length());
+                String pageId = appData.substring(appData.indexOf("id=") + 3);
                 mFragment.start(CmsFormatFragment.newInstance(pageId, false));
             } else if (type.contains("进店")) {
                 long appData = (long) jsonObject.get("appData");
@@ -223,7 +224,7 @@ public class WidgetPopupHelper {
                 }
                 //精选好货
                 if (appData.contains("promotion/lnvoiceindex.html")) {
-                    String pageId = appData.substring(appData.indexOf("id=") + 3, appData.length());
+                    String pageId = appData.substring(appData.indexOf("id=") + 3);
                     mFragment.start(CmsFormatFragment.newInstance(pageId));
                 }
                 //团期预告
@@ -302,10 +303,7 @@ public class WidgetPopupHelper {
      */
     public static boolean isEMUI() {
         String manufacturer = Build.MANUFACTURER;
-        if ("HUAWEI".equalsIgnoreCase(manufacturer) || "Xiaomi".equalsIgnoreCase(manufacturer) || "Redmi".equalsIgnoreCase(manufacturer)) {
-            return true;
-        }
-        return false;
+        return "HUAWEI".equalsIgnoreCase(manufacturer) || "Xiaomi".equalsIgnoreCase(manufacturer) || "Redmi".equalsIgnoreCase(manufacturer);
     }
 
     public void getCouponIfLogin(String couponId) {

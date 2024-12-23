@@ -92,7 +92,7 @@ public class GlobalShopFragment extends BaseFragment {
      */
     private String mStoreId = "";
 
-    private List<ConnectBean> connectBeans = new ArrayList<>();
+    private final List<ConnectBean> connectBeans = new ArrayList<>();
 
     private final static String EXTRA_KEY_STORE_ID = "extra_key_store_id";
 
@@ -321,11 +321,8 @@ public class GlobalShopFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(ReleasePageBeans -> {
                     //配置首页
-                    if (ReleasePageBeans.getData() != null) {
-                        initView(true);
-                    } else {//没有配置
-                        initView(false);
-                    }
+                    //没有配置
+                    initView(ReleasePageBeans.getData() != null);
 
                 }, throwable -> {
                     DialogUtil.dismissYJGLoadingDialog();
@@ -387,7 +384,6 @@ public class GlobalShopFragment extends BaseFragment {
 
     private void bindStoreInfo(ShopDetailBean bean) {
         if (bean == null || bean.getData() == null) {
-            return;
         }
         //homeWidgetFragment.bindStoreInfo(bean);
         //homeSubGoodsFragment.bindStoreInfo(bean);

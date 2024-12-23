@@ -19,18 +19,19 @@ import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.azhon.appupdate.utils.LogUtil;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.request.RequestOptions;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
-import cn.walmart.app.platform.search.helper.LabelHelper;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DateUtil;
@@ -38,12 +39,8 @@ import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.TagTextView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
-
-import java.util.List;
-
 import timber.log.Timber;
 
 /**
@@ -56,13 +53,13 @@ import timber.log.Timber;
  */
 public class GroupHomeAdapter extends BaseQuickAdapter<GroupGoodsListBean, BaseViewHolderExt> {
 
-    private Context mContext;
+    private final Context mContext;
 
     /**
      * 1.正在开团 0：预计开团
      */
-    private int mStatus;
-    private String tuanZhangId;
+    private final int mStatus;
+    private final String tuanZhangId;
 
     public GroupHomeAdapter(Context context, @Nullable List<GroupGoodsListBean> data, int status) {
         super(R.layout.group_home_goods_item, data);
@@ -184,13 +181,7 @@ public class GroupHomeAdapter extends BaseQuickAdapter<GroupGoodsListBean, BaseV
                     helper.setVisible(R.id.tv_share_new, false);
                 }
 
-                if (item.getStockNum()==0) {
-
-                    helper.setGone(R.id.ll_shop_sell_out, true);
-
-                } else {
-                    helper.setGone(R.id.ll_shop_sell_out, false);
-                }
+                helper.setGone(R.id.ll_shop_sell_out, item.getStockNum() == 0);
 
 
             }
@@ -250,7 +241,7 @@ public class GroupHomeAdapter extends BaseQuickAdapter<GroupGoodsListBean, BaseV
             double aDouble = Double.parseDouble(value);
             helper.setVisible(R.id.tv_share_new, aDouble > 0);
             if (value.contains(".000")) {
-                String right = value.substring(value.indexOf(".") + 1, value.length());
+                String right = value.substring(value.indexOf(".") + 1);
                 if (!TextUtils.isEmpty(right) && Integer.parseInt(right) > 0) {
                     helper.setText(R.id.tv_share_new, "分享赚" + value + "元");
                 } else {

@@ -23,7 +23,7 @@ import java.util.ArrayList;
  * @date 2021/7/8 9:53 PM
  */
 public class CategoryGridAdapter extends BaseQuickAdapter<ChildCategoryBean.DataBean, BaseViewHolderExt> {
-    private Context mContext;
+    private final Context mContext;
 
     public CategoryGridAdapter(Context context, ArrayList<ChildCategoryBean.DataBean> data) {
         super(R.layout.item_home_category_grid, data);

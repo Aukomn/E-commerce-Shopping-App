@@ -1,66 +1,33 @@
 package cn.walmart.app.group.adapter;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
-import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
-import com.amap.api.maps2d.model.LatLng;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import cn.walmart.app.R;
-import cn.walmart.app.base.App;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.HttpObserver;
-import cn.walmart.app.base.network.HttpSchedulers;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.Result2;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.cart.model.CartListBean;
-import cn.walmart.app.platform.goods.bean.AttrBean;
-import cn.walmart.app.platform.goods.bean.AttrData;
-import cn.walmart.app.platform.goods.bean.GuiGeBean;
-import cn.walmart.app.platform.goods.bean.GuiGePriceBean;
-import cn.walmart.app.platform.goods.view.BottomGuiGePop;
-import cn.walmart.app.platform.search.adapter.CouponViewAdapter;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.usercenter.bean.GroupOrderBean;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.TagHelper;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.TagTextView;
-import cn.walmart.app.widget.business.BuyWidget;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
 
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
-import timber.log.Timber;
+import cn.walmart.app.R;
+import cn.walmart.app.base.App;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.platform.goods.view.BottomGuiGePop;
+import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.Constants;
+import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.utils.TagHelper;
+import cn.walmart.app.widget.TagTextView;
+import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 /**
  * ClassName: GoodSearchAdapter
@@ -72,10 +39,10 @@ import timber.log.Timber;
  */
 public class GoodShareSearchAdapter extends BaseQuickAdapter<GoodsSearchBean.ProductList, BaseViewHolderExt> {
 
-    private Context mContext;
-    private String tuanZhangId;
+    private final Context mContext;
+    private final String tuanZhangId;
     private BottomGuiGePop bottomGuiGePop;
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public GoodShareSearchAdapter(Context context, List<GoodsSearchBean.ProductList> data, BaseFragment mFragment) {
         super(R.layout.group_custom_share_goods_item, data);
@@ -133,8 +100,8 @@ public class GoodShareSearchAdapter extends BaseQuickAdapter<GoodsSearchBean.Pro
                 ((ImageView) holder.getView(R.id.iv_select)).setImageResource(R.mipmap.icon_ziti_selected);
             } else {
                 ((ImageView) holder.getView(R.id.iv_select)).setImageResource(R.mipmap.group_share_unclick_fouse);
-                ((ImageView) holder.getView(R.id.iv_select)).setFocusable(false);
-                ((ImageView) holder.getView(R.id.iv_select)).setClickable(false);
+                holder.getView(R.id.iv_select).setFocusable(false);
+                holder.getView(R.id.iv_select).setClickable(false);
             }
         }
 
@@ -159,11 +126,7 @@ public class GoodShareSearchAdapter extends BaseQuickAdapter<GoodsSearchBean.Pro
             public void onClick(View v) {
                 holder.setGone(R.id.iv_zhutui, true);
                 for (int i = 0; i < getData().size(); i++) {
-                    if (bean == getData().get(i)) {
-                        getData().get(i).setAllSlect(true);
-                    } else {
-                        getData().get(i).setAllSlect(false);
-                    }
+                    getData().get(i).setAllSlect(bean == getData().get(i));
                 }
                 notifyDataSetChanged();
 

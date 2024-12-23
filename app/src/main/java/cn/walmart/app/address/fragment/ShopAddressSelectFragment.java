@@ -383,7 +383,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         city_name = findViewById(R.id.city_name);
         mSearchBar.setTranslucentView(findViewById(R.id.translucent_view));
         mSearchBar.setFragment(this);
-        mSearchBar.setFragmentContainer((FrameLayout) findViewById(R.id.fragment_container));
+        mSearchBar.setFragmentContainer(findViewById(R.id.fragment_container));
         mSearchBar.setAddressSearchHandler(info -> {
             LatLonPoint point = info.poiItem.getLatLonPoint();
             generateLocationAddress(new LatLng(point.getLatitude(), point.getLongitude()), info, 1, true);
@@ -406,7 +406,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             addressListItemAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
                 @Override
                 public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-                    AddressListItem info = (AddressListItem) addressListItemAdapter.getData().get(i);
+                    AddressListItem info = addressListItemAdapter.getData().get(i);
                     AddressInfo addressInfo = AddressInfo.buildAddressInfo(info);
                     generateDeliveryAddress(addressInfo, true);
                 }
@@ -419,7 +419,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         locationListItemAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-                PoiInfo info = (PoiInfo) locationListItemAdapter.getData().get(i);
+                PoiInfo info = locationListItemAdapter.getData().get(i);
                 LatLonPoint point = info.poiItem.getLatLonPoint();
                 generateLocationAddress(new LatLng(point.getLatitude(), point.getLongitude()), info, 2, true);
             }

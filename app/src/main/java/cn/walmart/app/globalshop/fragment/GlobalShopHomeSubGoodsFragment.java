@@ -377,7 +377,7 @@ public class GlobalShopHomeSubGoodsFragment extends BaseFragment {
         });
     }
 
-    private List<CartListBean.ProductList> cartList = new ArrayList<>();
+    private final List<CartListBean.ProductList> cartList = new ArrayList<>();
     protected void getShopcarInfo(String mpId, int minPurchaseQty, int minPurchaserTurn, int multiple) {
         Map<String, Object> options = new HashMap<>();
         options.put("areaCode", "130302");

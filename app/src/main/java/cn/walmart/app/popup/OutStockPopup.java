@@ -48,7 +48,7 @@ public class OutStockPopup extends BasePopupWindow {
         initViews();
     }
 
-    private View.OnClickListener mOnClickListener = new View.OnClickListener() {
+    private final View.OnClickListener mOnClickListener = new View.OnClickListener() {
         @Override
         public void onClick(View v) {
             switch (v.getId()) {

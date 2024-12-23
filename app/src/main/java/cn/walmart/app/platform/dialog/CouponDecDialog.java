@@ -32,9 +32,9 @@ public class CouponDecDialog extends NewBaseDialog {
 
     private TextView decTv;
 
-    private int mSelectSelfPositionId = 0;
-    private int id = 0;
-    private String dec;
+    private final int mSelectSelfPositionId = 0;
+    private final int id = 0;
+    private final String dec;
 
     public CouponDecDialog(Context context, String dec) {
         super(context);

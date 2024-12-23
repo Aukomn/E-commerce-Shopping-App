@@ -49,7 +49,7 @@ public class AddCartAnimation {
 //        startIv.getLocationInWindow(startLoc);
 
         //得到购物车图片的坐标(用于计算动画结束后的坐标)
-        int endPosition[] = new int[2];
+        int[] endPosition = new int[2];
 
         endIv.getLocationInWindow(endPosition);
 

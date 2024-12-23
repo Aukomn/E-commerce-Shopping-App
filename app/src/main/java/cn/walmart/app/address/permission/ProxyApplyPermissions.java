@@ -23,7 +23,7 @@ public class ProxyApplyPermissions implements ApplyPermission {
     /** 跳转到设置,返回不走回调,需要手动处理 */
     private boolean toLocationSetting = false;
 
-    private ApplyPermission applyPermission;
+    private final ApplyPermission applyPermission;
 
     public ProxyApplyPermissions(ApplyPermission applyPermission) {
         this.applyPermission = applyPermission;

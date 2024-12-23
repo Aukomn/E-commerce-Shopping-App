@@ -1,8 +1,5 @@
 package cn.walmart.app.pay.bean;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
-
 import java.util.List;
 
 public class PaymentTradeVO {
@@ -919,12 +916,8 @@ public class PaymentTradeVO {
             if(tradeInfo != null && tradeInfo.size() > 0){
                 OrderVO obj = tradeInfo.get(0);
                 String status = obj.getStatus();
-                if("WAIT_BUYER_PAY".equals(status) || "TRADE_CLOSED".equals(status) || "TRADE_CLOSED_BY_SYSTEM"
-                        .equals(status)){
-                    success = false;
-                }else {
-                    success = true;
-                }
+                success = !"WAIT_BUYER_PAY".equals(status) && !"TRADE_CLOSED".equals(status) && !"TRADE_CLOSED_BY_SYSTEM"
+                        .equals(status);
             }
         return success;
     }

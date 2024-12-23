@@ -49,7 +49,7 @@ public class ServiceGoodsOrderPopup extends DialogFragment {
     /**
      * 当前的position
      */
-    private int mCurPosition;
+    private final int mCurPosition;
 
     /**
      * 构造

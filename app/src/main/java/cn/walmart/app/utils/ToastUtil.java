@@ -67,7 +67,7 @@ public class ToastUtil {
         close();
         currentToast = new Toast(context);
         View view = View.inflate(context, R.layout.icon_text_toast, null);
-        ImageView imageView = (ImageView) view.findViewById(R.id.icon);
+        ImageView imageView = view.findViewById(R.id.icon);
         if (icon != 0) {
             imageView.setVisibility(View.VISIBLE);
             imageView.setImageResource(icon);
@@ -75,7 +75,7 @@ public class ToastUtil {
             imageView.setVisibility(View.GONE);
         }
 
-        TextView textView = (TextView) view.findViewById(R.id.text);
+        TextView textView = view.findViewById(R.id.text);
         textView.setText(text);
 
         currentToast.setGravity(gravity, 0, 0);
@@ -95,7 +95,7 @@ public class ToastUtil {
         close();
         currentToast = new Toast(context);
         View view = View.inflate(context, R.layout.icon_text_toast, null);
-        ImageView imageView = (ImageView) view.findViewById(R.id.icon);
+        ImageView imageView = view.findViewById(R.id.icon);
         if (icon != 0) {
             imageView.setVisibility(View.VISIBLE);
             imageView.setImageResource(icon);
@@ -103,7 +103,7 @@ public class ToastUtil {
             imageView.setVisibility(View.GONE);
         }
 
-        TextView textView = (TextView) view.findViewById(R.id.text);
+        TextView textView = view.findViewById(R.id.text);
         textView.setText(text);
 
         currentToast.setGravity(gravity, 0, 0);

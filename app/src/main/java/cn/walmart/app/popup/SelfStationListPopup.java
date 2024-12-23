@@ -36,7 +36,7 @@ public class SelfStationListPopup extends BasePopupWindow {
     private View bg_view;
     private ImageView tv_close;
     private TextView btn_known;
-    private String promotionId;
+    private final String promotionId;
     private int page = 1;
     private SelfStationAdapter selfStationAdapter;
 
@@ -150,8 +150,7 @@ public class SelfStationListPopup extends BasePopupWindow {
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, SearchSelfStationBean.SelfStationItem item) {
             helper.setText(R.id.tv_address,item.getOrgName())
-                    .setText(R.id.tv_address_desc,item.getProvince() + "" + item.getCity() +
-                            "" + item.getRegion() + "" + item.getDetailAddress());
+                    .setText(R.id.tv_address_desc, item.getProvince() + item.getCity() + item.getRegion() + item.getDetailAddress());
 
         }
     }

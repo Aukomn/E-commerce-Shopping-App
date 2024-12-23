@@ -2,10 +2,9 @@ package cn.walmart.app.base.network;
 
 import android.graphics.Color;
 
-import com.google.gson.annotations.SerializedName;
-import cn.walmart.app.utils.ColorUtil;
-
 import java.util.List;
+
+import cn.walmart.app.utils.ColorUtil;
 
 public class CouponBean {
 
@@ -59,11 +58,8 @@ public class CouponBean {
      */
     public boolean getIsGetCoupon() {
         boolean getState;
-        if (receiveStatus == 1) {
-            getState = true;
-        } else {//其他情况默认为已领取
-            getState = false;
-        }
+        //其他情况默认为已领取
+        getState = receiveStatus == 1;
         return getState;
     }
 

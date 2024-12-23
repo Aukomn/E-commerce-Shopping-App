@@ -27,7 +27,7 @@ public class WelcomeADFragment extends BaseFragment {
     SplashCountDownTimerButton countDownTimerButton;
     @BindView(R.id.tv_experience)
     ImageView mImmediateExperienceTV;
-    private ADInfoPhp adInfo;
+    private final ADInfoPhp adInfo;
     private boolean isClickAdBack = false;
 
     public WelcomeADFragment(ADInfoPhp welcomeAdInfo) {

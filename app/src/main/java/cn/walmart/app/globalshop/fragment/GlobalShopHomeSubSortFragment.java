@@ -275,7 +275,7 @@ public class GlobalShopHomeSubSortFragment extends BaseFragment {
             return null;
         }
 
-        StringBuilder s = new StringBuilder("");
+        StringBuilder s = new StringBuilder();
         try {
             InputStreamReader in = new InputStreamReader(context.getClass().getClassLoader().getResourceAsStream("assets/" + fileName));
             BufferedReader br = new BufferedReader(in);
@@ -294,8 +294,8 @@ public class GlobalShopHomeSubSortFragment extends BaseFragment {
         return new RecyclerView.OnScrollListener() {
 
             int totalDy = 0;
-            int bannerHeight = ScreenUtil.dp2px(240);
-            int screenHeight = ScreenUtil.getDisplayHeight();
+            final int bannerHeight = ScreenUtil.dp2px(240);
+            final int screenHeight = ScreenUtil.getDisplayHeight();
 
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {

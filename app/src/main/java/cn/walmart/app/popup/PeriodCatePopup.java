@@ -74,7 +74,7 @@ public class PeriodCatePopup extends BasePopupWindow {
         adapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-                adapter.setKeyWorkPos(i);;
+                adapter.setKeyWorkPos(i);
                 GoodsSearchBean.Children children = cateList.get(i);
                 mCallBack.callBack(children);
                 dismiss();

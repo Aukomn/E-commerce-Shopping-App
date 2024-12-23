@@ -56,8 +56,8 @@ public class MyCouponListFragment extends BaseFragment {
     RecyclerView rv_coupons_list;
     CouponListAdapter couponsItemAdapter;
     private int mCurPageNum = 1;
-    private int mPageSize = 10;
-    private String mCurSelectCate = "";
+    private final int mPageSize = 10;
+    private final String mCurSelectCate = "";
 
 
     @Override
@@ -144,7 +144,7 @@ public class MyCouponListFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    setPageData((MyCouponItemBean) result, isLoadMore);
+                    setPageData(result, isLoadMore);
                 }, throwable -> {
                     hideLoading();
                 });

@@ -23,8 +23,8 @@ public class BannerImageDetailActivity extends BaseActivity {
 
     com.google.android.material.tabs.TabLayout mTabLayout;
 
-    private List<Fragment> mFragments = new ArrayList<>();
-    private List<String> titles = new ArrayList<>();
+    private final List<Fragment> mFragments = new ArrayList<>();
+    private final List<String> titles = new ArrayList<>();
 
     @Override
     protected int getLayoutId() {

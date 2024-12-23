@@ -66,7 +66,7 @@ import timber.log.Timber;
 
 public class PartnersPayPopup extends PopupWindow {
 
-    private Activity context;
+    private final Activity context;
     BaseFragment mFragment;
 
     StateButton mRechargeBtn;
@@ -294,11 +294,7 @@ public class PartnersPayPopup extends PopupWindow {
     }
 
     private void verifyRechargeEnable() {
-        if (choicePaymentChannelVO != null) {
-            mRechargeBtn.setEnabled(true);
-        } else {
-            mRechargeBtn.setEnabled(false);
-        }
+        mRechargeBtn.setEnabled(choicePaymentChannelVO != null);
     }
 
     @SuppressLint("CheckResult")

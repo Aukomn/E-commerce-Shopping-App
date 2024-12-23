@@ -7,6 +7,7 @@ import android.view.animation.Animation;
 import android.widget.TextView;
 
 import com.sobot.chat.R;
+
 import razerdp.basepopup.BasePopupWindow;
 import razerdp.util.SimpleAnimationUtils;
 

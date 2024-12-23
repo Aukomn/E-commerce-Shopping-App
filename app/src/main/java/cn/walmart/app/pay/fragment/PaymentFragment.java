@@ -397,8 +397,9 @@ public class PaymentFragment extends BaseFragment {
                                 if(custTag != null && custTag.size() > 0){
                                     for (PlusVipBean.CustTag custItem : custTag) {
                                         String key = custItem.getKey();
-                                        if("SVIP".equals(key)){
+                                        if ("SVIP".equals(key)) {
                                             isPlus = true;
+                                            break;
                                         }
                                     }
                                 }
@@ -957,10 +958,7 @@ public class PaymentFragment extends BaseFragment {
      */
     public static boolean isEMUI() {
         String manufacturer = Build.MANUFACTURER;
-        if ("HUAWEI".equalsIgnoreCase(manufacturer)) {
-            return true;
-        }
-        return false;
+        return "HUAWEI".equalsIgnoreCase(manufacturer);
     }
 
     private void checkoutCmbWXAbroadPay(String chnlUrl){
@@ -1116,8 +1114,8 @@ public class PaymentFragment extends BaseFragment {
         double amount = payDetailsBean.getOrderAmount();
         this.amount = amount;
         needPayResultShowAmount = PriceUtils.formatPrice(needPayAmount).toString();
-        mAmountMoneyTV.setText(getPrice("" + StringUtil.getPrice(needPayAmount)));
-        mPaymentTimeoutLy.start(payDetailsBean.getCountDownSeconds() * 1000);
+        mAmountMoneyTV.setText(getPrice(StringUtil.getPrice(needPayAmount)));
+        mPaymentTimeoutLy.start(payDetailsBean.getCountDownSeconds() * 1000L);
         mPaymentTimeoutLy.setOnCountdownEndListener(new TimerWidget.OnCountdownEndListener() {
             @Override
             public void onEnd(TimerWidget cv) {
@@ -1922,11 +1920,8 @@ public class PaymentFragment extends BaseFragment {
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, PaymentChannelVO paymentChannelVO) {
 
-            boolean isYinLian = false;
-            if(paymentChannelVO.getPaymentGateway() == 208 || paymentChannelVO.getPaymentGateway() == 204
-                    || paymentChannelVO.getPaymentGateway() == 304){
-                isYinLian = true;
-            }
+            boolean isYinLian = paymentChannelVO.getPaymentGateway() == 208 || paymentChannelVO.getPaymentGateway() == 204
+                    || paymentChannelVO.getPaymentGateway() == 304;
             helper.setImageDrawable(R.id.iv_logo_2,mContext.getResources().getDrawable(R.mipmap.flash_pay_icon))
                     .setGone(R.id.iv_logo_2,isYinLian);
 

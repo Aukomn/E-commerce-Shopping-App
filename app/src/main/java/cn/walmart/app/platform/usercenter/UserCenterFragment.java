@@ -210,12 +210,12 @@ public class UserCenterFragment extends BaseFragment {
 
     private UserMoneyCardListAdapter couponListAdapter;
     private BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> mGoodsAdapter;
-    private String TAG = "UserCenterFragment";
+    private final String TAG = "UserCenterFragment";
     private BaseFragment mFragment;
-    private List<GoodModuleDataBean.ListObj> mCatList = new ArrayList<>(); //  商品列表
+    private final List<GoodModuleDataBean.ListObj> mCatList = new ArrayList<>(); //  商品列表
     private int mPageNum = 1;
     private String sequenceId = "";
-    private HashMap<String, Boolean> flagCartFlagMap = new LinkedHashMap<>();
+    private final HashMap<String, Boolean> flagCartFlagMap = new LinkedHashMap<>();
     private int round = 0;//轮询次数
 
     private GoodsListItemAdapter mGoodsListAdapter;
@@ -865,31 +865,29 @@ public class UserCenterFragment extends BaseFragment {
                     && null != entityParam.hermesPriceTag
                     ? entityParam.hermesPriceTag : "");
             listObj.setExist(!"null".equals(entityParam.code)
-                    && null != entityParam.code
-                    ? Boolean.parseBoolean(entityParam.code) : false);
+                    && null != entityParam.code && Boolean.parseBoolean(entityParam.code));
             listObj.setFrontCategorySet(!"null".equals(entityParam.deliveryTags)
                     && null != entityParam.deliveryTags
                     ? entityParam.deliveryTags.toString() : "");
 
             listObj.setH5DetailUrl(!"null".equals(entityParam.url60x60)
                     && null != entityParam.url60x60
-                    ? entityParam.url60x60.toString() : "");
+                    ? entityParam.url60x60 : "");
             listObj.setIconTexts(!"null".equals(entityParam.brandName)
                     && null != entityParam.brandName
-                    ? entityParam.brandName.toString() : "");
+                    ? entityParam.brandName : "");
             listObj.setIconUrls(!"null".equals(entityParam.picUrl)
                     && null != entityParam.picUrl
-                    ? entityParam.picUrl.toString() : "");
+                    ? entityParam.picUrl : "");
             listObj.setLackOfStock(!"null".equals(entityParam.picUrl)
                     && null != entityParam.picUrl
-                    ? entityParam.picUrl.toString() : "");
+                    ? entityParam.picUrl : "");
             listObj.setLinkUrl(!"null".equals(entityParam.picUrl)
                     && null != entityParam.picUrl
-                    ? entityParam.picUrl.toString() : "");
+                    ? entityParam.picUrl : "");
             listObj.setLiveStatus(!"null".equals(entityParam.picUrl)
                     && null != entityParam.picUrl
-                    ? entityParam.picUrl.toString() : "");
-            ;
+                    ? entityParam.picUrl : "");
             listObj.setMarketPrice(!"null".equals(entityParam.marketPrice)
                     && null != entityParam.marketPrice
                     ? entityParam.marketPrice + "" : "");
@@ -900,7 +898,7 @@ public class UserCenterFragment extends BaseFragment {
 
             listObj.setMerchantName(!"null".equals(entityParam.merchantName)
                     && null != entityParam.merchantName
-                    ? entityParam.picUrl.toString() : "");
+                    ? entityParam.picUrl : "");
 
             listObj.setMpId(!"null".equals(entityParam.mpId)
                     && null != entityParam.mpId
@@ -1038,8 +1036,7 @@ public class UserCenterFragment extends BaseFragment {
                     ? entityParam.merchantName : "");
             //是联盛团商品
             listObj.setIsLianSheng(!"null".equals(entityParam.distance)
-                    && null != entityParam.distance
-                    ? (boolean) entityParam.distance : false);
+                    && null != entityParam.distance && (boolean) entityParam.distance);
             //团长佣金
             listObj.setCaptainCommission(!"null".equals(entityParam.stockNum)
                     && null != entityParam.stockNum
@@ -1444,10 +1441,7 @@ public class UserCenterFragment extends BaseFragment {
      */
     public static boolean isEMUI() {
         String manufacturer = Build.MANUFACTURER;
-        if ("HUAWEI".equalsIgnoreCase(manufacturer)) {
-            return true;
-        }
-        return false;
+        return "HUAWEI".equalsIgnoreCase(manufacturer);
     }
 
     private void setMultiItem2(List<GoodModuleDataBean.ListObj> listObj) {

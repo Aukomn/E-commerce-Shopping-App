@@ -530,10 +530,7 @@ public class OpenVipPaymentPopup extends BasePopupWindow {
      */
     public static boolean isEMUI() {
         String manufacturer = Build.MANUFACTURER;
-        if ("HUAWEI".equalsIgnoreCase(manufacturer)) {
-            return true;
-        }
-        return false;
+        return "HUAWEI".equalsIgnoreCase(manufacturer);
     }
 
     @SuppressLint("CheckResult")

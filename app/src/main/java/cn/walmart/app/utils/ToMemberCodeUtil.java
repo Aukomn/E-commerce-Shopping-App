@@ -25,7 +25,7 @@ import timber.log.Timber;
  */
 public class ToMemberCodeUtil {
 
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public ToMemberCodeUtil(BaseFragment fragment) {
         mFragment = fragment;

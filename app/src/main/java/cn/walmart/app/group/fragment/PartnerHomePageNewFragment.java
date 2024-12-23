@@ -6,11 +6,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Parcel;
 import android.text.TextUtils;
-import android.util.Log;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -31,43 +28,6 @@ import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.HttpSchedulers;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.group.bean.GroupAchievementBean;
-import cn.walmart.app.group.bean.WithdrawalAmountBean;
-import cn.walmart.app.platform.home.bean.Link;
-import cn.walmart.app.platform.home.bean.NavigationBean;
-import cn.walmart.app.platform.home.provider.FuncBannerProvider;
-import cn.walmart.app.platform.usercenter.adapters.UserCenterTeamToolsNavItemAdapter;
-import cn.walmart.app.platform.usercenter.bean.PartnerDataBean;
-import cn.walmart.app.platform.usercenter.bean.PartnerUserDataBean;
-import cn.walmart.app.platform.usercenter.fragment.paymentsetting.OpenPartnersFragment;
-import cn.walmart.app.platform.usercenter.fragment.paymentsetting.OpenPartnersProcessFragment;
-import cn.walmart.app.platform.usercenter.fragment.paymentsetting.PartnerHeadListFragment;
-import cn.walmart.app.platform.usercenter.model.ServiceNavItem;
-import cn.walmart.app.popup.CalendarFilterPopup;
-import cn.walmart.app.popup.DeliveryTimePopup;
-import cn.walmart.app.popup.DescriptionPopup;
-import cn.walmart.app.popup.RefundPopup;
-import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.ColorUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.utils.WidgetsSkipHelper;
-import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-import cn.walmart.app.widget.tabBar.TabEntity;
-import cn.walmart.app.widget.tabBar.listener.OnSimpleTabSelectListener;
 import com.youth.banner.Banner;
 import com.youth.banner.adapter.BannerAdapter;
 import com.youth.banner.indicator.RoundLinesIndicator;
@@ -79,6 +39,30 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.App;
+import cn.walmart.app.base.Constant;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.group.bean.GroupAchievementBean;
+import cn.walmart.app.group.bean.WithdrawalAmountBean;
+import cn.walmart.app.platform.usercenter.adapters.UserCenterTeamToolsNavItemAdapter;
+import cn.walmart.app.platform.usercenter.bean.PartnerDataBean;
+import cn.walmart.app.platform.usercenter.bean.PartnerUserDataBean;
+import cn.walmart.app.platform.usercenter.model.ServiceNavItem;
+import cn.walmart.app.popup.DescriptionPopup;
+import cn.walmart.app.popup.RefundPopup;
+import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
+import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.Constants;
+import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
+import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.widget.tabBar.TabEntity;
+import cn.walmart.app.widget.tabBar.listener.OnSimpleTabSelectListener;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -1270,16 +1254,13 @@ public class PartnerHomePageNewFragment extends BaseFragment {
      */
     public static boolean isEMUI() {
         String manufacturer = Build.MANUFACTURER;
-        if ("HUAWEI".equalsIgnoreCase(manufacturer)) {
-            return true;
-        }
-        return false;
+        return "HUAWEI".equalsIgnoreCase(manufacturer);
     }
 
     class NavigationPagerAdapter extends BannerAdapter<List<ServiceNavItem>, BaseViewHolderExt> {
 
-        private boolean hasMultiPage;// 控制指示器padding
-        private int numCount;//一行显示几个
+        private final boolean hasMultiPage;// 控制指示器padding
+        private final int numCount;//一行显示几个
 
         public NavigationPagerAdapter(List<List<ServiceNavItem>> datas, boolean hasMultiPage, int numCount) {
             super(datas);

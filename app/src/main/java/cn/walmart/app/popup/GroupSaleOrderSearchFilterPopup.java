@@ -34,9 +34,9 @@ public class GroupSaleOrderSearchFilterPopup extends PopupWindow implements Cale
     private LinearLayout mLlAllKindHolder, mLlNormalHolder, mLlTimeSelectHolder;
     private TextView mTvKindAll, mTvKindZiTi, mTvKindExpress, mTvKindService;
     private int mKindSelectPos = 0;
-    private FilterParamBean mFilterParamBean = new FilterParamBean();
+    private final FilterParamBean mFilterParamBean = new FilterParamBean();
     BaseFragment mFragment;
-    private View.OnClickListener mOnClickListener = new View.OnClickListener() {
+    private final View.OnClickListener mOnClickListener = new View.OnClickListener() {
         @Override
         public void onClick(View v) {
             switch (v.getId()) {
@@ -97,7 +97,6 @@ public class GroupSaleOrderSearchFilterPopup extends PopupWindow implements Cale
             mCalendarView.clearMultiSelect();
             mCalendarView.clearSelectRange();
             mCalendarView.clearSchemeDate();
-            return;
         }
     }
 

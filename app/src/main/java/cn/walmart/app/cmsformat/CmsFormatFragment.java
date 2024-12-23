@@ -512,9 +512,7 @@ public class CmsFormatFragment extends BaseFragment {
     public boolean getIsTuan(){
         if(mPageFragment != null){
             String displayTitle = mPageFragment.getDisplayTitle();
-            if(!StringUtil.isEmpty(displayTitle) && displayTitle.contains("联盛团")){
-                return true;
-            }
+            return !StringUtil.isEmpty(displayTitle) && displayTitle.contains("联盛团");
         }
         return false;
     }

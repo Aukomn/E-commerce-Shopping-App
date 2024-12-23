@@ -196,9 +196,9 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
 
     private UserMoneyCardListAdapter couponListAdapter;
     private BaseQuickAdapter<CategoryProductEntity, BaseViewHolderExt> mGoodsAdapter;
-    private String TAG = "UserCenterFragment";
+    private final String TAG = "UserCenterFragment";
     private BaseFragment mFragment;
-    private List<CategoryProductEntity> mCatList = new ArrayList<>(); //  商品列表
+    private final List<CategoryProductEntity> mCatList = new ArrayList<>(); //  商品列表
     private int page = 1;
     private boolean mShouldScroll;
     private int mToPostion;
@@ -587,17 +587,14 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
 
 
     ///最后的点击时间
-    private long mLastTouchTime = 0;
+    private final long mLastTouchTime = 0;
 
     /**
      * 是否是华为手机
      */
     public static boolean isEMUI() {
         String manufacturer = Build.MANUFACTURER;
-        if ("HUAWEI".equalsIgnoreCase(manufacturer)) {
-            return true;
-        }
-        return false;
+        return "HUAWEI".equalsIgnoreCase(manufacturer);
     }
 
     private SpannableString getPrice(String price) {
@@ -1035,30 +1032,28 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
                     && null != entityParam.hermesPriceTag
                     ? entityParam.hermesPriceTag : "");
             listObj.setExist(!"null".equals(entityParam.code)
-                    && null != entityParam.code
-                    ? Boolean.parseBoolean(entityParam.code) : false);
+                    && null != entityParam.code && Boolean.parseBoolean(entityParam.code));
             listObj.setFrontCategorySet(!"null".equals(entityParam.deliveryTags)
                     && null != entityParam.deliveryTags
                     ? entityParam.deliveryTags.toString() : "");
             listObj.setH5DetailUrl(!"null".equals(entityParam.url60x60)
                     && null != entityParam.url60x60
-                    ? entityParam.url60x60.toString() : "");
+                    ? entityParam.url60x60 : "");
             listObj.setIconTexts(!"null".equals(entityParam.brandName)
                     && null != entityParam.brandName
-                    ? entityParam.brandName.toString() : "");
+                    ? entityParam.brandName : "");
             listObj.setIconUrls(!"null".equals(entityParam.picUrl)
                     && null != entityParam.picUrl
-                    ? entityParam.picUrl.toString() : "");
+                    ? entityParam.picUrl : "");
             listObj.setLackOfStock(!"null".equals(entityParam.picUrl)
                     && null != entityParam.picUrl
-                    ? entityParam.picUrl.toString() : "");
+                    ? entityParam.picUrl : "");
             listObj.setLinkUrl(!"null".equals(entityParam.picUrl)
                     && null != entityParam.picUrl
-                    ? entityParam.picUrl.toString() : "");
+                    ? entityParam.picUrl : "");
             listObj.setLiveStatus(!"null".equals(entityParam.picUrl)
                     && null != entityParam.picUrl
-                    ? entityParam.picUrl.toString() : "");
-            ;
+                    ? entityParam.picUrl : "");
             listObj.setMarketPrice(!"null".equals(entityParam.marketPrice)
                     && null != entityParam.marketPrice
                     ? entityParam.marketPrice + "" : "");
@@ -1069,7 +1064,7 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
 
             listObj.setMerchantName(!"null".equals(entityParam.merchantName)
                     && null != entityParam.merchantName
-                    ? entityParam.picUrl.toString() : "");
+                    ? entityParam.picUrl : "");
 
             listObj.setMpId(!"null".equals(entityParam.mpId)
                     && null != entityParam.mpId
@@ -1207,8 +1202,7 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
                     ? entityParam.merchantName : "");
             //是联盛团商品
             listObj.setIsLianSheng(!"null".equals(entityParam.distance)
-                    && null != entityParam.distance
-                    ? (boolean) entityParam.distance : false);
+                    && null != entityParam.distance && (boolean) entityParam.distance);
             //团长佣金
             listObj.setCaptainCommission(!"null".equals(entityParam.stockNum)
                     && null != entityParam.stockNum
@@ -1469,7 +1463,7 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
      */
     private void bindBuyCouponAction(List<MoneyCardItemBean> data) {
         if (couponListAdapter == null) {
-            couponListAdapter = new UserMoneyCardListAdapter((ArrayList<MoneyCardItemBean>) data);
+            couponListAdapter = new UserMoneyCardListAdapter(data);
             couponListAdapter.setOnItemChildClickListener((adapter, view, position) -> {
                 switch (view.getId()) {
                     case R.id.ll_coupon_item:

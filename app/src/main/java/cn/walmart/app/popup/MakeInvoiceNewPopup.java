@@ -62,7 +62,7 @@ public class MakeInvoiceNewPopup extends BasePopupWindow {
     InvoiceVO mInvoiceVO = new InvoiceVO();
 
     private SupportFragment mFragment;
-    private CheckoutBean.OrderInvoice mOrderInvoice;
+    private final CheckoutBean.OrderInvoice mOrderInvoice;
 
     public MakeInvoiceNewPopup(Context context, SupportFragment fragment, CheckoutBean.OrderInvoice orderInvoice) {
         super(context);

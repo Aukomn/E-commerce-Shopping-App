@@ -24,7 +24,7 @@ import java.util.List;
  * @date 2021/7/17 10:35 PM
  */
 public class MyFollowAdapter extends BaseQuickAdapter<CollectionGoodBean.ListObj, BaseViewHolderExt> {
-    private Context mContext;
+    private final Context mContext;
 
     public MyFollowAdapter(Context context, List<CollectionGoodBean.ListObj> data) {
         super(R.layout.fragment_order_list_item_2, data);

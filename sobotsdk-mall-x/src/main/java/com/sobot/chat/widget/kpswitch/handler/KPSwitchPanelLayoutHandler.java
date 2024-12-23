@@ -15,6 +15,7 @@
  */
 package com.sobot.chat.widget.kpswitch.handler;
 
+import android.content.Context;
 import android.content.res.TypedArray;
 import android.util.AttributeSet;
 import android.view.View;

@@ -6,10 +6,10 @@ import android.text.TextUtils;
 public class CityChoiceInfo {
 
     //当前城市地址
-    private String cityName;
+    private final String cityName;
 
     //当前地址编码
-    private String cityCode;
+    private final String cityCode;
 
     //数据只通过构造参数传入,防止空值
     public CityChoiceInfo(String cityName, String cityCode) {

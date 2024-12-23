@@ -46,7 +46,7 @@ public class GroupClassificationPopup extends BasePopupWindow {
     private List<CommunityGrouponCategoryBean.DataDTO> cateList = new ArrayList<>();
     ///回调
     public CallBack mCallBack;
-    private int getSelectPstion;
+    private final int getSelectPstion;
 
     public GroupClassificationPopup(Context context, BaseFragment mFragment, List<CommunityGrouponCategoryBean.DataDTO> data,int getSelectPstion) {
         super(context);

@@ -21,7 +21,7 @@ import java.util.List;
  * @date 2021/7/17 10:35 PM
  */
 public class MyAfterSalesAdapter extends BaseQuickAdapter<AfterSalesBean.Data, BaseViewHolderExt> {
-    private Context mContext;
+    private final Context mContext;
 
     public MyAfterSalesAdapter(Context context, List<AfterSalesBean.Data> data) {
         super(R.layout.fragment_order_list_item_1, data);

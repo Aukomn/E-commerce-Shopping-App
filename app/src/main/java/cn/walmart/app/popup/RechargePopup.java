@@ -106,7 +106,7 @@ import android.widget.Toast;
 
 public class RechargePopup extends PopupWindow {
 
-    private Activity context;
+    private final Activity context;
     BaseFragment mFragment;
 
     List<PayGatewayListBean.CommonPayGatewayList> paymentChannelVOList;
@@ -439,11 +439,7 @@ public class RechargePopup extends PopupWindow {
     }
 
     private void verifyRechargeEnable() {
-        if (choiceRechargeAmount != null && choicePaymentChannelVO != null) {
-            mRechargeBtn.setEnabled(true);
-        } else {
-            mRechargeBtn.setEnabled(false);
-        }
+        mRechargeBtn.setEnabled(choiceRechargeAmount != null && choicePaymentChannelVO != null);
     }
 
     @SuppressLint("CheckResult")
@@ -571,7 +567,7 @@ public class RechargePopup extends PopupWindow {
             return null;
         }
 
-        StringBuilder s = new StringBuilder("");
+        StringBuilder s = new StringBuilder();
         try {
             InputStreamReader in = new InputStreamReader(context.getClass().getClassLoader().getResourceAsStream("assets/" + fileName));
             BufferedReader br = new BufferedReader(in);

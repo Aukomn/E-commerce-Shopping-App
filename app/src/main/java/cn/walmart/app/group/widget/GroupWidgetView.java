@@ -1,7 +1,6 @@
 package cn.walmart.app.group.widget;
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.widget.LinearLayout;
 
@@ -10,16 +9,15 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import cn.walmart.app.R;
-import cn.walmart.app.platform.home.bean.GoodsSectionMultiItem;
-import cn.walmart.app.platform.home.bean.NewWidgets;
-import cn.walmart.app.platform.home.widget.BannerView;
-import cn.walmart.app.utils.ColorUtil;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 import java.util.List;
 
+import cn.walmart.app.R;
+import cn.walmart.app.platform.home.bean.GoodsSectionMultiItem;
+import cn.walmart.app.platform.home.bean.NewWidgets;
+import cn.walmart.app.utils.ColorUtil;
+import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import me.yokeyword.fragmentation.SupportFragment;
 
 //联盛团item

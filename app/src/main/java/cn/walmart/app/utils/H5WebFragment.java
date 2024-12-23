@@ -186,11 +186,13 @@ public class H5WebFragment extends BaseFragment {
         //android10.0 DeviceId获取不到,暂时用ANDROID_ID
         deviceId = Settings.Secure.getString(getContext().getApplicationContext().getContentResolver(), Settings.Secure.ANDROID_ID);
         deviceName = Build.MODEL;
-        TelephonyManager manager = (TelephonyManager) getContext().getSystemService(getContext().TELEPHONY_SERVICE);
+        getContext();
+        TelephonyManager manager = (TelephonyManager) getContext().getSystemService(Context.TELEPHONY_SERVICE);
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
             simCardCount = manager.getPhoneCount();
         }
-        WifiManager wifi = (WifiManager) getContext().getApplicationContext().getSystemService(getContext().WIFI_SERVICE);
+        getContext();
+        WifiManager wifi = (WifiManager) getContext().getApplicationContext().getSystemService(Context.WIFI_SERVICE);
         WifiInfo info = wifi.getConnectionInfo();
         macAddr = info.getMacAddress();
         if (!StringUtil.isEmpty(macAddr)) {
@@ -278,7 +280,7 @@ public class H5WebFragment extends BaseFragment {
                         break;
                     case JsRO.TYPE_GO_DETAILS:
                         String mpId = result.getData().getString("mpId");
-                        GoodsDetailFragment.startFragment(this, String.valueOf(mpId));
+                        GoodsDetailFragment.startFragment(this, mpId);
                         break;
                     case JsRO.TYPE_PHONE_INFO:
                         phoneInfoResult(result.getData().getString("callback"));

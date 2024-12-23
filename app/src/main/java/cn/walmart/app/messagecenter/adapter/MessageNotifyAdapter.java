@@ -33,7 +33,7 @@ public class MessageNotifyAdapter extends BaseMultiItemQuickAdapter<MessageNotif
     public static final int ITEM_ACCOUNT_NOTIFY = 1;
     public static final int ITEM_EVENT_PROMOTION = 2;
     public static final int ITEM_NOTIFY_MESSAGE = 3;
-    private Context mContext;
+    private final Context mContext;
 
     public MessageNotifyAdapter(Context context) {
         super(null);

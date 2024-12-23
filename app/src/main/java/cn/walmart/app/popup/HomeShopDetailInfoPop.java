@@ -38,12 +38,12 @@ import timber.log.Timber;
  * 服务店铺详情
  */
 public class HomeShopDetailInfoPop extends BasePopupWindow {
-    private Fragment fragment;
-    private ShopBean shopBean;
+    private final Fragment fragment;
+    private final ShopBean shopBean;
     private TextView tvOpenTime;
-    private String mShopId;
-    private ServiceShopInfoBean shopMoreInfo;
-    private ShopDetailBean mShopDetailBean;
+    private final String mShopId;
+    private final ServiceShopInfoBean shopMoreInfo;
+    private final ShopDetailBean mShopDetailBean;
     private TextView tvDistance;
     private TextView tvNumSale;
 
@@ -60,7 +60,7 @@ public class HomeShopDetailInfoPop extends BasePopupWindow {
     }
 
     private void initView() {
-        ImageLoaderUtil.displayRoundImage((ImageView) findViewById(R.id.iv_logo), shopBean.getLogo(), 12);
+        ImageLoaderUtil.displayRoundImage(findViewById(R.id.iv_logo), shopBean.getLogo(), 12);
         ((TextView) findViewById(R.id.tv_name)).setText(shopBean.getMerchantShopName());
 
         tvDistance = findViewById(R.id.tv_distance);
@@ -76,7 +76,7 @@ public class HomeShopDetailInfoPop extends BasePopupWindow {
             ((ScaleRatingBar) findViewById(R.id.ly_rating)).setRating(Float.parseFloat(mShopDetailBean.getData().getMerchantRate()));
             ((TextView) findViewById(R.id.tv_rate_count)).setText(mShopDetailBean.getData().getMerchantRate());
         }
-        TextView tvOpenTime = ((TextView) findViewById(R.id.tv_open_time));
+        TextView tvOpenTime = findViewById(R.id.tv_open_time);
         setShopOpenTime(mShopDetailBean, tvOpenTime);
         ((TextView) findViewById(R.id.tv_shop_desc)).setText(mShopDetailBean.getData().getShortDesc());
 

@@ -37,7 +37,7 @@ public class PrivacyPolicyDialog extends Dialog {
     private Button negtiveBn ,positiveBn;
 
     private int layoutId;
-    private Context context;
+    private final Context context;
 
     public PrivacyPolicyDialog(Context context) {
         super(context);
@@ -167,10 +167,10 @@ public class PrivacyPolicyDialog extends Dialog {
      * 初始化界面控件
      */
     private void initView() {
-        titleTv = (TextView) findViewById(R.id.title);
-        messageTv = (TextView) findViewById(R.id.text_counter);
-        negtiveBn = (Button) findViewById(R.id.refuse);
-        positiveBn = (Button) findViewById(R.id.agree);
+        titleTv = findViewById(R.id.title);
+        messageTv = findViewById(R.id.text_counter);
+        negtiveBn = findViewById(R.id.refuse);
+        positiveBn = findViewById(R.id.agree);
     }
 
     /**
@@ -185,15 +185,15 @@ public class PrivacyPolicyDialog extends Dialog {
         /**
          * 点击确定按钮事件
          */
-        public void onPositiveClick();
+        void onPositiveClick();
         /**
          * 点击取消按钮事件
          */
-        public void onNegtiveClick();
+        void onNegtiveClick();
         /**
          * 点击内容按钮事件
          */
-        public void onCounterClick();
+        void onCounterClick();
     }
 
     public CharSequence getMessage() {

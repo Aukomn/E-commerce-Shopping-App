@@ -29,7 +29,7 @@ import java.util.List;
  */
 public class CouponsItemNewAdapter extends BaseQuickAdapter<CouponItemBean, BaseViewHolderExt> {
 
-    private String mCouponType;
+    private final String mCouponType;
 
     public CouponsItemNewAdapter(@Nullable List<CouponItemBean> data, String mCouponType) {
         super(R.layout.get_coupons_list_new_item, data);
@@ -104,7 +104,7 @@ public class CouponsItemNewAdapter extends BaseQuickAdapter<CouponItemBean, Base
                     .setGone(R.id.deduct_money_company, true);
             if (item.getCouponDiscountType() == 0 || item.getCouponDiscountType() == 99) {
                 helper.setText(R.id.deduct_money, doubleTrans(item.getCouponValue()))
-                        .setGone(R.id.deduct_money, true);;
+                        .setGone(R.id.deduct_money, true);
                 //helper.setText(R.id.deduct_money_unit, "元");
             } else {
                 double couponValueD = item.getCouponValue() * 10;

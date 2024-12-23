@@ -337,11 +337,7 @@ public class DateUtil {
             return false;
         }
         start.setTime(DateUtil.parseTime(startTime, "yyyy-MM-dd HH:mm:ss"));
-        if (now.before(start)) {
-            return true;
-        } else {
-            return false;
-        }
+        return now.before(start);
     }
 
     /**

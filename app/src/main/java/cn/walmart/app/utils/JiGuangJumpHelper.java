@@ -47,7 +47,7 @@ import timber.log.Timber;
 
 public class JiGuangJumpHelper {
 
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public JiGuangJumpHelper(BaseFragment fragment) {
         mFragment = fragment;

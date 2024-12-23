@@ -20,11 +20,6 @@ import com.kk.taurus.playerbase.entity.DataSource;
 import com.kk.taurus.playerbase.event.OnPlayerEventListener;
 import com.kk.taurus.playerbase.receiver.ReceiverGroup;
 import com.kk.taurus.playerbase.widget.BaseVideoView;
-
-import cn.walmart.app.R;
-import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-
 import com.youth.banner.Banner;
 import com.youth.banner.adapter.BannerAdapter;
 import com.youth.banner.listener.OnBannerListener;
@@ -33,6 +28,9 @@ import com.youth.banner.listener.OnPageChangeListener;
 import java.util.HashMap;
 import java.util.List;
 
+import cn.walmart.app.R;
+import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
+import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -142,9 +140,7 @@ public class BannerRelativeLayoutView extends RelativeLayout {
         } else {
             videoView.setVisibility(View.GONE);
         }
-        StringBuilder builder = new StringBuilder();
-        builder.append("图(").append(position + 1).append("/").append(list.size()).append(")");
-        indicate.setText(builder.toString());
+        indicate.setText("图(" + (position + 1) + "/" + list.size() + ")");
     }
 
     class BannerItemAdapter extends BannerAdapter<GoodsBannerBean, BaseViewHolderExt> {

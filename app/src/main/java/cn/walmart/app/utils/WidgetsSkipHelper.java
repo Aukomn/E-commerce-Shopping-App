@@ -57,7 +57,7 @@ import timber.log.Timber;
 //首页挂件跳转工具
 public class WidgetsSkipHelper {
 
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public WidgetsSkipHelper(BaseFragment fragment) {
         mFragment = fragment;
@@ -286,7 +286,7 @@ public class WidgetsSkipHelper {
             }
             //精选好货
             if (appData.contains("promotion/lnvoiceindex.html")) {
-                String pageId = appData.substring(appData.indexOf("id=") + 3, appData.length());
+                String pageId = appData.substring(appData.indexOf("id=") + 3);
                 mFragment.start(CmsFormatFragment.newInstance(pageId));
             }
             //团期预告
@@ -300,7 +300,7 @@ public class WidgetsSkipHelper {
                 Timber.e("连接为空");
                 return;
             }
-            String pageId = appData.substring(appData.indexOf("id=") + 3, appData.length());
+            String pageId = appData.substring(appData.indexOf("id=") + 3);
             mFragment.start(CmsFormatFragment.newInstance(pageId, link.getShowYun()));
         }
 
@@ -310,9 +310,9 @@ public class WidgetsSkipHelper {
                 Timber.e("连接为空");
                 return;
             }
-            String goodsId = appData.substring(appData.indexOf("itemId=") + 7, appData.length());
+            String goodsId = appData.substring(appData.indexOf("itemId=") + 7);
 //            mFragment.start(GoodsDetailFragment.newInstance(goodsId));
-            GoodsDetailFragment.startFragment(mFragment, String.valueOf(goodsId));
+            GoodsDetailFragment.startFragment(mFragment, goodsId);
 
         }
 
@@ -322,7 +322,7 @@ public class WidgetsSkipHelper {
                 Timber.e("连接为空");
                 return;
             }
-            String keyword = appData.substring(appData.indexOf("keyword=") + 8, appData.length());
+            String keyword = appData.substring(appData.indexOf("keyword=") + 8);
             if (mFragment instanceof HomeShopDetailsFragment) {
                 String shopId = ((HomeShopDetailsFragment) mFragment).getShopId();
                 if ("全部".equals(keyword)) {
@@ -437,7 +437,7 @@ public class WidgetsSkipHelper {
                     //String getUserName = appData.substring(appData.indexOf("appid2=") + 7, appData.length());
                     checkoutCmbWXPayApplet(getPath, getUserName);
                 } else {
-                    String getPath = appData.substring(appData.indexOf("xcx:") + 4, appData.length());
+                    String getPath = appData.substring(appData.indexOf("xcx:") + 4);
                     checkoutCmbWXPay(getPath);
                 }
                 return;
@@ -578,10 +578,7 @@ public class WidgetsSkipHelper {
      */
     public static boolean isEMUI() {
         String manufacturer = Build.MANUFACTURER;
-        if ("HUAWEI".equalsIgnoreCase(manufacturer) || "Xiaomi".equalsIgnoreCase(manufacturer) || "Redmi".equalsIgnoreCase(manufacturer)) {
-            return true;
-        }
-        return false;
+        return "HUAWEI".equalsIgnoreCase(manufacturer) || "Xiaomi".equalsIgnoreCase(manufacturer) || "Redmi".equalsIgnoreCase(manufacturer);
     }
 
     public void getCouponIfLogin(String couponId){

@@ -1,19 +1,17 @@
 package cn.walmart.app.group.adapter;
 
 import android.graphics.Color;
-import android.view.View;
-import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
+
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * 作者：张海清

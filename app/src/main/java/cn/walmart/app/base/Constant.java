@@ -2,7 +2,7 @@ package cn.walmart.app.base;
 
 ///常量
 public interface Constant {
-    public final static int CHOOSE_REQUEST = 1888;//图片回调
+    int CHOOSE_REQUEST = 1888;//图片回调
 
     static String getHost2() {
         return environment.online.ODY;    // 正式环境地址

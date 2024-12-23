@@ -36,7 +36,7 @@ public class LuckyPanView extends View {
     /**
      * 与文字对应的图片
      */
-    private String[] mImgs = new String[]{
+    private final String[] mImgs = new String[]{
             "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1627029417820_27.416963650351267_5bb34281-094b-4bd5-85c0-7fc7e815ba00.jpg",
             "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1627029417820_27.416963650351267_5bb34281-094b-4bd5-85c0-7fc7e815ba00.jpg",
             "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1627029417820_27.416963650351267_5bb34281-094b-4bd5-85c0-7fc7e815ba00.jpg",
@@ -52,7 +52,7 @@ public class LuckyPanView extends View {
     /**
      * 盘块的个数
      */
-    private int mItemCount = 6;
+    private final int mItemCount = 6;
 
     /**
      * 绘制盘块的范围
@@ -72,7 +72,7 @@ public class LuckyPanView extends View {
      * 滚动的速度
      */
     private double mSpeed;
-    private volatile float mStartAngle = 0;
+    private final float mStartAngle = 0;
     /**
      * 是否点击了停止
      */
@@ -95,7 +95,7 @@ public class LuckyPanView extends View {
     /**
      * 文字的大小
      */
-    private float mTextSize = TypedValue.applyDimension(
+    private final float mTextSize = TypedValue.applyDimension(
             TypedValue.COMPLEX_UNIT_SP, 11, getResources().getDisplayMetrics());
 
 

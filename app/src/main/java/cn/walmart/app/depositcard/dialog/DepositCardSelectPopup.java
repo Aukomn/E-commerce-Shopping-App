@@ -296,7 +296,6 @@ public class DepositCardSelectPopup extends BasePopupWindow {
 
                                 ToastUtil.showToast(mContext,"已选卡超过5张");
 
-                                return;
                             }
                             else {
 

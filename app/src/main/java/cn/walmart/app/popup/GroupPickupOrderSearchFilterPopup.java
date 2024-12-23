@@ -26,9 +26,9 @@ public class GroupPickupOrderSearchFilterPopup extends PopupWindow implements Ca
     private TextView mTvStartTime, iv_close_pop;
     private SeaEditText mEditPhoneNum, mEditOrderNum;
     private LinearLayout mLlNormalHolder, mLlTimeSelectHolder;
-    private FilterParamBean mFilterParamBean = new FilterParamBean();
+    private final FilterParamBean mFilterParamBean = new FilterParamBean();
     BaseFragment mFragment;
-    private View.OnClickListener mOnClickListener = new View.OnClickListener() {
+    private final View.OnClickListener mOnClickListener = new View.OnClickListener() {
         @Override
         public void onClick(View v) {
             switch (v.getId()) {
@@ -58,7 +58,6 @@ public class GroupPickupOrderSearchFilterPopup extends PopupWindow implements Ca
             mCalendarView.clearMultiSelect();
             mCalendarView.clearSelectRange();
             mCalendarView.clearSchemeDate();
-            return;
         }
     }
 

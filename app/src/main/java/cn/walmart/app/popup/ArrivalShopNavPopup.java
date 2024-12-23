@@ -62,7 +62,7 @@ public class ArrivalShopNavPopup extends BasePopupWindow {
     String mShopId;
     BadgeValueTextView mMessageBadgeTV;
 
-    private List<ConnectBean> connectBeans = new ArrayList<>();//联系商家弹窗需要的数据，包括电话号码、客服id
+    private final List<ConnectBean> connectBeans = new ArrayList<>();//联系商家弹窗需要的数据，包括电话号码、客服id
     /**
      * 第一个电话
      */

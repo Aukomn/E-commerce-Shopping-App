@@ -65,7 +65,7 @@ public class OldGlobalShopFragment extends BaseFragment {
      */
     private String mStoreId = "";
 
-    private List<ConnectBean> connectBeans = new ArrayList<>();
+    private final List<ConnectBean> connectBeans = new ArrayList<>();
 
     private final static String EXTRA_KEY_STORE_ID = "extra_key_store_id";
 

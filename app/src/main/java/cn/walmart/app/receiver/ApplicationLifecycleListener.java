@@ -41,7 +41,7 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
 
     private Activity currActivity;
 
-    private LinkedList<Activity> activityStack = new LinkedList<>();
+    private final LinkedList<Activity> activityStack = new LinkedList<>();
 
     /**
      * @return 应用前后台状态
@@ -97,8 +97,8 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
 
         currActivity = activityStack.peekLast();
 
-        Timber.d("PreActivity:" + String.valueOf(preActivity));
-        Timber.d("CurrActivity:" + String.valueOf(currActivity));
+        Timber.d("PreActivity:" + preActivity);
+        Timber.d("CurrActivity:" + currActivity);
     }
 
     @Override
@@ -145,8 +145,8 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
         if (activity == preActivity) preActivity = null;
         if (activity == currActivity) currActivity = null;
 
-        Timber.d("PreActivity:" + String.valueOf(preActivity));
-        Timber.d("CurrActivity:" + String.valueOf(currActivity));
+        Timber.d("PreActivity:" + preActivity);
+        Timber.d("CurrActivity:" + currActivity);
     }
 
     @Override

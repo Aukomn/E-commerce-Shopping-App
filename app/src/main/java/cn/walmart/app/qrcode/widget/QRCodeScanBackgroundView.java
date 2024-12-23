@@ -55,10 +55,10 @@ public class QRCodeScanBackgroundView extends FrameLayout {
     private LoadingDrawable mLoadingDrawable;
 
     ///画笔
-    private Paint mPaint;
+    private final Paint mPaint;
 
     ///绘制路径
-    private Path mPath;
+    private final Path mPath;
 
     ///扫描框
     private Rect mRect;

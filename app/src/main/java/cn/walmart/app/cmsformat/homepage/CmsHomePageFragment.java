@@ -589,7 +589,7 @@ public class CmsHomePageFragment extends HomeShopBaseFragment implements Locatio
             return null;
         }
 
-        StringBuilder s = new StringBuilder("");
+        StringBuilder s = new StringBuilder();
         try {
             InputStreamReader in = new InputStreamReader(context.getClass().getClassLoader().getResourceAsStream("assets/" + fileName));
             BufferedReader br = new BufferedReader(in);
@@ -1140,11 +1140,8 @@ public class CmsHomePageFragment extends HomeShopBaseFragment implements Locatio
             }
 
             appBar.addOnOffsetChangedListener((appBarLayout, verticalOffset) -> {
-                if (Math.abs(verticalOffset) >= appBarLayout.getTotalScrollRange() - 1) {//折叠
-                    helper.setGone(R.id.ly_search_bar_B, true);
-                } else {
-                    helper.setGone(R.id.ly_search_bar_B, false);
-                }
+                //折叠
+                helper.setGone(R.id.ly_search_bar_B, Math.abs(verticalOffset) >= appBarLayout.getTotalScrollRange() - 1);
             });
         }
 

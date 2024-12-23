@@ -64,11 +64,7 @@ public class BigDecimalUtils {
             BigDecimal b1 = new BigDecimal(v1);
             BigDecimal b2 = new BigDecimal(v2);
             int bj = b1.compareTo(b2);
-            if(bj==1){
-                return true;
-            }
-
-      return  false;
+        return bj == 1;
 
     }
     public static int compareBig2(String v1, String v2) {
@@ -91,7 +87,7 @@ public class BigDecimalUtils {
     public static BigDecimal add1(String v1, String v2) {
         BigDecimal b1 = new BigDecimal(v1);
         BigDecimal b2 = new BigDecimal(v2);
-        return b1.add(b2).setScale(2,BigDecimal.ROUND_HALF_UP);
+        return b1.add(b2).setScale(2, RoundingMode.HALF_UP);
     }
 
     /**
@@ -118,7 +114,7 @@ public class BigDecimalUtils {
     public static BigDecimal multiply1(String v1, String v2) {
         BigDecimal b1 = new BigDecimal(v1);
         BigDecimal b2 = new BigDecimal(v2);
-        return b1.multiply(b2).setScale(2,BigDecimal.ROUND_HALF_UP);
+        return b1.multiply(b2).setScale(2, RoundingMode.HALF_UP);
     }
 
     /**
@@ -187,7 +183,7 @@ public class BigDecimalUtils {
         }
         BigDecimal b1 = new BigDecimal(Double.toString(v1));
         BigDecimal b2 = new BigDecimal(Double.toString(v2));
-        return b1.divide(b2, scale, BigDecimal.ROUND_HALF_UP);
+        return b1.divide(b2, scale, RoundingMode.HALF_UP);
     }
 
     /**

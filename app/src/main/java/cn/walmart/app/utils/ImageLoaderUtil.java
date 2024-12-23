@@ -383,10 +383,10 @@ public class ImageLoaderUtil implements ImageLoadingListener {
     public static class PartialRound {
 
         //圆角
-        private int mLeftTopRadius;
-        private int mRightTopRadius;
-        private int mLeftBottomRadius;
-        private int mRightBottomRadius;
+        private final int mLeftTopRadius;
+        private final int mRightTopRadius;
+        private final int mLeftBottomRadius;
+        private final int mRightBottomRadius;
 
         public PartialRound(int leftTopRadius, int rightTopRadius, int leftBottomRadius, int rightBottomRadius) {
             mLeftTopRadius = leftTopRadius;
@@ -416,7 +416,7 @@ public class ImageLoaderUtil implements ImageLoadingListener {
     public static class PartialRoundBitmapDisplayer implements BitmapDisplayer {
 
         //部分圆角
-        private PartialRound mPartialRound;
+        private final PartialRound mPartialRound;
 
         public PartialRoundBitmapDisplayer(PartialRound partialRound) {
             mPartialRound = partialRound;
@@ -469,7 +469,7 @@ public class ImageLoaderUtil implements ImageLoadingListener {
                 File file = new File(FileUtil.getImageCacheFolder(context));
                 if (file.exists() && file.isDirectory()) {
                     File[] files = file.listFiles();
-                    if (files != null && files.length > 0) {
+                    if (files != null) {
 
                         for (File f : files) {
                             f.delete();

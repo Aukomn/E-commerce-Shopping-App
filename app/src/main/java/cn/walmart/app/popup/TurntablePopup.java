@@ -52,18 +52,18 @@ public class TurntablePopup extends BasePopupWindow {
     private TextView tv_luck_num;
     private Animation mStartAnimation;
     private Animation mEndAnimation;
-    private int mPrizeGrade = 6; //奖品级别，0代表没有
-    private int mItemCount = 3;
-    private int[] mPrizePosition = {0, 4, 2, 1, 5, 3}; //奖品在转盘中的位置(到达一等奖的距离)
+    private final int mPrizeGrade = 6; //奖品级别，0代表没有
+    private final int mItemCount = 3;
+    private final int[] mPrizePosition = {0, 4, 2, 1, 5, 3}; //奖品在转盘中的位置(到达一等奖的距离)
 
     String[] mStrs = new String[6];
-    private Bitmap[] mImgsBitmap = new Bitmap[6];
+    private final Bitmap[] mImgsBitmap = new Bitmap[6];
     Long[] prizeId = new Long[6];
     Bitmap bgBitmap;
     long themeRefId;
     int luckNum;
     String topPoster;
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     Context context;
 
     LuckyPrizePopup luckyPrizePopup;
@@ -127,14 +127,14 @@ public class TurntablePopup extends BasePopupWindow {
 
     private void initView() {
 
-        mLuckyTurntable = (LuckyPanView) findViewById(R.id.surface_pan);
-        iv_poster = (ImageView) findViewById(R.id.iv_poster);
-        iv_close = (ImageView) findViewById(R.id.iv_close);
+        mLuckyTurntable = findViewById(R.id.surface_pan);
+        iv_poster = findViewById(R.id.iv_poster);
+        iv_close = findViewById(R.id.iv_close);
         mLuckyTurntable.setBgBitmap(bgBitmap);
         mLuckyTurntable.setStrs(mStrs);
         mLuckyTurntable.setImgs(mImgsBitmap);
-        iv_go = (ImageView) findViewById(R.id.iv_go);
-        tv_luck_num = (TextView) findViewById(R.id.tv_luck_num);
+        iv_go = findViewById(R.id.iv_go);
+        tv_luck_num = findViewById(R.id.tv_luck_num);
         tv_luck_num.setText(luckNum+"");
 
         mStartAnimation = AnimationUtils.loadAnimation(getContext(), R.anim.rotate_anim);

@@ -2,8 +2,6 @@ package cn.walmart.app.base.network;
 
 import android.content.Context;
 
-
-import java.util.Collections;
 import java.util.List;
 
 import cn.walmart.app.login.AccountHelper;

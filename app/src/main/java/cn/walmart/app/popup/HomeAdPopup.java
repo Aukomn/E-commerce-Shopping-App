@@ -34,7 +34,7 @@ public class HomeAdPopup extends BasePopupWindow {
     private ImageView ivImage;
     private ImageView ivClose_bottom;
     private ImageView ivClose_topRight;
-    private int buttonPosition;
+    private final int buttonPosition;
 
 
     public HomeAdPopup(Context context,int buttonPosition) {

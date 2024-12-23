@@ -18,7 +18,7 @@ import java.util.ArrayList;
  * Description: 楼层选择器横板
  */
 public class FloorSelectorTabAdapter extends BaseQuickAdapter<FloorSelectorBean.Data, BaseViewHolderExt> {
-    private Context mContext;
+    private final Context mContext;
     private int mKeyWorkPos = -1;
 
     public int getKeyWorkPos() {

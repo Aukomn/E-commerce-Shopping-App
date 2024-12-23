@@ -9,7 +9,7 @@ import androidx.viewpager2.adapter.FragmentStateAdapter;
 import java.util.ArrayList;
 
 public class Viewpager2adapter extends FragmentStateAdapter {
-    private ArrayList<Fragment> fragmentArrayList;
+    private final ArrayList<Fragment> fragmentArrayList;
 
     public Viewpager2adapter(@NonNull Fragment fragment,ArrayList<Fragment> fragmentArrayList) {
         super(fragment);

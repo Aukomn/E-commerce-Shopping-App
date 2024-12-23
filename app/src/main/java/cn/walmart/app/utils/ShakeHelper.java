@@ -10,7 +10,7 @@ import android.hardware.SensorManager;
 public class ShakeHelper implements SensorEventListener {
 
     //传感器
-    private SensorManager mSensorManager;
+    private final SensorManager mSensorManager;
 
     //回调
     private ShakeHandler mShakeHandler;

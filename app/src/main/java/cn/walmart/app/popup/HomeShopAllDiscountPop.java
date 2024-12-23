@@ -52,16 +52,17 @@ import razerdp.basepopup.BasePopupWindow;
  * 店铺首页所有优惠券弹框
  */
 public class HomeShopAllDiscountPop extends BasePopupWindow implements View.OnClickListener {
-    private ArrayList<HomeShopCouponsTagsBean.DataBean> mShopCouponsData;
-    private StorePayCouponBean.DataBean mPlatformData;
-    private BaseFragment mFragment;
+    private final ArrayList<HomeShopCouponsTagsBean.DataBean> mShopCouponsData;
+    private final StorePayCouponBean.DataBean mPlatformData;
+    private final BaseFragment mFragment;
     private RecyclerView mRcPlatformDiscountList, mRcShopDiscountList;
     private PlatformCouponsItemAdapter mPlatformAdapter;
     private ShopCouponsItemAdapter mShopAdapter;
-    private int mShopCouponsSize, mPlatformSize;
+    private final int mShopCouponsSize;
+    private final int mPlatformSize;
     private TextView mTvTitle;
-    private String mShopId;
-    private String mPhoneNum;
+    private final String mShopId;
+    private final String mPhoneNum;
 
     public HomeShopAllDiscountPop(BaseFragment fragment, String shopId, String phoneNum, ArrayList<HomeShopCouponsTagsBean.DataBean> mShopCouponsData, StorePayCouponBean.DataBean mPlatformData) {
         super(fragment);
@@ -161,10 +162,10 @@ public class HomeShopAllDiscountPop extends BasePopupWindow implements View.OnCl
                 helper.setGone(R.id.deduct_money_unit, false);
             }else {
                 if (item.getCouponDiscountType() == 0 || item.getCouponDiscountType() == 99) {//余额券
-                    helper.setText(R.id.deduct_money, doubleTrans(item.getCouponValue()) + "");
+                    helper.setText(R.id.deduct_money, doubleTrans(item.getCouponValue()));
                     helper.setText(R.id.deduct_money_unit, "元");
                 } else {
-                    helper.setText(R.id.deduct_money, doubleTrans(item.getCouponValue() * 10) + "");
+                    helper.setText(R.id.deduct_money, doubleTrans(item.getCouponValue() * 10));
                     helper.setText(R.id.deduct_money_unit, "折");
                 }
             }
@@ -259,7 +260,7 @@ public class HomeShopAllDiscountPop extends BasePopupWindow implements View.OnCl
                             });
                         } else if (item.getReceiveStatus() == 3) {
                             HomeShopDetailCouponsFragment instance = HomeShopDetailCouponsFragment.getInstance(mShopId, mPhoneNum, item);
-                            ((SupportFragment) HomeShopAllDiscountPop.this.mFragment).start(instance);
+                            HomeShopAllDiscountPop.this.mFragment.start(instance);
                             dismiss();
                         }
 

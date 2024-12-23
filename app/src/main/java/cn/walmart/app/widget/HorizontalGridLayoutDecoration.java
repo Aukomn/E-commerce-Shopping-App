@@ -6,8 +6,8 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
 public class HorizontalGridLayoutDecoration extends RecyclerView.ItemDecoration {
-    private int side;
-    private int space;
+    private final int side;
+    private final int space;
     public HorizontalGridLayoutDecoration(int side,int space) {
         this.side = side;
         this.space = space;

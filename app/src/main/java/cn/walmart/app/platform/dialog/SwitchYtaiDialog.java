@@ -52,9 +52,9 @@ public class SwitchYtaiDialog extends NewBaseDialog {
     private TextView type2;
 
     private SwitchYtaiAdapter switchYtaiAdapter;
-    private int mSelectSelfPositionId = 0;
-    private int id = 0;
-    private List<NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean.OptionalDeliveryTypeListBean> list;
+    private final int mSelectSelfPositionId = 0;
+    private final int id = 0;
+    private final List<NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean.OptionalDeliveryTypeListBean> list;
 
     public SwitchYtaiDialog(Context context, List<NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean.OptionalDeliveryTypeListBean> list) {
         super(context);

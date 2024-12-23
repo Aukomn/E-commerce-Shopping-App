@@ -235,7 +235,7 @@ public class GroupHomeSearchResultFragment extends BaseFragment {
         }
     }
 
-    private TextView.OnEditorActionListener actionListener = new TextView.OnEditorActionListener() {
+    private final TextView.OnEditorActionListener actionListener = new TextView.OnEditorActionListener() {
         @Override
         public boolean onEditorAction(TextView textView, int actionId, KeyEvent keyEvent) {
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
@@ -304,11 +304,7 @@ public class GroupHomeSearchResultFragment extends BaseFragment {
     }
 
     private void checkNoMoreData() {
-        if (page * 10 >= mGroupSearchListBean.getTotalCount()) {
-            mGroupAdapter.setEnableLoadMore(false);
-        } else {
-            mGroupAdapter.setEnableLoadMore(true);
-        }
+        mGroupAdapter.setEnableLoadMore(page * 10 < mGroupSearchListBean.getTotalCount());
     }
 
 

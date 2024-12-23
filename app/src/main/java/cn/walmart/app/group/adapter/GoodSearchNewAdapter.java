@@ -70,10 +70,10 @@ import timber.log.Timber;
  */
 public class GoodSearchNewAdapter extends BaseQuickAdapter<GoodsSearchBean.ProductList, BaseViewHolderExt> {
 
-    private Context mContext;
-    private String tuanZhangId;
+    private final Context mContext;
+    private final String tuanZhangId;
     private BottomGuiGePop bottomGuiGePop;
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public GoodSearchNewAdapter(Context context, List<GoodsSearchBean.ProductList> data, BaseFragment mFragment) {
         super(R.layout.period_all_goods_new_item, data);
@@ -683,12 +683,12 @@ public class GoodSearchNewAdapter extends BaseQuickAdapter<GoodsSearchBean.Produ
     //店铺id
     private long storeId;
     Map<String, String> guiGeMap = new HashMap<>();//各个规格对应的mapid
-    private Map<String, GuiGePriceBean> mpIdMap= new HashMap<>();//多规格时 所有mpId对应的价格和库存
-    private List<String> mpIdList= new ArrayList<>();//多规格时 所有mpId
-    private Map<String, Double> priceForMpId = new HashMap<>();
+    private final Map<String, GuiGePriceBean> mpIdMap= new HashMap<>();//多规格时 所有mpId对应的价格和库存
+    private final List<String> mpIdList= new ArrayList<>();//多规格时 所有mpId
+    private final Map<String, Double> priceForMpId = new HashMap<>();
     //购物车列表：当前商品所在店铺的购物车列表
-    private List<CartListBean.ProductList> cartList = new ArrayList<>();
-    private List<GuiGeBean> guiGeBeans = new ArrayList<>();
+    private final List<CartListBean.ProductList> cartList = new ArrayList<>();
+    private final List<GuiGeBean> guiGeBeans = new ArrayList<>();
     GoodsSearchBean.ProductList productList;
     /**
      * 获取对应规格的id

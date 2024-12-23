@@ -11,18 +11,18 @@ import androidx.annotation.Nullable;
 
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.utils.GetBitmapUtil;
-import cn.walmart.app.utils.ShareWXHelper;
 
 import java.util.HashMap;
 import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.utils.GetBitmapUtil;
+import cn.walmart.app.utils.ShareWXHelper;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

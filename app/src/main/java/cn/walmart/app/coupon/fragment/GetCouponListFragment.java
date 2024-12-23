@@ -165,11 +165,7 @@ public class GetCouponListFragment extends BaseFragment {
      */
     private void checkNoMoreData(int total) {
         couponsItemAdapter.loadMoreComplete();
-        if (mCurPageNum * 99 >= total) {
-            couponsItemAdapter.setEnableLoadMore(false);
-        } else {
-            couponsItemAdapter.setEnableLoadMore(true);
-        }
+        couponsItemAdapter.setEnableLoadMore(mCurPageNum * 99 < total);
     }
 
     @Override

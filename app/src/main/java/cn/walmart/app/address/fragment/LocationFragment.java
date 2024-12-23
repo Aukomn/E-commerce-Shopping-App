@@ -171,7 +171,7 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
         city_name = findViewById(R.id.city_name);
         mSearchBar.setTranslucentView(findViewById(R.id.translucent_view));
         mSearchBar.setFragment(this);
-        FrameLayout fragmentContainer = (FrameLayout) findViewById(R.id.fragment_container);
+        FrameLayout fragmentContainer = findViewById(R.id.fragment_container);
         mSearchBar.setFragmentContainer(fragmentContainer);
         mSearchBar.setAddressSearchHandler(new AddressSearchFragment.AddressSearchHandler() {
             @Override

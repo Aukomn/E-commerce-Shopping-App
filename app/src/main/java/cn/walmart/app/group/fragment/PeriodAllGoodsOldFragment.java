@@ -939,11 +939,7 @@ public class PeriodAllGoodsOldFragment extends BaseFragment {
             } else {
                 mGoodsAdapter.addData(itemList);
             }
-            if (mGoodsAdapter.getData().size() < mTotalCount) {
-                refreshLayout2.setEnableLoadMore(true);
-            } else {
-                refreshLayout2.setEnableLoadMore(false);
-            }
+            refreshLayout2.setEnableLoadMore(mGoodsAdapter.getData().size() < mTotalCount);
         }
     }
 

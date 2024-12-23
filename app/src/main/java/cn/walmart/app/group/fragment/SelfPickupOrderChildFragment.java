@@ -1,11 +1,7 @@
 package cn.walmart.app.group.fragment;
 
-import static cn.walmart.app.utils.DateUtil.DateFormatYMd;
-
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Log;
-import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -14,31 +10,23 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.group.bean.FilterParamBean;
-import cn.walmart.app.platform.usercenter.adapters.GroupOrderItemAdapter;
-import cn.walmart.app.platform.usercenter.bean.GroupOrderBean;
-import cn.walmart.app.platform.usercenter.fragment.OrderChildFragment;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.ImageLoaderUtil;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import butterknife.BindView;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.group.bean.FilterParamBean;
+import cn.walmart.app.platform.usercenter.bean.GroupOrderBean;
+import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.Constants;
+import cn.walmart.app.utils.ImageLoaderUtil;
+import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.widget.YJGLoadMoreView;
+import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 
@@ -173,7 +161,7 @@ public class SelfPickupOrderChildFragment extends BaseFragment {
         protected void convert(@NonNull BaseViewHolderExt helper, GroupOrderBean.DataBean item) {
             helper.setText(R.id.tv_order_num, "订单号:" + item.getOrderCode());
             helper.setText(R.id.tv_order_statue, item.getOrderStatusStr());
-            ImageLoaderUtil.displayCircleImage(((ImageView) helper.getView(R.id.iv_head)), item.getHeadPicUrl());
+            ImageLoaderUtil.displayCircleImage(helper.getView(R.id.iv_head), item.getHeadPicUrl());
             helper.setText(R.id.tv_nick, item.getUserName());
             helper.setText(R.id.tv_order_time, item.getOrderCreateTimeStr());
             helper.setText(R.id.tv_money_num, PriceUtils.formatPrice(item.getOrderAmount(), false));

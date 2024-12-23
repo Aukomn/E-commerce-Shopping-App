@@ -26,9 +26,9 @@ import me.yokeyword.fragmentation.SupportFragment;
  * @date 2021/5/6 6:03 PM
  */
 public class GeneralListDialog extends Dialog {
-    private GeneralListDialogAdapter mAdapter;
-    private TextView mBtnCancel;
-    private View mLine;
+    private final GeneralListDialogAdapter mAdapter;
+    private final TextView mBtnCancel;
+    private final View mLine;
 
     public GeneralListDialog(@NonNull SupportFragment context) {
         this(context, new ArrayList<>());

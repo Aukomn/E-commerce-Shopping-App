@@ -42,9 +42,9 @@ import java.util.List;
  */
 public class HotSellingAdapter extends BaseQuickAdapter<GoodsSearchBean.ProductList, BaseViewHolderExt> {
 
-    private Context mContext;
-    private String tuanZhangId;
-    private BaseFragment mFragment;
+    private final Context mContext;
+    private final String tuanZhangId;
+    private final BaseFragment mFragment;
 
     public HotSellingAdapter(Context context, BaseFragment mFragment) {
         super(R.layout.hot_selling_goods_item);
@@ -89,12 +89,8 @@ public class HotSellingAdapter extends BaseQuickAdapter<GoodsSearchBean.ProductL
         holder.setText(R.id.tv_sub_title, StringUtil.isEmpty(bean.getSubtitle()) ? "" : bean.getSubtitle());
         holder.setGone(R.id.tv_sub_title, !StringUtil.isEmpty(bean.getSubtitle()));
 
-        if (bean.getStockNum() == 0) {
-            //商品已售罄 库存等于0就是售馨
-            holder.setGone(R.id.ll_shop_sell_out, true);
-        } else {
-            holder.setGone(R.id.ll_shop_sell_out, false);
-        }
+        //商品已售罄 库存等于0就是售馨
+        holder.setGone(R.id.ll_shop_sell_out, bean.getStockNum() == 0);
 
         boolean isLianshenGroup = false;
         //标签

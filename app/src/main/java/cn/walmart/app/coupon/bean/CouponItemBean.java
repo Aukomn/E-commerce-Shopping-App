@@ -180,11 +180,8 @@ public class CouponItemBean implements Parcelable {
      */
     public boolean getIsGetCoupon() {
         boolean getState;
-        if (receiveStatus == 1) {
-            getState = true;
-        } else {//其他情况默认为已领取
-            getState = false;
-        }
+        //其他情况默认为已领取
+        getState = receiveStatus == 1;
         return getState;
     }
 

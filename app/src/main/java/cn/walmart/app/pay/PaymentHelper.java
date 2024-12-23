@@ -3,6 +3,10 @@ package cn.walmart.app.pay;
 import android.app.Activity;
 import android.util.Log;
 
+import org.greenrobot.eventbus.EventBus;
+
+import java.util.HashMap;
+
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.pay.channel.AliPay;
 import cn.walmart.app.pay.channel.CCBPay;
@@ -12,11 +16,6 @@ import cn.walmart.app.pay.channel.ICBCPay;
 import cn.walmart.app.pay.channel.IPay;
 import cn.walmart.app.pay.channel.WXPay;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
-
-import org.greenrobot.eventbus.EventBus;
-
-import java.util.HashMap;
-
 import timber.log.Timber;
 
 /**
@@ -30,7 +29,7 @@ public class PaymentHelper {
     private boolean isRecharge;
     private boolean isPaymentFinish;// 处理银行支付渠道返回不会回调问题
     private String paymentChannel;
-    private HashMap<String, IPay> mPayChannelMap;
+    private final HashMap<String, IPay> mPayChannelMap;
 
     public static PaymentHelper getInstance() {
         if (sInstance == null) {

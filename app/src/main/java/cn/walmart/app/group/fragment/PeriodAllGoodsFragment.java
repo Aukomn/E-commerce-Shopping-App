@@ -286,7 +286,7 @@ public class PeriodAllGoodsFragment extends BaseFragment {
     /**
      * 记录所有分类数据
      */
-    private List<GoodsSearchBean.NavCategoryTreeResult> mAllCategoryBean = new ArrayList<>();
+    private final List<GoodsSearchBean.NavCategoryTreeResult> mAllCategoryBean = new ArrayList<>();
     /**
      * 用于保存当前大类的位置，和左侧选中的位置不是一个概念
      */
@@ -835,11 +835,7 @@ public class PeriodAllGoodsFragment extends BaseFragment {
         if (null == tvCurCateName || null == mLeftCategoryAdapter || null == mAllCategoryBean)
             return;
         tvCurCateName.setText(mLeftCategoryAdapter.getData().get(mLeftTagSelectPos).getName());
-        if(isSelectionGoods && mLeftTagSelectPos == 0){
-            setSortUI(false);
-        } else {
-            setSortUI(true);
-        }
+        setSortUI(!isSelectionGoods || mLeftTagSelectPos != 0);
         GoodsSearchBean.NavCategoryTreeResult bean = mAllCategoryBean.get(mLeftTagSelectPos);
         if(bean != null){
             setSortView(bean.getSortType());

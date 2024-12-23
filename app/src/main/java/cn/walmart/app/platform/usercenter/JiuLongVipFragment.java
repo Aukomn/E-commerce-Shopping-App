@@ -328,7 +328,7 @@ public class JiuLongVipFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     if(result.getData().getTotalAmount() > 0){
-                        tv_total_amount.setText(getPrice(""+zHuan2(result.getData().getTotalAmount())));
+                        tv_total_amount.setText(getPrice(zHuan2(result.getData().getTotalAmount())));
                     }
                     if(result.getData().getAttachAmount() > 0){
                         tv_attach_amount.setText("（含赠送金额"+zHuan(result.getData().getAttachAmount())+"元）");
@@ -447,10 +447,7 @@ public class JiuLongVipFragment extends BaseFragment {
      */
     public static boolean isEMUI() {
         String manufacturer = Build.MANUFACTURER;
-        if ("HUAWEI".equalsIgnoreCase(manufacturer)) {
-            return true;
-        }
-        return false;
+        return "HUAWEI".equalsIgnoreCase(manufacturer);
     }
 
 }

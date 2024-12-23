@@ -148,7 +148,7 @@ public class SeckillFragment extends BaseFragment implements OnRefreshListener, 
     /**
      * 页面数据总条数
      */
-    private int totalCount = 0;
+    private final int totalCount = 0;
 
     private Bitmap shareBitmap;
     private String shareCardUrl;//分享的卡片
@@ -348,7 +348,6 @@ public class SeckillFragment extends BaseFragment implements OnRefreshListener, 
                     hideLoading();
                     Timber.e(throwable, throwable.getMessage());
                 });
-        ;
     }
 
     /**
@@ -411,11 +410,7 @@ public class SeckillFragment extends BaseFragment implements OnRefreshListener, 
             if (goodsListBean == null) {
                 return;
             }
-            if (goodsListBean.getMerchantProducts() == null || goodsListBean.getMerchantProducts().isEmpty()) {
-                mRefreshLy.setEnableLoadMore(false);
-            } else {
-                mRefreshLy.setEnableLoadMore(true);
-            }
+            mRefreshLy.setEnableLoadMore(goodsListBean.getMerchantProducts() != null && !goodsListBean.getMerchantProducts().isEmpty());
             if (curPage == 1) {
                 mHomeAdapter.setNewData(goodsListBean.getMerchantProducts());
             } else {
@@ -585,7 +580,7 @@ public class SeckillFragment extends BaseFragment implements OnRefreshListener, 
             return null;
         }
 
-        StringBuilder s = new StringBuilder("");
+        StringBuilder s = new StringBuilder();
         try {
             InputStreamReader in = new InputStreamReader(context.getClass().getClassLoader().getResourceAsStream("assets/" + fileName));
             BufferedReader br = new BufferedReader(in);

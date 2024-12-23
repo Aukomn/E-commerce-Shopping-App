@@ -6,16 +6,15 @@ import android.os.Bundle;
 
 import androidx.annotation.Nullable;
 
-import cn.walmart.app.base.Constant;
-import cn.walmart.app.event.PayEvent;
-import cn.walmart.app.pay.PaymentHelper;
-
 import org.greenrobot.eventbus.EventBus;
 
 import cmbapi.CMBApi;
 import cmbapi.CMBApiFactory;
 import cmbapi.CMBEventHandler;
 import cmbapi.CMBResponse;
+import cn.walmart.app.base.Constant;
+import cn.walmart.app.event.PayEvent;
+import cn.walmart.app.pay.PaymentHelper;
 
 //招行一卡通支付回调
 public class CMBApiEntryActivity extends Activity implements CMBEventHandler {

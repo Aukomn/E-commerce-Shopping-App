@@ -24,7 +24,7 @@ import timber.log.Timber;
 public class LinkJumpHelper {
 
 
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public LinkJumpHelper(BaseFragment fragment) {
         mFragment = fragment;

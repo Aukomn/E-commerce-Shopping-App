@@ -2,8 +2,9 @@ package com.sobot.chat.imageloader;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import androidx.annotation.DrawableRes;
 import android.widget.ImageView;
+
+import androidx.annotation.DrawableRes;
 
 import com.bumptech.glide.BitmapRequestBuilder;
 import com.bumptech.glide.Glide;

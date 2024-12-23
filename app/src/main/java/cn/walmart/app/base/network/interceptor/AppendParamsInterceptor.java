@@ -3,7 +3,6 @@ package cn.walmart.app.base.network.interceptor;
 
 import android.net.Uri;
 import android.text.TextUtils;
-import android.util.Log;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
@@ -11,16 +10,14 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.tencent.bugly.crashreport.CrashReport;
 
+import java.io.IOException;
+import java.util.Objects;
+
 import cn.walmart.app.base.App;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.utils.CacheUtil;
-
-import java.io.IOException;
-import java.util.Objects;
-
 import cn.walmart.app.utils.StringUtil;
-import okhttp3.FormBody;
 import okhttp3.HttpUrl;
 import okhttp3.Interceptor;
 import okhttp3.Request;

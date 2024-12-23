@@ -4,19 +4,19 @@ import android.text.TextUtils;
 
 import com.amap.api.maps2d.model.LatLng;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.address.bean.AutoAddressBean;
 import cn.walmart.app.launcher.bean.ADInfoPhp;
-import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.location.CityChoiceInfo;
+import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.platform.cate.bena.CategoryIdBean;
 import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
-
-import java.util.ArrayList;
-import java.util.List;
 
 //共享的地址信息，超市到家地址选择收货地址时，这里的mAddressInfo需要更新
 //共享的信息
@@ -280,7 +280,7 @@ public class ShareInfo {
 
     public String getDetailsAddress() {
         if (mLocationAddressInfo != null) {
-            return mLocationAddressInfo.cityName + "" + mLocationAddressInfo.areaName + "" + mLocationAddressInfo.address;
+            return mLocationAddressInfo.cityName + mLocationAddressInfo.areaName + mLocationAddressInfo.address;
         }
 
         return "九江市浔阳区";

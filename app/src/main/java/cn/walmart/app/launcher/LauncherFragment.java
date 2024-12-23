@@ -510,6 +510,6 @@ public class LauncherFragment extends BaseFragment {
 
 
     public interface LaunchOnClickListener {
-        public void launchOnClick();
+        void launchOnClick();
     }
 }

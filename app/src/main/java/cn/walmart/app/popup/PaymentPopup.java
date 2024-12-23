@@ -159,11 +159,11 @@ public class PaymentPopup extends BasePopupWindow {
                 if (onPaymentListener != null) {
                     onPaymentListener.onPaymentSuccess();
                 }
-                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", true, null));
+                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, true, null));
                 ToastUtil.alert(getContext(), "支付成功");
                 break;
             case PayEvent.TYPE_PAY_FAIL:
-                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", false, null));
+                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, false, null));
 
                 ToastUtil.alert(getContext(), "支付失败");
                 break;
@@ -279,7 +279,7 @@ public class PaymentPopup extends BasePopupWindow {
                     Log.d("====getMessage==","=="+result.toString());
                     mRechargeChannelItemAdapter.setNewData(PayGatewayInfo.getInstance().getPayGatewayList(result, false, true));
                     if(!result.getCode().equals("0")){
-                       mFragment.showToast(""+result.getMessage());
+                       mFragment.showToast(result.getMessage());
                    }
                 }, throwable -> {
 //                    mFragment.showToast(""+throwable.getMessage());
@@ -312,7 +312,7 @@ public class PaymentPopup extends BasePopupWindow {
                         cb_item_choice.setEnabled(false);
                         cb_item_choice.setClickable(false);
                     }
-                    String ye = "当前可用余额（"+"<b><font color=\'#111314\'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal)+ "</font></b>" +"）";
+                    String ye = "当前可用余额（"+ "<b><font color='#111314'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal)+ "</font></b>" +"）";
                     helper.setText(R.id.tv_gift_card_tips, Html.fromHtml(ye));
                 }
             } else {
@@ -336,12 +336,7 @@ public class PaymentPopup extends BasePopupWindow {
 
                     List<PaymentChannelVO> data = getData();
                     for (PaymentChannelVO channelItem : data) {
-                        if(possion==helper.getLayoutPosition()){
-
-                            channelItem.setChoice(true);
-                        }else {
-                            channelItem.setChoice(false);
-                        }
+                        channelItem.setChoice(possion == helper.getLayoutPosition());
                     }
                     notifyDataSetChanged();
                 }
@@ -441,13 +436,13 @@ public class PaymentPopup extends BasePopupWindow {
                             if("PAY_SUCCESS".equals(payStatus)){
                                 if(mFragment!=null){
                                     mFragment.showToast(payResult);
-                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", true, null));
+                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, true, null));
 
                                 }
                             } else {
                                 if(mFragment!=null) {
                                     mFragment.showToast(payResult);
-                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount + "", false, null, null));
+                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, false, null, null));
                                 }
                             }
                         } else {

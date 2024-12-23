@@ -105,14 +105,14 @@ public class CouponDetailFragment extends BaseFragment {
         final String startDate = DateUtil.formatTime(mCouponBean.getStartTime(), DateUtil.DateFormatYMdPoint);
         final String endDate = DateUtil.formatTime(mCouponBean.getEndTime(), DateUtil.DateFormatYMdPoint);
         llRoot.addView(LayoutInflater.from(getContext()).inflate(R.layout.get_coupons_list_item, llRoot, false), 1);
-        ((TextView) llRoot.findViewById(R.id.tv_coupons_type)).setVisibility(View.VISIBLE);
+        llRoot.findViewById(R.id.tv_coupons_type).setVisibility(View.VISIBLE);
         if (mCouponBean.getThemeType() == 0) {//0平台券，11商家券
             ((TextView) llRoot.findViewById(R.id.tv_coupons_type)).setText("平台券");
         } else {
             ((TextView) llRoot.findViewById(R.id.tv_coupons_type)).setText("通用券");
         }
         if (TextUtils.isEmpty(mCouponBean.getStoreNames())) {
-            ((TextView) llRoot.findViewById(R.id.tv_coupons_bounds)).setVisibility(View.GONE);
+            llRoot.findViewById(R.id.tv_coupons_bounds).setVisibility(View.GONE);
         } else {
             String storeNames = mCouponBean.getStoreNames();
             if (null != storeNames && storeNames.split("、").length == 1) {
@@ -124,7 +124,7 @@ public class CouponDetailFragment extends BaseFragment {
         ((TextView) llRoot.findViewById(R.id.tv_coupons_name)).setText("            " + mCouponBean.getThemeTitle());
         //余额显示
         if (mCouponBean.getHasLast() == 1) {//余额券
-            ((TextView) llRoot.findViewById(R.id.tv_yue_num)).setVisibility(View.VISIBLE);
+            llRoot.findViewById(R.id.tv_yue_num).setVisibility(View.VISIBLE);
             ((TextView) llRoot.findViewById(R.id.tv_yue_num)).setText("余额:" + doubleTrans(mCouponBean.getCouponValue()));
         }
         //显示时间
@@ -143,15 +143,15 @@ public class CouponDetailFragment extends BaseFragment {
                 ((TextView) llRoot.findViewById(R.id.deduct_money)).setText(doubleTrans(mCouponBean.getCouponValue()));
                 ((TextView) llRoot.findViewById(R.id.deduct_money_unit)).setText(mCouponBean.getCouponUnit());
             } else {
-                ((TextView) llRoot.findViewById(R.id.deduct_money)).setText(doubleTrans(mCouponBean.getCouponValue() * 10) + "");
+                ((TextView) llRoot.findViewById(R.id.deduct_money)).setText(doubleTrans(mCouponBean.getCouponValue() * 10));
                 ((TextView) llRoot.findViewById(R.id.deduct_money_unit)).setText("折");
             }
         }
         //设置金额描述
         if (TextUtils.isEmpty(mCouponBean.getCouponThreshold())) {
-            ((TextView) llRoot.findViewById(R.id.tv_coupons_num_des)).setVisibility(View.GONE);
+            llRoot.findViewById(R.id.tv_coupons_num_des).setVisibility(View.GONE);
         } else {
-            ((TextView) llRoot.findViewById(R.id.tv_coupons_num_des)).setVisibility(View.VISIBLE);
+            llRoot.findViewById(R.id.tv_coupons_num_des).setVisibility(View.VISIBLE);
             if ("满0.00元可用".equals(mCouponBean.getCouponThreshold())) {
                 ((TextView) llRoot.findViewById(R.id.tv_coupons_num_des)).setText("无门槛");
             } else {
@@ -160,8 +160,8 @@ public class CouponDetailFragment extends BaseFragment {
 
         }
 
-        ((TextView) llRoot.findViewById(R.id.tv_more_info)).setVisibility(View.GONE);
-        ((TextView) llRoot.findViewById(R.id.get_coupon)).setVisibility(View.GONE);
+        llRoot.findViewById(R.id.tv_more_info).setVisibility(View.GONE);
+        llRoot.findViewById(R.id.get_coupon).setVisibility(View.GONE);
     }
 
     /**
@@ -179,25 +179,25 @@ public class CouponDetailFragment extends BaseFragment {
             ((TextView) llRoot.findViewById(R.id.tv_coupons_validity)).setText(mCouponBean.getEffDays() + "天内有效");
         }
 
-        ((TextView) llRoot.findViewById(R.id.tv_more_info)).setVisibility(View.GONE);
+        llRoot.findViewById(R.id.tv_more_info).setVisibility(View.GONE);
         if(mCouponBean.getHasRandom() == 1){//随机立减券
             llRoot.findViewById(R.id.deduct_money_unit).setVisibility(View.GONE);
             llRoot.findViewById(R.id.deduct_money).setVisibility(View.GONE);
         }else {
             //设置金额
             if (mCouponBean.getCouponDiscountType() == 0 || mCouponBean.getCouponDiscountType() == 99) {
-                ((TextView) llRoot.findViewById(R.id.deduct_money_unit)).setVisibility(View.GONE);
+                llRoot.findViewById(R.id.deduct_money_unit).setVisibility(View.GONE);
                 ((TextView) llRoot.findViewById(R.id.deduct_money)).setText(doubleTrans(mCouponBean.getCouponValue()) + "元");
             } else {
-                ((TextView) llRoot.findViewById(R.id.deduct_money_unit)).setVisibility(View.VISIBLE);
+                llRoot.findViewById(R.id.deduct_money_unit).setVisibility(View.VISIBLE);
                 ((TextView) llRoot.findViewById(R.id.deduct_money_unit)).setText("折");
-                ((TextView) llRoot.findViewById(R.id.deduct_money)).setText(doubleTrans(mCouponBean.getCouponValue() * 10) + "");
+                ((TextView) llRoot.findViewById(R.id.deduct_money)).setText(doubleTrans(mCouponBean.getCouponValue() * 10));
             }
         }
         if (TextUtils.isEmpty(mCouponBean.getCouponThreshold())) {
-            ((TextView) llRoot.findViewById(R.id.tv_coupons_num_des)).setVisibility(View.GONE);
+            llRoot.findViewById(R.id.tv_coupons_num_des).setVisibility(View.GONE);
         } else {
-            ((TextView) llRoot.findViewById(R.id.tv_coupons_num_des)).setVisibility(View.VISIBLE);
+            llRoot.findViewById(R.id.tv_coupons_num_des).setVisibility(View.VISIBLE);
             if ("满0.00元可用".equals(mCouponBean.getCouponThreshold())) {
                 ((TextView) llRoot.findViewById(R.id.tv_coupons_num_des)).setText("无门槛");
             } else {
@@ -205,7 +205,7 @@ public class CouponDetailFragment extends BaseFragment {
             }
 
         }
-        ((TextView) llRoot.findViewById(R.id.get_coupon)).setVisibility(View.GONE);
+        llRoot.findViewById(R.id.get_coupon).setVisibility(View.GONE);
     }
 
     @Override

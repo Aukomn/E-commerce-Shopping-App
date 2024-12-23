@@ -1,7 +1,5 @@
 package cn.walmart.app.pay.bean;
 
-import com.alibaba.fastjson.annotation.JSONField;
-
 public class WXPayResult {
 
         /**

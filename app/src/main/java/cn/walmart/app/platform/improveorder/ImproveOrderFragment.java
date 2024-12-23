@@ -166,8 +166,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private ImproveViewModel improveViewModel;
     private SearchViewModel searchViewModel;
     private GoodsDetailsViewModel detailsViewModel;
-    private CategoryProductReq params = new CategoryProductReq();
-    private SearchAdapter mAdapter = new SearchAdapter(new ArrayList<>());
+    private final CategoryProductReq params = new CategoryProductReq();
+    private final SearchAdapter mAdapter = new SearchAdapter(new ArrayList<>());
     private String improveType;
     private String promotionId;
     private String promotionType;

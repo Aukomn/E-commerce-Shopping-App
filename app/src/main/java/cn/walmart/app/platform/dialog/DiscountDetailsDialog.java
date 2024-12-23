@@ -39,9 +39,9 @@ public class DiscountDetailsDialog extends NewBaseDialog {
 
 
     private DiscountDetailsAdapter discountDetailsAdapter;
-    private int mSelectSelfPositionId = 0;
-    private int id = 0;
-    private NewCartBean.CartSummaryBean cartSummaryBean;
+    private final int mSelectSelfPositionId = 0;
+    private final int id = 0;
+    private final NewCartBean.CartSummaryBean cartSummaryBean;
 
     public DiscountDetailsDialog(Context context, NewCartBean.CartSummaryBean cartSummaryBean) {
         super(context);
@@ -61,7 +61,7 @@ public class DiscountDetailsDialog extends NewBaseDialog {
         View view = LayoutInflater.from(mContext).inflate(R.layout.dialog_order_detail, parent, false);
         total_price_tv = view.findViewById(R.id.total_price_tv);
         if (cartSummaryBean != null) {
-            total_price_tv.setText("" + MoneyTextUtils.to00(cartSummaryBean.getTotalOriginalAmount()));
+            total_price_tv.setText(MoneyTextUtils.to00(cartSummaryBean.getTotalOriginalAmount()));
 
         }
         //关闭

@@ -22,7 +22,7 @@ import cn.walmart.app.R;
 
 public class CategoryRefreshNextFooter extends LinearLayout implements RefreshFooter {
     private TextView mTextView;
-    private String loadingFinsh = "加载完成";
+    private final String loadingFinsh = "加载完成";
     protected boolean mNoMoreData = false;
     ImageView mRefreshGifIV;
 
@@ -44,7 +44,7 @@ public class CategoryRefreshNextFooter extends LinearLayout implements RefreshFo
     private void initView(Context context) {
         LayoutInflater layoutInflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
         View view = layoutInflater.inflate(R.layout.layout_refresh_category_next_footer, this);
-        mTextView = (TextView) view.findViewById(R.id.tv_state);
+        mTextView = view.findViewById(R.id.tv_state);
         mRefreshGifIV = findViewById(R.id.iv_refresh);
 //        mTextView.setTextColor(Color.parseColor("#808080"));
     }
@@ -91,12 +91,14 @@ public class CategoryRefreshNextFooter extends LinearLayout implements RefreshFo
 
     @Override
     public void onReleased(@NonNull RefreshLayout refreshLayout, int height, int maxDragHeight) {
-        if (mNoMoreData) return;
+        if (mNoMoreData) {
+        }
     }
 
     @Override
     public void onStartAnimator(@NonNull RefreshLayout refreshLayout, int height, int maxDragHeight) {
-        if (mNoMoreData) return;
+        if (mNoMoreData) {
+        }
     }
 
     @Override

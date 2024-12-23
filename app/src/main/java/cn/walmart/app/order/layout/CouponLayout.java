@@ -61,7 +61,7 @@ public class CouponLayout extends LinearLayout {
     /**
      * 优惠券是否扩可用
      */
-    private boolean isAvailable = false;
+    private final boolean isAvailable = false;
 
     /**
      * 设置数据

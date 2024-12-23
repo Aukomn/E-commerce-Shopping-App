@@ -25,7 +25,7 @@ public class BaseViewHolder extends RecyclerView.ViewHolder {
     /**
      * ItemView容器视图
      */
-    private View mConvertView;
+    private final View mConvertView;
 
     /**
      * 构造器

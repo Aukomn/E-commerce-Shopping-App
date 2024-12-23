@@ -73,7 +73,7 @@ public class ShareNavDetailPopup extends BasePopupWindow {
     public static final int TYPE_SECOND_KILL = 5; // 秒杀分享
     public static final int TYPE_ORDER = 6; // 商品分享
 
-    private boolean navRequest = true;
+    private final boolean navRequest = true;
     String promotionId;
     List<GoodsSearchBean.ProductList> viewProducts;
     //预设海报
@@ -520,7 +520,7 @@ public class ShareNavDetailPopup extends BasePopupWindow {
         options.put("title", goodsName);
         options.put("activityName", goodsName);
         options.put("goodsUrl", String.format(Constant.web.URL_GROUP_ACTIVE_PAGE + "?hermesId=%s", promotionId));
-        options.put("path", String.format("pages/goods/pages/index"));
+        options.put("path", "pages/goods/pages/index");
         options.put("activityTimeStart", startTime);
         options.put("activityTimeEnd", endTime);
         ArrayList<ShareRequestItem> items = new ArrayList<>();

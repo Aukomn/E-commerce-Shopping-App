@@ -1,7 +1,7 @@
 package cn.walmart.app.pay.bean;
 
 import com.chad.library.adapter.base.entity.SectionMultiEntity;
-import cn.walmart.app.pay.fragment.PaymentFragment;
+
 import cn.walmart.app.pay.model.LiansPaymentChannelVO;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 

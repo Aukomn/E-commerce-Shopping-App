@@ -1,8 +1,8 @@
 package cn.walmart.app.group.bean;
 
-import cn.walmart.app.base.network.CouponBean;
-
 import java.util.List;
+
+import cn.walmart.app.base.network.CouponBean;
 
 public class CommunityCouponsBean {
 

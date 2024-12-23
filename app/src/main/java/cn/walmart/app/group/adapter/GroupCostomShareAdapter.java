@@ -1,32 +1,17 @@
 package cn.walmart.app.group.adapter;
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import cn.walmart.app.R;
-import cn.walmart.app.base.App;
-import cn.walmart.app.group.bean.GroupGoodsListBean;
-import cn.walmart.app.platform.search.bean.GroupCustomShareBean;
-import cn.walmart.app.platform.search.helper.LabelHelper;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.TagTextView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-import cn.walmart.app.widget.timber.TimerWidget;
 
 import java.util.List;
 
-import timber.log.Timber;
+import cn.walmart.app.R;
+import cn.walmart.app.platform.search.bean.GroupCustomShareBean;
+import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 /**
  * ClassName: GroupHomeAdapter
@@ -38,7 +23,7 @@ import timber.log.Timber;
  */
 public class GroupCostomShareAdapter extends BaseQuickAdapter<GroupCustomShareBean.DataDTO.ProductListDTO, BaseViewHolderExt> {
 
-    private Context mContext;
+    private final Context mContext;
 
     /**
      * 1.正在开团 0：预计开团

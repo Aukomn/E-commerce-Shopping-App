@@ -1,7 +1,6 @@
 package cn.walmart.app.group.bean;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class GroupGoodsMessageBean {
 

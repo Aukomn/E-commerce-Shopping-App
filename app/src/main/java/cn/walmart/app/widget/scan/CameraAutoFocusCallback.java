@@ -9,7 +9,7 @@ import androidx.annotation.NonNull;
 public class CameraAutoFocusCallback implements Camera.AutoFocusCallback {
 
     //自动聚焦间隔
-    private long mAutoFocusInterval = 15000;
+    private final long mAutoFocusInterval = 15000;
 
     //延迟
     private Handler mHandler;

@@ -161,11 +161,8 @@ public class GlobalShopHomeFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(ReleasePageBeans -> {
                     //配置首页
-                    if (ReleasePageBeans.getData() != null) {
-                        initView(true);
-                    } else {//没有配置
-                        initView(false);
-                    }
+                    //没有配置
+                    initView(ReleasePageBeans.getData() != null);
 
                 }, throwable -> {
                     DialogUtil.dismissYJGLoadingDialog();
@@ -481,7 +478,7 @@ public class GlobalShopHomeFragment extends BaseFragment {
             return null;
         }
 
-        StringBuilder s = new StringBuilder("");
+        StringBuilder s = new StringBuilder();
         try {
             InputStreamReader in = new InputStreamReader(context.getClass().getClassLoader().getResourceAsStream("assets/" + fileName));
             BufferedReader br = new BufferedReader(in);
@@ -500,8 +497,8 @@ public class GlobalShopHomeFragment extends BaseFragment {
         return new RecyclerView.OnScrollListener() {
 
             int totalDy = 0;
-            int bannerHeight = ScreenUtil.dp2px(240);
-            int screenHeight = ScreenUtil.getDisplayHeight();
+            final int bannerHeight = ScreenUtil.dp2px(240);
+            final int screenHeight = ScreenUtil.getDisplayHeight();
 
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {

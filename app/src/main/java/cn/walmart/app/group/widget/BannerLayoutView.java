@@ -10,18 +10,18 @@ import android.widget.LinearLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import cn.walmart.app.R;
-import cn.walmart.app.platform.home.bean.PictureListBean;
-import cn.walmart.app.platform.home.bean.PlatformPageSectionMultiItem;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
-import cn.walmart.app.widget.RatioImageView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import com.youth.banner.Banner;
 import com.youth.banner.adapter.BannerAdapter;
 import com.youth.banner.indicator.CircleIndicator;
 
 import java.util.List;
 
+import cn.walmart.app.R;
+import cn.walmart.app.platform.home.bean.PictureListBean;
+import cn.walmart.app.platform.home.bean.PlatformPageSectionMultiItem;
+import cn.walmart.app.platform.home.bean.ReleasePageBean;
+import cn.walmart.app.widget.RatioImageView;
+import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import me.yokeyword.fragmentation.SupportFragment;
 
 //联盛团banner

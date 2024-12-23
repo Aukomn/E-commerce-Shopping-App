@@ -14,15 +14,15 @@ import java.util.TimerTask;
 @SuppressLint("AppCompatCustomView")
 public class SplashCountDownTimerButton extends TextView implements View.OnClickListener {
 
-    private Context mContext;
+    private final Context mContext;
     private OnClickListener mOnClickListener;
     private Timer mTimer;//调度器
     private TimerTask mTask;
-    private long duration = 5000;//倒计时时长 设置默认10秒
+    private final long duration = 5000;//倒计时时长 设置默认10秒
     private long temp_duration;
     private long skipTimeDuration;
-    private String clickBeffor = "";//点击前
-    private String clickAfter = "s";//点击后
+    private final String clickBeffor = "";//点击前
+    private final String clickAfter = "s";//点击后
     private boolean mCanStartTimer = false;
 
     public SplashCountDownTimerButton(Context context) {
@@ -41,7 +41,7 @@ public class SplashCountDownTimerButton extends TextView implements View.OnClick
         mCanStartTimer = start;
     }
 
-    private Handler mHandler = new Handler() {
+    private final Handler mHandler = new Handler() {
         @Override
         public void handleMessage(Message msg) {
             SplashCountDownTimerButton.this.setText(temp_duration / 1000 + clickAfter);

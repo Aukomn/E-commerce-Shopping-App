@@ -100,7 +100,7 @@ public class AutoDismissDialog extends Dialog {
     }
 
     private void updateCountdownText() {
-        tv_confim.setText("确认 (" + String.valueOf(secondsRemaining) + "s)");
+        tv_confim.setText("确认 (" + secondsRemaining + "s)");
     }
 
 

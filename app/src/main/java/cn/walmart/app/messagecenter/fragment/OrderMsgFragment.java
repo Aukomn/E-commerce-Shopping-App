@@ -72,7 +72,7 @@ public class OrderMsgFragment extends BaseMsgFragment {
                     ToastUtil.alertCenter(requireContext(), "订单信息错误");
                     return;
                 }
-                start(AfterSaleDetailsFragment.newInstance(orderId2+""));
+                start(AfterSaleDetailsFragment.newInstance(orderId2));
                 break;
         }
     }

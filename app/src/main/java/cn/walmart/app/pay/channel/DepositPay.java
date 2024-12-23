@@ -4,10 +4,11 @@ import android.app.Activity;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
-import cn.walmart.app.bean.Result;
-import cn.walmart.app.event.PayEvent;
 
 import org.greenrobot.eventbus.EventBus;
+
+import cn.walmart.app.bean.Result;
+import cn.walmart.app.event.PayEvent;
 
 public class DepositPay implements IPay {
     @Override

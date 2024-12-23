@@ -9,7 +9,7 @@ import io.reactivex.disposables.Disposable;
 public class TimerHelper {
 
     private static TimerHelper sInstance;
-    private static volatile long sTimestamp = System.currentTimeMillis();
+    private static final long sTimestamp = System.currentTimeMillis();
 
     private Disposable subscribe;
 

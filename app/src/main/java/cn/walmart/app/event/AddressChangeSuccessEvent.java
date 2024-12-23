@@ -1,8 +1,6 @@
 package cn.walmart.app.event;
 
 
-import cn.walmart.app.base.fragment.BaseFragment;
-
 //重新定位成功
 public class AddressChangeSuccessEvent extends BaseEvent {
 

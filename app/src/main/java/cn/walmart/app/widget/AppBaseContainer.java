@@ -163,17 +163,17 @@ public class AppBaseContainer extends RelativeLayout {
 
     //获取子视图
     public <T extends View> T sea_findViewById(int resId){
-        T view = (T)mContentView.findViewById(resId);
+        T view = mContentView.findViewById(resId);
         if(view == null && mBottomView != null){
-            view = (T)mBottomView.findViewById(resId);
+            view = mBottomView.findViewById(resId);
         }
 
         if(view == null && mTopView != null){
-            view = (T)mTopView.findViewById(resId);
+            view = mTopView.findViewById(resId);
         }
 
         if(view == null){
-            view = (T)findViewById(resId);
+            view = findViewById(resId);
         }
 
         return view;

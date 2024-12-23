@@ -94,7 +94,7 @@ public class MapFragment extends BaseFragment implements
     private boolean mDragged;
 
     //是否在拖拽
-    private boolean mDragging = false;
+    private final boolean mDragging = false;
 
     //是否已加载店铺(现在加地址不分到家不到家，不用框定范围)
     //private boolean mLoadShop;
@@ -150,7 +150,7 @@ public class MapFragment extends BaseFragment implements
         city_name = findViewById(R.id.city_name);
         mSearchBar.setTranslucentView(findViewById(R.id.translucent_view));
         mSearchBar.setFragment(this);
-        mSearchBar.setFragmentContainer((FrameLayout) findViewById(R.id.fragment_container));
+        mSearchBar.setFragmentContainer(findViewById(R.id.fragment_container));
         mSearchBar.setAddressSearchHandler(new AddressSearchFragment.AddressSearchHandler() {
             @Override
             public void onSelectAddress(PoiInfo info) {

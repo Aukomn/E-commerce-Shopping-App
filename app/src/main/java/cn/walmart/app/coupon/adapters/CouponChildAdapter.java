@@ -26,7 +26,7 @@ public class CouponChildAdapter extends BaseQuickAdapter<ThreeColumnsTitle, Base
     public static final int TYPE_MY_COUPONS = 0X02;
     public static final int TYPE_MY_COUPONS_HISTORY = 0X03;
 
-    private int mType;
+    private final int mType;
     List<ThreeColumnsTitle> allCate = new ArrayList<>();
 
     public CouponChildAdapter(int type, String couponType) {
@@ -61,11 +61,7 @@ public class CouponChildAdapter extends BaseQuickAdapter<ThreeColumnsTitle, Base
         for (int i = 0; i < allCate.size(); i++) {
             final ThreeColumnsTitle cateInfo = allCate.get(i);
             String title = cateInfo.getTitle();
-            if (cate.getTitle().equals(title)) {
-                cateInfo.setCheck(true);
-            } else {
-                cateInfo.setCheck(false);
-            }
+            cateInfo.setCheck(cate.getTitle().equals(title));
         }
         notifyDataSetChanged();
     }

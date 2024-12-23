@@ -16,7 +16,7 @@ import java.util.ArrayList;
  * Description: 楼层分类店铺表格展示
  */
 public class FloorCategoryGridAdapter extends BaseQuickAdapter<FloorStoreListBean.Data, BaseViewHolderExt> {
-    private Context mContext;
+    private final Context mContext;
 
     public FloorCategoryGridAdapter(Context context, ArrayList<FloorStoreListBean.Data> data) {
         super(R.layout.item_floor_nav_grid, data);

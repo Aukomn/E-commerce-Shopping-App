@@ -10,13 +10,13 @@ public class CameraPreviewCallback implements Camera.PreviewCallback {
     private ScanDecoder mDecoder;
 
     //事件
-    private Handler mHandler;
+    private final Handler mHandler;
 
     //是否正在解码
     private boolean mDecoding;
 
     //相机管理
-    private CameraManager mCameraManager;
+    private final CameraManager mCameraManager;
 
     public CameraPreviewCallback(Handler handler, CameraManager cameraManager) {
         mHandler = handler;

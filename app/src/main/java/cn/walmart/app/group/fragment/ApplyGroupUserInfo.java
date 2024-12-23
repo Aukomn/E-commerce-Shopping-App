@@ -2,20 +2,18 @@ package cn.walmart.app.group.fragment;
 
 import android.os.Bundle;
 import android.view.View;
-import android.widget.EditText;
-import android.widget.RadioButton;
 import android.widget.RadioGroup;
 
 import androidx.annotation.Nullable;
 
 import com.gyf.immersionbar.ImmersionBar;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.group.model.GroupOnePageInfo;
 import cn.walmart.app.widget.SeaEditText;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 
 //团长申请
 public class ApplyGroupUserInfo extends BaseFragment {

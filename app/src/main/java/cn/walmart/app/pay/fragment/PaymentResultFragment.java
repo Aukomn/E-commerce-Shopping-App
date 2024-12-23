@@ -4,7 +4,6 @@ import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Bundle;
-import android.text.Html;
 import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
@@ -18,12 +17,24 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.azhon.appupdate.utils.LogUtil;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.greenrobot.eventbus.EventBus;
+
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.activities.bean.LotteryListBean;
 import cn.walmart.app.base.App;
@@ -40,7 +51,6 @@ import cn.walmart.app.group.bean.ShareRequestItem;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
-import cn.walmart.app.order.myorder.bean.SoVerificationCodeBean;
 import cn.walmart.app.order.myorder.fragment.OrderFragment;
 import cn.walmart.app.order.o2ohome.dialog.PaymentMethodPopup;
 import cn.walmart.app.order.paybill.fragment.PayBillOrderDetailFragment;
@@ -51,7 +61,6 @@ import cn.walmart.app.order.service.fragment.ServiceOrderDetailFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.goods.bean.ShareData;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
-import cn.walmart.app.popup.PaymentPopup;
 import cn.walmart.app.popup.PromptReceiveRedEnvelopePopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.popup.TurntablePopup;
@@ -63,19 +72,6 @@ import cn.walmart.app.utils.ShareWXHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.StateButton;
-
-import org.greenrobot.eventbus.EventBus;
-
-import java.math.BigDecimal;
-import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -222,7 +218,7 @@ public class PaymentResultFragment extends BaseFragment {
     private String orderId;//订单id
     private String goodsId;
     String parentOrderCode;//订单父code，区别于子code，用于多店铺订单
-    private ShareData shareData = new ShareData();
+    private final ShareData shareData = new ShareData();
     private ShareNavPopup shareNavPopup;//分享弹窗
     List<OrderListBean.Items> goodsBeanList;
     private String shareCardUrl;//分享的卡片
@@ -267,7 +263,7 @@ public class PaymentResultFragment extends BaseFragment {
         if(mPaymentPopup == null){
             mPaymentPopup = new PaymentMethodPopup(getContext(), checkoutInfo, this, orderCode, orderAmount, paymentChecked, failMessage);
             mPaymentPopup.setOnPaymentListener(() -> {
-                startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", true, deliveryDesc));
+                startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount, true, deliveryDesc));
             });
         }
         mPaymentPopup.showPopupWindow();
@@ -399,7 +395,7 @@ public class PaymentResultFragment extends BaseFragment {
                     //hideLoading();
                     if(result!=null&&paySuccess && !StringUtil.isEmpty(result.getExpectArrivalTimeStr())){
                         tv_delivery_desc.setVisibility(View.VISIBLE);
-                        tv_delivery_desc.setText(result.getExpectArrivalTimeStr()+"");
+                        tv_delivery_desc.setText(result.getExpectArrivalTimeStr());
                     }
                 }, throwable -> {
                     //hideLoading();
@@ -426,7 +422,7 @@ public class PaymentResultFragment extends BaseFragment {
     String[] mStrs = new String[6];
     String[] mImgs = new String[6];
     Long[] prizeId = new Long[6];
-    private Bitmap[] mImgsBitmap = new Bitmap[6];
+    private final Bitmap[] mImgsBitmap = new Bitmap[6];
     private Bitmap bgBitmap;
     long themeRefId;
     int luckNum;
@@ -650,7 +646,8 @@ public class PaymentResultFragment extends BaseFragment {
                     }
                 });
 
-        if (shareBitmap != null) return;
+        if (shareBitmap != null) {
+        }
 
     }
 

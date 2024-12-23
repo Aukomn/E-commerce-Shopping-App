@@ -1,12 +1,12 @@
 package cn.walmart.app.pay.channel;
 
 import android.app.Activity;
-import android.util.Log;
 
 import com.alibaba.fastjson.JSONObject;
 import com.tencent.mm.opensdk.modelpay.PayReq;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
+
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.pay.bean.WXPayResult;
 import cn.walmart.app.utils.JsonHelper;

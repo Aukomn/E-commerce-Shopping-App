@@ -7,12 +7,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Base64;
-import android.util.Log;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.inputmethod.EditorInfo;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
@@ -25,40 +20,10 @@ import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager.widget.ViewPager;
 
-import com.azhon.appupdate.utils.LogUtil;
 import com.flyco.tablayout.listener.CustomTabEntity;
 import com.flyco.tablayout.listener.OnTabSelectListener;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.HttpObserver;
-import cn.walmart.app.base.network.HttpSchedulers;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.ShareInfoBean;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.group.bean.CommunityGrouponCategoryBean;
-import cn.walmart.app.group.bean.GroupBannerBean;
-import cn.walmart.app.group.widget.GroupBannerLayoutView;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
-import cn.walmart.app.popup.GroupClassificationPopup;
-import cn.walmart.app.popup.PeriodCatePopup;
-import cn.walmart.app.popup.ShareNavPopup;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.BadgeValueTextView;
-import cn.walmart.app.widget.tabBar.ScrollerTabLayout;
-import cn.walmart.app.widget.tabBar.TabEntity;
-import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
 import com.youth.banner.Banner;
 
 import java.util.ArrayList;
@@ -68,13 +33,37 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.App;
+import cn.walmart.app.base.Constant;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.HttpObserver;
+import cn.walmart.app.base.network.HttpSchedulers;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.bean.ShareInfoBean;
+import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.group.bean.CommunityGrouponCategoryBean;
+import cn.walmart.app.group.bean.GroupBannerBean;
+import cn.walmart.app.group.widget.GroupBannerLayoutView;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.bean.UserInfoBean;
+import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.popup.GroupClassificationPopup;
+import cn.walmart.app.popup.ShareNavPopup;
+import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.Constants;
+import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.AutofitViewPager;
+import cn.walmart.app.widget.BadgeValueTextView;
+import cn.walmart.app.widget.tabBar.ScrollerTabLayout;
+import cn.walmart.app.widget.tabBar.TabEntity;
+import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
 import razerdp.basepopup.BasePopupWindow;
 import timber.log.Timber;
-
-import cn.walmart.app.widget.AutofitViewPager;
 
 /**
  * 活动页-联盛团首页 (正在开团 开团预告)
@@ -704,11 +693,7 @@ public class GroupHomeFragment extends BaseFragment {
                     group_open_underline.setVisibility(View.VISIBLE);
                     group_close_underline.setVisibility(View.GONE);
                     int status = mVpList.getCurrentItem() == 0 ? 1 : 0;
-                    if (status == 1) {
-                        active = true;
-                    } else {
-                        active = false;
-                    }
+                    active = status == 1;
                     getCommunityGrouponCategory(active);
 
                     if (fragments != null && fragments.size() > mVpList.getCurrentItem()) {
@@ -734,11 +719,7 @@ public class GroupHomeFragment extends BaseFragment {
                     group_close_underline.setVisibility(View.VISIBLE);
 
                     int status = mVpList.getCurrentItem() == 0 ? 1 : 0;
-                    if (status == 1) {
-                        active = true;
-                    } else {
-                        active = false;
-                    }
+                    active = status == 1;
                     getCommunityGrouponCategory(active);
                     if (fragments != null && fragments.size() > mVpList.getCurrentItem()) {
                         Fragment fragment = fragments.get(mVpList.getCurrentItem());

@@ -27,7 +27,7 @@ import java.util.List;
  */
 public class CouponsItemAdapter extends BaseQuickAdapter<CouponItemBean, BaseViewHolderExt> {
 
-    private String mCouponType;
+    private final String mCouponType;
 
     public CouponsItemAdapter(@Nullable List<CouponItemBean> data, String mCouponType) {
         super(mCouponType.equals("3") ? R.layout.my_coupons_list_offline_item : R.layout.get_coupons_list_item, data);
@@ -85,7 +85,7 @@ public class CouponsItemAdapter extends BaseQuickAdapter<CouponItemBean, BaseVie
                     helper.setText(R.id.deduct_money, doubleTrans(item.getCouponValue()));
                     helper.setText(R.id.deduct_money_unit, "元");
                 } else {
-                    helper.setText(R.id.deduct_money, doubleTrans(item.getCouponValue() * 10) + "");
+                    helper.setText(R.id.deduct_money, doubleTrans(item.getCouponValue() * 10));
                     helper.setText(R.id.deduct_money_unit, "折");
                 }
             }
@@ -145,7 +145,7 @@ public class CouponsItemAdapter extends BaseQuickAdapter<CouponItemBean, BaseVie
                 helper.setText(R.id.deduct_money, doubleTrans(item.getCouponValue()));
                 helper.setText(R.id.deduct_money_unit, "元");
             } else {
-                helper.setText(R.id.deduct_money, doubleTrans(item.getCouponValue() * 10) + "");
+                helper.setText(R.id.deduct_money, doubleTrans(item.getCouponValue() * 10));
                 helper.setText(R.id.deduct_money_unit, "折");
             }
         }

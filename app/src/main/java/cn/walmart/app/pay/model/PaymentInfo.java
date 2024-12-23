@@ -1,11 +1,11 @@
 package cn.walmart.app.pay.model;
 
 
+import org.json.JSONObject;
+
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.utils.StringUtil;
-
-import org.json.JSONObject;
 
 //支付方式
 public class PaymentInfo {

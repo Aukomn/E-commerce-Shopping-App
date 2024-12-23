@@ -1,14 +1,11 @@
 package cn.walmart.app.pay.model;
 
 
-import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
 
 import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
-import cn.walmart.app.utils.ShareWXHelper;
-
-import java.util.ArrayList;
-import java.util.List;
 
 //外部支付方式
 public class PayGatewayInfo {

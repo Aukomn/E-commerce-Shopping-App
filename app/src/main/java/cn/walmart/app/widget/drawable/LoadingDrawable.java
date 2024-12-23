@@ -27,7 +27,7 @@ public class LoadingDrawable extends BaseDrawable implements Animatable {
     private boolean mRunning;
 
     //动画对象
-    private ValueAnimator mValueAnimator;
+    private final ValueAnimator mValueAnimator;
 
     //花瓣数量
     private int mPetalsCount = 13;
@@ -39,13 +39,13 @@ public class LoadingDrawable extends BaseDrawable implements Animatable {
     private int mColor = Color.WHITE;
 
     //渐变数量
-    private int mFadeCount = 5;
+    private final int mFadeCount = 5;
 
     //当前开始位置
     private int mStart;
 
     //花瓣路径
-    private Path mPetalsPath;
+    private final Path mPetalsPath;
 
     //内圆比例
     private float mInnerCircleRatio = 3.0f / 5.0f;

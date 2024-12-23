@@ -65,9 +65,9 @@ public class AddressManagerFragment extends BaseFragment {
     LinearLayout ll_empty_list;
 
     //可配送的地址
-    private List<AddressListItem> addressVOList1 = new ArrayList<>();
+    private final List<AddressListItem> addressVOList1 = new ArrayList<>();
     //超出的配送地址
-    private List<AddressListItem> addressVOList2 = new ArrayList<>();
+    private final List<AddressListItem> addressVOList2 = new ArrayList<>();
 
     private List<AddressVO> mAllAddressVOList;
     private AddressItemAdapter mAddressItemAdapter;

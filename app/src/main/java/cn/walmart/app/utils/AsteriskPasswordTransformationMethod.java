@@ -13,7 +13,7 @@ public class AsteriskPasswordTransformationMethod extends PasswordTransformation
     }
 
     private class PasswordCharSequence implements CharSequence {
-        private CharSequence mSource;
+        private final CharSequence mSource;
 
         public PasswordCharSequence(CharSequence source) {
             mSource = source; // Store char sequence

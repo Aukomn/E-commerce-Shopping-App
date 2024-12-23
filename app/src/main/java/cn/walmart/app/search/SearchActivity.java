@@ -27,7 +27,7 @@ import cn.walmart.app.platform.cart.fragment.CartFragment;
 
 public class SearchActivity extends BaseActivity implements View.OnClickListener {
 
-    private SearchAssistant searchAssistant = new SearchAssistant();
+    private final SearchAssistant searchAssistant = new SearchAssistant();
 
     @BindView(R.id.search_layout)
     LinearLayout searchLayout;

@@ -51,7 +51,7 @@ public class StickRecyclerView extends RecyclerView {
     private MotionEvent mTouchDownEvent;
 
     //可以滑动的最小距离
-    private int mTouchSlop;
+    private final int mTouchSlop;
 
     //开始的点击位置
     private PointF mTouchPoint;

@@ -313,7 +313,7 @@ public class PeriodAllSearchResultFragment extends BaseFragment implements OnRef
         }
     }
 
-    private TextView.OnEditorActionListener actionListener = new TextView.OnEditorActionListener() {
+    private final TextView.OnEditorActionListener actionListener = new TextView.OnEditorActionListener() {
         @Override
         public boolean onEditorAction(TextView textView, int actionId, KeyEvent keyEvent) {
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {

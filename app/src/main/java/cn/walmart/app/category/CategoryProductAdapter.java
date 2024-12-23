@@ -276,32 +276,20 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         LinearLayout coupon_layout = holder.getView(R.id.coupon_layout);
         if (saving_card_layout.getVisibility() == View.VISIBLE) {
             if (((TextView) holder.getView(R.id.saving_card_tv)).getText().length() == 4) {
-                if (CollectionUtils.isNotEmpty(item.optionTagList) && !StringUtil.isEmpty(item.optionTagList.get(0).tagDesc) && item.optionTagList.get(0).tagDesc.length() == 4) {
-                    holder.setGone(R.id.spend_save_tv, true);
-                } else {
-                    holder.setGone(R.id.spend_save_tv, false);
-                }
+                holder.setGone(R.id.spend_save_tv, CollectionUtils.isNotEmpty(item.optionTagList) && !StringUtil.isEmpty(item.optionTagList.get(0).tagDesc) && item.optionTagList.get(0).tagDesc.length() == 4);
             } else {
                 holder.setGone(R.id.spend_save_tv, false);
 
             }
         } else if (coupon_layout.getVisibility() == View.VISIBLE) {
             if (((TextView) holder.getView(R.id.saving_card_tv)).getText().length() == 4) {
-                if (CollectionUtils.isNotEmpty(item.optionTagList) && !StringUtil.isEmpty(item.optionTagList.get(0).tagDesc) && item.optionTagList.get(0).tagDesc.length() == 4) {
-                    holder.setGone(R.id.spend_save_tv, true);
-                } else {
-                    holder.setGone(R.id.spend_save_tv, false);
-                }
+                holder.setGone(R.id.spend_save_tv, CollectionUtils.isNotEmpty(item.optionTagList) && !StringUtil.isEmpty(item.optionTagList.get(0).tagDesc) && item.optionTagList.get(0).tagDesc.length() == 4);
             } else {
                 holder.setGone(R.id.spend_save_tv, false);
 
             }
         } else {
-            if (item.optionTagList != null && !StringUtil.isEmpty(item.optionTagList.get(0).tagDesc) && item.optionTagList.get(0).tagDesc.length() < 10) {
-                holder.setGone(R.id.spend_save_tv, true);
-            } else {
-                holder.setGone(R.id.spend_save_tv, false);
-            }
+            holder.setGone(R.id.spend_save_tv, item.optionTagList != null && !StringUtil.isEmpty(item.optionTagList.get(0).tagDesc) && item.optionTagList.get(0).tagDesc.length() < 10);
 
         }
     }

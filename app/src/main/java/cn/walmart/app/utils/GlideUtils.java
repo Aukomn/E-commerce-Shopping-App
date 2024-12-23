@@ -15,9 +15,10 @@ public class GlideUtils {
     }
 
     public static RequestOptions circleCrop(int radius) {
-        return new RequestOptions()
-                .placeholder(R.mipmap.ic_defualt_picture)
-                .bitmapTransform(new RoundedCorners(SizeUtils.dp2px(radius)));
+        new RequestOptions()
+                .placeholder(R.mipmap.ic_defualt_picture);
+        return RequestOptions
+        .bitmapTransform(new RoundedCorners(SizeUtils.dp2px(radius)));
     }
 
 

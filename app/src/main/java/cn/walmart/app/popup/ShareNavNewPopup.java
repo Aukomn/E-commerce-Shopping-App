@@ -80,7 +80,7 @@ public class ShareNavNewPopup extends BasePopupWindow {
 
     private static final int THUMB_SIZE = 300;
 
-    private boolean navRequest = true;
+    private final boolean navRequest = true;
     GroupGoodsListBean groupGoodsList;
     List<GoodsSearchBean.ProductList> viewProducts;
     //预设海报
