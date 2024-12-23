@@ -329,6 +329,8 @@ public class CategoryFragment extends BaseFragment {
 
         primaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
+            //获取分类刷新筛选标签
+            setSelectTagNewStatue();
             //  刷新二级分类列表、三级分类列表 、 商品列表数据
             mViewModel.isNewProduct = 1;
             mViewModel.isHaveNext = 0;
@@ -356,6 +358,8 @@ public class CategoryFragment extends BaseFragment {
         binding.rvSecondaryCategory.setAdapter(secondaryCategoryAdapter);
         secondaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
+            //获取分类刷新筛选标签
+            setSelectTagNewStatue();
             mViewModel.isNewProduct = 1;
             mViewModel.isHaveNext = 0;
             mViewModel.sequenceId = "";
@@ -772,7 +776,8 @@ public class CategoryFragment extends BaseFragment {
             params.setSearchRequestType(4);
             binding.lilaThree.setVisibility(View.GONE);
 
-        } else if (!threeCategoryAdapter.getData().isEmpty()) {
+        } else {
+            threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
             threeIndex = threeCategoryAdapter.getData().size() - 1;
             updateThreeData();
 
@@ -782,14 +787,16 @@ public class CategoryFragment extends BaseFragment {
             params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
             params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
             params.setThirdFrontCateIds(String.valueOf(id));
-        } else {
-            threeIndex = -1;
-            params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
-            params.setSearchRequestType(4);
-            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
-            params.setThirdFrontCateIds("");
-            params.setSecondFrontCateIds("");
-            binding.lilaThree.setVisibility(View.GONE);
+//        } else {
+//            threeIndex = -1;
+//            threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
+//            params.setThirdFrontCateIdList(getThirdFrontCateIdList());
+//            params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
+//            params.setSearchRequestType(4);
+//            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+//            params.setThirdFrontCateIds("");
+//            params.setSecondFrontCateIds("");
+//            binding.lilaThree.setVisibility(View.GONE);
         }
         getProducts();
     }
@@ -858,7 +865,7 @@ public class CategoryFragment extends BaseFragment {
 
 
         binding.filterPriceName.setText("筛选");
-                binding.filterPriceName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+        binding.filterPriceName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
         binding.sortSaleNumNameCheckBox.setChecked(false);
         binding.filterPriceNameCheckBox.setChecked(false);
         int defaultDeliverCode;
