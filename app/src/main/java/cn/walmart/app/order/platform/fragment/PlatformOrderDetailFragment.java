@@ -2280,8 +2280,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }
         if(!TextUtils.isEmpty(result.getOrderReceiveDateStr())){
             binding.viewOrderInfo.tvQRSHTime.setText(""+result.getOrderReceiveDateStr());
+            binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
+
         }else {
             binding.viewOrderInfo.llQeshTime.setVisibility(View.GONE);
+            binding.viewDelivery.rootLayout.setVisibility(View.GONE);
+
         }
         OrderListBean.Orders ordersBean = ordersBeanList.get(0);
         orderId = result.getOrderCode();
@@ -2857,6 +2861,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         }else {
                             ll_lianxiPhone.setVisibility(View.GONE);
                         }
+                        if(ll_lianxiPhone.getVisibility()==View.GONE&&ll_user_info_PS.getVisibility()==View.GONE){
+                            ll_peisongXQ.setVisibility(View.GONE);
+                        }
                         if(result.data.longitude>0){
                             Marker marker1 = aMap.addMarker(new MarkerOptions()
                                     .anchor(0.5f, 0.5f)
@@ -2949,7 +2956,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     if (result != null && result.code.equals("0")) {
                         if(result.data.detailVOList.size()>0){
 //                            if(detailInfo.getOrderStatus()==1999){
-//                                tv_delivery_details.setVisibility(View.GONE);
+//                                ll_peisongXQ.setVisibility(View.GONE);
 //
 //                            }else {
                                 tv_delivery_details.setVisibility(View.VISIBLE);
