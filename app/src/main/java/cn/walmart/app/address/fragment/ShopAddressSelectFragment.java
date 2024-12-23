@@ -447,7 +447,8 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         }
         String address = ShareInfo.getInstance().getAddress(true);
         if (!TextUtils.isEmpty(address) && ShareInfo.getInstance().hasAddress()
-                && !ShareInfo.getInstance().isDefaultLocation()) {
+//                && !ShareInfo.getInstance().isDefaultLocation()
+        ) {
             ll_current_address.setVisibility(View.VISIBLE);
             tv_shipping_address.setText(address);
         } else {

@@ -59,7 +59,7 @@ public class walmartCookie implements CookieJar {
     public List<Cookie> loadForRequest(HttpUrl url) {
         List<Cookie> cookies = cookieStore.get(url);
         token = AccountHelper.getInstance().getToken();
-        Log.d("===token=","=="+token);
+//        Log.d("===token=","=="+token);
         if (token != null) {
             // 创建一个新的 Cookie 来存储 Token
             Cookie tokenCookie = new Cookie.Builder()
