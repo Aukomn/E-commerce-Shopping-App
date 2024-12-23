@@ -167,20 +167,26 @@
         android:id="@+id/titleBar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_0"/>
-    <RelativeLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/ly_search_bar_style_A"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/titleBar"
-        android:gravity="center_vertical"
-        android:background="@color/color_0787f3"
-        android:orientation="vertical">
 
+        android:gravity="center_vertical">
+        <View
+            android:id="@+id/searchLayoutBg"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_0"
+            android:background="@color/color_0787f3"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
         <RelativeLayout
             android:id="@+id/rl_addresstop"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_48"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            app:layout_constraintTop_toTopOf="parent">
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -298,15 +304,16 @@
         <LinearLayout
             android:id="@+id/ly_search_style_A"
             android:layout_width="match_parent"
-            android:layout_height="36dp"
+            android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/dp_12"
-            android:layout_alignParentEnd="true"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="@dimen/dp_48"
-            android:layout_marginBottom="@dimen/dp_8"
+            android:paddingVertical="@dimen/dp_4"
             android:background="@drawable/bg_ffffff_r20"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
                 android:id="@+id/tv_search_icon_style_A"
@@ -344,7 +351,8 @@
             android:layout_height="wrap_content"
             android:id="@+id/clPlatformHomeTop"
             android:visibility="gone"
-            android:layout_marginVertical="@dimen/dp_6">
+            android:layout_marginTop="@dimen/dp_6"
+            app:layout_constraintTop_toTopOf="parent">
             <ImageView
                 android:id="@+id/ivLocation"
                 android:layout_width="@dimen/dp_20"
@@ -399,7 +407,7 @@
                 app:layout_constraintTop_toTopOf="@id/vSearch"
                 app:layout_constraintEnd_toEndOf="@id/vSearch"/>
         </androidx.constraintlayout.widget.ConstraintLayout>
-    </RelativeLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <include
         android:id="@+id/ly_positioning_instructions"
