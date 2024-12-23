@@ -1,8 +1,6 @@
 package cn.walmart.app.order.myorder.fragment;
 
 import android.os.Bundle;
-import android.util.Base64;
-import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -10,8 +8,6 @@ import androidx.annotation.Nullable;
 import com.amap.api.maps2d.model.LatLng;
 import com.chinapay.mobilepayment.utils.Utils;
 
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Objects;
 
@@ -66,17 +62,12 @@ public class StoreOrderFragment extends FlutterFragment {
 
 
             } else if ("newPageWithObject".equals(call.method)) {
-                byte[] data = ((String) Objects.requireNonNull(call.argument("data"))).getBytes(StandardCharsets.UTF_8);
-                final String base64 = Base64.encodeToString(data, Base64.NO_WRAP);
-
-                Log.d("scan order", "base64:====>" + base64);
-
                 fullRoute = route +
                         "?uid=" + uid +
                         "&token=" + token +
                         "&latitude=" + lat.latitude +
                         "&longitude=" + lat.longitude +
-                        "&extraObjectParam=" + base64;
+                        "&extraObjectParam=" + call.argument("data");
             }
 
             if (fullRoute == null) {
