@@ -142,7 +142,12 @@ public class ApplySaleListsFragment extends BaseFragment {
                         }
                     }
                     selecttotal=totalresult;
-                    go_pay.setText("确定(" +totalresult.toString() + ")");
+                    if(Integer.parseInt(totalresult)>0){
+                        go_pay.setText("确定(" +totalresult + ")");
+                    }else {
+                        go_pay.setText("确定");
+
+                    }
                     if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
                         go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
                     }else {
@@ -171,8 +176,12 @@ public class ApplySaleListsFragment extends BaseFragment {
                         }
                     }
                     selecttotal=totalresult;
-                    go_pay.setText("确定(" + totalresult + ")");
+                    if(Integer.parseInt(totalresult)>0){
+                        go_pay.setText("确定(" +totalresult + ")");
+                    }else {
+                        go_pay.setText("确定");
 
+                    }
                     if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
                         go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
                     }else {

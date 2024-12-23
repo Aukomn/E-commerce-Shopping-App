@@ -455,14 +455,19 @@ public class UserCenterFragment extends BaseFragment {
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
+        double longitude;
+        double latitude;
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
-//            return;  //经确认没有数据都加载，前端不做拦截处理
+            longitude=0;
+            latitude=0;
+        }else {
+            longitude=latLng.longitude;
+            latitude=latLng.latitude;
         }
-        //java.lang.NullPointerException: Attempt to read from field 'double com.amap.api.maps2d.model.LatLng.longitude'
         //LatLng  为null时  直接取空指针
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getPageUserCenterAd("zh_CN", "26", cityCode, areaCode, latLng.longitude + "", latLng.latitude + "", positioner)
+                .getPageUserCenterAd("zh_CN", "26", cityCode, areaCode, longitude + "", latitude + "", positioner)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
