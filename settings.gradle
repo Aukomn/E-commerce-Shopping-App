@@ -3,3 +3,18 @@ include ':icbcPaySDK'
 include ':app'
 include ':sobotsdk-mall-x'
 rootProject.name = "walmart_hyper_app"
+
+//////////flutter module script start//////////////
+//setBinding(new Binding([gradle: this]))
+////执行flutter module导入
+//evaluate(new File(
+//        settingsDir,
+//        './../../hyper-app-scango/.android/include_flutter.groovy'
+//))
+//include ':hyper-app-scango'
+//project(':hyper-app-scango').projectDir = new File('../../hyper-app-scango')
+//
+////apply有bug
+////def filePath = "../../hyper-app-scango/.android/include_flutter.groovy"
+////apply from: filePath
+//////////flutter module script end//////////////

@@ -1,20 +1,23 @@
 package cn.walmart.app.popup;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
+import android.util.Log;
 import android.view.View;
 import android.view.animation.Animation;
 import android.widget.ImageView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.request.target.CustomTarget;
-import com.bumptech.glide.request.target.SimpleTarget;
-import com.bumptech.glide.request.transition.Transition;
+import com.bumptech.glide.Priority;
+import com.bumptech.glide.RequestManager;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.DecodeFormat;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.request.RequestListener;
+import com.bumptech.glide.request.RequestOptions;
+import com.bumptech.glide.request.target.Target;
 
 import cn.walmart.app.R;
 import razerdp.basepopup.BasePopupWindow;
@@ -84,7 +87,43 @@ public class HomeAdPopup extends BasePopupWindow {
     }
 
     public HomeAdPopup setImg(String url, View.OnClickListener listener) {
-        Glide.with(getContext()).load(url).into(ivImage);
+        Log.d("aa-----", "Glide 加载");
+
+         RequestManager glideRequestManager;
+        glideRequestManager = Glide.with(getContext());
+        glideRequestManager.pauseRequests();
+
+        long startTime=System.currentTimeMillis();
+
+        RequestOptions progressiveOptions = RequestOptions
+                .fitCenterTransform()
+                .format(DecodeFormat.PREFER_ARGB_8888)
+                .override(Target.SIZE_ORIGINAL, Target.SIZE_ORIGINAL) // 保持原始尺寸
+                .priority(Priority.HIGH);
+
+        Glide.with(getContext().getApplicationContext())
+                .load(url)
+//                .apply(progressiveOptions)
+                .listener(new RequestListener<Drawable>() {
+                    @Override
+                    public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
+                        // 处理重要图片加载失败情况，然后恢复请求
+                        glideRequestManager.resumeRequests();
+                        Log.d("aa-----", "Glide 加载异常");
+
+                        return false;
+                    }
+
+                    @Override
+                    public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
+                        Log.d("aa-----", "Glide 加载完成"+(System.currentTimeMillis()-startTime));
+                        // 处理重要图片加载失败情况，然后恢复请求
+                        glideRequestManager.resumeRequests();
+
+                        return false;
+                    }
+                })
+                .into(ivImage);
         ivImage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

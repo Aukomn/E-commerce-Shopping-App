@@ -19,7 +19,7 @@ import cn.walmart.app.category.CategoryProductEntity;
 public class SearchAdapter extends CategoryProductAdapter {
 
     public SearchAdapter(List<CategoryProductEntity> data) {
-        super(data);
+        super(data, 0);
         addItemType(-1, R.layout.search_item_guess_like);
         addItemType(-2, R.layout.item_load_completed);
     }
