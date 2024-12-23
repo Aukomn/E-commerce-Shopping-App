@@ -1992,6 +1992,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         ImageView imageView = holder2.getView(R.id.imageView);
                         Glide.with(mContext)
                                 .load(orders.get(position).getItems().get(position2).getProductPicPath())
+                                .placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder)
                                 .apply(GlideUtils.circleCrop(8))
                                 .into(imageView);
                     }
@@ -2190,6 +2191,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //            marker.setTitle("商家已接单");
 //            marker.showInfoWindow();
 //        }
+        Log.d("====getPaymentChannel==","=="+result.getPaymentChannel());
         if(!TextUtils.isEmpty(result.getPaymentChannel())&&result.getPaymentChannel().equals("201")){
             ly_invoice.setVisibility(View.GONE);
         }else {
@@ -3409,10 +3411,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 iv_picture.setImageResource(R.mipmap.shengqianka_image);
                 helper.setText(R.id.tv_count,"x"+item.getProductItemNum());
             }else {
-                helper.loadImage(R.id.iv_picture, getContext(), item.getProductPicPath(), 20)
-                        .setText(R.id.tv_title, item.getProductCname())
+                helper.setText(R.id.tv_title, item.getProductCname())
                         .setText(R.id.tv_count, "x" + item.getProductItemNum());
 
+                Glide.with(mContext).load(item.getProductPicPath())
+                        .placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder)
+                        .apply(GlideUtils.circleCrop(20)).into(iv_picture);
             }
 
             helper.setText(R.id.tv_price, span7);

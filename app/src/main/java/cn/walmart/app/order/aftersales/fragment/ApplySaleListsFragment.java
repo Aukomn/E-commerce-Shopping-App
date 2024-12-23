@@ -142,7 +142,12 @@ public class ApplySaleListsFragment extends BaseFragment {
                         }
                     }
                     selecttotal=totalresult;
-                    go_pay.setText("确定(" +totalresult.toString() + ")");
+                    if(Integer.parseInt(totalresult)>0){
+                        go_pay.setText("确定(" +totalresult + ")");
+                    }else {
+                        go_pay.setText("确定");
+
+                    }
                     if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
                         go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
                     }else {
@@ -157,6 +162,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                 if (view.getId() == R.id.iv_reduce) {
                     if(itemsDTOList.get(position).getApplynum().equals("1")){
                         showToast("售后数量至少为1");
+
                     }
                     if (BigDecimalUtils.compareBig(itemsDTOList.get(position).getApplynum(), "1")) {
                         itemsDTOList.get(position).setApplynum(BigDecimalUtils.sub(itemsDTOList.get(position).getApplynum(), "1").toString());
@@ -170,8 +176,12 @@ public class ApplySaleListsFragment extends BaseFragment {
                         }
                     }
                     selecttotal=totalresult;
-                    go_pay.setText("确定(" + totalresult + ")");
+                    if(Integer.parseInt(totalresult)>0){
+                        go_pay.setText("确定(" +totalresult + ")");
+                    }else {
+                        go_pay.setText("确定");
 
+                    }
                     if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
                         go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
                     }else {

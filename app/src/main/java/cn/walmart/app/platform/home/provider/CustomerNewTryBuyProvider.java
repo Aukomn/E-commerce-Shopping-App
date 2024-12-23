@@ -60,6 +60,7 @@ import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
+import cn.walmart.app.platform.home.bean.StoreModuleDataBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
@@ -129,7 +130,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         showLinePrice = templateVariableBean.isShowLinePrice();
         //设置商品列表
         int rowNum = templateVariableBean.getRowNum();//行数
-        mRecyclerView = helper.getView(R.id.rvList);
+        /*mRecyclerView = helper.getView(R.id.rvList);
         if (rowNum == 1){
             mRecyclerView.setLayoutManager(new NoScrollLayoutManager(mContext,RecyclerView.HORIZONTAL,false));
             if (mRecyclerView.getItemDecorationCount() == 0){
@@ -140,7 +141,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             if (mRecyclerView.getItemDecorationCount() > 0){
                 mRecyclerView.removeItemDecorationAt(0);
             }
-        }
+        }*/
         mPageNum = 1;
         if (templateVariableBean.getTextStyle() == 1) {
             textIsBold = false;
@@ -151,12 +152,48 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         picRadius = templateVariableBean.getImgBorderRadius();
         addButtonColor = templateVariableBean.getBuyButtonColor();
         textSize = templateVariableBean.getTextSize();
-        if (CmsHomeAdapter.isHttp) {//避免removeItem的时候，接口重复请求
-            getGoods(helper, item, rowNum, position);
+        /*if (CmsHomeAdapter.isHttp) {//避免removeItem的时候，接口重复请求
+            getGoods(helper, item, rowNum);
         }
         if (mPageNum == 1) {
             setProviderTitle(helper, item.getModuleListBean().getTemplateVariable());
+        }*/
+        bindGoodsList(helper,item);
+    }
+    private List<Long> moduleIds = new ArrayList<>();
+    private void bindGoodsList(BaseViewHolderExt helper, PlatformPageMultiItem item){
+        //Log.e(TAG, moduleIds.toString()+"--bindGoodsList: --"+item.getModuleListBean().getId());
+        //if (!moduleIds.contains(item.getModuleListBean().getId())){
+            Log.e(TAG, "--bindGoodsList: --"+item.getModuleListBean().getId());
+            moduleIds.add(item.getModuleListBean().getId());
+            TemplateVariableBean templateVariableBean = item.getModuleListBean().getTemplateVariable();
+            setProviderTitle(helper,templateVariableBean);
+            getGoods(helper,item,templateVariableBean.getRowNum());
+        //}
+    }
+    public void setMultiItem(BaseViewHolderExt helper, int row,List<GoodModuleDataBean.ListObj> listObj) {
+        RecyclerView mRecyclerView = helper.getView(R.id.rvList);
+        mRecyclerView.setLayoutManager(new NoScrollLayoutManager(mContext));
+        List<List<GoodModuleDataBean.ListObj>> goodListList = new ArrayList<>();
+        if (row > 1){
+            int clown = ((listObj.size() - 1) / row) + 1;
+            int start = -1;
+            for (int r = 1; r <= row; r++) {
+                ArrayList<GoodModuleDataBean.ListObj> childList = new ArrayList();
+                for (int index = 0; index < listObj.size(); index++) {
+                    if (index > start && index < r * clown) {
+                        start = index;
+                        childList.add(listObj.get(index));
+                    }
+                }
+                goodListList.add(childList);
+            }
+        }else {
+            goodListList.add(listObj);
         }
+        CustomerNewListAdapter mAdapter = new CustomerNewListAdapter(goodListList);
+        mRecyclerView.setAdapter(mAdapter);
+        /*getGoodsPrice(mRecyclerView,mAdapter,listObj);*/
     }
 
     /**
@@ -212,7 +249,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             clTitle.setVisibility(View.GONE);
         }
     }
-    private void setMultiItem(BaseViewHolderExt helper, int row,List<GoodModuleDataBean.ListObj> list){
+    /*private void setMultiItem(BaseViewHolderExt helper, int row,List<GoodModuleDataBean.ListObj> list){
         List<List<GoodModuleDataBean.ListObj>> goodListList = new ArrayList<>();
         if (row == 1) {
             mAdapterOne = new CustomerNewTryBuyViewAdapter(list);
@@ -232,19 +269,19 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 goodListList.add(childList);
             }
             if (mAdapter == null){
-                mAdapter = new CustomerNewListAdapter();
+                mAdapter = new CustomerNewListAdapter(null);
             }
             mRecyclerView.setAdapter(mAdapter);
             mAdapter.setNewData(goodListList);
         }
-    }
+    }*/
 
 
     /**
      * 获取商品列表
      */
     @SuppressLint("CheckResult")
-    private void getGoods(BaseViewHolderExt helper, PlatformPageMultiItem multiItem, int row, int position) {
+    private void getGoods(BaseViewHolderExt helper, PlatformPageMultiItem multiItem, int row) {
         String positioner = ShareInfo.getInstance().getPositioner();
         if (TextUtils.isEmpty(positioner)) {
             return;
@@ -266,7 +303,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                         }
                     } else {
                         //获取价格再一起显示
-                        getGoodsPrice(helper,result.getListObj(), row);
+                        getGoodsPrice(helper,result.getListObj(), multiItem.getModuleListBean().getTemplateVariable().getRowNum(),multiItem.getModuleListBean().getId());
                     }
                 }, throwable -> {
                     if (mPageNum == 1) {
@@ -286,7 +323,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
      * @param list
      */
     @SuppressLint("CheckResult")
-    private void getGoodsPrice(BaseViewHolderExt helper,List<GoodModuleDataBean.ListObj> list, int row) {
+    private void getGoodsPrice(BaseViewHolderExt helper,List<GoodModuleDataBean.ListObj> list, int row,long moduleId) {
         StringBuffer sb = new StringBuffer();
         for (int i = 0; i < list.size(); i++) {
             if (i == list.size() - 1) {
@@ -343,6 +380,9 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                         Timber.e(throwable, throwable.getMessage());
                     });
         }
+        if (moduleIds.contains(moduleId)){
+            moduleIds.remove(moduleId);
+        }
     }
 
     /**
@@ -350,8 +390,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
      */
     public class CustomerNewListAdapter extends BaseQuickAdapter<List<GoodModuleDataBean.ListObj>, BaseViewHolder> {
 
-        public CustomerNewListAdapter() {
-            super(R.layout.item_main_nav_list);
+        public CustomerNewListAdapter(List<List<GoodModuleDataBean.ListObj>> data) {
+            super(R.layout.item_main_nav_list,data);
         }
 
         @Override
