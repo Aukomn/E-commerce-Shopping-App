@@ -450,12 +450,12 @@ public class FilterView extends LinearLayout {
             clear();
         });
         findViewById(R.id.sort_price_low_to_high_layout).setOnClickListener(v -> {
-            callback.callback(false, textPriceLowToHigh, FieldType.PRICE, SortType.ASC);
+            callback.callback(false, textPriceLowToHigh, FieldType.PRICE, SortType.DEC);
             currentTab = "clear";
             clear();
         });
         findViewById(R.id.sort_price_high_to_low_layout).setOnClickListener(v -> {
-            callback.callback(false, textPriceHighToLow, FieldType.PRICE, SortType.DEC);
+            callback.callback(false, textPriceHighToLow, FieldType.PRICE, SortType.ASC);
             currentTab = "clear";
             clear();
         });
