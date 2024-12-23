@@ -2886,7 +2886,10 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         }
                         if(!TextUtils.isEmpty(result.data.remark)){
                             tv_stateOrder.setText(""+result.data.remark);
+                            tv_stateOrder.setVisibility(View.VISIBLE);
                         }else {
+                            tv_stateOrder.setText("");
+                            tv_stateOrder.setVisibility(View.GONE);
 
                         }
                         if(result.data.receiveFinishImgList.size()>0){
@@ -3016,6 +3019,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                         if(!TextUtils.isEmpty(result.data.remark)){
                             tv_stateOrder.setText(""+result.data.remark);
+                            tv_stateOrder.setVisibility(View.VISIBLE);
+                        }else {
+                            tv_stateOrder.setVisibility(View.GONE);
                         }
                     } else {
                         ToastUtil.alert(getContext(), result.message);
