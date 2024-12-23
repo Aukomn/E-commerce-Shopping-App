@@ -769,7 +769,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     }
                 }, throwable -> {
                     hideLoading();
-                    Log.e("=====resultgetMessage==","=="+throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
@@ -2452,8 +2451,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 binding.viewDelivery.tvDeliveryTime.setText("" + result.getExpectArrivalTimeStr());
                 if(result.getOrderStatus()==1999){
                     binding.viewDelivery.tvDeliveryTime.setText("商品已送达："+result.getOrderReceiveDateStr());
-
-                    tv_stateOrder.setText("已为您放在指定位置");
+                    tv_stateOrder.setText("");
 
                 }else {
                     if(result.getOrderStatus()==1050){
@@ -2700,7 +2698,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     binding.tvTips.setText(result.headerVO.statusDescribe+"");
                 }else {
                     tw_activeNew_timer.setVisibility(View.VISIBLE);
-                    binding.tvTips.setText("后订单关闭,请及时付款");
+                    binding.tvTips.setText("后订单关闭,请及时支付");
                 }
                 tw_activeNew_timer.start(longEndTime - System.currentTimeMillis());
                 tw_activeNew_timer.setOnCountdownEndListener(cv -> new Handler().postDelayed(() -> {
@@ -3132,7 +3130,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     hideLoading();
+//                    Log.d("===取消原因==","=="+new Gson().toJson(result.getData()));
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
+//                        Log.d("===取消原因==","=="+new Gson().toJson(result.getData().getCancelReasonList()));
                         showCancelDialog(orderNo, result.getData().getCancelReasonList(),detailInfo.getOrderSource());
                     }else {
                         showToast(""+result.getMessage());
@@ -3180,7 +3180,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     }
                 }, throwable -> {
                     hideLoading();
-                    Log.e("=====resultgetMessage==","=="+throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
                 });
     }

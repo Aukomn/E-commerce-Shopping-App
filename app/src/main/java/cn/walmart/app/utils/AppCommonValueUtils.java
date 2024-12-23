@@ -57,7 +57,7 @@ public class AppCommonValueUtils {
                 imageView.setImageResource(R.mipmap.send_fast);
                 break;
             case 2:
-                imageView.setImageResource(R.mipmap.mine_half_day_delivery);
+                imageView.setImageResource(R.mipmap.send_half_day);
                 break;
             case 3:
                 imageView.setImageResource(R.mipmap.send_whole_city);
@@ -80,16 +80,19 @@ public class AppCommonValueUtils {
         imageView.setVisibility(View.VISIBLE);
         switch (type) {//1-极速达 2-准时达 3-全城配
             case "极速达":
-                imageView.setImageResource(R.drawable.ic_order_fast_access);
+                imageView.setImageResource(R.mipmap.send_fast);
                 break;
             case "准时达":
-                imageView.setImageResource(R.mipmap.mine_half_day_delivery);
+                imageView.setImageResource(R.mipmap.send_half_day);
                 break;
             case "全城配":
-                imageView.setImageResource(R.drawable.ic_citywide_delivery);
+                imageView.setImageResource(R.mipmap.send_whole_city);
                 break;
-            default:
-                imageView.setImageResource(R.drawable.ic_order_fast_access);
+            case "全球配":
+                imageView.setImageResource(R.mipmap.send_gloabl);
+                break;
+            case "沃选购":
+                imageView.setImageResource(R.mipmap.send_wo);
                 break;
         }
     }

@@ -7,6 +7,16 @@ public class HeatMapCoordinate {
     private LinkBean link;
     private double y1;
     private double y2;
+    private boolean open;
+
+    public boolean isOpen() {
+        return open;
+    }
+
+    public void setOpen(boolean open) {
+        this.open = open;
+    }
+
     public void setX1(double x1) {
         this.x1 = x1;
     }

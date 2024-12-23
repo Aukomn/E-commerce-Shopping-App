@@ -2,17 +2,18 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:layout_marginRight="@dimen/dp_12"
-    android:layout_marginBottom="8dp"
+    android:paddingRight="@dimen/dp_12"
+    android:paddingBottom="8dp"
     >
 
     <TextView
         android:id="@+id/tv_shuxing"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="30dp"
         android:paddingLeft="@dimen/dp_12"
         android:paddingRight="12dp"
         android:paddingTop="3dp"
+        android:gravity="center"
         android:paddingBottom="@dimen/dp_3"
         android:background="@drawable/shop_shuxing_item"
         android:textSize="13dp"

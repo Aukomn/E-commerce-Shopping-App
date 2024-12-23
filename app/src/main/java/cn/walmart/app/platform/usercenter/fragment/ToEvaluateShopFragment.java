@@ -68,6 +68,8 @@ import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.launcher.ProtocolDetailActivity;
 import cn.walmart.app.launcher.bean.EntryTerm;
+import cn.walmart.app.location.LocationAddressInfo;
+import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
 import cn.walmart.app.order.comment.bean.AddCommentGoodsBean;
 import cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView;
@@ -82,6 +84,7 @@ import cn.walmart.app.platform.usercenter.bean.LocalMedia;
 import cn.walmart.app.platform.usercenter.bean.SATISFACTIONDataBean;
 import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianDataBean;
 import cn.walmart.app.platform.usercenter.layoutmanage.FlowLayoutManager;
+import cn.walmart.app.platform.usercenter.layoutmanage.FlowLayoutNewManager;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
@@ -304,7 +307,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
         recyclerEvaluate.setHasFixedSize(true);
         setRecyCommotView();
-        reccy_QSMYDView.setLayoutManager(new FlowLayoutManager());
+        reccy_QSMYDView.setLayoutManager(new FlowLayoutNewManager());
         reccy_QSMYDView.setHasFixedSize(true);
         reccy_QSMYDView.setNestedScrollingEnabled(false);
         baseRVAdapterQS=new BaseRVAdapter(getActivity(),satisfactionDataBeanListQS) {
@@ -347,7 +350,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
         };
         reccy_QSMYDView.setAdapter(baseRVAdapterQS);
-        reccy_SJMYDView.setLayoutManager(new FlowLayoutManager());
+        reccy_SJMYDView.setLayoutManager(new FlowLayoutNewManager());
         reccy_SJMYDView.setHasFixedSize(true);
         reccy_SJMYDView.setNestedScrollingEnabled(false);
         baseRVAdapterSJ=new BaseRVAdapter(getActivity(),satisfactionDataBeanListSJ) {
@@ -390,7 +393,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
         };
         reccy_SJMYDView.setAdapter(baseRVAdapterSJ);
-        setLayoutVieweHeight();
+//        setLayoutVieweHeight();
         getGoodList();
         getShopFWBiaoQian(1);
         getShopFWBiaoQian(2);
@@ -529,9 +532,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         return false;
                     }
                 });
-//                recy_PJBQView.setLayoutManager(new FlowLayoutManager());
-                recy_PJBQView.setLayoutManager(new GridLayoutManager(getActivity(),4,LinearLayoutManager.VERTICAL,false));
-                recy_PJBQView.setHasFixedSize(true);
+//                recy_PJBQView.setLayoutManager(new GridLayoutManager(getActivity(),4,LinearLayoutManager.VERTICAL,false));
+//                recy_PJBQView.setHasFixedSize(true);
                 getShopBiaoQian(position,orderlist.get(position).getTypePJ(),recy_PJBQView);
                 RecyclerView recy_imageView=holder.getView(R.id.recy_imageView);
                 recy_imageView.setLayoutManager(new GridLayoutManager(getActivity(),4,LinearLayoutManager.VERTICAL,false));
@@ -774,6 +776,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     SharedPreferencesUtils.saveString(getActivity(),mParam1+"SJ",evaluateSJ);
                     pop();
                 })
+
                 .withRightClick(v -> {
 
                 })
@@ -1018,12 +1021,13 @@ public class ToEvaluateShopFragment extends BaseFragment {
             }else {
                 userMPCommentListDTO.isHideUserName=1;
             }
-            userMPCommentListDTO.areaCode= ShareInfo.getInstance().getAreaCode();
-            userMPCommentListDTO.areaName=ShareInfo.getInstance().getAreaName();
-            userMPCommentListDTO.cityCode=ShareInfo.getInstance().getCityCode();
-            userMPCommentListDTO.cityName=ShareInfo.getInstance().getCityName();
-            userMPCommentListDTO.provinceCode=ShareInfo.getInstance().getProvinceCode();
-            userMPCommentListDTO.provinceName=ShareInfo.getInstance().getProvinceName();
+
+            userMPCommentListDTO.areaCode= LocationManager.getInstance().getAreaCode();
+            userMPCommentListDTO.areaName=LocationManager.getInstance().getAreaName();
+            userMPCommentListDTO.cityCode=ShareInfo.getInstance().getCityCode()+"";
+            userMPCommentListDTO.cityName=LocationManager.getInstance().getCity();
+            userMPCommentListDTO.provinceCode=ShareInfo.getInstance().getProvinceCode()+"";
+            userMPCommentListDTO.provinceName=LocationManager.getInstance().getProvinceName()+"";
             userMPCommentListDTO.mainMpId=orderlist.get(i).getStoreMpId();
             userMPCommentListDTO.soItemId=orderlist.get(i).getSoItemId();
             userMPCommentListDTO.type=orderlist.get(i).getTypePJ();
@@ -1106,6 +1110,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
         option.put("mpId", orderlist.get(position).getStoreMpId());
 //        option.put("mpId", "2411130000009065");
         option.put("tagFlag", tagFlag);
+        recyclerView.setLayoutManager(new FlowLayoutNewManager());
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getShopevaluateTags(option)
@@ -1149,7 +1154,9 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         BaseRVAdapter BaseRVAdapterSP=new BaseRVAdapter(getActivity(),orderlist.get(position).getEvaluateTagNamesDTOList()) {
                             @Override
                             public int getLayoutId(int viewType) {
-                                return R.layout.recy_shoppingjia_shop_item_layout;
+//                                return R.layout.recy_shoppingjia_shop_item_layout;
+                                return R.layout.recy_shoppingjia_item_layout;
+
 
                             }
                             @Override

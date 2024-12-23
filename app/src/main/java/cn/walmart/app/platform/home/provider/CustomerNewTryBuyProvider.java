@@ -48,7 +48,9 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.bean.GoodsListItemBean;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.myorder.NoScrollLayoutManager;
@@ -59,7 +61,9 @@ import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
+import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
+import cn.walmart.app.utils.AppCommonValueUtils;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.OtfUtil;
 import cn.walmart.app.utils.ScreenUtil;
@@ -521,7 +525,9 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             }
             //标签
             if (item.isShowHermesLabel()) {
-                String moneyCardDesc = "";//省钱卡标签 leve 1
+                setDeliveryAndCouponLayout(holder,item);
+
+                /*String moneyCardDesc = "";//省钱卡标签 leve 1
                 String commonCouponDesc1 = "";//优惠券标签 leve 2
                 String commonCouponDesc2 = "";//优惠券标签 leve 2
                 String saleCouponDesc1 = "";//促销标签 leve 3
@@ -603,7 +609,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                         tvTag2.setText(commonCouponDesc2);
                         holder.setGone(R.id.llCouponSale, true);
                     }
-                }
+                }*/
             }
             //新人尝鲜价没有，极速达业态标签
             /*ImageView tv_send_type_new = holder.getView(R.id.tv_send_type_new);
@@ -660,6 +666,103 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 iv.setVisibility(View.GONE);
             }
         }
+    }
+
+    private float setCouponView(GoodsListItemBean.GoodsCouponItemBean bean, LinearLayout llCoupon, TextView tvCouponHead, TextView tvCouponName) {
+        float w = tvCouponName.getPaint().measureText(bean.getDesc());
+        if (bean.getType() == 1) {
+            w += ScreenUtils.dp2px(51);
+            tvCouponHead.setText("");
+            llCoupon.setBackgroundResource(R.drawable.bg_goods_coupon_info);
+            tvCouponHead.setBackgroundResource(R.drawable.ic_saving_card);
+            tvCouponName.setPadding(0, 0, ScreenUtils.dp2px(4), 0);
+            tvCouponName.setTextColor(Color.parseColor("#0a3c66"));
+            tvCouponHead.setVisibility(View.VISIBLE);
+        } else if (bean.getType() == 2) {
+            w += ScreenUtils.dp2px(23);
+            llCoupon.setBackgroundResource(R.drawable.bg_goods_discout_info);
+            tvCouponHead.setBackgroundResource(R.drawable.bg_coupon_pre_tag);
+            tvCouponName.setPadding(ScreenUtils.dp2px(2), 0, ScreenUtils.dp2px(4), 0);
+            tvCouponName.setTextColor(Color.parseColor("#ed220b"));
+            tvCouponHead.setText("券");
+            tvCouponHead.setVisibility(View.VISIBLE);
+        } else {
+            w += ScreenUtils.dp2px(8);
+            llCoupon.setBackgroundResource(R.drawable.bg_goods_discout_info);
+            tvCouponName.setPadding(ScreenUtils.dp2px(2), 0, ScreenUtils.dp2px(4), 0);
+            tvCouponName.setTextColor(Color.parseColor("#ed220b"));
+            tvCouponHead.setVisibility(View.GONE);
+        }
+        tvCouponName.setText(bean.getDesc());
+        llCoupon.setVisibility(View.VISIBLE);
+        return w;
+    }
+
+
+    private void setDeliveryAndCouponLayout(BaseViewHolder holder, GoodModuleDataBean.ListObj item) {
+        int itemWidth = ScreenUtils.dp2px(104);
+        ArrayList<GoodsListItemBean.GoodsCouponItemBean> couponList = fixCouponData(item);
+        float w1 = 0;
+        if (couponList.size() > 0) {
+            GoodsListItemBean.GoodsCouponItemBean coupon = couponList.get(0);
+            w1 = setCouponView(coupon, holder.getView(R.id.llCoupon1), holder.getView(R.id.tvCouponHead1), holder.getView(R.id.tvCouponName1));
+        }
+        float w2 = 0;
+        if (couponList.size() > 1) {
+            GoodsListItemBean.GoodsCouponItemBean coupon = couponList.get(1);
+            w2 = setCouponView(coupon, holder.getView(R.id.llCoupon2), holder.getView(R.id.tvCouponHead2), holder.getView(R.id.tvCouponName2));
+        }
+        if ( w1 + w2 > itemWidth) {
+            holder.getView(R.id.llCoupon2).setVisibility(View.GONE);
+        }
+        if ( w1 > itemWidth) {
+            holder.getView(R.id.llCoupon1).setVisibility(View.GONE);
+        }
+
+    }
+
+    private ArrayList<GoodsListItemBean.GoodsCouponItemBean> fixCouponData(GoodModuleDataBean.ListObj data) {
+        ArrayList<GoodsListItemBean.GoodsCouponItemBean> couponList = new ArrayList<>();
+        int count = 2;//最多显示2张券
+        if (data.couponTagList != null) {
+            if (data.optionTagList != null && data.optionTagList.size() > 0) {
+                count--;
+            }
+            for (CategoryProductsPriceEntity.CouponTag coupon : data.couponTagList) {
+                if (count > 0) {
+                    GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
+                    if (coupon.isInterestCard == 1) {
+                        option.setType(1);
+                    } else {
+                        option.setType(2);
+                    }
+                    option.setId(coupon.id);
+                    option.setDesc(coupon.tagDesc);
+                    option.setName(coupon.tagName);
+                    couponList.add(option);
+                    count--;
+                } else {
+                    break;
+                }
+            }
+        }
+        if (data.optionTagList != null) {
+            count = 2 - couponList.size();
+            for (CategoryProductsPriceEntity.OptionTag optionTag : data.optionTagList) {
+                if (count > 0) {
+                    GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
+                    option.setType(3);
+                    option.setId(optionTag.id);
+                    option.setDesc(optionTag.tagDesc);
+                    option.setName(optionTag.tagName);
+                    couponList.add(option);
+                    count++;
+                } else {
+                    break;
+                }
+            }
+        }
+        return couponList;
     }
 
     private GoodModuleDataBean.ListObj choiceSaleAction(List<GoodModuleDataBean.ListObj> targetList, GoodModuleDataBean.ListObj obj, List<PriceNewBean.Data> list, int targetNum) {

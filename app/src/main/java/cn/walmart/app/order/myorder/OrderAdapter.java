@@ -10,6 +10,7 @@ import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
@@ -85,6 +86,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                 tw_active_timer.setOnCountdownEndListener(new TimerWidget.OnCountdownEndListener() {
                     @Override
                     public void onEnd(TimerWidget cv) {
+
                         tw_active_timer.setVisibility(View.GONE);
                         Log.d("====EndTimeStr=","=22="+longEndTime);
 //                        onActionListener.onCancel(item,holder.getLayoutPosition());
@@ -115,13 +117,27 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         TextView tv_yujiTime=holder.getView(R.id.tv_yujiTime);
 
         TextView tv_ShopNameText=holder.getView(R.id.tv_ShopNameText);
-
+        LinearLayout ll_itemisOneNum=holder.getView(R.id.ll_itemisOneNum);
+        ImageView iv_newpeopleicon=holder.getView(R.id.iv_newpeopleicon);
         if(item.allItems.size()==1){
             tv_ShopNameText.setText(""+item.allItems.get(0).productCname);
-            tv_ShopNameText.setVisibility(View.VISIBLE);
-        }else {
-            tv_ShopNameText.setVisibility(View.GONE);
+            if(item.allItems.get(0).newPriceFlag==1){
+                iv_newpeopleicon.setVisibility(View.VISIBLE);
+            }else {
+                iv_newpeopleicon.setVisibility(View.GONE);
 
+            }
+            ll_itemisOneNum.setVisibility(View.VISIBLE);
+        }else {
+            ll_itemisOneNum.setVisibility(View.GONE);
+
+        }
+        LinearLayout ll_recyImage=holder.getView(R.id.ll_recyImage);
+        if(item.allItems.size()>=3){
+            int width = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 216, mContext.getResources().getDisplayMetrics());
+            ll_recyImage.setLayoutParams(new LinearLayout.LayoutParams(width, LinearLayout.LayoutParams.WRAP_CONTENT));
+        }else {
+            ll_recyImage.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         }
         recyclerView.setAdapter(new BaseRVAdapter(mContext,item.allItems) {
             @Override
@@ -232,12 +248,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         holder.getView(R.id.btn_more).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(item.isSelectMore()){
-                    item.setSelectMore(false);
-                }else {
-                    item.setSelectMore(true);
-                }
-                notifyItemChanged(holder.getLayoutPosition());
+                onActionListener.onMoreIsShowDialog(holder.getLayoutPosition());
             }
         });
 
@@ -500,8 +511,6 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         void onImageClick(int itempos);
         void onLookInvoiceClick(OrderListEntity item);
         void onOpenInvoiceClick(OrderListEntity item);
-
-
-        void onMore();
+        void onMoreIsShowDialog( int position);
     }
 }

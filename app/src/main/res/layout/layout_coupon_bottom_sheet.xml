@@ -132,7 +132,6 @@
         android:textColor="#111314"
         android:textSize="14sp"
         android:textStyle="bold"
-        android:visibility="gone"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/cl_goods_coupon_promotions"
         app:layout_goneMarginTop="16dp" />

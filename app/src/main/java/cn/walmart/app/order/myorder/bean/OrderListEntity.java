@@ -50,6 +50,7 @@ public class OrderListEntity implements Serializable {
         isSelectMore = selectMore;
     }
 
+
     public int getItemsTotalCount() {
         if (itemsTotalCount == null) {
             return 0;
@@ -125,5 +126,7 @@ public class OrderListEntity implements Serializable {
         public Double productPriceSale;
         public String unit;
         public Double productItemNum;
+        public int newPriceFlag;
+
     }
 }

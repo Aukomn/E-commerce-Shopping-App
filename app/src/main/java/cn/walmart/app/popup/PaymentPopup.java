@@ -245,10 +245,10 @@ public class PaymentPopup extends BasePopupWindow {
         RecyclerView mChannelListRV = findViewById(R.id.rv_channel_list);
         mChannelListRV.setLayoutManager(new LinearLayoutManager(getContext(),LinearLayoutManager.VERTICAL,false));
         mRechargeChannelItemAdapter = new RechargeChannelItemAdapter(null);
-        mChannelListRV.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
+        /*mChannelListRV.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
                 .colorResId(R.color.color_e8e8e8)
                 .sizeResId(R.dimen.dp_1_half)
-                .build());
+                .build());*/
         mChannelListRV.setAdapter(mRechargeChannelItemAdapter);
 
         mImmediatelyPaymentBtn = findViewById(R.id.btn_immediately_payment);

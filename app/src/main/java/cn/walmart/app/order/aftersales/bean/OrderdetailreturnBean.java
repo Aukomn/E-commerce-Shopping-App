@@ -49,6 +49,7 @@ public class OrderdetailreturnBean {
         private Long id;
 
         private String returnCode;
+        private int orderSource;
 
         private String orderCode;
 
@@ -160,6 +161,14 @@ public class OrderdetailreturnBean {
 
         public void setExtField1(String extField1) {
             this.extField1 = extField1;
+        }
+
+        public int getOrderSource() {
+            return orderSource;
+        }
+
+        public void setOrderSource(int orderSource) {
+            this.orderSource = orderSource;
         }
 
         public String getIsCancel() {
@@ -736,9 +745,18 @@ public class OrderdetailreturnBean {
             private String applyUnionReturnAmount;
             private Double availableReturnProductItemNum;
             private Double availableReturnProductAmount;
+            private int orderSource;
 
             private String proportion;
             private String productProportion;
+
+            public int getOrderSource() {
+                return orderSource;
+            }
+
+            public void setOrderSource(int orderSource) {
+                this.orderSource = orderSource;
+            }
 
             public String getProductProportion() {
                 return productProportion;

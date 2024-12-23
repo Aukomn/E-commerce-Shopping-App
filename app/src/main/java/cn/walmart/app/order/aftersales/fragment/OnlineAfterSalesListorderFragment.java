@@ -10,7 +10,9 @@ import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -110,6 +112,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
             public void onBind(BaseViewHolder baseViewHolder, int position) {
                 try {
                     AfterOrderBean.DataDTO  dataDTO=dataDTOList.get(position);
+
                     TextView tv_applyTime = baseViewHolder.getView(R.id.tv_applyTime);
                     ConstraintLayout ctl_address = baseViewHolder.getView(R.id.ctl_address);
                     ctl_address.setVisibility(View.GONE);
@@ -175,14 +178,24 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                         }
                         }
                     });
+                    LinearLayout ll_recyImage=baseViewHolder.getView(R.id.ll_recyImage);
                     if (!dataDTO.getReturnProduct().isEmpty() && dataDTO.getReturnProduct().size() > 0) {
                         pic_ry.setLayoutManager(new LinearLayoutManager(baseViewHolder.itemView.getContext(), LinearLayoutManager.HORIZONTAL, false));
                         StoreAfterListSonAdapter storeAfterListSonAdapter = new StoreAfterListSonAdapter();
                         pic_ry.setAdapter(storeAfterListSonAdapter);
+                        if(dataDTO.getReturnProduct().size()>=3){
+                            int width = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 216, mContext.getResources().getDisplayMetrics());
+                            ll_recyImage.setLayoutParams(new LinearLayout.LayoutParams(width, LinearLayout.LayoutParams.WRAP_CONTENT));
+                        }else {
+                            ll_recyImage.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
+                        }
+                        dataDTO.getReturnProduct().get(0).setOrderSource(dataDTO.getOrderSource());
                         storeAfterListSonAdapter.setNewData(dataDTO.getReturnProduct());
                         pic_ry.setVisibility(View.VISIBLE);
 
                         if (dataDTO.getReturnProduct().size() > 1) {
+
                             tv_goods_name.setVisibility(View.GONE);
                         } else {
                             tv_goods_name.setVisibility(View.VISIBLE);
@@ -262,7 +275,6 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                             String endtime=dataDTO.getArriveStoreEndTime().split(" ")[1];
                             String startimeD=startime.split(":")[0]+":"+startime.split(":")[1];
                             String endtimeD=endtime.split(":")[0]+":"+endtime.split(":")[1];
-
                             if(localDate.toString().equals(dataDTO.getArriveStoreStartTime().split(" ")[0])){
                                 tv_pick_time.setText("今天"+startimeD+"-"+endtimeD+" 上门取件");
                             }else if(tomorrow.toString().equals(dataDTO.getArriveStoreStartTime().split(" ")[0])){
@@ -415,11 +427,10 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                             String results = responseBody.string();
                             Log.d("====时间--->", "results=" + results);
                             SelectTimeBean selectTimeBean = new Gson().fromJson(results, SelectTimeBean.class);
-                            for (int index = 0; index < selectTimeBean.getData().getArriveStoreTimeList().size(); index++) {
-                                selectTimeBean.getData().getArriveStoreTimeList().get(index).setCanChoice(false);
-                            }
+//                            for (int index = 0; index < selectTimeBean.getData().getArriveStoreTimeList().size(); index++) {
+//                                selectTimeBean.getData().getArriveStoreTimeList().get(index).setCanChoice(false);
+//                            }
                             Log.d("====时间--->", "results=" + selectTimeBean.getData().getArriveStoreTimeList().size());
-
                             selectTimeDialog.setList(selectTimeBean.getData().getArriveStoreTimeList(), selectTimeBean.getData().getDate());
 
                         } catch (Exception e) {
@@ -500,7 +511,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
     protected int getLayoutId() {
         return R.layout.fragment_online_aftersaleslistorder;
     }
-    String storeId,returnFlag;
+    private String storeId,returnFlag;
 
     public void myreverseordercenterquerylist() {
         showLoading();
