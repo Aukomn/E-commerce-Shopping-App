@@ -893,9 +893,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                             String results = responseBody.string();
                             Log.v("--->orderdetailcancel", "results=" + results);
                             SelectTimeBean selectTimeBean = new Gson().fromJson(results, SelectTimeBean.class);
-//                            for (int index = 0; index < selectTimeBean.getData().getArriveStoreTimeList().size(); index++) {
-//                                selectTimeBean.getData().getArriveStoreTimeList().get(index).setCanChoice(false);
-//                            }
+                            for (int index = 0; index < selectTimeBean.getData().getArriveStoreTimeList().size(); index++) {
+                                selectTimeBean.getData().getArriveStoreTimeList().get(index).setXZcanChoice(false);
+                            }
                             selectTimeDialog.setList(selectTimeBean.getData().getArriveStoreTimeList(), selectTimeBean.getData().getDate());
 
                         } catch (Exception e) {
