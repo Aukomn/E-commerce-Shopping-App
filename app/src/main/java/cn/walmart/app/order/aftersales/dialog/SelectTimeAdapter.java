@@ -46,7 +46,7 @@ public class SelectTimeAdapter   extends BaseQuickAdapter<SelectTimeBean.DataDTO
               ll_timeView.setVisibility(View.GONE);
           }
         ImageView iv_checked= baseViewHolder.getView(R.id.iv_checked);
-           if(arriveStoreTimeListDTO.isCanChoice()){
+           if(arriveStoreTimeListDTO.getXZcanChoice()){
                iv_checked.setVisibility(View.VISIBLE);
                tv_time.setTextColor(Color.parseColor("#0787F3"));
            }else {

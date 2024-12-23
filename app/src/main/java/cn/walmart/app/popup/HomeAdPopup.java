@@ -12,9 +12,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.model.GlideUrl;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.target.SimpleTarget;
+import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
+
+import java.io.InputStream;
 
 import cn.walmart.app.R;
 import razerdp.basepopup.BasePopupWindow;
@@ -84,7 +88,10 @@ public class HomeAdPopup extends BasePopupWindow {
     }
 
     public HomeAdPopup setImg(String url, View.OnClickListener listener) {
-        Glide.with(getContext()).load(url).into(ivImage);
+
+        Glide.with(getContext()).load(url)
+                .override(Target.SIZE_ORIGINAL, Target.SIZE_ORIGINAL)
+                .into(ivImage);
         ivImage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

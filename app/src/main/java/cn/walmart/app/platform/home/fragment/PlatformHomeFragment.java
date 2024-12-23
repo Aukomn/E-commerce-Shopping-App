@@ -16,6 +16,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.provider.Settings;
+import android.security.keystore.KeyGenParameterSpec;
+import android.security.keystore.KeyProperties;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
@@ -61,12 +63,29 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.InvalidKeyException;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.NoSuchProviderException;
+import java.security.cert.CertificateException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import javax.crypto.BadPaddingException;
+import javax.crypto.Cipher;
+import javax.crypto.IllegalBlockSizeException;
+import javax.crypto.KeyGenerator;
+import javax.crypto.NoSuchPaddingException;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.GCMParameterSpec;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -845,6 +864,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
         imagePopup = new ImagePopup(getContext());
         initRecyclerView();
+//        saveKeyStoreData();
     }
 
     /**
@@ -973,7 +993,78 @@ public class PlatformHomeFragment extends BaseFragment {
                     updateAPK(url, "", forcedUpgrade, versionCode);
                 });
     }
+    private void saveKeyStoreData(){
 
+        // 获取 AndroidKeyStore 实例
+        KeyStore keyStore = null;
+        try {
+            keyStore = KeyStore.getInstance("AndroidKeyStore");
+            // 加载密钥库
+            keyStore.load(null);  // 在此我们不需要提供输入流和密码
+
+            // 创建一个 KeyGenerator，用于生成对称密钥
+            KeyGenerator keyGenerator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                keyGenerator.init(
+                        new KeyGenParameterSpec.Builder("KeyStoreAlias", KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
+                                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                                .build()
+                );
+            }
+            // 生成密钥
+            SecretKey secretKey = keyGenerator.generateKey();
+
+            // 创建 Cipher 实例
+            Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+            // 初始化 Cipher
+            cipher.init(Cipher.ENCRYPT_MODE, secretKey);
+            // 进行加密
+            byte[] encryptedData = cipher.doFinal("Hello World123".getBytes(StandardCharsets.UTF_8));
+            String str = new String(encryptedData, "UTF-8"); // 指定字符编码为UTF-8
+
+            Log.d("=====加密==",str+"");
+            // 查看密钥是否存在
+            if (keyStore.containsAlias("KeyStoreAlias")) {
+                // 密钥存在
+                System.out.println("====Key exists");
+
+            } else {
+                // 密钥不存在
+                System.out.println("===Key does not exist");
+            }
+            // 初始化 Cipher 进行解密
+            cipher.init(Cipher.DECRYPT_MODE, secretKey, new GCMParameterSpec(128, cipher.getIV()));
+            // 解密数据
+            byte[] decryptedData = cipher.doFinal(encryptedData);
+            String str2 = new String(decryptedData, "UTF-8"); // 指定字符编码为UTF-8
+
+            Log.d("=====解密==",str2+"");
+
+
+        } catch (KeyStoreException e) {
+            throw new RuntimeException(e);
+        } catch (CertificateException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException(e);
+        } catch (NoSuchProviderException e) {
+            throw new RuntimeException(e);
+        } catch (InvalidAlgorithmParameterException e) {
+            throw new RuntimeException(e);
+        } catch (NoSuchPaddingException e) {
+            throw new RuntimeException(e);
+        } catch (IllegalBlockSizeException e) {
+            throw new RuntimeException(e);
+        } catch (BadPaddingException e) {
+            throw new RuntimeException(e);
+        } catch (InvalidKeyException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
 
     private void updateAPK(String url, String describe, boolean forcedUpgrade, String versionCode) {
         //forcedUpgrade = true;//测试用，让它强制更新
