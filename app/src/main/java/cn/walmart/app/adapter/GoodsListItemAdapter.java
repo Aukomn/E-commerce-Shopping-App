@@ -46,12 +46,11 @@ import cn.walmart.app.utils.PriceUtils;
 
 public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, BaseViewHolder> {
 
-    private int screenWidth;
     private int itemWidth;
 
     public GoodsListItemAdapter() {
         super(R.layout.item_goods_list_item_view);
-        screenWidth = ScreenUtils.getScreenWidthNew();
+        int screenWidth = ScreenUtils.getScreenWidthNew();
         itemWidth = (screenWidth - DisplayUtil.dip2px(App.getInstance(), 24)) / 2;
     }
 
