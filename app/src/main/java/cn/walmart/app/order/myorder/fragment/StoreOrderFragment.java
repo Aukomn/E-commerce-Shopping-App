@@ -61,7 +61,7 @@ public class StoreOrderFragment extends FlutterFragment {
                         "&longitude=" + lat.longitude;
 
 
-            } else if ("newPageWithObject".equals(call.method)) {
+            } else if ("newPageWithData".equals(call.method)) {
                 fullRoute = route +
                         "?uid=" + uid +
                         "&token=" + token +
