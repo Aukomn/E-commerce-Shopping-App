@@ -2191,6 +2191,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //            marker.setTitle("商家已接单");
 //            marker.showInfoWindow();
 //        }
+        Log.d("====getPaymentChannel==","=="+result.getPaymentChannel());
         if(!TextUtils.isEmpty(result.getPaymentChannel())&&result.getPaymentChannel().equals("201")){
             ly_invoice.setVisibility(View.GONE);
         }else {

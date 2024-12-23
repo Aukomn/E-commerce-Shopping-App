@@ -72,11 +72,9 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             tv_peisongText.setVisibility(View.GONE);
         }
         if(item.orderStatus==1010){
-            Log.d("====","==多业态=="+item.parentOrderCode);
                 String endTime = item.countDownEndTimeStr+"";
             if (!TextUtils.isEmpty(endTime)) {
                 long longEndTime = DateUtil.timestampFromTime(endTime, DateUtil.DateFormatYMdHms);
-                Log.d("====EndTimeStr=","=11="+longEndTime);
                 if(longEndTime - System.currentTimeMillis()<=0){
                     tw_active_timer.setVisibility(View.GONE);
                 }else {

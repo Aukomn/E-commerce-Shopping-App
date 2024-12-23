@@ -44,6 +44,7 @@
         app:layout_constraintTop_toTopOf="@+id/iv_food"
         android:layout_marginLeft="8dp"
         android:lines="2"
+        android:textColor="#111314"
         android:ellipsize="end"
         android:id="@+id/tv_food_introduce"
         android:layout_width="173dp"
@@ -53,6 +54,9 @@
         app:layout_constraintRight_toRightOf="parent"
         android:id="@+id/tv_price"
         android:layout_marginRight="16dp"
+        android:textSize="@dimen/dp_16"
+        android:textStyle="bold"
+        android:textColor="#111314"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"/>
     <TextView
@@ -60,6 +64,8 @@
         app:layout_constraintRight_toRightOf="@+id/tv_price"
         android:id="@+id/tv_number"
         android:layout_marginTop="4dp"
+        android:textColor="#111314"
+        android:textSize="@dimen/dp_13"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"/>
   <TextView
@@ -96,7 +102,7 @@
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         android:id="@+id/tv_apply_num"
-        android:textSize="14sp"
+        android:textSize="14dp"
         android:textStyle="bold"
         android:textColor="@color/color_111314"
         android:layout_width="wrap_content"
