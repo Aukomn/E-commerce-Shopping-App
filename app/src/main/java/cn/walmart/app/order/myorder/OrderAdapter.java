@@ -375,11 +375,11 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             }
             //已完成订单如果已经评价过 则去评价按钮隐藏 隐藏更多按钮  处理追加评价按钮（暂无该需求）【这里暂时隐藏更多按钮 打开与再次购买同级删除订单按钮】
             if(holder.getView(R.id.btn_evaluate).getVisibility()==View.GONE){
-                holder.getView(R.id.tv_shanchudingdan).setVisibility(View.GONE);
-                holder.getView(R.id.btn_remove_order).setVisibility(View.VISIBLE);
-            }else{
                 holder.getView(R.id.tv_shanchudingdan).setVisibility(View.VISIBLE);
-                holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+//                holder.getView(R.id.btn_remove_order).setVisibility(View.VISIBLE);
+            }else{
+                holder.getView(R.id.tv_shanchudingdan).setVisibility(View.GONE);
+//                holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
             }
 
             if(item.orderSource==19){
@@ -396,15 +396,15 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                 }else {
                     holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
                 }
-                if(item.operations.canDelete.display){//删除订单
-                    holder.getView(R.id.tv_shanchudingdan).setVisibility(View.VISIBLE);
-                    holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
-                }else {
-                    holder.getView(R.id.tv_shanchudingdan).setVisibility(View.GONE);
 
-                }
             }
+            if(item.operations.canDelete.display){//删除订单
+                holder.getView(R.id.tv_shanchudingdan).setVisibility(View.VISIBLE);
+                holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+            }else {
+                holder.getView(R.id.tv_shanchudingdan).setVisibility(View.GONE);
 
+            }
             if(holder.getView(R.id.tv_shenqingshou).getVisibility()==View.GONE&&holder.getView(R.id.tv_shanchudingdan).getVisibility()==View.GONE){
                 holder.getView(R.id.btn_more).setVisibility(View.GONE);
             }else {
