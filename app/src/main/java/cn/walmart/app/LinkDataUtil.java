@@ -26,6 +26,7 @@ import cn.walmart.app.category.CategoryBackFragment;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.launcher.PrivacyBigRoundDialog;
+import cn.walmart.app.launcher.PrivacyEmptyFragment;
 import cn.walmart.app.launcher.PrivacyViewModel;
 import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.launcher.bean.SignEntry;
@@ -64,11 +65,16 @@ public class LinkDataUtil {
                 String data = bean.getData();
                 if (!TextUtils.isEmpty(data)) {
                     //                String data = "https://h5-qa-happ.walmartmobile.cn/index.html#/pages/activity/lucky-turntable?hermesId=2412080000062741&storeIds=2410170000000004&positioner=2410170000000004-1-0";
-                    if (data.contains("/pages/activity/lucky-turntable")) {//大转盘，特殊处理
+                    if (data.contains("/pages/activity/lucky-turntable")) { //大转盘，特殊处理
                         if (AccountHelper.getInstance().isLogin()) {
                             data += "&ut=" + AccountHelper.getInstance().getToken() + "&positioner=" + ShareInfo.getInstance().getPositioner();
 
-                            showBigRound(data, mFragment);
+                            if (CacheUtil.loadPrefsBoolean(mFragment.getContext(), Constant.prefs.KEY_PRIVACY_NOTIFICATION, false)) {
+                                mFragment.start(H5WebFragment.getInstance(data));
+                            } else {
+                                showBigRound(data, mFragment);
+                            }
+
                         } else {
                             goToLogin();
                         }
@@ -234,6 +240,7 @@ public class LinkDataUtil {
                     PrivacyBigRoundDialog dialog = PrivacyBigRoundDialog.instance(fragment.getContext().getString(R.string.choujiang_xieyi), entryTerms);
                     dialog.setOnConfirmListener(agree -> {
                         if (agree) {
+                            CacheUtil.savePrefs(fragment.getContext(), Constant.prefs.KEY_PRIVACY_NOTIFICATION, true);
                             final String json = CacheUtil.loadPrefsString(fragment.getContext(), "big_round_entry_protocol", null);
                             final List<SignEntry> entries = new Gson().fromJson(json, new TypeToken<List<SignEntry>>() {
                             }.getType());

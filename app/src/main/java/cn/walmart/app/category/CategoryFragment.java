@@ -329,6 +329,8 @@ public class CategoryFragment extends BaseFragment {
 
         primaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
+            //获取分类刷新筛选标签
+            setSelectTagNewStatue();
             //  刷新二级分类列表、三级分类列表 、 商品列表数据
             mViewModel.isNewProduct = 1;
             mViewModel.isHaveNext = 0;
@@ -356,6 +358,8 @@ public class CategoryFragment extends BaseFragment {
         binding.rvSecondaryCategory.setAdapter(secondaryCategoryAdapter);
         secondaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
+            //获取分类刷新筛选标签
+            setSelectTagNewStatue();
             mViewModel.isNewProduct = 1;
             mViewModel.isHaveNext = 0;
             mViewModel.sequenceId = "";
@@ -861,7 +865,7 @@ public class CategoryFragment extends BaseFragment {
 
 
         binding.filterPriceName.setText("筛选");
-                binding.filterPriceName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+        binding.filterPriceName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
         binding.sortSaleNumNameCheckBox.setChecked(false);
         binding.filterPriceNameCheckBox.setChecked(false);
         int defaultDeliverCode;
