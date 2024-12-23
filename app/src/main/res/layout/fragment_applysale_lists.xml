@@ -54,7 +54,7 @@
                  android:layout_height="wrap_content"
                  android:layout_centerVertical="true"
                  android:layout_gravity="center_vertical"
-                 android:layout_marginLeft="@dimen/dp_12"
+                 android:layout_marginLeft="@dimen/dp_16"
                  android:checked="false"
                  android:button="@drawable/sel_default_address_choice"
                  android:layout_marginRight="@dimen/dp_4"
@@ -78,7 +78,7 @@
                  android:layout_marginRight="@dimen/dp_12"
                  android:background="@drawable/shape_34dp_cfe9ff"
                  android:gravity="center"
-                 android:text="确定(0)"
+                 android:text="确定"
                  android:textColor="@color/white" />
          </RelativeLayout>
 

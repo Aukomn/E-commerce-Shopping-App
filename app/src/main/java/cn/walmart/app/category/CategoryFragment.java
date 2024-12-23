@@ -81,7 +81,7 @@ public class CategoryFragment extends BaseFragment {
     private final ThreeCategoryAdapter threeCategoryAdapter = new ThreeCategoryAdapter();
 
     private final List<CategoryProductEntity> categoryProducts = new ArrayList<>();
-    private final CategoryProductAdapter productAdapter = new CategoryProductAdapter(categoryProducts);
+    private final CategoryProductAdapter productAdapter = new CategoryProductAdapter(categoryProducts, 1);
 
     // 标记1级分类的当前选定的index
     private int firstIndex = 0;
@@ -524,6 +524,8 @@ public class CategoryFragment extends BaseFragment {
                 params.setSequenceId("");
                 params.firstPage();
                 mViewModel.isNewProduct = 1;
+                //获取分类刷新筛选标签
+                setSelectTagNewStatue();
                 // 和下拉刷新相反，加载下一分类
                 // 有三级分类的情况
                 if (threeCategoryAdapter.getData() != null && threeCategoryAdapter.getData().size() > 0) {
@@ -675,7 +677,8 @@ public class CategoryFragment extends BaseFragment {
                 refreshThird();
                 return;
             }
-
+            //获取分类刷新筛选标签
+            setSelectTagNewStatue();
             if (secondIndex > 0) {
                 refreshSecondary();
                 return;
@@ -696,6 +699,8 @@ public class CategoryFragment extends BaseFragment {
         }
 
         threeIndex = -1;
+        //获取分类刷新筛选标签
+        setSelectTagNewStatue();
         //没三级分类 有二级分类
         if (!secondaryCategoryAdapter.getData().isEmpty()) {
             if (secondIndex > 0) {
@@ -875,7 +880,7 @@ public class CategoryFragment extends BaseFragment {
             defaultDeliverCode = searchViewModel.defaultDelivery.getValue().deliveryCode;
         }
         refreshDeliverImageText(defaultDeliverCode, false);
-        params.setPriceRange("");
+        params.setPriceRange("0,");
         params.setField(getContext().getString(R.string.sort_default));
         params.setSortBy(SortType.ASC);
         params.firstPage();
@@ -890,7 +895,10 @@ public class CategoryFragment extends BaseFragment {
         detailsViewModel = new ViewModelProvider(this).get(GoodsDetailsViewModel.class);
 
         searchViewModel.defaultDelivery.observe(getViewLifecycleOwner(), data -> {
-            refreshDeliverImageText(data.deliveryCode, false);
+            Integer deliveryCode = data.deliveryCode;
+            if (deliveryCode != null) {
+                refreshDeliverImageText(deliveryCode, false);
+            }
         });
 
         mViewModel.categoryData.observe(getViewLifecycleOwner(), data -> {

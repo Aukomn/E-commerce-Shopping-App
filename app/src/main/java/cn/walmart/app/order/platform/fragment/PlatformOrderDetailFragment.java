@@ -1992,6 +1992,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         ImageView imageView = holder2.getView(R.id.imageView);
                         Glide.with(mContext)
                                 .load(orders.get(position).getItems().get(position2).getProductPicPath())
+                                .placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder)
                                 .apply(GlideUtils.circleCrop(8))
                                 .into(imageView);
                     }
@@ -2190,6 +2191,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //            marker.setTitle("商家已接单");
 //            marker.showInfoWindow();
 //        }
+        Log.d("====getPaymentChannel==","=="+result.getPaymentChannel());
         if(!TextUtils.isEmpty(result.getPaymentChannel())&&result.getPaymentChannel().equals("201")){
             ly_invoice.setVisibility(View.GONE);
         }else {
@@ -2278,8 +2280,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }
         if(!TextUtils.isEmpty(result.getOrderReceiveDateStr())){
             binding.viewOrderInfo.tvQRSHTime.setText(""+result.getOrderReceiveDateStr());
+            binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
+
         }else {
             binding.viewOrderInfo.llQeshTime.setVisibility(View.GONE);
+            binding.viewDelivery.rootLayout.setVisibility(View.GONE);
+
         }
         OrderListBean.Orders ordersBean = ordersBeanList.get(0);
         orderId = result.getOrderCode();
@@ -2855,6 +2861,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         }else {
                             ll_lianxiPhone.setVisibility(View.GONE);
                         }
+                        if(ll_lianxiPhone.getVisibility()==View.GONE&&ll_user_info_PS.getVisibility()==View.GONE){
+                            ll_peisongXQ.setVisibility(View.GONE);
+                        }
                         if(result.data.longitude>0){
                             Marker marker1 = aMap.addMarker(new MarkerOptions()
                                     .anchor(0.5f, 0.5f)
@@ -2947,7 +2956,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     if (result != null && result.code.equals("0")) {
                         if(result.data.detailVOList.size()>0){
 //                            if(detailInfo.getOrderStatus()==1999){
-//                                tv_delivery_details.setVisibility(View.GONE);
+//                                ll_peisongXQ.setVisibility(View.GONE);
 //
 //                            }else {
                                 tv_delivery_details.setVisibility(View.VISIBLE);
@@ -3409,10 +3418,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 iv_picture.setImageResource(R.mipmap.shengqianka_image);
                 helper.setText(R.id.tv_count,"x"+item.getProductItemNum());
             }else {
-                helper.loadImage(R.id.iv_picture, getContext(), item.getProductPicPath(), 20)
-                        .setText(R.id.tv_title, item.getProductCname())
+                helper.setText(R.id.tv_title, item.getProductCname())
                         .setText(R.id.tv_count, "x" + item.getProductItemNum());
 
+                Glide.with(mContext).load(item.getProductPicPath())
+                        .placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder)
+                        .apply(GlideUtils.circleCrop(20)).into(iv_picture);
             }
 
             helper.setText(R.id.tv_price, span7);

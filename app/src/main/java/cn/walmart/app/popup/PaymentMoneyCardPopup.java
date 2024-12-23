@@ -284,7 +284,17 @@ public class PaymentMoneyCardPopup extends BasePopupWindow {
                     .setText(R.id.tv_promotion_msg, item.getMsg())
                     .setGone(R.id.tv_promotion_msg, !TextUtils.isEmpty(item.getMsg()))
                     .setGone(R.id.tv_gift_card_tips, PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getPayChannel()))
-                    .setText(R.id.tv_channel_name, item.getApp_display_name());
+                    .setText(R.id.tv_channel_name, item.getApp_display_name())
+                    .setOnClickListener(R.id.tv_promotion_msg, (view) -> {
+                        if(StringUtil.isEmpty(item.getMsgDesc()) && StringUtil.isEmpty(item.getMsgUrl())){
+                            return;
+                        }
+                        new PaymentTipsPopup(getContext())
+                                .setImg(item.getMsgUrl())
+                                .setContent(item.getMsgDesc())
+                                .setRightText("我知道了")
+                                .showPopupWindow();
+                    });
         }
 
         public PaymentChannelVO getChoiceOuterChannel() {

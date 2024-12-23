@@ -399,4 +399,20 @@
     <style name="EditTextCursor" parent="Widget.AppCompat.EditText">
         <item name="android:textCursorDrawable">@drawable/edit_text_cursor</item>
     </style>
+
+    <!-- set the rounded drawable as background to your bottom sheet -->
+    <style name="AppBottomSheet" parent="@style/Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@drawable/bg_transparent</item>
+    </style>
+
+    <style name="AppBaseBottomSheetDialog" parent="@style/Theme.Design.Light.BottomSheetDialog">
+        <item name="android:windowIsFloating">false</item>
+        <item name="bottomSheetStyle">@style/AppBottomSheet</item>
+    </style>
+
+    <style name="AppBottomSheetDialogTheme" parent="AppBaseBottomSheetDialog">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:backgroundDimAmount">0.5</item>
+    </style>
 </resources>

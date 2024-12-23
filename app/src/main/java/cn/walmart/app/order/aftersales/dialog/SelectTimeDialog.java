@@ -75,10 +75,10 @@ public class SelectTimeDialog extends Dialog {
                     int result = currentTime.compareTo(anotherTime);
                     if(result < 0) {
                         for(int index=0;index<arriveStoreTimeListDTOS.size();index++){
-                            arriveStoreTimeListDTOS.get(index).setCanChoice(false);
+                            arriveStoreTimeListDTOS.get(index).setXZcanChoice(false);
                         }
                         postion=i;
-                        arriveStoreTimeListDTOS.get(i).setCanChoice(true);
+                        arriveStoreTimeListDTOS.get(i).setXZcanChoice(true);
                         selectTimeAdapter.notifyDataSetChanged();
                     } else{
                         ToastUtil.alertCenter(App.getInstance(), "选择时间不能小于当前时间");
@@ -99,8 +99,13 @@ public class SelectTimeDialog extends Dialog {
             @Override
             public void onClick(View view) {
                 SelectTimeBean.DataDTO.ArriveStoreTimeListDTO dto=  arriveStoreTimeListDTOS.get(postion);
-                selectTime.selectime(dto.getTimeList());
-                dismiss();
+                if(dto.getXZcanChoice()){
+                    selectTime.selectime(dto.getTimeList());
+                    dismiss();
+                }else {
+                    ToastUtil.alertCenter(App.getInstance(), "请选择选择取货时间");
+                }
+
             }
         });
     }

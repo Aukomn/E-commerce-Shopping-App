@@ -554,6 +554,9 @@ public class AddressEditFragment extends BaseFragment {
                         listPopup.dismiss();
                         mAutoAddressBean = autoAddressList.get(position);
                         et_address_title.setText(mAutoAddressBean.getText());
+                        LatLng latLng = mAutoAddressBean.getLatLng();
+                        if (latLng == null) return;
+                        mAddressViewModel.getPositioner(AddressEditFragment.this, latLng.latitude, latLng.longitude, mAutoAddressBean.getAdCode());
                     }
                 }).showAsDropDown(et_address_title, -76, -96);
     }

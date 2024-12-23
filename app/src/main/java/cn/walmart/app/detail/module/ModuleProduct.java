@@ -81,9 +81,8 @@ public class ModuleProduct {
 
     private String mRestricDesc;
     int maxPictureCount = 8;
-    int videoStart=-1;
-    int pictureStart=-1;
-
+    int videoStart = -1;
+    int pictureStart = -1;
 
 
     public ModuleProduct(HyperBaseFragment fragment, GoodsDetailViewModel viewModel, ModuleProductBinding binding) {
@@ -168,12 +167,12 @@ public class ModuleProduct {
             for (int i = 0; i < list.size(); i++) {
                 if (list.get(i).type == 7) {
                     videoCount++;
-                    if (videoStart<0){
-                        videoStart=i;
+                    if (videoStart < 0) {
+                        videoStart = i;
                     }
-                }else {
-                    if (pictureStart<0){
-                        pictureStart=i;
+                } else {
+                    if (pictureStart < 0) {
+                        pictureStart = i;
                     }
                 }
 
@@ -182,7 +181,7 @@ public class ModuleProduct {
                 }
             }
 
-            maxPictureCount+=videoCount;
+            maxPictureCount += videoCount;
 
             Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
             BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list.stream().limit(maxPictureCount).collect(Collectors.toList()), this::videoFullWindows);
@@ -196,10 +195,10 @@ public class ModuleProduct {
                 videoNumIndicator.setCallBack(new VideoNumIndicatorCallBack() {
                     @Override
                     public void click(int index) {
-                        if (index==0){
-                            banner.setCurrentItem(videoStart+1);
-                        }else {
-                            banner.setCurrentItem(pictureStart+1);
+                        if (index == 0) {
+                            banner.setCurrentItem(videoStart + 1);
+                        } else {
+                            banner.setCurrentItem(pictureStart + 1);
                         }
                     }
                 });
@@ -465,32 +464,20 @@ public class ModuleProduct {
                     String givenDateTimeStr = changeCutOffTime(cutOffTime, dateFormat);
                     String timeString = changeCutOffTime(cutOffTime, timeFormat);
 
-                    if (getDay(givenDateTimeStr, dateFormat) < 0) {
+                    int day = getDay(givenDateTimeStr, dateFormat);
+                    if (day < 0) {
                         if (isAfterTime(timeString, timeFormat)) {
                             cutOffTime = "明天" + timeString;
                         } else {
                             cutOffTime = timeString;
                         }
+                    } else if (day < 3) {
+                        givenDateTimeStr = getDayString(givenDateTimeStr, dateFormat);
+                        cutOffTime = givenDateTimeStr + timeString;
                     } else {
-                        String dayString = getDayString(givenDateTimeStr, dateFormat);
-                        cutOffTime = dayString + timeString;
+                        givenDateTimeStr = getDayString(givenDateTimeStr, dateFormat);
+                        cutOffTime = givenDateTimeStr + " "+timeString;
                     }
-
-
-//                String day = "";
-//                if (isAfter(cutOffTime, "yyyy-MM-dd HH:mm:ss")) {
-//                    day = "明天";
-//                }
-//                try {
-//                    SimpleDateFormat outputFormat = new SimpleDateFormat("HH:mm");
-//                    // 解析日期时间字符串为Date对象
-//                    Date date = SobotWheelTime.dateFormat.parse(cutOffTime);
-//                    // 格式化Date对象为仅包含时间部分的字符串
-//                    cutOffTime = day + outputFormat.format(date);
-//
-//                } catch (ParseException e) {
-//
-//                }
 
 
                     if (it.getDeliveryday() == 0) {
@@ -508,9 +495,7 @@ public class ModuleProduct {
                         binding.tvGoodsTimeTips.setText(
                                 String.format(Locale.getDefault(),
                                         "%s前下单，预计最快%s送达(大家电除外)",
-                                        DateUtil.formatDate(new Date(System.currentTimeMillis() + it.getDeliveryday() * 1000 * 60 * 60 * 24),
-                                                DateUtil.DateFormatMd),
-                                        cutOffTime, it.getDeliveryStartTime()
+                                        cutOffTime, givenDateTimeStr
                                 )
                         );
                     }
@@ -580,8 +565,27 @@ public class ModuleProduct {
             case 2:
                 return "后天";
             default:
-                return givenDateTimeStr;
+                return convertDateFormat(givenDateTimeStr, format);
         }
+    }
+
+    public static String convertDateFormat(String originalDateString, String format) {
+        // 定义原始日期格式
+        SimpleDateFormat originalDateFormat = new SimpleDateFormat(format);
+
+        // 定义目标日期格式
+        SimpleDateFormat targetDateFormat = new SimpleDateFormat("MM-dd");
+
+        Date date = null;
+        try {
+            // 解析原始日期字符串
+            date = originalDateFormat.parse(originalDateString);
+        } catch (ParseException e) {
+
+        }
+
+        // 格式化日期为目标格式
+        return targetDateFormat.format(date);
     }
 
 
