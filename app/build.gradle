@@ -311,4 +311,5 @@ dependencies {
     implementation 'com.zhihu.android:matisse:0.5.3-beta3'
     implementation 'com.github.wanglu1209:PhotoViewer:0.50'
 
+    debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.14'
 }

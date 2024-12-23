@@ -455,6 +455,7 @@ public class UserCenterFragment extends BaseFragment {
             );
 
         }
+        recommendGoodsRV.setItemAnimator(null);
         recommendGoodsRV.setAdapter(mGoodsListAdapter);
 
     }
