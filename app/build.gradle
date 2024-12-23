@@ -99,7 +99,7 @@ android {
 
     configurations.all {
         resolutionStrategy {
-            force 'androidx.core:core:1.6.0'
+            force 'androidx.core:core:1.8.0'
             force 'androidx.fragment:fragment:1.1.0'
             force 'androidx.appcompat:appcompat:1.2.0'
         }
@@ -301,8 +301,8 @@ dependencies {
     implementation 'com.github.CarGuo.GSYVideoPlayer:gsyvideoplayer-armv7a:v10.0.0'
 
     debugImplementation 'cn.walmart.app:flutter_debug:1.0'
-//    profileImplementation 'cn.walmart.app:flutter_profile:1.0'
     releaseImplementation 'cn.walmart.app:flutter_release:1.0'
+//    implementation(project(":flutter"))
 
     // ### 推送 start ###
     // 推送-个推sdk
