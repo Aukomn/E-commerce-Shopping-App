@@ -2479,12 +2479,18 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     getetLogisticInfoType();
                 }
                 binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
+
+                if(!TextUtils.isEmpty(result.getOrderReceiveDateStr())){
+                    binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
+                }else {
+                    if(result.getOrderStatus()==1999){
+                        binding.viewDelivery.rootLayout.setVisibility(View.GONE);
+                    }else {
+                        binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
+                    }
+
+                }
             }
-        }
-        if(!TextUtils.isEmpty(result.getOrderReceiveDateStr())&&result.getOrderStatus()==1999){
-            binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
-        }else {
-            binding.viewDelivery.rootLayout.setVisibility(View.GONE);
         }
 
 //        helper.setGone(R.id.ll_duct, !TextUtils.isEmpty(result.getDeductType()));
