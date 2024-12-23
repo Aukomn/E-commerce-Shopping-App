@@ -81,7 +81,7 @@ public class CategoryFragment extends BaseFragment {
     private final ThreeCategoryAdapter threeCategoryAdapter = new ThreeCategoryAdapter();
 
     private final List<CategoryProductEntity> categoryProducts = new ArrayList<>();
-    private final CategoryProductAdapter productAdapter = new CategoryProductAdapter(categoryProducts);
+    private final CategoryProductAdapter productAdapter = new CategoryProductAdapter(categoryProducts, 1);
 
     // 标记1级分类的当前选定的index
     private int firstIndex = 0;
