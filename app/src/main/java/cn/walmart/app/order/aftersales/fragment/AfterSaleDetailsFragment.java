@@ -388,9 +388,12 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                             ctl_apply.setVisibility(View.VISIBLE);
                                         }
 
+                                    }else if(orderdetailreturnBean.getData().getType()==3&&orderdetailreturnBean.getData().getGoodsReturnType() == 0){
+
                                     }else {
                                         ctl_apply.setVisibility(View.GONE);
                                     }
+
                                 }
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("4010")) {
                                     if (orderdetailreturnBean.getData().getType() == 1 || orderdetailreturnBean.getData().getType() == 2) {
@@ -813,7 +816,11 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 if (orderdetailreturnBeandto.getType() == 3 && orderdetailreturnBeandto.getGoodsReturnType() == 0) {
                                     tv_consigneeAddress.setText("门店地址："+storeInfoBean.getData().getProvinceName() + storeInfoBean.getData().getCityName() + storeInfoBean.getData().getRegionName() + storeInfoBean.getData().getDetailAddress());
                                     tv_consigneeAddress.setTextColor(Color.parseColor("#111314"));
-
+                                    tv_name_phone.setVisibility(View.GONE);
+                                    tv_arrivestorestarttime.setText("联系门店");
+                                    tv_arrivestorestarttime.setTextColor(Color.parseColor("#0787F3"));
+                                    tv_arrivestorestarttime.setCompoundDrawables(null, null, null, null);
+                                    tv_arrivestorestarttime.setVisibility(View.VISIBLE);
                                 }
                             }
                         } catch (Exception e) {
