@@ -1112,6 +1112,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 );
 
             }
+            recommendGoodsRV.setItemAnimator(null);
             recommendGoodsRV.setAdapter(mGoodsListAdapter);
         }
         if (mPageNum == 1) {
