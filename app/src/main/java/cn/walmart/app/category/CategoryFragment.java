@@ -40,6 +40,7 @@ import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.CategoryEvent;
+import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.event.UserInfoSavedEvent;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
@@ -332,6 +333,7 @@ public class CategoryFragment extends BaseFragment {
             mViewModel.isNewProduct = 1;
             mViewModel.isHaveNext = 0;
             mViewModel.sequenceId = "";
+            params.setSequenceId("");
             firstIndex = position;
             updateFirstData();
             Long id = primaryCategoryAdapter.getItem(position).getId();
@@ -357,6 +359,7 @@ public class CategoryFragment extends BaseFragment {
             mViewModel.isNewProduct = 1;
             mViewModel.isHaveNext = 0;
             mViewModel.sequenceId = "";
+            params.setSequenceId("");
             secondIndex = position;
             updateSecondData();
             if (secondIndex == 0) {
@@ -407,6 +410,7 @@ public class CategoryFragment extends BaseFragment {
             mViewModel.isNewProduct = 1;
             mViewModel.isHaveNext = 0;
             mViewModel.sequenceId = "";
+            params.setSequenceId("");
             threeIndex = position;
             updateThreeData();
             long id = threeCategoryAdapter.getItem(position).getId();
@@ -436,7 +440,6 @@ public class CategoryFragment extends BaseFragment {
 
         productAdapter.setOnAddShoppingListener((item, position)
                 -> AccountHelper.getInstance().doLoginIfNeed(CategoryFragment.this, currentFragment -> {
-
             if (showBack) {
                 AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
                 AddCartReq params = AddCartReq.getParams();
@@ -472,6 +475,7 @@ public class CategoryFragment extends BaseFragment {
         }));
 
         productAdapter.setOnItemClickListener((baseQuickAdapter, v, i) -> {
+            isPositionerSuccess = true;
             // 进入商品详情
             long mpId = Objects.requireNonNull(productAdapter.getItem(i)).mpId;
 //            start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
@@ -660,6 +664,8 @@ public class CategoryFragment extends BaseFragment {
         // 下拉刷新时，加载前一个三级分类数据，如果没有三级分类或者三级分类已加载完，
         // 就加载二级分类前一个类的数据（此时三级分类默认加载第一个）
         //如果二级分类加载完就加载一级分类前一个分类的数据
+        mViewModel.sequenceId = "";
+        params.setSequenceId("");
         if (!threeCategoryAdapter.getData().isEmpty()) {  //第三级有数据的情况
             if (threeIndex > 0) {
                 refreshThird();
@@ -829,7 +835,6 @@ public class CategoryFragment extends BaseFragment {
             isPositionerSuccess = false;
         } else {
             mViewModel.getCateList(this);
-            searchViewModel.getFilter(CategoryFragment.this);
             if (AccountHelper.getInstance().isLogin()) {
                 mViewModel.updateCartCount();
             }
@@ -837,8 +842,36 @@ public class CategoryFragment extends BaseFragment {
     }
 
     private void getProducts() {
-//        Log.d(CategoryFragment.class.getName(), "get product with param:" + JsonHelper.parseObj2Json(params));
+        showLoading();
         mViewModel.getProducts(CategoryFragment.this, params);
+    }
+
+    /**
+     * 重置筛选相关view的状态
+     */
+    private void setSelectTagNewStatue() {
+
+        params.setDeliveryCode(0);
+
+        binding.sortSaleNumName.setText("综合");
+        binding.sortSaleNumName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+
+
+        binding.filterPriceName.setText("筛选");
+                binding.filterPriceName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+        binding.sortSaleNumNameCheckBox.setChecked(false);
+        binding.filterPriceNameCheckBox.setChecked(false);
+        int defaultDeliverCode;
+        if (searchViewModel.defaultDelivery.getValue() == null) {
+            defaultDeliverCode = 1;
+        } else {
+            defaultDeliverCode = searchViewModel.defaultDelivery.getValue().deliveryCode;
+        }
+        refreshDeliverImageText(defaultDeliverCode, false);
+        params.setPriceRange("");
+        params.setField(getContext().getString(R.string.sort_default));
+        params.setSortBy(SortType.ASC);
+        params.firstPage();
     }
 
     @Override
@@ -1022,6 +1055,7 @@ public class CategoryFragment extends BaseFragment {
         if (AccountHelper.getInstance().isLogin() && showBack) {
             detailsViewModel.getCartCount(CategoryFragment.this);
         }
+        searchViewModel.getFilter(CategoryFragment.this);
     }
 
     private void setThreeCategoryData(List<SecondaryCategoryEntity> data) {
@@ -1126,6 +1160,7 @@ public class CategoryFragment extends BaseFragment {
                     mViewModel.isHaveNext = 0;
                     mViewModel.isNewProduct = 1;
                     mViewModel.sequenceId = "";
+                    params.setSequenceId("");
                     firstIndex = 0;
                     secondIndex = -1;
                     threeIndex = -1;
@@ -1139,6 +1174,15 @@ public class CategoryFragment extends BaseFragment {
                 }
                 break;
         }
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onUserLoginChange(UserEvent userEvent) {
+        if (userEvent.getType() == UserEvent.TYPE_LOGOUT) {
+            //获取分类刷新筛选标签
+            setSelectTagNewStatue();
+        }
+
     }
 
     /**

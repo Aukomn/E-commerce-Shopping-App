@@ -7,11 +7,13 @@ import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import android.widget.ScrollView;
 
+import androidx.core.widget.NestedScrollView;
+
 /**
  * Created by lt on 2019-01-23.
  */
 
-public class BaseScrollView extends ScrollView {
+public class BaseScrollView extends NestedScrollView {
     private int downX;
     private int downY;
     private int mTouchSlop;

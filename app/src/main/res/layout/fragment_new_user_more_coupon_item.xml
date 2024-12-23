@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@color/transparent"
     app:cardBackgroundColor="@color/transparent"
     android:clipChildren="true"
     app:cardCornerRadius="@dimen/dp_4">
@@ -17,7 +18,7 @@
 
         <RelativeLayout
             android:layout_width="0dp"
-            android:layout_height="65dp"
+            android:layout_height="match_parent"
             android:layout_weight="0.38"
             android:background="@drawable/bg_new_user_single_coupon_fix_item_money"
             android:orientation="vertical">
@@ -67,16 +68,17 @@
                     android:maxLines="1"
                     android:autoSizeTextType="uniform"
                     android:autoSizeMaxTextSize="32sp"
-                    android:text="25.55"
+                    tools:text="25.55"
                     android:textColor="@color/coupon_red"
                     android:textStyle="bold" />
             </LinearLayout>
 
         </RelativeLayout>
 
-        <RelativeLayout
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:orientation="vertical"
             android:layout_marginLeft="@dimen/dp_8"
             android:layout_weight="0.56">
 
@@ -84,8 +86,7 @@
                 android:id="@+id/tv_coupon_limit"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentTop="true"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="7dp"
                 android:ellipsize="end"
                 android:maxLength="6"
                 android:singleLine="true"
@@ -98,8 +99,6 @@
                 android:id="@+id/tv_sub_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentTop="true"
-                android:layout_marginTop="25dp"
                 android:ellipsize="end"
                 android:maxLength="8"
                 android:singleLine="true"
@@ -112,8 +111,8 @@
                 android:id="@+id/tv_coupon_receive"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentTop="true"
-                android:layout_marginTop="@dimen/dp_44"
+                android:layout_marginTop="@dimen/dp_4"
+                android:layout_marginBottom="@dimen/dp_9"
                 android:background="@drawable/bg_new_user_single_coupon_item_get"
                 android:gravity="center"
                 android:paddingLeft="@dimen/dp_8"
@@ -125,7 +124,7 @@
                 android:textColor="@color/white"
                 android:textSize="@dimen/sp_11" />
 
-        </RelativeLayout>
+        </LinearLayout>
 
     </LinearLayout>
 </androidx.cardview.widget.CardView>

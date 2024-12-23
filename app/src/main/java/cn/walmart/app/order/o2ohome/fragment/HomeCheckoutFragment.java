@@ -1176,6 +1176,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     List<PayGatewayListBean.PayGatewayList> payGatewayList;
     boolean ignoreChildrenOnSummary;
+
+    //当前选择的优惠组合
+    private ArrayList<String> currentCouponList = new ArrayList<>();
     /**
      * 绑定商品信息
      */
@@ -1205,6 +1208,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         }
                     }
                     isBestCoupon = bestCouponList.size() > 0;
+                    HomeCheckoutFragment.this.currentCouponList.clear();
+                    HomeCheckoutFragment.this.currentCouponList.addAll(bestCouponList);
                 } else {
                     //当前选择的优惠组合
                     List<String> currentCouponList = new ArrayList<>();
@@ -1217,11 +1222,13 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     Collections.sort(currentCouponList);
                     Collections.sort(bestCouponList);
                     isBestCoupon = bestCouponList.equals(currentCouponList);
+                    HomeCheckoutFragment.this.currentCouponList.clear();
+                    HomeCheckoutFragment.this.currentCouponList.addAll(currentCouponList);
                 }
                 discountAmount = userCoupon.getDiscountAmount();
                 //discountAmount = walmartCheckoutBean.getCouponShare();
                 //优惠券：
-                couponLayout.setData(discountAmount, isBestCoupon);
+                couponLayout.setData(discountAmount, isBestCoupon,bestCouponList.size());
             }
             tv_coupon_price2.setText("-￥" + PriceUtils.zHuan22(walmartCheckoutBean.getCouponShare()));
             llContainer.setVisibility(View.VISIBLE);
@@ -2660,7 +2667,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     private double discountAmount;
     private List<WalmartCheckoutBean.CouponList> couponList;
     public void showCouponsListPopup() {
-        couponListDialog = new CouponListDialog(getContext(), this, couponList, bestCouponList, discountAmount);
+        couponListDialog = new CouponListDialog(getContext(), this, couponList, bestCouponList,currentCouponList, discountAmount);
         couponListDialog.setOnKeyLister(new CouponListDialog.OnKeyLister() {
             @Override
             public void onCallBack(List<String> couponId) {

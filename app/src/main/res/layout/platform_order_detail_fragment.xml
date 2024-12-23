@@ -96,16 +96,17 @@
                             <View
                                 android:id="@+id/view_topMap"
                                 android:layout_width="match_parent"
+                                tools:visibility="visible"
                                 android:visibility="gone"
                                 android:layout_height="358dp"/>
-                            <com.amap.api.maps2d.MapView
-                                android:id="@+id/map_Newview"
-                                android:layout_width="match_parent"
-                                android:visibility="gone"
-                                android:layout_height="368dp" />
+
                         </RelativeLayout>
-
-
+                        <com.amap.api.maps2d.MapView
+                            android:id="@+id/map_Newview"
+                            android:layout_width="match_parent"
+                            tools:visibility="visible"
+                            android:visibility="gone"
+                            android:layout_height="368dp" />
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"

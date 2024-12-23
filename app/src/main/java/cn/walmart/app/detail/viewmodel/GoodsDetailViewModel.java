@@ -181,7 +181,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                 showToast("领取成功");
                                 if (result.getData().getCanReceive() != null) {
                                     // 已经领取成功的要去显示消费了，不用再判断是否可以领取
-                                    if (result.getData().getCanReceive() == 0) {
+                                    if (result.getData().getCanReceive() == 1) {
                                         receiveCoupon.setValue(position);
                                     }
 
@@ -193,7 +193,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             }
                         }, throwable -> {
                             Timber.e(throwable);
-                            showToast(throwable.getMessage());
+//                            showToast(throwable.getMessage());
                             dismissLoading();
                         }
                 );
@@ -221,6 +221,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
         Map<String, Object> params = new HashMap<>();
         params.put("mpId", productId);
         params.put("type", "1,2,3,4,5,6,7,8,9,10");
+        params.put("positioner",ShareInfo.getInstance().getPositioner());
         return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProductDetails(params)

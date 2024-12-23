@@ -940,6 +940,13 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
             layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
             recommendGoodsRV.setLayoutManager(layoutManager);
+            recommendGoodsRV.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                @Override
+                public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
+                    super.onScrollStateChanged(recyclerView, newState);
+                    layoutManager.invalidateSpanAssignments();
+                }
+            });
             if (recommendGoodsRV.getItemDecorationCount() == 0) {
                 recommendGoodsRV.addItemDecoration(
                         new StaggeredDividerItemDecoration(8, 0x00000000)
@@ -1016,17 +1023,15 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 bean.setPriceTags(priceTags);
                 bean.setNameTags(nameTags);
                 ArrayList<GoodsListItemBean.GoodsCouponItemBean> couponList = new ArrayList<>();
-                int count = 3;
+                int count = 2;//最多显示2张券
                 if (data.getCouponTagList() != null) {
                     if (data.optionTagList != null && data.optionTagList.size() > 0) {
-                        count = 2;
+                        count--;
                     }
-                    boolean isHavaCard = false;
                     for (CategoryProductsPriceEntity.CouponTag coupon : data.getCouponTagList()) {
                         if (count > 0) {
                             GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
                             if (coupon.isInterestCard == 1) {
-                                isHavaCard = true;
                                 option.setType(1);
                             } else {
                                 option.setType(2);
@@ -1042,7 +1047,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     }
                 }
                 if (data.optionTagList != null) {
-                    count = 3 - couponList.size();
+                    count = 2 - couponList.size();
                     for (CategoryProductsPriceEntity.OptionTag optionTag : data.optionTagList) {
                         if (count > 0) {
                             GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
@@ -1097,6 +1102,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         }
         if (recommendGoodsRV == null) {
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
+            recommendGoodsRV.setHasFixedSize(true);
             layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
             //layoutManager.setGapStrategy(StaggeredGridLayoutManager.GAP_HANDLING_NONE);
             recommendGoodsRV.setLayoutManager(layoutManager);

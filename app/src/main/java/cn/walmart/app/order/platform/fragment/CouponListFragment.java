@@ -116,6 +116,7 @@ public class CouponListFragment extends BaseFragment {
 
     //最佳优惠
     List<String> bestCouponList = new ArrayList<>();
+    List<String> currentCouponList = new ArrayList<>();
     //优惠金额
     private double discountAmount;
 
@@ -151,6 +152,17 @@ public class CouponListFragment extends BaseFragment {
             //mTvConfirm.setVisibility(View.VISIBLE);
             if(couponListVOS.size() > 0){
                 rl_user_coupon.setVisibility(View.VISIBLE);
+                if(!currentCouponList.isEmpty()){
+                    for (int i = 0; i < couponListVOS.size(); i++) {
+                        couponListVOS.get(i).setChecked(0);
+                        for (int j = 0; j < currentCouponList.size(); j++) {
+                            if(couponListVOS.get(i).getId().equals(currentCouponList.get(j))){
+                                couponListVOS.get(i).setChecked(1);
+                            }
+                        }
+                    }
+                }
+                itemAdapter.notifyDataSetChanged();
             }
             checkStackable();
             checkIsBest();
@@ -282,7 +294,7 @@ public class CouponListFragment extends BaseFragment {
 
         boolean areEqual = bestCouponList.equals(currentCouponList);
         if(areEqual){
-            tv_use_best.setText(bestCouponList.size() > 1 ? "已使用最佳优惠组合" : "已使用最佳优惠");
+            tv_use_best.setText(bestCouponList.size() > 1 ? getString(R.string.already_best_coupon_group) : getString(R.string.already_best_coupon));
             tv_use_best.setTextColor(Color.parseColor("#FFC9C3"));
             tv_use_best.setBackgroundResource(R.drawable.bg_ffc9c3_round);
         } else {
@@ -329,6 +341,10 @@ public class CouponListFragment extends BaseFragment {
      */
     public void setBestCouponList(List<String> bestCouponList) {
         this.bestCouponList = bestCouponList;
+    }
+
+    public void setCurrentCouponList(List<String> currentCouponList) {
+        this.currentCouponList = currentCouponList;
     }
 
     /**

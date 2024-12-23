@@ -226,6 +226,88 @@ public class GoodModuleDataBean {
 
         private int addCartFlag;//0是不可加购，1是可加购
         private String unit;
+        //商品组件样式
+        private int itemRadius;
+        private int picRadius;
+        private String addButtonColor;
+        private boolean textIsBold;//文本样式 是否加粗
+        private int textSize;//文字大小
+        private boolean showHermesLabel;//是否展示营销标签 控制 ：满促、优惠券 标签
+        private boolean showCorner;//商品角标；（仅控制： 右上角、左上角位置标签）
+        private boolean showLinePrice;//是否显示划线价
+        private List<String> deliveryTags;
+
+        public List<String> getDeliveryTags() {
+            return deliveryTags;
+        }
+
+        public void setDeliveryTags(List<String> deliveryTags) {
+            this.deliveryTags = deliveryTags;
+        }
+
+        public int getItemRadius() {
+            return itemRadius;
+        }
+
+        public void setItemRadius(int itemRadius) {
+            this.itemRadius = itemRadius;
+        }
+
+        public int getPicRadius() {
+            return picRadius;
+        }
+
+        public void setPicRadius(int picRadius) {
+            this.picRadius = picRadius;
+        }
+
+        public String getAddButtonColor() {
+            return addButtonColor;
+        }
+
+        public void setAddButtonColor(String addButtonColor) {
+            this.addButtonColor = addButtonColor;
+        }
+
+        public boolean isTextIsBold() {
+            return textIsBold;
+        }
+
+        public void setTextIsBold(boolean textIsBold) {
+            this.textIsBold = textIsBold;
+        }
+
+        public int getTextSize() {
+            return textSize;
+        }
+
+        public void setTextSize(int textSize) {
+            this.textSize = textSize;
+        }
+
+        public boolean isShowHermesLabel() {
+            return showHermesLabel;
+        }
+
+        public void setShowHermesLabel(boolean showHermesLabel) {
+            this.showHermesLabel = showHermesLabel;
+        }
+
+        public boolean isShowCorner() {
+            return showCorner;
+        }
+
+        public void setShowCorner(boolean showCorner) {
+            this.showCorner = showCorner;
+        }
+
+        public boolean isShowLinePrice() {
+            return showLinePrice;
+        }
+
+        public void setShowLinePrice(boolean showLinePrice) {
+            this.showLinePrice = showLinePrice;
+        }
 
         public String getUnit() {
             return unit;

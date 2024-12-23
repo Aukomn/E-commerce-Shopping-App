@@ -342,7 +342,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             View bgTop = v.findViewById(R.id.bgTop);
             TextView tvTitle = v.findViewById(R.id.tvName);
             TextView tvSlogan = v.findViewById(R.id.tvSlogan);
-            TextView tvValue = v.findViewById(R.id.tvValue);
+            //TextView tvValue = v.findViewById(R.id.tvValue);
             MagicCubeDataBean bean = listBean.get(0);
             if (bean.getBgStyle() == 1) {
                 int[] colors = new int[]{
@@ -371,35 +371,35 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 goodList.addAll(list);
             }
             if (goodList != null && goodList.size() > 0) {
-                setTextPrice(tvValue, goodList.get(0).getPrice());
+                //setTextPrice(tvValue, goodList.get(0).getPrice());
                 Banner banner = v.findViewById(R.id.banner);
                 banner.setScrollTime(500);
                 banner.setDelayTime(2000);
                 banner.isAutoLoop(false);
                 banner.setUserInputEnabled(false);
-                banner.addOnPageChangeListener(new OnPageChangeListener() {
+                /*banner.addOnPageChangeListener(new OnPageChangeListener() {
                     @Override
                     public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-                        /*if (positionOffset < 0.5) {
+                        *//*if (positionOffset < 0.5) {
                             tvValue.setAlpha(1 - positionOffset * 2);
                         } else {
                             tvValue.setAlpha(positionOffset);
-                        }*/
+                        }*//*
                         //tvValue.setAlpha(positionOffset);
                     }
 
                     @Override
                     public void onPageSelected(int position) {
-                        GoodModuleDataBean.ListObj bean = (GoodModuleDataBean.ListObj) banner.getAdapter().getData(position);
+                        *//*GoodModuleDataBean.ListObj bean = (GoodModuleDataBean.ListObj) banner.getAdapter().getData(position);
                         setTextPrice(tvValue, bean.getPrice());
-                        setAlphaAnimation(tvValue);
+                        setAlphaAnimation(tvValue);*//*
                     }
 
                     @Override
                     public void onPageScrollStateChanged(int state) {
 
                     }
-                });
+                });*/
                 BannerItemAdapter bannerItemAdapter = new BannerItemAdapter(goodList, bean.getLink());
                 banner.setAdapter(bannerItemAdapter);
                 bannerList.add(banner);
@@ -478,9 +478,9 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
 
             tvSlogan.setText(bean.getSubTitleName());
             tvSlogan.setTextColor(Color.parseColor(bean.getSubTitleNameColor()));
-            TextView tvValue1 = v.findViewById(R.id.tvValue1);
+            /*TextView tvValue1 = v.findViewById(R.id.tvValue1);
             TextView tvValue2 = v.findViewById(R.id.tvValue2);
-            LinearLayout llValue = v.findViewById(R.id.llValue);
+            LinearLayout llValue = v.findViewById(R.id.llValue);*/
             int moveCount = bean.getMoveCount();
             List<GoodModuleDataBean.ListObj> goodList = new ArrayList<>();
             if (list.size() > moveCount){
@@ -505,38 +505,38 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                         bd.setId2(obj.getMpId());
                     }
                 }
-                setTextPrice(tvValue1, bannerList.get(0).getPrice1());
-                setTextPrice(tvValue2, bannerList.get(0).getPrice2());
+                /*setTextPrice(tvValue1, bannerList.get(0).getPrice1());
+                setTextPrice(tvValue2, bannerList.get(0).getPrice2());*/
 
                 Banner banner = v.findViewById(R.id.banner1);
                 banner.setScrollTime(500);
                 banner.setDelayTime(2000);
                 banner.isAutoLoop(false);
                 banner.setUserInputEnabled(false);
-                banner.addOnPageChangeListener(new OnPageChangeListener() {
+                /*banner.addOnPageChangeListener(new OnPageChangeListener() {
                     @Override
                     public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-                        /*if (positionOffset < 0.5) {
+                        *//*if (positionOffset < 0.5) {
                             llValue.setAlpha(1 - positionOffset * 2);
                         } else {
                             llValue.setAlpha(positionOffset);
-                        }*/
+                        }*//*
                         //llValue.setAlpha(1-positionOffset);
                     }
 
                     @Override
                     public void onPageSelected(int position) {
-                        DisplayWindowBannerDataBean bean = (DisplayWindowBannerDataBean) banner.getAdapter().getData(position);
+                        *//*DisplayWindowBannerDataBean bean = (DisplayWindowBannerDataBean) banner.getAdapter().getData(position);
                         setTextPrice(tvValue1, bean.getPrice1());
                         setTextPrice(tvValue2, bean.getPrice2());
-                        setAlphaAnimation(llValue);
+                        setAlphaAnimation(llValue);*//*
                     }
 
                     @Override
                     public void onPageScrollStateChanged(int state) {
                         String s = state + "";
                     }
-                });
+                });*/
                 BannerItem2Adapter bannerItemAdapter = new BannerItem2Adapter(bannerList, bean.getLink());
                 banner.setAdapter(bannerItemAdapter);
                 this.bannerList.add(banner);
@@ -592,6 +592,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
 
         @Override
         public void onBindView(BaseViewHolderExt holder, GoodModuleDataBean.ListObj data, int position, int size) {
+            setTextPrice(holder.getView(R.id.tvValue),data.getPrice());
             RatioImageView imageView = holder.getView(R.id.ivImage);
             Glide.with(mContext).load(data.getPicUrl()).into(imageView);
             imageView.setOnClickListener(new View.OnClickListener() {
@@ -600,6 +601,24 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                     LinkDataUtil.setLinkClick(mFragment, link);
                 }
             });
+        }
+        private void setTextPrice(TextView tv, String price) {
+            tv.setTypeface(OtfUtil.getBogleBold());
+            if (price != null && !price.isEmpty()) {
+                //String pri = String.format("%.2f", Float.valueOf(price));
+                String pri = PriceUtils.zHuan2(Double.parseDouble(price));
+                MySpannableString mySpan = new MySpannableString(mContext, "¥" + pri);
+                if (pri.contains(".")){
+                    mySpan.first("¥").size(10).first(pri.substring(pri.indexOf("."))).size(12);
+                }else {
+                    mySpan.first("¥").size(10);
+                }
+                tv.setText(mySpan);
+                tv.setBackgroundResource(R.drawable.bg_fde9e7_r20);
+            } else {
+                tv.setText("");
+                tv.setBackground(null);
+            }
         }
     }
 
@@ -626,6 +645,8 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             ConstraintLayout clItem = holder.getView(R.id.clItem);
             RatioImageView imageView1 = holder.getView(R.id.ivImage1);
             RatioImageView imageView2 = holder.getView(R.id.ivImage2);
+            setTextPrice(holder.getView(R.id.tvValue1),data.getPrice1());
+            setTextPrice(holder.getView(R.id.tvValue2),data.getPrice2());
             Glide.with(mContext).load(data.getPicUrl1()).into(imageView1);
             Glide.with(mContext).load(data.getPicUrl2()).into(imageView2);
             clItem.setOnClickListener(new View.OnClickListener() {
@@ -635,26 +656,27 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 }
             });
         }
-    }
-
-    private void setTextPrice(TextView tv, String price) {
-        tv.setTypeface(OtfUtil.getBogleBold());
-        if (price != null && !price.isEmpty()) {
-            //String pri = String.format("%.2f", Float.valueOf(price));
-            String pri = PriceUtils.zHuan2(Double.parseDouble(price));
-            MySpannableString mySpan = new MySpannableString(mContext, "¥" + pri);
-            if (pri.contains(".")){
-                mySpan.first("¥").size(10).first(pri.substring(pri.indexOf("."))).size(12);
-            }else {
-                mySpan.first("¥").size(10);
+        private void setTextPrice(TextView tv, String price) {
+            tv.setTypeface(OtfUtil.getBogleBold());
+            if (price != null && !price.isEmpty()) {
+                //String pri = String.format("%.2f", Float.valueOf(price));
+                String pri = PriceUtils.zHuan2(Double.parseDouble(price));
+                MySpannableString mySpan = new MySpannableString(mContext, "¥" + pri);
+                if (pri.contains(".")){
+                    mySpan.first("¥").size(10).first(pri.substring(pri.indexOf("."))).size(12);
+                }else {
+                    mySpan.first("¥").size(10);
+                }
+                tv.setText(mySpan);
+                tv.setBackgroundResource(R.drawable.bg_fde9e7_r20);
+            } else {
+                tv.setText("");
+                tv.setBackground(null);
             }
-            tv.setText(mySpan);
-            tv.setBackgroundResource(R.drawable.bg_fde9e7_r20);
-        } else {
-            tv.setText("");
-            tv.setBackground(null);
         }
     }
+
+
 
     private void setAlphaAnimation(View view) {
         Animation fadeOut = AnimationUtils.loadAnimation(mContext, R.anim.fade_out);

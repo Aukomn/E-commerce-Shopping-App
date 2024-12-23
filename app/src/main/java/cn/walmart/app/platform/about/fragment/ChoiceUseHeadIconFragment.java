@@ -72,7 +72,7 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
     private void initInfo() {
         mViewModel = new ViewModelProvider(this).get(IndividualViewModel.class);
         List<PictureBean> list = new ArrayList<>();
-        list.add(new PictureBean(1, true, R.mipmap.picture1));
+        list.add(new PictureBean(1, false, R.mipmap.picture1));
         list.add(new PictureBean(2, false, R.mipmap.picture2));
         list.add(new PictureBean(3, false, R.mipmap.picture3));
         list.add(new PictureBean(4, false, R.mipmap.picture4));

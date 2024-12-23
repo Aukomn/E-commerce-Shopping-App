@@ -117,7 +117,12 @@ public class AboutFragment extends BaseFragment {
                                 showToast("获取协议内容失败");
                                 return;
                             }
-                            Intent intent = new Intent(getActivity(), AptitudeActivity.class);
+                            Intent intent;
+                            if(1005==protocolId){
+                                 intent = new Intent(getActivity(), AptitudeActivity.class);
+                            }else{
+                                 intent = new Intent(getActivity(), ProtocolDetailActivity.class);
+                            }
                             intent.putExtra("detail", result.get(0));
                             startActivity(intent);
                         }, throwable -> {

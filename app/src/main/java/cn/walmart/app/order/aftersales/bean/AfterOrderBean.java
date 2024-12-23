@@ -70,6 +70,7 @@ public class AfterOrderBean {
         private Long id;
 
         private String returnCode;
+        private int orderSource;
 
         private String orderCode;
 
@@ -213,6 +214,14 @@ public class AfterOrderBean {
 
         public void setReturnCode(String returnCode) {
             this.returnCode = returnCode;
+        }
+
+        public int getOrderSource() {
+            return orderSource;
+        }
+
+        public void setOrderSource(int orderSource) {
+            this.orderSource = orderSource;
         }
 
         public String getOrderCode() {
@@ -469,6 +478,8 @@ public class AfterOrderBean {
             private Integer returnProductItemNum;
 
             private String productCname;
+            private int orderSource;
+
 
             private Object applyReturnAmount;
 
@@ -500,6 +511,14 @@ public class AfterOrderBean {
 
             public void setId(Object id) {
                 this.id = id;
+            }
+
+            public int getOrderSource() {
+                return orderSource;
+            }
+
+            public void setOrderSource(int orderSource) {
+                this.orderSource = orderSource;
             }
 
             public Long getSoItemId() {

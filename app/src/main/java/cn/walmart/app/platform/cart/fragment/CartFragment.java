@@ -49,9 +49,11 @@ import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.function.Consumer;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -1631,8 +1633,23 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         return;
                     }
                     //活动传100,优惠券200
-                    ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion("" + hermesListBean.get(baseViewHolder.getAdapterPosition()).getHermesId(),
-                            hermesListBean.get(baseViewHolder.getAdapterPosition()).getType() + ""));
+
+                    String storeId ="";
+                    for (NewCartBean.CartStoreListBean cartStoreListBean :mList){
+                        for (NewCartBean.CartStoreListBean.CartStoreHermesListBean cartStoreHermesListBean : cartStoreListBean.getCartStoreHermesList()) {
+                            for (NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean listBean : cartStoreHermesListBean.getItemList()) {
+                                if(Objects.equals(listBean.getItemId(), itemListBean.getItemId())){
+                                    storeId = String.valueOf(cartStoreListBean.getStoreId());
+                                }
+                            }
+                        }
+                    }
+                    NewCartBean.CartStoreListBean.CartStoreHermesListBean.HermesListBean bean = hermesListBean.get(baseViewHolder.getAdapterPosition());
+                    ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotionWithStoreId(
+                            "" + bean.getHermesId(),
+                            hermesListBean.get(baseViewHolder.getAdapterPosition()).getType() + "",
+                            storeId
+                    ));
                 }
             });
 
@@ -1699,7 +1716,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                 }
             });
-
+            Log.d("====getPicUrl==","=="+itemListBean.getPicUrl());
             Glide.with(getContext()).load(itemListBean.getPicUrl())
                     .placeholder(R.mipmap.ic_defualt_picture)
                     .error(R.mipmap.ic_defualt_picture)
@@ -1968,8 +1985,13 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         DialogUtil.dismissYJGLoadingDialog();
                         // 刷新购物车列表
                         if (o.getCode() != 0) {
-                            confirmCancelCatDialog(o.getMessage());
-//                            ToastUtil.alertCenter(getContext(), o.getMessage());
+                            // 返回格式：{"errorMessage":"库存不足:永安莴笋永安莴笋1","code":"130180","message":"库存不足:永安莴笋永安莴笋1","data":null}
+                            // 要求：弹层提示【库存不足】
+                            if (130180 == o.getCode()) {
+                                ToastUtil.alertCenter(requireContext(),"库存不足");
+                            }else {
+                                confirmCancelCatDialog(o.getMessage());
+                            }
                         } else {
                             //通知首页刷新对应商品的购买数量
                             EventBus.getDefault().post(new CartNumberEvent());

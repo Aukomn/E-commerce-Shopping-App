@@ -156,19 +156,20 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         if(specifyLocation != null){
             String placeCode = specifyLocation.getPlaceCode();
             List<WalmartCheckoutBean.PlaceList> placeList = specifyLocation.getPlaceList();
+            TextView tv=helper.getView(R.id.tv_location_index);
             if(placeCode != null && placeList != null && placeList.size() > 0){
                 for(WalmartCheckoutBean.PlaceList placeItem : placeList){
                     if(placeCode.equals(placeItem.getCode())){
                         helper.setText(R.id.tv_location_index, placeItem.getName());
                     }
                 }
+                tv.setHint("");
             } else {
-                TextView tv=helper.getView(R.id.tv_location_index);
                 tv.setHint("请选择");
                 tv.setText("");
                 if(isSureClick){
                     isSureClick=false;
-                    ToastUtil.alertCenter(mContext,"已取消设置，下单后请保持手机畅通");
+                    ToastUtil.alertCenter(mContext,"已关闭设置，下单后请保持手机畅通");
                 }
             }
         }

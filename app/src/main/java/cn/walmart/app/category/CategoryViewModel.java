@@ -49,7 +49,7 @@ public class CategoryViewModel extends BaseViewModel {
     public String sequenceId = "";
 
     public void getCateList(BaseFragment context) { //获取分类列表
-        if (TextUtils.isEmpty(ShareInfo.getInstance().getPositioner())){
+        if (TextUtils.isEmpty(ShareInfo.getInstance().getPositioner())) {
             categoryData.postValue(new CategoryEntity());
             return;
         }
@@ -126,6 +126,7 @@ public class CategoryViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
+                    hideLoading();
                     if (result.isSuccess()) {
                         if (!ObjectUtils.isEmpty(result) && result.getData().containsKey(body.getNavCategoryIds())) {
                             String str = result.getData().get(body.getNavCategoryIds());
@@ -148,7 +149,7 @@ public class CategoryViewModel extends BaseViewModel {
                                 }
                             }
                             isHaveNext = resp.isHaveNext;
-                            sequenceId = StringUtil.isEmpty(resp.sequenceId) ? "" : resp.sequenceId;
+                            sequenceId = StringUtil.isEmpty(resp.sequenceId) ? "" : resp.sequenceId.equals("empty") ? "" : resp.sequenceId;
 
                         } else {
                             if (isNewProduct == 1) {

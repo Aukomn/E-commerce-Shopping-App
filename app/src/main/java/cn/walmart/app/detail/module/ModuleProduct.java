@@ -1,6 +1,5 @@
 package cn.walmart.app.detail.module;
 
-import android.Manifest;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
@@ -29,11 +28,6 @@ import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.android.flexbox.FlexboxLayout;
-import com.karumi.dexter.Dexter;
-import com.karumi.dexter.listener.PermissionGrantedResponse;
-import com.karumi.dexter.listener.single.BasePermissionListener;
-import com.karumi.dexter.listener.single.CompositePermissionListener;
-import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.shuyu.gsyvideoplayer.GSYVideoManager;
 import com.shuyu.gsyvideoplayer.listener.GSYSampleCallBack;
 import com.sobot.chat.widget.timePicker.view.SobotWheelTime;
@@ -41,9 +35,11 @@ import com.youth.banner.Banner;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
@@ -68,9 +64,9 @@ import cn.walmart.app.detail.widget.GoodsControlVideo;
 import cn.walmart.app.detail.widget.ImageNumIndicator;
 import cn.walmart.app.detail.widget.StandardBottomSheet;
 import cn.walmart.app.detail.widget.VideoNumIndicator;
+import cn.walmart.app.detail.widget.VideoNumIndicatorCallBack;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
-import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.ThreadUtil;
 import cn.walmart.app.utils.ToastUtil;
@@ -84,6 +80,11 @@ public class ModuleProduct {
     private final GoodsDetailViewModel viewModel;
 
     private String mRestricDesc;
+    int maxPictureCount = 8;
+    int videoStart=-1;
+    int pictureStart=-1;
+
+
 
     public ModuleProduct(HyperBaseFragment fragment, GoodsDetailViewModel viewModel, ModuleProductBinding binding) {
         this.binding = binding;
@@ -115,7 +116,7 @@ public class ModuleProduct {
             CouponBottomSheet bottomSheet = new CouponBottomSheet(viewModel);
             bottomSheet.show(fragment.getChildFragmentManager(), "coupon_sheet");
         });
-        binding.tvGoodsLimit.setOnClickListener(v->{
+        binding.tvGoodsLimit.setOnClickListener(v -> {
             ShowCallDialog(mRestricDesc);
         });
     }
@@ -125,9 +126,10 @@ public class ModuleProduct {
      * 限购说明弹框
      */
     private PopupWindow popupWindowCall;
-    private void ShowCallDialog(String desc){
-        if(popupWindowCall!=null){
-            if(popupWindowCall.isShowing()){
+
+    private void ShowCallDialog(String desc) {
+        if (popupWindowCall != null) {
+            if (popupWindowCall.isShowing()) {
                 return;
             }
         }
@@ -139,7 +141,7 @@ public class ModuleProduct {
         WindowManager.LayoutParams lp = fragment.getActivity().getWindow().getAttributes();
         lp.alpha = 0.8f;
         fragment.getActivity().getWindow().setAttributes(lp);
-        TextView tv_titlevalue=inflateCard.findViewById(R.id.tv_titlevalue);
+        TextView tv_titlevalue = inflateCard.findViewById(R.id.tv_titlevalue);
         tv_titlevalue.setText(desc);
         popupWindowCall.setOnDismissListener(new PopupWindow.OnDismissListener() {
             @Override
@@ -161,24 +163,49 @@ public class ModuleProduct {
 
     public void initViewModel() {
         viewModel.bannerList.observe(fragment, list -> {
-            Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
-            BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list.stream().limit(8).collect(Collectors.toList()), this::videoFullWindows);
-            banner.setAdapter(adapter);
-            boolean hasVideo = false;
-            for (int i = 0; i < list.stream().limit(8).collect(Collectors.toList()).size(); i++) {
+            int videoCount = 0;
+
+            for (int i = 0; i < list.size(); i++) {
                 if (list.get(i).type == 7) {
-                    hasVideo = true;
+                    videoCount++;
+                    if (videoStart<0){
+                        videoStart=i;
+                    }
+                }else {
+                    if (pictureStart<0){
+                        pictureStart=i;
+                    }
+                }
+
+                if (i - videoCount == maxPictureCount) {
                     break;
                 }
             }
+
+            maxPictureCount+=videoCount;
+
+            Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
+            BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list.stream().limit(maxPictureCount).collect(Collectors.toList()), this::videoFullWindows);
+            banner.setAdapter(adapter);
+
             banner.removeIndicator();
-            if (hasVideo) {
+            if (videoCount > 0) {
                 VideoNumIndicator videoNumIndicator = new VideoNumIndicator(fragment.getContext());
-                videoNumIndicator.setList(new ArrayList<>(Objects.requireNonNull(viewModel.bannerList.getValue()).stream().limit(8).collect(Collectors.toList())));
+                videoNumIndicator.setList(new ArrayList<>(Objects.requireNonNull(viewModel.bannerList.getValue()).stream().limit(maxPictureCount).collect(Collectors.toList())));
                 banner.setIndicator(videoNumIndicator);
+                videoNumIndicator.setCallBack(new VideoNumIndicatorCallBack() {
+                    @Override
+                    public void click(int index) {
+                        if (index==0){
+                            banner.setCurrentItem(videoStart+1);
+                        }else {
+                            banner.setCurrentItem(pictureStart+1);
+                        }
+                    }
+                });
                 banner.setOnBannerListener((data, position) -> {
                     ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
-                    startToImageActivity(new ArrayList<>(newList.stream().limit(8).filter(it -> it.type != 7).collect(Collectors.toList())), position);
+                    startToImageActivity(new ArrayList<>(newList.stream().limit(maxPictureCount).filter(it -> it.type != 7).collect(Collectors.toList())), position);
                 });
                 banner.addOnPageChangeListener(new OnSimplePageChangeListener() {
                     @Override
@@ -288,6 +315,42 @@ public class ModuleProduct {
                 binding.groupNewPrice.setVisibility(View.GONE);
             }
 
+            if (it.deliveryTypes != null && !TextUtils.isEmpty(it.deliveryTypes)) {
+                binding.tvGoodsDeliveryType.setVisibility(View.VISIBLE);
+                int type;
+                try {
+//                    type = Integer.parseInt(it.deliveryTypes.split(",")[0]);
+                    type = Integer.parseInt(it.deliveryTypes);
+                } catch (Exception e) {
+                    binding.tvGoodsDeliveryType.setVisibility(View.GONE);
+                    return;
+                }
+                switch (type) {
+                    case 1:
+                        binding.tvGoodsDeliveryType.setText("极速达");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagFastDelivery);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f0071dc_r3));
+                        break;
+                    case 2:
+                        binding.tvGoodsDeliveryType.setText("准时达");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagHalfDayDelivery);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f54b92a_r3));
+                        break;
+                    case 3:
+                        binding.tvGoodsDeliveryType.setText("全城配");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagCityWideDelivery);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f8e360d_r3));
+                        break;
+                    case 4:
+                        binding.tvGoodsDeliveryType.setText("全球购");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagGlobalPurchasing);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f6a00b4_r3));
+                        break;
+                }
+            } else {
+                binding.tvGoodsDeliveryType.setVisibility(View.GONE);
+            }
+
         });
         viewModel.mpRestrictVO.observe(fragment, it -> {
             binding.groupGoodsLimit.setVisibility(it == null || it.restrictType == null ? View.GONE : View.VISIBLE);
@@ -392,73 +455,67 @@ public class ModuleProduct {
         binding.tvGoodsAddress.setText(ShareInfo.getInstance().getAddress(true));
         viewModel.goodsDelivery.observe(fragment, it -> {
 
-            if (it != null && it.getDeliveryType()!=null){
-                binding.tvGoodsDeliveryType.setVisibility(View.VISIBLE);
-                switch (it.getDeliveryType()) {
-                    case 1:
-                        binding.tvGoodsDeliveryType.setText("极速达");
-                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagFastDelivery);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f0071dc_r3));
-                        break;
-                    case 2:
-                        binding.tvGoodsDeliveryType.setText("准时达");
-                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagHalfDayDelivery);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f54b92a_r3));
-                        break;
-                    case 3:
-                        binding.tvGoodsDeliveryType.setText("全城配");
-                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagCityWideDelivery);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f8e360d_r3));
-                        break;
-                    case 4:
-                        binding.tvGoodsDeliveryType.setText("全球购");
-                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagGlobalPurchasing);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f6a00b4_r3));
-                        break;
-                }
-            }else {
-                binding.tvGoodsDeliveryType.setVisibility(View.GONE);
-            }
-
             if (it != null && it.getDeliveryday() != null) {
-                String cutOffTime=it.getCutOffTime();
-
-                String day="";
-                if (isAfter(cutOffTime,"yyyy-MM-dd HH:mm:ss")){
-                    day="明天";
-                }
                 try {
-                    SimpleDateFormat outputFormat = new SimpleDateFormat("HH:mm");
-                    // 解析日期时间字符串为Date对象
-                    Date date = SobotWheelTime.dateFormat.parse(cutOffTime);
-                    // 格式化Date对象为仅包含时间部分的字符串
-                    cutOffTime = day+outputFormat.format(date);
+                    String cutOffTime = it.getCutOffTime();
 
+                    String dateFormat = "yyyy-MM-dd";
+                    String timeFormat = "HH:mm";
+
+                    String givenDateTimeStr = changeCutOffTime(cutOffTime, dateFormat);
+                    String timeString = changeCutOffTime(cutOffTime, timeFormat);
+
+                    if (getDay(givenDateTimeStr, dateFormat) < 0) {
+                        if (isAfterTime(timeString, timeFormat)) {
+                            cutOffTime = "明天" + timeString;
+                        } else {
+                            cutOffTime = timeString;
+                        }
+                    } else {
+                        String dayString = getDayString(givenDateTimeStr, dateFormat);
+                        cutOffTime = dayString + timeString;
+                    }
+
+
+//                String day = "";
+//                if (isAfter(cutOffTime, "yyyy-MM-dd HH:mm:ss")) {
+//                    day = "明天";
+//                }
+//                try {
+//                    SimpleDateFormat outputFormat = new SimpleDateFormat("HH:mm");
+//                    // 解析日期时间字符串为Date对象
+//                    Date date = SobotWheelTime.dateFormat.parse(cutOffTime);
+//                    // 格式化Date对象为仅包含时间部分的字符串
+//                    cutOffTime = day + outputFormat.format(date);
+//
+//                } catch (ParseException e) {
+//
+//                }
+
+
+                    if (it.getDeliveryday() == 0) {
+                        binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快%s前送达(大家电除外)",
+                                cutOffTime, it.getDeliveryStartTime()));
+                    } else if (it.getDeliveryday() == 1) {
+                        binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快明天%s送达(大家电除外)",
+                                cutOffTime, it.getDeliveryStartTime()
+                        ));
+                    } else if (it.getDeliveryday() == 2) {
+                        binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快后天%s送达(大家电除外)",
+                                cutOffTime, it.getDeliveryStartTime()
+                        ));
+                    } else {
+                        binding.tvGoodsTimeTips.setText(
+                                String.format(Locale.getDefault(),
+                                        "%s前下单，预计最快%s送达(大家电除外)",
+                                        DateUtil.formatDate(new Date(System.currentTimeMillis() + it.getDeliveryday() * 1000 * 60 * 60 * 24),
+                                                DateUtil.DateFormatMd),
+                                        cutOffTime, it.getDeliveryStartTime()
+                                )
+                        );
+                    }
                 } catch (ParseException e) {
 
-                }
-
-
-                if (it.getDeliveryday() == 0) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快%s前送达(大家电除外)，具体以您在结算页选择的配送时间而定",
-                           cutOffTime, it.getDeliveryEndTime()));
-                } else if (it.getDeliveryday() == 1) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快明天%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
-                            cutOffTime,it.getDeliveryEndTime()
-                    ));
-                } else if (it.getDeliveryday() == 2) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "%s前下单，预计最快后天%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
-                            cutOffTime,it.getDeliveryEndTime()
-                    ));
-                } else {
-                    binding.tvGoodsTimeTips.setText(
-                            String.format(Locale.getDefault(),
-                                    "%s前下单，预计最快%s送达(大家电除外)，具体以您在结算页选择的配送时间而定",
-                                    DateUtil.formatDate(new Date(System.currentTimeMillis() + it.getDeliveryday() * 1000 * 60 * 60 * 24),
-                                            DateUtil.DateFormatMd),
-                                    cutOffTime,it.getDeliveryEndTime()
-                            )
-                    );
                 }
             } else {
                 binding.tvGoodsTimeTips.setText("");
@@ -469,20 +526,62 @@ public class ModuleProduct {
 
     private void videoFullWindows(String videoUrl) {
         if (viewModel.bannerList.getValue() == null) return;
-        ArrayList<String> images = new ArrayList<>(viewModel.bannerList.getValue().stream().limit(8).filter(it -> it.type != 7).map(it -> it.pictureUrl).collect(Collectors.toList()));
+        ArrayList<String> images = new ArrayList<>(viewModel.bannerList.getValue().stream().limit(maxPictureCount).filter(it -> it.type != 7).map(it -> it.pictureUrl).collect(Collectors.toList()));
         fragment.start(GoodsFullFragment.newInstance(videoUrl, images, 0, 0));
     }
 
     private void startToImageActivity(ArrayList<GoodsBannerBean> list, int index) {
-        fragment.start(GoodsImageFragment.newInstance(new ArrayList<>(list.stream().map(it -> it.pictureUrl).limit(8).collect(Collectors.toList())), index));
+        fragment.start(GoodsImageFragment.newInstance(new ArrayList<>(list.stream().map(it -> it.pictureUrl).limit(maxPictureCount).collect(Collectors.toList())), index));
     }
 
 
-    private  boolean isAfter(String cutOffTime, String format) {
+    private boolean isAfter(String cutOffTime, String format) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern(format);
         LocalDateTime targetTime = LocalDateTime.parse(cutOffTime, formatter);
         LocalDateTime currentTime = LocalDateTime.now();
         return currentTime.isAfter(targetTime);
+    }
+
+    private boolean isAfterTime(String cutOffTime, String format) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(format);
+        LocalTime targetTime = LocalTime.parse(cutOffTime, formatter);
+        LocalTime currentTime = LocalTime.now();
+        return currentTime.isAfter(targetTime);
+    }
+
+    private String changeCutOffTime(String cutOffTime, String format) throws ParseException {
+//        SimpleDateFormat outputFormat = new SimpleDateFormat("HH:mm");
+        SimpleDateFormat outputFormat = new SimpleDateFormat(format);
+
+        // 解析日期时间字符串为Date对象
+        Date date = SobotWheelTime.dateFormat.parse(cutOffTime);
+        // 格式化Date对象为仅包含时间部分的字符串
+        return outputFormat.format(date);
+    }
+
+
+    private int getDay(String givenDateTimeStr, String format) throws ParseException {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(format);
+        LocalDate givenDateTime = LocalDate.parse(givenDateTimeStr, formatter);
+        LocalDate currentDateTime = LocalDate.now();
+        return (int) ChronoUnit.DAYS.between(currentDateTime, givenDateTime);
+
+    }
+
+
+    private String getDayString(String givenDateTimeStr, String format) throws ParseException {
+
+        int day = getDay(givenDateTimeStr, format);
+        switch (day) {
+            case 0:
+                return "";
+            case 1:
+                return "明天";
+            case 2:
+                return "后天";
+            default:
+                return givenDateTimeStr;
+        }
     }
 
 

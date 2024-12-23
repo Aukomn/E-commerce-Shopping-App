@@ -15,6 +15,7 @@ import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -164,7 +165,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
 
                     @Override
                     public void onBind(BaseViewHolder holder, int position) {
-                        LinearLayout user_info=holder.getView(R.id.user_info);
+                        RelativeLayout user_info=holder.getView(R.id.user_info);
                         TextView tv_phone_desc=holder.getTextView(R.id.tv_phone_desc);
                         TextView tv_name_phone_desc=holder.getTextView(R.id.tv_name_phone_desc);
                         if(position==0){
@@ -235,7 +236,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
 
                     @Override
                     public void onBind(BaseViewHolder holder, int position) {
-                        LinearLayout user_info=holder.getView(R.id.user_info);
+                        RelativeLayout user_info=holder.getView(R.id.user_info);
                         TextView tv_name_phone_desc=holder.getTextView(R.id.tv_name_phone_desc);
                         TextView tv_phone_desc=holder.getTextView(R.id.tv_phone_desc);
                         if(position==0){
