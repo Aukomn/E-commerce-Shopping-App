@@ -7,6 +7,10 @@ import android.text.TextUtils;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+import com.trello.rxlifecycle3.android.ActivityEvent;
+
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.List;
@@ -14,6 +18,7 @@ import java.util.List;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.category.CategoryBackFragment;
@@ -21,8 +26,11 @@ import cn.walmart.app.category.CategoryBackFragment;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.launcher.PrivacyBigRoundDialog;
+import cn.walmart.app.launcher.PrivacyEmptyFragment;
 import cn.walmart.app.launcher.PrivacyViewModel;
 import cn.walmart.app.launcher.bean.EntryTerm;
+import cn.walmart.app.launcher.bean.SignEntry;
+import cn.walmart.app.launcher.bean.SignEntryResponse;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
@@ -38,8 +46,11 @@ import cn.walmart.app.platform.search.fragment.SearchAllFragment;
 import cn.walmart.app.platform.usercenter.fragment.MoneyCardFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.H5WebFragment;
+import io.reactivex.Observable;
 import io.reactivex.SingleObserver;
+import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
+import io.reactivex.schedulers.Schedulers;
 
 /**
  * link跳转动作处理(全局通用)
@@ -54,14 +65,16 @@ public class LinkDataUtil {
                 String data = bean.getData();
                 if (!TextUtils.isEmpty(data)) {
                     //                String data = "https://h5-qa-happ.walmartmobile.cn/index.html#/pages/activity/lucky-turntable?hermesId=2412080000062741&storeIds=2410170000000004&positioner=2410170000000004-1-0";
-                    if (data.contains("/pages/activity/lucky-turntable")) {//大转盘，特殊处理
+                    if (data.contains("/pages/activity/lucky-turntable")) { //大转盘，特殊处理
                         if (AccountHelper.getInstance().isLogin()) {
                             data += "&ut=" + AccountHelper.getInstance().getToken() + "&positioner=" + ShareInfo.getInstance().getPositioner();
-                            if (CacheUtil.loadPrefsBoolean(mFragment.getContext(), Constant.prefs.LAUNCHER_BIG_ROUND_PRIVACY_AGREEMENT, false)) {
+
+                            if (CacheUtil.loadPrefsBoolean(mFragment.getContext(), Constant.prefs.KEY_PRIVACY_NOTIFICATION, false)) {
                                 mFragment.start(H5WebFragment.getInstance(data));
                             } else {
                                 showBigRound(data, mFragment);
                             }
+
                         } else {
                             goToLogin();
                         }
@@ -216,22 +229,32 @@ public class LinkDataUtil {
     }
 
     private static PrivacyViewModel viewModel;
+
     private static void showBigRound(String data, BaseFragment fragment) {
-        if (viewModel == null){
+        if (viewModel == null) {
             viewModel = new ViewModelProvider(fragment).get(PrivacyViewModel.class);
             viewModel.bigRoundLiveData.observe(fragment.getViewLifecycleOwner(), entryTerms -> {
-                PrivacyBigRoundDialog dialog = PrivacyBigRoundDialog.instance(fragment.getContext().getString(R.string.choujiang_xieyi), entryTerms);
-                dialog.setOnConfirmListener(agree -> {
-                    if (agree) {
-                        CacheUtil.savePrefs(fragment.getContext(), Constant.prefs.LAUNCHER_BIG_ROUND_PRIVACY_AGREEMENT, true);
-                        fragment.start(H5WebFragment.getInstance(data));
-                    }
-                    dialog.dismiss();
-                });
-                dialog.show(fragment.getFragmentManager(), PrivacyBigRoundDialog.class.getName());
+                if (entryTerms == null || entryTerms.size() == 0) {
+                    fragment.start(H5WebFragment.getInstance(data));
+                } else {
+                    PrivacyBigRoundDialog dialog = PrivacyBigRoundDialog.instance(fragment.getContext().getString(R.string.choujiang_xieyi), entryTerms);
+                    dialog.setOnConfirmListener(agree -> {
+                        if (agree) {
+                            CacheUtil.savePrefs(fragment.getContext(), Constant.prefs.KEY_PRIVACY_NOTIFICATION, true);
+                            final String json = CacheUtil.loadPrefsString(fragment.getContext(), "big_round_entry_protocol", null);
+                            final List<SignEntry> entries = new Gson().fromJson(json, new TypeToken<List<SignEntry>>() {
+                            }.getType());
+                            viewModel.signEntry(fragment, entries);
+                            fragment.start(H5WebFragment.getInstance(data));
+                        }
+                        dialog.dismiss();
+                    });
+                    dialog.show(fragment.getFragmentManager(), PrivacyBigRoundDialog.class.getName());
+                }
             });
         }
         viewModel.getBigRoundPrivacy(fragment);
 
     }
+
 }

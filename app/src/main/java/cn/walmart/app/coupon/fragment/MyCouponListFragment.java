@@ -110,6 +110,7 @@ public class MyCouponListFragment extends BaseFragment {
                 .build());
         rv_coupons_list.setAdapter(couponsItemAdapter);
 //        mRefreshLy.setEnableRefresh(true);
+        mRefreshLy.setEnableLoadMore(false);
         mRefreshLy.setOnRefreshListener(refreshLayout -> {
             if (couponsItemAdapter.getFooterLayoutCount() > 0) {
                 couponsItemAdapter.removeAllFooterView();

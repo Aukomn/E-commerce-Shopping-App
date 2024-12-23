@@ -466,6 +466,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                 );
 
             }
+            recommendGoodsRV.setItemAnimator(null);
             recommendGoodsRV.setAdapter(mGoodsListAdapter);
         }
         if (mPageNum == 1) {

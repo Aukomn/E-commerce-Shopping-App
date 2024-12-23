@@ -76,6 +76,7 @@ public class CouponListDialog extends DialogFragment {
     List<WalmartCheckoutBean.CouponList> couponList;
     //最佳优惠
     List<String> bestCouponList = new ArrayList<>();
+    List<String> currrentCouponList = new ArrayList<>();
 
     public Map<String, Integer> couponsStatus;
     //优惠金额
@@ -83,9 +84,10 @@ public class CouponListDialog extends DialogFragment {
 
     BaseFragment mFragment;
 
-    public CouponListDialog(Context context, BaseFragment fragment, List<WalmartCheckoutBean.CouponList> couponList, List<String> bestCouponList, double discountAmount) {
+    public CouponListDialog(Context context, BaseFragment fragment, List<WalmartCheckoutBean.CouponList> couponList, List<String> bestCouponList,List<String> currentCouponList, double discountAmount) {
         this.couponList = couponList;
         this.bestCouponList = bestCouponList;
+        this.currrentCouponList=currentCouponList;
         this.discountAmount = discountAmount;
         this.mFragment = fragment;
         couponsAvailable = new ArrayList<>();
@@ -258,6 +260,7 @@ public class CouponListDialog extends DialogFragment {
             fragment.setBaseFragment(mFragment);
             fragment.setBestCouponList(bestCouponList);
             fragment.setDiscountAmount(discountAmount);
+            fragment.setCurrentCouponList(currrentCouponList);
             fragments.add(fragment);
         }
         return fragments;

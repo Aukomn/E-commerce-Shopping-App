@@ -157,7 +157,7 @@ public class PlatformHomeFragment extends BaseFragment {
     @BindView(R.id.ly_search_bar)
     View mSearchBarLy;
 
-    @BindView(R.id.ly_search_bar_style_A)
+    @BindView(R.id.searchLayoutBg)
     View mSearchBarLy_style_A;
 
     @BindView(R.id.city_name)
@@ -600,7 +600,7 @@ public class PlatformHomeFragment extends BaseFragment {
 //                var searchLayoutNewWidth: Float =
 //                    LL_SEARCH_MAX_WIDTH - dy * 0.5f //此处 * 1.3f 可以设置搜索框宽度缩放的速率  安 居客的效果的代码
                 float searchLayoutNewWidth = LL_SEARCH_MAX_WIDTH - dy * 1.3f; //此处 * 1.3f 可以设置搜索框宽度缩放的速率  京东效果
-                float titleNewTopMargin = (float) (TV_TITLE_MAX_TOP_MARGIN - dy * 0.5);
+                float titleNewTopMargin = (float) (TV_TITLE_MAX_TOP_MARGIN - dy * 0.25);
                 //处理布局的边界问题
                 if (searchLayoutNewWidth < LL_SEARCH_MIN_WIDTH) {
                     searchLayoutNewWidth = LL_SEARCH_MIN_WIDTH;
@@ -628,6 +628,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     titleAlpha = 0f;
                 }
                 llLocationAddress.setAlpha(titleAlpha);
+                mSearchBarLy_style_A.setAlpha(1f-titleAlpha);
                 searchLayoutParams.topMargin = (int) searchLayoutNewTopMargin;
                 searchLayoutParams.width = (int) searchLayoutNewWidth;
                 ly_search_style_A.setLayoutParams(searchLayoutParams);
@@ -769,9 +770,10 @@ public class PlatformHomeFragment extends BaseFragment {
             mAddressViewModel.addressInfosLiveData.observe(this, new Observer<List<AddressListItem>>() {
                 @Override
                 public void onChanged(List<AddressListItem> infos) {
+                    LogUtils.i(TAG, "addressInfosLiveData addressInfoSize:" + (infos == null ? "null" : infos.size()));
                     if (AccountHelper.getInstance().isLogin()) {
                         if (infos != null && infos.isEmpty()) {//地址为空
-                            showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
+                            showNoAddressLocationPopup(1, LocationManager.getInstance().locationAndGpsEnable());
                         }
                     }
                 }
@@ -779,6 +781,7 @@ public class PlatformHomeFragment extends BaseFragment {
             mAddressViewModel.callAddressChangeLiveData.observe(this, new Observer<Boolean>() {
                 @Override
                 public void onChanged(Boolean success) {
+                    LogUtils.i(TAG, "callAddressChangeLiveData success:" + success);
                     mLocationEnable = false;
                     ShareInfo.getInstance().setPositionerInited(true);
                     if (success == null) return;
@@ -789,9 +792,9 @@ public class PlatformHomeFragment extends BaseFragment {
                     }
                     if (AccountHelper.getInstance().isLogin()) {
                         EventBus.getDefault().post(new CartNumberEvent());
-                        if (!mAddressViewModel.hasAddress()) {
-                            showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
-                        }
+//                        if (!mAddressViewModel.hasAddress()) {
+//                            showNoAddressLocationPopup(2, LocationManager.getInstance().locationAndGpsEnable());
+//                        }
                     }
                 }
             });
@@ -887,7 +890,8 @@ public class PlatformHomeFragment extends BaseFragment {
         });
     }
 
-    private void showNoAddressLocationPopup(boolean isOpenLocation) {
+    private void showNoAddressLocationPopup(int source, boolean isOpenLocation) {
+        LogUtils.e(TAG, "showNoAddressLocationPopup source:" + source);
         //每天弹一次
         String noAddressPopRecordKey = "noAddressPopRecord";
         long noAddressPopRecordDate = PreferenceUtil.getLong(getContext(), noAddressPopRecordKey, 0);

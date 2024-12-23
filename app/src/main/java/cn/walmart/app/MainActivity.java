@@ -64,6 +64,7 @@ public class MainActivity extends BaseActivity {
         if (hasFocus) {
             List<String> clipboardStrs = ClipboardManagerUtil.getClipboardStrs(this);
             for (String str : clipboardStrs) {
+                Log.e("bringData", str);
                 if (str.contains("bringData")) {
                     try {
                         if (str.contains("sourceType") && str.contains("sourceParameter")) {
@@ -73,7 +74,8 @@ public class MainActivity extends BaseActivity {
                             CacheUtil.savePrefs(App.getInstance(), "sourceParameter", JSONObjectParameter.getString("sourceParameter"));
                         } else if (str.contains("shareCode")) {
                             JSONObject jsonObject = new JSONObject(str);
-                            CacheUtil.savePrefs(App.getInstance(), "shareCode", jsonObject.getString("shareCode"));
+                            JSONObject JSONObjectParameter = jsonObject.getJSONObject("bringData");
+                            CacheUtil.savePrefs(App.getInstance(), "shareCode", JSONObjectParameter.getString("shareCode"));
                         }
                     } catch (JSONException e) {
                         throw new RuntimeException(e);
@@ -161,7 +163,7 @@ public class MainActivity extends BaseActivity {
         }
 
 
-        if (!StringUtil.isEmpty(data) && data.startsWith("lianshenghlb://cn.walmart.app")) {
+        if (!StringUtil.isEmpty(data) && data.startsWith("lianshenghlb://cn.walmart.app") && data.contains("=") && data.split("=").length > 0) {
             CacheUtil.savePrefs(App.getInstance(), "shareCode", data.split("=")[1]);
         }
 

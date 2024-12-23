@@ -32,6 +32,7 @@ import cn.walmart.app.databinding.FragmentOrderBinding;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.flutter.HyperFlutterActivity;
+import cn.walmart.app.flutter.RealBackEvent;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
@@ -109,6 +110,11 @@ public class OrderFragment extends BaseFragment {
         }
     }
 
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onLoginSuccess(RealBackEvent event) {
+        pop();
+    }
+
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_order;
@@ -165,14 +171,14 @@ public class OrderFragment extends BaseFragment {
 
                     });
                     rbtn_network_order.setChecked(true);
-                }catch (Exception e){
+                } catch (Exception e) {
                     e.printStackTrace();
                     rbtn_store_order.setActivated(false);
                     rbtn_network_order.setActivated(true);
                     DialogUtil.dismissYJGLoadingDialog();
                 }
 
-            }else if(checkedId == R.id.rbtn_network_order){
+            } else if (checkedId == R.id.rbtn_network_order) {
                 rbtn_store_order.setActivated(false);
                 rbtn_network_order.setActivated(true);
 
