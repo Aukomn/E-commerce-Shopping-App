@@ -31,10 +31,21 @@ public class ApplySaleListAdapter extends BaseQuickAdapter<MyorderdetailOrderBea
                  TextView tv_food_introduce= baseViewHolder.getView(R.id.tv_food_introduce);
                   TextView tv_price= baseViewHolder.getView(R.id.tv_price);
                   TextView tv_number= baseViewHolder.getView(R.id.tv_number);
-                  Glide.with(mContext).load(itemsDTO.productPicPath).apply(GlideUtils.circleCrop(8)).into(iv_food);
+                  ImageView iv_reduce=baseViewHolder.getView(R.id.iv_reduce);
+                  ImageView iv_add=baseViewHolder.getView(R.id.iv_add);
+
+
+                  Glide.with(mContext).load(itemsDTO.productPicPath)
+                          .placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder)
+                          .apply(GlideUtils.circleCrop(8)).into(iv_food);
                   tv_food_introduce.setText(itemsDTO.productCname);
                   MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO supportedReturnTypesDTO=  itemsDTO.getSupportedReturnTypes().get(0);
                   tv_price.setText(itemsDTO.getProductPriceSale());
+                  if(Integer.parseInt(itemsDTO.getApplynum())<Integer.parseInt(supportedReturnTypesDTO.getAvailableReturnProductItemNum())){
+
+                  }else {
+                      iv_reduce.setImageResource(R.mipmap.jianjian_shop_icons);
+                  }
                    if(BigDecimalUtils.compareBig1(supportedReturnTypesDTO.getReturnedReturnProductItemNum(),"0")){
                        tv_applyreturnamount.setText("已售后"+new BigDecimal(supportedReturnTypesDTO.getReturnedReturnProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString()+"件");
                        tv_applyreturnamount.setVisibility(View.VISIBLE);

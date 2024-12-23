@@ -154,6 +154,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                 }else {
                     Glide.with(mContext)
                             .load(item.allItems.get(position).productPicPath)
+                            .placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder)
                             .apply(GlideUtils.circleCrop(8))
                             .into(imageView);
                 }
