@@ -72,16 +72,16 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/dp_8"
         android:scrollbars="none">
-        <LinearLayout
+        <!--<LinearLayout
             android:id="@+id/llScrollChild"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_marginTop="@dimen/dp_8"
+            android:orientation="vertical">-->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvList"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:paddingEnd="@dimen/dp_12"/>
-        </LinearLayout>
+                android:layout_height="wrap_content" />
+       <!-- </LinearLayout>-->
     </HorizontalScrollView>
 </LinearLayout>
