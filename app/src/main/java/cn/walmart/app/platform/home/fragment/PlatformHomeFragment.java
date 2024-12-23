@@ -769,9 +769,10 @@ public class PlatformHomeFragment extends BaseFragment {
             mAddressViewModel.addressInfosLiveData.observe(this, new Observer<List<AddressListItem>>() {
                 @Override
                 public void onChanged(List<AddressListItem> infos) {
+                    LogUtils.i(TAG, "addressInfosLiveData addressInfoSize:" + (infos == null ? "null" : infos.size()));
                     if (AccountHelper.getInstance().isLogin()) {
                         if (infos != null && infos.isEmpty()) {//地址为空
-                            showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
+                            showNoAddressLocationPopup(1, LocationManager.getInstance().locationAndGpsEnable());
                         }
                     }
                 }
@@ -779,6 +780,7 @@ public class PlatformHomeFragment extends BaseFragment {
             mAddressViewModel.callAddressChangeLiveData.observe(this, new Observer<Boolean>() {
                 @Override
                 public void onChanged(Boolean success) {
+                    LogUtils.i(TAG, "callAddressChangeLiveData success:" + success);
                     mLocationEnable = false;
                     ShareInfo.getInstance().setPositionerInited(true);
                     if (success == null) return;
@@ -789,9 +791,9 @@ public class PlatformHomeFragment extends BaseFragment {
                     }
                     if (AccountHelper.getInstance().isLogin()) {
                         EventBus.getDefault().post(new CartNumberEvent());
-                        if (!mAddressViewModel.hasAddress()) {
-                            showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
-                        }
+//                        if (!mAddressViewModel.hasAddress()) {
+//                            showNoAddressLocationPopup(2, LocationManager.getInstance().locationAndGpsEnable());
+//                        }
                     }
                 }
             });
@@ -887,7 +889,8 @@ public class PlatformHomeFragment extends BaseFragment {
         });
     }
 
-    private void showNoAddressLocationPopup(boolean isOpenLocation) {
+    private void showNoAddressLocationPopup(int source, boolean isOpenLocation) {
+        LogUtils.e(TAG, "showNoAddressLocationPopup source:" + source);
         //每天弹一次
         String noAddressPopRecordKey = "noAddressPopRecord";
         long noAddressPopRecordDate = PreferenceUtil.getLong(getContext(), noAddressPopRecordKey, 0);
