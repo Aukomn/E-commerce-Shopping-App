@@ -151,10 +151,10 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             /*if (deW+w1+w2+w3 > itemWidth){
                 llCoupon3.setVisibility(View.GONE);
             }*/
-            if (deW+w1+w2 > itemWidth - ScreenUtils.dp2px(16)){
+            if (deW+w1+w2 > itemWidth - ScreenUtils.dp2px(20)){
                 llCoupon2.setVisibility(View.GONE);
             }
-            if (deW+w1 > itemWidth - ScreenUtils.dp2px(16)){
+            if (deW+w1 > itemWidth - ScreenUtils.dp2px(20)){
                 llCoupon1.setVisibility(View.GONE);
             }
         } else {
