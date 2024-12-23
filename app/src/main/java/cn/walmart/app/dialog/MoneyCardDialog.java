@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.R;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.platform.usercenter.adapters.UserMoneyCardListAdapter;
@@ -80,6 +81,7 @@ public class MoneyCardDialog extends BaseDialog {
             }
         };
         ivClose.setOnClickListener(onClickListener);
+        ShareInfo.getInstance().setNew(false);
     }
 
     /**
