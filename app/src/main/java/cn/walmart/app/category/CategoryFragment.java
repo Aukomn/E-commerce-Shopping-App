@@ -81,7 +81,7 @@ public class CategoryFragment extends BaseFragment {
     private final ThreeCategoryAdapter threeCategoryAdapter = new ThreeCategoryAdapter();
 
     private final List<CategoryProductEntity> categoryProducts = new ArrayList<>();
-    private final CategoryProductAdapter productAdapter = new CategoryProductAdapter(categoryProducts);
+    private final CategoryProductAdapter productAdapter = new CategoryProductAdapter(categoryProducts, 1);
 
     // 标记1级分类的当前选定的index
     private int firstIndex = 0;
@@ -329,6 +329,8 @@ public class CategoryFragment extends BaseFragment {
 
         primaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
+            //获取分类刷新筛选标签
+            setSelectTagNewStatue();
             //  刷新二级分类列表、三级分类列表 、 商品列表数据
             mViewModel.isNewProduct = 1;
             mViewModel.isHaveNext = 0;
@@ -356,6 +358,8 @@ public class CategoryFragment extends BaseFragment {
         binding.rvSecondaryCategory.setAdapter(secondaryCategoryAdapter);
         secondaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
+            //获取分类刷新筛选标签
+            setSelectTagNewStatue();
             mViewModel.isNewProduct = 1;
             mViewModel.isHaveNext = 0;
             mViewModel.sequenceId = "";
@@ -520,6 +524,8 @@ public class CategoryFragment extends BaseFragment {
                 params.setSequenceId("");
                 params.firstPage();
                 mViewModel.isNewProduct = 1;
+                //获取分类刷新筛选标签
+                setSelectTagNewStatue();
                 // 和下拉刷新相反，加载下一分类
                 // 有三级分类的情况
                 if (threeCategoryAdapter.getData() != null && threeCategoryAdapter.getData().size() > 0) {
@@ -671,7 +677,8 @@ public class CategoryFragment extends BaseFragment {
                 refreshThird();
                 return;
             }
-
+            //获取分类刷新筛选标签
+            setSelectTagNewStatue();
             if (secondIndex > 0) {
                 refreshSecondary();
                 return;
@@ -692,6 +699,8 @@ public class CategoryFragment extends BaseFragment {
         }
 
         threeIndex = -1;
+        //获取分类刷新筛选标签
+        setSelectTagNewStatue();
         //没三级分类 有二级分类
         if (!secondaryCategoryAdapter.getData().isEmpty()) {
             if (secondIndex > 0) {
@@ -772,7 +781,8 @@ public class CategoryFragment extends BaseFragment {
             params.setSearchRequestType(4);
             binding.lilaThree.setVisibility(View.GONE);
 
-        } else if (!threeCategoryAdapter.getData().isEmpty()) {
+        } else {
+            threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
             threeIndex = threeCategoryAdapter.getData().size() - 1;
             updateThreeData();
 
@@ -782,14 +792,16 @@ public class CategoryFragment extends BaseFragment {
             params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
             params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
             params.setThirdFrontCateIds(String.valueOf(id));
-        } else {
-            threeIndex = -1;
-            params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
-            params.setSearchRequestType(4);
-            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
-            params.setThirdFrontCateIds("");
-            params.setSecondFrontCateIds("");
-            binding.lilaThree.setVisibility(View.GONE);
+//        } else {
+//            threeIndex = -1;
+//            threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
+//            params.setThirdFrontCateIdList(getThirdFrontCateIdList());
+//            params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
+//            params.setSearchRequestType(4);
+//            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+//            params.setThirdFrontCateIds("");
+//            params.setSecondFrontCateIds("");
+//            binding.lilaThree.setVisibility(View.GONE);
         }
         getProducts();
     }
@@ -858,7 +870,7 @@ public class CategoryFragment extends BaseFragment {
 
 
         binding.filterPriceName.setText("筛选");
-                binding.filterPriceName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+        binding.filterPriceName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
         binding.sortSaleNumNameCheckBox.setChecked(false);
         binding.filterPriceNameCheckBox.setChecked(false);
         int defaultDeliverCode;
@@ -868,7 +880,7 @@ public class CategoryFragment extends BaseFragment {
             defaultDeliverCode = searchViewModel.defaultDelivery.getValue().deliveryCode;
         }
         refreshDeliverImageText(defaultDeliverCode, false);
-        params.setPriceRange("");
+        params.setPriceRange("0,");
         params.setField(getContext().getString(R.string.sort_default));
         params.setSortBy(SortType.ASC);
         params.firstPage();

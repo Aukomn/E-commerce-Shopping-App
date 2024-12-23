@@ -504,6 +504,11 @@
             android:label="PushService"
             android:process=":pushservice" />
         <service android:name=".push.WalmartPushIntentService" />
+
+        <meta-data
+            android:name="com.bumptech.glide.integration.modules.GlideModule"
+            android:value="cn.walmart.app.utils.MyAppGlideModule" />
+
     </application>
 
     <!-- 适配android 11及以上，强烈建议加上 -->

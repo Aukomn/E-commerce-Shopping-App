@@ -1,10 +1,13 @@
 package cn.walmart.app.launcher;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
+import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
 import com.google.gson.Gson;
+import com.trello.rxlifecycle3.android.ActivityEvent;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.List;
@@ -16,8 +19,11 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.launcher.bean.EntryTerm;
+import cn.walmart.app.launcher.bean.SignEntry;
+import cn.walmart.app.launcher.bean.SignEntryResponse;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.ToastUtil;
+import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -77,6 +83,21 @@ public class PrivacyViewModel extends BaseViewModel {
                             bigRoundLiveData.setValue(null);
                         },
                         () -> Timber.tag("privacy").d("get content of privacy policy finished")
+                );
+    }
+
+    public void signEntry(BaseFragment fragment, List<SignEntry> signEntries) {
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .signEntryTerms(signEntries)
+                .compose(fragment.bindUntilEvent(FragmentEvent.DESTROY))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                            Log.e("result", result.toString());
+                        }, throwable -> {
+                            Log.e("result", throwable.getMessage());
+                        }
                 );
     }
 }

@@ -18,6 +18,9 @@ public class ClipboardManagerUtil {
         // 检查剪切板是否有内容
         if (clipboard.hasPrimaryClip()) {
             ClipData clip = clipboard.getPrimaryClip();
+            if(clip == null){
+                return lists;
+            }
             int count = clip.getItemCount();
             // 遍历剪切板内容
             for (int i = 0; i < count; i++) {
