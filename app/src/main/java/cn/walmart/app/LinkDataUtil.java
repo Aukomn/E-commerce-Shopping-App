@@ -33,6 +33,7 @@ import cn.walmart.app.launcher.bean.SignEntry;
 import cn.walmart.app.launcher.bean.SignEntryResponse;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
+import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
 import cn.walmart.app.order.myorder.fragment.OrderFragment;
@@ -57,6 +58,8 @@ import io.reactivex.schedulers.Schedulers;
  */
 public class LinkDataUtil {
 
+    private static String version = "";
+
     public static void setLinkClick(BaseFragment mFragment, LinkBean bean) {
         if (bean == null || bean.getType() == null) return;
         //1:外链 2商品详情 3:搜索 4:站内页 5:搜索 6:营销页 7: null 8：加车商品
@@ -68,13 +71,7 @@ public class LinkDataUtil {
                     if (data.contains("/pages/activity/lucky-turntable")) { //大转盘，特殊处理
                         if (AccountHelper.getInstance().isLogin()) {
                             data += "&ut=" + AccountHelper.getInstance().getToken() + "&positioner=" + ShareInfo.getInstance().getPositioner();
-
-                            if (CacheUtil.loadPrefsBoolean(mFragment.getContext(), Constant.prefs.KEY_PRIVACY_NOTIFICATION, false)) {
-                                mFragment.start(H5WebFragment.getInstance(data));
-                            } else {
-                                showBigRound(data, mFragment);
-                            }
-
+                            showBigRound(data, mFragment);
                         } else {
                             goToLogin();
                         }
@@ -237,19 +234,26 @@ public class LinkDataUtil {
                 if (entryTerms == null || entryTerms.size() == 0) {
                     fragment.start(H5WebFragment.getInstance(data));
                 } else {
-                    PrivacyBigRoundDialog dialog = PrivacyBigRoundDialog.instance(fragment.getContext().getString(R.string.choujiang_xieyi), entryTerms);
-                    dialog.setOnConfirmListener(agree -> {
-                        if (agree) {
-                            CacheUtil.savePrefs(fragment.getContext(), Constant.prefs.KEY_PRIVACY_NOTIFICATION, true);
-                            final String json = CacheUtil.loadPrefsString(fragment.getContext(), "big_round_entry_protocol", null);
-                            final List<SignEntry> entries = new Gson().fromJson(json, new TypeToken<List<SignEntry>>() {
-                            }.getType());
-                            viewModel.signEntry(fragment, entries);
-                            fragment.start(H5WebFragment.getInstance(data));
-                        }
-                        dialog.dismiss();
-                    });
-                    dialog.show(fragment.getFragmentManager(), PrivacyBigRoundDialog.class.getName());
+                    version = "";
+                    for (EntryTerm entryTerm : entryTerms) {
+                        version += entryTerm.getEntryType() + String.valueOf(entryTerm.getVersionNo());
+                    }
+                    UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
+                    if (CacheUtil.loadPrefsBoolean(fragment.getContext(), userInfoBean.getUserId() + version, false)) {
+                        fragment.start(H5WebFragment.getInstance(data));
+                    } else {
+                        PrivacyBigRoundDialog dialog = PrivacyBigRoundDialog.instance(fragment.getContext().getString(R.string.choujiang_xieyi), entryTerms);
+                        dialog.setOnConfirmListener(agree -> {
+                            if (agree) {
+                                CacheUtil.savePrefs(fragment.getContext(), userInfoBean.getUserId() + version, true);
+                                fragment.start(H5WebFragment.getInstance(data));
+                            }
+                            dialog.dismiss();
+                        });
+                        assert fragment.getFragmentManager() != null;
+                        dialog.show(fragment.getFragmentManager(), PrivacyBigRoundDialog.class.getName());
+                    }
+
                 }
             });
         }
