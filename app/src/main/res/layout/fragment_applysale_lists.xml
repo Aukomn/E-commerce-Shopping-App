@@ -3,10 +3,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="#F3F5F6"
     android:orientation="vertical">
     <RelativeLayout
-        android:background="@color/color_F3F5F6"
         android:id="@+id/ly_title_bar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_48">
@@ -16,7 +15,7 @@
             android:layout_width="@dimen/dp_48"
             android:layout_height="@dimen/dp_48"
             android:scaleType="centerInside"
-            android:src="@mipmap/back_icon"
+            android:src="@mipmap/back_iconsss"
             app:tint="@color/color_333333" />
 
         <TextView
@@ -33,9 +32,12 @@
         android:id="@+id/rv_order_list"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+        android:layout_weight="1" />
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:background="#E3E5E6"/>
          <RelativeLayout
              app:layout_constraintRight_toRightOf="parent"
              app:layout_constraintTop_toTopOf="parent"
@@ -46,7 +48,7 @@
              android:layout_height="wrap_content"
              android:layout_alignParentBottom="true"
              android:layout_marginBottom="8dp"
-             android:background="@drawable/shape_16dp_white">
+            >
              <CheckBox
                  android:id="@+id/cb_item_choice"
                  android:layout_width="wrap_content"
@@ -65,7 +67,7 @@
                  android:layout_centerVertical="true"
                  android:layout_toRightOf="@+id/cb_item_choice"
                  android:text="全选"
-                 android:textColor="#FF5C6163"
+                 android:textColor="#111314"
                  android:textSize="12sp" />
              <TextView
                  android:id="@+id/go_pay"
