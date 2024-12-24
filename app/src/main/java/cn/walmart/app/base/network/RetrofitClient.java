@@ -1,15 +1,13 @@
 package cn.walmart.app.base.network;
 
+import java.util.concurrent.TimeUnit;
+
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.network.interceptor.AppendParamsInterceptor;
 import cn.walmart.app.base.network.interceptor.LogInterceptor;
 import cn.walmart.app.base.network.interceptor.RetryDelayInterceptor;
-
-import java.util.concurrent.TimeUnit;
-
-import cn.walmart.app.login.AccountHelper;
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;

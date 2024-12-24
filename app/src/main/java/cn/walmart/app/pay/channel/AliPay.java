@@ -6,11 +6,11 @@ import android.util.Log;
 
 import com.alibaba.fastjson.JSONObject;
 import com.alipay.sdk.app.PayTask;
-import cn.walmart.app.event.PayEvent;
-import cn.walmart.app.utils.StringUtil;
 
 import org.greenrobot.eventbus.EventBus;
 
+import cn.walmart.app.event.PayEvent;
+import cn.walmart.app.utils.StringUtil;
 import io.reactivex.Observable;
 import io.reactivex.schedulers.Schedulers;
 

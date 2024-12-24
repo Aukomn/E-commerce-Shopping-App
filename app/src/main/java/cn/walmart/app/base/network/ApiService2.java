@@ -15,7 +15,6 @@ import cn.walmart.app.address.bean.AddressListBean;
 import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.arrivalshop.bean.MsgCountBean;
 import cn.walmart.app.base.BaseReq;
-import cn.walmart.app.bean.GoodsListItemBean;
 import cn.walmart.app.bean.MainCouponResultBean;
 import cn.walmart.app.bean.Result;
 import cn.walmart.app.bean.Result2;

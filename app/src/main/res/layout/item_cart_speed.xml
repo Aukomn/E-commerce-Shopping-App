@@ -6,8 +6,7 @@
     android:background="@drawable/shape_12dp_solid_white"
     android:layout_marginHorizontal="8dp"
     android:orientation="vertical"
-    android:layout_marginTop="@dimen/dp_8"
-    xmlns:tools="http://schemas.android.com/tools">
+    android:layout_marginTop="@dimen/dp_8">
     <RelativeLayout
         android:layout_marginTop="@dimen/dp_13"
         android:layout_width="match_parent"

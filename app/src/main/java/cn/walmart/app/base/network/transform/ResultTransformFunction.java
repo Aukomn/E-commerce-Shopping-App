@@ -3,7 +3,6 @@ package cn.walmart.app.base.network.transform;
 import cn.walmart.app.base.network.exception.GoodsStoreNotEnoughException;
 import cn.walmart.app.base.network.exception.InvalidTokenException;
 import cn.walmart.app.bean.Result;
-
 import io.reactivex.functions.Function;
 
 public class ResultTransformFunction<T> implements Function<Result<T>, T> {

@@ -6,13 +6,14 @@ import com.alibaba.fastjson.JSONObject;
 import com.ccb.ccbnetpay.message.CcbPayResultListener;
 import com.ccb.ccbnetpay.platform.CcbPayPlatform;
 import com.ccb.ccbnetpay.platform.Platform;
-import cn.walmart.app.event.PayEvent;
-import cn.walmart.app.pay.PaymentHelper;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.Map;
+
+import cn.walmart.app.event.PayEvent;
+import cn.walmart.app.pay.PaymentHelper;
+import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 
 /**
  * 建行支付

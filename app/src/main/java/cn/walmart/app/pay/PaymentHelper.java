@@ -3,6 +3,10 @@ package cn.walmart.app.pay;
 import android.app.Activity;
 import android.util.Log;
 
+import org.greenrobot.eventbus.EventBus;
+
+import java.util.HashMap;
+
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.pay.channel.AliPay;
 import cn.walmart.app.pay.channel.CCBPay;
@@ -12,11 +16,6 @@ import cn.walmart.app.pay.channel.ICBCPay;
 import cn.walmart.app.pay.channel.IPay;
 import cn.walmart.app.pay.channel.WXPay;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
-
-import org.greenrobot.eventbus.EventBus;
-
-import java.util.HashMap;
-
 import timber.log.Timber;
 
 /**
