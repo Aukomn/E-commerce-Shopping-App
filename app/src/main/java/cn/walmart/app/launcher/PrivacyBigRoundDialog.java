@@ -44,8 +44,6 @@ import cn.walmart.app.utils.ToastUtil;
  */
 public class PrivacyBigRoundDialog extends DialogFragment {
     public static final String KEY_PRIVACY_POLICY = "privatePolicy";
-    public static final String KEY_PRIVACY_POLICY_BIG_ROUND = "privatePolicyBigRound";
-
     private static final String KEY_TITLE = "title";
     private static final String KEY_CONTENT = "privacy_content";
     private FragmentDialogPrivacyPolicyBinding mBinding;
@@ -275,7 +273,7 @@ public class PrivacyBigRoundDialog extends DialogFragment {
             }
             String subContent = entryTerm.getContent();
             if (!TextUtils.isEmpty(set.getValue().getContent())) {
-                content.append(subContent + "\n\r");
+                content.append(subContent + "\n");
             }
         }
 
