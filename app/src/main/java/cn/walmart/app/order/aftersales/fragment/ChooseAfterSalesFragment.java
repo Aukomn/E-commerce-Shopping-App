@@ -14,6 +14,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.text.Editable;
+import android.text.Html;
 import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.util.ArrayMap;
@@ -361,11 +362,11 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                         String content2=et_reason.getText().toString();
                         String sss=content2.substring(0,200);
                         et_reason.setText(sss);
-                        tv_wordText.setText(""+sss.length()+"/200");
+                        tv_wordText.setText(Html.fromHtml("<font color='#111314'>" + sss.length() + "</font>"+"/200"));
                         ToastUtil.showToast(getActivity(),"评价字数超出范围");
                         return;
                     }else {
-                        tv_wordText.setText(""+content.length()+"/200");
+                        tv_wordText.setText(Html.fromHtml("<font color='#111314'>" + content.length() + "</font>"+"/200"));
                     }
 
                 }
@@ -462,11 +463,11 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 storeaAddressDialog.show();
             }
         });
-        ly_bottom.setVisibility(View.GONE);
+        ly_bottom.setVisibility(View.INVISIBLE);
         ctl_refund.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                ly_bottom.setVisibility(View.GONE);
+                ly_bottom.setVisibility(View.INVISIBLE);
                 type = "2";
                 cb_refund.setChecked(true);
                 cb_refund_return.setChecked(false);
@@ -645,7 +646,9 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 //                    Log.d("=====STOREID==", "==" + new Gson().toJson(result.data));
                     hideLoading();
                     if (result != null && result.code.equals("0")) {
-                        tv_store_address.setText("门店地址:" + result.data.provinceName + result.data.cityName + result.data.regionName + result.data.detailAddress + result.data.storeName);
+                        String address="门店地址：" + result.data.provinceName + result.data.cityName + result.data.regionName + result.data.detailAddress + result.data.storeName+"<font color='#0787F3'>" + " 联系方式" + "</font>";
+
+                        tv_store_address.setText(Html.fromHtml(address));
                         contactMobileNo = result.data.contactMobileNo;
                         storeaAddressDialog.setdata(result.data);
                     }
