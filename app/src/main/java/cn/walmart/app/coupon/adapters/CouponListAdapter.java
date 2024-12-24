@@ -52,29 +52,52 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
     protected void convert(@NonNull BaseViewHolderExt helper, MyCouponItemBean.DataDTO item) {
 
         if (item.getIsInterestCard() == 1) {
+            helper.setGone(R.id.llCoupon1, true);
+            helper.setGone(R.id.llCoupon2, true);
+            helper.setGone(R.id.tvCouponHead1, true);
+            helper.setGone(R.id.tvCouponHead2, true);
             if (TextUtils.isEmpty(item.getInterestCardTag())) {
-                //创建SpannableString对象
-                SpannableString string = new SpannableString("  " + item.getTitle());
-                //创建ImageSpan对象
-                ImageSpan imageSpan2 = new ImageSpan(mContext, couponType.equals("-1") ? R.mipmap.coupon_saving_h : R.mipmap.coupon_saving_xianshi, DynamicDrawableSpan.ALIGN_CENTER);
-                //给SpannableString对象设置ImageSpan
-                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-                helper.setText(R.id.tv_coupons_title, string);
-                helper.setText(R.id.tv_coupons_title2, string);
+
+                helper.setGone(R.id.tvCouponName1, false);
+                helper.setGone(R.id.tvCouponName2, false);
+
+//                //创建SpannableString对象
+//                SpannableString string = new SpannableString("  " + item.getTitle());
+//                //创建ImageSpan对象
+//                ImageSpan imageSpan2 = new ImageSpan(mContext, couponType.equals("-1") ? R.mipmap.coupon_saving_h : R.mipmap.coupon_saving_xianshi, DynamicDrawableSpan.ALIGN_CENTER);
+//                //给SpannableString对象设置ImageSpan
+//                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+                helper.setBackgroundRes(R.id.tvCouponHead1, couponType.equals("-1") ? R.mipmap.coupon_saving_h : R.mipmap.coupon_saving_b);
+                helper.setBackgroundRes(R.id.tvCouponHead2, couponType.equals("-1") ? R.mipmap.coupon_saving_h : R.mipmap.coupon_saving_b);
+
             } else {
-                //创建SpannableString对象
-                SpannableString string = new SpannableString("  " + item.getTitle());
-                //创建ImageSpan对象
-                ImageSpan imageSpan2 = new ImageSpan(mContext, couponType.equals("-1") ? R.mipmap.coupon_saving_xianshi_h : R.mipmap.coupon_saving, DynamicDrawableSpan.ALIGN_CENTER);
-                //给SpannableString对象设置ImageSpan
-                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-                helper.setText(R.id.tv_coupons_title, string);
-                helper.setText(R.id.tv_coupons_title2, string);
+
+                helper.setGone(R.id.tvCouponName1, true);
+                helper.setGone(R.id.tvCouponName2, true);
+
+
+                helper.setBackgroundRes(R.id.tvCouponHead1, couponType.equals("-1") ? R.mipmap.coupon_saving_xianshi_h : R.mipmap.coupon_saving_xianshi);
+                helper.setBackgroundRes(R.id.tvCouponHead2, couponType.equals("-1") ? R.mipmap.coupon_saving_xianshi_h : R.mipmap.coupon_saving_xianshi);
+
+                helper.setText(R.id.tvCouponName1, item.getInterestCardTag());
+                helper.setText(R.id.tvCouponName2, item.getInterestCardTag());
+
+//                //创建SpannableString对象
+//                SpannableString string = new SpannableString("  " + item.getTitle());
+//                //创建ImageSpan对象
+//                ImageSpan imageSpan2 = new ImageSpan(mContext, couponType.equals("-1") ? R.mipmap.coupon_saving_xianshi_h : R.mipmap.coupon_saving, DynamicDrawableSpan.ALIGN_CENTER);
+//                //给SpannableString对象设置ImageSpan
+//                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+//                helper.setText(R.id.tv_coupons_title, string);
+//                helper.setText(R.id.tv_coupons_title2, string);
             }
         } else {
-            helper.setText(R.id.tv_coupons_title, item.getTitle());
-            helper.setText(R.id.tv_coupons_title2, item.getTitle());
+            helper.setGone(R.id.llCoupon1, false);
+            helper.setGone(R.id.llCoupon2, false);
         }
+        helper.setText(R.id.tv_coupons_title, item.getTitle());
+        helper.setText(R.id.tv_coupons_title2, item.getTitle());
         helper.addOnClickListener(R.id.viewclick12);
         helper.addOnClickListener(R.id.viewclick22);
 
@@ -119,7 +142,7 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
 
 
         if (couponType.equals("-1")) {
-
+            helper.setBackgroundRes(R.id.llCoupon1, R.drawable.bg_goods_coupon_info_f3f5f6);
             helper.setText(R.id.tv_coupons_time, DateUtil.formatTime(item.getStartTime(), "yyyy.MM.dd") + " - " + DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd"));
 
             helper.setGone(R.id.lila1, true);
@@ -133,6 +156,8 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
             helper.setTextColorRes(R.id.tv_coupons_time, R.color.color_afb4b6);
             helper.setTextColorRes(R.id.tv_coupons_use, R.color.color_afb4b6);
             helper.setTextColorRes(R.id.tv_coupons_title, R.color.color_afb4b6);
+            helper.setTextColorRes(R.id.tvCouponName1, R.color.color_afb4b6);
+            helper.setTextColorRes(R.id.tvCouponName2, R.color.color_afb4b6);
             helper.setGone(R.id.tv_shiyong, false);
             helper.setGone(R.id.lila_guize, false);
             if (item.getCouponUsageStatus() == 20) {
@@ -145,6 +170,7 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
                 helper.setGone(R.id.iv_stat, false);
             }
         } else {
+            helper.setBackgroundRes(R.id.llCoupon1, R.drawable.bg_goods_coupon_info);
             helper.setText(R.id.tv_coupons_time, DateUtil.formatData(item.getStartTime(), item.getEndTime()));
             helper.setText(R.id.tv_coupons_time2, DateUtil.formatData(item.getStartTime(), item.getEndTime()));
             helper.setGone(R.id.lila_guize, true);

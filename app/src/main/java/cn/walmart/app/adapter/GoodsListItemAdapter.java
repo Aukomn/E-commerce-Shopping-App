@@ -17,7 +17,6 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
@@ -25,7 +24,6 @@ import com.bumptech.glide.load.DataSource;
 import com.bumptech.glide.load.engine.GlideException;
 import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.CustomTarget;
-import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
@@ -39,7 +37,6 @@ import cn.walmart.app.bean.GoodsListItemBean;
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.utils.AppCommonValueUtils;
-import cn.walmart.app.utils.BitmapUtils;
 import cn.walmart.app.utils.MySpannableString;
 import cn.walmart.app.utils.OtfUtil;
 import cn.walmart.app.utils.PriceUtils;
@@ -100,6 +97,12 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
                             params.width = itemWidth;
                             params.height = (int) (((float) itemWidth) / width * height);
                             ivPic.setLayoutParams(params);
+                            ivPic.post(new Runnable() {
+                                @Override
+                                public void run() {
+                                    Glide.with(mContext).load(item.getPictureUrl()).placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder).into(ivPic);
+                                }
+                            });
                             return false;
                         }
                     }).into(ivPic);
@@ -140,17 +143,6 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             } else {
                 llCoupon2.setVisibility(View.GONE);
             }
-            /*float w3  = 0;
-            if (item.getGoodsCoupons().size() > 2) {
-                GoodsListItemBean.GoodsCouponItemBean coupon = item.getGoodsCoupons().get(2);
-                w3 = setCouponView(coupon, llCoupon3, tvCouponHead3, tvCouponName3);
-            } else {
-                llCoupon3.setVisibility(View.GONE);
-            }*/
-
-            /*if (deW+w1+w2+w3 > itemWidth){
-                llCoupon3.setVisibility(View.GONE);
-            }*/
             if (deW+w1+w2 > itemWidth - ScreenUtils.dp2px(20)){
                 llCoupon2.setVisibility(View.GONE);
             }

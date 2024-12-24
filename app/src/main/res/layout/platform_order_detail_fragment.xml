@@ -92,11 +92,12 @@
                             <View
                                 android:id="@+id/view_top"
                                 android:layout_width="match_parent"
-                                android:layout_height="60dp"/>
+                                android:layout_height="70dp"/>
+
                             <View
                                 android:id="@+id/view_topMap"
                                 android:layout_width="match_parent"
-                                tools:visibility="visible"
+                                tools:visibility="gone"
                                 android:visibility="gone"
                                 android:layout_height="358dp"/>
 
@@ -104,7 +105,7 @@
                         <com.amap.api.maps2d.MapView
                             android:id="@+id/map_Newview"
                             android:layout_width="match_parent"
-                            tools:visibility="visible"
+                            tools:visibility="gone"
                             android:visibility="gone"
                             android:layout_height="368dp" />
                         <LinearLayout
