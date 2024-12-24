@@ -188,7 +188,7 @@ dependencies {
 
 
     //相机二维码
-    implementation 'com.google.zxing:core:3.3.0'
+//    implementation 'com.google.zxing:core:3.3.0'
 
     //tablayout
     implementation 'com.flyco.tablayout:FlycoTabLayout_Lib:2.1.2@aar'
@@ -218,19 +218,9 @@ dependencies {
     // 工行
     implementation project(path: ':icbcPaySDK')
 
-//    // 极光推送
-//    implementation 'cn.jiguang.sdk:jpush:5.0.3'  // 此处以JPush 4.3.0 版本为例。
+
     //华为推送
     implementation 'com.huawei.hms:push:6.7.0.300'
-//    //引入极光-华为插件，如果采用此配置，无需拷贝jpush-android-plugin-huawei-v4.x.x.jar文件，也无需配置cn.jpush.android.service.PluginHuaweiPlatformsService组件
-//    implementation 'cn.jiguang.sdk.plugin:huawei:5.0.3'
-//    //xiaomi
-//    implementation 'cn.jiguang.sdk.plugin:xiaomi:5.0.3'//版本号和对应的JPush版本号相同
-//    //oppo
-//    implementation 'cn.jiguang.sdk.plugin:oppo:5.0.3'
-//    //vivo
-//    implementation 'cn.jiguang.sdk.plugin:vivo:5.0.3'
-
     // 侧滑删除
     implementation 'com.github.mcxtzhang:SwipeDelMenuLayout:V1.2.1'
 
@@ -248,7 +238,7 @@ dependencies {
     implementation 'com.github.yinlingchaoliu:spanLite:0.0.1'
 
     // Json 解析
-    implementation 'com.alibaba:fastjson:1.2.62'
+//    implementation 'com.alibaba:fastjson:1.2.62'
 
     //时间选择器
     implementation 'com.contrarywind:Android-PickerView:4.1.9'
@@ -268,9 +258,9 @@ dependencies {
 
     // 智齿 电商版 androidX：
 //    implementation  'com.sobot.chat:sobotsdk-mall-x:2.9.9'
-    implementation project(':sobotsdk-mall-x')
+//    implementation project(':sobotsdk-mall-x')
     //在使用4.9.0（包含4.9.0）以上版本的glide时，需额外添加依赖，之前的版本不需要
-    implementation 'com.sobot.chat:sobotsupport-glidev4:2.1'
+//    implementation 'com.sobot.chat:sobotsupport-glidev4:2.1'
 
     // 腾讯Bugly - https://bugly.qq.com/v2/index
     // 其中latest.release指代最新Bugly SDK版本号，也可以指定明确的版本号，例如2.1.9
