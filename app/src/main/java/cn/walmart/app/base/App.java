@@ -33,7 +33,6 @@ import com.sobot.chat.api.enumtype.SobotChatTitleDisplayMode;
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
 import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.login.onekey.utils.OneLoginUtils;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.receiver.ApplicationLifecycleListener;
@@ -117,10 +116,6 @@ public class App extends Application {
 //            JCollectionAuth.enableAutoWakeup(this, false);
 //            JPushInterface.init(this);
 //            JPushInterface.setDebugMode(BuildConfig.DEBUG);
-            /**
-             * OneLogin 初始化
-             */
-            OneLoginUtils.init(this);
 
             LocationManager.init(this);// 定位
             ImageLoaderUtil.initialize(this);// 图片加载

@@ -62,6 +62,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.JsRO;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.category.CategoryBackFragment;
 import cn.walmart.app.category.CategoryFragment;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.detail.fragment.GoodsDetailFragment;
@@ -73,6 +74,7 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.platform.home.bean.RefBean;
 import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
@@ -305,12 +307,14 @@ public class H5WebFragment extends BaseFragment {
                         break;
                     case JsRO.TYPE_GO_CATEGORY://跳转到分类
 
-                        pop();
-                        EventBus.getDefault().post(new TabBarEvent()
-                                .setPageType(TabBarEvent.PAGE_HOME)
-                                .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
-                                .setIndex(MainFragment.TAB_INDEX_DISCOVER));
-                        popTo(CategoryFragment.class, false);
+//                        pop();
+//                        EventBus.getDefault().post(new TabBarEvent()
+//                                .setPageType(TabBarEvent.PAGE_HOME)
+//                                .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+//                                .setIndex(MainFragment.TAB_INDEX_DISCOVER));
+//                        popTo(CategoryFragment.class, false);
+
+                        start(CategoryBackFragment.newInstance(true, ""));
 
                         break;
                     case JsRO.TYPE_GET_SAVEPOSTERIMAGE://下载

@@ -16,7 +16,6 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
-import com.geetest.onelogin.OneLoginHelper;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -192,8 +191,7 @@ public class BindPhoneCodeFragment extends LoginBaseFragment implements View.OnC
         EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGIN));
         //销毁登录相关页面
         finishAllActivities(Activity.RESULT_OK);
-        //将一键登录页面隐藏
-        OneLoginHelper.with().dismissAuthActivity();
+
     }
 
     public void setJiguang(Context context) {

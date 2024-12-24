@@ -12,7 +12,6 @@ import org.greenrobot.eventbus.EventBus;
 
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.PersistentCookieStore;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.walmartCookie;
 import cn.walmart.app.bean.model.ShareInfo;
@@ -21,7 +20,6 @@ import cn.walmart.app.login.bean.MemberInfoBean;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.login.onekey.utils.OneLoginResult;
-import cn.walmart.app.login.onekey.utils.OneLoginUtils;
 import cn.walmart.app.mall.MallVO;
 import cn.walmart.app.platform.cart.bean.Shopcart;
 import cn.walmart.app.utils.CacheUtil;
@@ -60,7 +58,6 @@ public class AccountHelper {
     private MallVO mallVO;// 当前购物中心
     private String marketsId;// 超市到家 Id
     private OnLoginHandler loginHandler;
-    private OneLoginUtils oneLoginUtils;
 
     private AccountHelper() {
         final String token = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.token", "");
@@ -251,10 +248,7 @@ public class AccountHelper {
         CacheUtil.removePrefs(App.getInstance(), Constants.TUAN_ZHANG_ZITI_ID);
 
 
-        /**
-         * OneLogin 初始化
-         */
-        OneLoginUtils.init(App.getInstance());
+
         walmartCookie mWalmartCookie = new walmartCookie(App.getInstance());
         mWalmartCookie.removeAll();
     }

@@ -21,13 +21,11 @@ import com.sobot.chat.api.enumtype.SobotChatTitleDisplayMode;
 
 //import cn.jiguang.api.utils.JCollectionAuth;
 //import cn.jpush.android.api.JPushInterface;
-import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.login.onekey.utils.OneLoginUtils;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.widget.keyboad.KeyboardVisibilityObserver;
@@ -87,10 +85,6 @@ public class PrivacyEmptyFragment extends BaseFragment {
 //        JPushInterface.setDebugMode(BuildConfig.DEBUG);
         PushManager.getInstance().preInit(App.getInstance());
         PushManager.getInstance().initialize(App.getInstance());
-        /**
-         * OneLogin 初始化
-         */
-        OneLoginUtils.init(App.getInstance());
 
         //智齿
         SobotBaseUrl.setApi_Host(Constant.SobotApi.API_HOST);

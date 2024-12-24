@@ -39,7 +39,6 @@ import cn.walmart.app.launcher.bean.ADInfoPhp;
 import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.fragment.PrivacyAgreementText;
-import cn.walmart.app.login.onekey.utils.OneLoginUtils;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.AppUtil;
@@ -185,10 +184,6 @@ public class LauncherFragment extends BaseFragment {
 //        JPushInterface.setDebugMode(BuildConfig.DEBUG);
         PushManager.getInstance().preInit(App.getInstance());
         PushManager.getInstance().initialize(App.getInstance());
-        /**
-         * OneLogin 初始化
-         */
-        OneLoginUtils.init(App.getInstance());
 
         //智齿
         SobotBaseUrl.setApi_Host(Constant.SobotApi.API_HOST);

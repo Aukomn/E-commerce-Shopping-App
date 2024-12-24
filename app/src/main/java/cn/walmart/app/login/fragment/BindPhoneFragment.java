@@ -19,7 +19,6 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
-import com.geetest.onelogin.OneLoginHelper;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -266,18 +265,6 @@ public class BindPhoneFragment extends LoginBaseFragment implements View.OnClick
                     Timber.e(throwable, throwable.getMessage());
                     showToast(throwable.getMessage());
                 });
-    }
-
-    protected void onLogin() {
-        EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGIN));
-        finishAllActivities(Activity.RESULT_OK);
-        OneLoginHelper.with().dismissAuthActivity();
-    }
-
-    public void setJiguang(Context context) {
-        // 保存极光推送
-        // 设置推送声音和震动
-//        PushUtils.setNoticeAndZD(context);
     }
 
     /**

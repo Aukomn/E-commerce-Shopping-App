@@ -53,14 +53,12 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-import java.util.function.Consumer;
 
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.address.fragment.AddressEditFragment;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
-import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpObserver2;
 import cn.walmart.app.base.network.HttpSchedulers;
@@ -75,47 +73,35 @@ import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.order.groupbuy.fragment.GroupBuyCheckoutFragment;
 import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
 import cn.walmart.app.order.platform.bean2.CartErrorBean;
 import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
-import cn.walmart.app.order.platform.fragment.PlatformCheckoutFragment;
-import cn.walmart.app.order.platform.model.CartMode;
-import cn.walmart.app.order.platform.model.Trade;
-import cn.walmart.app.order.service.fragment.ServiceCheckoutFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.cart.CartConstant;
 import cn.walmart.app.platform.cart.bean.ItemDeliveryBean;
 import cn.walmart.app.platform.cart.bean.ItemList;
 import cn.walmart.app.platform.cart.bean.ItemNumList;
 import cn.walmart.app.platform.cart.bean.NewCartBean;
-import cn.walmart.app.platform.cart.model.CartListBean;
 import cn.walmart.app.platform.dialog.AutoDismissDialog;
 import cn.walmart.app.platform.dialog.CouponDecDialog;
 import cn.walmart.app.platform.dialog.DiscountDetailsDialog;
 import cn.walmart.app.platform.dialog.SwitchYtaiDialog;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.usercenter.fragment.BuyCouponListFragment;
 import cn.walmart.app.popup.PromptCartWeightPopup;
 import cn.walmart.app.popup.PromptNewPopup;
-import cn.walmart.app.utils.AppCommonValueUtils;
-import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.MoneyTextUtils;
 import cn.walmart.app.utils.PriceTextUtil;
-import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.business.BuyWidgetCart;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.view.CartEmptyView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.internal.functions.Functions;
 import io.reactivex.plugins.RxJavaPlugins;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
-import retrofit2.http.HEAD;
 import timber.log.Timber;
 
 /**
@@ -1667,7 +1653,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
             }
 
-            baseViewHolder.getView(R.id.goods_img).setOnClickListener(new View.OnClickListener() {
+            baseViewHolder.getView(R.id.rl).setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
                     L.e("YAN", "setFocus");

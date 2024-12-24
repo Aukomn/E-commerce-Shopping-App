@@ -6,8 +6,6 @@
     android:layout_height="wrap_content"
     android:layout_gravity="center"
     android:layout_marginHorizontal="@dimen/dp_32"
-    android:maxHeight="328dp"
-    android:minHeight="172dp"
     app:cardCornerRadius="@dimen/dp_12">
 
     <LinearLayout
@@ -17,14 +15,17 @@
         android:orientation="vertical"
         android:showDividers="middle">
 
-        <ScrollView
+        <cn.walmart.app.view.MaxHeightScrollView
+            android:layout_marginTop="@dimen/dp_18"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scrollbars="none">
-
+            android:layout_height="wrap_content"
+            android:fillViewport="true"
+            android:fadingEdge="none"
+            android:overScrollMode="never">
             <LinearLayout
+                android:gravity="center"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="200dp"
                 android:orientation="vertical">
 
                 <TextView
@@ -32,7 +33,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/dp_16"
-                    android:layout_marginTop="@dimen/dp_18"
                     android:divider="@drawable/shape_separator_horizontal"
                     android:gravity="center"
                     android:textColor="@color/color_111314"
@@ -56,7 +56,8 @@
 
             </LinearLayout>
 
-        </ScrollView>
+        </cn.walmart.app.view.MaxHeightScrollView>
+
 
         <LinearLayout
             android:layout_width="match_parent"
