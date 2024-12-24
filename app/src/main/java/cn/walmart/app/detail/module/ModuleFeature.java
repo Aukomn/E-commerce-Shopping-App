@@ -62,7 +62,6 @@ public class ModuleFeature {
             if (!TextUtils.isEmpty(viewModel.productInfoVO.getValue().complianceDesc)) {
                 builder.append(String.format(Locale.getDefault(), "<img src='%s' />", viewModel.productInfoVO.getValue().complianceDesc));
                 binding.groupGoodsFeature.setVisibility(View.VISIBLE);
-
             }
             if (!TextUtils.isEmpty(viewModel.productInfoVO.getValue().specialProductDescUrl)) {
                 builder.append(String.format(Locale.getDefault(), "<div style=\"font-size: "
