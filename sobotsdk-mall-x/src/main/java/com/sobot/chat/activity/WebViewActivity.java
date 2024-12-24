@@ -234,7 +234,7 @@ public class WebViewActivity extends SobotBaseActivity implements View.OnClickLi
         mWebView.getSettings().setDatabaseEnabled(true);
 
         // 应用可以有缓存
-        mWebView.getSettings().setAppCacheEnabled(true);
+//        mWebView.getSettings().setAppCacheEnabled(true);
         mWebView.setWebViewClient(new WebViewClient() {
 
             @Override

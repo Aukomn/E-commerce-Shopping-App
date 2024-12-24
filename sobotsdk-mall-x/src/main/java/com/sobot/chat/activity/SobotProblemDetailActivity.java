@@ -180,7 +180,7 @@ public class SobotProblemDetailActivity extends SobotBaseHelpCenterActivity impl
         mWebView.getSettings().setDatabaseEnabled(true);
 
         // 应用可以有缓存
-        mWebView.getSettings().setAppCacheEnabled(true);
+//        mWebView.getSettings().setAppCacheEnabled(true);
         //把html中的内容放大webview等宽的一列中
         mWebView.getSettings().setLayoutAlgorithm(WebSettings.LayoutAlgorithm.SINGLE_COLUMN);
         mWebView.setWebViewClient(new WebViewClient() {
