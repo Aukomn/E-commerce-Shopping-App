@@ -75,7 +75,6 @@ import cn.walmart.app.platform.search.bean.BusinessBean;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.bean.ShopBean;
 import cn.walmart.app.platform.search.bean.ShopSearchBean;
-import cn.walmart.app.platform.usercenter.fragment.H5MapFragment;
 import cn.walmart.app.popup.PeriodCouponPop;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.popup.QuickNavPopup;
@@ -1157,9 +1156,7 @@ public class NewServiceShopDetailFragment extends BaseFragment implements View.O
             showToast("店铺经纬度不存在");
             return;
         }
-        if (!AppUtil.openGaoDeMap(getContext(), shop_latitude, shop_longitude, address)) {
-            start(H5MapFragment.getInstance(shop_latitude, shop_longitude, address));
-        }
+
     }
 
     /**
