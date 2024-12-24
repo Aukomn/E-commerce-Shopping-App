@@ -2278,11 +2278,16 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }else {
             binding.viewOrderInfo.llJYdanhao.setVisibility(View.GONE);
         }
+        Log.d("===已完成==","=="+result.getOrderReceiveDateStr());
         if(!TextUtils.isEmpty(result.getOrderReceiveDateStr())){
             binding.viewOrderInfo.tvQRSHTime.setText(""+result.getOrderReceiveDateStr());
+
         }else {
             binding.viewOrderInfo.llQeshTime.setVisibility(View.GONE);
+
         }
+        Log.d("===ReceiveDateStr==",result.getOrderStatus()+"=="+result.getOrderReceiveDateStr());
+
         OrderListBean.Orders ordersBean = ordersBeanList.get(0);
         orderId = result.getOrderCode();
         extField1=result.getExtField1();
@@ -2474,9 +2479,19 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     getetLogisticInfoType();
                 }
                 binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
+
+                if(!TextUtils.isEmpty(result.getOrderReceiveDateStr())){
+                    binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
+                }else {
+                    if(result.getOrderStatus()==1999){
+                        binding.viewDelivery.rootLayout.setVisibility(View.GONE);
+                    }else {
+                        binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
+                    }
+
+                }
             }
         }
-
 
 //        helper.setGone(R.id.ll_duct, !TextUtils.isEmpty(result.getDeductType()));
         if (!TextUtils.isEmpty(result.getDeductType())) {
@@ -2857,6 +2872,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         }else {
                             ll_lianxiPhone.setVisibility(View.GONE);
                         }
+                        if(ll_lianxiPhone.getVisibility()==View.GONE&&ll_user_info_PS.getVisibility()==View.GONE){
+                            ll_peisongXQ.setVisibility(View.GONE);
+                        }
                         if(result.data.longitude>0){
                             Marker marker1 = aMap.addMarker(new MarkerOptions()
                                     .anchor(0.5f, 0.5f)
@@ -2879,7 +2897,10 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         }
                         if(!TextUtils.isEmpty(result.data.remark)){
                             tv_stateOrder.setText(""+result.data.remark);
+                            tv_stateOrder.setVisibility(View.VISIBLE);
                         }else {
+                            tv_stateOrder.setText("");
+                            tv_stateOrder.setVisibility(View.GONE);
 
                         }
                         if(result.data.receiveFinishImgList.size()>0){
@@ -2949,7 +2970,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     if (result != null && result.code.equals("0")) {
                         if(result.data.detailVOList.size()>0){
 //                            if(detailInfo.getOrderStatus()==1999){
-//                                tv_delivery_details.setVisibility(View.GONE);
+//                                ll_peisongXQ.setVisibility(View.GONE);
 //
 //                            }else {
                                 tv_delivery_details.setVisibility(View.VISIBLE);
@@ -3009,6 +3030,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                         if(!TextUtils.isEmpty(result.data.remark)){
                             tv_stateOrder.setText(""+result.data.remark);
+                            tv_stateOrder.setVisibility(View.VISIBLE);
+                        }else {
+                            tv_stateOrder.setVisibility(View.GONE);
                         }
                     } else {
                         ToastUtil.alert(getContext(), result.message);

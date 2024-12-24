@@ -456,14 +456,19 @@ public class UserCenterFragment extends BaseFragment {
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
+        double longitude;
+        double latitude;
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
-//            return;  //经确认没有数据都加载，前端不做拦截处理
+            longitude=0;
+            latitude=0;
+        }else {
+            longitude=latLng.longitude;
+            latitude=latLng.latitude;
         }
-        //java.lang.NullPointerException: Attempt to read from field 'double com.amap.api.maps2d.model.LatLng.longitude'
         //LatLng  为null时  直接取空指针
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getPageUserCenterAd("zh_CN", "26", cityCode, areaCode, latLng.longitude + "", latLng.latitude + "", positioner)
+                .getPageUserCenterAd("zh_CN", "26", cityCode, areaCode, longitude + "", latitude + "", positioner)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -1122,7 +1127,7 @@ public class UserCenterFragment extends BaseFragment {
      * 获取省钱卡信息
      */
     @SuppressLint("CheckResult")
-    private void getMoneySaveCardInfo() {
+    private void getMoneySaveCardInfo(boolean isVisiable) {
         String positioner = ShareInfo.getInstance().getPositioner();
         if (positioner == null) {
             positioner = "";
@@ -1136,7 +1141,7 @@ public class UserCenterFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    setMoneySaveCard(result);
+                    setMoneySaveCard(result,isVisiable);
                 }, throwable -> {
                     Log.v("dsfdsdss", "==" + throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
@@ -1152,14 +1157,14 @@ public class UserCenterFragment extends BaseFragment {
     /**
      * 刷新省钱卡状态
      */
-    private void setMoneySaveCard(MoneySaveCardBean cardBean) {
-        if (ShareInfo.getInstance().isNew()) {
+    private void setMoneySaveCard(MoneySaveCardBean cardBean,boolean isVisiable) {
+        if (isVisiable && ShareInfo.getInstance().isNew()) {
             if (cardBean.getCurrentDetail() == null) {
                 if (round < 3) {
                     mHandler.postDelayed(new Runnable() {
                         @Override
                         public void run() {
-                            getMoneySaveCardInfo();
+                            getMoneySaveCardInfo(true);
                             round++;
                         }
                     }, 2000);
@@ -1170,6 +1175,7 @@ public class UserCenterFragment extends BaseFragment {
                 }
             }
         }
+
         if (cardBean.getToApplyDetail() == null) {
             clCardView.setVisibility(View.GONE);
             return;
@@ -1259,7 +1265,6 @@ public class UserCenterFragment extends BaseFragment {
                         pop();
                     }
                 }).show();
-        ShareInfo.getInstance().setNew(false);
     }
 
     /**
@@ -1300,7 +1305,7 @@ public class UserCenterFragment extends BaseFragment {
             smartRefreshLayout.setEnableLoadMore(true);
             mPageNum = 1;
             getUserCenterAdInfo();
-            getMoneySaveCardInfo();
+            getMoneySaveCardInfo(false);
             refreshCarInfo();
         }
     }
@@ -1321,7 +1326,7 @@ public class UserCenterFragment extends BaseFragment {
             round = 0;
         } else {
             getMsgCount();
-            getMoneySaveCardInfo();
+            getMoneySaveCardInfo(false);
         }
         mPageNum = 1;
         getUserCenterAdInfo();
@@ -1375,9 +1380,9 @@ public class UserCenterFragment extends BaseFragment {
             //省钱卡信息
             round = 0;
             getUserCenterAdInfo();
-            getMoneySaveCardInfo();
             getGoodsShoppingAction();
         }
+        getMoneySaveCardInfo(true);
     }
 
 
