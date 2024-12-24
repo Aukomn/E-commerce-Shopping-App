@@ -541,6 +541,7 @@ public class UserCenterFragment extends BaseFragment {
                             if (null != pictureListBeans && pictureListBeans.size() > 0) {
                                 //展示ad
                                 cvUserCenterAd.setVisibility(View.VISIBLE);
+                                lyUserCenterAd.start();
                             }
                         }
                     }
