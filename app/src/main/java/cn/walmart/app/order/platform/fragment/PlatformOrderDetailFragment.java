@@ -1570,8 +1570,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             }
         };
         recy_StoreView.setAdapter(baseRVAdapter);
-
-        StatusTopBar(true);
         ns_info.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() {
             @Override
             public void onScrollChange(NestedScrollView v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
@@ -2236,6 +2234,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             ll_ordertiltlems.setVisibility(View.GONE);
             title_status.setVisibility(View.GONE);
             btn_MoreOrBtn.setVisibility(View.GONE);
+            StatusTopBar(true);
 
 //            if(result.operations.canReorderInvoice.display){
 //                tv_ZaiCiOpen.setVisibility(View.VISIBLE);
