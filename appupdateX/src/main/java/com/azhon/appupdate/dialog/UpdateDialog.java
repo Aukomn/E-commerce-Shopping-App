@@ -30,7 +30,6 @@ import com.azhon.appupdate.service.DownloadService;
 import com.azhon.appupdate.utils.ApkUtil;
 import com.azhon.appupdate.utils.Constant;
 import com.azhon.appupdate.utils.DensityUtil;
-import com.azhon.appupdate.utils.ScreenUtil;
 
 import java.io.File;
 

@@ -2,8 +2,9 @@ package com.sobot.chat.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
-import androidx.viewpager.widget.ViewPager;
 import android.view.View;
+
+import androidx.viewpager.widget.ViewPager;
 
 import com.sobot.chat.activity.base.SobotBaseActivity;
 import com.sobot.chat.adapter.SobotImageScaleAdapter;

@@ -4,6 +4,10 @@ import androidx.annotation.DrawableRes;
 import androidx.annotation.IntDef;
 import androidx.annotation.StringDef;
 
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.order.platform.bean.DeliveryVO;
 import cn.walmart.app.platform.cart.bean.PromiseVO;
@@ -12,10 +16,6 @@ import cn.walmart.app.platform.home.bean.PreSaleVO;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimerHelper;
-
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.util.List;
 
 /**
  * 状态过于混乱

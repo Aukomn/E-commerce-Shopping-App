@@ -3,11 +3,11 @@ package cn.walmart.app.pay.channel;
 import android.app.Activity;
 
 import com.alibaba.fastjson.JSONObject;
-import cn.walmart.app.base.Constant;
-import cn.walmart.app.pay.PaymentHelper;
 
 import cmbapi.CMBApiFactory;
 import cmbapi.CMBRequest;
+import cn.walmart.app.base.Constant;
+import cn.walmart.app.pay.PaymentHelper;
 
 /**
  * 招商银行

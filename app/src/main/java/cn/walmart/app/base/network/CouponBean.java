@@ -2,10 +2,9 @@ package cn.walmart.app.base.network;
 
 import android.graphics.Color;
 
-import com.google.gson.annotations.SerializedName;
-import cn.walmart.app.utils.ColorUtil;
-
 import java.util.List;
+
+import cn.walmart.app.utils.ColorUtil;
 
 public class CouponBean {
 

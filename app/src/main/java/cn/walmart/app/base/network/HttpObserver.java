@@ -1,13 +1,10 @@
 package cn.walmart.app.base.network;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.os.NetworkOnMainThreadException;
 import android.text.TextUtils;
 
 import androidx.annotation.CallSuper;
-
-import cn.walmart.app.utils.ToastUtil;
 
 import java.io.IOException;
 import java.net.ConnectException;
@@ -15,6 +12,7 @@ import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;
 import java.net.UnknownServiceException;
 
+import cn.walmart.app.utils.ToastUtil;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import retrofit2.HttpException;

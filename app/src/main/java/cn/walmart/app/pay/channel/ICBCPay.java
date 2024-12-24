@@ -8,6 +8,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.icbc.paysdk.ICBCAPI;
 import com.icbc.paysdk.constants.Constants;
 import com.icbc.paysdk.model.UnionPayReq;
+
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.pay.bean.ICBCVO;
 import cn.walmart.app.utils.JsonHelper;

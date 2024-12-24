@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
-import android.text.TextWatcher;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -19,11 +18,11 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
-import cn.walmart.app.R;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+
+import cn.walmart.app.R;
 
 public class PayPassView extends RelativeLayout implements View.OnFocusChangeListener {
     private Activity mContext;//上下文

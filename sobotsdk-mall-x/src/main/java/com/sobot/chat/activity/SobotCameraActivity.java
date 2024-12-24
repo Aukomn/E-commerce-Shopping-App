@@ -6,10 +6,11 @@ import android.content.pm.ActivityInfo;
 import android.graphics.Bitmap;
 import android.os.Build;
 import android.os.Bundle;
-import androidx.fragment.app.FragmentActivity;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Toast;
+
+import androidx.fragment.app.FragmentActivity;
 
 import com.sobot.chat.application.MyApplication;
 import com.sobot.chat.camera.StCameraView;
