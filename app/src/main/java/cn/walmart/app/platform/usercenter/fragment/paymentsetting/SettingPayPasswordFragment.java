@@ -20,7 +20,6 @@ import androidx.annotation.Nullable;
 
 import com.dx.mobile.captcha.DXCaptchaEvent;
 import com.dx.mobile.captcha.DXCaptchaListener;
-import com.geetest.onelogin.OneLoginHelper;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
@@ -31,20 +30,8 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.fragment.CaptchaDialog;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.login.fragment.LoginBaseFragment;
-import cn.walmart.app.login.fragment.LoginCodeFragment;
-import cn.walmart.app.login.fragment.LoginPasswordFragment;
-import cn.walmart.app.login.fragment.PrivacyAgreementText;
-import cn.walmart.app.login.fragment.WXLoginItem;
-import cn.walmart.app.platform.shopdetails.fragment.PlatformShopSearchResultFragment;
 import cn.walmart.app.utils.CacheUtil;
-//import cn.walmart.app.utils.PushUtils;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
-
-import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-import org.greenrobot.eventbus.ThreadMode;
-
 import java.util.HashMap;
 import java.util.Map;
 

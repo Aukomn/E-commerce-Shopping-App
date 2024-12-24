@@ -2,22 +2,13 @@ package cn.walmart.app.launcher;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
-import android.text.Html;
-import android.text.Spanned;
-import android.text.method.LinkMovementMethod;
 import android.util.Log;
 import android.view.View;
-import android.webkit.WebSettings;
 import android.webkit.WebView;
-import android.webkit.WebViewClient;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
-import com.baidu.mobstat.StatService;
 import com.gyf.immersionbar.BarHide;
 import com.gyf.immersionbar.ImmersionBar;
 import com.helipay.sdk.minipay.api.MNApi;
@@ -29,19 +20,13 @@ import com.sobot.chat.ZCSobotApi;
 import com.sobot.chat.api.apiUtils.SobotBaseUrl;
 import com.sobot.chat.api.enumtype.SobotChatAvatarDisplayMode;
 import com.sobot.chat.api.enumtype.SobotChatTitleDisplayMode;
-import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.BuildConfig;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.launcher.bean.ADInfoPhp;
 import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.login.fragment.PrivacyAgreementText;
-import cn.walmart.app.login.onekey.utils.OneLoginUtils;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
@@ -49,17 +34,11 @@ import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
 import cn.walmart.app.widget.keyboad.KeyboardVisibilityObserver;
 
-import java.util.concurrent.TimeUnit;
-
 import butterknife.BindView;
 import butterknife.OnClick;
 //import cn.jiguang.api.utils.JCollectionAuth;
 //import cn.jpush.android.api.JPushInterface;
-import io.reactivex.Observable;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.anim.DefaultNoAnimator;
-import timber.log.Timber;
 
 public class PrivacyPolicyFragment extends BaseFragment {
 
@@ -236,10 +215,6 @@ public class PrivacyPolicyFragment extends BaseFragment {
 //        JPushInterface.setDebugMode(BuildConfig.DEBUG);
         PushManager.getInstance().preInit(App.getInstance());
         PushManager.getInstance().initialize(App.getInstance());
-        /**
-         * OneLogin 初始化
-         */
-        OneLoginUtils.init(App.getInstance());
 
         //智齿
         SobotBaseUrl.setApi_Host(Constant.SobotApi.API_HOST);

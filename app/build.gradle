@@ -262,7 +262,7 @@ dependencies {
     implementation 'com.contrarywind:Android-PickerView:4.1.9'
 
     //一键登录
-    implementation 'com.geetest.android:onelogin:2.9.2'
+//    implementation 'com.geetest.android:onelogin:2.9.2'
 
     //viewpager指示器
     implementation 'com.github.hackware1993:MagicIndicator:1.5.0'
