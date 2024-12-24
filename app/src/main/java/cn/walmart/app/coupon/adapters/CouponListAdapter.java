@@ -87,7 +87,7 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
         tv_coupons_face2.setTypeface(OtfUtil.getBogleBold());
         AmountUtil.formatCouponAmount(tv_coupons_face, Double.valueOf(item.getFaceValue()));
         AmountUtil.formatCouponAmount(tv_coupons_face2, Double.valueOf(item.getFaceValue()));
-        if (item.getUseLimit() != 0) {
+        if (!StringUtil.isEmpty(item.getUseLimit()) && !item.getUseLimit().equals("0")) {
             helper.setText(R.id.tv_coupons_rule, String.format("满%s可用", item.getUseLimit()));
             helper.setText(R.id.tv_coupons_rule2, String.format("满%s可用", item.getUseLimit()));
             helper.setVisible(R.id.tv_coupons_rule, true);

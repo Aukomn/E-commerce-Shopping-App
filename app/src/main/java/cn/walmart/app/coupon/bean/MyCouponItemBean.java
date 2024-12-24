@@ -71,7 +71,7 @@ public class MyCouponItemBean {
         private String interestCardTag;//是否省钱卡标签
         private int couponScope;
         private int couponType;
-        private int useLimit;
+        private String useLimit;
         private int subType;
         private int type;
         private String faceValue;
@@ -153,11 +153,11 @@ public class MyCouponItemBean {
             this.couponType = couponType;
         }
 
-        public int getUseLimit() {
+        public String getUseLimit() {
             return useLimit;
         }
 
-        public void setUseLimit(int useLimit) {
+        public void setUseLimit(String useLimit) {
             this.useLimit = useLimit;
         }
 
