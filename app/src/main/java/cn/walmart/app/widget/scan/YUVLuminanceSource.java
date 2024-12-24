@@ -2,7 +2,7 @@ package cn.walmart.app.widget.scan;
 
 import android.graphics.Bitmap;
 
-import com.sobot.chat.widget.zxing.LuminanceSource;
+import com.google.zxing.LuminanceSource;
 
 
 public class YUVLuminanceSource extends LuminanceSource {
