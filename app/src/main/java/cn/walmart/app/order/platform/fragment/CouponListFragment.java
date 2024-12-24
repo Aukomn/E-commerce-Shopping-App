@@ -498,8 +498,8 @@ public class CouponListFragment extends BaseFragment {
             TextView tv_coupons_face=helper.getView(R.id.tv_coupons_face);
             tv_coupons_face.setTypeface(OtfUtil.getBogleBold());
             AmountUtil.formatCouponAmount(tv_coupons_face, Double.valueOf(item.getFaceValue()));
-            if (item.getUseLimit() != 0) {
-                helper.setText(R.id.tv_coupons_rule, String.format("满%s元可用", item.getUseLimit()));
+            if (item.getUseLimit() != 0d) {
+                helper.setText(R.id.tv_coupons_rule, String.format("满%s元可用", PriceUtils.zHuan2(item.getUseLimit())));
                 helper.setVisible(R.id.tv_coupons_rule, true);
             } else {
                 helper.setVisible(R.id.tv_coupons_rule, false);
