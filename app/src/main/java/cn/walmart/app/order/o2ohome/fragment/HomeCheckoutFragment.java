@@ -47,7 +47,6 @@ import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
-import com.sobot.chat.widget.statusbar.StatusBarTools;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -114,10 +113,8 @@ import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.popup.DeliveryTimePopup;
 import cn.walmart.app.popup.OutStockPopup;
 import cn.walmart.app.popup.PaymentTipsPopup;
-import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.RSAEncryption;
@@ -438,7 +435,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     public static HomeCheckoutFragment newInstance(CheckoutBean checkoutBean) {
         Bundle bundle = new Bundle();
-        Log.i("从购物车加载","checkoutBean==="+JSONObject.toJSONString(checkoutBean));
+        Log.i("从购物车加载", "checkoutBean===" + JSONObject.toJSONString(checkoutBean));
         bundle.putParcelable(EXTRA_CHECKOUT_BEAN, checkoutBean);
         HomeCheckoutFragment fragment = new HomeCheckoutFragment();
         fragment.setArguments(bundle);
@@ -447,7 +444,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     public static HomeCheckoutFragment newInstance(WalmartCheckoutBean checkoutBean) {
         Bundle bundle = new Bundle();
-        Log.i("从购物车加载","checkoutBean==="+JSONObject.toJSONString(checkoutBean));
+        Log.i("从购物车加载", "checkoutBean===" + JSONObject.toJSONString(checkoutBean));
         bundle.putParcelable(EXTRA_CHECKOUT_BEAN, checkoutBean);
         HomeCheckoutFragment fragment = new HomeCheckoutFragment();
         fragment.setArguments(bundle);
@@ -514,45 +511,47 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             @Override
             public void onItemClick(WalmartCheckoutBean.EstimateTimeList data, WalmartCheckoutBean item) {
                 long orderId = item.getOrderId();
-                if(item.getDeliveryInfo() != null){
+                if (item.getDeliveryInfo() != null) {
                     code = item.getDeliveryInfo().getCode();
-                    subCode  = item.getDeliveryInfo().getSubCode();
+                    subCode = item.getDeliveryInfo().getSubCode();
                 }
                 estimateDate = data.getEstimateDate();
                 estimateStartTime = data.getBeginTime();
                 estimateEndTime = data.getEndTime();
                 deliveryUpdate(orderId);
             }
+
             @Override
             public void onItemPosition(WalmartCheckoutBean item) {
-               long orderId = item.getOrderId();
+                long orderId = item.getOrderId();
                 WalmartCheckoutBean.SpecifyLocation specifyLocation = item.getSpecifyLocation();
-                if(specifyLocation != null){
+                if (specifyLocation != null) {
                     List<WalmartCheckoutBean.PlaceList> placeList = specifyLocation.getPlaceList();
                     List<WalmartCheckoutBean.ScopeList> scopeList = specifyLocation.getScopeList();
                     boolean hasPlace = false;
-                    for (WalmartCheckoutBean.PlaceList placeItem : placeList){
-                        if(placeItem.getChecked() == 1){
+                    for (WalmartCheckoutBean.PlaceList placeItem : placeList) {
+                        if (placeItem.getChecked() == 1) {
                             checkPlaceItem = placeItem;
                             hasPlace = true;
                         }
                     }
-                    if(!hasPlace){
+                    if (!hasPlace) {
                         checkPlaceItem = null;
                     }
                     boolean hasScope = false;
-                    for (WalmartCheckoutBean.ScopeList scopeItem : scopeList){
-                        if(scopeItem.getChecked() == 1){
+                    for (WalmartCheckoutBean.ScopeList scopeItem : scopeList) {
+                        if (scopeItem.getChecked() == 1) {
                             checkScopeItem = scopeItem;
                             hasScope = true;
                         }
                     }
-                    if(!hasScope){
+                    if (!hasScope) {
                         checkScopeItem = null;
                     }
                     specifyLocationUpdate(orderId);
                 }
             }
+
             @Override
             public void onItemRemark(WalmartCheckoutBean item, String remark) {
                 orderId = item.getOrderId();
@@ -572,6 +571,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         ns_view.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() {
             @Override
             public void onScrollChange(NestedScrollView scrollView, int x, int y, int oldX, int oldY) {
+
+                if (getContext() == null || ll_pay_list == null) {
+                    return;
+                }
                 // 获取ll_pay_list的位置和高度
                 int[] location = new int[2];
                 ll_pay_list.getLocationOnScreen(location);
@@ -598,7 +601,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         });
 
 
-        if(checkoutInfo != null){
+        if (checkoutInfo != null) {
             bindGoodsInfo(checkoutInfo);
         } else {
             CheckStore();
@@ -621,7 +624,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         });
     }
 
-    ///最后的点击时间
+    /// 最后的点击时间
     private long mLastTouchTime = 0;
 
     @OnClick({R.id.iv_goback, R.id.rl_go_home, R.id.rl_let_me, R.id.tv_add, R.id.ll_order_confirm_header,
@@ -651,7 +654,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 llOrderConfirmHeader.setVisibility(View.VISIBLE);
                 llOrderConfirmHeaderMe.setVisibility(View.GONE);
                 saveDeliveryMode(0);
-                if(isShowJiJiBao && ll_ji_ji_bao.getVisibility() == View.GONE){
+                if (isShowJiJiBao && ll_ji_ji_bao.getVisibility() == View.GONE) {
                     //ll_ji_ji_bao.setVisibility(View.VISIBLE);
                 }
                 break;
@@ -671,7 +674,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 llOrderConfirmHeader.setVisibility(View.GONE);
                 llOrderConfirmHeaderMe.setVisibility(View.VISIBLE);
                 saveDeliveryMode(1);
-                if(isShowJiJiBao && ll_ji_ji_bao.getVisibility() == View.VISIBLE){
+                if (isShowJiJiBao && ll_ji_ji_bao.getVisibility() == View.VISIBLE) {
                     //ll_ji_ji_bao.setVisibility(View.GONE);
                 }
                 break;
@@ -728,7 +731,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             case R.id.tv_commit:
                 //防止点快多次提交订单
                 long time = System.currentTimeMillis();
-                if(time - mLastTouchTime < 1000){
+                if (time - mLastTouchTime < 1000) {
                     return;
                 }
                 mLastTouchTime = time;
@@ -736,39 +739,39 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 /*if (isVerifyCommit()) {
                     startPaymentPage();
                 }*/
-                if(mRechargeChannelItemAdapter.getChoiceOuterChannel() == null  && mRechargeChannelItemPopupAdapter.getChoiceOuterChannel() == null){
+                if (mRechargeChannelItemAdapter.getChoiceOuterChannel() == null && mRechargeChannelItemPopupAdapter.getChoiceOuterChannel() == null) {
                     showToast("请选择支付方式");
                     return;
                 }
-                if(ll_exchange_goods_describe.getVisibility() == View.VISIBLE && !cb_checkbox_exchange_goods.isChecked()){
-                     hideSelectPayModePopup();
-                     ns_view.smoothScrollTo(0, ns_view.getBottom());
+                if (ll_exchange_goods_describe.getVisibility() == View.VISIBLE && !cb_checkbox_exchange_goods.isChecked()) {
+                    hideSelectPayModePopup();
+                    ns_view.smoothScrollTo(0, ns_view.getBottom());
                     // 延时300毫秒后显示弹窗
                     new Handler().postDelayed(new Runnable() {
                         @Override
                         public void run() {
-                            var popup=showPopupAboveView(cb_checkbox_exchange_goods);
+                            var popup = showPopupAboveView(cb_checkbox_exchange_goods);
                             ll_channel_list_popup.postDelayed(new Runnable() {
                                 @Override
                                 public void run() {
                                     popup.dismiss();
                                 }
-                            },2000);
+                            }, 2000);
                         }
                     }, 300); // 延时300毫秒
                     return;
                 }
                 PaymentChannelVO choiceOuterChannel = null;
-                if(mRechargeChannelItemAdapter.getChoiceOuterChannel() != null){
+                if (mRechargeChannelItemAdapter.getChoiceOuterChannel() != null) {
                     choiceOuterChannel = mRechargeChannelItemAdapter.getChoiceOuterChannel();
                 } else if (mRechargeChannelItemPopupAdapter.getChoiceOuterChannel() != null) {
                     choiceOuterChannel = mRechargeChannelItemPopupAdapter.getChoiceOuterChannel();
                 }
-                if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterChannel.getApp_id())){
+                if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterChannel.getApp_id())) {
                     payDialog();
                     return;
                 }
-                if(PaymentChannelVO.TYPE_WE_CHAT.equals(choiceOuterChannel.getApp_id())){
+                if (PaymentChannelVO.TYPE_WE_CHAT.equals(choiceOuterChannel.getApp_id())) {
                     if (!AppUtil.isWeChatInstalled(getContext())) {
                         showToast("请先安装微信，或选择其它支付方式");
                         return;
@@ -797,7 +800,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 start(AgreementInfoFragment.newInstance("1011"));
                 break;
             case R.id.tv_out_stock_tips:
-                if(outStockPopup == null){
+                if (outStockPopup == null) {
                     outStockPopup = new OutStockPopup(getContext(), this, outStockList);
                     outStockPopup.mCallBack = new OutStockPopup.CallBack() {
                         @Override
@@ -820,20 +823,20 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 break;
             case R.id.tv_distribute_fee_title:
                 WalmartCheckoutBean.FrightSummary frightSummary = walmartCheckoutBean.getFrightSummary();
-                if(frightSummary == null){
+                if (frightSummary == null) {
                     return;
                 }
                 ArrayList<WalmartCheckoutBean.FrightSummary.FrightDa> frightDas = new ArrayList<>();
                 frightDas.clear();
-                if(frightSummary.极速达 != null){
+                if (frightSummary.极速达 != null) {
                     frightSummary.极速达.frightName = "极速达运费";
                     frightDas.add(frightSummary.极速达);
                 }
-                if(frightSummary.准时达 != null){
+                if (frightSummary.准时达 != null) {
                     frightSummary.准时达.frightName = "准时达运费";
                     frightDas.add(frightSummary.准时达);
                 }
-                if(frightSummary.全城配 != null){
+                if (frightSummary.全城配 != null) {
                     frightSummary.全城配.frightName = "全城配运费";
                     frightDas.add(frightSummary.全城配);
                 }
@@ -842,28 +845,28 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 break;
             case R.id.tv_package_price_title:
                 WalmartCheckoutBean.PackageFeeSummary packageFeeSummary = walmartCheckoutBean.getPackageFeeSummary();
-                if(packageFeeSummary == null){
+                if (packageFeeSummary == null) {
                     return;
                 }
                 ArrayList<PackingTipBean> packingTipList = new ArrayList<>();
                 packingTipList.clear();
-                if(packageFeeSummary.极速达 != null){
+                if (packageFeeSummary.极速达 != null) {
                     PackingTipBean packingTipJiSu = new PackingTipBean();
-                    packingTipJiSu.setFee(packageFeeSummary.极速达.packageFee+"");
+                    packingTipJiSu.setFee(packageFeeSummary.极速达.packageFee + "");
                     packingTipJiSu.setInfo(packageFeeSummary.极速达.descList);
                     packingTipJiSu.setPackingName("极速达包装费");
                     packingTipList.add(packingTipJiSu);
                 }
-                if(packageFeeSummary.全城配 != null){
+                if (packageFeeSummary.全城配 != null) {
                     PackingTipBean packingTipQuanChen = new PackingTipBean();
-                    packingTipQuanChen.setFee(packageFeeSummary.全城配.packageFee+"");
+                    packingTipQuanChen.setFee(packageFeeSummary.全城配.packageFee + "");
                     packingTipQuanChen.setInfo(packageFeeSummary.全城配.descList);
                     packingTipQuanChen.setPackingName("全城配包装费");
                     packingTipList.add(packingTipQuanChen);
                 }
-                if(packageFeeSummary.准时达 != null){
+                if (packageFeeSummary.准时达 != null) {
                     PackingTipBean packingTipBanRi = new PackingTipBean();
-                    packingTipBanRi.setFee(packageFeeSummary.准时达.packageFee+"");
+                    packingTipBanRi.setFee(packageFeeSummary.准时达.packageFee + "");
                     packingTipBanRi.setInfo(packageFeeSummary.准时达.descList);
                     packingTipBanRi.setPackingName("准时达包装费");
                     packingTipList.add(packingTipBanRi);
@@ -875,8 +878,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     }
 
     CheckoutPaymentPopup mPaymentPopup;
+
     private void showPaymentPopup() {
-        if(mPaymentPopup == null){
+        if (mPaymentPopup == null) {
             mPaymentPopup = new CheckoutPaymentPopup(getContext(), checkoutInfo, this, orderAmount);
             mPaymentPopup.setOnPaymentListener(() -> {
             });
@@ -887,7 +891,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     OutStockPopup outStockPopup;
     String selectLeakGoodsString;
 
-    private void  showSelectPayModePopup(){
+    private void showSelectPayModePopup() {
         ll_channel_list_popup.setVisibility(View.VISIBLE);
         ImmersionBar.with(this)
                 .titleBarMarginTop(R.id.ly_title_bar)
@@ -896,7 +900,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 .init();
         ImmersionBar.hideStatusBar(_mActivity.getWindow());
     }
-    private void hideSelectPayModePopup(){
+
+    private void hideSelectPayModePopup() {
         ll_channel_list_popup.setVisibility(View.GONE);
         ImmersionBar.with(this)
                 .titleBarMarginTop(R.id.ly_title_bar)
@@ -919,7 +924,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             @Override
             public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
                 DialogUtil.dismissYJGLoadingDialog();
-                Log.v("dsaassss","onSuccess==");
+                Log.v("dsaassss", "onSuccess==");
                 bindGoodsInfo(walmartCheckoutBean);
             }
 
@@ -927,7 +932,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             public void onFailure(String code, String message) {
                 super.onFailure(code, message);
                 DialogUtil.dismissYJGLoadingDialog();
-                Log.v("dsaassss","message=="+message);
+                Log.v("dsaassss", "message==" + message);
                 //llContainer.setVisibility(View.GONE);
                 //emptyView.setVisibility(View.VISIBLE);
                 confirmCancelCatDialog(code, message);
@@ -1048,21 +1053,22 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     }
 
     boolean isShowJiJiBao;
+
     //准时宝信息
     private void getTimeoutFlag() {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getTimeoutFlag(mStoreId+"")
+                .getTimeoutFlag(mStoreId + "")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    if(result != null && result.getData() != null && !result.getData().isEmpty()){
+                    if (result != null && result.getData() != null && !result.getData().isEmpty()) {
                         //ll_ji_ji_bao.setVisibility(View.VISIBLE);
                         isShowJiJiBao = true;
                         String content = "";
-                        for(JiJiBaoBean.Data data : result.getData()){
-                            content = content + "超时"+PriceUtils.zHuan2String(data.getPeriod())+"分钟赔"+"<font color=\"#FF2942\">" + PriceUtils.zHuan2String(data.getFaceValue())+"元优惠券" + "</font>"+"，";
+                        for (JiJiBaoBean.Data data : result.getData()) {
+                            content = content + "超时" + PriceUtils.zHuan2String(data.getPeriod()) + "分钟赔" + "<font color=\"#FF2942\">" + PriceUtils.zHuan2String(data.getFaceValue()) + "元优惠券" + "</font>" + "，";
                         }
                         tv_ji_ji_bao.setText(Html.fromHtml(content.substring(0, content.length() - 1)));
                     } else {
@@ -1179,13 +1185,14 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     //当前选择的优惠组合
     private ArrayList<String> currentCouponList = new ArrayList<>();
+
     /**
      * 绑定商品信息
      */
     @SuppressLint("SetTextI18n")
     private void bindGoodsInfo(WalmartCheckoutBean walmartCheckoutBean) {
 //        Log.v("dsaassss","checkoutBean=="+JSONObject.toJSONString(checkoutBean));
-        Log.v("结算页","e=="+JSONObject.toJSONString(walmartCheckoutBean));
+        Log.v("结算页", "e==" + JSONObject.toJSONString(walmartCheckoutBean));
         if (walmartCheckoutBean == null) {
             return;
         }
@@ -1193,16 +1200,16 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             //mCurrentBean = checkoutBean;
             this.walmartCheckoutBean = walmartCheckoutBean;
             hasNotSupportReturnPolicy = walmartCheckoutBean.getHasNotSupportReturnPolicy();
-            if(hasNotSupportReturnPolicy == 1){
+            if (hasNotSupportReturnPolicy == 1) {
                 ll_exchange_goods_describe.setVisibility(View.VISIBLE);
             }
             WalmartCheckoutBean.UserCoupon userCoupon = walmartCheckoutBean.getUserCoupon();
-            if(userCoupon != null){
+            if (userCoupon != null) {
                 couponList = walmartCheckoutBean.getUserCoupon().getCouponList();
-                if(bestCouponList.size() == 0){//说明第一次请求，couponList是最佳选择
-                    if(couponList != null && couponList.size() > 0){
-                        for(WalmartCheckoutBean.CouponList couponItem : couponList){
-                            if(couponItem.getChecked() == 1){
+                if (bestCouponList.size() == 0) {//说明第一次请求，couponList是最佳选择
+                    if (couponList != null && couponList.size() > 0) {
+                        for (WalmartCheckoutBean.CouponList couponItem : couponList) {
+                            if (couponItem.getChecked() == 1) {
                                 bestCouponList.add(couponItem.getId());
                             }
                         }
@@ -1213,8 +1220,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 } else {
                     //当前选择的优惠组合
                     List<String> currentCouponList = new ArrayList<>();
-                    for(WalmartCheckoutBean.CouponList couponItem : couponList){
-                        if(couponItem.getChecked() == 1){
+                    for (WalmartCheckoutBean.CouponList couponItem : couponList) {
+                        if (couponItem.getChecked() == 1) {
                             currentCouponList.add(couponItem.getId());
                         }
                     }
@@ -1228,7 +1235,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 discountAmount = userCoupon.getDiscountAmount();
                 //discountAmount = walmartCheckoutBean.getCouponShare();
                 //优惠券：
-                couponLayout.setData(discountAmount, isBestCoupon,bestCouponList.size());
+                couponLayout.setData(discountAmount, isBestCoupon, bestCouponList.size());
             }
             tv_coupon_price2.setText("-￥" + PriceUtils.zHuan22(walmartCheckoutBean.getCouponShare()));
             llContainer.setVisibility(View.VISIBLE);
@@ -1236,31 +1243,31 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             sessionId = walmartCheckoutBean.getSessionId();
             payGatewayList = walmartCheckoutBean.getPayGatewayList();
             String leakGoodsMapString = walmartCheckoutBean.getLeakGoodsMap();
-            if(!StringUtil.isEmpty(leakGoodsMapString) && outStockList.size() == 0){
+            if (!StringUtil.isEmpty(leakGoodsMapString) && outStockList.size() == 0) {
                 Map<String, String> leakGoodsMap = JSON.parseObject(leakGoodsMapString, Map.class);
                 // 遍历Map并将条目转换成KeyValue对象添加到List中
                 for (Map.Entry<String, String> entry : leakGoodsMap.entrySet()) {
                     outStockList.add(new OutStockBean(entry.getKey(), entry.getValue()));
                 }
-                if(outStockList != null && outStockList.size() > 0){
-                    if(StringUtil.isEmpty(selectLeakGoodsString)){
+                if (outStockList != null && outStockList.size() > 0) {
+                    if (StringUtil.isEmpty(selectLeakGoodsString)) {
                         tv_out_stock_tips.setText(outStockList.get(0).getLeakGoodInfo());
-                        selectLeakGoodsString=outStockList.get(0).getLeakGoodInfo();
+                        selectLeakGoodsString = outStockList.get(0).getLeakGoodInfo();
                     }
                 }
             }
             double packageAmount = walmartCheckoutBean.getPackageAmount();
-            if(packageAmount > 0){
+            if (packageAmount > 0) {
                 ll_package_price_sub.setVisibility(View.VISIBLE);
-                tv_package_price.setText("+￥"+PriceUtils.zHuan22(packageAmount));
+                tv_package_price.setText("+￥" + PriceUtils.zHuan22(packageAmount));
             } else {
                 ll_package_price_sub.setVisibility(View.VISIBLE);
                 tv_package_price.setText("免包装费");
             }
             double freightAmount = walmartCheckoutBean.getFreightAmount();
-            if(freightAmount > 0){
+            if (freightAmount > 0) {
                 dfl_distribute_fee.setVisibility(View.VISIBLE);
-                tv_distribute_fee.setText("+￥"+PriceUtils.zHuan22(freightAmount));
+                tv_distribute_fee.setText("+￥" + PriceUtils.zHuan22(freightAmount));
             } else {
                 dfl_distribute_fee.setVisibility(View.VISIBLE);
                 tv_distribute_fee.setText("免配送费");
@@ -1269,10 +1276,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             List<WalmartCheckoutBean> checkoutBeanList = new ArrayList<>();
             List<WalmartCheckoutBean> children = walmartCheckoutBean.getChildren();
             ignoreChildrenOnSummary = walmartCheckoutBean.getIgnoreChildrenOnSummary();
-            if(ignoreChildrenOnSummary){
+            if (ignoreChildrenOnSummary) {
                 isSplitOrder = true;
                 List<WalmartCheckoutBean.SplitOrderInformation> mpListSplitOrder = new ArrayList<>();
-                if(children != null && children.size() > 0){
+                if (children != null && children.size() > 0) {
                     for (WalmartCheckoutBean checkoutItem : children) {
                         WalmartCheckoutBean.SplitOrderInformation splitOrderInformation = new WalmartCheckoutBean.SplitOrderInformation();
                         List<WalmartCheckoutBean.MpList> mpList = checkoutItem.getMpList();
@@ -1288,14 +1295,14 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 }
                 checkoutBeanList.add(walmartCheckoutBean);
             } else {
-                if(children != null && children.size() > 0){
+                if (children != null && children.size() > 0) {
                     for (WalmartCheckoutBean checkoutItem : children) {
                         ignoreChildrenOnSummary = checkoutItem.getIgnoreChildrenOnSummary();
-                        if(ignoreChildrenOnSummary){
+                        if (ignoreChildrenOnSummary) {
                             isSplitOrder = true;
                             List<WalmartCheckoutBean.SplitOrderInformation> mpListSplitOrder = new ArrayList<>();
                             List<WalmartCheckoutBean> childrenItemList = checkoutItem.getChildren();
-                            if(childrenItemList != null && childrenItemList.size() > 0){
+                            if (childrenItemList != null && childrenItemList.size() > 0) {
                                 for (WalmartCheckoutBean checkoutListItem : childrenItemList) {
                                     WalmartCheckoutBean.SplitOrderInformation splitOrderInformation = new WalmartCheckoutBean.SplitOrderInformation();
                                     List<WalmartCheckoutBean.MpList> mpList = checkoutListItem.getMpList();
@@ -1316,10 +1323,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     checkoutBeanList.add(walmartCheckoutBean);
                 }
             }
-            if(isSplitOrder/* || checkoutBeanList.size() > 1*/){
+            if (isSplitOrder/* || checkoutBeanList.size() > 1*/) {
                 iv_split_order_tips.setVisibility(View.VISIBLE);
             }
-            if(checkoutBeanList.size() == 1){
+            if (checkoutBeanList.size() == 1) {
                 //单业态时，显示预计时间
                 WalmartCheckoutBean.DeliveryInfo deliveryInfo = checkoutBeanList.get(0).getDeliveryInfo();
                 deliveryDesc = deliveryInfo.getDeliveryDesc();
@@ -1422,7 +1429,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             }*/
         } catch (Exception e) {
             e.printStackTrace();
-            Log.v("结算页","e=="+e.getMessage());
+            Log.v("结算页", "e==" + e.getMessage());
             llContainer.setVisibility(View.GONE);
             //emptyView.setVisibility(View.VISIBLE);
         }
@@ -1545,7 +1552,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
      * 设置省钱包
      */
     private void setExt(CheckoutBean.Ext ext) {
-        if(ext == null || ext.getWcActivity() == null || ext.getWcActivity().isEmpty()){
+        if (ext == null || ext.getWcActivity() == null || ext.getWcActivity().isEmpty()) {
             return;
         }
         ll_buy_coupon_item.setVisibility(View.VISIBLE);
@@ -1553,8 +1560,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     }
 
     CouponItemAdapter couponItemAdapter;
+
     private void bindBuyCoupon(List<CheckoutBean.WcActivity> wcActivity) {
-        if(wcActivity.size() > 0){
+        if (wcActivity.size() > 0) {
             tv_save_money.setText(PriceUtils.zHuan2(wcActivity.get(0).getDeductAmount()));
         }
         couponItemAdapter = new CouponItemAdapter((ArrayList<CheckoutBean.WcActivity>) wcActivity);
@@ -1562,14 +1570,14 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             switch (view.getId()) {
                 case R.id.cb_item_choice:
                     CheckoutBean.WcActivity dataItem = couponItemAdapter.getItem(position);
-                    if(dataItem.getLastSelected() == 1){
+                    if (dataItem.getLastSelected() == 1) {
                         dataItem.setLastSelected(0);
                         activateWalletSavings("");
                         couponItemAdapter.notifyDataSetChanged();
                         return;
                     }
                     ArrayList<CheckoutBean.WcActivity> wcActivities = (ArrayList<CheckoutBean.WcActivity>) couponItemAdapter.getData();
-                    for(CheckoutBean.WcActivity wcActivity1 : wcActivities){
+                    for (CheckoutBean.WcActivity wcActivity1 : wcActivities) {
                         wcActivity1.setLastSelected(0);
                     }
                     dataItem.setLastSelected(1);
@@ -1609,7 +1617,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 }
             });
 
-            if(item.getLastSelected() == 1){
+            if (item.getLastSelected() == 1) {
                 tv_save_money.setText(PriceUtils.zHuan2(item.getDeductAmount()));
                 activateWalletSavings(item.getActivityCode());
             }
@@ -1633,7 +1641,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    if("0".equals(result.getCode())){
+                    if ("0".equals(result.getCode())) {
                         refreshOrderSureInfo(true, true);
                     } else {
                         showToast(result.getMessage());
@@ -1645,7 +1653,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     private SpannableString getPrice2(String price) {
         SpannableString spanColor = new SpannableString(price);
-        if(price.contains(".")){
+        if (price.contains(".")) {
             spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.indexOf("."), 0);
         } else {
             spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.length(), 0);
@@ -1747,7 +1755,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             *//*for (CheckoutBean.PropertyTagBean tag : productBean.getPropertyTags()) {
                 builderTag.append(tag.getName()).append(":").append(tag.getValue()).append(" ");
             }*//*
-            *//*if (TextUtils.isEmpty(builderTag.toString())) {
+     *//*if (TextUtils.isEmpty(builderTag.toString())) {
                 tvGoodsSpecs.setVisibility(View.GONE);
             } else {
                 if (!TextUtils.isEmpty(productBean.getCheckProductAttr())) {
@@ -1774,7 +1782,6 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             tvGoodsCount.setText("x" + productBean.getNum());
         }
     }*/
-
     @Override
     public boolean onBackPressedSupport() {
         confirmCancelSettlement();
@@ -2005,9 +2012,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         }
     }
 
-    public void distanceHourPopup(double distanceHour){
+    public void distanceHourPopup(double distanceHour) {
         new DeliveryTimePopup(getContext())
-                .setContent(PriceUtils.zHuan2(distanceHour)+"小时")
+                .setContent(PriceUtils.zHuan2(distanceHour) + "小时")
                 .showPopupWindow();
     }
 
@@ -2015,13 +2022,13 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     public void setPaymentChannelVOList(List<PaymentChannelVO> paymentChannelVOList) {
         paymentChannelList = paymentChannelVOList;
-        Log.v("daasaaa","=="+paymentChannelVOList);
-        Log.v("daasaaa","=="+paymentChannelVOList.size());
+        Log.v("daasaaa", "==" + paymentChannelVOList);
+        Log.v("daasaaa", "==" + paymentChannelVOList.size());
         if (paymentChannelVOList == null) {
             return;
         }
         //默认勾选第一个
-        if(paymentChannelList.size() > 0){
+        if (paymentChannelList.size() > 0) {
             paymentChannelList.get(0).setChoice(true);
             refreshSelectedPayment(paymentChannelList.get(0));
             refreshSelectedPopupPayment(paymentChannelList.get(0));
@@ -2040,23 +2047,23 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, PaymentChannelVO item) {
-            Log.v("daasaaa","2=="+item.getApp_display_name());
+            Log.v("daasaaa", "2==" + item.getApp_display_name());
             CheckBox cb_item_choice = helper.getView(R.id.cb_item_choice);
-            if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id())){
-                if(item.getWftGiftCardStatus() == 0){
+            if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id())) {
+                if (item.getWftGiftCardStatus() == 0) {
                     helper.setText(R.id.tv_gift_card_tips, "无购物卡，可前往沃尔玛卡包小程序绑定");
                     cb_item_choice.setEnabled(false);
                     cb_item_choice.setClickable(false);
-                } else if(item.getWftGiftCardStatus() == 1){
+                } else if (item.getWftGiftCardStatus() == 1) {
                     double wftGiftCardBalanceTotal = item.getWftGiftCardBalanceTotal();
-                    if(wftGiftCardBalanceTotal >= finalAmount){
+                    if (wftGiftCardBalanceTotal >= finalAmount) {
                         cb_item_choice.setEnabled(true);
                         cb_item_choice.setClickable(true);
                     } else {
                         cb_item_choice.setEnabled(false);
                         cb_item_choice.setClickable(false);
                     }
-                    String ye = "当前可用余额（"+"<b><font color=\'#111314\'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal)+ "</font></b>" +"）";
+                    String ye = "当前可用余额（" + "<b><font color=\'#111314\'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal) + "</font></b>" + "）";
                     helper.setText(R.id.tv_gift_card_tips, Html.fromHtml(ye));
                 }
             } else {
@@ -2084,7 +2091,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         }
                         refreshSelectedPopupPayment(choiceOuterChannel);
                     }).setOnClickListener(R.id.tv_promotion_msg, (view) -> {
-                        if(StringUtil.isEmpty(item.getMsgDesc()) && StringUtil.isEmpty(item.getMsgUrl())){
+                        if (StringUtil.isEmpty(item.getMsgDesc()) && StringUtil.isEmpty(item.getMsgUrl())) {
                             return;
                         }
                         new PaymentTipsPopup(getContext())
@@ -2093,10 +2100,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                                 .setRightText("我知道了")
                                 .showPopupWindow();
                     });
-            View line=helper.getView(R.id.v_line);
-            if(helper.getAbsoluteAdapterPosition()==payGatewayList.size()-1){
+            View line = helper.getView(R.id.v_line);
+            if (helper.getAbsoluteAdapterPosition() == payGatewayList.size() - 1) {
                 line.setVisibility(View.GONE);
-            }else{
+            } else {
                 line.setVisibility(View.VISIBLE);
             }
         }
@@ -2119,23 +2126,23 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, PaymentChannelVO item) {
-            Log.v("daasaaa","2=="+item.getApp_display_name());
+            Log.v("daasaaa", "2==" + item.getApp_display_name());
             CheckBox cb_item_choice = helper.getView(R.id.cb_item_choice);
-            if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id())){
-                if(item.getWftGiftCardStatus() == 0){
+            if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id())) {
+                if (item.getWftGiftCardStatus() == 0) {
                     helper.setText(R.id.tv_gift_card_tips, "无购物卡，可前往沃尔玛卡包小程序绑定");
                     cb_item_choice.setEnabled(false);
                     cb_item_choice.setClickable(false);
-                } else if(item.getWftGiftCardStatus() == 1){
+                } else if (item.getWftGiftCardStatus() == 1) {
                     double wftGiftCardBalanceTotal = item.getWftGiftCardBalanceTotal();
-                    if(wftGiftCardBalanceTotal >= finalAmount){
+                    if (wftGiftCardBalanceTotal >= finalAmount) {
                         cb_item_choice.setEnabled(true);
                         cb_item_choice.setClickable(true);
                     } else {
                         cb_item_choice.setEnabled(false);
                         cb_item_choice.setClickable(false);
                     }
-                    String ye = "当前可用余额（"+"<b><font color=\'#111314\'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal)+ "</font></b>" +"）";
+                    String ye = "当前可用余额（" + "<b><font color=\'#111314\'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal) + "</font></b>" + "）";
                     helper.setText(R.id.tv_gift_card_tips, Html.fromHtml(ye));
                 }
             } else {
@@ -2163,7 +2170,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         }
                         refreshSelectedPayment(choiceOuterChannel);
                     }).setOnClickListener(R.id.tv_promotion_msg, (view) -> {
-                        if(StringUtil.isEmpty(item.getMsgDesc()) && StringUtil.isEmpty(item.getMsgUrl())){
+                        if (StringUtil.isEmpty(item.getMsgDesc()) && StringUtil.isEmpty(item.getMsgUrl())) {
                             return;
                         }
                         new PaymentTipsPopup(getContext())
@@ -2172,7 +2179,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                                 .setRightText("我知道了")
                                 .showPopupWindow();
                     });
-            helper.setGone(R.id.v_line,helper.getAbsoluteAdapterPosition()!=(mData.size()-1));
+            helper.setGone(R.id.v_line, helper.getAbsoluteAdapterPosition() != (mData.size() - 1));
         }
 
         public PaymentChannelVO getChoiceOuterChannel() {
@@ -2185,11 +2192,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     }
 
     //刷新选中的支付方式
-    public void refreshSelectedPayment(PaymentChannelVO choiceOuterChannel){
+    public void refreshSelectedPayment(PaymentChannelVO choiceOuterChannel) {
         String paymentString = choiceOuterChannel.getApp_display_name();
         tv_wechat_icon.setText(paymentString);
         String iconUrl = choiceOuterChannel.getImg();
-        if(!StringUtil.isEmpty(iconUrl)){
+        if (!StringUtil.isEmpty(iconUrl)) {
             iv_pay_type_icon.setVisibility(View.VISIBLE);
             Glide.with(getContext()).load(iconUrl).into(iv_pay_type_icon);
         }
@@ -2198,11 +2205,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     }
 
     //刷新弹窗选中的支付方式
-    public void refreshSelectedPopupPayment(PaymentChannelVO choiceOuterChannel){
+    public void refreshSelectedPopupPayment(PaymentChannelVO choiceOuterChannel) {
         String paymentString = choiceOuterChannel.getApp_display_name();
         tv_wechat_icon.setText(paymentString);
         String iconUrl = choiceOuterChannel.getImg();
-        if(!StringUtil.isEmpty(iconUrl)){
+        if (!StringUtil.isEmpty(iconUrl)) {
             iv_pay_type_icon.setVisibility(View.VISIBLE);
             Glide.with(getContext()).load(iconUrl).into(iv_pay_type_icon);
         }
@@ -2211,6 +2218,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     }
 
     String choiceOuterAppId = "";
+
     public void getItemCateData() {
         Map<String, Object> options = new HashMap<>();
         final PaymentChannelVO choiceOuterChannel = mRechargeChannelItemAdapter.getChoiceOuterChannel();
@@ -2228,7 +2236,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         options.put("orderCode", orderCode);
         options.put("orderAmount", orderAmount);
         options.put("userAgent", "APP");
-        if(!StringUtil.isEmpty(wftGitfCardPwd)){
+        if (!StringUtil.isEmpty(wftGitfCardPwd)) {
             options.put("wftGitfCardPwd", RSAEncryption.getRSAEncryption(version, publicKey, wftGitfCardPwd));
         }
         RetrofitClient.getInstance()
@@ -2239,11 +2247,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    Log.v("===dsaaaaa==",PaymentChannelVO.TYPE_ALI_PAY+"===daasaaa2=="+choiceOuterAppId);
-                    if(PaymentChannelVO.TYPE_ALI_PAY.equals(choiceOuterAppId) ||PaymentChannelVO.TYPE_WE_CHAT.equals(choiceOuterAppId)){
+                    Log.v("===dsaaaaa==", PaymentChannelVO.TYPE_ALI_PAY + "===daasaaa2==" + choiceOuterAppId);
+                    if (PaymentChannelVO.TYPE_ALI_PAY.equals(choiceOuterAppId) || PaymentChannelVO.TYPE_WE_CHAT.equals(choiceOuterAppId)) {
                         PaymentHelper.getInstance().paymentByChannel(choiceOuterAppId, result, getActivity(), false);
                     } else if (PaymentChannelVO.TYPE_DD_YL_YSF.equals(choiceOuterAppId)) {
-                        Log.v("dsaaaaa","result=="+result);
+                        Log.v("dsaaaaa", "result==" + result);
                         JSONObject jsonObject = JSONObject.parseObject(result);
                         JSONObject dataJSON = jsonObject.getJSONObject("data");
                         JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
@@ -2253,25 +2261,25 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                             checkoutYSFOrderPay(respReserved);
                         } else {
                             showToast("未安装云闪付APP");
-                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, ""));
+                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "", false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, ""));
                         }
                     } else if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterAppId)) {
                         JSONObject jsonObject = JSONObject.parseObject(result);
                         JSONObject dataJSON = jsonObject.getJSONObject("data");
                         String payStatus = "";
                         String payResult = "";
-                        if(dataJSON != null){
+                        if (dataJSON != null) {
                             JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
                             payStatus = paymentMessageJSON.getString("payStatus");
                             payResult = paymentMessageJSON.getString("payResult");
                         }
                         String message = jsonObject.getString("message");
-                        if("PAY_SUCCESS".equals(payStatus)){
+                        if ("PAY_SUCCESS".equals(payStatus)) {
                             showToast(payResult);
-                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", true, deliveryDesc));
+                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "", true, deliveryDesc));
                         } else {
                             showToast(message);
-                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, message));
+                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "", false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, message));
                         }
                     }
                 }, throwable -> {
@@ -2280,7 +2288,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 });
     }
 
-    private void checkoutYSFOrderPay(String appPayRequest){
+    private void checkoutYSFOrderPay(String appPayRequest) {
         Utils.setPackageName(getContext().getPackageName());
         Intent intent = new Intent(getContext(), MainActivity.class);
         intent.putExtra("orderInfo", appPayRequest);
@@ -2313,6 +2321,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     String orderCode = "";
     double orderAmount;
+
     public void submitorderPost() {
         showLoading();
         String positioner = ShareInfo.getInstance().getPositioner();
@@ -2320,7 +2329,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         options.put("activityPlatform", "1");
         options.put("sessionId", sessionId);
         options.put("positioner", positioner);
-        if(checkoutInfo != null){
+        if (checkoutInfo != null) {
             options.put("businessType", 1);//普通购物车结算
         } else {
             options.put("businessType", 10);//快速购买
@@ -2333,11 +2342,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    if(result == null){
+                    if (result == null) {
                         hideLoading();
                         return;
                     }
-                    if(result.getData() != null){
+                    if (result.getData() != null) {
                         orderCode = result.getData().getOrderCode();
                         orderAmount = result.getData().getOrderAmount();
                         getItemCateData();
@@ -2357,12 +2366,12 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             switch (event.getType()) {
                 case PayEvent.TYPE_PAY_SUCCESS:
                     showToast("支付成功");
-                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", true, deliveryDesc));
+                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "", true, deliveryDesc));
                     break;
                 case PayEvent.TYPE_PAY_FAIL:
                     //cancelOrder();
                     showToast("支付失败");
-                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, ""));
+                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "", false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, ""));
                     break;
                 case PayEvent.TYPE_PAY_CANCEL:
                     EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_MINE));
@@ -2391,7 +2400,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             @Override
             public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
                 DialogUtil.dismissYJGLoadingDialog();
-                Log.v("dsaassss","onSuccess==");
+                Log.v("dsaassss", "onSuccess==");
                 bindGoodsInfo(walmartCheckoutBean);
             }
 
@@ -2399,7 +2408,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             public void onFailure(String code, String message) {
                 super.onFailure(code, message);
                 DialogUtil.dismissYJGLoadingDialog();
-                Log.v("dsaassss","message=="+message);
+                Log.v("dsaassss", "message==" + message);
                 //llContainer.setVisibility(View.GONE);
                 //emptyView.setVisibility(View.VISIBLE);
                 confirmCancelCatDialog(code, message);
@@ -2421,16 +2430,16 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         options.put("positioner", positioner);
         options.put("orderId", orderId);
         options.put("sessionId", sessionId);
-        if(checkPlaceItem == null && checkScopeItem == null){
+        if (checkPlaceItem == null && checkScopeItem == null) {
             options.put("enable", false);
         } else {
             options.put("enable", true);
         }
-        if(checkPlaceItem != null && checkScopeItem == null){
+        if (checkPlaceItem != null && checkScopeItem == null) {
             options.put("placeCode", checkPlaceItem.getCode());
             options.put("scopeCode", "2");
         }
-        if(checkPlaceItem != null && checkScopeItem != null){
+        if (checkPlaceItem != null && checkScopeItem != null) {
             options.put("placeCode", checkPlaceItem.getCode());
             options.put("scopeCode", checkScopeItem.getCode());
         }
@@ -2440,7 +2449,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             @Override
             public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
                 DialogUtil.dismissYJGLoadingDialog();
-                Log.v("dsaassss","onSuccess==");
+                Log.v("dsaassss", "onSuccess==");
                 bindGoodsInfo(walmartCheckoutBean);
             }
 
@@ -2448,7 +2457,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             public void onFailure(String code, String message) {
                 super.onFailure(code, message);
                 DialogUtil.dismissYJGLoadingDialog();
-                Log.v("dsaassss","message=="+message);
+                Log.v("dsaassss", "message==" + message);
                 //llContainer.setVisibility(View.GONE);
                 //emptyView.setVisibility(View.VISIBLE);
                 confirmCancelCatDialog(code, message);
@@ -2477,7 +2486,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             @Override
             public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
                 DialogUtil.dismissYJGLoadingDialog();
-                Log.v("dsaassss","onSuccess==");
+                Log.v("dsaassss", "onSuccess==");
                 bindGoodsInfo(walmartCheckoutBean);
             }
 
@@ -2485,7 +2494,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             public void onFailure(String code, String message) {
                 super.onFailure(code, message);
                 DialogUtil.dismissYJGLoadingDialog();
-                Log.v("dsaassss","message=="+message);
+                Log.v("dsaassss", "message==" + message);
                 //llContainer.setVisibility(View.GONE);
                 //emptyView.setVisibility(View.VISIBLE);
                 confirmCancelCatDialog(code, message);
@@ -2505,7 +2514,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         switch (event.getType()) {
             case AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS:
                 //修改地址成功
-                Log.v("结算页","修改地址成功");
+                Log.v("结算页", "修改地址成功");
                 ISupportFragment fragment = getTopFragment();
                 if (fragment instanceof ShopAddressSelectFragment) {
                     CheckStore();
@@ -2561,6 +2570,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     private PayPassDialog dialog;
     private PayPassView payViewPass;
     private String wftGitfCardPwd;
+
     private void payDialog() {
         dialog = new PayPassDialog(getContext());
         payViewPass = dialog.getPayViewPass();
@@ -2592,9 +2602,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     private SpannableString getPrice(String price) {
         SpannableString spanColor = new SpannableString(price);
-        if(!StringUtil.isEmpty(price) && price.contains(".")){
+        if (!StringUtil.isEmpty(price) && price.contains(".")) {
             spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.indexOf("."), 0);
-        }else {
+        } else {
             spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.length(), 0);
         }
         return spanColor;
@@ -2603,16 +2613,16 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onEventMainThread(KeyboardVisibleEvent event) {
         //Toast.makeText(getContext(), event.isVisible ? "键盘弹起" : "键盘收起", Toast.LENGTH_SHORT).show();
-        Log.v("dsaaaaa","reMake==xxx"+event.isVisible);
+        Log.v("dsaaaaa", "reMake==xxx" + event.isVisible);
         if (event.isVisible) {
             return;
         }
         try {
-            Log.v("dsaaaaa","reMake==");
-            if(!StringUtil.isEmpty(reMake)){
+            Log.v("dsaaaaa", "reMake==");
+            if (!StringUtil.isEmpty(reMake)) {
                 remarkUpdate();
-            }else{
-                reMake="";
+            } else {
+                reMake = "";
                 remarkUpdate();
             }
         } catch (Exception e) {
@@ -2621,7 +2631,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     }
 
     private void remarkUpdate() {
-        if(orderId==0){
+        if (orderId == 0) {
             return;
         }
         DialogUtil.showYJGLoadingDialog(getContext());
@@ -2638,7 +2648,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             @Override
             public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
                 DialogUtil.dismissYJGLoadingDialog();
-                Log.v("dsaassss","onSuccess==");
+                Log.v("dsaassss", "onSuccess==");
                 reMake = "";
                 bindGoodsInfo(walmartCheckoutBean);
             }
@@ -2648,7 +2658,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 super.onFailure(code, message);
                 DialogUtil.dismissYJGLoadingDialog();
                 reMake = "";
-                Log.v("dsaassss","message=="+message);
+                Log.v("dsaassss", "message==" + message);
                 //llContainer.setVisibility(View.GONE);
                 //emptyView.setVisibility(View.VISIBLE);
                 confirmCancelCatDialog(code, message);
@@ -2665,8 +2675,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     private double discountAmount;
     private List<WalmartCheckoutBean.CouponList> couponList;
+
     public void showCouponsListPopup() {
-        couponListDialog = new CouponListDialog(getContext(), this, couponList, bestCouponList,currentCouponList, discountAmount);
+        couponListDialog = new CouponListDialog(getContext(), this, couponList, bestCouponList, currentCouponList, discountAmount);
         couponListDialog.setOnKeyLister(new CouponListDialog.OnKeyLister() {
             @Override
             public void onCallBack(List<String> couponId) {
@@ -2692,7 +2703,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             @Override
             public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
                 DialogUtil.dismissYJGLoadingDialog();
-                Log.v("dsaassss","onSuccess==");
+                Log.v("dsaassss", "onSuccess==");
                 bindGoodsInfo(walmartCheckoutBean);
             }
 
@@ -2700,7 +2711,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             public void onFailure(String code, String message) {
                 super.onFailure(code, message);
                 DialogUtil.dismissYJGLoadingDialog();
-                Log.v("dsaassss","message=="+message);
+                Log.v("dsaassss", "message==" + message);
                 //llContainer.setVisibility(View.GONE);
                 //emptyView.setVisibility(View.VISIBLE);
                 confirmCancelCatDialog(code, message);
