@@ -354,7 +354,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     //优惠券描述
     String mCouonDec;
 
-    @OnClick({R.id.iv_goback, R.id.ll_cart_locate, R.id.buy_coupon_cart, R.id.go_pay, R.id.couon_dec, R.id.btn_invalid_delete, R.id.show_more_invalid, R.id.cb_edit, R.id.pay_detail})
+    @OnClick({R.id.iv_goback, R.id.ll_cart_locate, R.id.go_pay, R.id.couon_dec, R.id.btn_invalid_delete, R.id.show_more_invalid, R.id.cb_edit, R.id.pay_detail})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
@@ -498,10 +498,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     Toast.makeText(_mActivity, "结算失败，数据缺少", Toast.LENGTH_SHORT).show();
                 }
 
-                break;
-            case R.id.buy_coupon_cart:
-
-                ((SupportFragment) getParentFragment()).start(new BuyCouponListFragment());
                 break;
             case R.id.pay_detail:
                 if (cartBean != null && cartBean.getCartSummary() != null) {

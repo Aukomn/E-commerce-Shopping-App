@@ -11,7 +11,6 @@ import com.chad.library.adapter.base.MultipleItemRvAdapter;
 import java.util.List;
 
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.cmsformat.homepage.CmsHomePageFragment;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
@@ -69,7 +68,6 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
 
     private BaseFragment mFragment;
 
-    CmsHomePageFragment cmsHomePageFragment;
     PlatformHomeFragment platformHomeFragment;
     //实例化页签，去分页加载
     WidgetsTabsProvider widgetsTabsProvider;
@@ -146,12 +144,6 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         finishInitialize();
     }
 
-    public CmsHomeAdapter(BaseFragment mFragment, CmsHomePageFragment cmsHomePageFragment) {
-        super(null);
-        this.mFragment = mFragment;
-        this.cmsHomePageFragment = cmsHomePageFragment;
-        finishInitialize();
-    }
 
     public CmsHomeAdapter(BaseFragment mFragment, PlatformHomeFragment platformHomeFragment) {
         super(null);
@@ -367,8 +359,6 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     public void toPosition(long tabId,long itemId){
         if(platformHomeFragment != null){
             platformHomeFragment.scrollToPosition(tabId,itemId);
-        }else if(cmsHomePageFragment != null){
-            cmsHomePageFragment.scrollToPosition(tabId,itemId);
         }
     }
 
@@ -391,17 +381,9 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     public interface OnLisionRecyBing{
         void onRecyViewHolser(BaseViewHolderExt holder,int position);
     }
-    public void setSortTypeDesc(String sortTypeDesc){
-        if(cmsHomePageFragment != null){
-            cmsHomePageFragment.setSortTypeDesc(sortTypeDesc);
-        }
-    }
 
-    public void setAdapterEmpty(){
-        if(cmsHomePageFragment != null){
-            cmsHomePageFragment.setAdapterEmpty();
-        }
-    }
+
+
     public static boolean isHttp = true;//避免removeItem的时候，接口重复请求，暂时使用
 
     /**

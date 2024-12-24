@@ -30,9 +30,9 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.android.flexbox.FlexboxLayout;
 import com.shuyu.gsyvideoplayer.GSYVideoManager;
 import com.shuyu.gsyvideoplayer.listener.GSYSampleCallBack;
-import com.sobot.chat.widget.timePicker.view.SobotWheelTime;
 import com.youth.banner.Banner;
 
+import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
@@ -67,7 +67,6 @@ import cn.walmart.app.detail.widget.VideoNumIndicator;
 import cn.walmart.app.detail.widget.VideoNumIndicatorCallBack;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
-import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.ThreadUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.listener.OnSimplePageChangeListener;
@@ -539,7 +538,8 @@ public class ModuleProduct {
         SimpleDateFormat outputFormat = new SimpleDateFormat(format);
 
         // 解析日期时间字符串为Date对象
-        Date date = SobotWheelTime.dateFormat.parse(cutOffTime);
+        DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        Date date = dateFormat.parse(cutOffTime);
         // 格式化Date对象为仅包含时间部分的字符串
         return outputFormat.format(date);
     }

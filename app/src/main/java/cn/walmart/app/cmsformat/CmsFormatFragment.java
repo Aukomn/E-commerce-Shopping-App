@@ -15,7 +15,6 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.cmsformat.homepage.CmsHomePageFragment;
 import cn.walmart.app.cmsformat.homepage.HotSellingListFragment;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.TabBarEvent;
@@ -76,7 +75,6 @@ public class CmsFormatFragment extends BaseFragment {
     String cateType = "";
     private int cmsType;
     Map<Integer, ISupportFragment> mFragments;
-    CmsHomePageFragment mPageFragment;
     boolean isShowScrollTop;
     @BindView(R.id.ly_shop_home_tabs)
     TabLayout mTabLy;
@@ -295,22 +293,6 @@ public class CmsFormatFragment extends BaseFragment {
         }
     }
 
-    private Map<Integer, ISupportFragment> getFragments() {
-        final LinkedHashMap<Integer, ISupportFragment> map = new LinkedHashMap<>();
-
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("showBack", false);
-        if (StringUtil.isEmpty(storeId)) {
-            map.put(TAB_INDEX_HOME, mPageFragment = (CmsHomePageFragment) CmsHomePageFragment.newInstance(pageId, false, showYun));
-        }else {
-            map.put(TAB_INDEX_HOME, mPageFragment = (CmsHomePageFragment) CmsHomePageFragment.newInstance(pageId, storeId));
-        }
-        map.put(TAB_INDEX_CATEGORY, CmsHomePageFragment.newInstance("",true));
-        map.put(TAB_INDEX_SHOPPING_BAG, new CartFragment());
-        map.put(TAB_INDEX_ORDER, OrderFragment.newInstance(OrderFragment.TYPE_ALL, true));
-
-        return map;
-    }
 
     private Map<Integer, ISupportFragment> getFragments(List<TabEntityBean> listTab) {
         final LinkedHashMap<Integer, ISupportFragment> map = new LinkedHashMap<>();
@@ -323,26 +305,12 @@ public class CmsFormatFragment extends BaseFragment {
             map.put(i, choiceFragment(listTab.get(i).getLink()));
         }
 
-        /*map.put(TAB_INDEX_HOME, choiceFragment(listTab.get(0).getLink()));
-        map.put(TAB_INDEX_CATEGORY, choiceFragment(listTab.get(1).getLink()));
-        map.put(TAB_INDEX_SHOPPING_BAG, choiceFragment(listTab.get(2).getLink()));
-        map.put(TAB_INDEX_ORDER, choiceFragment(listTab.get(3).getLink()));*/
 
         return map;
     }
 
     private ISupportFragment choiceFragment(String link){
         ISupportFragment fragment;
-
-        if (link.contains("lnvoiceindex.html")) {
-            if (StringUtil.isEmpty(storeId)) {
-                mPageFragment = (CmsHomePageFragment) CmsHomePageFragment.newInstance(pageId, false, showYun);
-            }else {
-                mPageFragment = (CmsHomePageFragment) CmsHomePageFragment.newInstance(pageId, storeId);
-            }
-            fragment = mPageFragment;
-            return fragment;
-        }
 
         if (link.contains("cart.html")) {
             fragment = new CartFragment();
@@ -354,12 +322,7 @@ public class CmsFormatFragment extends BaseFragment {
             return fragment;
         }
 
-        if (link.contains("category.html")) {
-            fragment = CmsHomePageFragment.newInstance("",true);
-            CmsHomePageFragment cmsHomePageFragment = (CmsHomePageFragment) fragment;
-            cmsHomePageFragment.setPageId(getPageId(cmsType));
-            return fragment;
-        }
+
 
         if (link.contains("hot-list.html")) {
             fragment = new HotSellingListFragment();
@@ -440,9 +403,7 @@ public class CmsFormatFragment extends BaseFragment {
             Glide.with(getContext()).load(backTopIcon).into(iv_holder);
         }
         homeTabLy.findViewById(R.id.iv_holder).setOnClickListener(v -> {
-            if (mPageFragment != null) {
-                mPageFragment.rollBackTop();
-            }
+
         });
         iv_holder.setVisibility(holderVisible ? View.VISIBLE : View.GONE);
     }
@@ -502,19 +463,5 @@ public class CmsFormatFragment extends BaseFragment {
         }
     }
 
-    public int getPageType(){
-        if(mPageFragment != null){
-            return mPageFragment.getPageType();
-        }
-        return 1;
-    }
-
-    public boolean getIsTuan(){
-        if(mPageFragment != null){
-            String displayTitle = mPageFragment.getDisplayTitle();
-            return !StringUtil.isEmpty(displayTitle) && displayTitle.contains("联盛团");
-        }
-        return false;
-    }
 
 }

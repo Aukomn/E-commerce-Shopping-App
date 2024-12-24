@@ -18,7 +18,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.sobot.chat.utils.StringUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;

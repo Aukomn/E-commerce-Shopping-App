@@ -21,7 +21,6 @@ import android.widget.LinearLayout;
 import com.flyco.tablayout.CommonTabLayout;
 import com.flyco.tablayout.listener.CustomTabEntity;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
-import com.sobot.chat.widget.kpswitch.util.StatusBarHeightUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.constant.SysGlobal;

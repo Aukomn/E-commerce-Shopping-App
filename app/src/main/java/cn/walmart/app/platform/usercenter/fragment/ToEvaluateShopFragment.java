@@ -45,8 +45,7 @@ import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
-import com.sobot.chat.api.apiUtils.GsonUtil;
-import com.sobot.chat.utils.ToastUtil;
+
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.wanglu.photoviewerlibrary.PhotoViewer;
 import com.zhihu.matisse.Matisse;
@@ -93,6 +92,7 @@ import cn.walmart.app.utils.JsonUtil;
 import cn.walmart.app.utils.KeyboardUtils;
 import cn.walmart.app.utils.NewGlideEngine;
 import cn.walmart.app.utils.SharedPreferencesUtils;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.UrlUtils;
 import cn.walmart.app.view.Round8ImageView;
 import cn.walmart.app.widget.StateButton;
@@ -502,7 +502,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                 et_pingjia.setText(sss);
                                 orderlist.get(position).setContentPJ(sss);
                                 tv_wordText.setText(""+sss.length()+"/200");
-                                ToastUtil.showToast(getActivity(),"评价字数超出范围");
+                                ToastUtil.alert(getActivity(),"评价字数超出范围");
                                 return;
                             }
                         }

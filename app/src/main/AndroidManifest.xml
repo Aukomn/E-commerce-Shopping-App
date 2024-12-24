@@ -264,10 +264,6 @@
         <activity android:name=".order.platform.activity.SearchInvoiceActivity" />
         <activity android:name="com.ccb.ccbnetpay.activity.CcbH5PayActivity" />
         <activity
-            android:name=".messagecenter.activity.CustomerServiceActivity"
-            android:theme="@style/AppTheme1"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".wxapi.WXPayEntryActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:exported="true"

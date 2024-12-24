@@ -7,7 +7,6 @@ import android.util.ArrayMap;
 import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
-import com.sobot.chat.camera.util.DeviceUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.ArrayList;
@@ -26,6 +25,7 @@ import cn.walmart.app.category.CategoryViewModel;
 import cn.walmart.app.category.FilterEntity;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.search.bean.FuzzySearchEntity;
+import cn.walmart.app.utils.DeviceUtil;
 import cn.walmart.app.utils.ToastUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;

@@ -60,13 +60,10 @@ import com.luck.picture.lib.config.PictureConfig;
 import com.luck.picture.lib.config.SelectMimeType;
 import com.luck.picture.lib.entity.LocalMedia;
 import com.shuyu.gsyvideoplayer.utils.NetworkUtils;
-import com.sobot.chat.api.apiUtils.GsonUtil;
-import com.sobot.chat.utils.ToastUtil;
+
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
-import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-import org.greenrobot.eventbus.ThreadMode;
+
 
 import java.io.File;
 import java.io.IOException;
@@ -119,6 +116,7 @@ import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
 import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.UrlUtils;
 import io.reactivex.Observable;
 import io.reactivex.Observer;
@@ -363,7 +361,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                         String sss=content2.substring(0,200);
                         et_reason.setText(sss);
                         tv_wordText.setText(Html.fromHtml("<font color='#111314'>" + sss.length() + "</font>"+"/200"));
-                        ToastUtil.showToast(getActivity(),"评价字数超出范围");
+                        ToastUtil.alert(getActivity(),"评价字数超出范围");
                         return;
                     }else {
                         tv_wordText.setText(Html.fromHtml("<font color='#111314'>" + content.length() + "</font>"+"/200"));

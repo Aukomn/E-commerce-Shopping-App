@@ -14,9 +14,7 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 
 import com.gyf.immersionbar.ImmersionBar;
-import com.sobot.chat.utils.ImageUtils;
-import com.sobot.chat.utils.ScreenUtils;
-import com.sobot.chat.widget.attachment.SpaceItemDecoration;
+
 
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -37,12 +35,15 @@ import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.platform.about.adapter.PictureAdapter;
 import cn.walmart.app.platform.about.viewmodel.IndividualViewModel;
 import cn.walmart.app.platform.about.viewmodel.PictureBean;
+import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
+import cn.walmart.app.utils.ImageUtils;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.SpaceItemDecoration;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.functions.Function;
@@ -80,7 +81,7 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
         list.add(new PictureBean(6, false, R.mipmap.picture6));
         GridLayoutManager gridlayoutmanager = new GridLayoutManager(getContext(), 3);
         adapter = new PictureAdapter(R.layout.item_picture_update);
-        recycler_view.addItemDecoration(new SpaceItemDecoration(ScreenUtils.dip2px(getContext(), 10), ScreenUtils.dip2px(getContext(), 10), 0, SpaceItemDecoration.GRIDLAYOUT));
+        recycler_view.addItemDecoration(new SpaceItemDecoration(ScreenUtils.dp2px(10), ScreenUtils.dp2px(10), 0, SpaceItemDecoration.GRIDLAYOUT));
         recycler_view.setLayoutManager(gridlayoutmanager);
         recycler_view.setAdapter(adapter);
         adapter.setOnItemClickListener((adapter, view, position) -> {

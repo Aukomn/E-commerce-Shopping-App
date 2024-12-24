@@ -2,7 +2,6 @@ package cn.walmart.app.platform.usercenter;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
-import android.content.Intent;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
@@ -25,7 +24,6 @@ import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
-import com.sobot.chat.activity.WebViewActivity;
 import com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram;
 import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
@@ -38,7 +36,6 @@ import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.fragment.GetCouponFragment;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.depositcard.fragment.DepositCardPageFragment;
@@ -53,16 +50,10 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.MemberCashCouponBean;
 import cn.walmart.app.login.bean.MemberInfoBean;
 import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.login.fragment.PrivacyAgreementText;
-import cn.walmart.app.messagecenter.activity.CustomerServiceActivity;
 import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.order.aftersales.fragment.AfterSalesListFragment;
 import cn.walmart.app.order.myorder.fragment.OrderFragment;
-import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
-import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
 import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
-import cn.walmart.app.platform.search.fragment.SearchAllFragment;
 import cn.walmart.app.platform.usercenter.adapters.RecommendationItemAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserCeneterServiceNavItemAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserCenterTeamToolsNavItemAdapter;
@@ -72,14 +63,11 @@ import cn.walmart.app.platform.usercenter.fragment.CommentCenterFragment;
 import cn.walmart.app.platform.usercenter.fragment.HelpCenterFragment;
 import cn.walmart.app.platform.usercenter.fragment.IntegralFragment;
 import cn.walmart.app.platform.usercenter.fragment.MyCollectionFragment;
-import cn.walmart.app.platform.usercenter.fragment.OpenSuperVipFragment;
 import cn.walmart.app.platform.usercenter.fragment.RebateCouponFragment;
 import cn.walmart.app.platform.usercenter.fragment.SettingFragment;
 import cn.walmart.app.platform.usercenter.model.ServiceNavItem;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopPaymentFragment;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
@@ -90,7 +78,6 @@ import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.WidgetJumpHelper;
 import cn.walmart.app.widget.BadgeValueTextView;
-import cn.walmart.app.widget.dialog.IntegralDialog;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.listener.OnSimpleTabSelectListener;
@@ -1099,9 +1086,7 @@ public class OldUserCenterFragment extends BaseFragment {
         serviceNavItemAdapter.setOnItemChildClickListener((adapter, view, position) -> {
             final ServiceNavItem item = serviceNavItemAdapter.getItem(position);
             AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-                if ("加入Plus会员".equals(item.getTitle())) {
-                    ((SupportFragment) getParentFragment()).start(new OpenSuperVipFragment());
-                }
+
                 if ("领券中心".equals(item.getTitle())) {
                     ((SupportFragment) getParentFragment()).start(new GetCouponFragment());
                 }
@@ -1112,9 +1097,7 @@ public class OldUserCenterFragment extends BaseFragment {
                     //走小程序
                     checkoutCmbWXPay();
                 }
-                if ("平台客服".equals(item.getTitle())) {
-                    startActivity(CustomerServiceActivity.newInstance(getActivity()));
-                }
+
                 if ("关于我们".equals(item.getTitle())) {
                     ((SupportFragment) getParentFragment()).start(HelpCenterFragment.newInstance());
                 }

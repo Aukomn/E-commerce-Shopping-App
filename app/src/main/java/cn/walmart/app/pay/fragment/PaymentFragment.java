@@ -33,20 +33,10 @@ import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chinaums.pppay.unify.UnifyPayPlugin;
 import com.chinaums.pppay.unify.UnifyPayRequest;
-import com.gnete.upbc.cashier.GnetePayChannel;
-import com.gnete.upbc.cashier.GnetePayConfig;
-import com.gnete.upbc.cashier.GnetePayPlugin;
-import com.gnete.upbc.cashier.GnetePayRequest;
+
+
 import com.gyf.immersionbar.ImmersionBar;
-import com.helipay.sdk.minipay.api.MNApi;
-import com.helipay.sdk.minipay.api.MNApiFailModel;
-import com.helipay.sdk.minipay.api.MNApiSuccessModel;
-import com.helipay.sdk.minipay.api.MNCallbackInterface;
-import com.helipay.sdk.minipay.api.MNRequestParams;
-import com.helipay.zsppay_lib.IPayListener;
-import com.helipay.zsppay_lib.ZSPPayApi;
-import com.helipay.zsppay_lib.ZSP_Param;
-import com.sobot.chat.utils.FastClickUtils;
+
 import com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram;
 import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
@@ -95,7 +85,6 @@ import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.cart.bean.CartAdSourceBean;
 import cn.walmart.app.platform.cart.bean.PlusVipBean;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
-import cn.walmart.app.platform.usercenter.fragment.OpenSuperVipFragment;
 import cn.walmart.app.platform.usercenter.fragment.paymentsetting.SettingPayPasswordCodeFragment;
 import cn.walmart.app.platform.usercenter.fragment.paymentsetting.SettingPayPasswordFragment;
 import cn.walmart.app.popup.PromptNew2Popup;
@@ -103,6 +92,7 @@ import cn.walmart.app.popup.RechargePopup;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.utils.FastClickUtils;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
@@ -366,12 +356,7 @@ public class PaymentFragment extends BaseFragment {
                                 rl_plus_vip_view.setVisibility(View.GONE);
                             }
                         });
-                        tv_open_plus_vip.setOnClickListener(new View.OnClickListener() {
-                            @Override
-                            public void onClick(View view) {
-                                start(new OpenSuperVipFragment());
-                            }
-                        });
+
                     }
                 }, throwable -> {
                     Timber.e(throwable.getMessage());
@@ -612,16 +597,7 @@ public class PaymentFragment extends BaseFragment {
                                 JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
                                 String od = paymentMessageJSON.getString("mweb_url");
                                 String paymentMessage = dataJSON.getString("paymentMessage");
-                                if(PaymentChannelVO.TYPE_BFZ_HLB_ZFB.equals(choiceOuterAppId)){//合利宝支付宝
-                                    String payInfo = paymentMessageJSON.getString("payInfo");
-                                    payZSP(payInfo);
-                                    return;
-                                }
-                                if(PaymentChannelVO.TYPE_BFZ_HLB_WX.equals(choiceOuterAppId)){//合利宝微信
-                                    String payInfo = paymentMessageJSON.getString("payInfo");
-                                    payWeiXIN(payInfo);
-                                    return;
-                                }
+
                                 //webView.loadUrl(od);
                                 //start(H5WebPaymentFragment.getInstance(od));
                                 if(PaymentChannelVO.TYPE_DD_YL_ALI_PAY.equals(choiceOuterAppId) || PaymentChannelVO.TYPE_BFZ_YL_ALI_PAY.equals(choiceOuterAppId)) {
@@ -647,12 +623,7 @@ public class PaymentFragment extends BaseFragment {
                                 JSONObject dataJSON = jsonObject.getJSONObject("data");
                                 JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
                                 String chnlUrl = paymentMessageJSON.getString("chnlUrl");
-                                if(PaymentChannelVO.TYPE_KJ_YL_WE_CHAT.equals(choiceOuterAppId)){
-                                    //跨境购银联微信支付
-                                    checkoutCmbWXAbroadPay(chnlUrl);
-                                }else if(PaymentChannelVO.TYPE_KJ_YL_ALI_PAY.equals(choiceOuterAppId)){
-                                    checkoutZFBAbroadPay(chnlUrl);
-                                }
+
                             }
                         } else {
                             if (result.contains("成功")) {
@@ -667,47 +638,7 @@ public class PaymentFragment extends BaseFragment {
         }
     }
 
-    public void payWeiXIN(String sdkInfo){
-        MNRequestParams params = new MNRequestParams();
-        params.setPayInfo(sdkInfo);
-        MNApi.INSTANCE.startPay(getContext(), params, new MNCallbackInterface() {
-            @Override
-            public void onSuccess(MNApiSuccessModel resultModel) {
-            }
 
-            @Override
-            public void onFailure(MNApiFailModel error) {
-            }
-        });
-    }
-
-    public void payZSP(String sdkInfo){
-        ZSP_Param param = new ZSP_Param(sdkInfo);
-        param.setBackgroundColor(Color.WHITE); // 暂不支持透明色
-        param.isAutoClose(); // 默认自动关闭
-        param.setShowTime(10000L); // web页面显示时间
-        param.setPro(true); // 是否生产环境
-        param.setNeedPage(false); // 是否需要web页面
-        param.setSdkInfo(sdkInfo); // 后端获取的信息
-        ZSPPayApi.INSTANCE.startPay(getContext(), param, new IPayListener() {
-            @Override
-            public void onPageOpen() {
-            }
-
-            @Override
-            public void onPageClose() {
-            }
-
-            @Override
-            public void onSuccess(Object t) {
-            }
-
-            @Override
-            public void onFail(String code, String desc) {
-                Toast.makeText(getContext(), "code:" + code + " desc:" + desc, Toast.LENGTH_SHORT).show();
-            }
-        });
-    }
 
     //银联支付
     @SuppressLint("CheckResult")
@@ -913,12 +844,7 @@ public class PaymentFragment extends BaseFragment {
                         JSONObject dataJSON = jsonObject.getJSONObject("data");
                         JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
                         String chnlUrl = paymentMessageJSON.getString("chnlUrl");
-                        if("wxpayApp".equals(finalAppId)){
-                            //跨境购银联微信支付
-                            checkoutCmbWXAbroadPay(chnlUrl);
-                        }else if("alipayApp".equals(finalAppId)){
-                            checkoutZFBAbroadPay(chnlUrl);
-                        }
+
                     } else {
                         if (result.contains("成功")) {
                             showToast("支付成功");
@@ -961,20 +887,6 @@ public class PaymentFragment extends BaseFragment {
         return "HUAWEI".equalsIgnoreCase(manufacturer);
     }
 
-    private void checkoutCmbWXAbroadPay(String chnlUrl){
-        GnetePayConfig.builder().createWXAPI(getContext(), Constant.sdk.tencent.WE_CHAT_APP_ID);
-        GnetePayRequest payRequest = new GnetePayRequest();
-        payRequest.chnlUrl = chnlUrl;
-        payRequest.payChannel = GnetePayChannel.WXPAY;    // 微信支付渠道
-        GnetePayPlugin.sendPayRequest(getContext(), payRequest);
-    }
-
-    private void checkoutZFBAbroadPay(String chnlUrl){
-        GnetePayRequest payRequest = new GnetePayRequest();
-        payRequest.chnlUrl = chnlUrl;
-        payRequest.payChannel = GnetePayChannel.ALIPAY;    // 支付宝支付渠道
-        GnetePayPlugin.sendPayRequest(getContext(), payRequest);
-    }
 
     private void checkoutZFBOrderPay(String appPayRequest){
         UnifyPayRequest msg = new UnifyPayRequest();

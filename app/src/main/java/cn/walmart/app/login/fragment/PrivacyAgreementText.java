@@ -13,7 +13,8 @@ import android.text.style.URLSpan;
 import android.util.Log;
 import android.view.View;
 
-import com.sobot.chat.activity.WebViewActivity;
+import com.chinapay.mobilepayment.activity.WebViewActivity;
+
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.launcher.LauncherFragment;

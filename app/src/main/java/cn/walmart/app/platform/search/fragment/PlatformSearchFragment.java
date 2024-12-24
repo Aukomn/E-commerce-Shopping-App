@@ -25,7 +25,6 @@ import com.google.android.flexbox.FlexLine;
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
 import com.gyf.immersionbar.ImmersionBar;
-import com.sobot.chat.camera.util.DeviceUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
@@ -46,6 +45,7 @@ import cn.walmart.app.platform.search.widget.MaxLineFlexboxLayoutManager;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.DeviceUtil;
 import cn.walmart.app.utils.KeyboardUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;

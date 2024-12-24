@@ -56,8 +56,7 @@ public class ProtocolDetailActivity extends AppCompatActivity {
         EntryTerm detail = getIntent().getParcelableExtra("detail");
 
         mViewBinding.titleTv.setText(detail.getTitle());
-        mViewBinding.detailWb.loadData(detail.getContent(),
-                "text/html; charset=utf-8", "UTF-8");
+        mViewBinding.detailWb.loadData(detail.getContent(), "text/html; charset=utf-8", "UTF-8");
         mViewBinding.backIv.setOnClickListener(v -> finish());
     }
 }

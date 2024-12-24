@@ -17,7 +17,6 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.messagecenter.activity.CustomerServiceActivity;
 import cn.walmart.app.messagecenter.adapter.MessageItemAdapter;
 import cn.walmart.app.messagecenter.bean.MessageListBean;
 import cn.walmart.app.utils.CacheUtil;
@@ -25,7 +24,6 @@ import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.widget.YJGEmptyView;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -121,8 +119,7 @@ public class MessageCenterFragment extends BaseFragment implements View.OnClickL
         messageItemAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(BaseQuickAdapter adapter, View view, int i) {
-                //点击进入平台客服中心
-                startActivity(CustomerServiceActivity.newInstance(getActivity()));
+
             }
         });
     }

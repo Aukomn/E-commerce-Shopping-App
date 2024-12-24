@@ -270,9 +270,7 @@ public class NearbyShopsPagingProvider extends BaseItemProvider<PlatformPageMult
                         }
                         if(mPageNum == 1){
                             shopListAdapter.setNewData(null);
-                            if(cmsHomeAdapter != null){
-                                cmsHomeAdapter.setAdapterEmpty();
-                            }
+
                         }
                     }
 
@@ -771,9 +769,7 @@ public class NearbyShopsPagingProvider extends BaseItemProvider<PlatformPageMult
                     String sortTypeDesc = ((GoodsSearchBean.SortByList) item).getSortTypeDesc();
                     if (!TextUtils.isEmpty(sortTypeCode) && !shopSortType.equals(sortTypeCode)) {
                         shopSortType = sortTypeCode;
-                        if(cmsHomeAdapter != null){
-                            cmsHomeAdapter.setSortTypeDesc(sortTypeDesc);
-                        }
+
                         tv_merge.setText(sortTypeDesc);
                         mPageNum = 1;
                         searchShopsList();

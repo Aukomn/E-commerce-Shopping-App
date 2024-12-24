@@ -34,14 +34,7 @@ import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chinaums.pppay.unify.UnifyPayPlugin;
 import com.chinaums.pppay.unify.UnifyPayRequest;
-import com.helipay.sdk.minipay.api.MNApi;
-import com.helipay.sdk.minipay.api.MNApiFailModel;
-import com.helipay.sdk.minipay.api.MNApiSuccessModel;
-import com.helipay.sdk.minipay.api.MNCallbackInterface;
-import com.helipay.sdk.minipay.api.MNRequestParams;
-import com.helipay.zsppay_lib.IPayListener;
-import com.helipay.zsppay_lib.ZSPPayApi;
-import com.helipay.zsppay_lib.ZSP_Param;
+
 import com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram;
 import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
@@ -522,16 +515,7 @@ public class RechargePopup extends PopupWindow {
                             JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
                             String od = paymentMessageJSON.getString("mweb_url");
                             String paymentMessage = dataJSON.getString("paymentMessage");
-                            if("703".equals(appId)){//合利宝支付宝
-                                String payInfo = paymentMessageJSON.getString("payInfo");
-                                payZSP(payInfo);
-                                return;
-                            }
-                            if("702".equals(appId)){//合利宝微信
-                                String payInfo = paymentMessageJSON.getString("payInfo");
-                                payWeiXIN(payInfo);
-                                return;
-                            }
+
                             //webView.loadUrl(od);
                             //mFragment.start(H5WebPaymentFragment.getInstance(od));
                             if(/*PaymentChannelVO.TYPE_CZ_YL_ALI_PAY.equals(appId)*/platformId == 2) {
@@ -582,50 +566,7 @@ public class RechargePopup extends PopupWindow {
         }
     }
 
-    public void payWeiXIN(String sdkInfo){
-        MNRequestParams params = new MNRequestParams();
-        params.setPayInfo(sdkInfo);
-        MNApi.INSTANCE.startPay(context, params, new MNCallbackInterface() {
-            @Override
-            public void onSuccess(MNApiSuccessModel resultModel) {
-            }
 
-            @Override
-            public void onFailure(MNApiFailModel error) {
-            }
-        });
-    }
-
-    public void payZSP(String sdkInfo){
-        ZSP_Param param = new ZSP_Param(sdkInfo);
-
-        param.setBackgroundColor(Color.WHITE); // 暂不支持透明色
-        param.isAutoClose(); // 默认自动关闭
-        param.setShowTime(10000L); // web页面显示时间
-        param.setPro(true); // 是否生产环境
-        param.setNeedPage(false); // 是否需要web页面
-        param.setSdkInfo(sdkInfo); // 后端获取的信息
-
-
-        ZSPPayApi.INSTANCE.startPay(context, param, new IPayListener() {
-            @Override
-            public void onPageOpen() {
-            }
-
-            @Override
-            public void onPageClose() {
-            }
-
-            @Override
-            public void onSuccess(Object t) {
-            }
-
-            @Override
-            public void onFail(String code, String desc) {
-                Toast.makeText(context, "code:" + code + " desc:" + desc, Toast.LENGTH_SHORT).show();
-            }
-        });
-    }
 
     private void checkoutZFBOrderPay(String appPayRequest){
         UnifyPayRequest msg = new UnifyPayRequest();

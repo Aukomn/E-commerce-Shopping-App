@@ -15,7 +15,6 @@ import androidx.cardview.widget.CardView;
 
 import com.google.zxing.WriterException;
 import com.gyf.immersionbar.ImmersionBar;
-import com.sobot.chat.camera.util.DeviceUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;

@@ -129,7 +129,6 @@ import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.bean.ShareData;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingNewFragment;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.LookInvoiceFragment;
-import cn.walmart.app.platform.usercenter.fragment.OpenSuperVipFragment;
 import cn.walmart.app.platform.usercenter.fragment.ToEvaluateShopFragment;
 import cn.walmart.app.popup.ContactPopup;
 import cn.walmart.app.popup.LogisticsTracePopup;
@@ -1652,12 +1651,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                                 rl_plus_vip_view.setVisibility(View.GONE);
                             }
                         });
-                        tv_open_plus_vip.setOnClickListener(new View.OnClickListener() {
-                            @Override
-                            public void onClick(View view) {
-                                start(new OpenSuperVipFragment());
-                            }
-                        });
+
                     }
                 }, throwable -> {
                     Timber.e(throwable.getMessage());

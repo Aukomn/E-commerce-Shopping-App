@@ -1,6 +1,5 @@
 package cn.walmart.app.group.fragment;
 
-import static com.sobot.chat.core.http.OkHttpUtils.runOnUiThread;
 
 import android.annotation.SuppressLint;
 import android.graphics.Color;
@@ -480,7 +479,7 @@ public class PeriodAllGoodsFragment extends BaseFragment {
     private class FloatTask extends TimerTask {
         @Override
         public void run() {
-            runOnUiThread(new Runnable() {
+            getActivity().runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
                     showCartView(moveDistance);

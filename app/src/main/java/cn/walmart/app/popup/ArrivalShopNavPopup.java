@@ -3,7 +3,6 @@ package cn.walmart.app.popup;
 import android.Manifest;
 import android.content.Context;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.animation.Animation;
@@ -16,18 +15,13 @@ import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.messagecenter.activity.CustomerServiceActivity;
-import cn.walmart.app.messagecenter.bean.MessageNotifyBean;
 import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.platform.goods.bean.ConnectBean;
 import cn.walmart.app.platform.goods.view.ConnectPop;
-import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.service.shopdetails.bean.ServiceShopInfoBean;
 import cn.walmart.app.service.shopdetails.fragment.ServiceShopQualificationsFragment;
 import cn.walmart.app.utils.AppUtil;
@@ -197,7 +191,6 @@ public class ArrivalShopNavPopup extends BasePopupWindow {
     }
 
     private void doContactCustomerService() {
-        //mFragment.getActivity().startActivity(CustomerServiceActivity.newInstance(mFragment.getActivity()));
         //联系商家tab点击
         if (connectBeans.size() == 1 && !TextUtils.isEmpty(telPhone1)) {
             doContractMerchant(telPhone1);

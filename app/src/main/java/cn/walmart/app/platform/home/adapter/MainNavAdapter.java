@@ -23,7 +23,6 @@ import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
-import com.sobot.chat.utils.ScreenUtils;
 
 import cn.walmart.app.R;
 import cn.walmart.app.platform.home.bean.MainNavAdapterBean;

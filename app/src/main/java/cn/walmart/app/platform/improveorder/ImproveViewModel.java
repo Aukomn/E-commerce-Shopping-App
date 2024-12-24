@@ -5,9 +5,10 @@ import android.util.ArrayMap;
 
 import androidx.lifecycle.MutableLiveData;
 
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.blankj.utilcode.util.ObjectUtils;
-import com.helipay.sdk.minipay.fastjson.JSON;
-import com.helipay.sdk.minipay.fastjson.JSONObject;
+
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.ArrayList;

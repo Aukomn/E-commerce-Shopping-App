@@ -15,8 +15,6 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
-import cn.walmart.app.platform.usercenter.fragment.OpenSuperVipFragment;
-import cn.walmart.app.platform.usercenter.fragment.SecurityCenterFragment;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 import java.util.ArrayList;

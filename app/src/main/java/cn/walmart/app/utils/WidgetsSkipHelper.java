@@ -201,15 +201,15 @@ public class WidgetsSkipHelper {
                 }
 
                 if (mFragment instanceof CmsFormatFragment) {
-                    int pageType = ((CmsFormatFragment) mFragment).getPageType();
-                    boolean isTuan = ((CmsFormatFragment) mFragment).getIsTuan();
+                    /*int pageType = ((CmsFormatFragment) mFragment).getPageType();
+                    boolean isTuan = false;
                     if (pageType == TYPE_GLOBAL) {
                         mFragment.start(SearchAllGoodsResultFragment.newInstance(2, categoryId, true));
                     } else if (pageType == TYPE_CHOICE) {
                         mFragment.start(SearchAllGoodsResultFragment.newInstance(1, categoryId, isTuan, true));
                     } else if (pageType == TYPE_MALL) {
                         mFragment.start(SearchAllGoodsResultFragment.newInstance(3, categoryId, true));
-                    }
+                    }*/
                 } else {
                     //mFragment.start(PlatformSearchResultFragment.newInstance(categoryId, ""));
                     mFragment.start(SearchAllGoodsResultFragment.newInstance(2, categoryId, true));
@@ -394,7 +394,7 @@ public class WidgetsSkipHelper {
                 return;
             }
             //mFragment.start(PlatformSearchResultFragment.newInstance(keyword));
-            if (mFragment instanceof CmsFormatFragment) {
+            /*if (mFragment instanceof CmsFormatFragment) {
                 int pageType = ((CmsFormatFragment) mFragment).getPageType();
                 if (pageType == TYPE_GLOBAL) {
                     mFragment.start(SearchAllGoodsResultFragment.newInstance(2, keyword, "10"));
@@ -406,7 +406,7 @@ public class WidgetsSkipHelper {
                     mFragment.start(SearchAllGoodsResultFragment.newInstance(3, keyword, "10"));
                     return;
                 }
-            }
+            }*/
             mFragment.start(NewPlatformSearchResultFragment.newInstance(keyword));
 
         }

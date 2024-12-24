@@ -219,13 +219,6 @@ dependencies {
     //自定义验证码输入框
     implementation 'com.jyn.verificationcodeview:verificationcodeview:1.0.1'
 
-    // 微信
-
-    // 招行
-
-    // 工行
-    implementation project(path: ':icbcPaySDK')
-
 //    // 极光推送
 //    implementation 'cn.jiguang.sdk:jpush:5.0.3'  // 此处以JPush 4.3.0 版本为例。
     //华为推送
@@ -274,13 +267,8 @@ dependencies {
     // 圆角图片组件
     implementation 'com.makeramen:roundedimageview:2.3.0'
 
-    // 智齿 电商版 androidX：
-//    implementation  'com.sobot.chat:sobotsdk-mall-x:2.9.9'
-    implementation project(':sobotsdk-mall-x')
-    //在使用4.9.0（包含4.9.0）以上版本的glide时，需额外添加依赖，之前的版本不需要
-    implementation 'com.sobot.chat:sobotsupport-glidev4:2.1'
 
-    // 腾讯Bugly - https://bugly.qq.com/v2/index
+
     // 其中latest.release指代最新Bugly SDK版本号，也可以指定明确的版本号，例如2.1.9
     api 'com.tencent.bugly:nativecrashreport:latest.release'
     // 其中latest.release指代最新Bugly NDK版本号，也可以指定明确的版本号，例如3.0
@@ -294,7 +282,6 @@ dependencies {
     api 'com.google.code.gson:gson:2.8.0'
     api 'com.squareup.picasso:picasso:2.5.2'
 
-    implementation 'com.baidu.mobstat:mtj-sdk-circle:latest.integration'
 
     implementation 'com.github.CarGuo.GSYVideoPlayer:gsyvideoplayer-java:v10.0.0'
     implementation 'com.github.CarGuo.GSYVideoPlayer:gsyvideoplayer-arm64:v10.0.0'

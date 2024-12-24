@@ -6,7 +6,6 @@ import android.view.ViewGroup;
 import android.widget.RelativeLayout;
 
 import com.chad.library.adapter.base.provider.BaseItemProvider;
-import com.sobot.chat.utils.ScreenUtils;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
