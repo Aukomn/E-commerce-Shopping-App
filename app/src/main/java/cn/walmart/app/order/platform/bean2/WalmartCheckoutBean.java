@@ -3811,7 +3811,7 @@ public class WalmartCheckoutBean implements Parcelable {
         private int couponType;
         private int scope;
         private String couponTypeStr;
-        private int useLimit;
+        private double useLimit;
         private int type;
         private int subType;
         private String maxCutPrice;
@@ -3970,10 +3970,10 @@ public class WalmartCheckoutBean implements Parcelable {
             return couponTypeStr;
         }
 
-        public void setUseLimit(int useLimit) {
+        public void setUseLimit(double useLimit) {
             this.useLimit = useLimit;
         }
-        public int getUseLimit() {
+        public double getUseLimit() {
             return useLimit;
         }
 
