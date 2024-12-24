@@ -237,7 +237,9 @@ public class MainActivity extends BaseActivity {
             String respCode = resultInfo.getRespCode();//0000成功，其他失败
             if ("0000".equals(respCode)) {
                 EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_SUCCESS));
-            } else {
+            } else if ("9802".equals(respCode)) {
+                EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_CANCEL));//取消支付，中途退出
+            }else {
                 EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_FAIL));
             }
         }

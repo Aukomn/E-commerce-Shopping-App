@@ -81,7 +81,6 @@ public class MyCouponListFragment extends BaseFragment {
         rv_coupons_list.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
         rv_coupons_list.setHasFixedSize(false);
         couponsItemAdapter = new CouponListAdapter(null, couponType);
-        couponsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_MY_COUPONS, "#FFF3F5F6"));
         couponsItemAdapter.setLoadMoreView(new YJGLoadMoreView());
         couponsItemAdapter.setEnableLoadMore(false);
         couponsItemAdapter.setOnItemChildClickListener((baseQuickAdapter, view, i) -> {
@@ -158,6 +157,9 @@ public class MyCouponListFragment extends BaseFragment {
         }
         if (mCurPageNum == 1) {
             couponsItemAdapter.setNewData(resultBean.getData());
+            if (resultBean.getData() == null || resultBean.getData().size() == 0) {
+                couponsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_MY_COUPONS, "#FFF3F5F6"));
+            }
         } else {
             couponsItemAdapter.addData(resultBean.getData());
         }

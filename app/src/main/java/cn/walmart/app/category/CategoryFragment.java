@@ -895,7 +895,10 @@ public class CategoryFragment extends BaseFragment {
         detailsViewModel = new ViewModelProvider(this).get(GoodsDetailsViewModel.class);
 
         searchViewModel.defaultDelivery.observe(getViewLifecycleOwner(), data -> {
-            refreshDeliverImageText(data.deliveryCode, false);
+            Integer deliveryCode = data.deliveryCode;
+            if (deliveryCode != null) {
+                refreshDeliverImageText(deliveryCode, false);
+            }
         });
 
         mViewModel.categoryData.observe(getViewLifecycleOwner(), data -> {

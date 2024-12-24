@@ -41,7 +41,7 @@ public class AliPay implements IPay {
                                 EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_SUCCESS));
                                 break;
                             case "6001":
-                                EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_FAIL));
+                                EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_CANCEL));
                                 break;
                             case "4000":
                                 //支付宝指纹解锁的时候返回4000

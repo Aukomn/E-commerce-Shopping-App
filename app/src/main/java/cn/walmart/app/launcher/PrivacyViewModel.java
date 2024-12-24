@@ -53,7 +53,7 @@ public class PrivacyViewModel extends BaseViewModel {
                         },
                         throwable -> {
                             Timber.tag("privacy").e(throwable);
-                            ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+//                            ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                             hideLoading();
                             termsLiveData.setValue(null);
                         },
@@ -73,12 +73,12 @@ public class PrivacyViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(entryTerms -> {
                             hideLoading();
-                            CacheUtil.savePrefs(App.getInstance(), "big_round_entry_protocol", new Gson().toJson(entryTerms));
+//                            CacheUtil.savePrefs(App.getInstance(), "big_round_entry_protocol", new Gson().toJson(entryTerms));
                             bigRoundLiveData.setValue(entryTerms);
                         },
                         throwable -> {
                             Timber.tag("privacy").e(throwable);
-                            ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+//                            ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                             hideLoading();
                             bigRoundLiveData.setValue(null);
                         },

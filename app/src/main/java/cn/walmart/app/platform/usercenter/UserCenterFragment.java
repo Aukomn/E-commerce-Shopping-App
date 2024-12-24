@@ -540,6 +540,7 @@ public class UserCenterFragment extends BaseFragment {
                             if (null != pictureListBeans && pictureListBeans.size() > 0) {
                                 //展示ad
                                 cvUserCenterAd.setVisibility(View.VISIBLE);
+                                lyUserCenterAd.start();
                             }
                         }
                     }
@@ -1122,7 +1123,7 @@ public class UserCenterFragment extends BaseFragment {
      * 获取省钱卡信息
      */
     @SuppressLint("CheckResult")
-    private void getMoneySaveCardInfo() {
+    private void getMoneySaveCardInfo(boolean isVisiable) {
         String positioner = ShareInfo.getInstance().getPositioner();
         if (positioner == null) {
             positioner = "";
@@ -1136,7 +1137,7 @@ public class UserCenterFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    setMoneySaveCard(result);
+                    setMoneySaveCard(result,isVisiable);
                 }, throwable -> {
                     Log.v("dsfdsdss", "==" + throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
@@ -1152,14 +1153,14 @@ public class UserCenterFragment extends BaseFragment {
     /**
      * 刷新省钱卡状态
      */
-    private void setMoneySaveCard(MoneySaveCardBean cardBean) {
-        if (ShareInfo.getInstance().isNew()) {
+    private void setMoneySaveCard(MoneySaveCardBean cardBean,boolean isVisiable) {
+        if (isVisiable && ShareInfo.getInstance().isNew()) {
             if (cardBean.getCurrentDetail() == null) {
                 if (round < 3) {
                     mHandler.postDelayed(new Runnable() {
                         @Override
                         public void run() {
-                            getMoneySaveCardInfo();
+                            getMoneySaveCardInfo(true);
                             round++;
                         }
                     }, 2000);
@@ -1170,6 +1171,7 @@ public class UserCenterFragment extends BaseFragment {
                 }
             }
         }
+
         if (cardBean.getToApplyDetail() == null) {
             clCardView.setVisibility(View.GONE);
             return;
@@ -1259,7 +1261,6 @@ public class UserCenterFragment extends BaseFragment {
                         pop();
                     }
                 }).show();
-        ShareInfo.getInstance().setNew(false);
     }
 
     /**
@@ -1300,7 +1301,7 @@ public class UserCenterFragment extends BaseFragment {
             smartRefreshLayout.setEnableLoadMore(true);
             mPageNum = 1;
             getUserCenterAdInfo();
-            getMoneySaveCardInfo();
+            getMoneySaveCardInfo(false);
             refreshCarInfo();
         }
     }
@@ -1321,7 +1322,7 @@ public class UserCenterFragment extends BaseFragment {
             round = 0;
         } else {
             getMsgCount();
-            getMoneySaveCardInfo();
+            getMoneySaveCardInfo(false);
         }
         mPageNum = 1;
         getUserCenterAdInfo();
@@ -1375,9 +1376,9 @@ public class UserCenterFragment extends BaseFragment {
             //省钱卡信息
             round = 0;
             getUserCenterAdInfo();
-            getMoneySaveCardInfo();
             getGoodsShoppingAction();
         }
+        getMoneySaveCardInfo(true);
     }
 
 

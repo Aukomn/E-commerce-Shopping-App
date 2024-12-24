@@ -168,8 +168,8 @@ public class PaymentPopup extends BasePopupWindow {
                 ToastUtil.alert(getContext(), "支付失败");
                 break;
             case PayEvent.TYPE_PAY_CANCEL:
-                EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_MINE));
-                mFragment.startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false), MainFragment.class, false);
+//                EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_MINE));
+//                mFragment.startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false), MainFragment.class, false);
                 ToastUtil.alert(getContext(), "支付取消");
                 break;
         }
@@ -345,7 +345,17 @@ public class PaymentPopup extends BasePopupWindow {
                     .setText(R.id.tv_promotion_msg, item.getMsg())
                     .setGone(R.id.tv_promotion_msg, !TextUtils.isEmpty(item.getMsg()))
                     .setGone(R.id.tv_gift_card_tips, PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getPayChannel()))
-                    .setText(R.id.tv_channel_name, item.getApp_display_name());
+                    .setText(R.id.tv_channel_name, item.getApp_display_name())
+                    .setOnClickListener(R.id.tv_promotion_msg, (view) -> {
+                        if(StringUtil.isEmpty(item.getMsgDesc()) && StringUtil.isEmpty(item.getMsgUrl())){
+                            return;
+                        }
+                        new PaymentTipsPopup(getContext())
+                                .setImg(item.getMsgUrl())
+                                .setContent(item.getMsgDesc())
+                                .setRightText("我知道了")
+                                .showPopupWindow();
+                    });
 //                    .setOnCheckedChangeListener(R.id.cb_item_choice, (buttonView, isChecked) -> {
 //                        Log.d("====dianji==","=="+helper.getLayoutPosition()+"=="+isChecked);
 //                        if (isChecked) {

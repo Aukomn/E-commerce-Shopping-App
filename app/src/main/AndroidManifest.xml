@@ -204,7 +204,7 @@
             android:launchMode="singleTop"
             android:screenOrientation="portrait"
             android:theme="@style/splashTheme_start"
-            android:windowSoftInputMode="adjustPan|adjustResize">
+            android:windowSoftInputMode="adjustPan|stateAlwaysVisible">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
