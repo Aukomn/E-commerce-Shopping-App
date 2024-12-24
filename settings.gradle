@@ -1,7 +1,7 @@
 include ':appupdateX'
 include ':icbcPaySDK'
 include ':app'
-include ':sobotsdk-mall-x'
+//include ':sobotsdk-mall-x'
 rootProject.name = "walmart_hyper_app"
 
 //////////flutter module script start//////////////
