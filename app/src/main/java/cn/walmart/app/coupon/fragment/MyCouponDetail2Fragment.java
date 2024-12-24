@@ -115,6 +115,20 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
     @BindView(R.id.tv_shiyongxuzhi_content)
     TextView tv_shiyongxuzhi_content;
 
+    @BindView(R.id.llCoupon3)
+    LinearLayout llCoupon1;
+    @BindView(R.id.llCoupon4)
+    LinearLayout llCoupon2;
+
+    @BindView(R.id.tvCouponHead3)
+    TextView tvCouponHead1;
+    @BindView(R.id.tvCouponHead4)
+    TextView tvCouponHead2;
+    @BindView(R.id.tvCouponName3)
+    TextView tvCouponName1;
+    @BindView(R.id.tvCouponName4)
+    TextView tvCouponName2;
+
 
     private String hermesId;
     private String couponId;
@@ -227,29 +241,52 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
 
         tv_shiyongxuzhi_content.setText(item.getDescZh());
         if (item.getIsInterestCard().equals("1")) {
+
+            llCoupon1.setVisibility(View.VISIBLE);
+            llCoupon2.setVisibility(View.VISIBLE);
+            tvCouponHead1.setVisibility(View.VISIBLE);
+            tvCouponHead2.setVisibility(View.VISIBLE);
             if (TextUtils.isEmpty(item.getInterestCardTag())) {
-                //创建SpannableString对象
-                SpannableString string = new SpannableString("  " + item.getTitle());
-                //创建ImageSpan对象
-                ImageSpan imageSpan2 = new ImageSpan(getActivity(), couponType.equals("-1") ? R.mipmap.coupon_saving_xianshi_h : R.mipmap.coupon_saving_xianshi, DynamicDrawableSpan.ALIGN_CENTER);
-                //给SpannableString对象设置ImageSpan
-                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-                tv_coupons_title.setText(string);
-                tv_coupons_title2.setText(string);
+
+                tvCouponName1.setVisibility(View.GONE);
+                tvCouponName2.setVisibility(View.GONE);
+
+                tvCouponHead1.setBackgroundResource(R.mipmap.coupon_saving_b);
+                tvCouponHead2.setBackgroundResource(R.mipmap.coupon_saving_b);
+//                //创建SpannableString对象
+//                SpannableString string = new SpannableString("  " + item.getTitle());
+//                //创建ImageSpan对象
+//                ImageSpan imageSpan2 = new ImageSpan(getActivity(), couponType.equals("-1") ? R.mipmap.coupon_saving_xianshi_h : R.mipmap.coupon_saving_xianshi, DynamicDrawableSpan.ALIGN_CENTER);
+//                //给SpannableString对象设置ImageSpan
+//                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+//                tv_coupons_title.setText(string);
+//                tv_coupons_title2.setText(string);
             } else {
-                //创建SpannableString对象
-                SpannableString string = new SpannableString("  " + item.getTitle());
-                //创建ImageSpan对象
-                ImageSpan imageSpan2 = new ImageSpan(getActivity(), couponType.equals("-1") ? R.mipmap.coupon_saving_h : R.mipmap.coupon_saving, DynamicDrawableSpan.ALIGN_CENTER);
-                //给SpannableString对象设置ImageSpan
-                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-                tv_coupons_title.setText(string);
-                tv_coupons_title2.setText(string);
+
+                tvCouponName1.setVisibility(View.VISIBLE);
+                tvCouponName2.setVisibility(View.VISIBLE);
+
+                tvCouponHead1.setBackgroundResource(R.mipmap.coupon_saving_xianshi);
+                tvCouponHead2.setBackgroundResource(R.mipmap.coupon_saving_xianshi);
+
+                tvCouponName1.setText(StringUtil.isEmpty(item.getInterestCardTag()) ? "" : item.getInterestCardTag());
+                tvCouponName2.setText(StringUtil.isEmpty(item.getInterestCardTag()) ? "" : item.getInterestCardTag());
+
+//                //创建SpannableString对象
+//                SpannableString string = new SpannableString("  " + item.getTitle());
+//                //创建ImageSpan对象
+//                ImageSpan imageSpan2 = new ImageSpan(getActivity(), couponType.equals("-1") ? R.mipmap.coupon_saving_h : R.mipmap.coupon_saving, DynamicDrawableSpan.ALIGN_CENTER);
+//                //给SpannableString对象设置ImageSpan
+//                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+//                tv_coupons_title.setText(string);
+//                tv_coupons_title2.setText(string);
             }
         } else {
-            tv_coupons_title.setText(item.getTitle());
-            tv_coupons_title2.setText(item.getTitle());
+            llCoupon1.setVisibility(View.GONE);
+            llCoupon2.setVisibility(View.GONE);
         }
+        tv_coupons_title.setText(item.getTitle());
+        tv_coupons_title2.setText(item.getTitle());
 
         tv_coupons_time2.setText(DateUtil.formatTime(item.getStartTime(), "yyyy.MM.dd") + " - " + DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd"));
 //        tv_coupons_face.setText(item.getFaceValue() + "");

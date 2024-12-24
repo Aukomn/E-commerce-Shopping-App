@@ -233,6 +233,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                             }
                         }
                     }
+//                    Log.d("==列表=",dataDTO.getApplyTime()+"=="+dataDTO.getReturnStatus()+"==="+dataDTO.getType());
                     if (dataDTO.getReturnStatus() == 4000) {
                         tv_apply.setText("取消申请");
                         if (dataDTO.getReturnReason().equals("1009")) {
@@ -319,14 +320,18 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                         tv_apply.setText(R.string.immediate_order);
                         tv_apply.setVisibility(View.VISIBLE);
                         ctl_apply.setVisibility(View.VISIBLE);
+
                     } else if(dataDTO.getReturnStatus() == 4099){
                         tv_pick_time.setVisibility(View.GONE);
                         ctl_address.setVisibility(View.GONE);
                         tv_hint.setVisibility(View.GONE);
-                    }if (dataDTO.getReturnStatus() == 9000) {
+                    }else if (dataDTO.getReturnStatus() == 9000) {
                         tv_apply.setText(R.string.immediate_order);
                         tv_apply.setVisibility(View.VISIBLE);
                         ctl_apply.setVisibility(View.VISIBLE);
+                        tv_pick_time.setVisibility(View.GONE);
+                        ctl_address.setVisibility(View.GONE);
+                        tv_hint.setVisibility(View.GONE);
                     }
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -530,7 +535,6 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     public void onNext(ResponseBody responseBody) {
                         try {
                             String result = responseBody.string();
-                            System.out.println("==列表=="+result);
                             AfterOrderBean afterOrderBean  = JSON.parseObject(result, AfterOrderBean.class);
                             if(afterOrderBean.getCode().equals("0")){
                                 if(!afterOrderBean.getData().isEmpty()&&afterOrderBean.getData().size()>0){
