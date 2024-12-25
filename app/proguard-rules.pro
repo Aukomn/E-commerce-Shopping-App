@@ -313,10 +313,11 @@ public static final android.os.Parcelable$Creator *;
 -keepattributes EnclosingMethod
 
 # Keep enum types
--keepclassmembers enum * {
-    public static **[] values();
-    public static ** valueOf(java.lang.String);
-}
+# already defined above
+#-keepclassmembers enum * {
+#    public static **[] values();
+#    public static ** valueOf(java.lang.String);
+#}
 
 # Keep type adapters
 -keep class * extends com.google.gson.TypeAdapter
