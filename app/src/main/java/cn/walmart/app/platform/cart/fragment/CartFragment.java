@@ -839,7 +839,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      */
     protected void confirmCancelCatDialog(String message) {
         // 130029 表示没有选择任何商品
-        if (message !=null && !message.isEmpty()) {
+        if (message != null && !message.isEmpty()) {
             ToastUtil.alertCenter(getContext(), message);
         }
         /*promptNewPopup = new PromptNewPopup(getContext())
@@ -1049,6 +1049,52 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                         firstItemAdapter = new FirstItemAdapter(mList);
                         rvListOne.setAdapter(firstItemAdapter);
+
+                        scroll.scrollTo(0,0);
+
+                        int[] positionHeight = new int[4];
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                            scroll.setOnScrollChangeListener((View.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
+
+                                View itemView = rvListOne.findViewHolderForAdapterPosition(0).itemView;
+
+                                RecyclerView.LayoutParams layoutParams= (RecyclerView.LayoutParams) itemView.getLayoutParams();
+
+                                if (positionHeight[0] == 0) {
+                                    positionHeight[0] = itemView.getHeight()+layoutParams.topMargin;
+                                    for (int i = 1; i < firstItemAdapter.getItemCount(); i++) {
+                                        itemView = rvListOne.findViewHolderForAdapterPosition(i).itemView;
+                                        layoutParams= (RecyclerView.LayoutParams) itemView.getLayoutParams();
+                                        positionHeight[i] = positionHeight[i - 1] + itemView.getHeight()+layoutParams.topMargin;;
+                                    }
+                                }
+
+                                int firstVisiblePosition = 0;
+                                while (scrollY > positionHeight[firstVisiblePosition]){
+                                    firstVisiblePosition++;
+                                }
+
+                                itemView = rvListOne.findViewHolderForAdapterPosition(firstVisiblePosition).itemView;
+                                View moveView = itemView.findViewById(R.id.rl_store_type);
+                                moveView.bringToFront();
+                                if (firstVisiblePosition>0){
+                                    if (scrollY-positionHeight[firstVisiblePosition-1]<layoutParams.topMargin){
+                                        moveView.setTranslationY(scrollY-positionHeight[firstVisiblePosition-1]);
+                                    }else {
+                                        moveView.setTranslationY(scrollY-positionHeight[firstVisiblePosition-1]-layoutParams.topMargin);
+                                    }
+                                }else {
+
+                                    if (scrollY<layoutParams.topMargin){
+                                        moveView.setTranslationY(scrollY);
+                                    }else {
+                                        moveView.setTranslationY(scrollY-layoutParams.topMargin);
+                                    }
+                                }
+                            });
+                        }
+
+
                         state = new boolean[mList.size()];
                         if (result.getHermesList() != null && result.getHermesList().size() > 0) {
                             NewCartBean.HermesBean hermesBean = result.getHermesList().get(0);
@@ -1620,11 +1666,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     }
                     //活动传100,优惠券200
 
-                    String storeId ="";
-                    for (NewCartBean.CartStoreListBean cartStoreListBean :mList){
+                    String storeId = "";
+                    for (NewCartBean.CartStoreListBean cartStoreListBean : mList) {
                         for (NewCartBean.CartStoreListBean.CartStoreHermesListBean cartStoreHermesListBean : cartStoreListBean.getCartStoreHermesList()) {
                             for (NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean listBean : cartStoreHermesListBean.getItemList()) {
-                                if(Objects.equals(listBean.getItemId(), itemListBean.getItemId())){
+                                if (Objects.equals(listBean.getItemId(), itemListBean.getItemId())) {
                                     storeId = String.valueOf(cartStoreListBean.getStoreId());
                                 }
                             }
@@ -1702,7 +1748,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                 }
             });
-            Log.d("====getPicUrl==","=="+itemListBean.getPicUrl());
+            Log.d("====getPicUrl==", "==" + itemListBean.getPicUrl());
             Glide.with(getContext()).load(itemListBean.getPicUrl())
                     .placeholder(R.mipmap.ic_defualt_picture)
                     .error(R.mipmap.ic_defualt_picture)
@@ -1974,8 +2020,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             // 返回格式：{"errorMessage":"库存不足:永安莴笋永安莴笋1","code":"130180","message":"库存不足:永安莴笋永安莴笋1","data":null}
                             // 要求：弹层提示【库存不足】
                             if (130180 == o.getCode()) {
-                                ToastUtil.alertCenter(requireContext(),"库存不足");
-                            }else {
+                                ToastUtil.alertCenter(requireContext(), "库存不足");
+                            } else {
                                 confirmCancelCatDialog(o.getMessage());
                             }
                         } else {

@@ -87,8 +87,6 @@ public class HomeAdPopup extends BasePopupWindow {
     }
 
     public HomeAdPopup setImg(String url, View.OnClickListener listener) {
-        Log.d("aa-----", "Glide 加载");
-
          RequestManager glideRequestManager;
         glideRequestManager = Glide.with(getContext());
         glideRequestManager.pauseRequests();
@@ -109,14 +107,11 @@ public class HomeAdPopup extends BasePopupWindow {
                     public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
                         // 处理重要图片加载失败情况，然后恢复请求
                         glideRequestManager.resumeRequests();
-                        Log.d("aa-----", "Glide 加载异常");
-
                         return false;
                     }
 
                     @Override
                     public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
-                        Log.d("aa-----", "Glide 加载完成"+(System.currentTimeMillis()-startTime));
                         // 处理重要图片加载失败情况，然后恢复请求
                         glideRequestManager.resumeRequests();
 
