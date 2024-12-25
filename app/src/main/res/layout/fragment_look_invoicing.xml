@@ -40,7 +40,9 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_300"
         android:layout_below="@+id/ly_title_bar"/>
+
     <com.otaliastudios.zoom.ZoomLayout
+
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:transformation="centerInside"
