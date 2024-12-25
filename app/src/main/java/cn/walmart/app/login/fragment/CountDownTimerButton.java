@@ -48,6 +48,7 @@ public class CountDownTimerButton extends TextView implements View.OnClickListen
         @Override
         public void handleMessage(Message msg) {
             CountDownTimerButton.this.setText(temp_duration / 1000 + clickAfter);
+            CountDownTimerButton.this.setTextColor(Color.parseColor("#111314"));
             temp_duration -= 1000;
             if (temp_duration < 0) {//倒计时结束
                 CountDownTimerButton.this.setEnabled(true);

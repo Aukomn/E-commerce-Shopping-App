@@ -102,7 +102,7 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
         tv_code_error = findViewById(R.id.tv_code_error);
         dialog_phone = findViewById(R.id.dialog_phone);
         if (!TextUtils.isEmpty(moblie)) {
-            dialog_phone.setText("发送短信验证码到手机\n" + moblie);
+            dialog_phone.setText(moblie);
 
         }
         countDownTimerButton = findViewById(R.id.count_down_text);
@@ -112,8 +112,8 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
             AnnulAccountDialog.this.dismiss();
         });
         countDownTimerButton.setClickBeffor("获取验证码");
-        countDownTimerButton.setClickAfter("s");
-        countDownTimerButton.setTextColor("#2C68FF");
+        countDownTimerButton.setClickAfter("S");
+        countDownTimerButton.setTextColor("#0787f3");
         countDownTimerButton.setOnClickListener(this);
         findViewById(R.id.bt_annul).setOnClickListener(this);
         ed_annul.addTextChangedListener(new TextWatcher() {
