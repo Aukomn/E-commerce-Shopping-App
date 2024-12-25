@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/color_F3F5F6"
     android:visibility="gone"
     android:id="@+id/ll_layoutNoData"
     android:gravity="center"
