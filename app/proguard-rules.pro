@@ -470,9 +470,10 @@ public static final android.os.Parcelable$Creator *;
 -keep class androidx.lifecycle.** { *; }
 # ========== Retrofit End ===========
 
-#高德地图
+# ========== 高德地图 Start ==========
 #定位
 -keep class com.amap.api.location.**{*;}
+-keep class com.loc.**{*;}
 -keep class com.amap.api.fence.**{*;}
 -keep class com.autonavi.aps.amapapi.model.**{*;}
 
@@ -486,6 +487,7 @@ public static final android.os.Parcelable$Creator *;
 -keepclasseswithmembers class * {
     public <init>(android.content.Context);
 }
+# ========== 高德地图 End ==========
 
 #shareSdk
 -keep class cn.sharesdk.**{*;}
