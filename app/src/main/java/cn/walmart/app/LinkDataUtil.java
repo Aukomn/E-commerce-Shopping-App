@@ -58,7 +58,7 @@ import io.reactivex.schedulers.Schedulers;
  */
 public class LinkDataUtil {
 
-    private static String version = "";
+    private static boolean requireUpdate;
 
     public static void setLinkClick(BaseFragment mFragment, LinkBean bean) {
         if (bean == null || bean.getType() == null) return;
@@ -234,18 +234,25 @@ public class LinkDataUtil {
                 if (entryTerms == null || entryTerms.size() == 0) {
                     fragment.start(H5WebFragment.getInstance(data));
                 } else {
-                    version = "";
+                    requireUpdate = false;
                     for (EntryTerm entryTerm : entryTerms) {
-                        version += entryTerm.getEntryType() + String.valueOf(entryTerm.getVersionNo());
+                        if (entryTerm.isRequireUpdate()) {
+                            requireUpdate = true;
+                            break;
+                        }
                     }
-                    UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
-                    if (CacheUtil.loadPrefsBoolean(fragment.getContext(), userInfoBean.getUserId() + version, false)) {
+                    if (!requireUpdate) {
                         fragment.start(H5WebFragment.getInstance(data));
                     } else {
                         PrivacyBigRoundDialog dialog = PrivacyBigRoundDialog.instance(fragment.getContext().getString(R.string.choujiang_xieyi), entryTerms);
                         dialog.setOnConfirmListener(agree -> {
                             if (agree) {
-                                CacheUtil.savePrefs(fragment.getContext(), userInfoBean.getUserId() + version, true);
+                                final String json = CacheUtil.loadPrefsString(fragment.getContext(), "big_round_entry_protocol", null);
+                                final List<SignEntry> entries = new Gson().fromJson(json, new TypeToken<List<SignEntry>>() {
+                                }.getType());
+                                if (entries != null) {
+                                    viewModel.signEntry(fragment, entries);
+                                }
                                 fragment.start(H5WebFragment.getInstance(data));
                             }
                             dialog.dismiss();
