@@ -62,10 +62,6 @@ public static final android.os.Parcelable$Creator *;
           public void *(android.view.View);
 }
 
-# And if you use AsyncExecutor:
--keepclassmembers class * extends org.greenrobot.eventbus.util.ThrowableFailureEvent {
-    <init>(java.lang.Throwable);
-}
 # ======== Android General End ==========
 
 #-- 不混淆第三方库 这个可以去相关的第三方库官网找寻混淆代码 如果被混淆了会无法使用 ---
@@ -190,32 +186,113 @@ public static final android.os.Parcelable$Creator *;
 }
 # ========== WebView End ===========
 
--keep class com.dx.mobile.captcha.**{*;}
--keep class org.json.**{*;}
-
--keep class com.dx.mobile.captcha.**{*;}
--keep class org.json.**{*;}
-
--dontwarn com.dx.mobile.**
--dontwarn *.com.dx.mobile.**
--dontwarn *.com.mobile.strenc.**
--keep class com.dx.mobile.risk.**{*;}
--keep class com.security.inner.**{*;}
--keep class *.com.dx.mobile.**{*;}
--keep class *.com.mobile.strenc.**{*;}
-
 #对于带有回调函数的onXXEvent、**On*Listener的，不能被混淆
 -keepclassmembers class * {
        void *(**On*Event);
        void *(**On*Listener);
 }
 
-#Subscribe
+# =========== EventBus Start =======
+# EventBus 3.x
 -keepattributes *Annotation*
--keepclassmembers class * {
+
+# Keep EventBus classes
+-keep class org.greenrobot.eventbus.** { *; }
+-keepclassmembers class ** {
     @org.greenrobot.eventbus.Subscribe <methods>;
 }
 -keep enum org.greenrobot.eventbus.ThreadMode { *; }
+
+# Keep all classes that have @Subscribe methods
+-keepclassmembers class * {
+    @org.greenrobot.eventbus.Subscribe <methods>;
+}
+
+# Keep subscriber methods
+-keepclassmembers class ** {
+    public void onEvent*(***);
+    public void onEvent*(***);
+    void onEvent*(***);
+}
+
+# Keep all event classes that are used with EventBus
+-keepclassmembers class * extends org.greenrobot.eventbus.util.ThrowableFailureEvent {
+    <init>(java.lang.Throwable);
+}
+
+# Keep EventBus configuration
+-keepclassmembers class org.greenrobot.eventbus.util.AsyncExecutor {
+    org.greenrobot.eventbus.util.AsyncExecutor create*(...);
+}
+
+# Keep subscriber methods with specific thread modes
+-keepclassmembers class * {
+    @org.greenrobot.eventbus.Subscribe(threadMode = org.greenrobot.eventbus.ThreadMode.MAIN) <methods>;
+    @org.greenrobot.eventbus.Subscribe(threadMode = org.greenrobot.eventbus.ThreadMode.MAIN_ORDERED) <methods>;
+    @org.greenrobot.eventbus.Subscribe(threadMode = org.greenrobot.eventbus.ThreadMode.BACKGROUND) <methods>;
+    @org.greenrobot.eventbus.Subscribe(threadMode = org.greenrobot.eventbus.ThreadMode.ASYNC) <methods>;
+    @org.greenrobot.eventbus.Subscribe(threadMode = org.greenrobot.eventbus.ThreadMode.POSTING) <methods>;
+}
+
+# Keep event classes (replace with your package)
+# -keep class your.package.events.** { *; }
+
+# Keep sticky event handlers
+-keepclassmembers class ** {
+    @org.greenrobot.eventbus.Subscribe(sticky = true) <methods>;
+}
+
+# Keep event classes that implement parcelable
+-keepclassmembers class * implements android.os.Parcelable {
+    static ** CREATOR;
+}
+
+# Keep serializable event classes
+-keepclassmembers class * implements java.io.Serializable {
+    static final long serialVersionUID;
+    private static final java.io.ObjectStreamField[] serialPersistentFields;
+    private void writeObject(java.io.ObjectOutputStream);
+    private void readObject(java.io.ObjectInputStream);
+    java.lang.Object writeReplace();
+    java.lang.Object readResolve();
+}
+
+# Keep priority annotation
+-keepclassmembers class ** {
+    @org.greenrobot.eventbus.Subscribe(priority = *) <methods>;
+}
+
+# Keep subscriber index
+-keepclassmembers class ** implements org.greenrobot.eventbus.subscriber.SubscriberInfo {
+    *;
+}
+
+# Keep generated subscriber index
+-if class ** implements org.greenrobot.eventbus.subscriber.SubscriberInfo
+-keep class <1>$SubscriberInfo
+-if class ** implements org.greenrobot.eventbus.subscriber.SubscriberInfo
+-keep class <1>$SubscriberMethod { *; }
+
+# Keep any class that might be used as an event
+-keepclassmembers class ** {
+    public static *** getSubscriberInfo();
+}
+
+# If using AsyncExecutor
+-keepclassmembers class * extends org.greenrobot.eventbus.util.ThrowableFailureEvent {
+    <init>(java.lang.Throwable);
+}
+
+# If using EventBusBuilder
+-keepclassmembers class org.greenrobot.eventbus.EventBusBuilder {
+    *;
+}
+
+# Optional: Keep event classes in specific packages
+# Uncomment and modify package name
+# -keep class com.example.events.** { *; }
+# -keepclassmembers class com.example.events.** { *; }
+# =========== EventBus End =======
 
 # ========== Gson Start ===========
 # Gson specific rules
@@ -499,6 +576,19 @@ public static final android.os.Parcelable$Creator *;
 -dontwarn com.mob.**
 -dontwarn **.R$*
 
+# 顶象无感验证
+-keep class com.dx.mobile.captcha.**{*;}
+-keep class org.json.**{*;}
+-keep class com.dx.mobile.captcha.**{*;}
+-keep class org.json.**{*;}
+-dontwarn com.dx.mobile.**
+-dontwarn *.com.dx.mobile.**
+-dontwarn *.com.mobile.strenc.**
+-keep class com.dx.mobile.risk.**{*;}
+-keep class com.security.inner.**{*;}
+-keep class *.com.dx.mobile.**{*;}
+-keep class *.com.mobile.strenc.**{*;}
+
 #支付宝
 -keep class com.alipay.android.app.IAlixPay{*;}
 -keep class com.alipay.android.app.IAlixPay$Stub{*;}
@@ -532,10 +622,10 @@ public static final android.os.Parcelable$Creator *;
 -dontwarn com.g.gysdk.**
 -keep class com.g.gysdk.**{*;}
 
-#微信
+# 微信
 -keep class com.tencent.mm.** {*;}
 
-#bugly
+# bugly
 -dontwarn com.tencent.bugly.**
 -keep public class com.tencent.bugly.**{*;}
 
