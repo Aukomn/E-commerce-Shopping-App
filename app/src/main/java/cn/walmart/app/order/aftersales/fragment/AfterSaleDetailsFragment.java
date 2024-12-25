@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.text.Html;
 import android.text.SpannableString;
 import android.text.TextUtils;
+import android.util.AttributeSet;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -161,7 +162,24 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 .statusBarColor(R.color.color_F3F5F6)
                 .init();
     }
+    class RtlGridLayoutManager extends GridLayoutManager {
+        public RtlGridLayoutManager(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
+            super(context, attrs, defStyleAttr, defStyleRes);
+        }
 
+        public RtlGridLayoutManager(Context context, int spanCount) {
+            super(context, spanCount);
+        }
+
+        public RtlGridLayoutManager(Context context, int spanCount, int orientation, boolean reverseLayout) {
+            super(context, spanCount, orientation, reverseLayout);
+        }
+
+        @Override
+        protected boolean isLayoutRTL() {
+            return true;
+        }
+    }
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
         selectTimeResultDialog = new SelectTimeResultDialog(requireActivity());
         EXTRA_CODEID= getArguments().getString(EXTRA_CODE);
@@ -186,7 +204,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         tv_detailAddress = foot_aftersaledetails.findViewById(R.id.tv_detailAddress);
         pic_ry = foot_aftersaledetails.findViewById(R.id.pic_ry);
         tv_returnreason = foot_aftersaledetails.findViewById(R.id.tv_returnReason);
-        pic_ry.setLayoutManager(new GridLayoutManager(requireActivity(), 4));
+
+        pic_ry.setLayoutManager(new RtlGridLayoutManager(getActivity(), 5));
+
         afterSaleDetailsPicAdapter = new AfterSaleDetailsPicAdapter();
         pic_ry.setAdapter(afterSaleDetailsPicAdapter);
         afterSaleDetailsPicAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {

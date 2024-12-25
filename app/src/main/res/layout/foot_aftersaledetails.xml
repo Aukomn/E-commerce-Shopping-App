@@ -27,7 +27,7 @@
                 android:layout_height="match_parent"
                 android:text="订单时间"
                 android:textColor="@color/color_5c6163"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintLeft_toLeftOf="parent" />
 
             <TextView
@@ -36,7 +36,7 @@
                 android:layout_height="match_parent"
                 android:text="订单时间"
                 android:textColor="@color/color_111314"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintRight_toRightOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -50,7 +50,7 @@
                 android:layout_height="match_parent"
                 android:text="订单编号"
                 android:textColor="@color/color_5c6163"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintLeft_toLeftOf="parent" />
 
             <TextView
@@ -59,7 +59,7 @@
                 android:layout_height="match_parent"
                 android:text="订单编号"
                 android:textColor="@color/color_111314"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintRight_toRightOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -73,7 +73,7 @@
                 android:layout_height="match_parent"
                 android:text="售后编号"
                 android:textColor="@color/color_5c6163"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintLeft_toLeftOf="parent" />
 
             <TextView
@@ -82,7 +82,7 @@
                 android:layout_height="match_parent"
                 android:text="售后编号"
                 android:textColor="@color/color_111314"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintRight_toRightOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -96,7 +96,7 @@
                 android:layout_height="match_parent"
                 android:text="服务门店"
                 android:textColor="@color/color_5c6163"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintLeft_toLeftOf="parent" />
 
             <TextView
@@ -107,7 +107,7 @@
                 android:lines="1"
                 android:text="服务门店"
                 android:textColor="@color/color_111314"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintRight_toRightOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -122,7 +122,7 @@
                 android:layout_height="match_parent"
                 android:text="门店地址"
                 android:textColor="@color/color_5c6163"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintLeft_toLeftOf="parent" />
 
             <TextView
@@ -134,7 +134,7 @@
                 android:maxLines="2"
                 android:text="门店地址"
                 android:textColor="@color/color_111314"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -150,7 +150,7 @@
                 android:layout_height="match_parent"
                 android:text="退款方式"
                 android:textColor="@color/color_5c6163"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintLeft_toLeftOf="parent" />
 
             <TextView
@@ -159,7 +159,7 @@
                 android:layout_height="match_parent"
                 android:text="原路返回"
                 android:textColor="@color/color_111314"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintRight_toRightOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -173,7 +173,7 @@
                 android:layout_height="match_parent"
                 android:text="售后类型"
                 android:textColor="@color/color_5c6163"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintLeft_toLeftOf="parent" />
 
             <TextView
@@ -182,7 +182,7 @@
                 android:layout_height="match_parent"
                 android:text="售后类型"
                 android:textColor="@color/color_111314"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintRight_toRightOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -196,7 +196,7 @@
                 android:layout_height="match_parent"
                 android:text="退款说明"
                 android:textColor="@color/color_5c6163"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintLeft_toLeftOf="parent" />
 
             <TextView
@@ -207,7 +207,7 @@
                 android:layout_height="match_parent"
                 android:text="退款说明"
                 android:textColor="@color/color_111314"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintRight_toRightOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -221,7 +221,7 @@
                 android:layout_height="match_parent"
                 android:text="退款原因"
                 android:textColor="@color/color_5c6163"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintLeft_toLeftOf="parent" />
 
             <TextView
@@ -230,15 +230,21 @@
                 android:layout_height="match_parent"
                 android:text="退款原因"
                 android:textColor="@color/color_111314"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintRight_toRightOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/pic_ry"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_marginBottom="@dimen/dp_12"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
+            android:layout_marginBottom="@dimen/dp_12"
+            android:layout_marginTop="8dp">
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/pic_ry"
+                android:layout_width="match_parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                android:layout_height="wrap_content" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
     </androidx.appcompat.widget.LinearLayoutCompat>
 </androidx.appcompat.widget.LinearLayoutCompat>
