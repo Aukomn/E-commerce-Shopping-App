@@ -52,8 +52,7 @@
         <WebView
             android:id="@+id/agentView"
             android:layout_width="1920dp"
-            android:layout_height="1080dp"
-            />
+            android:layout_height="1080dp" />
 
     </com.otaliastudios.zoom.ZoomLayout>
 
