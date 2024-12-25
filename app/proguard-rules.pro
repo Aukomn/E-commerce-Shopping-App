@@ -69,23 +69,6 @@ public static final android.os.Parcelable$Creator *;
 # ======== Android General End ==========
 
 #-- 不混淆第三方库 这个可以去相关的第三方库官网找寻混淆代码 如果被混淆了会无法使用 ---
-#高德地图
-#定位
--keep class com.amap.api.location.**{*;}
--keep class com.amap.api.fence.**{*;}
--keep class com.autonavi.aps.amapapi.model.**{*;}
-
-#搜索
--keep class com.amap.api.services.**{*;}
-
-#2D地图
--keep class com.amap.api.maps2d.**{*;}
--keep class com.amap.api.mapcore2d.**{*;}
-
--keepclasseswithmembers class * {
-    public <init>(android.content.Context);
-}
-
 #glide
 -keep public class * implements com.bumptech.glide.module.GlideModule
 -keep class * extends com.bumptech.glide.module.AppGlideModule {
@@ -102,45 +85,6 @@ public static final android.os.Parcelable$Creator *;
 # rxandroid 项目使用的2.x没有使用反射，不需要额外的配置
 -dontwarn sun.misc.**
 -dontwarn java.util.concurrent.Flow*
-
-#shareSdk
--keep class cn.sharesdk.**{*;}
--keep class **.R$* {*;}
--keep class **.R{*;}
--keep class com.mob.**{*;}
--keep class m.framework.**{*;}
--dontwarn cn.sharesdk.**
--dontwarn com.mob.**
--dontwarn **.R$*
-
-#支付宝
--keep class com.alipay.android.app.IAlixPay{*;}
--keep class com.alipay.android.app.IAlixPay$Stub{*;}
--keep class com.alipay.android.app.IRemoteServiceCallback{*;}
--keep class com.alipay.android.app.IRemoteServiceCallback$Stub{*;}
--keep class com.alipay.sdk.app.PayTask{ public *;}
--keep class com.alipay.sdk.app.AuthTask{ public *;}
--keep class com.alipay.sdk.app.H5PayCallback {
-    <fields>;
-    <methods>;
-}
--keep class com.alipay.android.phone.mrpc.core.** { *; }
--keep class com.alipay.apmobilesecuritysdk.** { *; }
--keep class com.alipay.mobile.framework.service.annotation.** { *; }
--keep class com.alipay.mobilesecuritysdk.face.** { *; }
--keep class com.alipay.tscenter.biz.rpc.** { *; }
--keep class org.json.alipay.** { *; }
--keep class com.alipay.tscenter.** { *; }
--keep class com.ta.utdid2.** { *;}
--keep class com.ut.device.** { *;}
-
-# Chinapay
--keep class com.chinapay.mobilepayment.**{*;}
--dontwarn com.unionpay.**
--keep class com.unionpay.** {*;}
--keep class org.simalliance.openmobileapi.** {*;}
--dontwarn org.apache.**
--keep class org.apache.**{*;}
 
 # ========== WebView Start ===========
 -keepclassmembers class cn.walmart.app.widget.MyWebView {
@@ -525,6 +469,66 @@ public static final android.os.Parcelable$Creator *;
 -keep class androidx.lifecycle.LiveData
 -keep class androidx.lifecycle.** { *; }
 # ========== Retrofit End ===========
+
+#高德地图
+#定位
+-keep class com.amap.api.location.**{*;}
+-keep class com.amap.api.fence.**{*;}
+-keep class com.autonavi.aps.amapapi.model.**{*;}
+
+#搜索
+-keep class com.amap.api.services.**{*;}
+
+#2D地图
+-keep class com.amap.api.maps2d.**{*;}
+-keep class com.amap.api.mapcore2d.**{*;}
+
+-keepclasseswithmembers class * {
+    public <init>(android.content.Context);
+}
+
+#shareSdk
+-keep class cn.sharesdk.**{*;}
+-keep class **.R$* {*;}
+-keep class **.R{*;}
+-keep class com.mob.**{*;}
+-keep class m.framework.**{*;}
+-dontwarn cn.sharesdk.**
+-dontwarn com.mob.**
+-dontwarn **.R$*
+
+#支付宝
+-keep class com.alipay.android.app.IAlixPay{*;}
+-keep class com.alipay.android.app.IAlixPay$Stub{*;}
+-keep class com.alipay.android.app.IRemoteServiceCallback{*;}
+-keep class com.alipay.android.app.IRemoteServiceCallback$Stub{*;}
+-keep class com.alipay.sdk.app.PayTask{ public *;}
+-keep class com.alipay.sdk.app.AuthTask{ public *;}
+-keep class com.alipay.sdk.app.H5PayCallback {
+    <fields>;
+    <methods>;
+}
+-keep class com.alipay.android.phone.mrpc.core.** { *; }
+-keep class com.alipay.apmobilesecuritysdk.** { *; }
+-keep class com.alipay.mobile.framework.service.annotation.** { *; }
+-keep class com.alipay.mobilesecuritysdk.face.** { *; }
+-keep class com.alipay.tscenter.biz.rpc.** { *; }
+-keep class org.json.alipay.** { *; }
+-keep class com.alipay.tscenter.** { *; }
+-keep class com.ta.utdid2.** { *;}
+-keep class com.ut.device.** { *;}
+
+# Chinapay
+-keep class com.chinapay.mobilepayment.**{*;}
+-dontwarn com.unionpay.**
+-keep class com.unionpay.** {*;}
+-keep class org.simalliance.openmobileapi.** {*;}
+-dontwarn org.apache.**
+-keep class org.apache.**{*;}
+
+# 个推
+-dontwarn com.g.gysdk.**
+-keep class com.g.gysdk.**{*;}
 
 #微信
 -keep class com.tencent.mm.** {*;}
