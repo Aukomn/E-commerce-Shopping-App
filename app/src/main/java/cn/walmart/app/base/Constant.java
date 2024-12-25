@@ -7,12 +7,14 @@ public interface Constant {
     public final static int CHOOSE_REQUEST = 1888;//图片回调
 
     static String getHost2() {
-        return environment.online.ODY;    // 正式环境地址
+//        return environment.online.ODY;    // 正式环境地址
+        return BuildConfig.DEBUG ? environment.develop.ODY : environment.online.HOST;
     }
 
     static String getWapHost() {
 //        return BuildConfig.DEBUG ? environment.develop.WAP_HOST : environment.online.WAP_HOST;
-        return environment.online.WAP_HOST;
+//        return environment.online.WAP_HOST;
+        return BuildConfig.DEBUG ? environment.develop.ODY : environment.online.HOST;
     }
 
     static String getHost() {
@@ -22,7 +24,8 @@ public interface Constant {
 
     static String getDomain() {
 //        return BuildConfig.DEBUG ? environment.develop.DOMAIN : environment.online.DOMAIN;
-        return environment.online.DOMAIN;
+//        return environment.online.DOMAIN;
+        return BuildConfig.DEBUG ? environment.develop.ODY : environment.online.HOST;
     }
 
     interface service {
