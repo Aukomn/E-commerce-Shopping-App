@@ -391,6 +391,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 doDeleteAll(itemdeleteList);
                             }
                         })
+                        .setOutSideDismiss(false)
                         .showPopupWindow();
                 break;
             case R.id.ll_cart_locate:
@@ -480,6 +481,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 }
                             }
                         })
+                        .setOutSideDismiss(false)
                         .showPopupWindow();
 
 
@@ -1698,6 +1700,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                     swipeMenuLayout.smoothClose();
                                 }
                             })
+                            .setOutSideDismiss(false)
                             .showPopupWindow();
 
                 }

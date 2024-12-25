@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="match_parent"
     android:background="@color/white"
     android:orientation="vertical">
 
@@ -20,8 +20,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/dp_6"
         android:gravity="center"
-        android:textColor="@color/color_5c6163"
         android:text="服务时间：周一至周日 08:00-22:30"
+        android:textColor="@color/color_5c6163"
         android:textSize="@dimen/sp_14" />
 
     <TextView
@@ -30,9 +30,9 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="@dimen/dp_14"
-        android:textSize="@dimen/sp_16"
         android:text="呼叫 400-830-1366"
-        android:textColor="@color/color_0787f3" />
+        android:textColor="@color/color_0787f3"
+        android:textSize="@dimen/sp_16" />
 
     <TextView
         android:id="@+id/cancel"

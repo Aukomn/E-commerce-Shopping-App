@@ -40,10 +40,20 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_300"
         android:layout_below="@+id/ly_title_bar"/>
-    <WebView
-        android:id="@+id/agentView"
+    <com.otaliastudios.zoom.ZoomLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/ly_title_bar"/>
+        app:transformation="centerInside"
+        app:transformationGravity="auto"
+        app:alignment="top"
+        app:minZoom="1"
+        app:maxZoom="2.5"
+        android:layout_below="@+id/ly_title_bar">
+        <WebView
+            android:id="@+id/agentView"
+            android:layout_width="1920dp"
+            android:layout_height="1080dp" />
+
+    </com.otaliastudios.zoom.ZoomLayout>
 
 </RelativeLayout>

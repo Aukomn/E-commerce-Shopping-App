@@ -226,19 +226,6 @@ dependencies {
     // 工行
     implementation project(path: ':icbcPaySDK')
 
-//    // 极光推送
-//    implementation 'cn.jiguang.sdk:jpush:5.0.3'  // 此处以JPush 4.3.0 版本为例。
-    //华为推送
-    implementation 'com.huawei.hms:push:6.7.0.300'
-//    //引入极光-华为插件，如果采用此配置，无需拷贝jpush-android-plugin-huawei-v4.x.x.jar文件，也无需配置cn.jpush.android.service.PluginHuaweiPlatformsService组件
-//    implementation 'cn.jiguang.sdk.plugin:huawei:5.0.3'
-//    //xiaomi
-//    implementation 'cn.jiguang.sdk.plugin:xiaomi:5.0.3'//版本号和对应的JPush版本号相同
-//    //oppo
-//    implementation 'cn.jiguang.sdk.plugin:oppo:5.0.3'
-//    //vivo
-//    implementation 'cn.jiguang.sdk.plugin:vivo:5.0.3'
-
     // 侧滑删除
     implementation 'com.github.mcxtzhang:SwipeDelMenuLayout:V1.2.1'
 
@@ -322,6 +309,7 @@ dependencies {
     // ### 推送 end ###
     implementation 'com.zhihu.android:matisse:0.5.3-beta3'
     implementation 'com.github.wanglu1209:PhotoViewer:0.50'
+    implementation("com.otaliastudios:zoomlayout:1.9.0")
 
     debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.14'
 }
