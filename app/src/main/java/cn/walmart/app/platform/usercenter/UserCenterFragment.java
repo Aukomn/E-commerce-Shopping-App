@@ -102,6 +102,8 @@ import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
 import cn.walmart.app.platform.usercenter.fragment.CardRechargeFragment;
 import cn.walmart.app.platform.usercenter.fragment.CommentCenterFragment;
 import cn.walmart.app.platform.usercenter.fragment.MoneyCardFragment;
+import cn.walmart.app.popup.CallServiceTipsPopup;
+import cn.walmart.app.popup.PlacementLocationTipsPopup;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.AppCommonValueUtils;
 import cn.walmart.app.utils.CacheUtil;
@@ -311,9 +313,11 @@ public class UserCenterFragment extends BaseFragment {
 
                 break;
             case R.id.ly_pre_service:
-                ServiceDialog serviceDialog = new ServiceDialog(getActivity());
-                serviceDialog.setBackgroundColor(CornerRound.Top, 12, getResources().getColor(R.color.white));
-                serviceDialog.show();
+                CallServiceTipsPopup placementLocationTipsPopup = new CallServiceTipsPopup(getActivity());
+                placementLocationTipsPopup.showPopupWindow();
+//                ServiceDialog serviceDialog = new ServiceDialog(getActivity());
+//                serviceDialog.setBackgroundColor(CornerRound.Top, 12, getResources().getColor(R.color.white));
+//                serviceDialog.show();
                 break;
             case R.id.clCardView:
                 ((SupportFragment) getParentFragment()).start(new MoneyCardFragment());
@@ -327,7 +331,6 @@ public class UserCenterFragment extends BaseFragment {
     protected int getLayoutId() {
         return R.layout.fragment_user_center;
     }
-
 
 
     @Override
@@ -458,11 +461,11 @@ public class UserCenterFragment extends BaseFragment {
         double longitude;
         double latitude;
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
-            longitude=0;
-            latitude=0;
-        }else {
-            longitude=latLng.longitude;
-            latitude=latLng.latitude;
+            longitude = 0;
+            latitude = 0;
+        } else {
+            longitude = latLng.longitude;
+            latitude = latLng.latitude;
         }
         //LatLng  为null时  直接取空指针
         RetrofitClient.getInstance()
@@ -1140,7 +1143,7 @@ public class UserCenterFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    setMoneySaveCard(result,isVisiable);
+                    setMoneySaveCard(result, isVisiable);
                 }, throwable -> {
                     Log.v("dsfdsdss", "==" + throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
@@ -1156,7 +1159,7 @@ public class UserCenterFragment extends BaseFragment {
     /**
      * 刷新省钱卡状态
      */
-    private void setMoneySaveCard(MoneySaveCardBean cardBean,boolean isVisiable) {
+    private void setMoneySaveCard(MoneySaveCardBean cardBean, boolean isVisiable) {
         if (isVisiable && ShareInfo.getInstance().isNew()) {
             if (cardBean.getCurrentDetail() == null) {
                 if (round < 3) {
