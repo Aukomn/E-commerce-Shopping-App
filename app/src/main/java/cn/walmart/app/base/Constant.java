@@ -1,6 +1,8 @@
 package cn.walmart.app.base;
 
-///常量
+import cn.walmart.app.BuildConfig;
+
+/// 常量
 public interface Constant {
     public final static int CHOOSE_REQUEST = 1888;//图片回调
 
@@ -14,8 +16,8 @@ public interface Constant {
     }
 
     static String getHost() {
-//        return BuildConfig.DEBUG ? environment.develop.HOST : environment.online.HOST;
-        return environment.online.HOST;
+        return BuildConfig.DEBUG ? environment.develop.ODY : environment.online.HOST;
+//        return environment.online.HOST;
     }
 
     static String getDomain() {
@@ -82,7 +84,7 @@ public interface Constant {
         String URL_SECOND_KILL_PAGE = "pages/activity/pages/seckill/index?scene=%s";
 
         /*领红包*/
-        String URL_REDPACKET="pages/redPacket/pages/index2/index?orderCode=%s";
+        String URL_REDPACKET = "pages/redPacket/pages/index2/index?orderCode=%s";
 
         /* 普通、全球购店铺首页路径 */
         String URL_GLOBAL_HOME_ACTIVE = "pages/shopHome/pages/putongStore/index/index?storeId=%s&shareCode=%s";
@@ -102,15 +104,15 @@ public interface Constant {
 
         interface online {
 
-            String HOST = "https://www.yijiago.com/index.php/topapi/";
+            String HOST = "https://api-hyper.walmartmobile.cn/";
 
-            String WAP_HOST = "https://www.yijiago.com/h5/#/";
+            String WAP_HOST = "https:///";
 
-            String DOMAIN = "www.yijiago.com";
+            String DOMAIN = "api-hyper.walmartmobile.cn";
 
             //String ODY = "http://www.yijiago.com/";
 //            String ODY = "http://mbco-wem-dev.oudianyun.com/";
-            String ODY = "https://api-qa-hyper.walmartmobile.cn/";
+            String ODY = "https://www.yijiago.com/index.php/topapi/";
         }
 
         interface preview {
@@ -214,9 +216,10 @@ public interface Constant {
         String NEED_ORDER = "0";
         String COMPANY_ID = "3000";
     }
-  String POSITION="POSITION";
-    int POSTDELAYED=1500;
 
-    String CURRENTADDRESSINFO="CurrentAddressInfo";
+    String POSITION = "POSITION";
+    int POSTDELAYED = 1500;
+
+    String CURRENTADDRESSINFO = "CurrentAddressInfo";
 
 }
