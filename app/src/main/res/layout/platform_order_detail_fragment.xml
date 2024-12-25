@@ -339,6 +339,7 @@
 
 
     </FrameLayout>
+    <include layout="@layout/include_order_nodata_error"/>
     <RelativeLayout
         android:id="@+id/ly_title_bar"
         android:layout_width="match_parent"

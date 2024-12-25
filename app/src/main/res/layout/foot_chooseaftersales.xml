@@ -119,7 +119,6 @@
 
 
         <LinearLayout
-
             android:id="@+id/ly_bottom"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -179,20 +178,30 @@
                     android:background="@drawable/shape_f3f5f6_8"
                     android:layout_height="wrap_content">
 
-                    <TextView
-                        app:layout_constraintTop_toTopOf="parent"
-                        android:text="门店地址"
-                        android:textSize="14dp"
-                        android:id="@+id/tv_store_address"
-                        android:drawableLeft="@drawable/icon_address"
-                        android:gravity="top"
-                        android:drawablePadding="4dp"
-                        android:textColor="@color/color_111314"
-                        app:layout_constraintLeft_toLeftOf="parent"
+                    <LinearLayout
+                        android:id="@+id/ll_store_address"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
+                        android:layout_height="wrap_content"
+                        app:layout_constraintLeft_toLeftOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:src="@drawable/icon_address"
+                            android:layout_width="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:layout_height="wrap_content"/>
+                        <TextView
+                            android:text=""
+                            android:textSize="14dp"
+                            android:id="@+id/tv_store_address"
+                            android:textColor="@color/color_111314"
+                            android:layout_marginLeft="4dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+                    </LinearLayout>
+
                     <TextView
-                       app:layout_constraintTop_toBottomOf="@+id/tv_store_address"
+                       app:layout_constraintTop_toBottomOf="@+id/ll_store_address"
                         android:id="@+id/tv_phone"
                         android:textColor="@color/color_0787f3"
                         android:layout_marginLeft="@dimen/dp_24"
