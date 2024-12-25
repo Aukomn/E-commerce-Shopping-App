@@ -82,7 +82,6 @@ public class LookInvoicingFragment extends BaseFragment {
 //                .apply(GlideUtils.circleCrop(1))
 //                .into(iv_imaggeShow);
         webviewDe(mParam1);
-
     }
 
 
@@ -104,6 +103,7 @@ public class LookInvoicingFragment extends BaseFragment {
         webSettings.setSupportZoom(true);// 开启缩放功能
         webSettings.setBuiltInZoomControls(true);// 显示缩放工具栏
         webSettings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        webSettings.setDisplayZoomControls(true);
         //设置加载进来的页面自适应手机屏幕
         webSettings.setUseWideViewPort(true);
         webSettings.setLoadWithOverviewMode(true);
