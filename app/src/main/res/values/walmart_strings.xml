@@ -17,7 +17,7 @@
     <string name="protocol_privacy_policy_big_round1">《抽奖协议1》</string>
     <string name="protocol_privacy_policy_big_round2">《抽奖协议2》</string>
     <string name="protocol_privacy_policy_big_round3">《抽奖协议3》</string>
-    <string name="protocol_of">《%s》</string>
+    <string name="protocol_of">%s</string>
     <string name="go_shopping">去选购商品</string>
 
     <string name="fast_delivery">极速达</string>
