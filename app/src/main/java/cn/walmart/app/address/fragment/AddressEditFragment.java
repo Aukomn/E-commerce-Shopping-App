@@ -33,6 +33,7 @@ import com.google.android.flexbox.FlexDirection;
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
 import com.gyf.immersionbar.ImmersionBar;
+import com.sobot.chat.utils.FastClickUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.ArrayList;
@@ -695,13 +696,16 @@ public class AddressEditFragment extends BaseFragment {
 //        if (!TextUtils.isEmpty(shopId)) {
 //            checkIsIntersection(info);
 //        } else {
-        saveAddress();
+        if (FastClickUtils.isCanClick()){
+            saveAddress();
+        }
 //        }
 
     }
 
     //保存地址
     private void saveAddress() {
+        showLoading();
         if (mAddressInfo == null) {
             //为null ,新增地址
             mAddressInfo = new AddressInfo();

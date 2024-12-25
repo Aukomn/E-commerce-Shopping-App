@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
+    android:layout_gravity="center_horizontal"
     android:paddingBottom="@dimen/dp_8">
 
     <ImageView
@@ -11,19 +12,21 @@
         android:layout_width="@dimen/dp_50"
         android:layout_height="@dimen/dp_50"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:src="@mipmap/app_icon" />
 
     <TextView
         android:id="@+id/tvName"
-        android:layout_width="wrap_content"
+        android:layout_width="56dp"
         android:layout_height="wrap_content"
         android:paddingTop="@dimen/dp_4"
         android:textColor="#111314"
-        android:textSize="@dimen/sp_12"
-        tools:text="超市到家ssss"
+        android:textSize="11dp"
+        tools:text="超市到家啦"
         android:maxLines="1"
-        android:ellipsize="end"
+        android:maxLength="5"
+        android:gravity="center_horizontal"
         app:layout_constraintEnd_toEndOf="@id/ivIcon"
         app:layout_constraintStart_toStartOf="@id/ivIcon"
         app:layout_constraintTop_toBottomOf="@id/ivIcon" />
