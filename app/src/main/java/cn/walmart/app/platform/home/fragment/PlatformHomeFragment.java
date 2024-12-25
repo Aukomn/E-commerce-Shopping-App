@@ -1977,6 +1977,7 @@ public class PlatformHomeFragment extends BaseFragment {
             ly_search_style_A.setVisibility(View.GONE);
             clPlatformHomeTop.setVisibility(View.GONE);
             mSearchBarLy_style_A.setBackgroundColor(Color.parseColor("#ffffff"));
+            mSearchBarLy_style_A.setAlpha(1f);
             city_name_style_A.setTextColor(Color.parseColor("#000000"));
             iv_location_icon_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
             iv_message_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
