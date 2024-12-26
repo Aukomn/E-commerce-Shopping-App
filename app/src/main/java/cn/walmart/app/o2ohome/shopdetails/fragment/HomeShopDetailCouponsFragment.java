@@ -2,7 +2,6 @@ package cn.walmart.app.o2ohome.shopdetails.fragment;
 
 import android.graphics.Color;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -21,16 +20,13 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.coupon.bean.GetCouponListBean;
 import cn.walmart.app.o2ohome.shopdetails.adapter.CategoryAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.ShopDataAdapter;
 import cn.walmart.app.o2ohome.shopdetails.bean.ChildCategoryBean;
-import cn.walmart.app.platform.cart.model.CartListBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.wemother.search.model.CartListBean;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.QuickNavPopup;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
 
 import java.util.HashMap;
 import java.util.List;

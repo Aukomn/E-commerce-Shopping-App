@@ -4,7 +4,7 @@ package cn.walmart.app.wemwidget;
  * Copyright 2024 bejson.com
  */
 
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 
 public class RefBean {
 

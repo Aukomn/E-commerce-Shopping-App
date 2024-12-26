@@ -11,7 +11,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 
 import cn.walmart.app.R;
-import cn.walmart.app.platform.cart.bean.NewCartBean;
+import cn.walmart.app.wemcart.bean.NewCartBean;
 import cn.walmart.app.widget.AppBaseContainer;
 import cn.walmart.app.widget.dialog.NewBaseDialog;
 

@@ -40,12 +40,12 @@ import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
 import cn.walmart.app.platform.home.bean.StorePromotionBean;
 import cn.walmart.app.platform.home.widget.ProviderScreenPop;
-import cn.walmart.app.platform.search.bean.BusinessTime;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.bean.ShopBean;
-import cn.walmart.app.platform.search.widget.CouponView;
-import cn.walmart.app.platform.search.widget.ShopFenLeiPop;
-import cn.walmart.app.platform.search.widget.SortPop;
+import cn.walmart.app.wemother.search.bean.BusinessTime;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.bean.ShopBean;
+import cn.walmart.app.wemother.search.widget.CouponView;
+import cn.walmart.app.wemother.search.widget.ShopFenLeiPop;
+import cn.walmart.app.wemother.search.widget.SortPop;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimerHelper;
@@ -66,11 +66,11 @@ import io.reactivex.schedulers.Schedulers;
 import razerdp.basepopup.BasePopupWindow;
 import timber.log.Timber;
 
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_FIVE_ONE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_FIVE_TWO;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_ONE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_THREE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_TWO;
+import static cn.walmart.app.wemother.search.widget.CouponView.TYPE_ENOUGH_FIVE_ONE;
+import static cn.walmart.app.wemother.search.widget.CouponView.TYPE_ENOUGH_FIVE_TWO;
+import static cn.walmart.app.wemother.search.widget.CouponView.TYPE_ENOUGH_ONE_ONE;
+import static cn.walmart.app.wemother.search.widget.CouponView.TYPE_ENOUGH_ONE_THREE;
+import static cn.walmart.app.wemother.search.widget.CouponView.TYPE_ENOUGH_ONE_TWO;
 
 //首页挂件--附近商店(分页加载)
 public class NearbyShopsPagingProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {

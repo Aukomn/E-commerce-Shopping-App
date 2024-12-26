@@ -124,7 +124,7 @@ import cn.walmart.app.platform.home.bean.TabsBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
 import cn.walmart.app.platform.home.view.AnimationNestedScrollView;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.CommonPopup;
 import cn.walmart.app.popup.HomeAdPopup;
 import cn.walmart.app.popup.ImagePopup;

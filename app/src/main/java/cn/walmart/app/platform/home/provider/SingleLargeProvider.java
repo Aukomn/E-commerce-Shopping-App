@@ -59,7 +59,7 @@ import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
-import cn.walmart.app.platform.search.adapter.CouponViewAdapter;
+import cn.walmart.app.wemother.search.adapter.CouponViewAdapter;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.PriceUtils;

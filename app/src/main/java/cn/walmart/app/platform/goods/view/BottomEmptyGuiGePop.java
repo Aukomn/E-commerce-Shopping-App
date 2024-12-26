@@ -4,7 +4,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Paint;
 import android.text.SpannableString;
-import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
 import android.view.Gravity;
@@ -23,7 +22,7 @@ import com.google.android.flexbox.FlexDirection;
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
 import cn.walmart.app.R;
-import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.platform.goods.adapter.CenterGuiGeAdapter;
 import cn.walmart.app.platform.goods.bean.GuiGeBean;
 import cn.walmart.app.platform.goods.bean.GuiGePriceBean;
@@ -31,15 +30,10 @@ import cn.walmart.app.platform.goods.bean.MultipleData;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.business.BuyWidget2;
 import cn.walmart.app.widget.business.BuyWidget3;
-import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
 
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 

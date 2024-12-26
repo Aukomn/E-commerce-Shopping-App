@@ -27,7 +27,7 @@ import cn.walmart.app.o2ohome.goods.bean.PromotionRule;
 import cn.walmart.app.platform.goods.bean.GoodsDetailBean;
 import cn.walmart.app.platform.goods.bean.ServiceBean;
 import cn.walmart.app.platform.goods.helper.GoodsDetailCallback;
-import cn.walmart.app.platform.search.widget.CouponView;
+import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.ImageLoaderUtil;

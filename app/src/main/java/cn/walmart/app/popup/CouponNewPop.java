@@ -22,7 +22,7 @@ import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.fragment.CouponDetailFragment;
 import cn.walmart.app.login.onekey.utils.DensityUtils;
 import cn.walmart.app.o2ohome.goods.bean.PromotionBean;
-import cn.walmart.app.platform.search.widget.CouponView;
+import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.SpannableStringUtil;
 import cn.walmart.app.utils.StringUtil;

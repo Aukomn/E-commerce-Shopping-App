@@ -9,7 +9,7 @@ import androidx.annotation.NonNull;
 
 import com.chad.library.adapter.base.BaseSectionQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.platform.search.bean.FilterBean;
+import cn.walmart.app.wemother.search.bean.FilterBean;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

@@ -1,11 +1,11 @@
 package cn.walmart.app.platform.home.provider;
 
 
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_FIVE_ONE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_FIVE_TWO;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_ONE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_THREE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_TWO;
+import static cn.walmart.app.wemother.search.widget.CouponView.TYPE_ENOUGH_FIVE_ONE;
+import static cn.walmart.app.wemother.search.widget.CouponView.TYPE_ENOUGH_FIVE_TWO;
+import static cn.walmart.app.wemother.search.widget.CouponView.TYPE_ENOUGH_ONE_ONE;
+import static cn.walmart.app.wemother.search.widget.CouponView.TYPE_ENOUGH_ONE_THREE;
+import static cn.walmart.app.wemother.search.widget.CouponView.TYPE_ENOUGH_ONE_TWO;
 
 import android.graphics.Color;
 import android.os.Build;
@@ -60,8 +60,8 @@ import cn.walmart.app.platform.home.bean.ShopStateBean;
 import cn.walmart.app.platform.home.bean.StoreModuleDataBean;
 import cn.walmart.app.platform.home.bean.StorePromotionBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
-import cn.walmart.app.platform.search.bean.BusinessTime;
-import cn.walmart.app.platform.search.widget.CouponView;
+import cn.walmart.app.wemother.search.bean.BusinessTime;
+import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.ScreenUtil;

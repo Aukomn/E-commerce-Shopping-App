@@ -18,7 +18,7 @@ import cn.walmart.app.login.fragment.LoginFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.wemcart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.home.bean.ActivityLinkBean;
-import cn.walmart.app.platform.search.fragment.SearchAllFragment;
+import cn.walmart.app.wemother.search.fragment.SearchAllFragment;
 import timber.log.Timber;
 
 public class LinkJumpHelper {

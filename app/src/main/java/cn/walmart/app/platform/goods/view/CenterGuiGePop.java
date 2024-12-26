@@ -13,24 +13,21 @@ import android.widget.TextView;
 
 import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.flexbox.FlexDirection;
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
 import cn.walmart.app.R;
-import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.platform.goods.adapter.CenterGuiGeAdapter;
 import cn.walmart.app.platform.goods.bean.GuiGeBean;
 import cn.walmart.app.platform.goods.bean.GuiGePriceBean;
 import cn.walmart.app.popup.PromptNewPopup;
-import cn.walmart.app.utils.ContextUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.business.BuyWidget;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
-import android.text.SpannableString;
-import android.text.Spanned;
+
 import org.jetbrains.annotations.NotNull;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.widget.view.MaxHeightRecyclerView;

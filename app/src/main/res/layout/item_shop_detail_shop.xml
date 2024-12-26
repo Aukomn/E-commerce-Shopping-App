@@ -77,7 +77,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
-                <cn.walmart.app.platform.search.widget.CouponView
+                <cn.walmart.app.wemother.search.widget.CouponView
                     android:id="@+id/couponview1"
                     android:layout_width="wrap_content"
                     android:layout_height="17dp"
@@ -87,7 +87,7 @@
                     android:orientation="horizontal"
                     android:visibility="visible" />
 
-                <cn.walmart.app.platform.search.widget.CouponView
+                <cn.walmart.app.wemother.search.widget.CouponView
                     android:id="@+id/couponview2"
                     android:layout_width="wrap_content"
                     android:layout_height="17dp"

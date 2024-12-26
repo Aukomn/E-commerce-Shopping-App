@@ -21,7 +21,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.platform.goods.view.BottomGuiGePop;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.ScreenUtil;

@@ -11,7 +11,7 @@ import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.makeramen.roundedimageview.RoundedImageView;
 import cn.walmart.app.R;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

@@ -29,7 +29,7 @@ import cn.walmart.app.platform.goods.adapter.ServiceAdapter;
 import cn.walmart.app.platform.goods.bean.GoodsDetailBean;
 import cn.walmart.app.platform.goods.bean.ServiceBean;
 import cn.walmart.app.platform.goods.helper.GoodsDetailCallback;
-import cn.walmart.app.platform.search.widget.CouponView;
+import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SpanUtils;

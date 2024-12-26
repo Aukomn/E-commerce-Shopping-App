@@ -12,7 +12,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.platform.search.bean.ShopBean;
+import cn.walmart.app.wemother.search.bean.ShopBean;
 import cn.walmart.app.service.shopdetails.bean.ServiceShopInfoBean;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.service.shopdetails.fragment.ServiceShopQualificationsFragment;

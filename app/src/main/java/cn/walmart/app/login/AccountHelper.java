@@ -20,7 +20,7 @@ import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.login.onekey.utils.OneLoginResult;
 import cn.walmart.app.mall.MallVO;
-import cn.walmart.app.platform.cart.bean.Shopcart;
+import cn.walmart.app.wemcart.bean.Shopcart;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.KeyStoreDecryption;

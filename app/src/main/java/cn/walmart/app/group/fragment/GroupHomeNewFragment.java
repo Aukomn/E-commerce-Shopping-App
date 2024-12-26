@@ -47,7 +47,7 @@ import cn.walmart.app.group.bean.GroupBannerBean;
 import cn.walmart.app.group.widget.GroupBannerLayoutView;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.GroupClassificationPopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.utils.CacheUtil;

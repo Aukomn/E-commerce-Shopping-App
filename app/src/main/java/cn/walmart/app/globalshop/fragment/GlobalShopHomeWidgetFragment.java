@@ -55,7 +55,7 @@ import cn.walmart.app.platform.goods.event.RefreshCartInfo;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.PeriodCouponPop;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;

@@ -7,7 +7,6 @@ import android.widget.LinearLayout;
 
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.o2ohome.goods.bean.PromotionBean;
-import cn.walmart.app.order.groupbuy.bean.SearchSelfStationBean;
 import cn.walmart.app.platform.goods.bean.GoodsDetailBean;
 import cn.walmart.app.platform.goods.bean.GuiGeBean;
 import cn.walmart.app.platform.goods.bean.ServiceBean;
@@ -17,18 +16,14 @@ import cn.walmart.app.platform.goods.helper.GoodsDetailCallback;
 import cn.walmart.app.platform.goods.helper.GoodsType;
 import cn.walmart.app.platform.goods.view.GoodsBannerView;
 import cn.walmart.app.platform.goods.view.GoodsCommentContainerView;
-import cn.walmart.app.platform.goods.view.GoodsCouponView;
 import cn.walmart.app.platform.goods.view.GoodsDetailView;
-import cn.walmart.app.platform.goods.view.GoodsGlobalInfoView;
-import cn.walmart.app.platform.goods.view.GoodsGuiGeView;
 import cn.walmart.app.platform.goods.view.GoodsIndicateView;
 import cn.walmart.app.platform.goods.view.GoodsMultipleView;
-import cn.walmart.app.platform.goods.view.GoodsServiceView;
 import cn.walmart.app.platform.goods.view.GoodsShopView;
 import cn.walmart.app.platform.goods.view.IGoodItemView;
 import cn.walmart.app.platform.goods.view.OnPayViewClickListener;
 import cn.walmart.app.platform.goods.view.TitleLianShenView;
-import cn.walmart.app.platform.search.bean.ShopBean;
+import cn.walmart.app.wemother.search.bean.ShopBean;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 

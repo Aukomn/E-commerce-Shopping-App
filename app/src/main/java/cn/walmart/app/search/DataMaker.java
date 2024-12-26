@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.wemcategory.model.CategoryProductEntity;
-import cn.walmart.app.platform.search.bean.FuzzySearchEntity;
+import cn.walmart.app.wemother.search.bean.FuzzySearchEntity;
 
 public class DataMaker {
     public static List<FuzzySearchEntity> getSuggestData() {

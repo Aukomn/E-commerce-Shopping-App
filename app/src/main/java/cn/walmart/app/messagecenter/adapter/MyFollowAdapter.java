@@ -7,7 +7,7 @@ import androidx.annotation.NonNull;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.platform.search.helper.LabelHelper;
+import cn.walmart.app.wemother.search.helper.LabelHelper;
 import cn.walmart.app.platform.usercenter.bean.CollectionGoodBean;
 import cn.walmart.app.widget.TagTextView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;

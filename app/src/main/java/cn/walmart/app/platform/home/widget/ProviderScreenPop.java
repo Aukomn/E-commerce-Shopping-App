@@ -9,17 +9,10 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
-import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.platform.search.adapter.SortAdapter;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.widget.ShopDrawerPopupView;
-import com.zyl.customrangeseekbar.CustomRangeSeekBar;
 
-import java.util.List;
+import com.zyl.customrangeseekbar.CustomRangeSeekBar;
 
 import razerdp.basepopup.BasePopupWindow;
 

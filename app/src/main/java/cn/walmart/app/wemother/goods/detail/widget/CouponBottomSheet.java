@@ -42,7 +42,7 @@ import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
-import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
+import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import me.yokeyword.fragmentation.SupportFragment;

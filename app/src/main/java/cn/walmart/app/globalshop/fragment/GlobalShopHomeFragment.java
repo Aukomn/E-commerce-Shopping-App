@@ -24,19 +24,13 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.globalshop.dialog.GlobalShopDetailDialog;
-import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.goods.bean.GoodsDetail;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.BBCShopNavPopup;
-import cn.walmart.app.popup.QuickNavPopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.ScreenUtil;
-
-import org.greenrobot.eventbus.EventBus;
 
 import java.io.BufferedReader;
 import java.io.IOException;

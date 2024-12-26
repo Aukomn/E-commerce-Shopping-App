@@ -19,7 +19,7 @@ import cn.walmart.app.platform.goods.adapter.CouponsItemAdapter;
 import cn.walmart.app.platform.goods.bean.GoodsDetailBean;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.goods.helper.GoodsDetailCallback;
-import cn.walmart.app.platform.search.widget.CouponView;
+import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

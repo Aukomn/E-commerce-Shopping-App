@@ -10,7 +10,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.order.platform.bean.DeliveryVO;
-import cn.walmart.app.platform.cart.bean.PromiseVO;
+import cn.walmart.app.wemcart.bean.PromiseVO;
 import cn.walmart.app.platform.goods.model.ShopType;
 import cn.walmart.app.platform.home.bean.PreSaleVO;
 import cn.walmart.app.utils.DateUtil;

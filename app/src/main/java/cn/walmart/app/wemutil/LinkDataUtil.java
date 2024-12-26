@@ -33,7 +33,7 @@ import cn.walmart.app.order.myorder.fragment.OrderFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.home.fragment.HomeContainerFragment;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
-import cn.walmart.app.platform.search.fragment.SearchAllFragment;
+import cn.walmart.app.wemother.search.fragment.SearchAllFragment;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemusercenter.MoneyCardFragment;
 import cn.walmart.app.utils.CacheUtil;

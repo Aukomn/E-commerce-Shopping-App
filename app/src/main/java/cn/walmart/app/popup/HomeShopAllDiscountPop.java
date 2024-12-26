@@ -19,7 +19,7 @@ import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailCouponsFragment;
-import cn.walmart.app.platform.search.widget.CouponView;
+import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.service.shopdetails.bean.StorePayCouponBean;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.StringUtil;

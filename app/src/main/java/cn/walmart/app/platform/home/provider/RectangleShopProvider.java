@@ -33,7 +33,7 @@ import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.StoreModuleDataBean;
 import cn.walmart.app.platform.home.bean.StorePromotionBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
-import cn.walmart.app.platform.search.adapter.CouponViewAdapter;
+import cn.walmart.app.wemother.search.adapter.CouponViewAdapter;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.utils.JsonHelper;

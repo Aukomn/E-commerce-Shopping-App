@@ -124,7 +124,7 @@ import cn.walmart.app.order.platform.dialog.CancelOrderReasonDialog;
 import cn.walmart.app.pay.bean.PaymentResultPopBean;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.wemmodel.CartAdSourceBean;
-import cn.walmart.app.platform.cart.bean.PlusVipBean;
+import cn.walmart.app.wemcart.bean.PlusVipBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.bean.ShareData;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingNewFragment;

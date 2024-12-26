@@ -142,7 +142,7 @@
                     android:visibility="gone"
                     tools:visibility="visible">
 
-                    <cn.walmart.app.platform.search.widget.CouponView
+                    <cn.walmart.app.wemother.search.widget.CouponView
                         android:id="@+id/tv_promotions_offer"
                         android:layout_width="wrap_content"
                         android:layout_height="17dp"
@@ -181,7 +181,7 @@
                     android:visibility="gone"
                     tools:visibility="visible">
 
-                    <cn.walmart.app.platform.search.widget.CouponView
+                    <cn.walmart.app.wemother.search.widget.CouponView
                         android:id="@+id/tv_promotions_integral"
                         android:layout_width="wrap_content"
                         android:layout_height="17dp"
@@ -213,7 +213,7 @@
                     tools:visibility="visible">
 
 
-                    <cn.walmart.app.platform.search.widget.CouponView
+                    <cn.walmart.app.wemother.search.widget.CouponView
                         android:id="@+id/tv_promotions_special"
                         android:layout_width="wrap_content"
                         android:layout_height="17dp"

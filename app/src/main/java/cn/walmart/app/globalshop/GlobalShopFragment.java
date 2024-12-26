@@ -3,24 +3,18 @@ package cn.walmart.app.globalshop;
 import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
-import com.alibaba.fastjson.JSON;
-import com.bumptech.glide.Glide;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.globalshop.dialog.GlobalShopDetailDialog;
-import cn.walmart.app.globalshop.dialog.NewGlobalShopDetailDialog;
-import cn.walmart.app.globalshop.fragment.GlobalShopHomeFragment;
 import cn.walmart.app.globalshop.fragment.GlobalShopHomeSubGoodsFragment;
 import cn.walmart.app.globalshop.fragment.GlobalShopHomeSubSortFragment;
 import cn.walmart.app.globalshop.fragment.GlobalShopHomeWidgetFragment;
@@ -28,13 +22,12 @@ import cn.walmart.app.o2ohome.shopdetails.fragment.NewHomeShopAllCateFragment;
 import cn.walmart.app.platform.goods.bean.ConnectBean;
 import cn.walmart.app.platform.goods.view.ConnectPop;
 import cn.walmart.app.platform.home.fragment.NewHomeFragment3;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.BBCShopNavPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.widget.dialog.AlertController;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.TabLayout;
 
@@ -53,7 +46,6 @@ import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
-import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 /**

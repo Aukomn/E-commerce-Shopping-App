@@ -2,7 +2,6 @@ package cn.walmart.app.platform.goods.helper.goodstype;
 
 import android.content.Context;
 import android.text.TextUtils;
-import android.util.Log;
 import android.widget.LinearLayout;
 
 import com.blankj.utilcode.util.ObjectUtils;
@@ -18,23 +17,15 @@ import cn.walmart.app.platform.goods.helper.GoodsDetailCallback;
 import cn.walmart.app.platform.goods.helper.GoodsType;
 import cn.walmart.app.platform.goods.view.GoodDeliveryView;
 import cn.walmart.app.platform.goods.view.GoodsBannerView;
-import cn.walmart.app.platform.goods.view.GoodsCommentContainerView;
 import cn.walmart.app.platform.goods.view.GoodsCommentView;
-import cn.walmart.app.platform.goods.view.GoodsCouponView;
 import cn.walmart.app.platform.goods.view.GoodsDetailView;
-import cn.walmart.app.platform.goods.view.GoodsGuiGeView;
-import cn.walmart.app.platform.goods.view.GoodsIndicateView;
-import cn.walmart.app.platform.goods.view.GoodsMultipleView;
-import cn.walmart.app.platform.goods.view.GoodsServiceView;
-import cn.walmart.app.platform.goods.view.GoodsShopView;
 import cn.walmart.app.platform.goods.view.IGoodItemView;
 import cn.walmart.app.platform.goods.view.OnPayViewClickListener;
 import cn.walmart.app.platform.goods.view.TitleNormalView;
-import cn.walmart.app.platform.search.bean.ShopBean;
+import cn.walmart.app.wemother.search.bean.ShopBean;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 

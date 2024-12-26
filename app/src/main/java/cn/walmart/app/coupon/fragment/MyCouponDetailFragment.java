@@ -1,7 +1,6 @@
 package cn.walmart.app.coupon.fragment;
 
 import android.os.Bundle;
-import android.os.SystemClock;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,7 +12,6 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
 
-import com.google.zxing.WriterException;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
@@ -22,17 +20,11 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.bean.CouponUseRecordBean;
 import cn.walmart.app.coupon.bean.MyCouponDetailBean;
-import cn.walmart.app.coupon.bean.MyCouponListBean;
-import cn.walmart.app.platform.search.fragment.classify.CouponGoodsFragment;
-import cn.walmart.app.platform.search.fragment.classify.PromotionGoodsFragment;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
-import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.wemother.search.fragment.classify.CouponGoodsFragment;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.GetBitmapUtil;
 import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.ZxingUtils;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -41,7 +33,6 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 
 /**
  * 作者：张海清

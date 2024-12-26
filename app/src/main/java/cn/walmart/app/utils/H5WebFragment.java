@@ -72,7 +72,7 @@ import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
-import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
+import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.widget.MyWebView;

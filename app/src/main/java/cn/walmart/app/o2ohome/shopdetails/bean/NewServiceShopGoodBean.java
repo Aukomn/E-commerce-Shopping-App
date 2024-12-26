@@ -1,6 +1,6 @@
 package cn.walmart.app.o2ohome.shopdetails.bean;
 
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 
 import java.util.List;
 

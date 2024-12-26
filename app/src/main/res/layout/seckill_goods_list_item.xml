@@ -100,7 +100,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <cn.walmart.app.platform.search.widget.CouponView
+            <cn.walmart.app.wemother.search.widget.CouponView
                 android:id="@+id/cv_1"
                 android:layout_width="wrap_content"
                 android:layout_height="17dp"

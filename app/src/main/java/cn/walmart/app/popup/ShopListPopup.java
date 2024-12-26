@@ -20,8 +20,8 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
-import cn.walmart.app.platform.search.bean.BusinessTime;
-import cn.walmart.app.platform.search.bean.ShopBean;
+import cn.walmart.app.wemother.search.bean.BusinessTime;
+import cn.walmart.app.wemother.search.bean.ShopBean;
 import cn.walmart.app.utils.TimerHelper;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

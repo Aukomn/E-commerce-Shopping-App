@@ -1,8 +1,6 @@
 package cn.walmart.app.platform.goods.helper.goodstype;
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.util.Log;
 import android.widget.LinearLayout;
 
 import cn.walmart.app.base.network.CouponBean;
@@ -20,17 +18,13 @@ import cn.walmart.app.platform.goods.view.GoodsBannerView;
 import cn.walmart.app.platform.goods.view.GoodsCommentContainerView;
 import cn.walmart.app.platform.goods.view.GoodsCouponView;
 import cn.walmart.app.platform.goods.view.GoodsDetailView;
-import cn.walmart.app.platform.goods.view.GoodsIndicateView;
-import cn.walmart.app.platform.goods.view.GoodsServicePlanView;
-import cn.walmart.app.platform.goods.view.GoodsShopView;
 import cn.walmart.app.platform.goods.view.IGoodItemView;
 import cn.walmart.app.platform.goods.view.OnPayViewClickListener;
 import cn.walmart.app.platform.goods.view.TitleServerView;
-import cn.walmart.app.platform.search.bean.ShopBean;
+import cn.walmart.app.wemother.search.bean.ShopBean;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import me.yokeyword.fragmentation.SupportFragment;
