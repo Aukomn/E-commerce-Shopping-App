@@ -40,7 +40,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.utils.GetBitmapUtil;
 import cn.walmart.app.utils.ShareWXHelper;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import razerdp.basepopup.QuickPopupBuilder;

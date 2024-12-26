@@ -5,7 +5,7 @@ import com.chad.library.adapter.base.entity.MultiItemEntity;
 import java.util.ArrayList;
 import java.util.List;
 
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 
 public class ProductListBean implements MultiItemEntity {
 

@@ -1,9 +1,7 @@
 package cn.walmart.app.order.platform.fragment;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -17,13 +15,10 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.order.aftersales.bean.RefundCauseBean;
 import cn.walmart.app.order.aftersales.fragment.AfterSalesDetailFragment;
 import cn.walmart.app.order.aftersales.fragment.AfterSalesListFragment;
-import cn.walmart.app.order.aftersales.fragment.ApplyRefundFragment;
 import cn.walmart.app.order.platform.bean.OnSiteInfoBean;
-import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.StateButton;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.HashMap;

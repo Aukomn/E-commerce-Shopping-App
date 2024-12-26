@@ -9,7 +9,6 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
@@ -18,7 +17,7 @@ import cn.walmart.app.platform.goods.bean.GoodsDetailBean;
 import cn.walmart.app.platform.goods.bean.ServicePlanBean;
 import cn.walmart.app.platform.goods.helper.GoodsDetailCallback;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;
 

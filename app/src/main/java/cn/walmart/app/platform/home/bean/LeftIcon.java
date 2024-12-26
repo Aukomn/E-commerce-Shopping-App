@@ -1,5 +1,7 @@
 package cn.walmart.app.platform.home.bean;
 
+import cn.walmart.app.wemwidget.LinkBean;
+
 public class LeftIcon {
 
     private String img;

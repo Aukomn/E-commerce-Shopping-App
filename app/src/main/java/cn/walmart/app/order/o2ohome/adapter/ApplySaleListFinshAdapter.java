@@ -14,6 +14,7 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.gson.Gson;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 
 import cn.walmart.app.R;
@@ -41,7 +42,7 @@ public class ApplySaleListFinshAdapter extends BaseQuickAdapter<MyorderdetailOrd
               Log.v("--->SaleListFinsh","SaleListFinsh="+new Gson().toJson(itemsDTO));
               if(itemsDTO.getSupportedReturnTypes().isEmpty()){
                   tv_sale_all.setVisibility(View.VISIBLE);
-                  tv_number.setText("×"+new BigDecimal(itemsDTO.getProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString());
+                  tv_number.setText("×"+new BigDecimal(itemsDTO.getProductItemNum()).setScale( 0, RoundingMode.DOWN).toString());
               }else {
                   for(int index=0;index<itemsDTO.getSupportedReturnTypes().size();index++){
                       if(itemsDTO.getSupportedReturnTypes().get(index).getType().equals("2")){
@@ -50,7 +51,7 @@ public class ApplySaleListFinshAdapter extends BaseQuickAdapter<MyorderdetailOrd
                           }else {
                               tv_sale_all.setVisibility(View.GONE);
                           }
-                          tv_number.setText("×"+new BigDecimal(itemsDTO.getSupportedReturnTypes().get(index).getReturnedReturnProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString());
+                          tv_number.setText("×"+new BigDecimal(itemsDTO.getSupportedReturnTypes().get(index).getReturnedReturnProductItemNum()).setScale( 0, RoundingMode.DOWN).toString());
                       }
 
                   }

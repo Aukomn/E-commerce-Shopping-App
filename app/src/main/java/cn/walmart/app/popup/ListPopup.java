@@ -1,8 +1,6 @@
 package cn.walmart.app.popup;
 
 import android.content.Context;
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.PopupWindow;
@@ -18,7 +16,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.address.bean.PopTextBean;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * 列表黑色气泡

@@ -216,7 +216,7 @@ public class HomeShopCommentAdapter extends RecyclerView.Adapter<HomeShopComment
     }
 
     static class HomeShopCommentViewHolder extends RecyclerView.ViewHolder {
-        private ImageView mIvHead;
+        private final ImageView mIvHead;
         TextView tvName, tvTime, tvComment, tvAddComment, tvReply;
         ScaleRatingBar ratingBar;
         LinearLayout llCommontPicHolder;

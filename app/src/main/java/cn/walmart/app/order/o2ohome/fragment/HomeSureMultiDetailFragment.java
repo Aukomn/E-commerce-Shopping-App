@@ -2,16 +2,13 @@ package cn.walmart.app.order.o2ohome.fragment;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.graphics.Paint;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
@@ -19,10 +16,9 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.bundle.DataHolder;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;
 
@@ -127,7 +123,7 @@ public class HomeSureMultiDetailFragment extends BaseFragment {
                     holder.setText(R.id.tv_goods_specs, builderTag.toString());
                 }
             }*/
-            holder.setText(R.id.tv_goods_price, "￥" + PriceUtils.zHuan2(productBean.getProductAmount()) + "");
+            holder.setText(R.id.tv_goods_price, "￥" + PriceUtils.zHuan2(productBean.getProductAmount()));
             holder.setText(R.id.tv_goods_count, "x" + productBean.getNum());
 
             //处方药标签

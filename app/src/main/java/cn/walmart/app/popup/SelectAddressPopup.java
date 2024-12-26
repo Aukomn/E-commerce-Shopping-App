@@ -1,8 +1,6 @@
 package cn.walmart.app.popup;
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.text.method.ScrollingMovementMethod;
 import android.view.View;
 import android.view.animation.Animation;
 import android.widget.TextView;
@@ -14,14 +12,14 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.amap.api.maps2d.model.LatLng;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;
 

@@ -2,6 +2,7 @@ package cn.walmart.app.messagecenter.fragment;
 
 import cn.walmart.app.R;
 import cn.walmart.app.messagecenter.adapter.MessageNotifyAdapter;
+import cn.walmart.app.wemhome.MessageNotifyBaseFragment;
 
 /**
  * 通知消息

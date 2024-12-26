@@ -25,9 +25,9 @@ import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;
 import java.util.Locale;

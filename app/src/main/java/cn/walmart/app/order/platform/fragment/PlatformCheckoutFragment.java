@@ -8,13 +8,10 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
-import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.RadioGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -26,8 +23,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.R;
 import cn.walmart.app.address.bean.AddressInfo;
-import cn.walmart.app.address.bean.AddressListItem;
-import cn.walmart.app.address.fragment.AddressEditFragment;
+import cn.walmart.app.wemother.AddressEditFragment;
 import cn.walmart.app.address.fragment.AddressManagerFragment;
 import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
@@ -36,28 +32,25 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.event.OrderCouponSelectEvent;
-import cn.walmart.app.group.fragment.PeriodAllGoodsFragment;
-import cn.walmart.app.order.fragment.CheckoutBaseFragment;
+import cn.walmart.app.wemother.checkout.fragment.CheckoutBaseFragment;
 import cn.walmart.app.order.groupbuy.bean.MerchantSelfBean;
 import cn.walmart.app.order.groupbuy.dialog.SelectShipperPointDialog;
 import cn.walmart.app.order.layout.BottomSubmitLayout;
-import cn.walmart.app.order.layout.CouponLayout;
+import cn.walmart.app.wemother.checkout.view.CouponLayout;
 import cn.walmart.app.order.layout.FreightFeeLayout;
 import cn.walmart.app.order.layout.FreightFeeTotalLayout;
-import cn.walmart.app.order.layout.GoodsTotalLayout;
+import cn.walmart.app.wemother.checkout.view.GoodsTotalLayout;
 import cn.walmart.app.order.layout.ImportPersonAgreeLayout;
-import cn.walmart.app.order.layout.InvoiceLayout;
-import cn.walmart.app.order.layout.NewComersLayout;
-import cn.walmart.app.order.layout.PromotionLayout;
+import cn.walmart.app.wemother.checkout.view.InvoiceLayout;
+import cn.walmart.app.wemother.checkout.view.NewComersLayout;
+import cn.walmart.app.wemother.checkout.view.PromotionLayout;
 import cn.walmart.app.order.layout.RemarkLayout;
 import cn.walmart.app.order.platform.adapter.GoodsListAdapter;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
-import cn.walmart.app.order.platform.dialog.CouponUseExplainDialog;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 import cn.walmart.app.order.platform.dialog.IdCardVerifyPopup;
-import cn.walmart.app.order.platform.dialog.MakeInvoiceNewDialog;
+import cn.walmart.app.wemother.checkout.dialog.MakeInvoiceNewDialog;
 import cn.walmart.app.order.platform.model.CartModeType;
 import cn.walmart.app.order.platform.model.Trade;
-import cn.walmart.app.platform.search.helper.LabelHelper;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.PriceUtils;
@@ -66,7 +59,7 @@ import cn.walmart.app.utils.TagHelper;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -201,7 +194,7 @@ public class PlatformCheckoutFragment extends CheckoutBaseFragment {
     /**
      * 自提地址id
      */
-    private HashMap<Integer, Integer> selfPositionIdMap = new HashMap<>();
+    private final HashMap<Integer, Integer> selfPositionIdMap = new HashMap<>();
 
     private boolean isCouponGoods;//券商品
     public static final String EXTRA_IS_COUPON_GOODS = "is_coupon_goods";
@@ -564,10 +557,8 @@ public class PlatformCheckoutFragment extends CheckoutBaseFragment {
         if (mAddressLy.getVisibility() == View.VISIBLE) {
             if (mCurrentBean != null && mCurrentBean.getReceiver() != null) {
                 CheckoutBean.Receiver receiver = mCurrentBean.getReceiver();
-                String address = receiver.getCityName() + "" + receiver.getDetailAddress();
-                if (TextUtils.isEmpty(address)) {
-                    return false;
-                }
+                String address = receiver.getCityName() + receiver.getDetailAddress();
+                return !TextUtils.isEmpty(address);
             } else {
                 return false;
             }
@@ -703,7 +694,7 @@ public class PlatformCheckoutFragment extends CheckoutBaseFragment {
         if (mAddressLy.getVisibility() == View.VISIBLE) {
             if (mCurrentBean != null && mCurrentBean.getReceiver() != null) {
                 CheckoutBean.Receiver receiver = mCurrentBean.getReceiver();
-                String address = receiver.getCityName() + "" + receiver.getDetailAddress();
+                String address = receiver.getCityName() + receiver.getDetailAddress();
                 if (TextUtils.isEmpty(address)) {
                     ToastUtil.alertCenter(getContext(), "请新增收货地址");
                     return false;

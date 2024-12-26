@@ -1,7 +1,6 @@
 package cn.walmart.app.order.o2ohome.adapter;
 
 import android.text.SpannableString;
-import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -9,9 +8,9 @@ import androidx.annotation.NonNull;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
-import com.google.gson.Gson;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 import cn.walmart.app.R;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
@@ -38,7 +37,7 @@ public class ApplySaleListAdapter extends BaseQuickAdapter<MyorderdetailOrderBea
 
 
                   Glide.with(mContext).load(itemsDTO.productPicPath)
-                          .placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder)
+                          .placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder)
                           .apply(GlideUtils.circleCrop(8)).into(iv_food);
                   tv_food_introduce.setText(itemsDTO.productCname);
                   MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO supportedReturnTypesDTO=  itemsDTO.getSupportedReturnTypes().get(0);
@@ -62,12 +61,12 @@ public class ApplySaleListAdapter extends BaseQuickAdapter<MyorderdetailOrderBea
                   }
 
                    if(BigDecimalUtils.compareBig1(supportedReturnTypesDTO.getReturnedReturnProductItemNum(),"0")){
-                       tv_applyreturnamount.setText("已售后"+new BigDecimal(supportedReturnTypesDTO.getReturnedReturnProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString()+"件");
+                       tv_applyreturnamount.setText("已售后"+new BigDecimal(supportedReturnTypesDTO.getReturnedReturnProductItemNum()).setScale( 0, RoundingMode.DOWN).toString()+"件");
                        tv_applyreturnamount.setVisibility(View.VISIBLE);
                    }else {
                        tv_applyreturnamount.setVisibility(View.GONE);
                    }
-                  tv_number.setText("×"+new BigDecimal(supportedReturnTypesDTO.getAvailableReturnProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString());
+                  tv_number.setText("×"+new BigDecimal(supportedReturnTypesDTO.getAvailableReturnProductItemNum()).setScale( 0, RoundingMode.DOWN).toString());
                   tv_apply_num.setText(itemsDTO.getApplynum());
                   if(itemsDTO.checked!=null&&itemsDTO.getChecked().equals("1")){
                       iv_check.setBackgroundResource(R.mipmap.icon_check);

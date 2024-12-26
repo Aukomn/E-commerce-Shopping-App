@@ -58,7 +58,7 @@
                 android:id="@+id/iv_picture"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:src="@drawable/image_product_placeholder" />
+                android:src="@drawable/wem_image_product_placeholder" />
 
             <ImageView
                 android:id="@+id/iv_tag_left"
@@ -177,7 +177,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="@dimen/dp_16"
                         android:layout_gravity="center_vertical"
-                        android:src="@drawable/ic_saving_card" />
+                        android:src="@drawable/wem_ic_saving_card" />
 
                     <TextView
                         android:id="@+id/saving_card_tv"
@@ -254,7 +254,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/dp_2"
-                    android:src="@mipmap/send_fast"
+                    android:src="@mipmap/wem_send_fast"
                     android:visibility="gone"
                     tools:visibility ="visible"/>
                 <LinearLayout
@@ -263,14 +263,14 @@
                     android:layout_height="wrap_content"
                     android:visibility="gone"
                     android:layout_marginEnd="@dimen/dp_2"
-                    android:background="@drawable/bg_goods_coupon_info"
+                    android:background="@drawable/wem_bg_goods_coupon_info"
                     android:orientation="horizontal"
                     tools:visibility ="visible">
                     <TextView
                         android:id="@+id/tvCouponHead1"
                         android:layout_width="wrap_content"
                         android:layout_height="16dp"
-                        android:background="@drawable/ic_saving_card"
+                        android:background="@drawable/wem_ic_saving_card"
                         android:gravity="center"
                         android:paddingHorizontal="@dimen/dp_2"
                         android:textColor="#ffffffff"
@@ -302,7 +302,7 @@
                         android:id="@+id/tvCouponHead2"
                         android:layout_width="wrap_content"
                         android:layout_height="16dp"
-                        android:background="@drawable/ic_saving_card"
+                        android:background="@drawable/wem_ic_saving_card"
                         android:gravity="center"
                         android:paddingHorizontal="@dimen/dp_2"
                         android:textColor="#ffffffff"
@@ -335,7 +335,7 @@
                         android:id="@+id/tvCouponHead3"
                         android:layout_width="wrap_content"
                         android:layout_height="16dp"
-                        android:background="@drawable/bg_coupon_pre_tag"
+                        android:background="@drawable/wem_bg_coupon_pre_tag"
                         android:gravity="center"
                         android:paddingHorizontal="@dimen/dp_2"
                         android:textColor="#ffffffff"

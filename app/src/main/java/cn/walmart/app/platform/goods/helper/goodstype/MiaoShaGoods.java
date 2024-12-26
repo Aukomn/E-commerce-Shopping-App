@@ -22,7 +22,7 @@ import cn.walmart.app.platform.goods.view.GoodsShopView;
 import cn.walmart.app.platform.goods.view.IGoodItemView;
 import cn.walmart.app.platform.goods.view.OnPayViewClickListener;
 import cn.walmart.app.platform.goods.view.TitleMiaoShaView;
-import cn.walmart.app.platform.search.bean.ShopBean;
+import cn.walmart.app.wemother.search.bean.ShopBean;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 

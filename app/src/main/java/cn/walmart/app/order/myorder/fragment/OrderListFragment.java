@@ -2,8 +2,6 @@ package cn.walmart.app.order.myorder.fragment;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
@@ -17,7 +15,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
-import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
@@ -26,13 +23,11 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
@@ -47,11 +42,6 @@ import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
-import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
-import com.tencent.mm.opensdk.modelmsg.WXMediaMessage;
-import com.tencent.mm.opensdk.modelmsg.WXWebpageObject;
-import com.tencent.mm.opensdk.openapi.IWXAPI;
-import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
@@ -62,11 +52,8 @@ import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.group.GroupFragment;
-import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
 import cn.walmart.app.order.aftersales.fragment.AfterSalesDetailFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyAfterSaleFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyRefundFragment;
@@ -86,7 +73,6 @@ import cn.walmart.app.order.platform.bean.CancelOrderReason;
 import cn.walmart.app.order.platform.bean.ReturnAgainCartDataBean;
 import cn.walmart.app.order.platform.dialog.CancelOrderReasonDialog;
 import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
-import cn.walmart.app.pay.model.PayGatewayInfo;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingNewFragment;
@@ -105,11 +91,11 @@ import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
 
 import org.greenrobot.eventbus.EventBus;
@@ -124,7 +110,6 @@ import java.util.List;
 import java.util.Map;
 
 import butterknife.BindView;
-import cn.walmart.app.widget.view.CartEmptyView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -161,9 +146,9 @@ public class OrderListFragment extends BaseFragment {
     TextView retry;
     private String payOrder;
 
-    private OrderAdapter mAdapter = new OrderAdapter();
+    private final OrderAdapter mAdapter = new OrderAdapter();
     private OrderViewModel viewModel;
-    private OrderReq params = new OrderReq();
+    private final OrderReq params = new OrderReq();
 
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -353,11 +338,7 @@ public class OrderListFragment extends BaseFragment {
                     if(itempos==i){
                         OrderListEntity itementiy=mAdapter.getData().get(i);
 
-                        if(itementiy.isSelectMore()){
-                            itementiy.setSelectMore(false);
-                        }else {
-                            itementiy.setSelectMore(true);
-                        }
+                        itementiy.setSelectMore(!itementiy.isSelectMore());
                     }else {
                         mAdapter.getData().get(i).setSelectMore(false);
                     }
@@ -403,7 +384,7 @@ public class OrderListFragment extends BaseFragment {
 
     }
 
-    private List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDts = new ArrayList<>();
+    private final List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDts = new ArrayList<>();
 
     //再次购买
     private void getCartAgainPay(String orderCode) {
@@ -751,7 +732,7 @@ public class OrderListFragment extends BaseFragment {
                             popupWindowCard.dismiss();
                         }
                     } else {
-                        showToast(""+result.getMessage());
+                        showToast(result.getMessage());
                     }
 
                 }, throwable -> {
@@ -793,6 +774,7 @@ public class OrderListFragment extends BaseFragment {
                                                 for (OrderListBean.Items orderListItem : OrderListItems) {
                                                     if (orderListItem.getVerifyNum() > 0) {
                                                         hasVerifyNum = true;
+                                                        break;
                                                     }
                                                 }
                                             }
@@ -953,9 +935,9 @@ public class OrderListFragment extends BaseFragment {
         viewModel.getOrderList(OrderListFragment.this, params, loading);
 
     }
-    private List<OrderListBean.Orders>  orderList1=new ArrayList<>();
-    private List<OrderListBean.Orders>  orderList2=new ArrayList<>();
-    private List<OrderListBean.Orders>  orderList3=new ArrayList<>();
+    private final List<OrderListBean.Orders>  orderList1=new ArrayList<>();
+    private final List<OrderListBean.Orders>  orderList2=new ArrayList<>();
+    private final List<OrderListBean.Orders>  orderList3=new ArrayList<>();
 
     //订单详情
     private void getGoodList(String orderCode2,boolean isPayOrcancle) {
@@ -966,7 +948,7 @@ public class OrderListFragment extends BaseFragment {
         options.put("flag", "fdpimcsro");
         options.put("orderCode", orderCode2);
         options.put("platformId", 3);
-        Log.d("==参数==","=="+options.toString());
+        Log.d("==参数==","=="+ options);
         showLoading();
         RetrofitClient.getInstance().getNewApiService()
                 .getOrderDetails(options)
@@ -1213,7 +1195,7 @@ public class OrderListFragment extends BaseFragment {
 //                    mPaymentPopup.setOrderNoWithPaymentAmount(orderCode, needPaymentAmount);
                     mPaymentPopup.showPopupWindow();
                     if(!result.getCode().equals("0")){
-                        showToast(""+result.getMessage());
+                        showToast(result.getMessage());
                     }
                    hideLoading();
                 }, throwable -> {
@@ -1475,7 +1457,7 @@ public class OrderListFragment extends BaseFragment {
                                     hideLoading();
                                     EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, orderNo));
                                     if(!isCheckedAdd){
-                                        showToast(""+result.getMessage());
+                                        showToast(result.getMessage());
                                     }
 //
                                 }, throwable -> {

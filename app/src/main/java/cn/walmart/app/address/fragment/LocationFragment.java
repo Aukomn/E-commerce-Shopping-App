@@ -47,7 +47,7 @@ import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
 import cn.walmart.app.widget.App;
 import cn.walmart.app.widget.listener.OnSingleClickListener;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import pub.devrel.easypermissions.EasyPermissions;
 
 /**

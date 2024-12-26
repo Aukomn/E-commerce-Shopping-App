@@ -1,7 +1,5 @@
 package cn.walmart.app.order.platform.bean;
 
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
-
 import java.util.List;
 
 public class PickUpTimeBean {

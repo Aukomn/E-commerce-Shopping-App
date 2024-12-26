@@ -36,22 +36,22 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.shopdetails.adapter.HotWorkRecommendAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.ShopDataAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.YunShopSearchClassificationAdapter;
 import cn.walmart.app.o2ohome.shopdetails.bean.ChildCategoryBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
-import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.platform.goods.event.RefreshCartInfo;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.HomeSearchScreenPopup;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -492,7 +492,7 @@ public class YunShopDetailsSearchFragment extends HomeShopBaseFragment {
         }
         map.put("platformId", 3);
         map.put("isAllChannel", 1);
-        map.put("mCategoryIds", sortId + "");//
+        map.put("mCategoryIds", sortId);//
         map.put("pageNo", page);
         map.put("keyword", mKeyword);
 

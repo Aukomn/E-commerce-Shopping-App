@@ -21,7 +21,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.group.bean.GroupBannerBean;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.RatioImageView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import me.yokeyword.fragmentation.SupportFragment;
 
 /**

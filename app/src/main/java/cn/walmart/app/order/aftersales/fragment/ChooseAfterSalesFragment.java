@@ -3,10 +3,7 @@ package cn.walmart.app.order.aftersales.fragment;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.content.BroadcastReceiver;
-import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
@@ -29,7 +26,6 @@ import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.PopupWindow;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -42,23 +38,12 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
-import com.blankj.utilcode.util.GsonUtils;
-import com.blankj.utilcode.util.ObjectUtils;
 import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 
-import com.huawei.hms.framework.common.NetworkUtil;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
-import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
-import com.karumi.dexter.listener.single.BasePermissionListener;
-import com.karumi.dexter.listener.single.CompositePermissionListener;
-import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
-import com.luck.picture.lib.basic.PictureSelector;
-import com.luck.picture.lib.config.PictureConfig;
-import com.luck.picture.lib.config.SelectMimeType;
-import com.luck.picture.lib.entity.LocalMedia;
 import com.shuyu.gsyvideoplayer.utils.NetworkUtils;
 
 import com.trello.rxlifecycle3.android.FragmentEvent;
@@ -68,34 +53,21 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.stream.Collectors;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
-import cn.walmart.app.address.bean.AddressInfo;
-import cn.walmart.app.address.fragment.LocationFragment;
-import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.address.viewmodel.AddressViewModel;
-import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.HttpObserver;
-import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.location.CurrentAddressInfo;
-import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.order.aftersales.bean.MyreverseordercenterBean;
 import cn.walmart.app.order.aftersales.dialog.ApplySaleOrderReasonDialog1;
 import cn.walmart.app.order.aftersales.dialog.StoreaAddressDialog;
@@ -103,28 +75,20 @@ import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.order.myorder.bean.MyreverseordercenterRequest;
 import cn.walmart.app.order.o2ohome.adapter.ChooseAfterSalesAdapter;
 import cn.walmart.app.order.o2ohome.adapter.SelectPicAdapter;
-import cn.walmart.app.order.o2ohome.model.GlideEngine;
 import cn.walmart.app.order.platform.bean.CancelOrderReason;
-import cn.walmart.app.order.platform.bean.ShopMessageDataBean;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
-import cn.walmart.app.order.platform.dialog.ApplySaleOrderReasonDialog;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
-import cn.walmart.app.popup.PromptPopup;
-import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.utils.UrlUtils;
 import io.reactivex.Observable;
 import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.functions.Function;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.ISupportFragment;
 import okhttp3.ResponseBody;
 import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
@@ -362,7 +326,6 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                         et_reason.setText(sss);
                         tv_wordText.setText(Html.fromHtml("<font color='#111314'>" + sss.length() + "</font>"+"/200"));
                         ToastUtil.alert(getActivity(),"评价字数超出范围");
-                        return;
                     }else {
                         tv_wordText.setText(Html.fromHtml("<font color='#111314'>" + content.length() + "</font>"+"/200"));
                     }
@@ -636,7 +599,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getShopMessageData(getArguments().getString(STOREID, "").toString())
+                .getShopMessageData(getArguments().getString(STOREID, ""))
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
@@ -747,7 +710,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                             List<CancelOrderReason> cancelOrderReasonList = new ArrayList<>();
                             ConcurrentHashMap<String, String> proportionMap = JSONObject.parseObject(jsonObject.getJSONObject("data").getJSONObject("RETURN_REASON_NEW").toString(), ConcurrentHashMap.class);
                             for (ConcurrentHashMap.Entry<String, String> entry : proportionMap.entrySet()) {
-                                cancelOrderReasonList.add(new CancelOrderReason(entry.getKey().toString(), entry.getValue().toString()));
+                                cancelOrderReasonList.add(new CancelOrderReason(entry.getKey(), entry.getValue()));
                             }
                             cancelOrderReasonList.add(cancelOrderReasonList.get(0));
                             cancelOrderReasonList.remove(0);
@@ -832,8 +795,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                         final byte[] bytes = FileUtil.bmpToByteArray(bm, urlType);
                         final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
 
-                        StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);
-                        String str = stringBuilder.toString();
+                        String str = "data:image/png;base64," + photoBase64;
                         Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
 
                         HashMap<String, String> map = new HashMap<>();

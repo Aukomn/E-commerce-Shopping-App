@@ -34,14 +34,14 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.search.adapter.GridGoodsAdapter;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.helper.IGoodsCallback;
+import cn.walmart.app.wemother.search.adapter.GridGoodsAdapter;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.helper.IGoodsCallback;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.BadgeValueTextView;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -254,11 +254,7 @@ public class HomeShopProjectActivitiesFragment extends BaseFragment implements O
     private void setData(List<GoodsSearchBean.ProductList> itemList) {
         refreshLayout.finishRefresh();
         refreshLayout.finishLoadMore();
-        if (itemList == null || itemList.isEmpty()) {
-            refreshLayout.setEnableLoadMore(false);
-        } else {
-            refreshLayout.setEnableLoadMore(true);
-        }
+        refreshLayout.setEnableLoadMore(itemList != null && !itemList.isEmpty());
         if (page == 1) {
             gridGoodsAdapter.setNewData(itemList);
         } else {

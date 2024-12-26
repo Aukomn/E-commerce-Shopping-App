@@ -19,7 +19,7 @@
         android:orientation="vertical"
         android:layout_alignParentBottom="true"
         android:clickable="true"
-        android:background="@drawable/bg_ffffff_r12"
+        android:background="@drawable/wem_bg_ffffff_r12"
         android:paddingLeft="@dimen/dp_16"
         android:paddingRight="@dimen/dp_16">
 

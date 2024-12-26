@@ -10,8 +10,8 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * 作者：张海清

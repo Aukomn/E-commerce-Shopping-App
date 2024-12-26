@@ -53,14 +53,10 @@ public class FeeInfo implements Parcelable {
 
         if(hour == beginTimeInfo.hour){
             int minute = calendar.get(Calendar.MINUTE);
-            if(minute < beginTimeInfo.minute){
-                return false;
-            }
+            return minute >= beginTimeInfo.minute;
         }else if (hour == endTimeInfo.hour){
             int minute = calendar.get(Calendar.MINUTE);
-            if(minute > endTimeInfo.minute){
-                return false;
-            }
+            return minute <= endTimeInfo.minute;
         }
 
         return true;

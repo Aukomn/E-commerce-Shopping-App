@@ -1,6 +1,6 @@
 package cn.walmart.app.platform.home.bean;
 
-import java.util.List;
+import cn.walmart.app.wemwidget.LinkBean;
 
 /**
  * 轮播图

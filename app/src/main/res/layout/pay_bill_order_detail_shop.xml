@@ -7,7 +7,7 @@
     android:layout_height="wrap_content"
     android:layout_marginLeft="@dimen/dp_12"
     android:layout_marginRight="@dimen/dp_12"
-    android:background="@drawable/bg_ffffff_r12"
+    android:background="@drawable/wem_bg_ffffff_r12"
     android:divider="@mipmap/order_divider"
     android:orientation="vertical"
     android:showDividers="middle"

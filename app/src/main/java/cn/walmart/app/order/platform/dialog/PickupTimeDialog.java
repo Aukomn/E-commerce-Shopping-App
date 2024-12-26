@@ -1,6 +1,5 @@
 package cn.walmart.app.order.platform.dialog;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Color;
 import android.text.TextUtils;
@@ -9,7 +8,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -19,17 +17,13 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.order.o2ohome.dialog.DeliveryTimeListDialog;
 import cn.walmart.app.order.platform.bean.PickUpTimeBean;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
 import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.AppBaseContainer;
 import cn.walmart.app.widget.dialog.BaseDialog;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -43,9 +37,9 @@ public class PickupTimeDialog extends BaseDialog {
     private RecyclerView rvCatalogue;
     private RecyclerView rvCatalogueContent;
 
-    private List<String> catalogueList = new ArrayList<>();;
+    private final List<String> catalogueList = new ArrayList<>();
 
-    private Map<String, List<String>> hashMap = new HashMap<>();
+    private final Map<String, List<String>> hashMap = new HashMap<>();
 
     private CatalogueAdapter catalogueAdapter;
     private static CatalogueContentAdapter catalogueContentAdapter;
@@ -182,11 +176,7 @@ public class PickupTimeDialog extends BaseDialog {
         @Override
         protected void convert(@NonNull BaseViewHolderExt holder, String item) {
             holder.setText(R.id.tv_time, item);
-            if (holder.getLayoutPosition() == selectTimeItem) {
-                holder.setGone(R.id.iv_desc, true);
-            } else {
-                holder.setGone(R.id.iv_desc, false);
-            }
+            holder.setGone(R.id.iv_desc, holder.getLayoutPosition() == selectTimeItem);
         }
     }
 

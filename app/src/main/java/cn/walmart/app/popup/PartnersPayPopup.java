@@ -38,7 +38,6 @@ import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.event.PayEvent;
-import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.pay.bean.PayFailResult;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
@@ -49,7 +48,7 @@ import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;

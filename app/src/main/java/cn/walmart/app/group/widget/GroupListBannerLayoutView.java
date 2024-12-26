@@ -21,12 +21,12 @@ import com.youth.banner.listener.OnBannerListener;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.fragment.PeriodAllGoodsFragment;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.RatioImageView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * 活动页 --  联盛团banner

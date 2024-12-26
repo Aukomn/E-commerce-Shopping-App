@@ -1,19 +1,16 @@
 package cn.walmart.app.coupon.adapters;
 
-import android.os.SystemClock;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 
 import com.azhon.appupdate.utils.DensityUtil;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;
 

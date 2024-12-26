@@ -9,8 +9,6 @@ import androidx.fragment.app.FragmentTransaction;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.platform.cart.fragment.CartFragment;
-import cn.walmart.app.utils.StringUtil;
 
 /**
  * @author : LuoSheng

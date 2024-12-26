@@ -2,7 +2,7 @@ package cn.walmart.app.platform.goods.bean;
 
 import android.text.TextUtils;
 
-import cn.walmart.app.platform.cart.bean.PromiseVO;
+import cn.walmart.app.wemcart.bean.PromiseVO;
 import cn.walmart.app.platform.home.bean.BatchpriceVO;
 import cn.walmart.app.platform.home.bean.PreSaleVO;
 

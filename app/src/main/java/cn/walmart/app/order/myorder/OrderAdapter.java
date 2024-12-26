@@ -1,9 +1,5 @@
 package cn.walmart.app.order.myorder;
 
-import static com.igexin.base.api.GTBase.context;
-
-import android.content.Context;
-import android.os.Handler;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
@@ -12,14 +8,11 @@ import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.View;
-import android.view.animation.Animation;
-import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -35,7 +28,6 @@ import cn.walmart.app.R;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.order.myorder.bean.OrderListEntity;
-import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingNewFragment;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.StringUtil;
@@ -52,7 +44,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
     protected void convert(@NonNull BaseViewHolder holder, OrderListEntity item) {
         ImageView deliveryLabel = holder.getView(R.id.iv_delivery_type);
         LinearLayout ll_btLayout=holder.getView(R.id.ll_btLayout);
-        setDeliveryLabel(deliveryLabel, item.extField1+"");
+        setDeliveryLabel(deliveryLabel, item.extField1);
         setOrderState(holder.getView(R.id.tv_order_state), item.orderStatus);
         TextView tv_order_state=holder.getView(R.id.tv_order_state);
         tv_order_state.setText(item.orderStatusStr);
@@ -72,7 +64,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             tv_peisongText.setVisibility(View.GONE);
         }
         if(item.orderStatus==1010){
-                String endTime = item.countDownEndTimeStr+"";
+                String endTime = item.countDownEndTimeStr;
             if (!TextUtils.isEmpty(endTime)) {
                 long longEndTime = DateUtil.timestampFromTime(endTime, DateUtil.DateFormatYMdHms);
                 if(longEndTime - System.currentTimeMillis()<=0){
@@ -118,7 +110,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         LinearLayout ll_itemisOneNum=holder.getView(R.id.ll_itemisOneNum);
         ImageView iv_newpeopleicon=holder.getView(R.id.iv_newpeopleicon);
         if(item.allItems.size()==1){
-            tv_ShopNameText.setText(""+item.allItems.get(0).productCname);
+            tv_ShopNameText.setText(item.allItems.get(0).productCname);
             if(item.allItems.get(0).newPriceFlag==1){
                 iv_newpeopleicon.setVisibility(View.VISIBLE);
             }else {
@@ -152,7 +144,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                 }else {
                     Glide.with(mContext)
                             .load(item.allItems.get(position).productPicPath)
-                            .placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder)
+                            .placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder)
                             .apply(GlideUtils.circleCrop(8))
                             .into(imageView);
                 }
@@ -203,12 +195,8 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             @Override
             public void onClick(View view) {
                 if(!item.operations.canRequireInvoice.display){//开发票
-                    if(item.operations.canReorderInvoice.display){//判断是否再次开发票
-                        onActionListener.goMakeInvoice(item,holder.getLayoutPosition(),true);
-
-                    }else {
-                        onActionListener.goMakeInvoice(item,holder.getLayoutPosition(),false);
-                    }
+                    //判断是否再次开发票
+                    onActionListener.goMakeInvoice(item,holder.getLayoutPosition(), item.operations.canReorderInvoice.display);
                 }else {
                     onActionListener.goMakeInvoice(item,holder.getLayoutPosition(),false);
                 }
@@ -327,7 +315,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         }
         //orderStatus: 1010待支付  1050待发货  1060已发货  1070待评价 1999已完成 9000已取消
         if(!TextUtils.isEmpty(item.expectArrivalTimeStr)){
-            tv_yujiTime.setText(item.expectArrivalTimeStr+"");
+            tv_yujiTime.setText(item.expectArrivalTimeStr);
             if(item.orderStatus==1050||item.orderStatus==1060){
                 tv_yujiTime.setVisibility(View.VISIBLE);
             }else {

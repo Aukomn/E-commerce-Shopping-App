@@ -14,20 +14,20 @@ import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.event.OrderCouponSelectEvent;
-import cn.walmart.app.order.fragment.CheckoutBaseFragment;
+import cn.walmart.app.wemother.checkout.fragment.CheckoutBaseFragment;
 import cn.walmart.app.order.layout.BottomSubmitLayout;
-import cn.walmart.app.order.layout.CouponLayout;
-import cn.walmart.app.order.layout.GoodsTotalLayout;
-import cn.walmart.app.order.layout.NewComersLayout;
-import cn.walmart.app.order.layout.PromotionLayout;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
+import cn.walmart.app.wemother.checkout.view.CouponLayout;
+import cn.walmart.app.wemother.checkout.view.GoodsTotalLayout;
+import cn.walmart.app.wemother.checkout.view.NewComersLayout;
+import cn.walmart.app.wemother.checkout.view.PromotionLayout;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 import cn.walmart.app.platform.goods.bean.ServiceBean;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TagHelper;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.business.BuyWidget;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -105,7 +105,7 @@ public class ServiceCheckoutFragment extends CheckoutBaseFragment {
     /**
      * 保存商品规格
      */
-    private Map<Long, List<ServiceBean>> serviceBeanMap = new HashMap<>();
+    private final Map<Long, List<ServiceBean>> serviceBeanMap = new HashMap<>();
 
     public static ServiceCheckoutFragment newInstance(ArrayList<String> cartIds) {
         return newInstance(cartIds, "", 0);
@@ -373,7 +373,7 @@ public class ServiceCheckoutFragment extends CheckoutBaseFragment {
      * 商品列表
      */
     class GoodsListAdapter extends BaseQuickAdapter<CheckoutBean.ProductList, BaseViewHolderExt> {
-        private String mStoreId;
+        private final String mStoreId;
 
         public GoodsListAdapter(@Nullable List<CheckoutBean.ProductList> data, String storeId) {
             super(R.layout.service_checkout_goods_item, data);

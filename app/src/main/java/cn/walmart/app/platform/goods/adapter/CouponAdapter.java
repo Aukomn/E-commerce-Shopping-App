@@ -8,7 +8,6 @@ import android.view.View;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 
 import com.blankj.utilcode.util.SizeUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
@@ -55,11 +54,11 @@ public class CouponAdapter extends BaseQuickAdapter<CouponBean, BaseViewHolder> 
     private void setBtnStyle(TextView textView, int type) {
         switch (type) {
             case 0:
-                textView.setBackgroundResource(R.drawable.shape_border_red_co_34);
+                textView.setBackgroundResource(R.drawable.wem_shape_border_red_co_34);
                 textView.setText("去使用");
                 break;
             case 1:
-                textView.setBackgroundResource(R.drawable.shape_border_red_co_34);
+                textView.setBackgroundResource(R.drawable.wem_shape_border_red_co_34);
                 textView.setText("适用商品");
                 break;
 

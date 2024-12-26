@@ -1,7 +1,5 @@
 package cn.walmart.app.platform.usercenter.bean;
 
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
-
 public class PlatformPageMultiItemAdUser {
 
     //cms页面类型

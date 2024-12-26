@@ -91,10 +91,10 @@ public class IdCardVerifyPopup extends PopupWindow {
     String addressName;//收货地址的姓名
 
     // boolean 表示身份证正反面
-    private Map<Boolean, Uri> photoUriMap = new HashMap();// 本地路径
-    private Map<Boolean, String> photoUrlMap = new HashMap();// 服务端路径
+    private final Map<Boolean, Uri> photoUriMap = new HashMap();// 本地路径
+    private final Map<Boolean, String> photoUrlMap = new HashMap();// 服务端路径
 
-    private Activity mActivity;
+    private final Activity mActivity;
 
     public static final int REQUEST_CODE_TAKE_PHOTO = 1;
     public static final int REQUEST_CODE_CHOICE_PHOTO = 2;
@@ -376,8 +376,7 @@ public class IdCardVerifyPopup extends PopupWindow {
                         final InputStream inputStream = mActivity.getContentResolver().openInputStream(uri);
                         final byte[] bytes = FileUtil.toByteArray(inputStream);
                         final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
-                        StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);
-                        String str = stringBuilder.toString();
+                        String str = "data:image/png;base64," + photoBase64;
                         Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
                         HashMap<String, String> map = new HashMap<>();
                         map.put("file", str);

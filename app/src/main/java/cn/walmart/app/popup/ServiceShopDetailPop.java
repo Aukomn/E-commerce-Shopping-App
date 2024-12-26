@@ -1,16 +1,14 @@
 package cn.walmart.app.popup;
 
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
 import com.willy.ratingbar.ScaleRatingBar;
 import cn.walmart.app.R;
-import cn.walmart.app.platform.search.bean.ShopSearchBean;
+import cn.walmart.app.wemother.search.bean.ShopSearchBean;
 import cn.walmart.app.service.shopdetails.bean.ServiceShopInfoBean;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.service.shopdetails.fragment.ServiceShopQualificationsFragment;

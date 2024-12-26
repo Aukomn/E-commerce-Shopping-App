@@ -1,16 +1,12 @@
 package cn.walmart.app.messagecenter.adapter;
 
-import android.util.Log;
-
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.messagecenter.bean.MessageListBean;
-import cn.walmart.app.messagecenter.bean.ParamsBean;
-import cn.walmart.app.utils.JsonHelper;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 

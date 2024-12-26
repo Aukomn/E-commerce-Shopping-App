@@ -20,16 +20,16 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.platform.goods.event.RefreshCartInfo;
-import cn.walmart.app.platform.search.fragment.classify.PromotionGoodsFragment;
-import cn.walmart.app.platform.search.widget.CouponView;
+import cn.walmart.app.wemother.search.fragment.classify.PromotionGoodsFragment;
+import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.business.BuyWidget;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;
 

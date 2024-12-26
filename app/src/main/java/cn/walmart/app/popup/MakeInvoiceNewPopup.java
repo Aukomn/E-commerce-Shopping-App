@@ -19,7 +19,7 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.event.InvoiceEvent;
 import cn.walmart.app.order.platform.activity.SearchInvoiceActivity;
 import cn.walmart.app.order.platform.bean.InvoiceVO;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 import cn.walmart.app.order.platform.model.InvoiceVat;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.ToastUtil;

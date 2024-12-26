@@ -104,7 +104,7 @@ public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.Sele
         }
     }
     public interface  OnItemClick{
-        public void Click( int position);
-        public void delete(int position);
+        void Click(int position);
+        void delete(int position);
     }
 }

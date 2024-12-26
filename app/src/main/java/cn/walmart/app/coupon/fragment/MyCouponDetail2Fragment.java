@@ -1,11 +1,7 @@
 package cn.walmart.app.coupon.fragment;
 
 import android.os.Bundle;
-import android.text.Spannable;
-import android.text.SpannableString;
 import android.text.TextUtils;
-import android.text.style.DynamicDrawableSpan;
-import android.text.style.ImageSpan;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -28,10 +24,10 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
-import cn.walmart.app.detail.utils.AmountUtil;
+import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.OtfUtil;
+import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.utils.StringUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -363,7 +359,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
             tv_coupons_use.setTextColor(getResources().getColor(R.color.color_5c6163));
             tv_coupons_type.setTextColor(getResources().getColor(R.color.color_111314));
             tv_coupons_type2.setTextColor(getResources().getColor(R.color.color_111314));
-            iv_coupons_over.setImageResource(R.mipmap.bg_coupon_def);
+            iv_coupons_over.setImageResource(R.mipmap.wem_bg_coupon_def);
 
 
             if (DateUtil.isEffective(item.getStartTime())) {
@@ -405,8 +401,8 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
                 tv_coupons_type.setBackgroundResource(R.drawable.bg_coupon_type_two);
                 tv_coupons_type2.setBackgroundResource(R.drawable.bg_coupon_type_two);
             } else if (item.getCouponScope() == 21) {
-                tv_coupons_type.setBackgroundResource(R.drawable.bg_coupon_type_one);
-                tv_coupons_type2.setBackgroundResource(R.drawable.bg_coupon_type_one);
+                tv_coupons_type.setBackgroundResource(R.drawable.wem_bg_coupon_type_one);
+                tv_coupons_type2.setBackgroundResource(R.drawable.wem_bg_coupon_type_one);
             }
             //省钱卡显示
             if (item.getIsInterestCard().equals("1")) {
@@ -428,8 +424,8 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
                 RoundedCorners roundedCorners2 = new RoundedCorners(6);
                 RequestOptions options = RequestOptions.bitmapTransform(roundedCorners);
                 RequestOptions options2 = RequestOptions.bitmapTransform(roundedCorners2);
-                Glide.with(getActivity()).load(R.mipmap.bg_coupon_def).apply(options).into(iv_coupons_over);
-                Glide.with(getActivity()).load(R.mipmap.bg_coupon_def).apply(options2).into(iv_coupons_over2);
+                Glide.with(getActivity()).load(R.mipmap.wem_bg_coupon_def).apply(options).into(iv_coupons_over);
+                Glide.with(getActivity()).load(R.mipmap.wem_bg_coupon_def).apply(options2).into(iv_coupons_over2);
 
                 tv_coupons_face.setTextColor(getResources().getColor(R.color.color_ed220b));
                 tv_coupons_face2.setTextColor(getResources().getColor(R.color.color_ed220b));

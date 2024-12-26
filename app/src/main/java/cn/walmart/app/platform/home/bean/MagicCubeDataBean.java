@@ -1,5 +1,7 @@
 package cn.walmart.app.platform.home.bean;
 
+import cn.walmart.app.wemwidget.LinkBean;
+
 /**
  * 首页橱窗主题样式
  */

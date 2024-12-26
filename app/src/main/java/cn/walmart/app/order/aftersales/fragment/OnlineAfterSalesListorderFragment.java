@@ -1,11 +1,6 @@
 package cn.walmart.app.order.aftersales.fragment;
 
 import android.annotation.SuppressLint;
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -27,33 +22,24 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.gson.Gson;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
-import com.shuyu.gsyvideoplayer.utils.NetworkUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import cn.walmart.app.R;
-import cn.walmart.app.base.Constant;
-import cn.walmart.app.base.FileWriteUtils;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.baseadapter.BaseViewHolder;
-import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.FragmentOnlineAftersaleslistorderBinding;
-import cn.walmart.app.databinding.FragmentStoreAftersaleslistorderBinding;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.order.aftersales.bean.AfterOrderBean;
 import cn.walmart.app.order.aftersales.bean.MyorderdetailreturncancelBean;
@@ -66,10 +52,8 @@ import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.order.o2ohome.adapter.StoreAfterListSonAdapter;
 import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.widget.YJGEmptyView;
 import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -84,7 +68,7 @@ import timber.log.Timber;
 public class OnlineAfterSalesListorderFragment extends BaseFragment {
     String limit = "10";
     int page = 1;
-    private List<AfterOrderBean.DataDTO> dataDTOList=new ArrayList<>();
+    private final List<AfterOrderBean.DataDTO> dataDTOList=new ArrayList<>();
     FragmentOnlineAftersaleslistorderBinding binding;
     SelectTimeResultDialog selectTimeResultDialog;
     SelectTimeDialog   selectTimeDialog;
@@ -128,10 +112,10 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     tv_apply.setVisibility(View.GONE);
                     ctl_apply.setVisibility(View.GONE);
                     tv_hintTime.setVisibility(View.GONE);
-                    tv_hintTime.setText(dataDTO.getReturnStatusNote()+"");
+                    tv_hintTime.setText(dataDTO.getReturnStatusNote());
                     String result = "0";
                     for (int index = 0; index < dataDTO.getReturnProduct().size(); index++) {
-                        result = BigDecimalUtils.add1(result, dataDTO.getReturnProduct().get(index).getReturnProductItemNum() + "").setScale(0, BigDecimal.ROUND_DOWN).toString();
+                        result = BigDecimalUtils.add1(result, dataDTO.getReturnProduct().get(index).getReturnProductItemNum() + "").setScale(0, RoundingMode.DOWN).toString();
                     }
                     tv_number.setText("共" + result + "件");
                     if (dataDTO.getType() == 3 && !TextUtils.isEmpty(dataDTO.getArriveStoreStartTime()) && dataDTO.getGoodsReturnType().equals("1")) {
@@ -294,7 +278,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
 
                         }else if(dataDTO.getType() == 3 && dataDTO.getGoodsReturnType().equals("0")){
 //                    Log.d("===")
-                            tv_pick_time.setText(""+dataDTO.getReturnStatusNote());
+                            tv_pick_time.setText(dataDTO.getReturnStatusNote());
                             tv_store_address.setText(dataDTO.getAddress());
                             tv_pick_time.setVisibility(View.VISIBLE);
                             ctl_address.setVisibility(View.VISIBLE);

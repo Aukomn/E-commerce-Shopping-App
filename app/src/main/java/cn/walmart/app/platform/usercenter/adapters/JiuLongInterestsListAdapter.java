@@ -1,21 +1,16 @@
 package cn.walmart.app.platform.usercenter.adapters;
 
 import android.content.Context;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 
-import com.alibaba.fastjson.JSON;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.platform.usercenter.bean.JiuLongInterestsBean;
-import cn.walmart.app.platform.usercenter.bean.VipInterestsBean;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Description: jiu long预约adapter

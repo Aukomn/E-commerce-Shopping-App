@@ -2,19 +2,16 @@ package cn.walmart.app.o2ohome.shopdetails.adapter;
 
 import android.graphics.Color;
 import android.text.Editable;
-import android.text.TextUtils;
 import android.text.TextWatcher;
-import android.util.Log;
-import android.view.View;
 import android.widget.EditText;
 
 import androidx.annotation.NonNull;
 
 import com.chad.library.adapter.base.BaseSectionQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.platform.search.bean.FilterBean;
+import cn.walmart.app.wemother.search.bean.FilterBean;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.jetbrains.annotations.NotNull;
 

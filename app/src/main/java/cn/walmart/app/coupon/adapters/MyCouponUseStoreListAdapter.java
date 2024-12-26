@@ -9,8 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import cn.walmart.app.R;
 import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
-import cn.walmart.app.coupon.bean.MyCouponItemBean;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 
 public class MyCouponUseStoreListAdapter extends BaseQuickAdapter<MyCouponDetail2Bean.DataDTO.StoreListDTO, BaseViewHolderExt> {

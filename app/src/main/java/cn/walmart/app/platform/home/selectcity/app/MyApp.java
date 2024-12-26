@@ -2,7 +2,7 @@ package cn.walmart.app.platform.home.selectcity.app;
 
 import android.app.Application;
 
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 
 

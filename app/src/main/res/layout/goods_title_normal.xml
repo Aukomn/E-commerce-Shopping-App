@@ -97,7 +97,7 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:paddingBottom="12.5dp"
-        android:background="@drawable/bg_ffffff_r12"
+        android:background="@drawable/wem_bg_ffffff_r12"
         android:layout_marginTop="12dp"
         android:paddingRight="12dp"
         android:paddingLeft="11.5dp"

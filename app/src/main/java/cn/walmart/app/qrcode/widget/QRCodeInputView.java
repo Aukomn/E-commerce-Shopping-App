@@ -14,7 +14,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
 import cn.walmart.app.R;
-import cn.walmart.app.utils.ColorUtil;
+import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.utils.SizeUtil;
 import cn.walmart.app.widget.drawable.CornerBorderDrawable;
 

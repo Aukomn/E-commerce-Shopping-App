@@ -13,10 +13,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.search.widget.CouponView;
-import cn.walmart.app.utils.ImageLoaderUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -68,7 +65,6 @@ public class ServiceShopQualificationsFragment extends BaseFragment implements V
         ivBig = findViewById(R.id.iv_big);
         ivBig.setOnClickListener(this);
         if (null == pics || pics.size() == 0) {
-            return;
         }
     }
 

@@ -6,6 +6,8 @@ package cn.walmart.app.platform.home.bean;
 
 import java.util.List;
 
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
+
 /**
  * Copyright 2021 bejson.com
  */

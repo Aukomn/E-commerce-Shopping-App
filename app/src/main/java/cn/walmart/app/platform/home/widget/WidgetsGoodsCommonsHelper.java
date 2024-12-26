@@ -20,21 +20,22 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.category.CategoryProductsPriceEntity;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
+
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.NewHomeShopAllCateFragment;
 import cn.walmart.app.order.service.fragment.ServiceCheckoutFragment;
-import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.goods.event.RefreshCartInfo;
 import cn.walmart.app.platform.home.bean.MinPurchaseQtyBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.usercenter.UserCenterFragment;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemusercenter.UserCenterFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
@@ -47,7 +48,7 @@ import timber.log.Timber;
 //商品挂件公共方法
 public class WidgetsGoodsCommonsHelper {
 
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public WidgetsGoodsCommonsHelper(BaseFragment fragment) {
         mFragment = fragment;
@@ -463,7 +464,7 @@ public class WidgetsGoodsCommonsHelper {
                 });
     }
 
-    private List<CartListBean.ProductList> cartList = new ArrayList<>();
+    private final List<CartListBean.ProductList> cartList = new ArrayList<>();
 
     protected void getShopcarInfo(String mpId, MinPurchaseQtyBean minPurchaseQtyBean) {
         Map<String, Object> options = new HashMap<>();
@@ -600,7 +601,6 @@ public class WidgetsGoodsCommonsHelper {
                         EventBus.getDefault().post(event);
                         if (mFragment instanceof UserCenterFragment) {
                             ((UserCenterFragment) mFragment).refreshCarInfo();
-                            return;
                         }
                     } else {
                         mFragment.showToast(result.getMessage());

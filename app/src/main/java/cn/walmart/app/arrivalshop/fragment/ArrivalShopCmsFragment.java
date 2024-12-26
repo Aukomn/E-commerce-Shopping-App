@@ -10,8 +10,6 @@ import android.text.style.ForegroundColorSpan;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
@@ -31,9 +29,8 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
 import cn.walmart.app.address.bean.AddressListItem;
-import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
+import cn.walmart.app.wemother.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
-import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
@@ -43,15 +40,14 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.onekey.utils.DensityUtils;
 import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopBaseFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.platform.cart.fragment.CartFragment;
+
 import cn.walmart.app.platform.goods.event.RefreshCartInfo;
-import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
-import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.bean.ShopBean;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
+import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.bean.ShopBean;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.ArrivalShopNavPopup;
 import cn.walmart.app.popup.ShopListPopup;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
@@ -61,8 +57,7 @@ import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SizeUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimerHelper;
-import cn.walmart.app.widget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
+
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -74,16 +69,17 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.wemcart.fragment.CartFragment;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
 import razerdp.util.SimpleAnimationUtils;
 import razerdp.widget.QuickPopup;
 import timber.log.Timber;
 
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_CHOICE;
+import static cn.walmart.app.wemhome.bean.ReleasePageBean.TYPE_CHOICE;
 
 /**
  * 进店模式cms首页
@@ -846,156 +842,6 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
         String bgColor = releasePageBean.getBgColor();
         final List<PlatformPageMultiItem> multiItems = new ArrayList<>();
 
-        if (releasePageBean != null && releasePageBean.getModuleList().size() != 0) {
-            lastCmsType = releasePageBean.getModuleList().get(releasePageBean.getModuleList().size() - 1).getTemplateCode();
-            long id = releasePageBean.getModuleList().get(releasePageBean.getModuleList().size() - 1).getId();
-            for (ReleasePageBean.ModuleListBean module : releasePageBean.getModuleList()) {
-                if (!StringUtil.isEmpty(bgColor)) {
-                    module.setPageBgColor(bgColor);
-                }
-                module.setShowChoice(showChoice);
-                module.setShowYun(showYun);
-                final String widgets_type = module.getTemplateCode();
-                Log.v("accv2", "widgets_type==2" + widgets_type);
-                if ("slider".equals(widgets_type)) { // banner
-                    if (module.getTemplateVariable().getPictureList() != null
-                            && module.getTemplateVariable().getPictureList().size() != 0
-                            && !"".equals(module.getTemplateVariable().getPictureList().get(0).getSrc())) {
-                        multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_BANNER, module));
-                    }
-                } else if ("channel".equals(widgets_type)) {// 功能导航
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_FUNC_BANNER, module));
-                } else if ("bulletin".equals(widgets_type)) {// 跑马灯消息
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_BULLETIN, module));
-                } else if ("title".equals(widgets_type)) {// 标题挂件
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_TITLE, module));
-                } else if ("video".equals(widgets_type)) {// 视频挂件
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_VIDEO, module));
-                } else if ("h5-multipic".equals(widgets_type)) {// 单列多图
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_MULTI_PIC, module));
-                } else if ("cube".equals(widgets_type)) {// 魔方
-                    final int type = module.getTemplateVariable().getLayout();
-                    Log.v("acc22", "type==" + type);
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_CDATA_0 + type, module));
-                } else if ("slide-show".equals(widgets_type)) {//单行多图
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_SLIDE_SHOW, module));
-                } else if ("img-map".equals(widgets_type)) {//热图
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_HEAT_MAP, module));
-                } else if ("goods-r1c3".equals(widgets_type)) {//一行三列商品
-                    PlatformPageMultiItem platformPageMultiItem;
-                    if (/*"goods-r1c3".equals(lastCmsType)*/id == module.getId()) {
-                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C3, module);
-                        platformPageMultiItem.setIsLastWidgets(true);
-                        lastCmsTypeNum = CmsHomeAdapter.ITEM_GOODS_R1C3;
-                    } else {
-                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C3_FIX_NUM, module);
-                        platformPageMultiItem.setIsLastWidgets(false);
-                    }
-                    multiItems.add(platformPageMultiItem);
-                } else if ("tabs".equals(widgets_type)) {//页签
-                    PlatformPageMultiItem platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_TABS, module);
-                    if (/*"tabs".equals(lastCmsType)*/id == module.getId()) {
-                        platformPageMultiItem.setIsLastWidgets(true);
-                        lastCmsTypeNum = CmsHomeAdapter.ITEM_TABS;
-                    }
-                    multiItems.add(platformPageMultiItem);
-                } else if ("shop-r1cn".equals(widgets_type)) {//单行滚动店铺
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.SINGLE_ROLLING_SHOP, module));
-                } else if ("shop-r1c2".equals(widgets_type)) {//矩形店铺
-                    PlatformPageMultiItem platformPageMultiItem;
-                    if (/*"shop-r1c2".equals(lastCmsType)*/id == module.getId()) {
-                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.RECTANGLE_SHOP, module);
-                        platformPageMultiItem.setIsLastWidgets(true);
-                        lastCmsTypeNum = CmsHomeAdapter.RECTANGLE_SHOP;
-                    } else {
-                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.RECTANGLE_SHOP_FIX_NUM, module);
-                        platformPageMultiItem.setIsLastWidgets(false);
-                    }
-                    multiItems.add(platformPageMultiItem);
-                } else if ("shop-r1c1s".equals(widgets_type)) {//店铺列表
-                    PlatformPageMultiItem platformPageMultiItem;
-                    if (/*"shop-r1c1s".equals(lastCmsType)*/id == module.getId()) {
-                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.SHOP_LIST, module);
-                        platformPageMultiItem.setIsLastWidgets(true);
-                        lastCmsTypeNum = CmsHomeAdapter.SHOP_LIST;
-                    } else {
-                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.SHOP_LIST_FIX_NUM, module);
-                        platformPageMultiItem.setIsLastWidgets(false);
-                    }
-                    multiItems.add(platformPageMultiItem);
-                } else if ("count-down".equals(widgets_type)) {//倒计时
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.COUNT_DOWN, module));
-                } else if ("goods-r1cn".equals(widgets_type)) {//单行滚动商品
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.SINGLE_ROLLING_GOODS, module));
-                } else if ("goods-r1c1b".equals(widgets_type)) {//单行大图
-                    PlatformPageMultiItem platformPageMultiItem;
-                    if (/*"goods-r1c1b".equals(lastCmsType)*/id == module.getId()) {
-                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.SINGLE_LARGE, module);
-                        platformPageMultiItem.setIsLastWidgets(true);
-                        lastCmsTypeNum = CmsHomeAdapter.SINGLE_LARGE;
-                    } else {
-                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.SINGLE_LARGE_FIX_NUM, module);
-                        platformPageMultiItem.setIsLastWidgets(false);
-                    }
-                    multiItems.add(platformPageMultiItem);
-                } else if ("goods-r1c1s".equals(widgets_type)) {//单行小图
-                    PlatformPageMultiItem platformPageMultiItem;
-                    if (/*"goods-r1c1s".equals(lastCmsType)*/id == module.getId()) {
-                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.SINGLE_SMALL, module);
-                        platformPageMultiItem.setIsLastWidgets(true);
-                        lastCmsTypeNum = CmsHomeAdapter.SINGLE_SMALL;
-                    } else {
-                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.SINGLE_SMALL_FIX_NUM, module);
-                        platformPageMultiItem.setIsLastWidgets(false);
-                    }
-                    multiItems.add(platformPageMultiItem);
-                } else if ("multi-coupons".equals(widgets_type)) {//优惠劵
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_COUPON, module));
-                } else if ("groupon".equals(widgets_type)) {//联盛团
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.LIAN_SHENG_GROUP, module));
-                } else if ("goods".equals(widgets_type)) {//一行两列商品
-                    PlatformPageMultiItem platformPageMultiItem;
-                    if (/*"goods".equals(lastCmsType)*/id == module.getId()) {
-                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2, module);
-                        platformPageMultiItem.setIsLastWidgets(true);
-                        lastCmsTypeNum = CmsHomeAdapter.ITEM_GOODS_R1C2;
-                    } else {
-                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2_FIX_NUM, module);
-                        platformPageMultiItem.setIsLastWidgets(false);
-                    }
-                    multiItems.add(platformPageMultiItem);
-                } else if ("seckill".equals(widgets_type)) {//秒杀
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.SEC_KILL, module));
-                } else if ("header".equals(widgets_type)) {//导航搜索
-                    if (showChoice) {
-                        tv_choice_title.setText(releasePageBean.getDisplayTitle());
-                        searchTxt = module.getTemplateVariable().getSearchTxt();
-                        tv_choice_search_hint.setText(searchTxt);
-                    }
-                } else if ("shop-single-carousel".equals(widgets_type)) {//店铺轮播
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.SHOP_BANNER, module));
-                } else if ("spacing".equals(widgets_type)) {//辅助空白
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.BLANK_SPACE, module));
-                } else if ("rich-text".equals(widgets_type)) {//富文本
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.RICH_TEXT, module));
-                } /*else {
-                    //默认
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DEFAULT_TYPE, module));
-                }*/
-            }
-            if (lastCmsTypeNum == CmsHomeAdapter.ITEM_GOODS_R1C3 || lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS
-                    || lastCmsTypeNum == CmsHomeAdapter.RECTANGLE_SHOP || lastCmsTypeNum == CmsHomeAdapter.SHOP_LIST
-                    || lastCmsTypeNum == CmsHomeAdapter.SINGLE_LARGE || lastCmsTypeNum == CmsHomeAdapter.SINGLE_SMALL
-                    || lastCmsTypeNum == CmsHomeAdapter.ITEM_GOODS_R1C2) {
-
-            } else {
-                //当不是这些分页在最后一页，显示没有更多了。。
-                /*mCmsHomeAdapter.setLoadMoreView(new YJGLoadMoreView());
-                mCmsHomeAdapter.setOnLoadMoreListener(() -> {
-                });*/
-            }
-        }
-
         return multiItems;
     }
 
@@ -1091,9 +937,7 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
     @Override
     public void onDestroy() {
         super.onDestroy();
-        if (mCmsHomeAdapter != null) {
-            mCmsHomeAdapter.stopVideo();
-        }
+
         if (EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().unregister(this);
         }
@@ -1102,15 +946,6 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
     @Override
     public void onPause() {
         super.onPause();
-        if (mCmsHomeAdapter != null) {
-            mCmsHomeAdapter.stopVideo();
-        }
-    }
-
-    public void stopVideo() {
-        if (mCmsHomeAdapter != null) {
-            mCmsHomeAdapter.stopVideo();
-        }
     }
 
     //显示切换商圈气泡

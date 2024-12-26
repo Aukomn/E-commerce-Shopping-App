@@ -4,14 +4,11 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
-import android.util.Log;
-import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
@@ -32,17 +29,14 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.depositcard.fragment.DepositCardPageFragment;
-import cn.walmart.app.globalshop.fragment.GlobalShopHomeSubGoodsFragment;
-import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
-import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
+import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
 import cn.walmart.app.order.platform.fragment.PlatformCheckoutFragment;
 import cn.walmart.app.order.platform.model.CartMode;
 import cn.walmart.app.order.platform.model.Trade;
-import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.platform.goods.adapter.GoodsItemAdapter;
 import cn.walmart.app.platform.goods.bean.AttrBean;
 import cn.walmart.app.platform.goods.bean.AttrData;
@@ -50,14 +44,9 @@ import cn.walmart.app.platform.goods.bean.AttributeProductListAttrData;
 import cn.walmart.app.platform.goods.bean.GuiGeBean;
 import cn.walmart.app.platform.goods.bean.GuiGePriceBean;
 import cn.walmart.app.platform.goods.event.RefreshCartInfo;
-import cn.walmart.app.platform.goods.event.RemoveCartEvent;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.goods.view.CartListPop;
 import cn.walmart.app.platform.goods.view.CenterGuiGePop;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.bean.ShopBean;
-import cn.walmart.app.platform.search.helper.IGoodsCallback;
-import cn.walmart.app.platform.usercenter.UserCenterFragment;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.bean.ShopBean;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.popup.QuickNavPopup;
 import cn.walmart.app.popup.ShareNavPopup;
@@ -91,8 +80,6 @@ import org.greenrobot.eventbus.Subscribe;
 import org.jetbrains.annotations.NotNull;
 
 import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.internal.functions.Functions;
-import io.reactivex.plugins.RxJavaPlugins;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
 import razerdp.basepopup.BasePopupWindow;
@@ -121,7 +108,7 @@ public abstract class HomeShopBaseFragment extends BaseFragment {
     //0停用，1营业中，2休息  3超出配送范围
     private static int shopState = 1;
     //购物车列表：当前商品所在店铺的购物车列表
-    private List<CartListBean.ProductList> cartList = new ArrayList<>();
+    private final List<CartListBean.ProductList> cartList = new ArrayList<>();
     private double distributionPrice;
 
     public GoodsSearchBean.ProductList productList;
@@ -738,7 +725,7 @@ public abstract class HomeShopBaseFragment extends BaseFragment {
             storeId = result.getMerchantList().get(0).getStoreId();
             List<CartListBean.ProductList> productList = result.getMerchantList().get(0).getProductGroups().get(i).getProductList();
             for (CartListBean.ProductList item : productList) {
-                itemIds.add(item.getItemId() + "");
+                itemIds.add(item.getItemId());
             }
         }
         start(HomeCheckoutFragment.newInstance(itemIds, storeId));
@@ -749,7 +736,7 @@ public abstract class HomeShopBaseFragment extends BaseFragment {
         ArrayList<String> itemIds = new ArrayList<>();
         List<CartListBean.ProductList> productList = currProductGroups.getProductList();
         for (CartListBean.ProductList item : productList) {
-            itemIds.add(item.getItemId() + "");
+            itemIds.add(item.getItemId());
         }
         if(getParentFragment() != null){
             ((SupportFragment) getParentFragment()).start(PlatformCheckoutFragment.newInstance(CartMode.MODE_CART, Trade.TYPE_NORMAL, itemIds, false));
@@ -1025,8 +1012,6 @@ public abstract class HomeShopBaseFragment extends BaseFragment {
     protected void getShopPriceFail() {
     }
 
-    ;
-
     /**
      * 显示更多信息
      */
@@ -1055,10 +1040,10 @@ public abstract class HomeShopBaseFragment extends BaseFragment {
 
     private CenterGuiGePop centerGuiGePop;
 
-    private List<GuiGeBean> guiGeBeans = new ArrayList<>();
-    private Map<String, String> guiGeMap = new HashMap<>();//各个规格对应的mapid
-    private List<String> mpIdList = new ArrayList<>();//多规格时 所有mpId
-    private Map<String, GuiGePriceBean> mpIdMap = new HashMap<>();//多规格时 所有mpId对应的价格和库存
+    private final List<GuiGeBean> guiGeBeans = new ArrayList<>();
+    private final Map<String, String> guiGeMap = new HashMap<>();//各个规格对应的mapid
+    private final List<String> mpIdList = new ArrayList<>();//多规格时 所有mpId
+    private final Map<String, GuiGePriceBean> mpIdMap = new HashMap<>();//多规格时 所有mpId对应的价格和库存
 
     /**
      * 获取对应规格的id
@@ -1323,7 +1308,7 @@ public abstract class HomeShopBaseFragment extends BaseFragment {
     }
 
 
-    private Map<String, Double> priceForMpId = new HashMap<>();
+    private final Map<String, Double> priceForMpId = new HashMap<>();
 
     String productAttrString;
     /**

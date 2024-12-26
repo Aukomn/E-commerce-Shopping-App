@@ -2,14 +2,12 @@ package cn.walmart.app.popup;
 
 import android.graphics.Color;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -17,25 +15,18 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.coupon.adapters.CouponChildAdapter;
-import cn.walmart.app.coupon.adapters.MyCouponAdapter;
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.coupon.bean.GetCouponListBean;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopBaseFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailCouponsFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.order.comment.fragment.AddToCommentFragment;
-import cn.walmart.app.platform.search.widget.CouponView;
-import cn.walmart.app.platform.usercenter.UserCenterFragment;
+import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.service.shopdetails.bean.StorePayCouponBean;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -44,8 +35,6 @@ import java.util.Map;
 
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import io.reactivex.schedulers.TestScheduler;
-import me.yokeyword.fragmentation.SupportFragment;
 import razerdp.basepopup.BasePopupWindow;
 
 /**

@@ -26,7 +26,7 @@ import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 

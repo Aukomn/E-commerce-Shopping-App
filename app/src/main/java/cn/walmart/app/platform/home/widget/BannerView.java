@@ -1,13 +1,11 @@
 package cn.walmart.app.platform.home.widget;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -15,10 +13,9 @@ import androidx.annotation.Nullable;
 import cn.walmart.app.R;
 import cn.walmart.app.platform.home.bean.PictureListBean;
 import cn.walmart.app.platform.home.bean.PlatformPageSectionMultiItem;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
-import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.widget.RatioImageView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import com.youth.banner.Banner;
 import com.youth.banner.adapter.BannerAdapter;
 import com.youth.banner.indicator.CircleIndicator;

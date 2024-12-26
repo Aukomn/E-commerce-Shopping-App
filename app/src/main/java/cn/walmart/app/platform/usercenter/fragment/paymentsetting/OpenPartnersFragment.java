@@ -1,6 +1,5 @@
 package cn.walmart.app.platform.usercenter.fragment.paymentsetting;
 
-import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Gravity;
@@ -29,18 +28,15 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
-import cn.walmart.app.pay.bean.PromotionMsgBean;
 import cn.walmart.app.pay.model.PayGatewayInfo;
 import cn.walmart.app.popup.PartnersPayPopup;
-import cn.walmart.app.popup.RechargePopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.JsonFileReader;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.json.JSONArray;
 import org.json.JSONException;

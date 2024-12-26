@@ -4,13 +4,12 @@ import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
-import android.widget.TextView;
 
 import androidx.core.content.res.ResourcesCompat;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.platform.search.helper.LabelHelper;
+import cn.walmart.app.wemother.search.helper.LabelHelper;
 
 /**
  * ClassName: TagResourceUtils

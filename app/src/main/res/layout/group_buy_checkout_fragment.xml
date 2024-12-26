@@ -179,7 +179,7 @@
                 android:paddingRight="7dp"
                 android:showDividers="middle">
 
-                <cn.walmart.app.order.layout.GoodsTotalLayout
+                <cn.walmart.app.wemother.checkout.view.GoodsTotalLayout
                     android:id="@+id/gtl_goods_total"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
@@ -189,17 +189,17 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
 
-                <cn.walmart.app.order.layout.CouponLayout
+                <cn.walmart.app.wemother.checkout.view.CouponLayout
                     android:id="@+id/cl_coupon"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
 
-                <cn.walmart.app.order.layout.PromotionLayout
+                <cn.walmart.app.wemother.checkout.view.PromotionLayout
                     android:id="@+id/pl_promotion"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
 
-                <cn.walmart.app.order.layout.NewComersLayout
+                <cn.walmart.app.wemother.checkout.view.NewComersLayout
                     android:id="@+id/ncl_new_comers"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
@@ -213,7 +213,7 @@
                 android:paddingLeft="7dp"
                 android:paddingRight="7dp">
 
-                <cn.walmart.app.order.layout.InvoiceLayout
+                <cn.walmart.app.wemother.checkout.view.InvoiceLayout
                     android:id="@+id/il_invoice"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />

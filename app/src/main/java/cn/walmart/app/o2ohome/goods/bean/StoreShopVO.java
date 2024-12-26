@@ -1018,10 +1018,7 @@ public class StoreShopVO implements MultiItemEntity {
          * @return 首页活动商品才显示原价
          */
         public boolean isActiveGoods() {
-            if (!TextUtils.isEmpty(basePrice)) {
-                return true;
-            }
-            return false;
+            return !TextUtils.isEmpty(basePrice);
         }
 
         private ActivityVO activityDetail;

@@ -2,6 +2,8 @@ package cn.walmart.app.platform.home.bean;
 
 import com.chad.library.adapter.base.entity.MultiItemEntity;
 
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
+
 /**
  * 平台首页与购物中心商品分类
  */

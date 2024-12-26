@@ -20,7 +20,7 @@ import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.myorder.fragment.OrderFragment;
-import cn.walmart.app.platform.cart.fragment.CartFragment;
+import cn.walmart.app.wemcart.fragment.CartFragment;
 import cn.walmart.app.platform.cate.bena.CategoryIdBean;
 import cn.walmart.app.platform.home.fragment.NewHomeFragment3;
 import cn.walmart.app.utils.CacheUtil;
@@ -42,12 +42,12 @@ import me.yokeyword.fragmentation.ISupportFragment;
 import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_CHOICE;
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_DRUG;
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_FOOD;
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_GLOBAL;
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_MALL;
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_SUPERMARKETS;
+import static cn.walmart.app.wemhome.bean.ReleasePageBean.TYPE_CHOICE;
+import static cn.walmart.app.wemhome.bean.ReleasePageBean.TYPE_DRUG;
+import static cn.walmart.app.wemhome.bean.ReleasePageBean.TYPE_FOOD;
+import static cn.walmart.app.wemhome.bean.ReleasePageBean.TYPE_GLOBAL;
+import static cn.walmart.app.wemhome.bean.ReleasePageBean.TYPE_MALL;
+import static cn.walmart.app.wemhome.bean.ReleasePageBean.TYPE_SUPERMARKETS;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;

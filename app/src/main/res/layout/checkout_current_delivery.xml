@@ -13,7 +13,7 @@
     android:paddingBottom="@dimen/dp_12"
     android:layout_marginTop="8dp"
     android:paddingLeft="12dp"
-    android:background="@drawable/bg_ffffff_r12"
+    android:background="@drawable/wem_bg_ffffff_r12"
     tools:visibility="visible">
 
     <!-- 第一个水平LinearLayout -->

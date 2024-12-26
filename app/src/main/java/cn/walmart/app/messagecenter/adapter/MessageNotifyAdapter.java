@@ -1,16 +1,14 @@
 package cn.walmart.app.messagecenter.adapter;
 
 import android.content.Context;
-import android.text.Html;
 import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 
-import com.azhon.appupdate.utils.LogUtil;
 import com.chad.library.adapter.base.BaseMultiItemQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.messagecenter.bean.MessageNotifyBean;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * ClassName: MessageItemAdapter

@@ -1,12 +1,7 @@
 package cn.walmart.app.coupon.adapters;
 
 
-import android.text.Spannable;
-import android.text.SpannableString;
 import android.text.TextUtils;
-import android.text.style.DynamicDrawableSpan;
-import android.text.style.ImageSpan;
-import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -18,24 +13,14 @@ import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.request.RequestOptions;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 
-import java.text.DateFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
-import java.util.TimeZone;
 
 import cn.walmart.app.R;
-import cn.walmart.app.coupon.bean.MyCouponItemBean;
-import cn.walmart.app.detail.utils.AmountUtil;
-import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemhome.bean.MyCouponItemBean;
+import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.OtfUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemutil.OtfUtil;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 
 public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO, BaseViewHolderExt> {
@@ -43,7 +28,7 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
     private String couponType = "";
 
     public CouponListAdapter(@Nullable List<MyCouponItemBean.DataDTO> data, String couponType) {
-        super(R.layout.coupons_list_item, data);
+        super(R.layout.wem_coupons_list_item, data);
         this.couponType = couponType;
     }
 
@@ -110,7 +95,7 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
         tv_coupons_face2.setTypeface(OtfUtil.getBogleBold());
         AmountUtil.formatCouponAmount(tv_coupons_face, Double.valueOf(item.getFaceValue()));
         AmountUtil.formatCouponAmount(tv_coupons_face2, Double.valueOf(item.getFaceValue()));
-        if (!StringUtil.isEmpty(item.getUseLimit()) && !item.getUseLimit().equals("0")) {
+        if (!TextUtils.isEmpty(item.getUseLimit()) && !item.getUseLimit().equals("0")) {
             helper.setText(R.id.tv_coupons_rule, String.format("满%s可用", item.getUseLimit()));
             helper.setText(R.id.tv_coupons_rule2, String.format("满%s可用", item.getUseLimit()));
             helper.setVisible(R.id.tv_coupons_rule, true);
@@ -170,7 +155,7 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
                 helper.setGone(R.id.iv_stat, false);
             }
         } else {
-            helper.setBackgroundRes(R.id.llCoupon1, R.drawable.bg_goods_coupon_info);
+            helper.setBackgroundRes(R.id.llCoupon1, R.drawable.wem_bg_goods_coupon_info);
             helper.setText(R.id.tv_coupons_time, DateUtil.formatData(item.getStartTime(), item.getEndTime()));
             helper.setText(R.id.tv_coupons_time2, DateUtil.formatData(item.getStartTime(), item.getEndTime()));
             helper.setGone(R.id.lila_guize, true);
@@ -183,12 +168,12 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
             helper.setTextColorRes(R.id.tv_coupons_use, R.color.color_5c6163);
             helper.setTextColorRes(R.id.tv_coupons_type, R.color.color_111314);
 
-            helper.setImageResource(R.id.iv_coupons_over, R.mipmap.bg_coupon_def);
+            helper.setImageResource(R.id.iv_coupons_over, R.mipmap.wem_bg_coupon_def);
 
-            helper.setBackgroundRes(R.id.tv_shiyong, R.drawable.shape_border_red_co_34);
+            helper.setBackgroundRes(R.id.tv_shiyong, R.drawable.wem_shape_border_red_co_34);
             helper.setTextColorRes(R.id.tv_shiyong, R.color.color_ed220b);
             helper.setTextColorRes(R.id.tv_shiyong2, R.color.color_ed220b);
-            helper.setBackgroundRes(R.id.tv_shiyong2, R.drawable.shape_border_red_co_34);
+            helper.setBackgroundRes(R.id.tv_shiyong2, R.drawable.wem_shape_border_red_co_34);
             if (DateUtil.isEffective(item.getStartTime())) {
                 helper.setGone(R.id.lila1, false);
                 helper.setGone(R.id.lila2, true);
@@ -227,8 +212,8 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
                 helper.setBackgroundRes(R.id.tv_coupons_type, R.drawable.bg_coupon_type_two);
                 helper.setBackgroundRes(R.id.tv_coupons_type2, R.drawable.bg_coupon_type_two);
             } else if (item.getCouponScope() == 21) {
-                helper.setBackgroundRes(R.id.tv_coupons_type, R.drawable.bg_coupon_type_one);
-                helper.setBackgroundRes(R.id.tv_coupons_type2, R.drawable.bg_coupon_type_one);
+                helper.setBackgroundRes(R.id.tv_coupons_type, R.drawable.wem_bg_coupon_type_one);
+                helper.setBackgroundRes(R.id.tv_coupons_type2, R.drawable.wem_bg_coupon_type_one);
             }
             //省钱卡显示
             ImageView iv = helper.getView(R.id.iv_coupons_over);
@@ -251,8 +236,8 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
                 RoundedCorners roundedCorners2 = new RoundedCorners(6);
                 RequestOptions options = RequestOptions.bitmapTransform(roundedCorners);
                 RequestOptions options2 = RequestOptions.bitmapTransform(roundedCorners2);
-                Glide.with(mContext).load(R.mipmap.bg_coupon_def).apply(options).into(iv);
-                Glide.with(mContext).load(R.mipmap.bg_coupon_def).apply(options2).into(iv2);
+                Glide.with(mContext).load(R.mipmap.wem_bg_coupon_def).apply(options).into(iv);
+                Glide.with(mContext).load(R.mipmap.wem_bg_coupon_def).apply(options2).into(iv2);
                 helper.setTextColorRes(R.id.tv_coupons_face, R.color.color_ed220b);
                 helper.setTextColorRes(R.id.tv_coupons_face2, R.color.color_ed220b);
                 helper.setTextColorRes(R.id.tv_coupons_rule, R.color.color_ed220b);

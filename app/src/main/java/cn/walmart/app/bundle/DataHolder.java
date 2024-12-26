@@ -1,8 +1,6 @@
 package cn.walmart.app.bundle;
 
-import cn.walmart.app.group.bean.GroupGoodsListBean;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 
 import java.util.List;
 

@@ -3,7 +3,6 @@ package cn.walmart.app.depositcard.dialog;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Color;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,15 +14,12 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 
 import cn.walmart.app.R;
-import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.depositcard.bean.DepositCardItemBean;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.MemberInfoBean;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.ColorUtil;
 import cn.walmart.app.utils.GetBitmapUtil;
 import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.utils.SizeUtil;
@@ -31,8 +27,6 @@ import cn.walmart.app.widget.AppBaseContainer;
 import cn.walmart.app.widget.CountDownTimer;
 import cn.walmart.app.widget.dialog.BaseDialog;
 import cn.walmart.app.widget.drawable.CornerBorderDrawable;
-
-import java.util.List;
 
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;

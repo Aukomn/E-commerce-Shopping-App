@@ -2,9 +2,6 @@ package cn.walmart.app.platform.usercenter.bean;
 
 import java.util.List;
 
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
-import cn.walmart.app.platform.home.bean.TemplateVariableBean;
-
 public class ReleaseUserBeanPageBean {
 
     public static final int TYPE_SUPERMARKETS = 1;//超市到家

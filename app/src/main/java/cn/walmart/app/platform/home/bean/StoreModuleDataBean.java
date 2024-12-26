@@ -2,8 +2,7 @@ package cn.walmart.app.platform.home.bean;
 
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.search.bean.BusinessTime;
-import cn.walmart.app.platform.search.bean.ShopBean;
+import cn.walmart.app.wemother.search.bean.BusinessTime;
 
 import java.util.List;
 

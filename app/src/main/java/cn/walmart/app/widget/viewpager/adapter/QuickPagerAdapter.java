@@ -11,7 +11,7 @@ import java.util.List;
 public class QuickPagerAdapter extends FragmentPagerAdapter {
 
     private final List<Fragment> fragments;
-    private String[] titles;
+    private final String[] titles;
 
     public QuickPagerAdapter(@NonNull FragmentManager fm, List<Fragment> fragments) {
         super(fm);

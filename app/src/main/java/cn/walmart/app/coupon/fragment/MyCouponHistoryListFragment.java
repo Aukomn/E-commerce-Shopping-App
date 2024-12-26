@@ -2,7 +2,6 @@ package cn.walmart.app.coupon.fragment;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 
 import androidx.annotation.Nullable;
@@ -20,10 +19,6 @@ import cn.walmart.app.coupon.adapters.CouponChildAdapter;
 import cn.walmart.app.coupon.adapters.MyCouponAdapter;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.bean.MyCouponListBean;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailChildShopFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopPaymentFragment;
-import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;

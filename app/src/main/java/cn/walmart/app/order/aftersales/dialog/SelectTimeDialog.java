@@ -126,6 +126,6 @@ public class SelectTimeDialog extends Dialog {
         window.setAttributes(attributes);
     }
     public interface  SelectTime{
-      public void selectime( List<String> s);
+      void selectime(List<String> s);
     }
 }

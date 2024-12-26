@@ -1,22 +1,13 @@
 package cn.walmart.app.platform.goods.helper;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.util.Log;
 import android.widget.LinearLayout;
 
-import androidx.recyclerview.widget.RecyclerView;
-
-import com.google.android.flexbox.FlexDirection;
-import com.google.android.flexbox.FlexWrap;
-import com.google.android.flexbox.FlexboxLayoutManager;
-import cn.walmart.app.R;
 import cn.walmart.app.base.network.CouponBean;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.o2ohome.goods.bean.PromotionBean;
 import cn.walmart.app.o2ohome.goods.bean.TypeOfOperationBean;
-import cn.walmart.app.order.groupbuy.bean.SearchSelfStationBean;
-import cn.walmart.app.platform.goods.adapter.ServiceAdapter;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
 import cn.walmart.app.platform.goods.bean.GoodsDetailBean;
 import cn.walmart.app.platform.goods.bean.GuiGeBean;
@@ -30,12 +21,10 @@ import cn.walmart.app.platform.goods.view.ICartView;
 import cn.walmart.app.platform.goods.view.IGoodItemView;
 import cn.walmart.app.platform.goods.view.OnPayViewClickListener;
 import cn.walmart.app.platform.goods.view.ShopCartView2;
-import cn.walmart.app.platform.search.bean.ShopBean;
+import cn.walmart.app.wemother.search.bean.ShopBean;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
-import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.StringUtil;
 
 import java.util.ArrayList;
 import java.util.List;

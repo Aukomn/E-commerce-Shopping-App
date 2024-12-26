@@ -33,12 +33,12 @@ import java.util.Objects;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.bean.GoodsListItemBean;
+import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
-import cn.walmart.app.utils.AppCommonValueUtils;
+import cn.walmart.app.wemutil.ScreenUtils;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.utils.MySpannableString;
-import cn.walmart.app.utils.OtfUtil;
+import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.utils.PriceUtils;
 
 public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, BaseViewHolder> {
@@ -46,7 +46,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
     private int itemWidth;
 
     public GoodsListItemAdapter() {
-        super(R.layout.item_goods_list_item_view);
+        super(R.layout.wem_item_goods_list_item_view);
         int screenWidth = ScreenUtils.getScreenWidthNew();
         itemWidth = (screenWidth - DisplayUtil.dip2px(App.getInstance(), 24)) / 2;
     }
@@ -78,7 +78,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             //Glide.with(mContext).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
 //            ivPic.setImageResource(R.drawable.image_product_placeholder);
             Glide.with(mContext).asBitmap().load(item.getPictureUrl())
-                    .placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder)
+                    .placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder)
                     .addListener(new RequestListener<Bitmap>() {
                         @Override
                         public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Bitmap> target, boolean isFirstResource) {
@@ -100,7 +100,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
                             ivPic.post(new Runnable() {
                                 @Override
                                 public void run() {
-                                    Glide.with(mContext).load(item.getPictureUrl()).placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder).into(ivPic);
+                                    Glide.with(mContext).load(item.getPictureUrl()).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(ivPic);
                                 }
                             });
                             return false;
@@ -268,15 +268,15 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         if (bean.getType() == 1) {
             w += ScreenUtils.dp2px(51);
             tvCouponHead.setText("");
-            llCoupon.setBackgroundResource(R.drawable.bg_goods_coupon_info);
-            tvCouponHead.setBackgroundResource(R.drawable.ic_saving_card);
+            llCoupon.setBackgroundResource(R.drawable.wem_bg_goods_coupon_info);
+            tvCouponHead.setBackgroundResource(R.drawable.wem_ic_saving_card);
             tvCouponName.setPadding(0, 0, ScreenUtils.dp2px(4), 0);
             tvCouponName.setTextColor(Color.parseColor("#0a3c66"));
             tvCouponHead.setVisibility(View.VISIBLE);
         } else if (bean.getType() == 2) {
             w += ScreenUtils.dp2px(23);
             llCoupon.setBackgroundResource(R.drawable.bg_goods_discout_info);
-            tvCouponHead.setBackgroundResource(R.drawable.bg_coupon_pre_tag);
+            tvCouponHead.setBackgroundResource(R.drawable.wem_bg_coupon_pre_tag);
             tvCouponName.setPadding(ScreenUtils.dp2px(2), 0, ScreenUtils.dp2px(4), 0);
             tvCouponName.setTextColor(Color.parseColor("#ed220b"));
             tvCouponHead.setText("券");

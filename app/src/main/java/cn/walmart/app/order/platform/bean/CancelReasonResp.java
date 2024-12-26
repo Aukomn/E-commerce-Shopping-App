@@ -22,7 +22,7 @@ public class CancelReasonResp {
                 Map.Entry<String,String> entryItem=  entry.next();
 //                Log.d("===hasNext===",i+"==="+entryItem+"=="+ORDER_CANCEL_REASON_NEW.get(entry.next()));
                 if(i==Integer.parseInt(entryItem.getKey())){
-                    list.add(new CancelOrderReason(entryItem.getKey()+"",entryItem.getValue()) );
+                    list.add(new CancelOrderReason(entryItem.getKey(),entryItem.getValue()) );
                 }
             }
         }
