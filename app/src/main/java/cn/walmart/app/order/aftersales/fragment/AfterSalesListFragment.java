@@ -35,7 +35,7 @@ import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.order.aftersales.bean.AfterSalesBean;
 import cn.walmart.app.order.aftersales.bean.GroupSalesBean;
-import cn.walmart.app.order.myorder.bean.ExtFieldBean;
+import cn.walmart.app.wemorder.allorder.bean.ExtFieldBean;
 import cn.walmart.app.order.platform.fragment.DoorToPickup;
 import cn.walmart.app.order.platform.fragment.HomeVisitDetails;
 import cn.walmart.app.popup.AfterSalesLogisticsTracePopup;

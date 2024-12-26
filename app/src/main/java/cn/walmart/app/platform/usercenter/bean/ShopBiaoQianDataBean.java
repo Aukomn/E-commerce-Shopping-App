@@ -2,6 +2,8 @@ package cn.walmart.app.platform.usercenter.bean;
 
 import java.util.List;
 
+import cn.walmart.app.wemorder.orderbean.LocalMedia;
+
 public class ShopBiaoQianDataBean {
 
 

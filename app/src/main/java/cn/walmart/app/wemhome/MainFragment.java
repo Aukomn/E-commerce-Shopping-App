@@ -1,7 +1,6 @@
 package cn.walmart.app.wemhome;
 
 import android.annotation.SuppressLint;
-import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.util.ArrayMap;
 import android.util.Log;
@@ -46,19 +45,18 @@ import cn.walmart.app.flutter.FlutterConfig;
 import cn.walmart.app.flutter.HyperFlutterActivity;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.push.PushAction;
 import cn.walmart.app.push.PushReport;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.ShakeHelper;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToMemberCodeUtil;
 import cn.walmart.app.wemcart.fragment.CartContainerFragment;
 import cn.walmart.app.wemcart.fragment.CartFragment;
 import cn.walmart.app.wemcategory.CategoryFragment;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
+import cn.walmart.app.wemother.MemberCodeFragment;
 import cn.walmart.app.wemusercenter.UserCenterFragment;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.widget.addcart.AddCartAnimation;
@@ -315,17 +313,6 @@ public class MainFragment extends BaseFragment {
                 .initialRoute("/sgo/main?uid=" + uid + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude)
                 .dartEntrypointArgs(FlutterConfig.getEntryArgs("main"))
                 .build(getContext()));
-    }
-
-    private void startPartnerCodePage(boolean isPlaySound) {
-        AccountHelper.getInstance().doLoginIfNeed(MainFragment.this, (currentFragment) -> {
-            if (isPlaySound) {
-                MediaPlayer.create(getContext(), R.raw.yao).start();
-            }
-            //start(new MemberCodeFragment());
-            ToMemberCodeUtil toMemberCodeUtil = new ToMemberCodeUtil(MainFragment.this);
-            toMemberCodeUtil.needRealNameAuth();
-        });
     }
 
     /**

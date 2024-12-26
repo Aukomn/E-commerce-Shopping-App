@@ -9,7 +9,6 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.ImageView;
@@ -26,16 +25,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.amap.api.maps2d.AMap;
 import com.amap.api.maps2d.CameraUpdateFactory;
-import com.amap.api.maps2d.LocationSource;
 import com.amap.api.maps2d.MapView;
-import com.amap.api.maps2d.model.BitmapDescriptor;
 import com.amap.api.maps2d.model.BitmapDescriptorFactory;
 import com.amap.api.maps2d.model.LatLng;
 import com.amap.api.maps2d.model.Marker;
 import com.amap.api.maps2d.model.MarkerOptions;
 import com.amap.api.maps2d.model.MyLocationStyle;
 import com.bumptech.glide.Glide;
-import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
@@ -54,21 +50,14 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.baseadapter.BaseViewHolder;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.order.aftersales.bean.LogisticInfoBean;
 import cn.walmart.app.order.aftersales.bean.OrderlogisticsBean;
-import cn.walmart.app.order.map.DeliveryPSListtBean;
+import cn.walmart.app.wemorder.orderbean.DeliveryPSListtBean;
 import cn.walmart.app.order.map.LogisticInfoDataBean;
-import cn.walmart.app.order.map.TransportDataBean;
-import cn.walmart.app.order.o2ohome.adapter.AfterDetailsLogisticsAdapter;
-import cn.walmart.app.popup.PromptPopup;
+import cn.walmart.app.wemorder.orderbean.TransportDataBean;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.GlideUtils;
-import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
-import okhttp3.ResponseBody;
 
 //head_afterdetailslogistics
 public class AfterDetailsLogisticsFragment extends BaseFragment {

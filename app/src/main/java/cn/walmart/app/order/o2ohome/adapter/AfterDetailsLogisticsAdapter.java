@@ -10,7 +10,6 @@ import com.chad.library.adapter.base.BaseViewHolder;
 
 import cn.walmart.app.R;
 import cn.walmart.app.order.aftersales.bean.OrderlogisticsBean;
-import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 
 public class AfterDetailsLogisticsAdapter extends BaseQuickAdapter<OrderlogisticsBean.DataDTO.DetailVOListDTO, BaseViewHolder> {
 

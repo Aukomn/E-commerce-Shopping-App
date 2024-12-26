@@ -76,9 +76,9 @@ import cn.walmart.app.order.aftersales.fragment.OrderRelationAfterSalesListFragm
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.order.comment.fragment.CommentFragment;
 import cn.walmart.app.order.comment.fragment.PlatformCommentFragment;
-import cn.walmart.app.order.myorder.bean.ExtFieldBean;
-import cn.walmart.app.order.myorder.bean.OrderListBean;
-import cn.walmart.app.order.myorder.bean.SoVerificationCodeBean;
+import cn.walmart.app.wemorder.allorder.bean.ExtFieldBean;
+import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
+import cn.walmart.app.wemorder.allorder.bean.SoVerificationCodeBean;
 import cn.walmart.app.pay.bean.PaymentResultPopBean;
 import cn.walmart.app.platform.goods.bean.ShareData;
 import cn.walmart.app.popup.ContactPopup;

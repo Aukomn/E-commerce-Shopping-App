@@ -6,7 +6,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
 import cn.walmart.app.messagecenter.model.entity.OrderSectionEntity;
 import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
-import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
+import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.wemhome.BaseMsgFragment;
 

@@ -63,7 +63,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public final MutableLiveData<Integer> receiveCoupon = new MutableLiveData<>();
 
     public void fetchProductInfo(String productId) {
-        showLoading();
+//        showLoading();
         Disposable subscribe = Observable
                 .zip(
                         getProductDetails(productId),

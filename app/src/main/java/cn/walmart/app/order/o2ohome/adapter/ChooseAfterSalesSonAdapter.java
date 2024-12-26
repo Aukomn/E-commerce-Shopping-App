@@ -5,15 +5,12 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 
-import java.util.List;
-
 import cn.walmart.app.R;
-import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
+import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
 
 public class ChooseAfterSalesSonAdapter extends BaseQuickAdapter<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean, BaseViewHolder> {
     public ChooseAfterSalesSonAdapter() {

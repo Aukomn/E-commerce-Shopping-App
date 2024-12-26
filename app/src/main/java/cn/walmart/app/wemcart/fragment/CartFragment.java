@@ -64,6 +64,8 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
+import cn.walmart.app.shimmerlayout.Skeleton;
+import cn.walmart.app.shimmerlayout.SkeletonScreen;
 import cn.walmart.app.wemother.AddressEditFragment;
 import cn.walmart.app.wemother.ShopAddressSelectFragment;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
@@ -193,6 +195,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     //大于2项显示查看更多
     @BindView(R.id.show_more_invalid)
     TextView show_more_invalid;
+    @BindView(R.id.ll_cartView)
+    LinearLayout ll_cartView;
 
     //    private CartShopItemAdapter mShopItemAdapter;   // 购物车最外层适配器
     private boolean showBack;
@@ -234,12 +238,24 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     protected int getLayoutId() {
         return R.layout.fragment_cart;
     }
+    private SkeletonScreen skeletonScreen;
+    //骨架屏
+    private void starShimmerLayout(){
+//        StatusTopBar(true);
+        skeletonScreen = Skeleton.bind(ll_cartView)
+                .load(R.layout.layout_cart_layout_skeleton)
+                .angle(0)
+                .duration(1200)
+                .color(R.color.color_F3F5F6)
+                .show();
 
+    }
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
         LocationManager.getInstance().addLocationHandler(this);
+        starShimmerLayout();
         mRefreshLy.setEnableRefresh(true);
         mRefreshLy.setEnableLoadMore(false);
         EventBus.getDefault().register(this);
@@ -992,7 +1008,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      */
     @SuppressLint("CheckResult")
     private void getShopcarInfo() {
-        DialogUtil.showYJGLoadingDialog(getContext());
+//        DialogUtil.showYJGLoadingDialog(getContext());
         LatLng latLng = ShareInfo.getInstance().getLatLng();
 
         RetrofitClient.getInstance()
@@ -1171,8 +1187,20 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                        EventBus.getDefault().post(new CartNumberEvent());
 
                     }
+                    if(skeletonScreen!=null){
+                        new Handler().postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                skeletonScreen.hide();
+
+                            }
+                        },1000);
+                    }
                     resetScrollHeight();
                 }, throwable -> {
+                    if(skeletonScreen!=null){
+                        skeletonScreen.hide();
+                    }
                     DialogUtil.dismissYJGLoadingDialog();
                     cartBean = new NewCartBean();
                     mRefreshLy.finishRefresh();

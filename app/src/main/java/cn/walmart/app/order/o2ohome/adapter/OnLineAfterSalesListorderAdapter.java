@@ -15,21 +15,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.gson.Gson;
-import com.trello.rxlifecycle3.android.FragmentEvent;
 
-import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 
 import cn.walmart.app.R;
-import cn.walmart.app.base.FindDateStatusUtil;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.order.aftersales.bean.AfterOrderBean;
+import cn.walmart.app.wemorder.orderbean.AfterOrderBean;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.PriceUtils;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
-import timber.log.Timber;
 
 //售后列表
 public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrderBean.DataDTO, BaseViewHolder> {
