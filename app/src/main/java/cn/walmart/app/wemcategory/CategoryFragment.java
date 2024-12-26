@@ -7,6 +7,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.RelativeLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -30,6 +31,9 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 
+import butterknife.BindView;
+import cn.walmart.app.shimmerlayout.Skeleton;
+import cn.walmart.app.shimmerlayout.SkeletonScreen;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.ShopAddressSelectFragment;
@@ -107,6 +111,8 @@ public class CategoryFragment extends BaseFragment {
     private CenterLinearLayoutManager rvThirdLayoutManager;
 
     private YJGEmptyView emptyView = null;
+    @BindView(R.id.relaViewlayout)
+    RelativeLayout relaViewlayout;
 
     public static CategoryFragment newInstance(boolean showBack, String categoryCode) {
         CategoryFragment fragment = new CategoryFragment();
@@ -123,10 +129,25 @@ public class CategoryFragment extends BaseFragment {
         return R.layout.fragment_category;
     }
 
-    @Override
-    public void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    private SkeletonScreen skeletonScreen;
+    //骨架屏
+    private void starShimmerLayout(View view){
+//        StatusTopBar(true);
+        skeletonScreen = Skeleton.bind(view)
+                .load(R.layout.layout_fenlei_layout_skeleton)
+                .angle(0)
+                .duration(1200)
+                .color(R.color.color_F3F5F6)
+                .show();
 
+    }
+
+    @Override
+    public void onLazyInitView(Bundle savedInstanceState) {
+        super.onLazyInitView(savedInstanceState);
+        if(showBack){
+            starShimmerLayout(relaViewlayout);
+        }
 
     }
 
@@ -137,10 +158,23 @@ public class CategoryFragment extends BaseFragment {
             EventBus.getDefault().register(this);
         }
 
-
         showBack = getIntentShowBack();
         categoryCode = getIntentCategoryCode();
         binding = FragmentCategoryBinding.bind(view);
+//        RelativeLayout relaViewl=view.findViewById(R.id.relaView);
+        if(!showBack){
+            StatusTopBar(true);
+            starShimmerLayout(binding.relaView);
+//            if(skeletonScreen!=null){
+//                new Handler().postDelayed(new Runnable() {
+//                    @Override
+//                    public void run() {
+//                        skeletonScreen.hide();
+//                    }
+//                },2000);
+//            }
+        }
+        Log.d("===分类==","=="+skeletonScreen);
 
         binding.btnBack.setVisibility(showBack ? View.VISIBLE : View.GONE);
         binding.gotoCartLayout.setVisibility(showBack ? View.VISIBLE : View.GONE);
@@ -865,7 +899,7 @@ public class CategoryFragment extends BaseFragment {
     }
 
     private void getProducts() {
-        showLoading();
+//        showLoading();
         mViewModel.getProducts(CategoryFragment.this, params);
     }
 
@@ -915,7 +949,7 @@ public class CategoryFragment extends BaseFragment {
         mViewModel.categoryData.observe(getViewLifecycleOwner(), data -> {
             List<CategoryEntity.CategoryList> list = data.getCategoryList();
             if (list != null && list.size() > 0) {
-                binding.rela.removeView(getEmptyView());
+                binding.relaView.removeView(getEmptyView());
                 binding.refreshLayout.setEnableLoadMore(true);
                 Long id = 0L;
                 if (!StringUtil.isEmpty(categoryCode)) {
@@ -943,14 +977,23 @@ public class CategoryFragment extends BaseFragment {
                 primaryCategoryAdapter.setNewData(list);
                 updateFirstData();
             } else {
-                binding.rela.removeView(getEmptyView());
-                binding.rela.addView(getEmptyView());
+                binding.relaView.removeView(getEmptyView());
+                binding.relaView.addView(getEmptyView());
                 primaryCategoryAdapter.setNewData(null);
                 secondaryCategoryAdapter.setNewData(null);
                 threeCategoryAdapter.setNewData(null);
                 productAdapter.setNewData(null);
                 productAdapter.setEmptyView(R.layout.view_empty_list, binding.rvProduct);
             }
+
+            new Handler().postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    if(skeletonScreen!=null){
+                        skeletonScreen.hide();
+                    }
+                }
+            },1500);
         });
 
         detailsViewModel.addCartGoods.observe(getViewLifecycleOwner(), result -> {
