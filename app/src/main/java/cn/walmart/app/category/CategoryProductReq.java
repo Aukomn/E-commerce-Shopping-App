@@ -192,7 +192,7 @@ public class CategoryProductReq {
             params.put("secondFrontCateIds", secondFrontCateIds.get(0));
         }
         if (thirdFrontCateIds != null && !thirdFrontCateIds.isEmpty()) {
-            params.put("thirdFrontCateIds", thirdFrontCateIds.get(0));
+            params.put("thirdFrontCateIds", thirdFrontCateIds);
         }
         if (promotionId != null) {
             params.put("promotionId", promotionId);
