@@ -322,6 +322,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     LinearLayout ll_pay_type;
     @BindView(R.id.ly_title_bar)
     RelativeLayout ly_title_bar;
+    @BindView(R.id.ll_layoutNoData)
+    LinearLayout ll_layoutNoData;
 
     private String shareCardUrl;//分享的卡片
 
@@ -1801,8 +1803,10 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     hideLoading();
                     if (!isDestroyed && ll_all != null) {
                         ll_all.setVisibility(View.GONE);
+                        ll_layoutNoData.setVisibility(View.VISIBLE);
                     }
-                    showToast("系统异常");
+
+//                    showToast("系统异常");
                 });
     }
 

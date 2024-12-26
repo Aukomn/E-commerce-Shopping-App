@@ -154,12 +154,12 @@ public class PrivacyBigRoundDialog extends DialogFragment {
 //        mBinding.content.loadData(mContent.get(1001).getContent(), "text/html; charset=utf-8", "UTF-8");
 
         bindDesc(mBinding.policyTv,
-                mContent.get(1008), getString(R.string.protocol_privacy_policy_big_round1),
-                mContent.get(1009), getString(R.string.protocol_privacy_policy_big_round2));
+                mContent.get(1008), mContent.get(1008).getTitle(),
+                mContent.get(1009), mContent.get(1009).getTitle());
 
 
         bindDesc1(mBinding.sdkTv,
-                mContent.get(1010), getString(R.string.protocol_privacy_policy_big_round3));
+                mContent.get(1010), mContent.get(1010).getTitle());
 
 
         mBinding.agreePolicyBtn.setOnClickListener(v -> {
