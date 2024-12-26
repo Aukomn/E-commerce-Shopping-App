@@ -18,7 +18,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.order.aftersales.bean.AfterSalesLogisticsBean;
+import cn.walmart.app.wemorder.orderbean.AfterSalesLogisticsBean;
 import cn.walmart.app.order.platform.fragment.ReasonCancellation;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;

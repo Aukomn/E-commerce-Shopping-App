@@ -1,4 +1,4 @@
-package cn.walmart.app.order.aftersales.fragment;
+package cn.walmart.app.wemorder.aftersale;
 
 import android.annotation.SuppressLint;
 import android.os.Build;
@@ -41,13 +41,15 @@ import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.databinding.FragmentOnlineAftersaleslistorderBinding;
 import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.order.aftersales.bean.AfterOrderBean;
+import cn.walmart.app.wemorder.orderbean.AfterOrderBean;
 import cn.walmart.app.order.aftersales.bean.MyorderdetailreturncancelBean;
 import cn.walmart.app.order.aftersales.bean.MyreverseordercenterBean;
 import cn.walmart.app.order.aftersales.bean.StoreInfoBean;
 import cn.walmart.app.order.aftersales.dialog.SelectTimeBean;
 import cn.walmart.app.order.aftersales.dialog.SelectTimeDialog;
 import cn.walmart.app.order.aftersales.dialog.SelectTimeResultDialog;
+import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
+import cn.walmart.app.order.aftersales.fragment.ApplySaleListsFragment;
 import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.order.o2ohome.adapter.StoreAfterListSonAdapter;
 import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;

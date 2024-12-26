@@ -94,7 +94,7 @@ import cn.walmart.app.o2ohome.shopdetails.bean.PosterListBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.RootCategoryWithNologinBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.StoreSoCountBean;
 import cn.walmart.app.order.aftersales.bean.AfterSalesBean;
-import cn.walmart.app.order.aftersales.bean.AfterSalesLogisticsBean;
+import cn.walmart.app.wemorder.orderbean.AfterSalesLogisticsBean;
 import cn.walmart.app.order.aftersales.bean.AfterSalesReasonsBean;
 import cn.walmart.app.order.aftersales.bean.AfterSalesResultBean;
 import cn.walmart.app.order.aftersales.bean.AfterSalesResultBean1;
