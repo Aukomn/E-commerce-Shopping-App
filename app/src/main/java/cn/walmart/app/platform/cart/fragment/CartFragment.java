@@ -391,6 +391,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 doDeleteAll(itemdeleteList);
                             }
                         })
+                        .setOutSideDismiss(false)
                         .showPopupWindow();
                 break;
             case R.id.ll_cart_locate:
@@ -480,6 +481,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 }
                             }
                         })
+                        .setOutSideDismiss(false)
                         .showPopupWindow();
 
 
@@ -1092,6 +1094,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         totalPrice.setText(PriceTextUtil.changTVsize("0.00"));
                         goPay.setText("去结算(0)");
                         bottom_view.setVisibility(View.GONE);
+                        mEditCB.setVisibility(View.INVISIBLE);
 
                         discount_money.setText("已减¥" + "0.00");
                         Log.e("购物车", "firstItemAdapter==null");
@@ -1099,6 +1102,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                        bindEmptyView();
                     } else {
                         bottom_view.setVisibility(View.VISIBLE);
+                        mEditCB.setVisibility(View.VISIBLE);
                         String priceValue = MoneyTextUtils.formatPriceValue(result.getCartSummary().getTotalAmount() + "", true);
                         totalPrice.setText(PriceTextUtil.changTVsize(priceValue));
                         discount_money.setText("已减¥" + PriceTextUtil.addPointForZero(MoneyTextUtils.toMoney2(result.getCartSummary().getTotalDiscountAmount())));
@@ -1698,6 +1702,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                     swipeMenuLayout.smoothClose();
                                 }
                             })
+                            .setOutSideDismiss(false)
                             .showPopupWindow();
 
                 }

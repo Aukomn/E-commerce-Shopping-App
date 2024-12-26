@@ -36,6 +36,7 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.databinding.FragmentDialogPrivacyPolicyBinding;
 import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 
 /**
@@ -139,32 +140,34 @@ public class PrivacyDialog extends DialogFragment {
 //        String script = getScript();
         mBinding.content.setVisibility(View.GONE);
         mBinding.tvContent.setVisibility(View.VISIBLE);
-        String content = mContent.get(1001).getContent();
-        int count = 0;
-        while (content.indexOf("<li>") != -1) {
-            count++;
-            content = content.replaceFirst("<li>", "    " + count + ".    ");
-        }
-        String noHtmlTags = content.replace("&nbsp;", " ")
-                .replace("&middot;", "·")
-                .replace("&ldquo;", "“")
-                .replace("&rdquo;", "”")
-                .replaceAll("<[^>]*>", "");
-        mBinding.tvContent.setText(noHtmlTags);
+        if (mContent != null && mContent.size() > 0) {
+
+            String content = mContent.get(1001).getContent();
+            int count = 0;
+            while (content.indexOf("<li>") != -1) {
+                count++;
+                content = content.replaceFirst("<li>", "    " + count + ".    ");
+            }
+            String noHtmlTags = content.replace("&nbsp;", " ")
+                    .replace("&middot;", "·")
+                    .replace("&ldquo;", "“")
+                    .replace("&rdquo;", "”")
+                    .replaceAll("<[^>]*>", "");
+            mBinding.tvContent.setText(noHtmlTags);
 //        mBinding.tvContent.setText(Html.fromHtml(content));
-        mBinding.content.setVisibility(View.GONE);
+            mBinding.content.setVisibility(View.GONE);
 //        mBinding.content.loadData(mContent.get(1001).getContent(), "text/html; charset=utf-8", "UTF-8");
 
-        bindDesc(mBinding.policyTv,
-                mContent.get(1001), getString(R.string.protocol_privacy_policy),
-                mContent.get(1002), getString(R.string.protocol_of_user_service));
+            bindDesc(mBinding.policyTv,
+                    mContent.get(1001), getString(R.string.protocol_privacy_policy),
+                    mContent.get(1002), getString(R.string.protocol_of_user_service));
 
 
-        bindDesc(mBinding.sdkTv,
-                mContent.get(1003), getString(R.string.protocol_of_sdk_get_personal_info),
-                mContent.get(1004), getString(R.string.protocol_of_third_party_sharing));
+            bindDesc(mBinding.sdkTv,
+                    mContent.get(1003), getString(R.string.protocol_of_sdk_get_personal_info),
+                    mContent.get(1004), getString(R.string.protocol_of_third_party_sharing));
 
-
+        }
         mBinding.agreePolicyBtn.setOnClickListener(v -> {
             if (agreePolicyBtn) {
                 mBinding.agreePolicyBtn.setImageResource(R.mipmap.bg_check_square_normal);

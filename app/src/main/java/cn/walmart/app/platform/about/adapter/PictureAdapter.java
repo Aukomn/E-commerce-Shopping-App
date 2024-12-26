@@ -23,5 +23,6 @@ public class PictureAdapter extends BaseQuickAdapter<PictureBean, BaseViewHolder
     protected void convert(@NotNull BaseViewHolder holder, PictureBean item) {
         holder.setVisible(R.id.iv_default_choice_head_icon, item.isSelect());
         holder.setImageResource(R.id.iv_picture, item.getIcon());
+        holder.setBackgroundRes(R.id.default_avatar,item.isSelect()?R.drawable.shape_user_head_identifying_doing:R.drawable.shape_user_head_doing);
     }
 }
