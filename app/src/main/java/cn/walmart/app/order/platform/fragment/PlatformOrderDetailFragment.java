@@ -89,7 +89,7 @@ import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.PlatformOrderDetailFragmentBinding;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.OrderButtonEvent;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;

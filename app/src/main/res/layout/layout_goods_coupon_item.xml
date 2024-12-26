@@ -130,7 +130,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <cn.walmart.app.detail.widget.VerticalDashedLineView
+            <cn.walmart.app.wemother.goods.detail.widget.VerticalDashedLineView
                 android:layout_width="1dp"
                 android:layout_height="0dp"
                 android:layout_marginTop="1dp"

@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@color/black">
 
-    <cn.walmart.app.detail.widget.GoodsControlVideo
+    <cn.walmart.app.wemother.goods.detail.widget.GoodsControlVideo
         android:id="@+id/player"
         android:layout_width="match_parent"
         android:layout_height="0dp"

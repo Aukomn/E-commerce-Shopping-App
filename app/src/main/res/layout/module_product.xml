@@ -132,7 +132,7 @@
             app:layout_constraintStart_toEndOf="@id/tv_goods_limit"
             app:layout_constraintTop_toTopOf="@id/tv_goods_limit" />
 
-        <cn.walmart.app.detail.widget.LimitedFlexboxLayout
+        <cn.walmart.app.wemother.goods.detail.widget.LimitedFlexboxLayout
             android:id="@+id/fl_coupon_layout"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

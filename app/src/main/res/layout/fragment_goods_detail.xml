@@ -99,7 +99,7 @@
         android:background="@color/white"
         android:visibility="gone">
 
-        <cn.walmart.app.detail.widget.CartIconView
+        <cn.walmart.app.wemother.goods.detail.widget.CartIconView
             android:id="@+id/view_cart_icon"
             android:layout_width="56dp"
             android:layout_height="56dp"

@@ -55,7 +55,7 @@ import cn.walmart.app.bean.GoodsListItemBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
+import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.TabSelectEvent;
 import cn.walmart.app.login.AccountHelper;
