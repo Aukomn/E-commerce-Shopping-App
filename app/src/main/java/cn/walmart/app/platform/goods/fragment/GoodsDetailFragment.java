@@ -5,6 +5,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.text.TextUtils;
 import android.util.Base64;
 import android.util.Log;
@@ -120,6 +121,8 @@ import cn.walmart.app.popup.SelfStationListPopup;
 import cn.walmart.app.popup.ShareNavDetailPopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
+import cn.walmart.app.shimmerlayout.Skeleton;
+import cn.walmart.app.shimmerlayout.SkeletonScreen;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DateUtil;
@@ -274,6 +277,8 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
     RelativeLayout rl_share_price;
     @BindView(R.id.tv_share_price_top)
     TextView tv_share_price;
+    @BindView(R.id.ll_goodsDetailView)
+    RelativeLayout ll_goodsDetailView;
     //    GoodsDetailAdapter adapter;
     //规格弹窗
     private CenterGuiGePop centerGuiGePop;
@@ -2334,6 +2339,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
      */
     @SuppressLint("CheckResult")
     private void normalAndGolbalPay(ArrayList<String> cartIdsList, String mSkusVlaue) {
+        Log.d("===showLoading==","=1=");
         showLoading();
         Map<String, Object> options = getOptions();
         options.put("itemIds", cartIdsList);
@@ -2391,6 +2397,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
      */
     @SuppressLint("CheckResult")
     private void servicePay(ArrayList<String> cartIdsList, String mSkusVlaue, long id) {
+        Log.d("===showLoading==","=2=");
         showLoading();
         Map<String, Object> options = getOptions();
         options.put("itemIds", cartIdsList);
@@ -2435,6 +2442,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
      */
     @SuppressLint("CheckResult")
     private void lianShenPay(ArrayList<String> cartIdsList, String skus, long id) {
+        Log.d("===showLoading==","=3=");
         showLoading();
         Map<String, Object> options = getOptions();
         options.put("companyId", 3000);
