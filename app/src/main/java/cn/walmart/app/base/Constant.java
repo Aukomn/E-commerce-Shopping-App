@@ -225,4 +225,8 @@ public interface Constant {
 
     String CURRENTADDRESSINFO="CurrentAddressInfo";
 
+    interface Env {
+        String PRO = "pro";
+        String QA = "qa";
+    }
 }

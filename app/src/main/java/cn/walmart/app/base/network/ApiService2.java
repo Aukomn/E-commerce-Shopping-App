@@ -177,7 +177,7 @@ import cn.walmart.app.platform.home.bean.BirthdayBenefitsBean;
 import cn.walmart.app.platform.home.bean.CmsCouponBean;
 import cn.walmart.app.platform.home.bean.CmsGroupBean;
 import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
-import cn.walmart.app.platform.home.bean.HomePopupADListBean;
+import cn.walmart.app.wemhome.bean.HomePopupADListBean;
 import cn.walmart.app.platform.home.bean.HomePromotionBean;
 import cn.walmart.app.platform.home.bean.HomepageStoreBean;
 import cn.walmart.app.platform.home.bean.HoverWindowBean;

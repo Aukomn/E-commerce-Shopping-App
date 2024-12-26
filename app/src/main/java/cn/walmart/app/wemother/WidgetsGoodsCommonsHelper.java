@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.home.widget;
+package cn.walmart.app.wemother;
 
 import android.annotation.SuppressLint;
 import android.text.TextUtils;

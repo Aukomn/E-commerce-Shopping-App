@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.home.provider;
+package cn.walmart.app.wemhome.provider;
 
 
 import android.graphics.Color;

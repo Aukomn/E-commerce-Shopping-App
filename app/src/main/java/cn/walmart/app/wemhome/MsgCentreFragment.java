@@ -1,4 +1,4 @@
-package cn.walmart.app.messagecenter.fragment;
+package cn.walmart.app.wemhome;
 
 import android.graphics.Color;
 import android.os.Bundle;
@@ -19,14 +19,12 @@ import java.util.Calendar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentMsgCentreBinding;
-import cn.walmart.app.messagecenter.adapter.MsgListAdapter;
+import cn.walmart.app.wemhome.adapter.MsgListAdapter;
 import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
+import cn.walmart.app.messagecenter.fragment.OrderMsgFragment;
 import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
 import cn.walmart.app.messagecenter.utils.NotificationPermissionHelper;
-import cn.walmart.app.messagecenter.viewmodel.MsgCentreViewModel;
 import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.wemhome.AccountMsgFragment;
-import cn.walmart.app.wemhome.MarketingMsgFragment;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 /**

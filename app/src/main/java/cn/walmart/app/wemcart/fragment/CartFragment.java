@@ -64,35 +64,35 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
+import cn.walmart.app.wemother.AddressEditFragment;
+import cn.walmart.app.wemother.ShopAddressSelectFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
 import cn.walmart.app.order.platform.bean2.CartErrorBean;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
+import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.wemcart.CartConstant;
+import cn.walmart.app.wemcart.model.ItemDeliveryBean;
+import cn.walmart.app.wemcart.model.ItemList;
+import cn.walmart.app.wemmodel.ItemNumList;
+import cn.walmart.app.wemcart.bean.NewCartBean;
 import cn.walmart.app.platform.dialog.AutoDismissDialog;
 import cn.walmart.app.platform.dialog.CouponDecDialog;
 import cn.walmart.app.platform.dialog.DiscountDetailsDialog;
 import cn.walmart.app.platform.dialog.SwitchYtaiDialog;
+import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.popup.PromptCartWeightPopup;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.MoneyTextUtils;
 import cn.walmart.app.utils.PriceTextUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.wemcart.CartConstant;
-import cn.walmart.app.wemcart.bean.NewCartBean;
-import cn.walmart.app.wemcart.model.ItemDeliveryBean;
-import cn.walmart.app.wemcart.model.ItemList;
-import cn.walmart.app.wemmodel.ItemNumList;
-import cn.walmart.app.wemother.AddressEditFragment;
-import cn.walmart.app.wemother.ShopAddressSelectFragment;
-import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
-import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
-import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
-import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.widget.SoftKeyBoardListener;
 import cn.walmart.app.widget.business.BuyWidgetCart;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
@@ -206,7 +206,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     private boolean isCouponGoods;//券商品
     String TAG = "购物车";
     private DiscountDetailsDialog discountDetailsDialog;
-
     private SoftKeyBoardListener mSoftKeyBoardListener;
 
     /**
@@ -252,6 +251,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             public boolean onTouch(View v, MotionEvent event) {
                 if (event.getAction() == MotionEvent.ACTION_DOWN) {
                     hideSoftInput();
+
                 }
                 return false;
             }
@@ -317,7 +317,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         });
     }
 
-
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
@@ -370,6 +369,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
     //优惠券描述
     String mCouonDec;
+
+    @Nullable
+    private BuyWidgetCart mFocusedBuyWidget;
 
     @OnClick({R.id.iv_goback, R.id.ll_cart_locate, R.id.go_pay, R.id.couon_dec, R.id.btn_invalid_delete, R.id.show_more_invalid, R.id.cb_edit, R.id.pay_detail})
     void onClick(View view) {
@@ -1065,7 +1067,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         firstItemAdapter = new FirstItemAdapter(mList);
                         rvListOne.setAdapter(firstItemAdapter);
 
-                        scroll.scrollTo(0, 0);
+                        scroll.scrollTo(0,0);
 
                         int[] positionHeight = new int[4];
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -1073,37 +1075,37 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                                 View itemView = rvListOne.findViewHolderForAdapterPosition(0).itemView;
 
-                                RecyclerView.LayoutParams layoutParams = (RecyclerView.LayoutParams) itemView.getLayoutParams();
+                                RecyclerView.LayoutParams layoutParams= (RecyclerView.LayoutParams) itemView.getLayoutParams();
 
                                 if (positionHeight[0] == 0) {
-                                    positionHeight[0] = itemView.getHeight() + layoutParams.topMargin;
+                                    positionHeight[0] = itemView.getHeight()+layoutParams.topMargin;
                                     for (int i = 1; i < firstItemAdapter.getItemCount(); i++) {
                                         itemView = rvListOne.findViewHolderForAdapterPosition(i).itemView;
-                                        layoutParams = (RecyclerView.LayoutParams) itemView.getLayoutParams();
-                                        positionHeight[i] = positionHeight[i - 1] + itemView.getHeight() + layoutParams.topMargin;
+                                        layoutParams= (RecyclerView.LayoutParams) itemView.getLayoutParams();
+                                        positionHeight[i] = positionHeight[i - 1] + itemView.getHeight()+layoutParams.topMargin;
                                     }
                                 }
 
                                 int firstVisiblePosition = 0;
-                                while (scrollY > positionHeight[firstVisiblePosition]) {
+                                while (scrollY > positionHeight[firstVisiblePosition]){
                                     firstVisiblePosition++;
                                 }
 
                                 itemView = rvListOne.findViewHolderForAdapterPosition(firstVisiblePosition).itemView;
                                 View moveView = itemView.findViewById(R.id.rl_store_type);
                                 moveView.bringToFront();
-                                if (firstVisiblePosition > 0) {
-                                    if (scrollY - positionHeight[firstVisiblePosition - 1] < layoutParams.topMargin) {
-                                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1]);
-                                    } else {
-                                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - layoutParams.topMargin);
+                                if (firstVisiblePosition>0){
+                                    if (scrollY-positionHeight[firstVisiblePosition-1]<layoutParams.topMargin){
+                                        moveView.setTranslationY(scrollY-positionHeight[firstVisiblePosition-1]);
+                                    }else {
+                                        moveView.setTranslationY(scrollY-positionHeight[firstVisiblePosition-1]-layoutParams.topMargin);
                                     }
-                                } else {
+                                }else {
 
-                                    if (scrollY < layoutParams.topMargin) {
+                                    if (scrollY<layoutParams.topMargin){
                                         moveView.setTranslationY(scrollY);
-                                    } else {
-                                        moveView.setTranslationY(scrollY - layoutParams.topMargin);
+                                    }else {
+                                        moveView.setTranslationY(scrollY-layoutParams.topMargin);
                                     }
                                 }
                             });
@@ -1354,7 +1356,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
     @Override
     public void onDestroyView() {
-        mSoftKeyBoardListener.destroy();
+        if (mSoftKeyBoardListener != null) {
+            mSoftKeyBoardListener.destroy();
+        }
         super.onDestroyView();
         //移除handler
         LocationManager.getInstance().removeHandler(this);
@@ -1537,11 +1541,19 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             int position = baseViewHolder.getAdapterPosition();
             cb_item_choice.setChecked(getAllCheckState(getData().size(), position, checkNum == itemListBeanList.size()));
 
-            checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
-                //店铺全选
-                doChoiceAll(position, isChecked);
+            checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+                @Override
+                public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                    //店铺全选
+                    doChoiceAll(position, isChecked);
+
+                }
             });
+
+
         }
+
+
     }
 
     /**
@@ -1584,13 +1596,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     status.setText("商品已下架");
                     break;
             }
-
-
         }
     }
 
-    @Nullable
-    private BuyWidgetCart mFocusedBuyWidget;
 
     /**
      * 购物车第二个适配器
@@ -1605,6 +1613,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 mFocusedBuyWidget = null;
             }
         };
+
 
         public SecondItemAdapter(@Nullable List<NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean> data, List<NewCartBean.CartStoreListBean.CartStoreHermesListBean.HermesListBean> hermesListBean) {
             super(R.layout.item_goods_detail, data);
@@ -1678,6 +1687,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     e.printStackTrace();
                 }
             }
+            buyWidget.setOnEditorFocusChangeListener(mOnEditorFocusChangeListener);
             go_coudan.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -1797,7 +1807,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 e.printStackTrace();
             }
             buyWidget.setCurrentNumber(itemListBean.getNum());
-            buyWidget.setOnEditorFocusChangeListener(mOnEditorFocusChangeListener);
             CheckBox cb_all_cart_type_choice = baseViewHolder.getView(R.id.cb_item_choice);
             Log.i(TAG, "isChecked=getChecked" + itemListBean.getChecked());
             cb_all_cart_type_choice.setChecked(itemListBean.getChecked() == 1);

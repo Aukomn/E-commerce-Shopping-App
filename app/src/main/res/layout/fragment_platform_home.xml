@@ -14,7 +14,7 @@
         android:minHeight="@dimen/dp_300"
         android:scaleType="fitXY"/>
 
-    <cn.walmart.app.platform.home.view.AnimationNestedScrollView
+    <cn.walmart.app.wemwidget.AnimationNestedScrollView
         android:id="@+id/search_sv_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -35,7 +35,7 @@
                 android:scrollbars="none" />
         </com.scwang.smartrefresh.layout.SmartRefreshLayout>
 
-    </cn.walmart.app.platform.home.view.AnimationNestedScrollView>
+    </cn.walmart.app.wemwidget.AnimationNestedScrollView>
 
     <include
         android:id="@+id/positioning_failed"

@@ -1,8 +1,5 @@
 package cn.walmart.app.widget.tabBar;
 
-import static cn.walmart.app.platform.MainFragment.TAB_INDEX_HOME;
-import static cn.walmart.app.platform.MainFragment.TAB_INDEX_MEMBER_CODE;
-
 import android.animation.TypeEvaluator;
 import android.animation.ValueAnimator;
 import android.content.Context;
@@ -35,7 +32,6 @@ import com.flyco.tablayout.utils.UnreadMsgUtils;
 import com.flyco.tablayout.widget.MsgView;
 
 import cn.walmart.app.R;
-import cn.walmart.app.login.AccountHelper;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package cn.walmart.app.popup;
+package cn.walmart.app.wemusercenter.dialog;
 
 import android.content.Context;
 import android.graphics.Color;

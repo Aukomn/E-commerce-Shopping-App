@@ -50,7 +50,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.fragment.CountDownTimerButton;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;

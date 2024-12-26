@@ -11,7 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
-import cn.walmart.app.platform.home.bean.PictureListBean;
+import cn.walmart.app.wemhome.bean.PictureListBean;
 import cn.walmart.app.platform.home.bean.PlatformPageSectionMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.widget.RatioImageView;

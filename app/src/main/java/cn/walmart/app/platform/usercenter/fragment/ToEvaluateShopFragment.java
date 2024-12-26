@@ -72,7 +72,7 @@ import cn.walmart.app.platform.usercenter.bean.LocalMedia;
 import cn.walmart.app.platform.usercenter.bean.SATISFACTIONDataBean;
 import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianDataBean;
 import cn.walmart.app.platform.usercenter.layoutmanage.FlowLayoutNewManager;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
 import cn.walmart.app.utils.GlideUtils;

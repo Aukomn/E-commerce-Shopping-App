@@ -107,7 +107,7 @@ import cn.walmart.app.pay.dialog.PayPassDialog;
 import cn.walmart.app.pay.dialog.PayPassView;
 import cn.walmart.app.pay.fragment.PaymentResultFragment;
 import cn.walmart.app.pay.model.PayGatewayInfo;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.platform.goods.bean.ConnectBean;
 import cn.walmart.app.platform.goods.view.ConnectPop;
 import cn.walmart.app.wemutil.ScreenUtils;

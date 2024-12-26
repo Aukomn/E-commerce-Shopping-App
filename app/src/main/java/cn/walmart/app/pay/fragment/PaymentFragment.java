@@ -79,7 +79,7 @@ import cn.walmart.app.pay.dialog.PayPassView;
 import cn.walmart.app.pay.model.LiansPaymentChannelVO;
 import cn.walmart.app.pay.model.LiansPaymentInfo;
 import cn.walmart.app.pay.model.PayGatewayInfo;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemcart.bean.PlusVipBean;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.platform.usercenter.fragment.paymentsetting.SettingPayPasswordCodeFragment;

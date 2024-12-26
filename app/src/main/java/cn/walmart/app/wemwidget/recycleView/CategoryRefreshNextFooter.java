@@ -1,4 +1,4 @@
-package cn.walmart.app.widget.refresh;
+package cn.walmart.app.wemwidget.recycleView;
 
 import android.content.Context;
 import android.util.AttributeSet;

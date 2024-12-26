@@ -57,7 +57,7 @@ public class CategoryViewModel extends BaseViewModel {
             categoryData.postValue(new CategoryEntity());
             return;
         }
-        showLoading(context.requireContext());
+//        showLoading(context.requireContext());
         Map<String, Object> params = new ArrayMap<>();
         params.put("type", 1);
         params.put("pageType", 1);

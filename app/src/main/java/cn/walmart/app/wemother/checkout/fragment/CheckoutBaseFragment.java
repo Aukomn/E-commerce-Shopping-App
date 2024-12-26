@@ -14,7 +14,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.order.o2ohome.model.Ext;
 import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 import cn.walmart.app.order.platform.dialog.CouponListDialog;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DialogUtil;

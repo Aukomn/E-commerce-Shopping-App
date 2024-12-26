@@ -19,7 +19,6 @@ import org.greenrobot.eventbus.ThreadMode;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import butterknife.BindView;
@@ -31,15 +30,16 @@ import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.databinding.FragmentOrderBinding;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.flutter.FlutterConfig;
 import cn.walmart.app.flutter.HyperFlutterActivity;
 import cn.walmart.app.flutter.RealBackEvent;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.myorder.fragment.OrderListFragment;
-import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
 import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
 import io.flutter.embedding.android.FlutterActivity;
 import me.yokeyword.fragmentation.ISupportFragment;
 
@@ -192,9 +192,11 @@ public class OrderFragment extends BaseFragment {
         if (latLng == null) {
             latLng = LocationAddressInfo.buildDefault().latLng;
         }
+
+        ;
         startActivity(new FlutterActivity.NewEngineIntentBuilder(HyperFlutterActivity.class)
                 .initialRoute("/sgo/order?uid=" + uid + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude)
-                .dartEntrypointArgs(Collections.singletonList("order"))
+                .dartEntrypointArgs(FlutterConfig.getEntryArgs("order"))
                 .build(getContext()));
     }
 

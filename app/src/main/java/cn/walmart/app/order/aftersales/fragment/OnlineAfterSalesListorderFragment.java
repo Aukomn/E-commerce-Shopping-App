@@ -51,7 +51,7 @@ import cn.walmart.app.order.aftersales.dialog.SelectTimeResultDialog;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.order.o2ohome.adapter.StoreAfterListSonAdapter;
 import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.PriceUtils;
 import io.reactivex.Observer;

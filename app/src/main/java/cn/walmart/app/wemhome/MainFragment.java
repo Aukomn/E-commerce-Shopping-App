@@ -1,4 +1,4 @@
-package cn.walmart.app.platform;
+package cn.walmart.app.wemhome;
 
 import android.annotation.SuppressLint;
 import android.media.MediaPlayer;
@@ -22,21 +22,18 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 import butterknife.BindView;
-import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.wemcategory.CategoryFragment;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.event.CartEvent;
 import cn.walmart.app.event.CartNumberEvent;
@@ -45,17 +42,12 @@ import cn.walmart.app.event.PushEvent;
 import cn.walmart.app.event.PushOnlineEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.event.UserEvent;
+import cn.walmart.app.flutter.FlutterConfig;
 import cn.walmart.app.flutter.HyperFlutterActivity;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.wemcart.fragment.CartContainerFragment;
-import cn.walmart.app.wemcart.fragment.CartFragment;
-import cn.walmart.app.wemhome.bean.ReleasePageBean;
-import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
-import cn.walmart.app.wemusercenter.UserCenterFragment;
-
 import cn.walmart.app.push.PushAction;
 import cn.walmart.app.push.PushReport;
 import cn.walmart.app.utils.CacheUtil;
@@ -63,6 +55,13 @@ import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.ShakeHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToMemberCodeUtil;
+import cn.walmart.app.wemcart.fragment.CartContainerFragment;
+import cn.walmart.app.wemcart.fragment.CartFragment;
+import cn.walmart.app.wemcategory.CategoryFragment;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
+import cn.walmart.app.wemhome.bean.TemplateVariableBean;
+import cn.walmart.app.wemusercenter.UserCenterFragment;
+import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.widget.addcart.AddCartAnimation;
 import cn.walmart.app.widget.addcart.cartAnimationListener;
 import cn.walmart.app.widget.tabBar.TabEntity;
@@ -240,7 +239,7 @@ public class MainFragment extends BaseFragment {
 //                .withRightClick(new View.OnClickListener() {
 //                    @Override
 //                    public void onClick(View v) {
-                        getActivity().moveTaskToBack(true);
+        getActivity().moveTaskToBack(true);
 //                    }
 //                })
 //                .showPopupWindow();
@@ -315,7 +314,7 @@ public class MainFragment extends BaseFragment {
         }
         startActivity(new FlutterActivity.NewEngineIntentBuilder(HyperFlutterActivity.class)
                 .initialRoute("/sgo/main?uid=" + uid + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude)
-                .dartEntrypointArgs(Collections.singletonList("main"))
+                .dartEntrypointArgs(FlutterConfig.getEntryArgs("main"))
                 .build(getContext()));
     }
 
@@ -544,7 +543,7 @@ public class MainFragment extends BaseFragment {
                         Log.e("goods", "getCartCount--" + throwable.getMessage());
                     });
         } else {
-            updateTabViewBadge(0,null);
+            updateTabViewBadge(0, null);
         }
     }
 
@@ -599,7 +598,7 @@ public class MainFragment extends BaseFragment {
                 }
                 break;
             case TabBarEvent.EVENT_TYPE_BADGE:
-                updateTabViewBadge(event.getBadgeNumber(),null);
+                updateTabViewBadge(event.getBadgeNumber(), null);
                 break;
             case TabBarEvent.EVENT_TYPE_CHANGED:
                 if (TabBarEvent.PAGE_HOME == event.getPageType())

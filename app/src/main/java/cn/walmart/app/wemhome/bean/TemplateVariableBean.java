@@ -2,9 +2,6 @@ package cn.walmart.app.wemhome.bean;
 
 import java.util.List;
 
-import cn.walmart.app.platform.home.bean.BackgroundBean;
-import cn.walmart.app.platform.home.bean.BtnShowBean;
-import cn.walmart.app.platform.home.bean.CubeBean;
 import cn.walmart.app.platform.home.bean.DefaultColorBean;
 import cn.walmart.app.platform.home.bean.GrouponDeliveryLabelBgColor;
 import cn.walmart.app.platform.home.bean.GrouponFoolJumpBean;
@@ -15,13 +12,9 @@ import cn.walmart.app.platform.home.bean.ImmediatelyColorBean;
 import cn.walmart.app.platform.home.bean.LeftIcon;
 import cn.walmart.app.platform.home.bean.MagicCubesBean;
 import cn.walmart.app.platform.home.bean.NavigationBean;
-import cn.walmart.app.platform.home.bean.PictureListBean;
 import cn.walmart.app.platform.home.bean.SeckillDownTimeColorBean;
 import cn.walmart.app.platform.home.bean.SeckillFoolJumpBean;
 import cn.walmart.app.platform.home.bean.SlideShowBean;
-import cn.walmart.app.platform.home.bean.SubActiveColorBean;
-import cn.walmart.app.platform.home.bean.SubDefaultColorBean;
-import cn.walmart.app.platform.home.bean.TabsBean;
 import cn.walmart.app.platform.home.bean.VideoInfoBean;
 import cn.walmart.app.wemwidget.LinkBean;
 
@@ -47,7 +40,6 @@ public class TemplateVariableBean {
     private List<String> use;
     private List<PictureListBean> pictureList;
     private List<NavigationBean> navigation;
-    private CubeBean cdata;
     private List<HeatMapDataBean> data;
     private List<ImagesBean> images;
     private List<SlideShowBean> items;
@@ -1000,13 +992,6 @@ public class TemplateVariableBean {
     }
     public List<NavigationBean> getNavigation() {
         return navigation;
-    }
-
-    public void setCdata(CubeBean cdata) {
-        this.cdata = cdata;
-    }
-    public CubeBean getCdata() {
-        return cdata;
     }
 
     public void setData(List<HeatMapDataBean> data) {

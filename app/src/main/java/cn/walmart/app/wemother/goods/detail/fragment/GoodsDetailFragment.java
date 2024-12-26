@@ -38,7 +38,7 @@ import cn.walmart.app.event.AddCartSuccessEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.utils.AddToCartAnimator;
 import me.yokeyword.fragmentation.SupportFragment;
 

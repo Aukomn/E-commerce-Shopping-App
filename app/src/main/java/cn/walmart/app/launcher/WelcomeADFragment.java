@@ -12,7 +12,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.launcher.bean.ADInfoPhp;
 import cn.walmart.app.login.fragment.SplashCountDownTimerButton;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemhome.WidgetsSkipHelper;
 
 import butterknife.BindView;

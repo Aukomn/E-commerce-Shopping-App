@@ -47,7 +47,7 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.usercenter.fragment.ZiTiMoreOrderDetailFragment;
 import cn.walmart.app.platform.usercenter.fragment.ZiTiOrderDetailFragment;
 import cn.walmart.app.popup.PermissionExplainPopup;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.qrcode.QRCodeUtils;
 import cn.walmart.app.qrcode.widget.QRCodeInputView;
 import cn.walmart.app.qrcode.widget.QRCodeScanBackgroundView;

@@ -1,4 +1,4 @@
-package cn.walmart.app.wemwidget;
+package cn.walmart.app.wemusercenter.dialog;
 
 import android.Manifest;
 import android.content.Context;

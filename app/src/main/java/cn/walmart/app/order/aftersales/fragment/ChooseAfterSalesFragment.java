@@ -63,7 +63,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
-import cn.walmart.app.address.viewmodel.AddressViewModel;
+import cn.walmart.app.wemother.AddressViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;

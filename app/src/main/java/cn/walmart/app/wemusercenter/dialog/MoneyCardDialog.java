@@ -1,4 +1,4 @@
-package cn.walmart.app.dialog;
+package cn.walmart.app.wemusercenter.dialog;
 
 import static cn.walmart.app.utils.StringUtil.floatToString;
 
@@ -18,6 +18,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.dialog.BaseDialog;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.wemusercenter.adapter.UserMoneyCardListAdapter;
