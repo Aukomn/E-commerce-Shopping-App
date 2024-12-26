@@ -29,6 +29,7 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 import com.amap.api.maps2d.model.LatLng;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
@@ -497,7 +498,7 @@ public class UserCenterFragment extends BaseFragment {
             return;
         }
         List<PlatformPageMultiItem> platformPageMultiItemList = transformDataForProvider(releasePageBean);
-        List<String> pictureListBeans = null;
+        List<PictureListBean> pictureListBeans = new ArrayList<>();
         if (null != platformPageMultiItemList && 0 < platformPageMultiItemList.size()) {
             PlatformPageMultiItem platformPageMultiItem = platformPageMultiItemList.get(0);
                 if (null != platformPageMultiItem) {
@@ -505,7 +506,11 @@ public class UserCenterFragment extends BaseFragment {
                         if (null != platformPageMultiItem.getModuleListBean().getTemplateVariable()) {
                             ReleasePageBean.ModuleListBean moduleListBean = platformPageMultiItem.getModuleListBean();
                             if (null != moduleListBean) {
-                                pictureListBeans = moduleListBean.getTemplateVariable().getList();
+                                List<String> picString = moduleListBean.getTemplateVariable().getList();
+                                Gson gson = new Gson();
+                                for (String pic : picString){
+                                    pictureListBeans.add(gson.fromJson(pic, PictureListBean.class));
+                                }
                             }
                             if (null != pictureListBeans && pictureListBeans.size() > 0) {
                                 //展示ad
