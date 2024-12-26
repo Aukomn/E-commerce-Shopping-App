@@ -107,8 +107,9 @@ public class NewServiceShopDetailAdapter extends RecyclerView.Adapter<NewService
                 boolean isLianshenGroup = false;
                 if (shopBean.getPromotionIcon() != null && !shopBean.getPromotionIcon().isEmpty()) {
                     for (PromotionIcon icon : shopBean.getPromotionIcon()) {
-                        if ("联盛团".equals(icon.getIconText())){
+                        if ("联盛团".equals(icon.getIconText())) {
                             isLianshenGroup = true;
+                            break;
                         }
                     }
                 }

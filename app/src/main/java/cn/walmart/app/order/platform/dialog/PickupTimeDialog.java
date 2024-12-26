@@ -43,9 +43,9 @@ public class PickupTimeDialog extends BaseDialog {
     private RecyclerView rvCatalogue;
     private RecyclerView rvCatalogueContent;
 
-    private List<String> catalogueList = new ArrayList<>();;
+    private final List<String> catalogueList = new ArrayList<>();
 
-    private Map<String, List<String>> hashMap = new HashMap<>();
+    private final Map<String, List<String>> hashMap = new HashMap<>();
 
     private CatalogueAdapter catalogueAdapter;
     private static CatalogueContentAdapter catalogueContentAdapter;
@@ -182,11 +182,7 @@ public class PickupTimeDialog extends BaseDialog {
         @Override
         protected void convert(@NonNull BaseViewHolderExt holder, String item) {
             holder.setText(R.id.tv_time, item);
-            if (holder.getLayoutPosition() == selectTimeItem) {
-                holder.setGone(R.id.iv_desc, true);
-            } else {
-                holder.setGone(R.id.iv_desc, false);
-            }
+            holder.setGone(R.id.iv_desc, holder.getLayoutPosition() == selectTimeItem);
         }
     }
 

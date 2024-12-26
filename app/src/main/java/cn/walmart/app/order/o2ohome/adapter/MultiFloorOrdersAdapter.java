@@ -63,12 +63,12 @@ import butterknife.BindView;
 
 public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBean, BaseViewHolderExt> {
 
-    private BaseFragment fragment;
+    private final BaseFragment fragment;
     private boolean isMultiFloor;//是否是多业态
     private boolean isSplitOrder;//是否是拆单
     private boolean isTextChangedProgrammatically;//备注是否是赋值
 
-    private HashMap<String,String> reMakeMap=new HashMap<>();
+    private final HashMap<String,String> reMakeMap=new HashMap<>();
 
     private void setReMake(String reMake,WalmartCheckoutBean item) {
        reMakeMap.put(item.getDeliveryType()+"",reMake);
@@ -331,7 +331,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
     }
 
     private DeliveryTimeListDialog timeListDialog;
-    private Map<Long, WalmartCheckoutBean.EstimateTimeList> checkedMap = new HashMap<>();
+    private final Map<Long, WalmartCheckoutBean.EstimateTimeList> checkedMap = new HashMap<>();
     private void showDeliveryTime(List<WalmartCheckoutBean.EstimateDateTimeList> estimateDateTimeList, WalmartCheckoutBean item) {
         WalmartCheckoutBean.DeliveryMode deliveryMode = item.getDeliveryMode();
         if(deliveryMode != null){

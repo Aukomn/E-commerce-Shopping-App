@@ -63,7 +63,7 @@ import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ShareInfoBean;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.bean.ShareRequestItem;
@@ -208,7 +208,7 @@ public class ServiceOrderDetailFragment extends BaseFragment {
 
     String activityText;
     private String goodsId;
-    private ShareData shareData = new ShareData();
+    private final ShareData shareData = new ShareData();
     private ShareNavPopup shareNavPopup;//分享弹窗
 
     List<ExtFieldBean> tipsList = new ArrayList<>();//商品承诺list
@@ -361,11 +361,7 @@ public class ServiceOrderDetailFragment extends BaseFragment {
                 // 0：到家商家1：实物类商家2：跨境购商家3：服务类商家4：全平台
                 int operateType = detailInfo.getProductOperateType().getOperateType();
                 //判断是否是全球购，全球购传false支付方式只有微信和支付宝
-                if (operateType == 2) {
-                    showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), true);
-                } else {
-                    showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), false);
-                }
+                showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), operateType == 2);
 
                 //支付订单
 //                showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount());
@@ -741,7 +737,7 @@ public class ServiceOrderDetailFragment extends BaseFragment {
                     tv_shop_name_2.setText(result.data.storeName);
                     tv_shop_address.setText(result.data.detailAddress);
                     ll_all.setVisibility(View.VISIBLE);
-                    if (isClick == true) {
+                    if (isClick) {
                         AppUtil.openGaoDeMap(getContext(), mylat, mylong, Double.parseDouble(result.data.latitude), Double.parseDouble(result.data.longitude), result.data.storeName, city);
                     }
 
@@ -1431,7 +1427,8 @@ public class ServiceOrderDetailFragment extends BaseFragment {
                     }
                 });
 
-        if (shareBitmap != null) return;
+        if (shareBitmap != null) {
+        }
 
     }
 

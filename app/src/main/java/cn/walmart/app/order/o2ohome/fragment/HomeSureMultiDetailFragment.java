@@ -127,7 +127,7 @@ public class HomeSureMultiDetailFragment extends BaseFragment {
                     holder.setText(R.id.tv_goods_specs, builderTag.toString());
                 }
             }*/
-            holder.setText(R.id.tv_goods_price, "￥" + PriceUtils.zHuan2(productBean.getProductAmount()) + "");
+            holder.setText(R.id.tv_goods_price, "￥" + PriceUtils.zHuan2(productBean.getProductAmount()));
             holder.setText(R.id.tv_goods_count, "x" + productBean.getNum());
 
             //处方药标签

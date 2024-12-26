@@ -51,7 +51,7 @@ import cn.walmart.app.widget.CenteredImageSpan;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 public class GoodsListTwoAdapter extends BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     private int itemRadius;
     private int picRadius;
     private String addButtonColor;

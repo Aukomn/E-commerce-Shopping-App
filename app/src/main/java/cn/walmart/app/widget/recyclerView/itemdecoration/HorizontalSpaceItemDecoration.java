@@ -4,7 +4,7 @@ import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 public class HorizontalSpaceItemDecoration extends RecyclerView.ItemDecoration {
-    private int horizontalSpace;
+    private final int horizontalSpace;
     public HorizontalSpaceItemDecoration(int horizontalSpace) {
         this.horizontalSpace = horizontalSpace;
     }

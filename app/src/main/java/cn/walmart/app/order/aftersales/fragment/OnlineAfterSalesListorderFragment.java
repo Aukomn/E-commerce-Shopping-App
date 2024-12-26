@@ -68,7 +68,7 @@ import timber.log.Timber;
 public class OnlineAfterSalesListorderFragment extends BaseFragment {
     String limit = "10";
     int page = 1;
-    private List<AfterOrderBean.DataDTO> dataDTOList=new ArrayList<>();
+    private final List<AfterOrderBean.DataDTO> dataDTOList=new ArrayList<>();
     FragmentOnlineAftersaleslistorderBinding binding;
     SelectTimeResultDialog selectTimeResultDialog;
     SelectTimeDialog   selectTimeDialog;
@@ -112,10 +112,10 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     tv_apply.setVisibility(View.GONE);
                     ctl_apply.setVisibility(View.GONE);
                     tv_hintTime.setVisibility(View.GONE);
-                    tv_hintTime.setText(dataDTO.getReturnStatusNote()+"");
+                    tv_hintTime.setText(dataDTO.getReturnStatusNote());
                     String result = "0";
                     for (int index = 0; index < dataDTO.getReturnProduct().size(); index++) {
-                        result = BigDecimalUtils.add1(result, dataDTO.getReturnProduct().get(index).getReturnProductItemNum() + "").setScale(0, BigDecimal.ROUND_DOWN).toString();
+                        result = BigDecimalUtils.add1(result, dataDTO.getReturnProduct().get(index).getReturnProductItemNum() + "").setScale(0, RoundingMode.DOWN).toString();
                     }
                     tv_number.setText("共" + result + "件");
                     if (dataDTO.getType() == 3 && !TextUtils.isEmpty(dataDTO.getArriveStoreStartTime()) && dataDTO.getGoodsReturnType().equals("1")) {
@@ -278,7 +278,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
 
                         }else if(dataDTO.getType() == 3 && dataDTO.getGoodsReturnType().equals("0")){
 //                    Log.d("===")
-                            tv_pick_time.setText(""+dataDTO.getReturnStatusNote());
+                            tv_pick_time.setText(dataDTO.getReturnStatusNote());
                             tv_store_address.setText(dataDTO.getAddress());
                             tv_pick_time.setVisibility(View.VISIBLE);
                             ctl_address.setVisibility(View.VISIBLE);

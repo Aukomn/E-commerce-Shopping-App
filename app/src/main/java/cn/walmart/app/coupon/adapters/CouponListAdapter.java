@@ -1,12 +1,7 @@
 package cn.walmart.app.coupon.adapters;
 
 
-import android.text.Spannable;
-import android.text.SpannableString;
 import android.text.TextUtils;
-import android.text.style.DynamicDrawableSpan;
-import android.text.style.ImageSpan;
-import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -18,23 +13,14 @@ import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.request.RequestOptions;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 
-import java.text.DateFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
-import java.util.TimeZone;
 
 import cn.walmart.app.R;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
-import cn.walmart.app.detail.utils.AmountUtil;
-import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.OtfUtil;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 

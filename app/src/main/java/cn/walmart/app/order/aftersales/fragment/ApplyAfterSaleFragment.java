@@ -242,8 +242,7 @@ public class ApplyAfterSaleFragment extends BaseFragment {
                         final byte[] bytes = FileUtil.toByteArray(inputStream);
                         final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
 
-                        StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);
-                        String str = stringBuilder.toString();
+                        String str = "data:image/png;base64," + photoBase64;
                         Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
 
                         HashMap<String, String> map = new HashMap<>();
@@ -751,11 +750,7 @@ public class ApplyAfterSaleFragment extends BaseFragment {
 //            tv_return.setText("￥ " + allMoney);
             afterSaleGoodsItemAdapter.notifyDataSetChanged();
             //单独处理
-            if(isChecked && type == 1){
-                updateAfterSaleGoods(items, true);
-            } else {
-                updateAfterSaleGoods(items, false);
-            }
+            updateAfterSaleGoods(items, isChecked && type == 1);
 
         }
     }

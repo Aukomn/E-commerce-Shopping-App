@@ -47,7 +47,7 @@ import cn.walmart.app.wemcategory.model.SecondaryCategoryEntity;
 import cn.walmart.app.wemcategory.data.SortType;
 import cn.walmart.app.wemcategory.adapter.ThreeCategoryAdapter;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.CategoryEvent;

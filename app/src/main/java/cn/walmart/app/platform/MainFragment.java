@@ -48,13 +48,14 @@ import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.flutter.HyperFlutterActivity;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
-import cn.walmart.app.platform.cart.fragment.CartFragment;
+import cn.walmart.app.wemcart.fragment.CartContainerFragment;
+import cn.walmart.app.wemcart.fragment.CartFragment;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.wemusercenter.UserCenterFragment;
+
 import cn.walmart.app.push.PushAction;
 import cn.walmart.app.push.PushReport;
 import cn.walmart.app.utils.CacheUtil;

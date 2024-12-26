@@ -79,11 +79,11 @@ public class NewStorePayCouponDialog extends BaseDialog implements View.OnClickL
     //不可以使用优惠券数据
     List<CouponItemBean> mCanNotUseCouponList = new ArrayList<>();
 
-    private OfflineInitOrderBean.DataBean allCouponData;
+    private final OfflineInitOrderBean.DataBean allCouponData;
     String shopId;
     private int mType;//0可用券页面  1为不可用
-    private int canUserNum;
-    private int noCanUserNum;
+    private final int canUserNum;
+    private final int noCanUserNum;
 
     // 用户输入的金额
     private double mOriginPayMoney = 0.0d;
@@ -102,20 +102,20 @@ public class NewStorePayCouponDialog extends BaseDialog implements View.OnClickL
 
     FrameLayout mFlNoCouponHolder;
 
-    private CouponsItemAdapter adapter;
+    private final CouponsItemAdapter adapter;
     private CommonTabLayout mInnerTabLy;
-    private QRCodeScanFragment.OnScanResultListener listener;
+    private final QRCodeScanFragment.OnScanResultListener listener;
 
     private CouponItemBean mPlatformCoupons, mStoreCoupons, mOtherCoupons;
     private CouponItemBean mTempPlatformCoupons, mTempStoreCoupons, mTempOtherCoupons;
 
     private int mCurPageNum = 1;
-    private int mPageSize = 15;
+    private final int mPageSize = 15;
 
-    private double actualPayAmount;
+    private final double actualPayAmount;
 
-    private List<Integer> couponTypeList = new ArrayList<>();
-    private List<Long> themeIdTypeList = new ArrayList<>();
+    private final List<Integer> couponTypeList = new ArrayList<>();
+    private final List<Long> themeIdTypeList = new ArrayList<>();
 
     public NewStorePayCouponDialog(Context context, OfflineInitOrderBean.DataBean allCouponData, SupportFragment fragment, QRCodeScanFragment.OnScanResultListener listener, OnConpouSelect onConpouSelect, double mOriginPayMoney, String shopId) {
         super(context);
@@ -249,11 +249,7 @@ public class NewStorePayCouponDialog extends BaseDialog implements View.OnClickL
      */
     private void checkNoMoreData(int total) {
         adapter.loadMoreComplete();
-        if (mCurPageNum * mPageSize >= total) {
-            adapter.setEnableLoadMore(false);
-        } else {
-            adapter.setEnableLoadMore(true);
-        }
+        adapter.setEnableLoadMore(mCurPageNum * mPageSize < total);
     }
 
 
@@ -345,7 +341,6 @@ public class NewStorePayCouponDialog extends BaseDialog implements View.OnClickL
             ImageView iv_about_expire = helper.getView(R.id.iv_about_expire);
             iv_about_expire.setVisibility(subTime < DateUtil.ONE_DAY_MILLS ? View.VISIBLE : View.GONE);
             CheckBox checkBox = helper.getView(R.id.cb_item_choice);
-            ;
             checkBox.setChecked(item.getSelected() == 1);
             checkBox.setEnabled(item.isCouponsEnable());
             checkBox.setVisibility(item.getIsAvailable() == 1 ? View.VISIBLE : View.INVISIBLE);
@@ -427,10 +422,8 @@ public class NewStorePayCouponDialog extends BaseDialog implements View.OnClickL
                                     storeCouponSelectedAmount += couponListBean.getCouponValue();
                                 }
                             }
-                            boolean isClickZheKou = false;
-                            if (item.getCouponDiscountType() == 1) {//点了折扣券，其他的都取消
-                                isClickZheKou = true;
-                            }
+                            boolean isClickZheKou = item.getCouponDiscountType() == 1;
+                            //点了折扣券，其他的都取消
                             if (actualPayAmount <= platformCouponSelectedAmount + storeCouponSelectedAmount && !isClickZheKou) {
                                 return;
                             }
@@ -624,7 +617,7 @@ public class NewStorePayCouponDialog extends BaseDialog implements View.OnClickL
             if (!price.contains(".")) {
                 return price;
             }
-            String temp = price.substring(price.indexOf(".") + 1, price.length());
+            String temp = price.substring(price.indexOf(".") + 1);
             if (!TextUtils.isEmpty(temp) && Integer.parseInt(temp) <= 0) {
                 return price.substring(0, price.indexOf("."));
             } else {

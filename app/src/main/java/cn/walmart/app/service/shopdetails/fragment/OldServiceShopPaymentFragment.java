@@ -402,7 +402,6 @@ public class OldServiceShopPaymentFragment extends BaseFragment implements NewSt
             public void onClick(View v) {
                 if (TextUtils.isEmpty(edOriginAmount.getText().toString().trim())) {
                     ToastUtil.alert(getContext(), "请输入消费金额");
-                    return;
                 }
                 /*mDialog = new NewStorePayCouponDialog(getContext(), mCouponDataList, OldServiceShopPaymentFragment.this, new QRCodeScanFragment.OnScanResultListener() {
                     @Override

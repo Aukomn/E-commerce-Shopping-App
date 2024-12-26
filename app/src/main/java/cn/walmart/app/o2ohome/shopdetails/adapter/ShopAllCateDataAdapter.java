@@ -38,8 +38,8 @@ import java.util.List;
  * 商品列表数据
  */
 public class ShopAllCateDataAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, BaseViewHolderExt> {
-    private int roundCornerSize;
-    private String mShopOpenState;
+    private final int roundCornerSize;
+    private final String mShopOpenState;
 
     public ShopAllCateDataAdapter(String shopId, @Nullable List<MultiItemEntity> data) {
         super(data);

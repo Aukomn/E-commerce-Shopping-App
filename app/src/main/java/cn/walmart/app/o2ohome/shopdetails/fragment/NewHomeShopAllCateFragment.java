@@ -44,7 +44,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.wemcategory.view.CategoryPopup;
 import cn.walmart.app.wemcategory.viewmodel.CategoryViewModel;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.o2ohome.shopdetails.adapter.AllHotWorkRecommendAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.CategoryAdapter;
@@ -62,6 +62,7 @@ import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimerHelper;
 import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemwidget.recycleView.CenterLinearLayoutManager;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -131,7 +132,7 @@ public class NewHomeShopAllCateFragment extends HomeShopBaseFragment implements 
     private int mLeftTagSelectPos = 0;
     private ShopAllCateDataAdapter shopDataAdapter;
 
-    private int mPageNum = 10;
+    private final int mPageNum = 10;
     private String shopOpenState;
     LinearLayoutManager linearLayoutManager;
 

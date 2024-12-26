@@ -426,9 +426,7 @@ public class ShopInfo implements Parcelable {
         if (d1 < 0 && d2 < 0) return false;
 
         //重叠或者相交一个点
-        if ((a1 * b2) - (a2 * b1) == 0.0f) return false;
-
-        return true;
+        return (a1 * b2) - (a2 * b1) != 0.0f;
     }
 
 

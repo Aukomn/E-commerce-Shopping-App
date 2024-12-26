@@ -182,9 +182,9 @@ public class HomeShopDetailsFragment extends HomeShopBaseFragment implements Loc
 
     private int mIsCollectShop;
     private ShopDetailBean mShopDetailBean;
-    private ArrayList<Fragment> fragments = new ArrayList<>();
+    private final ArrayList<Fragment> fragments = new ArrayList<>();
 
-    private List<ConnectBean> connectBeans = new ArrayList<>();//联系商家弹窗需要的数据，包括电话号码、客服id
+    private final List<ConnectBean> connectBeans = new ArrayList<>();//联系商家弹窗需要的数据，包括电话号码、客服id
     /**
      * 第一个电话
      */
@@ -198,7 +198,7 @@ public class HomeShopDetailsFragment extends HomeShopBaseFragment implements Loc
 
     private int height;
 
-    private boolean mNeedClose = false;
+    private final boolean mNeedClose = false;
 
     //商品id
     private String mpId;
@@ -704,11 +704,8 @@ public class HomeShopDetailsFragment extends HomeShopBaseFragment implements Loc
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     mIsCollectShop = result.getData().getIsFavorite();
-                    if (result.getData().getIsFavorite() == 0) {//未收藏
-                        setCollectIcon(true);
-                    } else {
-                        setCollectIcon(false);
-                    }
+                    //未收藏
+                    setCollectIcon(result.getData().getIsFavorite() == 0);
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
                     Log.e("TAG111", "getCollectedState: " + throwable.getMessage());
@@ -735,11 +732,8 @@ public class HomeShopDetailsFragment extends HomeShopBaseFragment implements Loc
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(ReleasePageBeans -> {
                     //配置首页
-                    if (ReleasePageBeans.getData() != null) {
-                        initView(true);
-                    } else {//没有配置
-                        initView(false);
-                    }
+                    //没有配置
+                    initView(ReleasePageBeans.getData() != null);
 
                 }, throwable -> {
                     DialogUtil.dismissYJGLoadingDialog();

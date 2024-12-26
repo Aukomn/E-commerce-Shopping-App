@@ -33,7 +33,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.shopdetails.adapter.HotWorkRecommendAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.ShopDataAdapter;
@@ -436,7 +436,7 @@ public class HomeShopDetailsSearchFragment extends HomeShopBaseFragment {
         }
         map.put("platformId", 3);
         map.put("isAllChannel", 1);
-        map.put("mCategoryIds", sortId + "");//
+        map.put("mCategoryIds", sortId);//
         map.put("pageNo", page);
         map.put("keyword", mKeyword);
 

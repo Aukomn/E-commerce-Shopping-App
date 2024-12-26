@@ -234,7 +234,7 @@ public class PaymentMethodPopup extends BasePopupWindow {
                     Log.d("====getMessage==","=="+result.toString());
                     mRechargeChannelItemAdapter.setNewData(PayGatewayInfo.getInstance().getPayGatewayList(result, false, true));
                     if(!result.getCode().equals("0")){
-                        mFragment.showToast(""+result.getMessage());
+                        mFragment.showToast(result.getMessage());
                     }
                 }, throwable -> {
 //                    mFragment.showToast(""+throwable.getMessage());
@@ -290,7 +290,7 @@ public class PaymentMethodPopup extends BasePopupWindow {
                         cb_item_choice.setEnabled(false);
                         cb_item_choice.setClickable(false);
                     }
-                    String ye = "当前可用余额（"+"<b><font color=\'#111314\'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal)+ "</font></b>" +"）";
+                    String ye = "当前可用余额（"+ "<b><font color='#111314'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal)+ "</font></b>" +"）";
                     helper.setText(R.id.tv_gift_card_tips, Html.fromHtml(ye));
                 }
             } else {
@@ -313,12 +313,7 @@ public class PaymentMethodPopup extends BasePopupWindow {
 
                     List<PaymentChannelVO> data = getData();
                     for (PaymentChannelVO channelItem : data) {
-                        if(possion==helper.getLayoutPosition()){
-
-                            channelItem.setChoice(true);
-                        }else {
-                            channelItem.setChoice(false);
-                        }
+                        channelItem.setChoice(possion == helper.getLayoutPosition());
                     }
                     notifyDataSetChanged();
                 }

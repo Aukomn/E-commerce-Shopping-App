@@ -12,6 +12,7 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.gson.Gson;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 import cn.walmart.app.R;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
@@ -62,12 +63,12 @@ public class ApplySaleListAdapter extends BaseQuickAdapter<MyorderdetailOrderBea
                   }
 
                    if(BigDecimalUtils.compareBig1(supportedReturnTypesDTO.getReturnedReturnProductItemNum(),"0")){
-                       tv_applyreturnamount.setText("已售后"+new BigDecimal(supportedReturnTypesDTO.getReturnedReturnProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString()+"件");
+                       tv_applyreturnamount.setText("已售后"+new BigDecimal(supportedReturnTypesDTO.getReturnedReturnProductItemNum()).setScale( 0, RoundingMode.DOWN).toString()+"件");
                        tv_applyreturnamount.setVisibility(View.VISIBLE);
                    }else {
                        tv_applyreturnamount.setVisibility(View.GONE);
                    }
-                  tv_number.setText("×"+new BigDecimal(supportedReturnTypesDTO.getAvailableReturnProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString());
+                  tv_number.setText("×"+new BigDecimal(supportedReturnTypesDTO.getAvailableReturnProductItemNum()).setScale( 0, RoundingMode.DOWN).toString());
                   tv_apply_num.setText(itemsDTO.getApplynum());
                   if(itemsDTO.checked!=null&&itemsDTO.getChecked().equals("1")){
                       iv_check.setBackgroundResource(R.mipmap.icon_check);

@@ -201,7 +201,7 @@ public class PlatformCheckoutFragment extends CheckoutBaseFragment {
     /**
      * 自提地址id
      */
-    private HashMap<Integer, Integer> selfPositionIdMap = new HashMap<>();
+    private final HashMap<Integer, Integer> selfPositionIdMap = new HashMap<>();
 
     private boolean isCouponGoods;//券商品
     public static final String EXTRA_IS_COUPON_GOODS = "is_coupon_goods";
@@ -564,10 +564,8 @@ public class PlatformCheckoutFragment extends CheckoutBaseFragment {
         if (mAddressLy.getVisibility() == View.VISIBLE) {
             if (mCurrentBean != null && mCurrentBean.getReceiver() != null) {
                 CheckoutBean.Receiver receiver = mCurrentBean.getReceiver();
-                String address = receiver.getCityName() + "" + receiver.getDetailAddress();
-                if (TextUtils.isEmpty(address)) {
-                    return false;
-                }
+                String address = receiver.getCityName() + receiver.getDetailAddress();
+                return !TextUtils.isEmpty(address);
             } else {
                 return false;
             }
@@ -703,7 +701,7 @@ public class PlatformCheckoutFragment extends CheckoutBaseFragment {
         if (mAddressLy.getVisibility() == View.VISIBLE) {
             if (mCurrentBean != null && mCurrentBean.getReceiver() != null) {
                 CheckoutBean.Receiver receiver = mCurrentBean.getReceiver();
-                String address = receiver.getCityName() + "" + receiver.getDetailAddress();
+                String address = receiver.getCityName() + receiver.getDetailAddress();
                 if (TextUtils.isEmpty(address)) {
                     ToastUtil.alertCenter(getContext(), "请新增收货地址");
                     return false;

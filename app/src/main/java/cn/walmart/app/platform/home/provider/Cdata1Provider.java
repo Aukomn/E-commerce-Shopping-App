@@ -27,7 +27,7 @@ import java.util.List;
 
 //魔方1
 public class Cdata1Provider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     //背景色
     String pageBgColor;
     private boolean showChoice;

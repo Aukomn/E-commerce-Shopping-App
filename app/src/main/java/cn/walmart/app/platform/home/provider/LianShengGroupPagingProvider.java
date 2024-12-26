@@ -77,7 +77,7 @@ import timber.log.Timber;
 
 //首页挂件--联盛团挂件(分页)
 public class LianShengGroupPagingProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     //自提团背景颜色值
     String selfPickLabelBgColor;
     //快递团背景颜色值
@@ -136,11 +136,7 @@ public class LianShengGroupPagingProvider extends BaseItemProvider<PlatformPageM
         ReleasePageBean.ModuleListBean module = item.getModuleListBean();
         final TemplateVariableBean templateVariableBean = module.getTemplateVariable();
         String tuanZhangId = CacheUtil.getObject(App.getInstance(), Constants.TUAN_ZHANG_ID);
-        if (!StringUtil.isEmpty(tuanZhangId)) {
-            isTuanZhang = true;
-        } else {
-            isTuanZhang = false;
-        }
+        isTuanZhang = !StringUtil.isEmpty(tuanZhangId);
 
         selfPickLabelBgColor = templateVariableBean.getGrouponSelfPickLabelBgColor().getLabelColor();
         deliveryLabelBgColor = templateVariableBean.getGrouponDeliveryLabelBgColor().getLabelColor();
@@ -501,7 +497,7 @@ public class LianShengGroupPagingProvider extends BaseItemProvider<PlatformPageM
             recommendGoodsRV.setAdapter(mAdapter);
 
         }
-    };
+    }
 
     private SpannableString getPrice(String price) {
         SpannableString spanColor = new SpannableString(price);

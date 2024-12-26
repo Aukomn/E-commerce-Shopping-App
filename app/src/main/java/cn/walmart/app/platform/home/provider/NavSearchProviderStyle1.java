@@ -20,7 +20,7 @@ import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 //导航搜索框样式一
 public class NavSearchProviderStyle1 extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public NavSearchProviderStyle1(BaseFragment mFragment) {
         this.mFragment = mFragment;

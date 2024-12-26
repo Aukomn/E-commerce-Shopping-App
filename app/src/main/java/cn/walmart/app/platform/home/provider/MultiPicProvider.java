@@ -40,7 +40,7 @@ import java.util.List;
 
 //首页挂件--单列多图
 public class MultiPicProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     //背景色
     String pageBgColor;
     private boolean showChoice;
@@ -106,7 +106,6 @@ public class MultiPicProvider extends BaseItemProvider<PlatformPageMultiItem, Ba
                             if (linearLayout != null) {
                                 ViewGroup.LayoutParams params = linearLayout.getLayoutParams();
                                 params.width = LinearLayout.LayoutParams.MATCH_PARENT;
-                                ;
                                 params.height = itemWidth * height / width;
                                 linearLayout.setLayoutParams(params);
                                 if (item.getSrc().indexOf("gif")!=-1) {
@@ -139,7 +138,7 @@ public class MultiPicProvider extends BaseItemProvider<PlatformPageMultiItem, Ba
         if (mRecyclerView.getItemDecorationCount() == 0) {
             // recyclerview 回收导致重复添加 ItemDecoration
             mRecyclerView.addItemDecoration(new HorizontalDividerItemDecoration.Builder(mContext)
-                    .size((int) (SizeUtil.pxFormDip(margin / 2, mContext)))
+                    .size(SizeUtil.pxFormDip(margin / 2, mContext))
                     .colorResId(R.color.color_transparent)
                     .build());
         }

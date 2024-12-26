@@ -89,7 +89,7 @@ public class HomeShopDetailCouponsFragment extends HomeShopBaseFragment {
     private String mPhoneNum;
 
     private int mCurPage = 1;
-    private int mPageNum = 10;
+    private final int mPageNum = 10;
     private int mTotalCount = 0;
 
     public static HomeShopDetailCouponsFragment getInstance(String mShopId, String phone, CouponItemBean couponsInfo) {
@@ -341,11 +341,7 @@ public class HomeShopDetailCouponsFragment extends HomeShopBaseFragment {
     }
 
     private void checkNoMoreData() {
-        if (mCurPage * mPageNum >= mTotalCount) {
-            shopDataAdapter.setEnableLoadMore(false);
-        } else {
-            shopDataAdapter.setEnableLoadMore(true);
-        }
+        shopDataAdapter.setEnableLoadMore(mCurPage * mPageNum < mTotalCount);
     }
 
     @Override

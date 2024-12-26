@@ -50,7 +50,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/appBar">
 
-        <cn.walmart.app.detail.widget.DynamicFlexboxLayout
+        <cn.walmart.app.wemother.goods.detail.widget.DynamicFlexboxLayout
             android:id="@+id/flex"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -141,7 +141,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <cn.walmart.app.detail.widget.CartIconView
+        <cn.walmart.app.wemother.goods.detail.widget.CartIconView
             android:id="@+id/view_cart_icon"
             android:layout_width="56dp"
             android:layout_height="56dp"

@@ -36,7 +36,7 @@ import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 //首页挂件--标题
 public class TitleProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     //背景色
     String pageBgColor;
     private boolean showChoice;

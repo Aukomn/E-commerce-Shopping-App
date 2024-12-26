@@ -7,7 +7,7 @@ import java.util.List;
 
 public class StoreShopMultiItem implements MultiItemEntity {
 
-    private int itemType;
+    private final int itemType;
     private List<StoreShopVO.ShowAllBean> storeTicketList;
     private List<RateVO> storeRateList;
     private ShopVO shopVO;

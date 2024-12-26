@@ -62,15 +62,15 @@ public class DeliveryTimeListDialog extends BaseDialog {
     private StateButton sb_sure;
     WalmartCheckoutBean.EstimateTimeList checkTimeItem;
 
-    private List<String> catalogueList;
-    private Map<String, List<WalmartCheckoutBean.EstimateTimeList>> hashMap;
+    private final List<String> catalogueList;
+    private final Map<String, List<WalmartCheckoutBean.EstimateTimeList>> hashMap;
     @SuppressLint("SimpleDateFormat")
-    private SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+    private final SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
     private int selectTodayItem = 0;
-    private String merchantId = "";
+    private final String merchantId = "";
     TextView tv_title;
 
-    private BaseFragment fragment;
+    private final BaseFragment fragment;
 
     private View bg_view;
     private Map<Long, WalmartCheckoutBean.EstimateTimeList> checkedMap = new HashMap<>();

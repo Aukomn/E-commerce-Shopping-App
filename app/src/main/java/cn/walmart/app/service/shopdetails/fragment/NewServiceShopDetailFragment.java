@@ -61,7 +61,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.globalshop.adapter.GlobalCouponsItemAdapter;
 import cn.walmart.app.group.fragment.GroupHomeFragment;
 import cn.walmart.app.login.AccountHelper;
@@ -221,7 +221,7 @@ public class NewServiceShopDetailFragment extends BaseFragment implements View.O
     private ShopSearchBean mShopGoodsData;
     private NewServiceShopDetailAdapter mAdapter;
 
-    private List<ConnectBean> connectBeans = new ArrayList<>();//联系商家弹窗需要的数据，包括电话号码、客服id
+    private final List<ConnectBean> connectBeans = new ArrayList<>();//联系商家弹窗需要的数据，包括电话号码、客服id
     /**
      * 第一个电话
      */
@@ -1154,7 +1154,6 @@ public class NewServiceShopDetailFragment extends BaseFragment implements View.O
 
         if (shop_latitude == 0 && shop_longitude == 0) {
             showToast("店铺经纬度不存在");
-            return;
         }
 
     }

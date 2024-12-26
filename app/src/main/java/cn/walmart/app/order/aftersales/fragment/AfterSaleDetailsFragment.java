@@ -44,6 +44,7 @@ import com.wanglu.photoviewerlibrary.PhotoViewer;
 import org.json.JSONObject;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -557,7 +558,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 String totalresult = "0";
 
                                 for (int index = 0; index < returnProductList.size(); index++) {
-                                    totalresult = BigDecimalUtils.add1(totalresult, returnProductList.get(index).getNum() + "").setScale(0, BigDecimal.ROUND_DOWN).toString();
+                                    totalresult = BigDecimalUtils.add1(totalresult, returnProductList.get(index).getNum() + "").setScale(0, RoundingMode.DOWN).toString();
                                 }
                                 tv_total_amount.setText("共" + totalresult + "件");
 
@@ -668,7 +669,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                                 if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getGoodReceiverName())) {
                                     tv_name_phone.setText(orderdetailreturnBean.getData().getGoodReceiverName() + "  " + orderdetailreturnBean.getData().getGoodReceiverMobile());
-                                    tv_consigneeAddress.setText("" + orderdetailreturnBean.getData().getFullGoodReceiverAddress());
+                                    tv_consigneeAddress.setText(orderdetailreturnBean.getData().getFullGoodReceiverAddress());
                                 }
 
 
@@ -743,7 +744,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 tv_arrivestorestarttime.setText(Html.fromHtml(timeContent));
             }
         } else {
-            tv_arrivestorestarttime.setText(""+orderdetailreturnBeandto.getReturnStatusNote());
+            tv_arrivestorestarttime.setText(orderdetailreturnBeandto.getReturnStatusNote());
 
         }
     }
@@ -982,9 +983,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         TextView tv_mendianMessage=inflateCard.findViewById(R.id.tv_mendianMessage);
         TextView tv_mendianAddress=inflateCard.findViewById(R.id.tv_mendianAddress);
         TextView tv_mendianPhone=inflateCard.findViewById(R.id.tv_mendianPhone);
-        tv_mendianMessage.setText(""+result.data.storeName);
-        tv_mendianAddress.setText(""+result.data.provinceName+result.data.cityName+result.data.regionName+result.data.detailAddress);
-        tv_mendianPhone.setText(""+result.data.contactMobileNo);
+        tv_mendianMessage.setText(result.data.storeName);
+        tv_mendianAddress.setText(result.data.provinceName+result.data.cityName+result.data.regionName+result.data.detailAddress);
+        tv_mendianPhone.setText(result.data.contactMobileNo);
 
         popupWindowShop.setOnDismissListener(new PopupWindow.OnDismissListener() {
             @Override

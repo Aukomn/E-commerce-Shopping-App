@@ -55,7 +55,7 @@ import cn.walmart.app.bean.GoodsListItemBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
+import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.TabSelectEvent;
 import cn.walmart.app.login.AccountHelper;
@@ -116,7 +116,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     TabAdapterStyle2 mAdapter;  //  tab页签对应adapter
 
     private BaseViewHolderExt mhelper;
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     CmsHomeAdapter cmsHomeAdapter;
     //页签挂件id
     long tabId;
@@ -124,9 +124,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     String pageBgColor;
     private RecyclerView rvAllKindsTab;  //  tab列表recyclerView
     private AllKindsTabAdapter mAllKindsAdapter;
-    private String TAG = this.getClass().getSimpleName();
+    private final String TAG = this.getClass().getSimpleName();
     private RecyclerView mGoodsRV;
-    private List<GoodModuleDataBean.ListObj> mCatList = new ArrayList<>(); //  商品列表
+    private final List<GoodModuleDataBean.ListObj> mCatList = new ArrayList<>(); //  商品列表
 
     //  商品列表adapter
     private BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> mGoodsAdapter;
@@ -139,9 +139,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     //  是否可以加载下一页商品数据
     private boolean canLoadMore;
     private int curTabPos;  //  当前选中tab位置
-    private boolean showHermesLabel = true;//是否展示营销标签 控制 ：满促、优惠券 标签
-    private boolean showCorner = true;//商品角标；（仅控制： 右上角、左上角位置标签）
-    private boolean showLinePrice = true;//是否显示划线价
+    private final boolean showHermesLabel = true;//是否展示营销标签 控制 ：满促、优惠券 标签
+    private final boolean showCorner = true;//商品角标；（仅控制： 右上角、左上角位置标签）
+    private final boolean showLinePrice = true;//是否显示划线价
 
     private GoodsListItemAdapter mGoodsListAdapter;
 

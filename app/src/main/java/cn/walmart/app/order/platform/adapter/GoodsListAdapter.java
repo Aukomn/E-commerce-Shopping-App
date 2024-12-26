@@ -22,7 +22,7 @@ import java.util.List;
  * @date 2021/8/9 11:03 AM
  */
 public class GoodsListAdapter extends BaseQuickAdapter<CheckoutBean.ProductList, BaseViewHolderExt> {
-    private Context mContext;
+    private final Context mContext;
 
     public GoodsListAdapter(Context context, @Nullable List<CheckoutBean.ProductList> data) {
         super(R.layout.platform_checkout_goods_item, data);
@@ -54,7 +54,7 @@ public class GoodsListAdapter extends BaseQuickAdapter<CheckoutBean.ProductList,
         }
 
         if (!TextUtils.isEmpty(item.getCheckProductAttr())) {
-            helper.setText(R.id.tv_standards, builderTag.toString() + "," + item.getCheckProductAttr());
+            helper.setText(R.id.tv_standards, builderTag + "," + item.getCheckProductAttr());
         } else {
             helper.setText(R.id.tv_standards, builderTag.toString());
         }

@@ -328,8 +328,8 @@ public class PlatformHomeFragment extends BaseFragment {
     private AddressViewModel mAddressViewModel;
     private boolean mShouldScroll;
     private int mToPostion;
-    private List<ThreeColumnsTitle> mAllCateS = new ArrayList<>();
-    private String TAG = "PlatformHomeFragment";
+    private final List<ThreeColumnsTitle> mAllCateS = new ArrayList<>();
+    private final String TAG = "PlatformHomeFragment";
     private YJGEmptyView emptyView = null;
 
     private boolean isHomeModel = true;
@@ -1021,9 +1021,9 @@ public class PlatformHomeFragment extends BaseFragment {
             cipher.init(Cipher.ENCRYPT_MODE, secretKey);
             // 进行加密
             byte[] encryptedData = cipher.doFinal("Hello World123".getBytes(StandardCharsets.UTF_8));
-            String str = new String(encryptedData, "UTF-8"); // 指定字符编码为UTF-8
+            String str = new String(encryptedData, StandardCharsets.UTF_8); // 指定字符编码为UTF-8
 
-            Log.d("=====加密==",str+"");
+            Log.d("=====加密==", str);
             // 查看密钥是否存在
             if (keyStore.containsAlias("KeyStoreAlias")) {
                 // 密钥存在
@@ -1037,9 +1037,9 @@ public class PlatformHomeFragment extends BaseFragment {
             cipher.init(Cipher.DECRYPT_MODE, secretKey, new GCMParameterSpec(128, cipher.getIV()));
             // 解密数据
             byte[] decryptedData = cipher.doFinal(encryptedData);
-            String str2 = new String(decryptedData, "UTF-8"); // 指定字符编码为UTF-8
+            String str2 = new String(decryptedData, StandardCharsets.UTF_8); // 指定字符编码为UTF-8
 
-            Log.d("=====解密==",str2+"");
+            Log.d("=====解密==", str2);
 
 
         } catch (KeyStoreException e) {
@@ -1318,9 +1318,7 @@ public class PlatformHomeFragment extends BaseFragment {
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
             String latestDate = sdf.format(new Date(latestTimeStamp));
             String todayDate = sdf.format(new Date());
-            if (latestDate != null && latestDate.equals(todayDate)) {
-                return false;
-            }
+            return latestDate == null || !latestDate.equals(todayDate);
         }
         return true;
     }
@@ -1672,7 +1670,7 @@ public class PlatformHomeFragment extends BaseFragment {
     public void showTab() {
         List<TabsBean> tabs = tabTVB.getTabs();
         if (mAllCateS.isEmpty()) {
-            Log.e("plaframHome", "position--tabCate--" + mAllCateS.toString());
+            Log.e("plaframHome", "position--tabCate--" + mAllCateS);
             //默认选中的tab项
             int defaultTabItem = defaultTab == 0 ? tabTVB.getDefaultTab() : defaultTab;
             for (int i = 0; i < tabs.size(); i++) {

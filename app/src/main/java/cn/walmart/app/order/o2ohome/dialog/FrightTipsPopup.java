@@ -84,7 +84,7 @@ public class FrightTipsPopup extends BasePopupWindow {
                     .setGone(R.id.rl_fees_tip, !StringUtil.isEmpty(item.descByCheckout))
                     .setText(R.id.tv_fees_tip, "运费："+item.descByCheckout)
                     .setGone(R.id.rl_other_fees_tip, !StringUtil.isEmpty(item.descByOther))
-                    .setText(R.id.tv_other_fees_tip, "其他说明："+item.descByOther);;
+                    .setText(R.id.tv_other_fees_tip, "其他说明："+item.descByOther);
         }
     }
 

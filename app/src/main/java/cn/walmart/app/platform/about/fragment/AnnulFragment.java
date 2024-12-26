@@ -5,17 +5,13 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
 
 import com.gyf.immersionbar.BarHide;
 import com.gyf.immersionbar.ImmersionBar;
@@ -24,8 +20,6 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 import cn.walmart.app.R;
@@ -36,21 +30,11 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.group.GroupFragment;
-import cn.walmart.app.login.fragment.PrivacyAgreementText;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.about.dialog.AnnulAccountDialog;
 import cn.walmart.app.platform.about.event.GoHomeEvent;
-import cn.walmart.app.platform.cart.bean.NewCartBean;
-import cn.walmart.app.platform.cart.fragment.CartFragment;
-import cn.walmart.app.platform.dialog.SwitchYtaiDialog;
 import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.ToastUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

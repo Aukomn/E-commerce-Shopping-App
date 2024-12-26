@@ -105,7 +105,7 @@ public class ServiceCheckoutFragment extends CheckoutBaseFragment {
     /**
      * 保存商品规格
      */
-    private Map<Long, List<ServiceBean>> serviceBeanMap = new HashMap<>();
+    private final Map<Long, List<ServiceBean>> serviceBeanMap = new HashMap<>();
 
     public static ServiceCheckoutFragment newInstance(ArrayList<String> cartIds) {
         return newInstance(cartIds, "", 0);
@@ -373,7 +373,7 @@ public class ServiceCheckoutFragment extends CheckoutBaseFragment {
      * 商品列表
      */
     class GoodsListAdapter extends BaseQuickAdapter<CheckoutBean.ProductList, BaseViewHolderExt> {
-        private String mStoreId;
+        private final String mStoreId;
 
         public GoodsListAdapter(@Nullable List<CheckoutBean.ProductList> data, String storeId) {
             super(R.layout.service_checkout_goods_item, data);

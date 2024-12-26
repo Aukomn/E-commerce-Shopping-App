@@ -76,7 +76,7 @@ import timber.log.Timber;
 
 //首页挂件--一行三列(分页)
 public class ThreeColumnsPagingProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     GoodsItemAdapter goodsItemAdapter;
 
     static final int PAGE_SIZE = 12;
@@ -143,11 +143,7 @@ public class ThreeColumnsPagingProvider extends BaseItemProvider<PlatformPageMul
         displayNav = item.getModuleListBean().getTemplateVariable().getDisplayNav();
         displayBuyBtn = item.getModuleListBean().getTemplateVariable().getDisplayBuyBtn();
         String tuanZhangId = CacheUtil.getObject(App.getInstance(), Constants.TUAN_ZHANG_ID);
-        if (!StringUtil.isEmpty(tuanZhangId)) {
-            isTuanZhang = true;
-        } else {
-            isTuanZhang = false;
-        }
+        isTuanZhang = !StringUtil.isEmpty(tuanZhangId);
 
         final RecyclerView recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
         if(goodsItemAdapter == null) {

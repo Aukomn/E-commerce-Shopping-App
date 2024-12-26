@@ -91,7 +91,7 @@ public class NearbyShopsPagingProvider extends BaseItemProvider<PlatformPageMult
     //是否是最后一个挂件
     private boolean isLastWidgets;
 
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     BaseViewHolderExt helper;
     ShopListAdapter shopListAdapter;
     private List<GoodsSearchBean.NavCategoryTreeResult> navCategoryTreeResult;
@@ -108,7 +108,7 @@ public class NearbyShopsPagingProvider extends BaseItemProvider<PlatformPageMult
     private SortPop sortPop;
     private ProviderScreenPop screenPop;
     //筛选条件
-    private Map<String, String> filterMap = new HashMap<>();
+    private final Map<String, String> filterMap = new HashMap<>();
 
     //背景色
     String pageBgColor;
