@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.home.fragment;
+package cn.walmart.app.wemhome;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -109,7 +109,6 @@ import cn.walmart.app.event.UserInfoSavedEvent;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
-import cn.walmart.app.wemhome.MsgCentreFragment;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.ActivityCodeMessageBean;
 import cn.walmart.app.wemhome.bean.BackgroundBean;

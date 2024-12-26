@@ -46,7 +46,6 @@ import cn.walmart.app.flutter.FlutterConfig;
 import cn.walmart.app.flutter.HyperFlutterActivity;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.push.PushAction;
 import cn.walmart.app.push.PushReport;

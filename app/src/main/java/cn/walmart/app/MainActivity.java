@@ -34,7 +34,7 @@ import cn.walmart.app.event.PushEvent;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.launcher.PrivacyEmptyFragment;
 import cn.walmart.app.order.myorder.bean.ImageLocalMedia;
-import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.usercenter.bean.LocalMedia;
 import cn.walmart.app.push.PushAction;
 import cn.walmart.app.utils.CacheUtil;

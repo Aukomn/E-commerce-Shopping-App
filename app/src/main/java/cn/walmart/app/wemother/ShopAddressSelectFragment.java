@@ -62,7 +62,7 @@ import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.o2ohome.model.ShopInfo;
-import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
+import cn.walmart.app.wemhome.selectcity.activities.SelectCityActivity;
 import cn.walmart.app.utils.PreferenceUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.App;

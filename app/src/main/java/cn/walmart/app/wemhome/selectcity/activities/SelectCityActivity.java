@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.home.selectcity.activities;
+package cn.walmart.app.wemhome.selectcity.activities;
 
 import android.Manifest;
 import android.content.Context;
@@ -45,11 +45,11 @@ import cn.walmart.app.R;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.platform.home.selectcity.binding.Bind;
-import cn.walmart.app.platform.home.selectcity.binding.ViewBinder;
-import cn.walmart.app.platform.home.selectcity.model.CityEntity;
-import cn.walmart.app.platform.home.selectcity.utils.JsonReadUtil;
-import cn.walmart.app.platform.home.selectcity.view.LetterListView;
+import cn.walmart.app.wemhome.selectcity.binding.Bind;
+import cn.walmart.app.wemhome.selectcity.binding.ViewBinder;
+import cn.walmart.app.wemhome.selectcity.model.CityEntity;
+import cn.walmart.app.wemhome.selectcity.utils.JsonReadUtil;
+import cn.walmart.app.wemhome.selectcity.view.LetterListView;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.KeyboardUtils;
 import cn.walmart.app.widget.SeaEditText;

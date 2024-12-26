@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.home.fragment;
+package cn.walmart.app.wemhome;
 
 import android.os.Build;
 import android.os.Bundle;

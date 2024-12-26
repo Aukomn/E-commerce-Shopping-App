@@ -34,7 +34,7 @@ import java.util.Objects;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
-import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
+import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.utils.MySpannableString;

@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.home.selectcity.view;
+package cn.walmart.app.wemhome.selectcity.view;
 
 import android.content.Context;
 import android.util.AttributeSet;

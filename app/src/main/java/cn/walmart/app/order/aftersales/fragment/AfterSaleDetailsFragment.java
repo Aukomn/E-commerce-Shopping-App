@@ -772,7 +772,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
 
                                 } else {
-                                    cn.walmart.app.platform.home.selectcity.utils.ToastUtils.show(commonResultBean.getMessage());
+                                    cn.walmart.app.wemhome.selectcity.utils.ToastUtils.show(commonResultBean.getMessage());
                                 }
                             }
                             hideLoading();
