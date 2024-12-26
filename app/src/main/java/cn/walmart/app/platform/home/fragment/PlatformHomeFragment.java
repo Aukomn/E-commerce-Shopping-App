@@ -89,6 +89,8 @@ import javax.crypto.spec.GCMParameterSpec;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.shimmerlayout.Skeleton;
+import cn.walmart.app.shimmerlayout.SkeletonScreen;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.address.bean.AddressListItem;
@@ -281,6 +283,9 @@ public class PlatformHomeFragment extends BaseFragment {
 
     @BindView(R.id.tv_message_badge_style_A)
     BadgeValueTextView badgeValueTextView;
+
+    @BindView(R.id.ly_search_bar_style_A)
+    ConstraintLayout ly_search_bar_style_A;
 
     QuickPopup mFullScreenPlayerPopup;
 
@@ -548,6 +553,15 @@ public class PlatformHomeFragment extends BaseFragment {
      */
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPositionerSuccess(AddressChangeSuccessEvent event) {
+        if(skeletonScreen!=null){
+            skeletonScreen.hide();
+            new Handler().postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    ly_search_bar_style_A.setVisibility(View.VISIBLE);
+                }
+            },1000);
+        }
         if (!isHomeModel) return;
         switch (event.getType()) {
             case AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS:
@@ -784,6 +798,7 @@ public class PlatformHomeFragment extends BaseFragment {
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
         EventBus.getDefault().register(this);
+        starShimmerLayout();
         if (isHomeModel) {
             mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
             mAddressViewModel.addressInfosLiveData.observe(this, new Observer<List<AddressListItem>>() {
@@ -865,6 +880,17 @@ public class PlatformHomeFragment extends BaseFragment {
         imagePopup = new ImagePopup(getContext());
         initRecyclerView();
 //        saveKeyStoreData();
+    }
+    private SkeletonScreen skeletonScreen;
+    //骨架屏
+    private void starShimmerLayout(){
+        StatusTopBar(true);
+        skeletonScreen = Skeleton.bind(rl_home_bg)
+                .load(R.layout.layout_home_layout_skeleton)
+                .angle(0)
+                .duration(1200)
+                .color(R.color.color_F3F5F6)
+                .show();
     }
 
     /**
