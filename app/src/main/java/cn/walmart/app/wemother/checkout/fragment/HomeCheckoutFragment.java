@@ -85,7 +85,7 @@ import cn.walmart.app.wemother.checkout.view.GoodsTotalLayout;
 import cn.walmart.app.wemother.checkout.view.InvoiceLayout;
 import cn.walmart.app.wemother.checkout.view.NewComersLayout;
 import cn.walmart.app.wemother.checkout.view.PromotionLayout;
-import cn.walmart.app.wemother.OrderFragment;
+import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
 import cn.walmart.app.wemother.checkout.adapter.MultiFloorOrdersAdapter;
 import cn.walmart.app.wemother.checkout.popup.CheckoutPaymentPopup;
 import cn.walmart.app.order.o2ohome.dialog.DeliveryTimeListDialog;

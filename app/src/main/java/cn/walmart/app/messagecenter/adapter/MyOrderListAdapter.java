@@ -7,7 +7,7 @@ import androidx.annotation.NonNull;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 
 import cn.walmart.app.R;
-import cn.walmart.app.order.myorder.bean.OrderListBean;
+import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;

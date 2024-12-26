@@ -44,7 +44,7 @@ import cn.walmart.app.order.aftersales.bean.AfterSalesReasonsBean;
 import cn.walmart.app.order.aftersales.bean.RefundCauseBean;
 import cn.walmart.app.order.aftersales.bean.RefundChangeNumBean;
 import cn.walmart.app.order.aftersales.bean.RefundProductParametersBean;
-import cn.walmart.app.order.myorder.bean.OrderListBean;
+import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.popup.AfterSalesReasonsPopup;
 import cn.walmart.app.utils.DialogUtil;

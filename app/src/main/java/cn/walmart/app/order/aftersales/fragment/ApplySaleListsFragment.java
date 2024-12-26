@@ -30,7 +30,7 @@ import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
+import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.order.o2ohome.adapter.ApplySaleListAdapter;
 import cn.walmart.app.order.o2ohome.adapter.ApplySaleListFinshAdapter;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;

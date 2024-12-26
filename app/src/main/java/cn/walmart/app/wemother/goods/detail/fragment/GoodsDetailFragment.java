@@ -27,6 +27,8 @@ import java.util.Objects;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentGoodsDetailBinding;
+import cn.walmart.app.shimmerlayout.Skeleton;
+import cn.walmart.app.shimmerlayout.SkeletonScreen;
 import cn.walmart.app.wemother.goods.detail.module.ModuleFeature;
 import cn.walmart.app.wemother.goods.detail.module.ModuleProduct;
 import cn.walmart.app.wemother.goods.detail.module.ModuleReviews;
@@ -82,9 +84,22 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         super.onViewCreated(view, savedInstanceState);
         EventBus.getDefault().register(this);
     }
+    private SkeletonScreen skeletonScreen;
+    //骨架屏
+    private void starShimmerLayout(){
+//        StatusTopBar(true);
+        skeletonScreen = Skeleton.bind(binding.rootContainer)
+                .load(R.layout.layout_goodsdetail_layout_skeleton)
+                .angle(0)
+                .duration(1200)
+                .color(R.color.color_F3F5F6)
+                .show();
+
+    }
 
     @Override
     protected void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
+        starShimmerLayout();
         initArguments();
         initViewModel();
         initView();
@@ -121,6 +136,9 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             binding.nestedScrollView.setVisibility(it ? View.VISIBLE : View.INVISIBLE);
             binding.clBottomLayout.setVisibility(it ? View.VISIBLE : View.INVISIBLE);
             binding.layoutNetworkError.getRoot().setVisibility(it ? View.GONE : View.VISIBLE);
+            if(skeletonScreen!=null){
+                skeletonScreen.hide();
+            }
         });
         viewModel.productVO.observe(this, it -> {
             if (binding == null) return;

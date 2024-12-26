@@ -39,7 +39,7 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.popup.PaymentTipsPopup;
-import cn.walmart.app.wemother.OrderFragment;
+import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
 import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.pay.dialog.PayPassDialog;
