@@ -40,7 +40,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.pay.bean.PayFailResult;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.wemmodel.PaymentChannelVO;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;

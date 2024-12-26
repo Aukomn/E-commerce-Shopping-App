@@ -54,7 +54,7 @@ import cn.walmart.app.pay.bean.PayFailResult;
 import cn.walmart.app.pay.bean.PromotionMsgBean;
 import cn.walmart.app.pay.bean.RechargeAmountBean;
 import cn.walmart.app.pay.model.PayGatewayInfo;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.wemmodel.PaymentChannelVO;
 import cn.walmart.app.platform.usercenter.fragment.ConsumptionDetailsListFragment;
 import cn.walmart.app.wemorder.allorder.fragment.Invoicing.InvoicingListFragment;
 import cn.walmart.app.platform.usercenter.fragment.RechargeBillListFragment;

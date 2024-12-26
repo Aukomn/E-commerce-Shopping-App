@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.wemmodel.PaymentChannelVO;
 
 //外部支付方式
 public class PayGatewayInfo {
