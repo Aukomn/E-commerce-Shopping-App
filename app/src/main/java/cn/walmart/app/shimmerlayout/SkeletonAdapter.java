@@ -3,9 +3,9 @@ package cn.walmart.app.shimmerlayout;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
+import androidx.annotation.IntRange;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.geetest.common.support.IntRange;
 
 import io.supercharge.shimmerlayout.ShimmerLayout;
 

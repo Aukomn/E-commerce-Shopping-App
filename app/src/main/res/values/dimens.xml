@@ -50,6 +50,7 @@
     <dimen name="dp_104">104dp</dimen>
     <dimen name="dp_127">127dp</dimen>
     <dimen name="dp_136">136dp</dimen>
+    <dimen name="dp_200">200dp</dimen>
     <dimen name="dp_300">300dp</dimen>
     <dimen name="dp_730">730dp</dimen>
 

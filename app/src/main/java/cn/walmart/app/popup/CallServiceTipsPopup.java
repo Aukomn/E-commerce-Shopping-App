@@ -1,18 +1,10 @@
 package cn.walmart.app.popup;
 
-import static com.chinapay.mobilepayment.utils.Utils.activity;
-
 import android.Manifest;
 import android.content.Context;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.recyclerview.widget.RecyclerView;
-
-import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.listener.PermissionDeniedResponse;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
@@ -20,14 +12,8 @@ import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 
-import java.util.ArrayList;
-
 import cn.walmart.app.R;
-import cn.walmart.app.messagecenter.activity.CustomerServiceActivity;
-import cn.walmart.app.order.o2ohome.model.StoreInfoItemBean;
 import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import pub.devrel.easypermissions.EasyPermissions;
 import razerdp.basepopup.BasePopupWindow;
 
