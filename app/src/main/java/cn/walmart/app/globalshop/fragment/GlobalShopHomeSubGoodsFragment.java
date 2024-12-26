@@ -82,7 +82,7 @@ import cn.walmart.app.utils.GetBitmapUtil;
 import cn.walmart.app.utils.ShareWXHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;

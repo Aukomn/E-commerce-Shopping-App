@@ -57,7 +57,7 @@ import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.popup.PeriodCatePopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.refresh.DefaultRefreshFooter;

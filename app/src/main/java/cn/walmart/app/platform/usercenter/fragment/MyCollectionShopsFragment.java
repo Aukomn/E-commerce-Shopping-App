@@ -16,13 +16,11 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView;
 import cn.walmart.app.platform.usercenter.bean.CollectShopInfoBean;
 import cn.walmart.app.platform.usercenter.bean.CollectionShopBean;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 

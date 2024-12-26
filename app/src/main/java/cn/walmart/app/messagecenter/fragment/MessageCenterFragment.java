@@ -22,7 +22,7 @@ import cn.walmart.app.messagecenter.bean.MessageListBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.widget.BadgeValueTextView;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 
 import java.util.HashMap;
 import java.util.List;

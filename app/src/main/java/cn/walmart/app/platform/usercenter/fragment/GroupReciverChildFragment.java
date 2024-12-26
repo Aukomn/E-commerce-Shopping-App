@@ -17,7 +17,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.event.GroupListEvent;
 import cn.walmart.app.platform.usercenter.adapters.ZiTiItemAdapter;
 import cn.walmart.app.platform.usercenter.bean.GroupReciverBean;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 

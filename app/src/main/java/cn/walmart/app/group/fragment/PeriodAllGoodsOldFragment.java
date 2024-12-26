@@ -74,7 +74,7 @@ import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.TagTextView;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.refresh.DefaultRefreshFooter;
 import cn.walmart.app.widget.tabBar.ScrollerTabLayout;

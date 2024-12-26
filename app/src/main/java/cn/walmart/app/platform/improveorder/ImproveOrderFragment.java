@@ -1,16 +1,10 @@
 package cn.walmart.app.platform.improveorder;
 
-import android.content.DialogInterface;
 import android.os.Bundle;
-import android.util.Log;
-import android.view.Gravity;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
 import android.widget.CheckBox;
 import android.widget.ImageView;
-import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -21,7 +15,6 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
@@ -37,16 +30,13 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.category.CategoryProductEntity;
-import cn.walmart.app.category.CategoryProductReq;
-import cn.walmart.app.category.FieldType;
+import cn.walmart.app.wemcategory.model.CategoryProductEntity;
+import cn.walmart.app.wemcategory.data.CategoryProductReq;
 import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.dialog.BaseBottomSheetDialog;
-import cn.walmart.app.dialog.BottomDialog;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;

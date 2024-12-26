@@ -1,6 +1,5 @@
 package cn.walmart.app.platform.usercenter.adapters;
 
-import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 
@@ -9,7 +8,6 @@ import androidx.annotation.Nullable;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.platform.usercenter.UserCenterFragment;
 import cn.walmart.app.platform.usercenter.bean.GroupReciverBean;
 import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.utils.ScreenUtil;

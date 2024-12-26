@@ -4,54 +4,40 @@ import android.app.Activity;
 import android.content.Intent;
 import android.text.TextUtils;
 
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import com.trello.rxlifecycle3.android.ActivityEvent;
 
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.List;
 
 import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.detail.fragment.GoodsDetailFragment;
-import cn.walmart.app.category.CategoryBackFragment;
+import cn.walmart.app.wemcategory.CategoryBackFragment;
 
 import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.launcher.PrivacyBigRoundDialog;
-import cn.walmart.app.launcher.PrivacyEmptyFragment;
 import cn.walmart.app.launcher.PrivacyViewModel;
 import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.launcher.bean.SignEntry;
-import cn.walmart.app.launcher.bean.SignEntryResponse;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
-import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
 import cn.walmart.app.order.myorder.fragment.OrderFragment;
 import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.RefBean;
 import cn.walmart.app.platform.home.fragment.HomeContainerFragment;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.platform.search.fragment.SearchAllFragment;
-import cn.walmart.app.platform.usercenter.fragment.MoneyCardFragment;
+import cn.walmart.app.wemusercenter.MoneyCardFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.H5WebFragment;
-import io.reactivex.Observable;
-import io.reactivex.SingleObserver;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.disposables.Disposable;
-import io.reactivex.schedulers.Schedulers;
 
 /**
  * link跳转动作处理(全局通用)

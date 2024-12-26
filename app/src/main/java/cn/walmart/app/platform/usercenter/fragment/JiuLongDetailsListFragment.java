@@ -16,20 +16,15 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.MemberInfoBean;
-import cn.walmart.app.platform.usercenter.bean.ConsumptionDetailsBean;
-import cn.walmart.app.platform.usercenter.bean.IntegralListBean;
 import cn.walmart.app.platform.usercenter.bean.JiuLongDetailsListBean;
 import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import butterknife.BindView;
 import io.reactivex.android.schedulers.AndroidSchedulers;

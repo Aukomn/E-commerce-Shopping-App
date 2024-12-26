@@ -57,7 +57,7 @@ import cn.walmart.app.platform.search.widget.SortPop;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.SeaEditText;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import razerdp.basepopup.BasePopupWindow;

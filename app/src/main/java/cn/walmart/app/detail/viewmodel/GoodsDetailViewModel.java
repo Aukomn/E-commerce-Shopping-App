@@ -10,7 +10,6 @@ import com.blankj.utilcode.util.ObjectUtils;
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -21,7 +20,7 @@ import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.HyperBaseViewModel;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.category.CategoryProductsPriceEntity;
+import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.detail.entity.EvaluateTag;
 import cn.walmart.app.detail.entity.GoodsDelivery;
 import cn.walmart.app.detail.entity.ReceiveCoupon;

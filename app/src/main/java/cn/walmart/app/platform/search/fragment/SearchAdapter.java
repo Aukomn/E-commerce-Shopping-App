@@ -3,18 +3,15 @@ package cn.walmart.app.platform.search.fragment;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.util.Log;
 import android.view.View;
 
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.chad.library.adapter.base.BaseMultiItemQuickAdapter;
-
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.category.CategoryProductAdapter;
-import cn.walmart.app.category.CategoryProductEntity;
+import cn.walmart.app.wemcategory.adapter.CategoryProductAdapter;
+import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 
 public class SearchAdapter extends CategoryProductAdapter {
 

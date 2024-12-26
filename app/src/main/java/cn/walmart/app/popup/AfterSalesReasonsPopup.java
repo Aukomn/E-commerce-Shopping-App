@@ -4,41 +4,24 @@ import android.content.Context;
 import android.view.Gravity;
 import android.view.View;
 import android.view.animation.Animation;
-import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.flyco.tablayout.CommonTabLayout;
-import com.flyco.tablayout.listener.CustomTabEntity;
-import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.order.aftersales.bean.LogisticsInfoBean;
 import cn.walmart.app.order.aftersales.bean.RefundCauseBean;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-import cn.walmart.app.widget.tabBar.TabEntity;
-import cn.walmart.app.widget.tabBar.listener.OnSimpleTabSelectListener;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
 import razerdp.basepopup.BasePopupWindow;
 import razerdp.util.SimpleAnimationUtils;
-import timber.log.Timber;
 
 /**
  * 京东售后原因

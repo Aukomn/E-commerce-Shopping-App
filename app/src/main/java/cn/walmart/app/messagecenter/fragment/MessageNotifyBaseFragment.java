@@ -3,7 +3,6 @@ package cn.walmart.app.messagecenter.fragment;
 import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -28,7 +27,7 @@ import cn.walmart.app.platform.home.bean.Link;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.WidgetsSkipHelper;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.refresh.DefaultRefreshFooter;
 

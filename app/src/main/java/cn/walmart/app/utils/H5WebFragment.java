@@ -61,7 +61,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.JsRO;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.category.CategoryBackFragment;
+import cn.walmart.app.wemcategory.CategoryBackFragment;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.dialog.AskDialog;

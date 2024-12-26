@@ -1,10 +1,7 @@
 package cn.walmart.app.platform.goods.bean;
 
-import android.text.TextUtils;
-
-import cn.walmart.app.category.CategoryProductsPriceEntity;
+import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
-import cn.walmart.app.platform.goods.model.ShopType;
 import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
 import cn.walmart.app.platform.home.bean.MinPurchaseQtyBean;
 import cn.walmart.app.platform.home.bean.PriceNewBean;

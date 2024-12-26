@@ -24,9 +24,6 @@ import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import cn.walmart.app.R;
 import cn.walmart.app.base.Constant;
-import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
-import cn.walmart.app.platform.search.adapter.LinearShopAdapter;
-import cn.walmart.app.platform.usercenter.UserCenterFragment;
 
 import java.util.ArrayList;
 import java.util.List;
