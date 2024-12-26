@@ -1,4 +1,4 @@
-package cn.walmart.app.order.o2ohome.adapter;
+package cn.walmart.app.wemorder.aftersale.adapter;
 
 import android.view.View;
 import android.widget.ImageView;
@@ -20,6 +20,7 @@ public class AfterSaleDetailsPicAdapter extends BaseQuickAdapter<String, BaseVie
     public AfterSaleDetailsPicAdapter() {
         super(R.layout.item_aftersaledetailspicadapter);
     }
+
 
     @Override
     protected void convert(@NonNull BaseViewHolder baseViewHolder, String s) {

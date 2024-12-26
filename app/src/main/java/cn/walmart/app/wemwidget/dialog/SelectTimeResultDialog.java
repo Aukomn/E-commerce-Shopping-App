@@ -1,4 +1,4 @@
-package cn.walmart.app.order.aftersales.dialog;
+package cn.walmart.app.wemwidget.dialog;
 
 import android.app.Dialog;
 import android.content.Context;
