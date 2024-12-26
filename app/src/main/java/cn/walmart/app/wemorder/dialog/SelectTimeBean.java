@@ -1,4 +1,4 @@
-package cn.walmart.app.order.aftersales.dialog;
+package cn.walmart.app.wemorder.dialog;
 
 import java.util.List;
 

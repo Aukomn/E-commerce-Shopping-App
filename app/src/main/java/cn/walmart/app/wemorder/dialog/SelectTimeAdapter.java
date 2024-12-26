@@ -1,10 +1,8 @@
-package cn.walmart.app.order.aftersales.dialog;
+package cn.walmart.app.wemorder.dialog;
 
 import android.graphics.Color;
-import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -12,10 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
-
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
 
 import cn.walmart.app.R;
 
@@ -39,7 +33,7 @@ public class SelectTimeAdapter   extends BaseQuickAdapter<SelectTimeBean.DataDTO
 //          }else {
 //              ll_timeView.setVisibility(View.GONE);
 //          }
-          Log.d("====isCanChoice==","=="+arriveStoreTimeListDTO.isCanChoice());
+//          Log.d("====isCanChoice==","=="+arriveStoreTimeListDTO.isCanChoice());
           if(arriveStoreTimeListDTO.isCanChoice()) {
               ll_timeView.setVisibility(View.VISIBLE);
           }else {

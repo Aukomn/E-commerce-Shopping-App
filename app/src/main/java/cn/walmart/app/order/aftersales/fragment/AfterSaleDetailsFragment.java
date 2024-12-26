@@ -48,7 +48,7 @@ import cn.walmart.app.order.aftersales.bean.MyorderdetailreturncancelBean;
 import cn.walmart.app.order.aftersales.bean.MyreverseordercenterBean;
 import cn.walmart.app.order.aftersales.bean.OrderdetailreturnBean;
 import cn.walmart.app.order.aftersales.bean.StoreInfoBean;
-import cn.walmart.app.order.aftersales.dialog.SelectTimeBean;
+import cn.walmart.app.wemorder.dialog.SelectTimeBean;
 import cn.walmart.app.wemwidget.dialog.SelectTimeDialog;
 import cn.walmart.app.wemwidget.dialog.SelectTimeResultDialog;
 import cn.walmart.app.wemorder.aftersale.adapter.AfterSaleDetailsAdapter;

@@ -1,4 +1,4 @@
-package cn.walmart.app.order.o2ohome.adapter;
+package cn.walmart.app.wemorder.aftersale.adapter;
 
 import android.util.Log;
 import android.view.View;

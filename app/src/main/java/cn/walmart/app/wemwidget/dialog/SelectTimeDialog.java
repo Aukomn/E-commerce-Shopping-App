@@ -3,7 +3,6 @@ package cn.walmart.app.wemwidget.dialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
@@ -26,8 +25,8 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.order.aftersales.dialog.SelectTimeAdapter;
-import cn.walmart.app.order.aftersales.dialog.SelectTimeBean;
+import cn.walmart.app.wemorder.dialog.SelectTimeAdapter;
+import cn.walmart.app.wemorder.dialog.SelectTimeBean;
 import cn.walmart.app.utils.ToastUtil;
 
 public class SelectTimeDialog extends Dialog {

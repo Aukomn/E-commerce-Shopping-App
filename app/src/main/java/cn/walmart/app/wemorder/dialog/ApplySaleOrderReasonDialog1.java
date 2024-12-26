@@ -1,4 +1,4 @@
-package cn.walmart.app.order.aftersales.dialog;
+package cn.walmart.app.wemorder.dialog;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -17,8 +17,6 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.DialogCancelOrderReason1Binding;
-import cn.walmart.app.databinding.DialogCancelOrderReasonBinding;
-import cn.walmart.app.order.platform.adapter.CancelOrderReasonAdapter;
 import cn.walmart.app.order.platform.adapter.CancelOrderReasonAdapter1;
 import cn.walmart.app.order.platform.bean.CancelOrderReason;
 
