@@ -23,6 +23,7 @@ import cn.walmart.app.mall.MallVO;
 import cn.walmart.app.platform.cart.bean.Shopcart;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
+import cn.walmart.app.utils.KeyStoreDecryption;
 import cn.walmart.app.utils.ToastUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -59,9 +60,9 @@ public class AccountHelper {
     private OnLoginHandler loginHandler;
 
     private AccountHelper() {
-        final String token = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.token", "");
-
-        this.token = token;
+        this.token = KeyStoreDecryption.getInstance()
+                .decrypt(CacheUtil.loadPrefsString(App.getInstance(),
+                        "com.yijiago.user.token", ""));
         this.shopcart = new Shopcart();
     }
 
@@ -124,7 +125,10 @@ public class AccountHelper {
 //                    }
 //                });
         //}
-        CacheUtil.savePrefs(App.getInstance(), "com.yijiago.user.token", token);
+
+        String encrypt = KeyStoreDecryption.getInstance().encrypt(token);
+        CacheUtil.savePrefs(App.getInstance(), "com.yijiago.user.token", encrypt);
+
     }
 
     /**
@@ -247,7 +251,6 @@ public class AccountHelper {
         CacheUtil.removePrefs(App.getInstance(), Constants.TUAN_ZHANG_ZITI_ID);
 
 
-
         walmartCookie mWalmartCookie = new walmartCookie(App.getInstance());
         mWalmartCookie.removeAll();
     }
@@ -289,7 +292,7 @@ public class AccountHelper {
     }
 
     public UserInfoBean getUserInfo() {
-        if (userInfo == null){
+        if (userInfo == null) {
             userInfo = new UserInfoBean();
         }
         return userInfo;

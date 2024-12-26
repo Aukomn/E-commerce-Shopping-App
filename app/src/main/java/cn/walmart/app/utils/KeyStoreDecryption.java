@@ -3,19 +3,16 @@ package cn.walmart.app.utils;
 import android.os.Build;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
-import android.util.Log;
+import android.text.TextUtils;
+import android.util.Base64;
 
-import java.nio.charset.StandardCharsets;
 import java.security.KeyStore;
 import java.security.SecureRandom;
-import java.util.Base64;
 
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
-
-import cn.walmart.app.base.App;
 
 public class KeyStoreDecryption {
     private static volatile KeyStoreDecryption instance;
@@ -39,93 +36,96 @@ public class KeyStoreDecryption {
 
 
     private static final String KEYSTORE_PROVIDER = "AndroidKeyStore";
-    private static final String AES_KEY_ALIAS = "my_aes_key";
+    private static final String AES_KEY_ALIAS = "my_key_alias";
     private static final String AES_TRANSFORMATION = "AES/GCM/NoPadding";
-    private String alias = "KeyStoreAlias"; // 密钥的别名
-    private final String NONCE_STRING="nonceString";
 
 
     // 生成并存储AES密钥
     public SecretKey create() throws Exception {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            KeyStore keyStore = KeyStore.getInstance(KEYSTORE_PROVIDER);
-            keyStore.load(null);
 
             KeyGenerator keyGenerator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, KEYSTORE_PROVIDER);
 
-            KeyGenParameterSpec spec = new KeyGenParameterSpec.Builder(
-                    alias,
+            KeyGenParameterSpec spec = new KeyGenParameterSpec.Builder(AES_KEY_ALIAS,
                     KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
                     .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
                     .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                    .setKeySize(256)
                     .build();
 
             keyGenerator.init(spec);
 
-            SecretKey secretKey = keyGenerator.generateKey();
-
-            CacheUtil.savePrefs(App.getInstance(), NONCE_STRING, nonceString());
-
-            return secretKey;
+            return keyGenerator.generateKey();
         }
         return null;
 
 
     }
 
-    private String nonceString(){
-        byte[] nonceBytes = new byte[12];
-        SecureRandom random = new SecureRandom();
-        random.nextBytes(nonceBytes);
-        return Base64.getEncoder().encodeToString(nonceBytes);
-    }
 
-    private GCMParameterSpec getGCMParameterSpec(){
-        String nonceString = CacheUtil.loadPrefsString(App.getInstance(), NONCE_STRING, "");
-        return new GCMParameterSpec(128, Base64.getDecoder().decode(nonceString));
+    private GCMParameterSpec getGCMParameterSpec(byte[] iv) {
+        return new GCMParameterSpec(128, iv);
     }
 
     public String encrypt(String encrypt) {
+        if (TextUtils.isEmpty(encrypt)) {
+            return "";
+        }
 
         try {
             KeyStore keyStore = KeyStore.getInstance(KEYSTORE_PROVIDER);
             keyStore.load(null);
-
-            SecretKey secretKey = (SecretKey) keyStore.getKey(AES_KEY_ALIAS, null);
-            if (secretKey == null) {
-                secretKey = create();
-                Log.i("aa-----","aaa");
-
+            if (!keyStore.containsAlias(AES_KEY_ALIAS)) {
+                create();
             }
 
-            Cipher cipher = Cipher.getInstance(AES_TRANSFORMATION);
-            cipher.init(Cipher.ENCRYPT_MODE, secretKey);
-            byte[] encryptedData = cipher.doFinal(encrypt.getBytes(StandardCharsets.UTF_8));
-            return Base64.getEncoder().encodeToString(encryptedData);
-        } catch (Exception e) {
-            Log.i("aa-----","eee"+e);
+            SecretKey secretKey = (SecretKey) keyStore.getKey(AES_KEY_ALIAS, null);
 
+//            KeyStore.SecretKeyEntry keyEntry = (KeyStore.SecretKeyEntry) keyStore.getEntry(AES_KEY_ALIAS, null);
+//            SecretKey secretKey = keyEntry.getSecretKey();
+
+
+            byte[] iv = new byte[12]; // 初始化向量长度，这里示例为12字节，可根据需求调整
+            new SecureRandom().nextBytes(iv);
+
+            Cipher cipher = Cipher.getInstance(AES_TRANSFORMATION);
+            cipher.init(Cipher.ENCRYPT_MODE, secretKey, getGCMParameterSpec(iv));
+
+            String encodedIv = Base64.encodeToString(iv, Base64.DEFAULT);
+
+            byte[] encryptedData = cipher.doFinal(encrypt.getBytes());
+            return encodedIv + ":" + Base64.encodeToString(encryptedData, Base64.DEFAULT);
+        } catch (Exception e) {
             return "";
         }
     }
 
     public String decrypt(String decrypt) {
-
+        if (TextUtils.isEmpty(decrypt)) {
+            return "";
+        }
         try {
             KeyStore keyStore = KeyStore.getInstance(KEYSTORE_PROVIDER);
             keyStore.load(null);
+//            KeyStore.SecretKeyEntry keyEntry = (KeyStore.SecretKeyEntry) keyStore.getEntry(AES_KEY_ALIAS, null);
+//            SecretKey secretKey = keyEntry.getSecretKey();
+
             SecretKey secretKey = (SecretKey) keyStore.getKey(AES_KEY_ALIAS, null);
-            Cipher cipher = Cipher.getInstance(AES_TRANSFORMATION, KEYSTORE_PROVIDER);
+            Cipher cipher = Cipher.getInstance(AES_TRANSFORMATION);
 
-            cipher.init(Cipher.DECRYPT_MODE, secretKey,new GCMParameterSpec(256, cipher.getIV())); // 初始化 Cipher 对象
+            // 先拆分出IV和加密数据
+            String[] parts = decrypt.split(":");
+            if (parts.length != 2) {
+                return "";
+            }
+            byte[] iv = Base64.decode(parts[0], Base64.DEFAULT);
+            byte[] encryptedBytes = Base64.decode(parts[1], Base64.DEFAULT);
 
-            byte[] ciphertext = Base64.getDecoder().decode(decrypt.getBytes(StandardCharsets.UTF_8));
-            byte[] plaintext = cipher.doFinal(ciphertext);
+            cipher.init(Cipher.DECRYPT_MODE, secretKey, getGCMParameterSpec(iv)); // 初始化 Cipher 对象
+
+            byte[] plaintext = cipher.doFinal(encryptedBytes);
             return new String(plaintext, "UTF-8");
         } catch (Exception e) {
-            Log.i("aa-----","ee"+e);
             return "";
         }
     }
