@@ -12,7 +12,6 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -29,13 +28,13 @@ import java.util.List;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
-import cn.walmart.app.base.FileWriteUtils;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
+import cn.walmart.app.wemorder.aftersale.ChooseAfterSalesFragment;
+import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.order.o2ohome.adapter.ApplySaleListAdapter;
 import cn.walmart.app.order.o2ohome.adapter.ApplySaleListFinshAdapter;
-import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.BigDecimalUtils;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;

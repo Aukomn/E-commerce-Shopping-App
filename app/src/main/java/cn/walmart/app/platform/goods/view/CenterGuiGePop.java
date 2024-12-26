@@ -22,7 +22,7 @@ import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.platform.goods.adapter.CenterGuiGeAdapter;
 import cn.walmart.app.platform.goods.bean.GuiGeBean;
 import cn.walmart.app.platform.goods.bean.GuiGePriceBean;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.business.BuyWidget;

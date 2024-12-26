@@ -15,7 +15,7 @@ import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.login.fragment.LoginFragment;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemcart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.home.bean.ActivityLinkBean;
 import cn.walmart.app.wemother.search.fragment.SearchAllFragment;

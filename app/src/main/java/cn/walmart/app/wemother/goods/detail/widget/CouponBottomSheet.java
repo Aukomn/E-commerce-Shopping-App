@@ -32,7 +32,7 @@ import java.util.List;
 import java.util.Objects;
 
 import cn.walmart.app.R;
-import cn.walmart.app.coupon.fragment.MyCouponDetail2Fragment;
+import cn.walmart.app.wemother.coupon.MyCouponDetail2Fragment;
 import cn.walmart.app.databinding.LayoutCouponBottomSheetBinding;
 import cn.walmart.app.databinding.LayoutGoodsCouponItemBinding;
 import cn.walmart.app.utils.MoneyTextUtils;

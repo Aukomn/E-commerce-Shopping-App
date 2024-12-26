@@ -30,6 +30,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 
 import com.amap.api.maps2d.model.LatLng;
 import com.azhon.appupdate.utils.LogUtil;
@@ -55,26 +56,24 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-import androidx.fragment.app.Fragment;
-
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.JsRO;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.wemcategory.CategoryBackFragment;
-import cn.walmart.app.coupon.fragment.MyCouponFragment;
-import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.dialog.AskDialog;
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
 import cn.walmart.app.pay.PaymentHelper;
-import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
-import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
-import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
-import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.popup.PermissionExplainPopup;
+import cn.walmart.app.wemcategory.CategoryBackFragment;
+import cn.walmart.app.wemhome.bean.StoreIdTypeBean;
+import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemother.MemberCodeFragment;
+import cn.walmart.app.wemother.MyCouponFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.widget.MyWebView;
 import me.yokeyword.fragmentation.SupportFragment;
 import pub.devrel.easypermissions.EasyPermissions;

@@ -74,7 +74,7 @@ import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.PeriodCatePopup;
 import cn.walmart.app.popup.PeriodCouponPop;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.popup.ShareNavNewPopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.utils.CacheUtil;

@@ -17,7 +17,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.coupon.bean.GetCouponNumBean;
 import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
+import cn.walmart.app.wemother.QuickPagerAdapter;
 
 import java.util.ArrayList;
 import java.util.HashMap;

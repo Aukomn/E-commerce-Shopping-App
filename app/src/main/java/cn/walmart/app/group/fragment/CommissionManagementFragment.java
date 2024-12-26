@@ -41,7 +41,7 @@ import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.listener.OnSimpleTabSelectListener;
-import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
+import cn.walmart.app.wemother.QuickPagerAdapter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

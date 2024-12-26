@@ -51,7 +51,7 @@ import cn.walmart.app.order.platform.dialog.IdCardVerifyPopup;
 import cn.walmart.app.wemother.checkout.dialog.MakeInvoiceNewDialog;
 import cn.walmart.app.order.platform.model.CartModeType;
 import cn.walmart.app.order.platform.model.Trade;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;

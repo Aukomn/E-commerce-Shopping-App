@@ -40,7 +40,7 @@ import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsReviewsViewModel;
 import cn.walmart.app.event.AddCartEvent;
 import cn.walmart.app.event.AddCartSuccessEvent;
 import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import me.yokeyword.fragmentation.SupportFragment;
 

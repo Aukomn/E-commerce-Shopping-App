@@ -22,39 +22,6 @@ import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.bean.MemberInfoBean;
-import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.goods.bean.ConnectBean;
-import cn.walmart.app.platform.goods.view.ConnectPop;
-import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
-import cn.walmart.app.platform.usercenter.adapters.JiuLongInterestsListAdapter;
-import cn.walmart.app.platform.usercenter.adapters.JiuLongSalonListAdapter;
-import cn.walmart.app.platform.usercenter.adapters.VipInterestsListAdapter;
-import cn.walmart.app.platform.usercenter.bean.JiuLongInterestsBean;
-import cn.walmart.app.platform.usercenter.bean.JiuLongSalonBean;
-import cn.walmart.app.platform.usercenter.bean.VipInterestsBean;
-import cn.walmart.app.platform.usercenter.fragment.ConsumptionDetailsListFragment;
-import cn.walmart.app.platform.usercenter.fragment.JiuLongDetailsListFragment;
-import cn.walmart.app.platform.usercenter.fragment.JiuLongSalonListFragment;
-import cn.walmart.app.platform.usercenter.fragment.VipInterestsFragment;
-import cn.walmart.app.popup.PhysicalCardActivationPopup;
-import cn.walmart.app.popup.PromptPopup;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.H5WebFragment;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToMemberCodeUtil;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -65,11 +32,33 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.App;
+import cn.walmart.app.base.Constant;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.bean.MemberInfoBean;
+import cn.walmart.app.platform.goods.bean.ConnectBean;
+import cn.walmart.app.platform.goods.view.ConnectPop;
+import cn.walmart.app.platform.usercenter.adapters.JiuLongInterestsListAdapter;
+import cn.walmart.app.platform.usercenter.adapters.JiuLongSalonListAdapter;
+import cn.walmart.app.platform.usercenter.bean.JiuLongInterestsBean;
+import cn.walmart.app.platform.usercenter.bean.JiuLongSalonBean;
+import cn.walmart.app.platform.usercenter.fragment.JiuLongDetailsListFragment;
+import cn.walmart.app.platform.usercenter.fragment.JiuLongSalonListFragment;
+import cn.walmart.app.popup.PhysicalCardActivationPopup;
+import cn.walmart.app.popup.PromptPopup;
+import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.utils.H5WebFragment;
+import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
-
-import static cn.walmart.app.utils.DateUtil.DateFormatYMdHms;
 
 public class JiuLongVipFragment extends BaseFragment {
 
@@ -142,8 +131,8 @@ public class JiuLongVipFragment extends BaseFragment {
                 break;
             case R.id.iv_code:
                 //start(new MemberCodeFragment());
-                ToMemberCodeUtil toMemberCodeUtil = new ToMemberCodeUtil(JiuLongVipFragment.this);
-                toMemberCodeUtil.needRealNameAuth();
+//                ToMemberCodeUtil toMemberCodeUtil = new ToMemberCodeUtil(JiuLongVipFragment.this);
+//                toMemberCodeUtil.needRealNameAuth();
                 break;
             case R.id.more_salon:
                 start(JiuLongSalonListFragment.newInstance(isJiuLongVip));

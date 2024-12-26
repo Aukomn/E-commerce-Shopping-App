@@ -44,7 +44,7 @@ import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.pay.dialog.PayPassDialog;
 import cn.walmart.app.pay.dialog.PayPassView;
 import cn.walmart.app.pay.model.PayGatewayInfo;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.wemmodel.PaymentChannelVO;
 import cn.walmart.app.popup.PaymentTipsPopup;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.PriceUtils;

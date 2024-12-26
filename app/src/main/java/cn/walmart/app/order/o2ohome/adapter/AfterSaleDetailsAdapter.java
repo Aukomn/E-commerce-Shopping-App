@@ -14,11 +14,8 @@ import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 
-import java.util.List;
-
 import cn.walmart.app.R;
 import cn.walmart.app.order.aftersales.bean.OrderdetailreturnBean;
-import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.PriceUtils;

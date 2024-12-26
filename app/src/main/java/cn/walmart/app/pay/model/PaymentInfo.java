@@ -4,7 +4,7 @@ package cn.walmart.app.pay.model;
 import org.json.JSONObject;
 
 import cn.walmart.app.BuildConfig;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.wemmodel.PaymentChannelVO;
 import cn.walmart.app.utils.StringUtil;
 
 //支付方式

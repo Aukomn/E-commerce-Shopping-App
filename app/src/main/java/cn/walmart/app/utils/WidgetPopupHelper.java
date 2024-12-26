@@ -34,7 +34,7 @@ import cn.walmart.app.group.fragment.PeriodAllGoodsFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsSearchFragment;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.platform.cate.fragment.PlatformClassificationContainerFragment;
 import cn.walmart.app.wemother.search.fragment.NewPlatformSearchResultFragment;
 import cn.walmart.app.seckill.fragment.SeckillFragment;
@@ -184,14 +184,7 @@ public class WidgetPopupHelper {
                         mFragment.start(new GetCouponFragment());
                     });
                 }
-                //会员码
-                if (appData.contains("membershipCode.html")) {
-                    AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
-                        //mFragment.start(new MemberCodeFragment());
-                        ToMemberCodeUtil toMemberCodeUtil = new ToMemberCodeUtil(mFragment);
-                        toMemberCodeUtil.needRealNameAuth();
-                    });
-                }
+
                 //平台分类
                 if (appData.contains("category.html")) {
                     mFragment.popTo(MainFragment.class, false);

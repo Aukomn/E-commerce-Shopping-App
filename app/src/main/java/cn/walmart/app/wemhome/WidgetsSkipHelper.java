@@ -26,11 +26,6 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.coupon.fragment.GetCouponFragment;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.H5WebFragment;
-import cn.walmart.app.utils.ToMemberCodeUtil;
-import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
@@ -41,15 +36,18 @@ import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsSearchFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.NewHomeShopAllCateFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.YunShopDetailsSearchFragment;
-import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.cate.fragment.PlatformClassificationContainerFragment;
 import cn.walmart.app.platform.home.bean.Link;
+import cn.walmart.app.popup.RandomCouponPopup;
+import cn.walmart.app.seckill.fragment.SeckillFragment;
+import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.H5WebFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemother.search.fragment.NewPlatformSearchResultFragment;
 import cn.walmart.app.wemother.search.fragment.all.SearchAllGoodsResultFragment;
 import cn.walmart.app.wemother.search.fragment.all.SearchAllHomeResultFragment;
 import cn.walmart.app.wemother.search.fragment.classify.GlobalSearchFragment;
-import cn.walmart.app.popup.RandomCouponPopup;
-import cn.walmart.app.seckill.fragment.SeckillFragment;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -247,14 +245,7 @@ public class WidgetsSkipHelper {
                     mFragment.start(new GetCouponFragment());
                 });
             }
-            //会员码
-            if (appData.contains("membershipCode.html")) {
-                AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
-                    //mFragment.start(new MemberCodeFragment());
-                    ToMemberCodeUtil toMemberCodeUtil = new ToMemberCodeUtil(mFragment);
-                    toMemberCodeUtil.needRealNameAuth();
-                });
-            }
+
             //平台分类
             if (appData.contains("category.html")) {
                 mFragment.popTo(MainFragment.class, false);

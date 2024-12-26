@@ -21,7 +21,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.group.bean.FilterParamBean;
 import cn.walmart.app.platform.usercenter.fragment.OrderChildFragment;
 import cn.walmart.app.popup.GroupSaleOrderSearchFilterPopup;
-import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
+import cn.walmart.app.wemother.QuickPagerAdapter;
 
 //分销订单
 public class GroupSaleOrderFragment extends BaseFragment {

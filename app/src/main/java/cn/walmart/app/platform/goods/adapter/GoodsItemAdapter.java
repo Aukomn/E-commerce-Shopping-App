@@ -24,7 +24,7 @@ import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.platform.goods.event.RefreshCartInfo;
 import cn.walmart.app.wemother.search.fragment.classify.PromotionGoodsFragment;
 import cn.walmart.app.wemother.search.widget.CouponView;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.ToastUtil;

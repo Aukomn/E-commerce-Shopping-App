@@ -32,10 +32,9 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.platform.about.fragment.AnnulFragment;
-import cn.walmart.app.platform.about.fragment.ChoiceUseHeadIconFragment;
+import cn.walmart.app.wemother.other.AnnulFragment;
+import cn.walmart.app.wemother.ChoiceUseHeadIconFragment;
 import cn.walmart.app.platform.usercenter.personinfo.PersonInfoBean;
-import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.GlideUtils;
 
@@ -46,6 +45,7 @@ import java.util.Date;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
 import razerdp.util.SimpleAnimationUtils;

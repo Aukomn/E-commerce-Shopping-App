@@ -27,7 +27,7 @@ import cn.walmart.app.platform.goods.adapter.CenterGuiGeAdapter;
 import cn.walmart.app.platform.goods.bean.GuiGeBean;
 import cn.walmart.app.platform.goods.bean.GuiGePriceBean;
 import cn.walmart.app.platform.goods.bean.MultipleData;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.business.BuyWidget3;

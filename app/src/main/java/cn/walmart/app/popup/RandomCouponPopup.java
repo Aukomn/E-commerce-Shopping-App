@@ -11,7 +11,7 @@ import androidx.annotation.Nullable;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.coupon.fragment.MyCouponFragment;
+import cn.walmart.app.wemother.MyCouponFragment;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.widget.view.MaxHeightRecyclerView;

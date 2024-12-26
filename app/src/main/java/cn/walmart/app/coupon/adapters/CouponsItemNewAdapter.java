@@ -13,7 +13,7 @@ import androidx.annotation.Nullable;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
+import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

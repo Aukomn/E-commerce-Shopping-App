@@ -64,6 +64,8 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
+import cn.walmart.app.shimmerlayout.Skeleton;
+import cn.walmart.app.shimmerlayout.SkeletonScreen;
 import cn.walmart.app.wemother.AddressEditFragment;
 import cn.walmart.app.wemother.ShopAddressSelectFragment;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
@@ -76,7 +78,7 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
 import cn.walmart.app.order.platform.bean2.CartErrorBean;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemcart.CartConstant;
 import cn.walmart.app.wemcart.model.ItemDeliveryBean;
 import cn.walmart.app.wemcart.model.ItemList;
@@ -88,11 +90,12 @@ import cn.walmart.app.platform.dialog.DiscountDetailsDialog;
 import cn.walmart.app.platform.dialog.SwitchYtaiDialog;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.popup.PromptCartWeightPopup;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.MoneyTextUtils;
 import cn.walmart.app.utils.PriceTextUtil;
 import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.SoftKeyBoardListener;
 import cn.walmart.app.widget.business.BuyWidgetCart;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
 import cn.walmart.app.widget.view.CartEmptyView;
@@ -192,6 +195,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     //大于2项显示查看更多
     @BindView(R.id.show_more_invalid)
     TextView show_more_invalid;
+    @BindView(R.id.ll_cartView)
+    LinearLayout ll_cartView;
 
     //    private CartShopItemAdapter mShopItemAdapter;   // 购物车最外层适配器
     private boolean showBack;
@@ -205,6 +210,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     private boolean isCouponGoods;//券商品
     String TAG = "购物车";
     private DiscountDetailsDialog discountDetailsDialog;
+    private SoftKeyBoardListener mSoftKeyBoardListener;
 
     /**
      * 容器子类 , 用于有父级容器添加使用 , 严禁直接跳转此类 , 跳转需要使用 CartContainerFragment
@@ -232,12 +238,24 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     protected int getLayoutId() {
         return R.layout.fragment_cart;
     }
+    private SkeletonScreen skeletonScreen;
+    //骨架屏
+    private void starShimmerLayout(){
+//        StatusTopBar(true);
+        skeletonScreen = Skeleton.bind(ll_cartView)
+                .load(R.layout.layout_cart_layout_skeleton)
+                .angle(0)
+                .duration(1200)
+                .color(R.color.color_F3F5F6)
+                .show();
 
+    }
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
         LocationManager.getInstance().addLocationHandler(this);
+        starShimmerLayout();
         mRefreshLy.setEnableRefresh(true);
         mRefreshLy.setEnableLoadMore(false);
         EventBus.getDefault().register(this);
@@ -297,8 +315,23 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             pay_detail.setCompoundDrawables(null, null, drawable, null);
         }
 
-    }
+        mSoftKeyBoardListener = new SoftKeyBoardListener(requireActivity());
+        mSoftKeyBoardListener.setListener(new SoftKeyBoardListener.OnSoftKeyBoardChangeListener() {
+            @Override
+            public void keyBoardShow(int height) {
+            }
 
+            @Override
+            public void keyBoardHide(int height) {
+                BuyWidgetCart focusedBuyWidget = mFocusedBuyWidget;
+                if (focusedBuyWidget != null) {
+                    focusedBuyWidget.clearEditorFocus();
+                    focusedBuyWidget.tryNotify();
+                    mFocusedBuyWidget = null;
+                }
+            }
+        });
+    }
 
     @Override
     public void onSupportVisible() {
@@ -352,6 +385,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
     //优惠券描述
     String mCouonDec;
+
+    @Nullable
+    private BuyWidgetCart mFocusedBuyWidget;
 
     @OnClick({R.id.iv_goback, R.id.ll_cart_locate, R.id.go_pay, R.id.couon_dec, R.id.btn_invalid_delete, R.id.show_more_invalid, R.id.cb_edit, R.id.pay_detail})
     void onClick(View view) {
@@ -973,7 +1009,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      */
     @SuppressLint("CheckResult")
     private void getShopcarInfo() {
-        DialogUtil.showYJGLoadingDialog(getContext());
+//        DialogUtil.showYJGLoadingDialog(getContext());
         LatLng latLng = ShareInfo.getInstance().getLatLng();
 
         RetrofitClient.getInstance()
@@ -1152,8 +1188,20 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                        EventBus.getDefault().post(new CartNumberEvent());
 
                     }
+                    if(skeletonScreen!=null){
+                        new Handler().postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                skeletonScreen.hide();
+
+                            }
+                        },1000);
+                    }
                     resetScrollHeight();
                 }, throwable -> {
+                    if(skeletonScreen!=null){
+                        skeletonScreen.hide();
+                    }
                     DialogUtil.dismissYJGLoadingDialog();
                     cartBean = new NewCartBean();
                     mRefreshLy.finishRefresh();
@@ -1336,6 +1384,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
     @Override
     public void onDestroyView() {
+        if (mSoftKeyBoardListener != null) {
+            mSoftKeyBoardListener.destroy();
+        }
         super.onDestroyView();
         //移除handler
         LocationManager.getInstance().removeHandler(this);
@@ -1573,8 +1624,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     status.setText("商品已下架");
                     break;
             }
-
-
         }
     }
 
@@ -1584,6 +1633,15 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      */
     class SecondItemAdapter extends BaseQuickAdapter<NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean, BaseViewHolder> {
         public List<NewCartBean.CartStoreListBean.CartStoreHermesListBean.HermesListBean> hermesListBean;
+
+        private final BuyWidgetCart.OnEditorFocusChangeListener mOnEditorFocusChangeListener = (buyWidgetCart, hasFocus) -> {
+            if (hasFocus) {
+                mFocusedBuyWidget = buyWidgetCart;
+            } else {
+                mFocusedBuyWidget = null;
+            }
+        };
+
 
         public SecondItemAdapter(@Nullable List<NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean> data, List<NewCartBean.CartStoreListBean.CartStoreHermesListBean.HermesListBean> hermesListBean) {
             super(R.layout.item_goods_detail, data);
@@ -1657,6 +1715,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     e.printStackTrace();
                 }
             }
+            buyWidget.setOnEditorFocusChangeListener(mOnEditorFocusChangeListener);
             go_coudan.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {

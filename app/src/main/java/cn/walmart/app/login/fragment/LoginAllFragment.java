@@ -16,7 +16,7 @@ import java.util.List;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
-import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
+import cn.walmart.app.wemother.QuickPagerAdapter;
 
 public class LoginAllFragment extends LoginBaseFragment {
 

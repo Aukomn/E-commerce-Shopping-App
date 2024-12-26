@@ -12,7 +12,7 @@ import com.youth.banner.adapter.BannerAdapter;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.platform.home.bean.PictureListBean;
+import cn.walmart.app.wemhome.bean.PictureListBean;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 public class UserCenterNoticeAdAdapter extends BannerAdapter<PictureListBean, BaseViewHolderExt> {

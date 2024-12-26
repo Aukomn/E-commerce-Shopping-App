@@ -25,10 +25,10 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.fragment.PrivacyAgreementText;
-import cn.walmart.app.order.myorder.fragment.OrderFragment;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.popup.GiveUpMoneyPopup;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.popup.WithdrawPopup;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

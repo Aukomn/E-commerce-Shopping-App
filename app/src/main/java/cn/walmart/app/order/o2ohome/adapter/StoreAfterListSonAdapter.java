@@ -9,7 +9,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 
 import cn.walmart.app.R;
-import cn.walmart.app.order.aftersales.bean.AfterOrderBean;
+import cn.walmart.app.wemorder.orderbean.AfterOrderBean;
 import cn.walmart.app.utils.GlideUtils;
 
 public class StoreAfterListSonAdapter  extends BaseQuickAdapter<AfterOrderBean.DataDTO.ReturnProductDTO, BaseViewHolder> {

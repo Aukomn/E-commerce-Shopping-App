@@ -31,7 +31,7 @@ import cn.walmart.app.order.aftersales.fragment.OrderRelationAfterSalesListFragm
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.order.comment.fragment.CommentFragment;
 import cn.walmart.app.order.comment.fragment.PlatformCommentFragment;
-import cn.walmart.app.order.myorder.bean.OrderListBean;
+import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
 import cn.walmart.app.popup.ContactPopup;
 import cn.walmart.app.popup.LogisticsTracePopup;
 import cn.walmart.app.popup.PromptPopup;

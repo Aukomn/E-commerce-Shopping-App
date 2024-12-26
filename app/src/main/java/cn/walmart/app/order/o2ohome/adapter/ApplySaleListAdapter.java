@@ -13,7 +13,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 import cn.walmart.app.R;
-import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
+import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.StringUtil;

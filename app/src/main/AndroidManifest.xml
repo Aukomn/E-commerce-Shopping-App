@@ -261,7 +261,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".platform.home.selectcity.activities.SelectCityActivity"
+            android:name=".wemhome.selectcity.activities.SelectCityActivity"
             android:screenOrientation="portrait" />
         <activity
             android:name=".login.fragment.LoginBaseActivity"

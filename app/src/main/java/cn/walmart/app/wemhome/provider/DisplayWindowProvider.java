@@ -41,7 +41,7 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
-import cn.walmart.app.platform.home.bean.DisplayWindowBannerDataBean;
+import cn.walmart.app.wemhome.bean.DisplayWindowBannerDataBean;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.platform.home.bean.MagicCubeDataBean;
 import cn.walmart.app.platform.home.bean.MagicCubesBean;

@@ -22,7 +22,7 @@ import cn.walmart.app.depositcard.fragment.DepositCardPageFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.MemberCashCouponBean;
 import cn.walmart.app.login.bean.MemberInfoBean;
-import cn.walmart.app.platform.usercenter.fragment.CardRechargeFragment;
+import cn.walmart.app.wemother.CardRechargeFragment;
 import cn.walmart.app.platform.usercenter.fragment.CashCouponFragment;
 import cn.walmart.app.platform.usercenter.fragment.IntegralFragment;
 import cn.walmart.app.platform.usercenter.fragment.RebateCouponFragment;
@@ -41,7 +41,6 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 public class MyWalletFragment extends BaseFragment {

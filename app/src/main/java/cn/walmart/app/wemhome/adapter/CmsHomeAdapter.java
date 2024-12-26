@@ -10,10 +10,10 @@ import com.chad.library.adapter.base.MultipleItemRvAdapter;
 import java.util.List;
 
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
+import cn.walmart.app.wemhome.PlatformHomeFragment;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
 import cn.walmart.app.platform.home.provider.BlankSpaceProvider;
-import cn.walmart.app.platform.home.provider.RichTextProvider;
+import cn.walmart.app.wemhome.provider.RichTextProvider;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.provider.CouponProvider;
 import cn.walmart.app.wemhome.provider.CustomerNewTryBuyProvider;

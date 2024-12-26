@@ -35,7 +35,7 @@ import cn.walmart.app.wemother.search.bean.SearchHistoryEntity;
 import cn.walmart.app.wemother.search.bean.ValuWordSearchBean;
 import cn.walmart.app.wemother.search.event.SaveSearchHistoryEvent;
 import cn.walmart.app.wemother.search.widget.MaxLineFlexboxLayoutManager;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DeviceUtil;
 import cn.walmart.app.utils.KeyboardUtils;

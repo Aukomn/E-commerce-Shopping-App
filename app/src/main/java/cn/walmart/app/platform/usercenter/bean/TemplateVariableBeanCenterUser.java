@@ -2,8 +2,8 @@ package cn.walmart.app.platform.usercenter.bean;
 
 import java.util.List;
 
-import cn.walmart.app.platform.home.bean.BackgroundBean;
-import cn.walmart.app.platform.home.bean.BtnShowBean;
+import cn.walmart.app.wemhome.bean.BackgroundBean;
+import cn.walmart.app.wemhome.bean.BtnShowBean;
 import cn.walmart.app.platform.home.bean.CubeBean;
 import cn.walmart.app.platform.home.bean.DefaultColorBean;
 import cn.walmart.app.platform.home.bean.GrouponDeliveryLabelBgColor;
@@ -17,13 +17,13 @@ import cn.walmart.app.platform.home.bean.LeftIcon;
 import cn.walmart.app.platform.home.bean.Link;
 import cn.walmart.app.platform.home.bean.MagicCubesBean;
 import cn.walmart.app.platform.home.bean.NavigationBean;
-import cn.walmart.app.platform.home.bean.PictureListBean;
+import cn.walmart.app.wemhome.bean.PictureListBean;
 import cn.walmart.app.platform.home.bean.SeckillDownTimeColorBean;
 import cn.walmart.app.platform.home.bean.SeckillFoolJumpBean;
 import cn.walmart.app.platform.home.bean.SlideShowBean;
-import cn.walmart.app.platform.home.bean.SubActiveColorBean;
-import cn.walmart.app.platform.home.bean.SubDefaultColorBean;
-import cn.walmart.app.platform.home.bean.TabsBean;
+import cn.walmart.app.wemhome.bean.SubActiveColorBean;
+import cn.walmart.app.wemhome.bean.SubDefaultColorBean;
+import cn.walmart.app.wemhome.bean.TabsBean;
 import cn.walmart.app.platform.home.bean.VideoInfoBean;
 
 public class TemplateVariableBeanCenterUser {

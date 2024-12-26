@@ -56,7 +56,7 @@ import cn.walmart.app.order.o2ohome.adapter.AfterSaleDetailsPicAdapter;
 import cn.walmart.app.order.o2ohome.dialog.DeliveryTimeListDialog;
 import cn.walmart.app.order.platform.bean.ShopMessageDataBean;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
-import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
+import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
@@ -772,7 +772,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
 
                                 } else {
-                                    cn.walmart.app.platform.home.selectcity.utils.ToastUtils.show(commonResultBean.getMessage());
+                                    cn.walmart.app.wemhome.selectcity.utils.ToastUtils.show(commonResultBean.getMessage());
                                 }
                             }
                             hideLoading();
