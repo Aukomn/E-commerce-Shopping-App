@@ -7,12 +7,10 @@ import android.content.pm.ActivityInfo;
 import android.text.TextUtils;
 import android.util.Log;
 
-//import cn.jpush.android.api.JPushInterface;
 import org.greenrobot.eventbus.EventBus;
 
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.PersistentCookieStore;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.walmartCookie;
 import cn.walmart.app.bean.model.ShareInfo;
