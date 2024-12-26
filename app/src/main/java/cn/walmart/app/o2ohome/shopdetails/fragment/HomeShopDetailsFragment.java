@@ -1045,9 +1045,6 @@ public class HomeShopDetailsFragment extends HomeShopBaseFragment implements Loc
     @Override
     public void onHiddenChanged(boolean hidden) {
         super.onHiddenChanged(hidden);
-        if (hidden && hasHomePage) {
-            ((HomeShopDetailsWidgetFragment) fragments.get(0)).stopVideo();
-        }
     }
 
     @Override

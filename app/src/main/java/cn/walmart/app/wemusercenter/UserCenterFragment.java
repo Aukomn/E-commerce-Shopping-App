@@ -522,15 +522,14 @@ public class UserCenterFragment extends BaseFragment {
             cvUserCenterAd.setVisibility(View.GONE);
             return;
         }
+        List<PlatformPageMultiItemAdUser> platformPageMultiItemList = transformDataForProvider(releasePageBean);
         List<PictureListBean> pictureListBeans = null;
-        if (null != transformDataForProvider(releasePageBean)) {
-            if (0 < transformDataForProvider(releasePageBean).size()) {
-                PlatformPageMultiItemAdUser platformPageMultiItem = transformDataForProvider(releasePageBean).get(0);
+        if (null != platformPageMultiItemList && 0 < platformPageMultiItemList.size()) {
+            PlatformPageMultiItemAdUser platformPageMultiItem = platformPageMultiItemList.get(0);
                 if (null != platformPageMultiItem) {
                     if (null != platformPageMultiItem.getModuleListBean()) {
                         if (null != platformPageMultiItem.getModuleListBean().getTemplateVariable()) {
                             ReleaseUserBeanPageBean.ModuleListBean moduleListBean = platformPageMultiItem.getModuleListBean();
-
                             if (null != moduleListBean) {
                                 pictureListBeans = moduleListBean.getTemplateVariable().getList();
                             }
@@ -542,7 +541,7 @@ public class UserCenterFragment extends BaseFragment {
                         }
                     }
                 }
-            }
+
         }
         UserCenterNoticeAdAdapter mBannerAdapter = new UserCenterNoticeAdAdapter(mFragment, pictureListBeans, new View.OnClickListener() {
             @Override
