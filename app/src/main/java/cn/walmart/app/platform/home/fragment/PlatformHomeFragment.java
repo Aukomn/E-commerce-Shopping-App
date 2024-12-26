@@ -89,6 +89,8 @@ import javax.crypto.spec.GCMParameterSpec;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.shimmerlayout.Skeleton;
+import cn.walmart.app.shimmerlayout.SkeletonScreen;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.address.bean.AddressListItem;
@@ -130,8 +132,6 @@ import cn.walmart.app.popup.HomeAdPopup;
 import cn.walmart.app.popup.ImagePopup;
 import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.push.PushViewModel;
-import cn.walmart.app.shimmerlayout.Skeleton;
-import cn.walmart.app.shimmerlayout.SkeletonScreen;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.ContextUtil;
 import cn.walmart.app.utils.DateUtil;
@@ -175,50 +175,66 @@ public class PlatformHomeFragment extends BaseFragment {
     private PushViewModel mPushViewModel;
 
 
+    @BindView(R.id.ly_search_bar)
+    View mSearchBarLy;
 
     @BindView(R.id.searchLayoutBg)
     View mSearchBarLy_style_A;
 
-    @BindView(R.id.ly_search_bar_style_A)
-    ConstraintLayout ly_search_bar_style_A;
-
+    @BindView(R.id.city_name)
+    TextView city_name;
 
     @BindView(R.id.city_name_style_A)
     TextView city_name_style_A;
 
-
+    @BindView(R.id.tv_search_icon)
+    ImageView tv_search_icon;
 
     @BindView(R.id.tv_search_icon_style_A)
     ImageView tv_search_icon_style_A;
 
+    @BindView(R.id.search_tips)
+    TextView search_tips;
 
     @BindView(R.id.search_tips_style_A)
     TextView search_tips_style_A;
 
+    @BindView(R.id.iv_scan)
+    ImageView iv_scan;
+
+    @BindView(R.id.ly_message)
+    RelativeLayout ly_message;
 
     @BindView(R.id.ly_message_style_A)
     RelativeLayout ly_message_style_A;
 
+    @BindView(R.id.ly_location)
+    LinearLayout ly_location;
 
     @BindView(R.id.ly_location_style_A)
     LinearLayout ly_location_style_A;
 
-
+    @BindView(R.id.iv_location_icon)
+    ImageView iv_location_icon;
 
     @BindView(R.id.iv_location_icon_style_A)
     ImageView iv_location_icon_style_A;
 
-
+    @BindView(R.id.iv_down_icon)
+    ImageView iv_down_icon;
 
     @BindView(R.id.iv_down_icon_style_A)
     ImageView iv_down_icon_style_A;
 
+    @BindView(R.id.iv_message)
+    ImageView iv_message;
 
     @BindView(R.id.iv_message_style_A)
     ImageView iv_message_style_A;
 
 
-
+    @BindView(R.id.tv_message_badge)
+    BadgeValueTextView mMessageBadgeTV;
 
     @BindView(R.id.ly_pull_refresh)
     SmartRefreshLayout mRefreshLy;
@@ -267,6 +283,9 @@ public class PlatformHomeFragment extends BaseFragment {
 
     @BindView(R.id.tv_message_badge_style_A)
     BadgeValueTextView badgeValueTextView;
+
+    @BindView(R.id.ly_search_bar_style_A)
+    ConstraintLayout ly_search_bar_style_A;
 
     QuickPopup mFullScreenPlayerPopup;
 
@@ -349,30 +368,39 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     @SuppressLint("WrongConstant")
-    @OnClick({ R.id.ly_search_style_A, R.id.vSearch,R.id.ivLocation,
-            R.id.ly_message_style_A, R.id.tv_location_open,
-            R.id.city_name_style_A, R.id.location_view_close,
+    @OnClick({R.id.iv_scan, R.id.ly_search, R.id.ly_search_style_A, R.id.vSearch,R.id.ivLocation,
+            R.id.ly_message, R.id.ly_message_style_A, R.id.tv_location_open,
+            R.id.city_name, R.id.city_name_style_A, R.id.location_view_close,
             R.id.iv_location_icon_style_A, R.id.tvDeliveryTime,
             R.id.tv_select_location, R.id.tv_open_positioning, R.id.rl_new_user_login, R.id.iv_tab_arrow})
     public void onClick(View view) {
         switch (view.getId()) {
-
+            /*case R.id.iv_scan:
+            case R.id.iv_scan_style_A:
+                ((SupportFragment) getParentFragment()).start(QRCodeScanFragment.newInstance(TYPE_UNKNOWN).setBaseFragment(this));
+                break;*/
+            case R.id.ly_search:
             case R.id.ly_search_style_A:
             case R.id.vSearch:
                 ((SupportFragment) getParentFragment()).start(PlatformSearchFragment.newInstance("platformHome"));
                 break;
+            case R.id.ly_message:
             case R.id.ly_message_style_A:
                 //跳转到消息中心
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
                     ((SupportFragment) getParentFragment()).start(new MsgCentreFragment());
                 });
                 break;
-
+            /*case R.id.city_name:
+            case R.id.city_name_style_A:
+                checkCity();
+                break;*/
             case R.id.tv_select_location:
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
                     //showAddressSelectPop();
                 });
                 break;
+            case R.id.city_name:
             case R.id.city_name_style_A:
             case R.id.iv_location_icon_style_A:
             case R.id.iv_down_icon_style_A:
@@ -517,9 +545,7 @@ public class PlatformHomeFragment extends BaseFragment {
      * 获取/切换地址后，才可以请求首页组件和送达时间
      */
     private void requestHomeData() {
-
         getWidgetsInfo(true, type, id);
-
     }
 
     /**
@@ -527,14 +553,12 @@ public class PlatformHomeFragment extends BaseFragment {
      */
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPositionerSuccess(AddressChangeSuccessEvent event) {
-        Log.d("====","==首页="+skeletonScreen);
         if(skeletonScreen!=null){
             skeletonScreen.hide();
             new Handler().postDelayed(new Runnable() {
                 @Override
                 public void run() {
                     ly_search_bar_style_A.setVisibility(View.VISIBLE);
-
                 }
             },1000);
         }
@@ -543,14 +567,17 @@ public class PlatformHomeFragment extends BaseFragment {
             case AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS:
                 //修改地址成功
                 Log.v("结算页", "修改地址成功");
+                city_name.setText(R.string.str_locating);
                 city_name_style_A.setText(R.string.str_locating);
 
                 ShareInfo info = ShareInfo.getInstance();
                 if (info.getLocationError() == LocationManager.ERROR_NOT) {
-//                    city_name_style_A.setText(info.getCity());
+                    /*city_name.setText(info.getCity());
+                    city_name_style_A.setText(info.getCity());*/
                     //定位成功，再次加载，同时让recycleView显示出来
                     //getWidgetsInfo(true);
-                }else {
+                } else {
+                    city_name.setText(R.string.str_locate_fail);
                     city_name_style_A.setText(R.string.str_locate_fail);
                 }
                 if (city_name_style_A != null) {
@@ -783,7 +810,6 @@ public class PlatformHomeFragment extends BaseFragment {
                             showNoAddressLocationPopup(1, LocationManager.getInstance().locationAndGpsEnable());
                         }
                     }
-
                 }
             });
             mAddressViewModel.callAddressChangeLiveData.observe(this, new Observer<Boolean>() {
@@ -840,6 +866,7 @@ public class PlatformHomeFragment extends BaseFragment {
             //adimationShow();
         } else {
             if (getView() == null) return;
+            getView().findViewById(R.id.ly_search_bar).setVisibility(View.GONE);
             getView().findViewById(R.id.ly_search_style_A).setVisibility(View.GONE);
             getView().findViewById(R.id.ly_location_style_A).setVisibility(View.GONE);
             getView().findViewById(R.id.ly_message_style_A).setVisibility(View.GONE);
@@ -854,17 +881,18 @@ public class PlatformHomeFragment extends BaseFragment {
         initRecyclerView();
 //        saveKeyStoreData();
     }
-    private  SkeletonScreen skeletonScreen;
+    private SkeletonScreen skeletonScreen;
     //骨架屏
     private void starShimmerLayout(){
         StatusTopBar(true);
-         skeletonScreen = Skeleton.bind(rl_home_bg)
+        skeletonScreen = Skeleton.bind(rl_home_bg)
                 .load(R.layout.layout_home_layout_skeleton)
-                 .angle(0)
-                 .duration(1200)
-                 .color(R.color.color_F3F5F6)
-                 .show();
+                .angle(0)
+                .duration(1200)
+                .color(R.color.color_F3F5F6)
+                .show();
     }
+
     /**
      * 初始化列表和刷新控件
      */
@@ -1136,7 +1164,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
     public void homePageLocation(boolean reqAddress) {
         city_name_style_A.setText("获取地址中...");
-//        showLoading();
+        showLoading();
 //        DialogUtil.showYJGLoadingDialog(getContext());
 //        LocationManager.getInstance().addLocationHandler(mLocationHandler = getLocationHandlerListener());
 //        if (reqAddress) {
@@ -1340,7 +1368,7 @@ public class PlatformHomeFragment extends BaseFragment {
             return;
         }
         mRefreshLy.setEnableLoadMore(true);
-//        showLoadingDialog(getContext());
+        showLoadingDialog(getContext());
         RetrofitClient.getInstance().getNewApiService()
                 .getPageWidget("zh_CN", type, cityCode, areaCode, latLng.latitude, latLng.longitude, positioner, id, null, null)
                 .map(new ResultCodeTransformFunction<>())
@@ -1377,12 +1405,10 @@ public class PlatformHomeFragment extends BaseFragment {
                     } else {
                         mCmsHomeAdapter.setNewData(multiItems);
                     }
-
                     //重置页签吸顶相关参数，便于重新计算
                     cleanTopTabsValues();
                     dismissHomeDialog();
                     mCmsHomeAdapter.loadMoreEnd();
-
                 }, throwable -> {
                     Log.v("daasssaa", "==" + throwable.getMessage());
                     dismissHomeDialog();
@@ -1502,6 +1528,7 @@ public class PlatformHomeFragment extends BaseFragment {
         }
         if (style == 1) {
             mSearchBarLy_style_A.setVisibility(View.VISIBLE);
+            mSearchBarLy.setVisibility(View.GONE);
 
             boolean hasBackgroundImg = false;
             String backgroundImg = templateVariable.getBackgroundImg();
