@@ -91,14 +91,7 @@ public class WidgetJumpHelper {
                     mFragment.start(new GetCouponFragment());
                 });
             }
-            //会员码
-            if (linkUrl.contains("membershipCode.html")) {
-                AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
-                    //mFragment.start(new MemberCodeFragment());
-                    ToMemberCodeUtil toMemberCodeUtil = new ToMemberCodeUtil(mFragment);
-                    toMemberCodeUtil.needRealNameAuth();
-                });
-            }
+
             //平台分类
             if (linkUrl.contains("category.html")) {
                 mFragment.popTo(MainFragment.class, false);
