@@ -364,7 +364,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         dialog = new CouponDecDialog(getContext(), mCouonDec);
         dialog.setCanceledOnTouchOutside(true);
         dialog.setCancelable(true);
-
         if (!dialog.isShowing()) {
             dialog.show();
         }
@@ -1719,6 +1718,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             go_coudan.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
+
                     if (hermesListBean == null) {
                         return;
                     }
@@ -1927,16 +1927,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             dialog = new SwitchYtaiDialog(getContext(), optionalDeliveryTypeList);
             dialog.setCanceledOnTouchOutside(true);
             dialog.setCancelable(true);
-//            dialog.setOrderId(optionalDeliveryTypeList);
-            dialog.setUpdateCallBack(new SwitchYtaiDialog.UpdateCallBack() {
-                @Override
-                public void onCallBack(NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean.OptionalDeliveryTypeListBean bean) {
-                    //切换业态
-                    if (bean != null) {
-                        changeDeliveryType(itemListBean, bean.getDeliveryType());
-                    }
+            dialog.setUpdateCallBack(bean -> {
+                //切换业态
+                if (bean != null) {
+                    changeDeliveryType(itemListBean, bean.getDeliveryType());
                 }
-
             });
             if (!dialog.isShowing()) {
                 dialog.show();

@@ -45,8 +45,6 @@ public class SwitchYtaiDialog extends NewBaseDialog {
     public SwitchYtaiDialog(Context context, List<NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean.OptionalDeliveryTypeListBean> list) {
         super(context);
         this.list = list;
-
-//        getSettlementWithCheckStore(storeId);
     }
 
     /**
