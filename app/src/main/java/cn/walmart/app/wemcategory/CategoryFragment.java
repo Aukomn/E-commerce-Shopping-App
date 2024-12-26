@@ -69,12 +69,12 @@ import cn.walmart.app.utils.AddToCartAnimator;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.wemcategory.viewmodel.CategoryViewModel;
 import cn.walmart.app.wemwidget.YJGEmptyView;
+import cn.walmart.app.wemwidget.recycleView.CategoryRefreshNextFooter;
 import cn.walmart.app.wemwidget.recycleView.CenterLinearLayoutManager;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.refresh.CategoryRefreshFooter;
 import cn.walmart.app.widget.refresh.CategoryRefreshHeader;
-import cn.walmart.app.widget.refresh.CategoryRefreshNextFooter;
 import cn.walmart.app.widget.tabBar.TabLayout;
 import me.yokeyword.fragmentation.SupportFragment;
 
