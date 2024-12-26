@@ -26,7 +26,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.Result2;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.coupon.fragment.MyCouponDetail2Fragment;
+import cn.walmart.app.wemother.coupon.MyCouponDetail2Fragment;
 import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.event.OrderCouponSelectEvent;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;

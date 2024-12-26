@@ -1,4 +1,4 @@
-package cn.walmart.app.coupon.fragment;
+package cn.walmart.app.wemother.coupon;
 
 import android.os.Bundle;
 import android.view.View;
@@ -13,7 +13,7 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.coupon.adapters.MyCouponUseStoreListAdapter;
+import cn.walmart.app.wemother.coupon.adapter.MyCouponUseStoreListAdapter;
 import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;

@@ -19,7 +19,7 @@ import cn.walmart.app.cmsformat.homepage.HotSellingListFragment;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.order.myorder.fragment.OrderFragment;
+import cn.walmart.app.wemother.OrderFragment;
 import cn.walmart.app.wemcart.fragment.CartFragment;
 import cn.walmart.app.platform.cate.bena.CategoryIdBean;
 import cn.walmart.app.platform.home.fragment.NewHomeFragment3;

@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.about.fragment;
+package cn.walmart.app.wemother;
 
 import android.annotation.SuppressLint;
 import android.graphics.Bitmap;

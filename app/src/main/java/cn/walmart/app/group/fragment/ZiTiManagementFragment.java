@@ -26,7 +26,7 @@ import cn.walmart.app.platform.usercenter.fragment.OrderChildFragment;
 import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.widget.SeaEditText;
-import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
+import cn.walmart.app.wemother.QuickPagerAdapter;
 
 //自提管理
 public class ZiTiManagementFragment extends BaseFragment {

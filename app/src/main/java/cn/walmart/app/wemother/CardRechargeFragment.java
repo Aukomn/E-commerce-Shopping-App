@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.usercenter.fragment;
+package cn.walmart.app.wemother;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -55,7 +55,9 @@ import cn.walmart.app.pay.bean.PromotionMsgBean;
 import cn.walmart.app.pay.bean.RechargeAmountBean;
 import cn.walmart.app.pay.model.PayGatewayInfo;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.platform.usercenter.fragment.ConsumptionDetailsListFragment;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingListFragment;
+import cn.walmart.app.platform.usercenter.fragment.RechargeBillListFragment;
 import cn.walmart.app.popup.ImageCartPopup;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;

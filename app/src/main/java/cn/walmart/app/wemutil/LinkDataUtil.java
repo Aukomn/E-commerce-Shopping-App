@@ -29,7 +29,7 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
-import cn.walmart.app.order.myorder.fragment.OrderFragment;
+import cn.walmart.app.wemother.OrderFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.home.fragment.HomeContainerFragment;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;

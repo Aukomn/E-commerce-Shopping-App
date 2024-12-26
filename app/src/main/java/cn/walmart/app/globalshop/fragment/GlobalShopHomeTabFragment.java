@@ -14,7 +14,7 @@ import androidx.viewpager.widget.ViewPager;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
+import cn.walmart.app.wemother.QuickPagerAdapter;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -51,7 +51,7 @@ import cn.walmart.app.group.bean.ShareRequestItem;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
-import cn.walmart.app.order.myorder.fragment.OrderFragment;
+import cn.walmart.app.wemother.OrderFragment;
 import cn.walmart.app.order.o2ohome.dialog.PaymentMethodPopup;
 import cn.walmart.app.order.paybill.fragment.PayBillOrderDetailFragment;
 import cn.walmart.app.wemother.checkout.bean.CheckoutBean;

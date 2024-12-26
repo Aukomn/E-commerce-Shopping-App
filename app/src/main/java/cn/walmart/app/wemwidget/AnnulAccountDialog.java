@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.about.dialog;
+package cn.walmart.app.wemwidget;
 
 
 import android.annotation.SuppressLint;

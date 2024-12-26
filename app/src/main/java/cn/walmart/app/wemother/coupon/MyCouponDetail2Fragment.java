@@ -1,4 +1,4 @@
-package cn.walmart.app.coupon.fragment;
+package cn.walmart.app.wemother.coupon;
 
 import android.os.Bundle;
 import android.text.TextUtils;

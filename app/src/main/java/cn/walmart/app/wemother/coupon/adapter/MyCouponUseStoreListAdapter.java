@@ -1,4 +1,4 @@
-package cn.walmart.app.coupon.adapters;
+package cn.walmart.app.wemother.coupon.adapter;
 
 
 import com.chad.library.adapter.base.BaseQuickAdapter;

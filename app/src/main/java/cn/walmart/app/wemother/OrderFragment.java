@@ -1,4 +1,4 @@
-package cn.walmart.app.order.myorder.fragment;
+package cn.walmart.app.wemother;
 
 import android.os.Bundle;
 import android.view.View;
@@ -35,11 +35,11 @@ import cn.walmart.app.flutter.HyperFlutterActivity;
 import cn.walmart.app.flutter.RealBackEvent;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.order.myorder.fragment.OrderListFragment;
 import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
 import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
 import io.flutter.embedding.android.FlutterActivity;
 import me.yokeyword.fragmentation.ISupportFragment;
 

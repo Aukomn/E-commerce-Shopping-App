@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.about.fragment;
+package cn.walmart.app.wemother;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -26,6 +26,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.launcher.AptitudeActivity;
 import cn.walmart.app.launcher.ProtocolDetailActivity;
 import cn.walmart.app.launcher.bean.EntryTerm;
+import cn.walmart.app.platform.about.fragment.PrivacyFragment;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;

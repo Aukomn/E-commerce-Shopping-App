@@ -1,4 +1,4 @@
-package cn.walmart.app.widget.viewpager.adapter;
+package cn.walmart.app.wemother;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;

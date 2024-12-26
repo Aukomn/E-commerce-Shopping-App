@@ -28,7 +28,7 @@ import cn.walmart.app.order.platform.fragment.CouponListFragment;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.listener.OnSimpleTabSelectListener;
-import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
+import cn.walmart.app.wemother.QuickPagerAdapter;
 
 import java.util.ArrayList;
 import java.util.HashMap;

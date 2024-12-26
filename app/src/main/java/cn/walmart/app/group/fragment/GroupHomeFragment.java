@@ -58,7 +58,7 @@ import cn.walmart.app.widget.AutofitViewPager;
 import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.widget.tabBar.ScrollerTabLayout;
 import cn.walmart.app.widget.tabBar.TabEntity;
-import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
+import cn.walmart.app.wemother.QuickPagerAdapter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;

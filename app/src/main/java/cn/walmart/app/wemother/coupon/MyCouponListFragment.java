@@ -1,4 +1,4 @@
-package cn.walmart.app.coupon.fragment;
+package cn.walmart.app.wemother.coupon;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
@@ -17,7 +17,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.coupon.adapters.CouponListAdapter;
+import cn.walmart.app.wemother.coupon.adapter.CouponListAdapter;
 import cn.walmart.app.wemhome.bean.MyCouponItemBean;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.wemwidget.YJGEmptyView;

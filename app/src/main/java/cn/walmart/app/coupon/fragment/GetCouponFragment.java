@@ -21,6 +21,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.coupon.adapters.CouponsItemNewAdapter;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.bean.GetCouponListBean;
+import cn.walmart.app.wemother.MyCouponFragment;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 import java.util.HashMap;

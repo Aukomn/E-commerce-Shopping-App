@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.about.fragment;
+package cn.walmart.app.wemother.other;
 
 import android.annotation.SuppressLint;
 import android.graphics.Color;
@@ -32,7 +32,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.about.dialog.AnnulAccountDialog;
+import cn.walmart.app.wemwidget.AnnulAccountDialog;
 import cn.walmart.app.platform.about.event.GoHomeEvent;
 import cn.walmart.app.utils.CacheUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
