@@ -1,4 +1,4 @@
-package cn.walmart.app.order.myorder;
+package cn.walmart.app.wemorder;
 
 public class TipsClass {
     public static String md = "";//买单

@@ -63,7 +63,7 @@ import cn.walmart.app.order.aftersales.fragment.OrderRelationAfterSalesListFragm
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.wemorder.allorder.OrderAdapter;
 import cn.walmart.app.wemorder.allorder.OrderViewModel;
-import cn.walmart.app.order.myorder.TipsClass;
+import cn.walmart.app.wemorder.TipsClass;
 import cn.walmart.app.wemorder.allorder.bean.ExtFieldBean;
 import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.wemorder.allorder.bean.OrderListBean;

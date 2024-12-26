@@ -102,7 +102,6 @@ import cn.walmart.app.order.map.DeliverySelectBean;
 import cn.walmart.app.order.map.DeliverySelectListtBean;
 import cn.walmart.app.order.map.LogisticInfoDataBean;
 import cn.walmart.app.wemorder.orderbean.TransportDataBean;
-import cn.walmart.app.order.map.TransportTypeBean;
 import cn.walmart.app.wemorder.allorder.bean.JdReturnTypeBean;
 import cn.walmart.app.wemorder.allorder.bean.MyreverseordercenterRequest;
 import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
@@ -2045,9 +2044,6 @@ public interface ApiService2 {
     @GET("api/social/vl/message/getMsgSummary")
     Observable<ResultCode<MsgCountBean>> getMsgSummary(@QueryMap Map<String, Object> options);
 
-    //外卖快递类型
-    @POST("oms-dataex/transport/api/order/type")
-    Observable<TransportTypeBean> transportType(@Body Map<String, Object> options);
 
     //地图信息
     @POST("oms-dataex/transport/api/order/status/query")

@@ -1,4 +1,4 @@
-package cn.walmart.app.order.o2ohome.adapter;
+package cn.walmart.app.wemorder.aftersale.adapter;
 
 import android.graphics.Color;
 import android.widget.TextView;
@@ -16,6 +16,7 @@ public class ChooseAfterSalesSonAdapter extends BaseQuickAdapter<MyorderdetailOr
     public ChooseAfterSalesSonAdapter() {
         super(R.layout.item_chooseaftersalesson);
     }
+
 
     @Override
     protected void convert(@NonNull BaseViewHolder baseViewHolder, MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean proportionDTO) {

@@ -51,7 +51,7 @@ import cn.walmart.app.order.aftersales.bean.StoreInfoBean;
 import cn.walmart.app.order.aftersales.dialog.SelectTimeBean;
 import cn.walmart.app.order.aftersales.dialog.SelectTimeDialog;
 import cn.walmart.app.order.aftersales.dialog.SelectTimeResultDialog;
-import cn.walmart.app.order.o2ohome.adapter.AfterSaleDetailsAdapter;
+import cn.walmart.app.wemorder.aftersale.adapter.AfterSaleDetailsAdapter;
 import cn.walmart.app.order.o2ohome.adapter.AfterSaleDetailsPicAdapter;
 import cn.walmart.app.order.o2ohome.dialog.DeliveryTimeListDialog;
 import cn.walmart.app.order.platform.bean.ShopMessageDataBean;
