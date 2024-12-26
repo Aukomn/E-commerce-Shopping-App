@@ -6,6 +6,7 @@ public class MyorderdetailOrderBean {
 
     private String code;
 
+
     private String message;
 
     private DataDTO data;

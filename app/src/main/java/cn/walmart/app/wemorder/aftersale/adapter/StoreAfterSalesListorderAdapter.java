@@ -1,4 +1,4 @@
-package cn.walmart.app.order.o2ohome.adapter;
+package cn.walmart.app.wemorder.aftersale.adapter;
 
 import androidx.annotation.NonNull;
 
@@ -12,6 +12,7 @@ public class StoreAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrder
     public StoreAfterSalesListorderAdapter() {
         super(R.layout.item_storeaftersales);
     }
+
 
     @Override
     protected void convert(@NonNull BaseViewHolder baseViewHolder, AfterOrderBean.DataDTO dataDTO) {

@@ -19,11 +19,12 @@ import cn.walmart.app.base.fragment.BaseFragment;
 
 import cn.walmart.app.databinding.FragmentStoreAftersaleslistorderBinding;
 import cn.walmart.app.wemorder.orderbean.AfterOrderBean;
-import cn.walmart.app.order.o2ohome.adapter.StoreAfterSalesListorderAdapter;
+import cn.walmart.app.wemorder.aftersale.adapter.StoreAfterSalesListorderAdapter;
 
 //门店订单
 public class StoreAfterSalesListorderFragment extends BaseFragment {
     FragmentStoreAftersaleslistorderBinding binding;
+
     String limit = "10";
     int page = 1;
     List<AfterOrderBean.DataDTO> dataDTOList;

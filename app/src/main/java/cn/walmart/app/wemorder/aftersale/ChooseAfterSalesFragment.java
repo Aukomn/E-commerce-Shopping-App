@@ -74,7 +74,7 @@ import cn.walmart.app.order.aftersales.dialog.ApplySaleOrderReasonDialog1;
 import cn.walmart.app.order.aftersales.dialog.StoreaAddressDialog;
 import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.wemorder.allorder.bean.MyreverseordercenterRequest;
-import cn.walmart.app.order.o2ohome.adapter.ChooseAfterSalesAdapter;
+import cn.walmart.app.wemorder.aftersale.adapter.ChooseAfterSalesAdapter;
 import cn.walmart.app.order.o2ohome.adapter.SelectPicAdapter;
 import cn.walmart.app.order.platform.bean.CancelOrderReason;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
