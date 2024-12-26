@@ -30,19 +30,29 @@
     <queries>
         <package android:name="cn.cyberIdentity.certification" />
     </queries>
+    <uses-permission android:name="android.permission.FLASHLIGHT" /><!-- 访问闪光灯 -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" /><!-- 允许程序读取用户联系人数据 -->
+    <uses-permission android:name="android.permission.BLUETOOTH" /> <!-- 蓝牙这个权限用于允许程序在手机屏幕关闭后后台进程仍然运行 -->
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" /> <!-- 蓝牙允许程序进行发现和配对新的蓝牙设备 -->
 
-    <uses-permission android:name="com.huawei.android.launcher.permission.CHANGE_BADGE " />
-    <uses-permission android:name="com.vivo.notification.permission.BADGE_ICON" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" /><!-- 允许一个程序打开窗口使用 -->
 
-    <uses-permission android:name="android.permission.FLASHLIGHT" />
-    <uses-permission
-        android:name="android.permission.QUERY_ALL_PACKAGES"
-        tools:ignore="QueryAllPackagesPermission" />
+
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
-    <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /> <!-- 用于申请存储权限 -->
+
+
+    <uses-permission android:name="com.huawei.android.launcher.permission.CHANGE_BADGE" /><!-- 华为角标 -->
+    <uses-permission android:name="com.vivo.notification.permission.BADGE_ICON" /><!-- vivo角标 -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /><!-- 获取网络信息状态，如当前的网络连接是否有效 -->
+
+
+
+    <uses-permission
+    android:name="android.permission.QUERY_ALL_PACKAGES"
+    tools:ignore="QueryAllPackagesPermission" />
     <uses-permission android:name="android.permission.READ_CONTACTS" /> <!-- 用于进行网络定位 -->
     <uses-permission android:name="com.huawei.android.launcher.permission.CHANGE_BADGE " /> <!-- 用于访问GPS定位 -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> <!-- 获取运营商信息，用于支持提供运营商信息相关的接口 -->
@@ -52,12 +62,9 @@
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" /> <!-- 用于读取手机当前的状态 -->
     <uses-permission android:name="android.permission.INTERNET" /> <!-- 写入扩展存储，向扩展卡写入数据，用于写入缓存定位数据 -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" /> <!-- 用于申请调用A-GPS模块 -->
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /> <!-- 用于申请获取蓝牙信息进行室内定位 -->
-    <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" />
-    <uses-permission android:name="android.permission.BLUETOOTH" /> <!-- 这个权限用于允许程序在手机屏幕关闭后后台进程仍然运行 -->
-    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" /><!-- 允许应用程序访问额外的位置提供命令 -->
+
+    <uses-permission android:name="android.permission.WAKE_LOCK" /><!-- 允许使用PowerManager的 WakeLocks保持进程在休眠时从屏幕消失 -->
     <!--/*适配android13-->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
@@ -72,7 +79,6 @@
 
     <!-- 个推电子围栏功能所需权限 -->
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
-
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <uses-permission
@@ -309,7 +315,7 @@
         </activity> <!-- 微信 -->
         <meta-data
             android:name="com.amap.api.v2.apikey"
-            android:value="cce5a16046deca93607b6d0960178da1" /> <!-- 微信分享 -->
+            android:value="cce5a16046deca93607b6d0960178da1" /> <!-- 高德地图 -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="cn.walmart.app.fileprovider"

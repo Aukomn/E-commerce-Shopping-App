@@ -744,18 +744,19 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     orderlist.clear();
                     for (int i=0;i<result.getOrders().size();i++){
                         List<OrderListBean.Items> items =result.getOrders().get(i).getItems();
-                        Log.d("===数量==","=="+items.get(i).getReturnSuccessItemNum()+"=="+items.get(i).getReturnIngItemNum());
-                        for (int ii=0;ii<items.size();ii++){
-                            //筛选 已售后 或者 售后中 的商品 不能评价
-                            if(items.get(ii).getReturnSuccessItemNum()<=0&&items.get(ii).getReturnIngItemNum()<=0){
-                                List<LocalMedia> selectimage = new ArrayList<>();
-                                selectimage.add(new LocalMedia());
-                                items.get(i).setSelectList(selectimage);
-                                items.get(i).setContentPJ("");
-                                orderlist.add(items.get(ii));
-                            }
-
-                        }
+//                        Log.d("===数量==","=="+items.get(i).getReturnSuccessItemNum()+"=="+items.get(i).getReturnIngItemNum());
+//                        for (int ii=0;ii<items.size();ii++){
+//                            //筛选 已售后 或者 售后中 的商品 不能评价
+//                            if(items.get(ii).getReturnSuccessItemNum()<=0&&items.get(ii).getReturnIngItemNum()<=0){
+//                                List<LocalMedia> selectimage = new ArrayList<>();
+//                                selectimage.add(new LocalMedia());
+//                                items.get(i).setSelectList(selectimage);
+//                                items.get(i).setContentPJ("");
+//                                orderlist.add(items.get(ii));
+//                            }
+//
+//                        }
+                        orderlist.addAll(items);
 
                     }
                     baseRVAdapterAll.notifyDataSetChanged();

@@ -73,7 +73,7 @@ public class PrivacyViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(entryTerms -> {
                             hideLoading();
-//                            CacheUtil.savePrefs(App.getInstance(), "big_round_entry_protocol", new Gson().toJson(entryTerms));
+                            CacheUtil.savePrefs(App.getInstance(), "big_round_entry_protocol", new Gson().toJson(entryTerms));
                             bigRoundLiveData.setValue(entryTerms);
                         },
                         throwable -> {

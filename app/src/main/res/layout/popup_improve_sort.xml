@@ -67,7 +67,7 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/sort_price_low_to_high_layout"
+            android:id="@+id/sort_price_high_to_low_layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
@@ -92,7 +92,7 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/sort_price_high_to_low_layout"
+            android:id="@+id/sort_price_low_to_high_layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"

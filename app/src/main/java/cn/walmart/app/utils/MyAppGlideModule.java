@@ -24,8 +24,6 @@ public class MyAppGlideModule extends AppGlideModule {
     @Override
     public void registerComponents(Context context, Glide glide, Registry registry) {
 
-        Log.i("aa----","registerComponents");
-
         OkHttpClient okHttpClient = new OkHttpClient.Builder()
                 .connectTimeout(30, TimeUnit.SECONDS)
                 .readTimeout(30, TimeUnit.SECONDS)
@@ -43,9 +41,6 @@ public class MyAppGlideModule extends AppGlideModule {
         @Override
         public Response intercept(Chain chain) throws IOException {
             Request request = chain.request();
-
-            Log.i("aa----","registerComponents"+request.url().toString());
-
             return chain.proceed(request);
         }
     }

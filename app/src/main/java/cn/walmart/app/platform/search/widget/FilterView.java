@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.text.TextUtils;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -374,15 +375,15 @@ public class FilterView extends LinearLayout {
         // TODO 垃圾做法，有时间再改
         String textDefault = getContext().getString(R.string.sort_default);
         String textSale = getContext().getString(R.string.sale_num_from_high_to_low);
-        String textPriceLowToHigh = getContext().getString(R.string.price_from_low_to_high);
         String textPriceHighToLow = getContext().getString(R.string.price_from_high_to_low);
+        String textPriceLowToHigh = getContext().getString(R.string.price_from_low_to_high);
         if (!showDefaultChoice) {
             findViewById(R.id.sort_default_layout).setVisibility(GONE);
         }
-        TextView sort_default = findViewById(R.id.sort_default);
-        TextView sort_sale_num = findViewById(R.id.sort_sale_num);
-        TextView sort_price_low_to_high = findViewById(R.id.sort_price_low_to_high);
-        TextView sort_price_high_to_low = findViewById(R.id.sort_price_high_to_low);
+        TextView sort_default = findViewById(R.id.sort_default);// 综合排序
+        TextView sort_sale_num = findViewById(R.id.sort_sale_num);//销量
+        TextView sort_price_high_to_low = findViewById(R.id.sort_price_high_to_low);//价格从高到低
+        TextView sort_price_low_to_high = findViewById(R.id.sort_price_low_to_high);//价格从低到高
         float density = getResources().getDisplayMetrics().density;
         int padding = 0;
         switch (from) {
@@ -409,8 +410,9 @@ public class FilterView extends LinearLayout {
 
         ((ImageView) findViewById(R.id.sort_default_icon)).setImageResource(R.drawable.icon_filter_unchecked);
         ((ImageView) findViewById(R.id.sort_sale_num_icon)).setImageResource(R.drawable.icon_filter_unchecked);
-        ((ImageView) findViewById(R.id.sort_price_low_to_high_icon)).setImageResource(R.drawable.icon_filter_unchecked);
         ((ImageView) findViewById(R.id.sort_price_high_to_low_icon)).setImageResource(R.drawable.icon_filter_unchecked);
+        ((ImageView) findViewById(R.id.sort_price_low_to_high_icon)).setImageResource(R.drawable.icon_filter_unchecked);
+
         int selectedIndex = 0;
         if (currentLabel == null || currentLabel.equals(textDefault)) {
             if (showDefaultChoice) {
@@ -449,13 +451,13 @@ public class FilterView extends LinearLayout {
             currentTab = "clear";
             clear();
         });
-        findViewById(R.id.sort_price_low_to_high_layout).setOnClickListener(v -> {
-            callback.callback(false, textPriceLowToHigh, FieldType.PRICE, SortType.DEC);
+        findViewById(R.id.sort_price_high_to_low_layout).setOnClickListener(v -> {
+            callback.callback(false, textPriceHighToLow, FieldType.PRICE, SortType.DEC);
             currentTab = "clear";
             clear();
         });
-        findViewById(R.id.sort_price_high_to_low_layout).setOnClickListener(v -> {
-            callback.callback(false, textPriceHighToLow, FieldType.PRICE, SortType.ASC);
+        findViewById(R.id.sort_price_low_to_high_layout).setOnClickListener(v -> {
+            callback.callback(false, textPriceLowToHigh, FieldType.PRICE, SortType.ASC);
             currentTab = "clear";
             clear();
         });

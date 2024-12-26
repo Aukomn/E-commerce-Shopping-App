@@ -522,16 +522,28 @@ public class LoginActivity extends HyperBaseActivity {
         if (StringUtil.isEmpty(ip)) {
             ip = NetworkUtils.getLocalIPAddress();
         }
-        return new Gson().toJson(
-                new DeviceInfo(ip, DeviceUtil.getModel(), "", DeviceUtil.getAndroidOsVersion(), "Android",
-                        TimeZone.getDefault().getID(), sourceType, sourceParameter,
-                        DeviceUtil.getModel(), DeviceUtil.getBrand(),
-                        ShareInfo.getInstance().getProvinceName() +
-                                ShareInfo.getInstance().getCityName() +
-                                ShareInfo.getInstance().getAreaName() +
-                                ShareInfo.getInstance().getAddress()
-                )
-        );
+        ShareInfo shareInfo = ShareInfo.getInstance();
+        if (shareInfo == null) {
+            return new Gson().toJson(
+                    new DeviceInfo(ip, DeviceUtil.getModel(), "", DeviceUtil.getAndroidOsVersion(), "Android",
+                            TimeZone.getDefault().getID(), sourceType, sourceParameter,
+                            DeviceUtil.getModel(), DeviceUtil.getBrand(),
+                            ""
+                    )
+            );
+        } else {
+
+            return new Gson().toJson(
+                    new DeviceInfo(ip, DeviceUtil.getModel(), "", DeviceUtil.getAndroidOsVersion(), "Android",
+                            TimeZone.getDefault().getID(), sourceType, sourceParameter,
+                            DeviceUtil.getModel(), DeviceUtil.getBrand(),
+                            (StringUtil.isEmpty(shareInfo.getProvinceName()) ? "" : shareInfo.getProvinceName()) +
+                                    (StringUtil.isEmpty(shareInfo.getCityName()) ? "" : shareInfo.getCityName()) +
+                                    (StringUtil.isEmpty(shareInfo.getAreaName()) ? "" : shareInfo.getAreaName()) +
+                                    (StringUtil.isEmpty(shareInfo.getAddress()) ? "" : shareInfo.getAddress())
+                    )
+            );
+        }
     }
 
     private void showTipsDialog(int source) {

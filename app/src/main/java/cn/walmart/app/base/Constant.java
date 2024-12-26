@@ -1,26 +1,29 @@
 package cn.walmart.app.base;
 
+import cn.walmart.app.BuildConfig;
+
 ///常量
 public interface Constant {
     int CHOOSE_REQUEST = 1888;//图片回调
 
     static String getHost2() {
-        return environment.online.ODY;    // 正式环境地址
+//        return environment.online.ODY;    // 正式环境地址
+        return BuildConfig.DEBUG ? environment.develop.ODY : environment.online.ODY;
     }
 
     static String getWapHost() {
-//        return BuildConfig.DEBUG ? environment.develop.WAP_HOST : environment.online.WAP_HOST;
-        return environment.online.WAP_HOST;
+//        return environment.online.WAP_HOST;
+        return BuildConfig.DEBUG ? environment.develop.WAP_HOST : environment.online.WAP_HOST;
     }
 
     static String getHost() {
-//        return BuildConfig.DEBUG ? environment.develop.HOST : environment.online.HOST;
-        return environment.online.HOST;
+//        return environment.online.HOST;
+        return BuildConfig.DEBUG ? environment.develop.HOST : environment.online.HOST;
     }
 
     static String getDomain() {
-//        return BuildConfig.DEBUG ? environment.develop.DOMAIN : environment.online.DOMAIN;
-        return environment.online.DOMAIN;
+//        return environment.online.DOMAIN;
+        return BuildConfig.DEBUG ? environment.develop.DOMAIN : environment.online.DOMAIN;
     }
 
     interface service {
@@ -102,15 +105,15 @@ public interface Constant {
 
         interface online {
 
-            String HOST = "https://www.yijiago.com/index.php/topapi/";
+            String HOST = "https://api-hyper.walmartmobile.cn/";
 
-            String WAP_HOST = "https://www.yijiago.com/h5/#/";
+            String WAP_HOST = "https://api-hyper.walmartmobile.cn/";
 
-            String DOMAIN = "www.yijiago.com";
+            String DOMAIN = "api-hyper.walmartmobile.cn";
 
             //String ODY = "http://www.yijiago.com/";
 //            String ODY = "http://mbco-wem-dev.oudianyun.com/";
-            String ODY = "https://api-qa-hyper.walmartmobile.cn/";
+            String ODY = "https://api-hyper.walmartmobile.cn/";
         }
 
         interface preview {
@@ -126,13 +129,16 @@ public interface Constant {
 
         interface develop {
 
-            String HOST = "https://dev.yijiago.com/index.php/topapi/";
+            String HOST = "https://www.yijiago.com/index.php/topapi/";
 
-            String WAP_HOST = "https://dev.yijiago.com/h5/#/";
+            String WAP_HOST = "https://www.yijiago.com/h5/#/";
 
-            String DOMAIN = "dev.yijiago.com";
+            String DOMAIN = "www.yijiago.com";
 
-            String ODY = "http://mb2c.lsyj.branch.oudianyun.com/";
+            //String ODY = "http://www.yijiago.com/";
+//            String ODY = "http://mbco-wem-dev.oudianyun.com/";
+            String ODY = "https://api-qa-hyper.walmartmobile.cn/";
+
         }
     }
 
@@ -214,7 +220,7 @@ public interface Constant {
         String NEED_ORDER = "0";
         String COMPANY_ID = "3000";
     }
-  String POSITION="POSITION";
+    String POSITION="POSITION";
     int POSTDELAYED=1500;
 
     String CURRENTADDRESSINFO="CurrentAddressInfo";
