@@ -1,12 +1,9 @@
-package cn.walmart.app.platform.membercode.mode;
-
-import android.util.Log;
+package cn.walmart.app.wemmodel;
 
 import androidx.annotation.StringDef;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-import java.util.Arrays;
 
 public class PaymentChannelVO {
 

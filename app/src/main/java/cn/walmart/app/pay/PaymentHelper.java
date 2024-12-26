@@ -12,7 +12,7 @@ import cn.walmart.app.pay.channel.AliPay;
 import cn.walmart.app.pay.channel.DepositPay;
 import cn.walmart.app.pay.channel.IPay;
 import cn.walmart.app.pay.channel.WXPay;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.wemmodel.PaymentChannelVO;
 import timber.log.Timber;
 
 /**

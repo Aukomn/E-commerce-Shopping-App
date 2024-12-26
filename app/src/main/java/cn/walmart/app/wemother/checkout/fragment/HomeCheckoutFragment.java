@@ -111,7 +111,7 @@ import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.platform.goods.bean.ConnectBean;
 import cn.walmart.app.platform.goods.view.ConnectPop;
 import cn.walmart.app.wemutil.ScreenUtils;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.wemmodel.PaymentChannelVO;
 import cn.walmart.app.wemother.checkout.popup.DeliveryTimePopup;
 import cn.walmart.app.wemother.checkout.popup.OutStockPopup;
 import cn.walmart.app.popup.PaymentTipsPopup;
