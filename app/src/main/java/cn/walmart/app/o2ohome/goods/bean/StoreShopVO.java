@@ -4,9 +4,8 @@ package cn.walmart.app.o2ohome.goods.bean;
 import android.text.TextUtils;
 
 import com.chad.library.adapter.base.entity.MultiItemEntity;
-import cn.walmart.app.platform.home.bean.ActivityVO;
-import cn.walmart.app.platform.home.bean.BatchpriceVO;
-import cn.walmart.app.platform.home.bean.PreSaleVO;
+import cn.walmart.app.wemhome.bean.BatchpriceVO;
+import cn.walmart.app.wemhome.bean.PreSaleVO;
 
 import java.util.List;
 
@@ -1021,7 +1020,6 @@ public class StoreShopVO implements MultiItemEntity {
             return !TextUtils.isEmpty(basePrice);
         }
 
-        private ActivityVO activityDetail;
         private PreSaleVO preshellDetail;
         private BatchpriceVO batchpriceDetail;
 
@@ -1056,14 +1054,6 @@ public class StoreShopVO implements MultiItemEntity {
 
         public void setBasePrice(String basePrice) {
             this.basePrice = basePrice;
-        }
-
-        public ActivityVO getActivityDetail() {
-            return activityDetail;
-        }
-
-        public void setActivityDetail(ActivityVO activityDetail) {
-            this.activityDetail = activityDetail;
         }
 
         public PreSaleVO getPreshellDetail() {

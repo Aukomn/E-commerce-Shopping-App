@@ -55,7 +55,6 @@ import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.group.adapter.GoodSearchAdapter;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.bean.ShareRequestItem;
-import cn.walmart.app.group.widget.GroupListBannerLayoutView;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
@@ -157,8 +156,6 @@ public class PeriodAllGoodsOldFragment extends BaseFragment {
 
     @BindView(R.id.ly_banner)
     Banner lyBanner;
-    @BindView(R.id.cbl_banner)
-    GroupListBannerLayoutView cblBanner;
 
     private GoodSearchAdapter mGoodsAdapter;
 
@@ -256,7 +253,6 @@ public class PeriodAllGoodsOldFragment extends BaseFragment {
             mPromotionIds = getArguments().getString(EXTRA_PROMOTION_ID);
             mStatus = getArguments().getInt(EXTRA_STATUS);
         }
-        getSearchHeaderInfo();
         initView();
         initRecyclerView();
         initListener();
@@ -534,36 +530,6 @@ public class PeriodAllGoodsOldFragment extends BaseFragment {
                 return false;
             }
         });
-    }
-
-    /**
-     * 获取头部信息
-     */
-    @SuppressLint("CheckResult")
-    private void getSearchHeaderInfo() {
-        RetrofitClient.getInstance().getNewApiService()
-                .getGroupSearchHeaderInfo(mPromotionIds)//   2203140000000800
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(new HttpObserver<GroupGoodsListBean>(_mActivity) {
-                    @Override
-                    public void onSuccess(GroupGoodsListBean groupGoodsListBean) {
-                        if (groupGoodsListBean != null) {
-                            activityPoster = groupGoodsListBean.getActivityPoster();
-                            getShareInfo(groupGoodsListBean.getHermesId() + "");
-                            //返回banner数据
-                            if (groupGoodsListBean.getProductSubInfoVOS() != null) {
-                                lyBanner.setVisibility(View.VISIBLE);
-                                //用了老的联盛团，待修改
-                                //cblBanner.setMultiItem(lyBanner, groupGoodsListBean.getProductSubInfoVOS(), PeriodAllGoodsOldFragment.this);
-                            } else {
-                                lyBanner.setVisibility(View.GONE);
-
-                            }
-                            bindSearchHeaderData(groupGoodsListBean);
-                        }
-                    }
-
-                });
     }
 
     /**

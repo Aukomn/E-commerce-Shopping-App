@@ -289,7 +289,7 @@ public abstract class HomeShopBaseFragment extends BaseFragment {
             case "2":
                 getShopcarInfo();
                 if(!isNewUi){//云超样式，不再请求营业时间和配送范围
-                    checkStoreTime(mShopId);
+
                 }
                 break;
         }
@@ -352,37 +352,6 @@ public abstract class HomeShopBaseFragment extends BaseFragment {
             this.description = description;
             hasPromotionTags = true;
         }
-    }
-
-    /**
-     * 检查营业时间
-     *
-     * @param shopId
-     */
-    public void checkStoreTime(String shopId) {
-        ArrayList<String> storeList = new ArrayList<>();
-        Map<String, Object> options = new HashMap<>();
-        storeList.add(shopId);
-        options.put("storeIds", storeList);
-
-        RetrofitClient.getInstance().getNewApiService()
-                .checkStoreTime(options)
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    if (result.get(0).getStoreState()) {//在营业时间
-                        shopState = 1;
-                        checkIsIntersection();
-                    } else {
-                        shopState = 2;
-                        setShopState();
-                    }
-
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                });
     }
 
     double mianYou;//免邮金额

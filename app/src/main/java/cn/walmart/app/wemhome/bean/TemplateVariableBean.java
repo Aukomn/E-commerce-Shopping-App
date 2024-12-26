@@ -2,20 +2,6 @@ package cn.walmart.app.wemhome.bean;
 
 import java.util.List;
 
-import cn.walmart.app.platform.home.bean.DefaultColorBean;
-import cn.walmart.app.platform.home.bean.GrouponDeliveryLabelBgColor;
-import cn.walmart.app.platform.home.bean.GrouponFoolJumpBean;
-import cn.walmart.app.platform.home.bean.GrouponSelfPickLabelBgColor;
-import cn.walmart.app.platform.home.bean.GrouponServiceLabelBgColor;
-import cn.walmart.app.platform.home.bean.ImagesBean;
-import cn.walmart.app.platform.home.bean.ImmediatelyColorBean;
-import cn.walmart.app.platform.home.bean.LeftIcon;
-import cn.walmart.app.platform.home.bean.MagicCubesBean;
-import cn.walmart.app.platform.home.bean.NavigationBean;
-import cn.walmart.app.platform.home.bean.SeckillDownTimeColorBean;
-import cn.walmart.app.platform.home.bean.SeckillFoolJumpBean;
-import cn.walmart.app.platform.home.bean.SlideShowBean;
-import cn.walmart.app.platform.home.bean.VideoInfoBean;
 import cn.walmart.app.wemwidget.LinkBean;
 
 /**
@@ -39,16 +25,9 @@ public class TemplateVariableBean {
     private String buyButtonColor;
     private List<String> use;
     private List<PictureListBean> pictureList;
-    private List<NavigationBean> navigation;
     private List<HeatMapDataBean> data;
-    private List<ImagesBean> images;
-    private List<SlideShowBean> items;
     private List<TabsBean> tabs;
     private BackgroundBean background;
-    private VideoInfoBean videoInfo;
-    private GrouponDeliveryLabelBgColor grouponDeliveryLabelBgColor;
-    private GrouponSelfPickLabelBgColor grouponSelfPickLabelBgColor;
-    private GrouponServiceLabelBgColor grouponServiceLabelBgColor;
     private int style;
     private int radiusStyle;
     private float radius;
@@ -79,9 +58,6 @@ public class TemplateVariableBean {
     private String subtitle;
     private int dataChange;
     private String title;
-    //private CouponTitleColorBean titleColor;
-    private ImmediatelyColorBean immediatelyColor;
-    //private CouponColorBean couponColor;
     private String couponColor;
     private String linkTitle;
     private LinkBean link;
@@ -99,8 +75,6 @@ public class TemplateVariableBean {
     private String seckillFoolTitleColor;
     private String seckillPlayColor;
     private String seckillFoolBgUrl;
-    private SeckillFoolJumpBean seckillFoolJump;
-    private SeckillDownTimeColorBean seckillDownTimeColor;
     private boolean displayNav;
     private boolean displayBuyBtn;
     private boolean displayEvaluate;
@@ -112,7 +86,6 @@ public class TemplateVariableBean {
     private SubActiveColorBean subActiveColor;
     private SubDefaultColorBean subDefaultColor;
     //private ActiveColorBean activeColor;
-    private DefaultColorBean defaultColor;
     private String sizeColor;
     private int tabMode;
     private int tabInteractive;
@@ -123,7 +96,6 @@ public class TemplateVariableBean {
     private String styleColor;
     private boolean shopPicture;
     private String grouponFoolTitleName;
-    private GrouponFoolJumpBean grouponFoolJump;
     private String grouponFoolBgUrl;
     private String grouponFoolTitleColor;
     private boolean showTitle;
@@ -446,13 +418,6 @@ public class TemplateVariableBean {
         return grouponFoolBgUrl;
     }
 
-    public void setGrouponFoolJump(GrouponFoolJumpBean grouponFoolJump) {
-        this.grouponFoolJump = grouponFoolJump;
-    }
-    public GrouponFoolJumpBean getGrouponFoolJump() {
-        return grouponFoolJump;
-    }
-
     public void setGrouponFoolTitleName(String grouponFoolTitleName) {
         this.grouponFoolTitleName = grouponFoolTitleName;
     }
@@ -537,20 +502,6 @@ public class TemplateVariableBean {
         return subDefaultColor;
     }
 
-    /*public void setActiveColor(ActiveColorBean activeColor) {
-        this.activeColor = activeColor;
-    }
-    public ActiveColorBean getActiveColor() {
-        return activeColor;
-    }*/
-
-    public void setDefaultColor(DefaultColorBean defaultColor) {
-        this.defaultColor = defaultColor;
-    }
-    public DefaultColorBean getDefaultColor() {
-        return defaultColor;
-    }
-
     public void setGoodsNumber(int goodsNumber) {
         this.goodsNumber = goodsNumber;
     }
@@ -612,20 +563,6 @@ public class TemplateVariableBean {
     }
     public String getSeckillFoolBgUrl() {
         return seckillFoolBgUrl;
-    }
-
-    public void setSeckillFoolJump(SeckillFoolJumpBean seckillFoolJump) {
-        this.seckillFoolJump = seckillFoolJump;
-    }
-    public SeckillFoolJumpBean getSeckillFoolJump() {
-        return seckillFoolJump;
-    }
-
-    public void setSeckillDownTimeColor(SeckillDownTimeColorBean seckillDownTimeColor) {
-        this.seckillDownTimeColor = seckillDownTimeColor;
-    }
-    public SeckillDownTimeColorBean getSeckillDownTimeColor() {
-        return seckillDownTimeColor;
     }
 
     public void setSeckillFoolTitleName(String seckillFoolTitleName) {
@@ -717,20 +654,6 @@ public class TemplateVariableBean {
     }
     public String getIcon() {
         return icon;
-    }
-
-    /*public void setTitleColor(CouponTitleColorBean titleColor) {
-        this.titleColor = titleColor;
-    }
-    public CouponTitleColorBean getTitleColor() {
-        return titleColor;
-    }*/
-
-    public void setImmediatelyColor(ImmediatelyColorBean immediatelyColor) {
-        this.immediatelyColor = immediatelyColor;
-    }
-    public ImmediatelyColorBean getImmediatelyColor() {
-        return immediatelyColor;
     }
 
     public String getCouponColor() {
@@ -987,32 +910,11 @@ public class TemplateVariableBean {
         return pictureList;
     }
 
-    public void setNavigation(List<NavigationBean> navigation) {
-        this.navigation = navigation;
-    }
-    public List<NavigationBean> getNavigation() {
-        return navigation;
-    }
-
     public void setData(List<HeatMapDataBean> data) {
         this.data = data;
     }
     public List<HeatMapDataBean> getData() {
         return data;
-    }
-
-    public void setImages(List<ImagesBean> images) {
-        this.images = images;
-    }
-    public List<ImagesBean> getImages() {
-        return images;
-    }
-
-    public void setItems(List<SlideShowBean> items) {
-        this.items = items;
-    }
-    public List<SlideShowBean> getItems() {
-        return items;
     }
 
     public void setTabs(List<TabsBean> tabs) {
@@ -1027,34 +929,6 @@ public class TemplateVariableBean {
     }
     public BackgroundBean getBackground() {
         return background;
-    }
-
-    public void setGrouponDeliveryLabelBgColor(GrouponDeliveryLabelBgColor grouponDeliveryLabelBgColor) {
-        this.grouponDeliveryLabelBgColor = grouponDeliveryLabelBgColor;
-    }
-    public GrouponDeliveryLabelBgColor getGrouponDeliveryLabelBgColor() {
-        return grouponDeliveryLabelBgColor;
-    }
-
-    public void setGrouponSelfPickLabelBgColor(GrouponSelfPickLabelBgColor grouponSelfPickLabelBgColor) {
-        this.grouponSelfPickLabelBgColor = grouponSelfPickLabelBgColor;
-    }
-    public GrouponSelfPickLabelBgColor getGrouponSelfPickLabelBgColor() {
-        return grouponSelfPickLabelBgColor;
-    }
-
-    public void setGrouponServiceLabelBgColor(GrouponServiceLabelBgColor grouponServiceLabelBgColor) {
-        this.grouponServiceLabelBgColor = grouponServiceLabelBgColor;
-    }
-    public GrouponServiceLabelBgColor getGrouponServiceLabelBgColor() {
-        return grouponServiceLabelBgColor;
-    }
-
-    public void setVideoInfo(VideoInfoBean videoInfo) {
-        this.videoInfo = videoInfo;
-    }
-    public VideoInfoBean getVideoInfo() {
-        return videoInfo;
     }
 
     public void setStyle(int style) {

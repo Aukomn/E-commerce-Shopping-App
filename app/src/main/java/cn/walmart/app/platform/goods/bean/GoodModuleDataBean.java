@@ -2,9 +2,8 @@ package cn.walmart.app.platform.goods.bean;
 
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
-import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
-import cn.walmart.app.platform.home.bean.MinPurchaseQtyBean;
-import cn.walmart.app.platform.home.bean.PriceNewBean;
+import cn.walmart.app.wemhome.bean.GoodsDistanceBean;
+import cn.walmart.app.wemhome.bean.PriceNewBean;
 
 import java.util.List;
 
@@ -422,17 +421,6 @@ public class GoodModuleDataBean {
 
         //距离信息
         private GoodsDistanceBean goodsDistance;
-
-        //起送量信息
-        private MinPurchaseQtyBean minPurchaseQtyBean;
-
-        public void setMinPurchaseQtyBean(MinPurchaseQtyBean minPurchaseQtyBean) {
-            this.minPurchaseQtyBean = minPurchaseQtyBean;
-        }
-
-        public MinPurchaseQtyBean getMinPurchaseQtyBean() {
-            return minPurchaseQtyBean;
-        }
 
         public void setGoodsDistance(GoodsDistanceBean goodsDistance) {
             this.goodsDistance = goodsDistance;

@@ -2,7 +2,7 @@ package cn.walmart.app.event;
 
 import java.util.List;
 
-import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
+import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 
 /**
  * 页签选中事件

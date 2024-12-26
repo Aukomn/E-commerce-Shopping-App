@@ -23,7 +23,7 @@ import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.messagecenter.adapter.MessageNotifyAdapter;
 import cn.walmart.app.messagecenter.bean.MessageNotifyBean;
-import cn.walmart.app.platform.home.bean.Link;
+import cn.walmart.app.wemhome.bean.Link;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.wemwidget.YJGEmptyView;

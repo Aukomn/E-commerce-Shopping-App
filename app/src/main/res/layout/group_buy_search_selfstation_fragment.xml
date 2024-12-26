@@ -48,8 +48,7 @@
             android:layout_height="match_parent"
             android:background="@color/white"
             android:overScrollMode="never"
-            android:scrollbars="none"
-            tools:listitem="@layout/fragment_platform_home_header" />
+            android:scrollbars="none" />
 
     </com.scwang.smartrefresh.layout.SmartRefreshLayout>
 

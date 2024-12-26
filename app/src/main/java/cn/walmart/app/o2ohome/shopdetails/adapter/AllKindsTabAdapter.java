@@ -14,7 +14,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
+import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

@@ -57,8 +57,6 @@ import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.wemcart.fragment.CartContainerFragment;
-import cn.walmart.app.platform.home.bean.ShopStateBean;
-import cn.walmart.app.platform.home.bean.StorePromotionBean;
 import cn.walmart.app.wemother.search.adapter.LinearShopAdapter;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.bean.ShopBean;
@@ -555,7 +553,7 @@ public class SearchYouXuanFragment extends BaseFragment implements IGoodsCallbac
         }
         options.put("storeIds", storeList);
 
-        RetrofitClient.getInstance().getNewApiService()
+        /*RetrofitClient.getInstance().getNewApiService()
                 .checkStoreTime(options)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
@@ -572,7 +570,7 @@ public class SearchYouXuanFragment extends BaseFragment implements IGoodsCallbac
                     linearGoodsAdapter.notifyDataSetChanged();
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
-                });
+                });*/
     }
 
     /**
@@ -695,7 +693,7 @@ public class SearchYouXuanFragment extends BaseFragment implements IGoodsCallbac
                     JSONObject jsonObject = new JSONObject(result);
                     JSONObject dataJSON = jsonObject.getJSONObject("data");
 
-                    Iterator<String> iterator = dataJSON.keys();
+                    /*Iterator<String> iterator = dataJSON.keys();
                     while (iterator.hasNext()) {
                         String key = iterator.next();
                         String keyJSON = dataJSON.getString(key);
@@ -707,7 +705,7 @@ public class SearchYouXuanFragment extends BaseFragment implements IGoodsCallbac
                                 obj.setPromotionIconList(tagList);
                             }
                         }
-                    }
+                    }*/
                     //setMultiItem(helper, listObj);
                     //还要查一下券
 //                    couponThemeListMap(helper, listObj);

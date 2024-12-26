@@ -22,7 +22,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultTransformFunction;
 import cn.walmart.app.order.platform.bean.DiscountVO;
 import cn.walmart.app.order.service.model.CouponCode;
-import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
+import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.JsonHelper;

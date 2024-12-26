@@ -29,7 +29,7 @@ import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.home.bean.HomepageStoreBean;
+import cn.walmart.app.wemhome.bean.HomepageStoreBean;
 import cn.walmart.app.wemhome.bean.StoreIdTypeBean;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PreferenceUtil;

@@ -470,8 +470,7 @@
                 android:background="#F8F8F8"
                 android:descendantFocusability="blocksDescendants"
                 android:overScrollMode="never"
-                android:scrollbars="none"
-                tools:listitem="@layout/fragment_platform_home_header" />
+                android:scrollbars="none" />
 
         </LinearLayout>
     </androidx.coordinatorlayout.widget.CoordinatorLayout>

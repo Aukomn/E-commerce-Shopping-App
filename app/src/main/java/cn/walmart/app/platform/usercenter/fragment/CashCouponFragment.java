@@ -136,23 +136,6 @@ public class CashCouponFragment extends BaseFragment {
         getIntegralList();
     }
 
-    private void getQrCodeConfig() {
-
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getQrCodeConfig("14")
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    if(result != null){
-                        typeId = result.getActivityCode();
-                        getIntegralList();
-                    }
-                }, throwable -> {
-                });
-    }
 
     public void getIntegralList(){
         showLoading();

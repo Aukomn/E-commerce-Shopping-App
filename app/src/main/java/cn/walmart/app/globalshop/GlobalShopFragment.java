@@ -21,7 +21,6 @@ import cn.walmart.app.globalshop.fragment.GlobalShopHomeWidgetFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.NewHomeShopAllCateFragment;
 import cn.walmart.app.platform.goods.bean.ConnectBean;
 import cn.walmart.app.platform.goods.view.ConnectPop;
-import cn.walmart.app.platform.home.fragment.NewHomeFragment3;
 import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.BBCShopNavPopup;
 import cn.walmart.app.popup.PromptPopup;
@@ -215,7 +214,7 @@ public class GlobalShopFragment extends BaseFragment {
         map.put(TAB_INDEX_HOME, homeWidgetFragment = GlobalShopHomeWidgetFragment.getInstance(mStoreId).setParentFragment(this));
         map.put(TAB_INDEX_GOODS, homeSubGoodsFragment = GlobalShopHomeSubGoodsFragment.newInstance(mStoreId).setParentFragment(this));
         map.put(TAB_INDEX_CATE, NewHomeShopAllCateFragment.getInstance(mStoreId).setIsNewUi(true).setIsSimple(true));
-        map.put(TAB_INDEX_SHOP_DETAIL, new NewHomeFragment3());
+        map.put(TAB_INDEX_SHOP_DETAIL, null);
 
         return map;
     }

@@ -12,7 +12,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.order.platform.bean.DeliveryVO;
 import cn.walmart.app.wemcart.bean.PromiseVO;
 import cn.walmart.app.platform.goods.model.ShopType;
-import cn.walmart.app.platform.home.bean.PreSaleVO;
+import cn.walmart.app.wemhome.bean.PreSaleVO;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimerHelper;

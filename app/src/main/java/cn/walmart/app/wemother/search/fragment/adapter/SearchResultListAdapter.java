@@ -7,8 +7,6 @@ import cn.walmart.app.wemother.search.bean.SearchMultiItem;
 import cn.walmart.app.wemother.search.fragment.provider.SearchCountryProvider;
 import cn.walmart.app.wemother.search.fragment.provider.SearchGlobalProvider;
 import cn.walmart.app.wemother.search.fragment.provider.SearchGroupDiscountProvider;
-import cn.walmart.app.wemother.search.fragment.provider.SearchGroupProvider;
-import cn.walmart.app.wemother.search.fragment.provider.SearchHomeProvider;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 
@@ -18,8 +16,6 @@ import cn.walmart.app.wemwidget.BaseViewHolderExt;
  */
 public class SearchResultListAdapter extends MultipleItemRvAdapter<SearchMultiItem, BaseViewHolderExt> {
 
-    public static final int ITEM_HOME = 1;// 到家
-    public static final int ITEM_LIAN_SHEN_TUAN = 2;// 联盛团
     public static final int ITEM_TUAN_YOU_HUI = 3;// 团购优惠
     public static final int ITEM_GLOBAL = 4;// 跨境好物
     public static final int ITEM_COUNTRY = 5;// 全国配送
@@ -40,9 +36,6 @@ public class SearchResultListAdapter extends MultipleItemRvAdapter<SearchMultiIt
 
     @Override
     public void registerItemProvider() {
-        //到家
-        mProviderDelegate.registerProvider(new SearchHomeProvider(mFragment));
-        mProviderDelegate.registerProvider(new SearchGroupProvider(mFragment));
         mProviderDelegate.registerProvider(new SearchGroupDiscountProvider(mFragment));
         mProviderDelegate.registerProvider(new SearchGlobalProvider(mFragment));
         mProviderDelegate.registerProvider(new SearchCountryProvider(mFragment));
