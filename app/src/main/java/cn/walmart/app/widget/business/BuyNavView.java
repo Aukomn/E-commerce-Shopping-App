@@ -20,17 +20,14 @@ import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultTransformFunction;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.platform.goods.bean.GoodsDetail;
 import cn.walmart.app.platform.home.bean.PreSaleVO;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.widget.StateButton;
@@ -38,10 +35,6 @@ import cn.walmart.app.widget.timber.TimerWidget;
 
 import org.greenrobot.eventbus.EventBus;
 
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
-import razerdp.basepopup.BasePopupWindow;
 import timber.log.Timber;
 
 public class BuyNavView extends FrameLayout {

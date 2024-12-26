@@ -13,7 +13,6 @@ import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.messagecenter.adapter.AccountMsgAdapter;
 import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
 import cn.walmart.app.messagecenter.model.entity.OrderSectionEntity;
-import cn.walmart.app.platform.MainFragment;
 
 /**
  * @author j0d0pdy

@@ -67,7 +67,7 @@ import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.wemcart.fragment.CartFragment;
 import cn.walmart.app.platform.goods.event.RefreshCartInfo;
 import cn.walmart.app.wemutil.ScreenUtils;
-import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
+import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemother.search.adapter.CouponViewAdapter;
 import cn.walmart.app.wemother.search.bean.FilterBean;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;

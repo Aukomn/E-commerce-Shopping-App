@@ -18,7 +18,7 @@ import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.platform.usercenter.bean.CollectShopInfoBean;
 import cn.walmart.app.platform.usercenter.bean.CollectionShopBean;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;

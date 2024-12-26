@@ -17,7 +17,7 @@ import cn.walmart.app.order.paybill.fragment.PayBillOrderDetailFragment;
 import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.order.service.fragment.ServiceOrderDetailFragment;
 import cn.walmart.app.pay.fragment.PaymentFragment;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 
 import org.greenrobot.eventbus.EventBus;
 

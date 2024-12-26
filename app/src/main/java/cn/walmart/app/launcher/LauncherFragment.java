@@ -33,7 +33,7 @@ import cn.walmart.app.launcher.bean.ADInfoPhp;
 import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.fragment.PrivacyAgreementText;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;

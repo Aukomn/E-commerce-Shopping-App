@@ -1,10 +1,8 @@
-package cn.walmart.app.order.aftersales.fragment;
+package cn.walmart.app.wemother;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -13,16 +11,13 @@ import androidx.fragment.app.Fragment;
 import com.gyf.immersionbar.ImmersionBar;
 
 import java.util.ArrayList;
-import java.util.List;
 
-import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.Viewpager2adapter;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentNewaftersalesBinding;
-import cn.walmart.app.databinding.FragmentOrderBinding;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.order.aftersales.fragment.OnlineAfterSalesListorderFragment;
+import cn.walmart.app.order.aftersales.fragment.StoreAfterSalesListorderFragment;
 
 public class NewAfterSalesFragment  extends BaseFragment {
 

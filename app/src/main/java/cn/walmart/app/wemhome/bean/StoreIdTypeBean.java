@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.home.bean;
+package cn.walmart.app.wemhome.bean;
 
 public class StoreIdTypeBean {
     /** 配送方式:1极速达、2准时达、3全城配、4全球购 */

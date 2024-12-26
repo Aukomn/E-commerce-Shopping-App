@@ -41,7 +41,7 @@ import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
-import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
+import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.BitmapUtils;
 import cn.walmart.app.wemutil.OtfUtil;

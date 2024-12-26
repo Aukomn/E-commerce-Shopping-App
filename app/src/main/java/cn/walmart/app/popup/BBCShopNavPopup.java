@@ -1,53 +1,30 @@
 package cn.walmart.app.popup;
 
-import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.animation.Animation;
 
-import com.karumi.dexter.Dexter;
-import com.karumi.dexter.listener.PermissionGrantedResponse;
-import com.karumi.dexter.listener.single.BasePermissionListener;
-import com.karumi.dexter.listener.single.CompositePermissionListener;
-import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.event.MainTabSelectEvent;
-import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
-import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.goods.bean.ConnectBean;
-import cn.walmart.app.platform.goods.bean.GoodsDetail;
-import cn.walmart.app.platform.goods.view.ConnectPop;
-import cn.walmart.app.service.shopdetails.bean.ServiceShopInfoBean;
-import cn.walmart.app.service.shopdetails.fragment.ServiceShopQualificationsFragment;
-import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.widget.BadgeValueTextView;
 
 import org.greenrobot.eventbus.EventBus;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import okhttp3.MediaType;
-import okhttp3.RequestBody;
 import razerdp.basepopup.BasePopupWindow;
 import razerdp.util.SimpleAnimationUtils;
 import timber.log.Timber;

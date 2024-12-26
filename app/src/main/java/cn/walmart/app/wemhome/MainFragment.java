@@ -1,4 +1,4 @@
-package cn.walmart.app.platform;
+package cn.walmart.app.wemhome;
 
 import android.annotation.SuppressLint;
 import android.media.MediaPlayer;

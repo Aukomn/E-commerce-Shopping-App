@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.home.bean;
+package cn.walmart.app.wemhome.bean;
 
 import java.util.List;
 

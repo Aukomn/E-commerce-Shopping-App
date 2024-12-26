@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.home.view;
+package cn.walmart.app.wemwidget;
 
 import android.content.Context;
 import android.util.AttributeSet;

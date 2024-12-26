@@ -1,4 +1,4 @@
-package cn.walmart.app.address.viewmodel;
+package cn.walmart.app.wemother;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -14,7 +14,6 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,7 +30,7 @@ import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.home.bean.HomepageStoreBean;
-import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
+import cn.walmart.app.wemhome.bean.StoreIdTypeBean;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PreferenceUtil;
 import io.reactivex.Observable;

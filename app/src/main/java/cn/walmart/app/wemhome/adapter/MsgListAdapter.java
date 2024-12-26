@@ -1,4 +1,4 @@
-package cn.walmart.app.messagecenter.adapter;
+package cn.walmart.app.wemhome.adapter;
 
 import android.text.TextUtils;
 import android.widget.ImageView;
@@ -13,6 +13,7 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import java.util.Collections;
 
 import cn.walmart.app.R;
+import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
 import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
 
 /**

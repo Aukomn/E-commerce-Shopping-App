@@ -49,7 +49,6 @@ import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.address.model.PoiInfo;
 import cn.walmart.app.address.permission.ApplyPermission;
 import cn.walmart.app.address.permission.ProxyApplyPermissions;
-import cn.walmart.app.address.viewmodel.AddressViewModel;
 import cn.walmart.app.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.address.widget.TagSpan;
 import cn.walmart.app.base.Constant;

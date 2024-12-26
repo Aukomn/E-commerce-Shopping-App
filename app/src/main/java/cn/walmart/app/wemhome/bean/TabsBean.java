@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.home.bean;
+package cn.walmart.app.wemhome.bean;
 
 /**
  * 页签
@@ -6,6 +6,7 @@ package cn.walmart.app.platform.home.bean;
 
 import java.util.List;
 
+import cn.walmart.app.platform.home.bean.Link;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 
 /**

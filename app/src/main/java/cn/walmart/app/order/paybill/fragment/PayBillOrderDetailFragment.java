@@ -60,7 +60,7 @@ import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.pay.bean.PaymentResultPopBean;
 import cn.walmart.app.popup.ContactPopup;
 import cn.walmart.app.popup.PaymentPopup;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.popup.PromptReceiveRedEnvelopePopup;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;

@@ -1,4 +1,4 @@
-package cn.walmart.app.popup;
+package cn.walmart.app.wemusercenter.dialog;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -38,6 +38,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.event.PayEvent;
+import cn.walmart.app.popup.PaymentTipsPopup;
 import cn.walmart.app.wemother.OrderFragment;
 import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.pay.PaymentHelper;
@@ -45,7 +46,7 @@ import cn.walmart.app.pay.dialog.PayPassDialog;
 import cn.walmart.app.pay.dialog.PayPassView;
 import cn.walmart.app.pay.fragment.PaymentResultFragment;
 import cn.walmart.app.pay.model.PayGatewayInfo;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DialogUtil;

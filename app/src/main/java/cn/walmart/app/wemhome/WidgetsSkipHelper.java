@@ -41,7 +41,6 @@ import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsSearchFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.NewHomeShopAllCateFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.YunShopDetailsSearchFragment;
-import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.cate.fragment.PlatformClassificationContainerFragment;
 import cn.walmart.app.platform.home.bean.Link;
 import cn.walmart.app.wemother.search.fragment.NewPlatformSearchResultFragment;

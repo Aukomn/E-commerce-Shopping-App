@@ -23,7 +23,6 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentCommonMsgBinding;
 import cn.walmart.app.messagecenter.adapter.CommonMsgAdapter;
 import cn.walmart.app.messagecenter.model.entity.OrderSectionEntity;
-import cn.walmart.app.messagecenter.viewmodel.MsgCentreViewModel;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 /**

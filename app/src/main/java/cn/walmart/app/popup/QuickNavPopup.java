@@ -1,7 +1,6 @@
 package cn.walmart.app.popup;
 
 import android.content.Context;
-import android.content.Intent;
 import android.view.Gravity;
 import android.view.View;
 import android.view.animation.Animation;
@@ -11,12 +10,11 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.platform.goods.bean.GoodsDetail;
 
 import org.greenrobot.eventbus.EventBus;
 
-import me.yokeyword.fragmentation.SupportFragment;
 import razerdp.basepopup.BasePopupWindow;
 import razerdp.util.SimpleAnimationUtils;
 

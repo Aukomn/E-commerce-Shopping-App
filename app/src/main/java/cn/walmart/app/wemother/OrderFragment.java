@@ -36,7 +36,7 @@ import cn.walmart.app.flutter.RealBackEvent;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.myorder.fragment.OrderListFragment;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
