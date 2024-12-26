@@ -36,7 +36,7 @@ import cn.walmart.app.platform.about.adapter.PictureAdapter;
 import cn.walmart.app.platform.about.viewmodel.IndividualViewModel;
 import cn.walmart.app.platform.about.viewmodel.PictureBean;
 import cn.walmart.app.wemutil.ScreenUtils;
-import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;

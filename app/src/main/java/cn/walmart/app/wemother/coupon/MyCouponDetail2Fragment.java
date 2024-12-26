@@ -25,7 +25,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
 import cn.walmart.app.wemutil.AmountUtil;
-import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.utils.StringUtil;

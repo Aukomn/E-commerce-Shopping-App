@@ -8,9 +8,8 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.text.TextPaint;
 import android.text.style.ReplacementSpan;
-import android.util.Log;
 
-import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
+import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 
 public class TagSpan extends ReplacementSpan {
 

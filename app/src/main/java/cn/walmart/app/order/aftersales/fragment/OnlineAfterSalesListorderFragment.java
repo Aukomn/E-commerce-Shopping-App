@@ -54,6 +54,7 @@ import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -465,7 +466,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                                     dataDTOList.clear();
                                     myreverseordercenterquerylist();
                                 } else {
-                                    cn.walmart.app.platform.home.selectcity.utils.ToastUtils.show(commonResultBean.getMessage());
+                                    ToastUtils.show(commonResultBean.getMessage());
                                 }
                             }
                             hideLoading();

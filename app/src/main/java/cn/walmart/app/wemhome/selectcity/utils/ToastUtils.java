@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.home.selectcity.utils;
+package cn.walmart.app.wemhome.selectcity.utils;
 
 import android.content.Context;
 import android.widget.Toast;

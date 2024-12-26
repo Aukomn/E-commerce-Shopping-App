@@ -36,7 +36,7 @@ import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
-import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
+import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.wemutil.BitmapUtils;
 import cn.walmart.app.wemutil.ColorUtil;

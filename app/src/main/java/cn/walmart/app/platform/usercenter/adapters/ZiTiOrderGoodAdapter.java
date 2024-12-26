@@ -11,7 +11,7 @@ import androidx.annotation.Nullable;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
-import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
+import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;

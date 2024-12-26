@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.home.selectcity.model;
+package cn.walmart.app.wemhome.selectcity.model;
 
 /**
  * Created by fySpring

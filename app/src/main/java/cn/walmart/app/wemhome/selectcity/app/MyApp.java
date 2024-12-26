@@ -1,9 +1,9 @@
-package cn.walmart.app.platform.home.selectcity.app;
+package cn.walmart.app.wemhome.selectcity.app;
 
 import android.app.Application;
 
 import cn.walmart.app.wemutil.ScreenUtils;
-import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 
 
 /**

@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.home.selectcity.binding;
+package cn.walmart.app.wemhome.selectcity.binding;
 
 import android.app.Activity;
 import android.view.View;

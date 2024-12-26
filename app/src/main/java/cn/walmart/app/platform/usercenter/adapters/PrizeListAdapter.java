@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
+import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.usercenter.bean.PrizeListBean;
 import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;

@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.home.selectcity.view;
+package cn.walmart.app.wemhome.selectcity.view;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -11,7 +11,7 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.List;
 
-import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
+import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 
 
 public class LetterListView extends View {

@@ -31,7 +31,7 @@ import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.wemhome.MsgCentreFragment;
 import cn.walmart.app.wemother.OrderFragment;
 import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.platform.home.fragment.HomeContainerFragment;
+import cn.walmart.app.wemhome.HomeContainerFragment;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemother.search.fragment.SearchAllFragment;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
