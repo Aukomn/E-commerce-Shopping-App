@@ -26,7 +26,6 @@ import cn.walmart.app.messagecenter.bean.MessageNotifyBean;
 import cn.walmart.app.platform.home.bean.Link;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.JsonHelper;
-import cn.walmart.app.utils.WidgetsSkipHelper;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.refresh.DefaultRefreshFooter;

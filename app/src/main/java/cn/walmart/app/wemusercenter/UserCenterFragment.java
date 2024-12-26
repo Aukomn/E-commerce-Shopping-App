@@ -68,11 +68,6 @@ import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
-<<<<<<< HEAD:app/src/main/java/cn/walmart/app/wemusercenter/UserCenterFragment.java
-import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
-=======
-import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
->>>>>>> 34b7069679debb861fcd12bd365d59baff96d0cf:app/src/main/java/cn/walmart/app/platform/usercenter/UserCenterFragment.java
 import cn.walmart.app.dialog.MoneyCardDialog;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 
@@ -100,11 +95,6 @@ import cn.walmart.app.platform.usercenter.bean.ReleaseUserBeanPageBean;
 import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
 import cn.walmart.app.platform.usercenter.fragment.CardRechargeFragment;
 import cn.walmart.app.platform.usercenter.fragment.CommentCenterFragment;
-<<<<<<< HEAD:app/src/main/java/cn/walmart/app/wemusercenter/UserCenterFragment.java
-=======
-import cn.walmart.app.platform.usercenter.fragment.MoneyCardFragment;
-import cn.walmart.app.popup.CallServiceTipsPopup;
->>>>>>> 34b7069679debb861fcd12bd365d59baff96d0cf:app/src/main/java/cn/walmart/app/platform/usercenter/UserCenterFragment.java
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.utils.CacheUtil;
@@ -117,6 +107,7 @@ import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetJumpHelper;
 import cn.walmart.app.wemusercenter.adapter.UserCenterNoticeAdAdapter;
 import cn.walmart.app.wemwidget.CallServiceTipsPopup;
+import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.widget.refresh.CategoryRefreshNextFooter;

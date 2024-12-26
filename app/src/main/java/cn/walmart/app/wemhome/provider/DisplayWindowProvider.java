@@ -50,7 +50,6 @@ import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.ColorUtil;
-import cn.walmart.app.utils.ColorUtil;
 import cn.walmart.app.utils.MySpannableString;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.utils.PriceUtils;

@@ -19,8 +19,6 @@ import cn.walmart.app.wemother.AddressEditFragment;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;
