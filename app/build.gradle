@@ -8,7 +8,7 @@ android {
     defaultConfig {
         applicationId "cn.walmart.app"
         minSdkVersion 21
-        targetSdkVersion 30
+        targetSdkVersion 33
         versionCode 100
         versionName "1.0.0"
 
