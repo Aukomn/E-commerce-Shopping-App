@@ -101,10 +101,10 @@ public class TagTextView extends AppCompatTextView implements Html.ImageGetter {
         private String mText;
 
         //文字画笔
-        private TextPaint mTextPaint;
+        private final TextPaint mTextPaint;
 
         //路径
-        private Path mPath;
+        private final Path mPath;
 
         //行高不含文字边距
         private int mLineHeight;
@@ -116,7 +116,7 @@ public class TagTextView extends AppCompatTextView implements Html.ImageGetter {
         private int mPadding;
 
         //圆角
-        private int mCornerRadius;
+        private final int mCornerRadius;
 
         //边框颜色
         private int mBorderColor;

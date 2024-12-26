@@ -149,7 +149,7 @@ import cn.walmart.app.pay.bean.PayStatusBean;
 import cn.walmart.app.pay.bean.PaymentResultPopBean;
 import cn.walmart.app.pay.bean.PromotionMsgBean;
 import cn.walmart.app.pay.bean.RechargeAmountBean;
-import cn.walmart.app.platform.cart.bean.CartAdSourceBean;
+import cn.walmart.app.wemmodel.CartAdSourceBean;
 import cn.walmart.app.platform.cart.bean.NewCartBean;
 import cn.walmart.app.platform.cart.bean.PlusVipBean;
 import cn.walmart.app.platform.cart.model.CartListBean;

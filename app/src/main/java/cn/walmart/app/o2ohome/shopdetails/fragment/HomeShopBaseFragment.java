@@ -121,7 +121,7 @@ public abstract class HomeShopBaseFragment extends BaseFragment {
     //0停用，1营业中，2休息  3超出配送范围
     private static int shopState = 1;
     //购物车列表：当前商品所在店铺的购物车列表
-    private List<CartListBean.ProductList> cartList = new ArrayList<>();
+    private final List<CartListBean.ProductList> cartList = new ArrayList<>();
     private double distributionPrice;
 
     public GoodsSearchBean.ProductList productList;
@@ -738,7 +738,7 @@ public abstract class HomeShopBaseFragment extends BaseFragment {
             storeId = result.getMerchantList().get(0).getStoreId();
             List<CartListBean.ProductList> productList = result.getMerchantList().get(0).getProductGroups().get(i).getProductList();
             for (CartListBean.ProductList item : productList) {
-                itemIds.add(item.getItemId() + "");
+                itemIds.add(item.getItemId());
             }
         }
         start(HomeCheckoutFragment.newInstance(itemIds, storeId));
@@ -749,7 +749,7 @@ public abstract class HomeShopBaseFragment extends BaseFragment {
         ArrayList<String> itemIds = new ArrayList<>();
         List<CartListBean.ProductList> productList = currProductGroups.getProductList();
         for (CartListBean.ProductList item : productList) {
-            itemIds.add(item.getItemId() + "");
+            itemIds.add(item.getItemId());
         }
         if(getParentFragment() != null){
             ((SupportFragment) getParentFragment()).start(PlatformCheckoutFragment.newInstance(CartMode.MODE_CART, Trade.TYPE_NORMAL, itemIds, false));
@@ -1025,8 +1025,6 @@ public abstract class HomeShopBaseFragment extends BaseFragment {
     protected void getShopPriceFail() {
     }
 
-    ;
-
     /**
      * 显示更多信息
      */
@@ -1055,10 +1053,10 @@ public abstract class HomeShopBaseFragment extends BaseFragment {
 
     private CenterGuiGePop centerGuiGePop;
 
-    private List<GuiGeBean> guiGeBeans = new ArrayList<>();
-    private Map<String, String> guiGeMap = new HashMap<>();//各个规格对应的mapid
-    private List<String> mpIdList = new ArrayList<>();//多规格时 所有mpId
-    private Map<String, GuiGePriceBean> mpIdMap = new HashMap<>();//多规格时 所有mpId对应的价格和库存
+    private final List<GuiGeBean> guiGeBeans = new ArrayList<>();
+    private final Map<String, String> guiGeMap = new HashMap<>();//各个规格对应的mapid
+    private final List<String> mpIdList = new ArrayList<>();//多规格时 所有mpId
+    private final Map<String, GuiGePriceBean> mpIdMap = new HashMap<>();//多规格时 所有mpId对应的价格和库存
 
     /**
      * 获取对应规格的id
@@ -1323,7 +1321,7 @@ public abstract class HomeShopBaseFragment extends BaseFragment {
     }
 
 
-    private Map<String, Double> priceForMpId = new HashMap<>();
+    private final Map<String, Double> priceForMpId = new HashMap<>();
 
     String productAttrString;
     /**

@@ -66,10 +66,10 @@ public class MakeInvoiceNewDialog extends BaseDialog implements View.OnClickList
     private RadioButton rbInvoiceType;
     private RadioButton rbInvoiceContent;
 
-    private InvoiceVO mInvoiceVO = new InvoiceVO();
+    private final InvoiceVO mInvoiceVO = new InvoiceVO();
 
-    private SupportFragment mFragment;
-    private CheckoutBean.OrderInvoice mOrderInvoice;
+    private final SupportFragment mFragment;
+    private final CheckoutBean.OrderInvoice mOrderInvoice;
 
     public MakeInvoiceNewDialog(Context context, SupportFragment fragment, CheckoutBean.OrderInvoice orderInvoice) {
         super(context);

@@ -364,8 +364,7 @@ public class SearchSelfStationFragment extends BaseFragment implements OnRefresh
         protected void convert(@NonNull BaseViewHolderExt holder, SearchSelfStationBean.SelfStationItem item) {
             holder.setText(R.id.tv_shop_name, item.getOrgName());
             holder.setText(R.id.tv_distance, "距您" + item.getDistance() +"km");
-            holder.setText(R.id.tv_detail_address, item.getProvince() + "" + item.getCity() +
-                    "" + item.getRegion() + "" + item.getDetailAddress());
+            holder.setText(R.id.tv_detail_address, item.getProvince() + item.getCity() + item.getRegion() + item.getDetailAddress());
             if (holder.getLayoutPosition() == 1) {
                 holder.setVisible(R.id.tv_min_distance, true);
             } else {

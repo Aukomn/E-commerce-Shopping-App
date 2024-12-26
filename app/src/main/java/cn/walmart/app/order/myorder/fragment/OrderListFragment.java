@@ -161,9 +161,9 @@ public class OrderListFragment extends BaseFragment {
     TextView retry;
     private String payOrder;
 
-    private OrderAdapter mAdapter = new OrderAdapter();
+    private final OrderAdapter mAdapter = new OrderAdapter();
     private OrderViewModel viewModel;
-    private OrderReq params = new OrderReq();
+    private final OrderReq params = new OrderReq();
 
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -353,11 +353,7 @@ public class OrderListFragment extends BaseFragment {
                     if(itempos==i){
                         OrderListEntity itementiy=mAdapter.getData().get(i);
 
-                        if(itementiy.isSelectMore()){
-                            itementiy.setSelectMore(false);
-                        }else {
-                            itementiy.setSelectMore(true);
-                        }
+                        itementiy.setSelectMore(!itementiy.isSelectMore());
                     }else {
                         mAdapter.getData().get(i).setSelectMore(false);
                     }
@@ -403,7 +399,7 @@ public class OrderListFragment extends BaseFragment {
 
     }
 
-    private List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDts = new ArrayList<>();
+    private final List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDts = new ArrayList<>();
 
     //再次购买
     private void getCartAgainPay(String orderCode) {
@@ -751,7 +747,7 @@ public class OrderListFragment extends BaseFragment {
                             popupWindowCard.dismiss();
                         }
                     } else {
-                        showToast(""+result.getMessage());
+                        showToast(result.getMessage());
                     }
 
                 }, throwable -> {
@@ -793,6 +789,7 @@ public class OrderListFragment extends BaseFragment {
                                                 for (OrderListBean.Items orderListItem : OrderListItems) {
                                                     if (orderListItem.getVerifyNum() > 0) {
                                                         hasVerifyNum = true;
+                                                        break;
                                                     }
                                                 }
                                             }
@@ -953,9 +950,9 @@ public class OrderListFragment extends BaseFragment {
         viewModel.getOrderList(OrderListFragment.this, params, loading);
 
     }
-    private List<OrderListBean.Orders>  orderList1=new ArrayList<>();
-    private List<OrderListBean.Orders>  orderList2=new ArrayList<>();
-    private List<OrderListBean.Orders>  orderList3=new ArrayList<>();
+    private final List<OrderListBean.Orders>  orderList1=new ArrayList<>();
+    private final List<OrderListBean.Orders>  orderList2=new ArrayList<>();
+    private final List<OrderListBean.Orders>  orderList3=new ArrayList<>();
 
     //订单详情
     private void getGoodList(String orderCode2,boolean isPayOrcancle) {
@@ -966,7 +963,7 @@ public class OrderListFragment extends BaseFragment {
         options.put("flag", "fdpimcsro");
         options.put("orderCode", orderCode2);
         options.put("platformId", 3);
-        Log.d("==参数==","=="+options.toString());
+        Log.d("==参数==","=="+ options);
         showLoading();
         RetrofitClient.getInstance().getNewApiService()
                 .getOrderDetails(options)
@@ -1213,7 +1210,7 @@ public class OrderListFragment extends BaseFragment {
 //                    mPaymentPopup.setOrderNoWithPaymentAmount(orderCode, needPaymentAmount);
                     mPaymentPopup.showPopupWindow();
                     if(!result.getCode().equals("0")){
-                        showToast(""+result.getMessage());
+                        showToast(result.getMessage());
                     }
                    hideLoading();
                 }, throwable -> {
@@ -1475,7 +1472,7 @@ public class OrderListFragment extends BaseFragment {
                                     hideLoading();
                                     EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, orderNo));
                                     if(!isCheckedAdd){
-                                        showToast(""+result.getMessage());
+                                        showToast(result.getMessage());
                                     }
 //
                                 }, throwable -> {

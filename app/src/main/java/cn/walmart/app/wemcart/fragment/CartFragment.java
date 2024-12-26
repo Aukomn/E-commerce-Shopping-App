@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.cart.fragment;
+package cn.walmart.app.wemcart.fragment;
 
 
 import android.annotation.SuppressLint;
@@ -78,9 +78,9 @@ import cn.walmart.app.order.platform.bean2.CartErrorBean;
 import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.cart.CartConstant;
-import cn.walmart.app.platform.cart.bean.ItemDeliveryBean;
-import cn.walmart.app.platform.cart.bean.ItemList;
-import cn.walmart.app.platform.cart.bean.ItemNumList;
+import cn.walmart.app.wemcart.model.ItemDeliveryBean;
+import cn.walmart.app.wemcart.model.ItemList;
+import cn.walmart.app.wemmodel.ItemNumList;
 import cn.walmart.app.platform.cart.bean.NewCartBean;
 import cn.walmart.app.platform.dialog.AutoDismissDialog;
 import cn.walmart.app.platform.dialog.CouponDecDialog;
@@ -195,12 +195,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
     //    private CartShopItemAdapter mShopItemAdapter;   // 购物车最外层适配器
     private boolean showBack;
-    private int outOfCompassFirstPosition = 0;  // 不在配送范围商品 - 首位位置
-    private int expireGrouponFirstPosition = 0;  // 联盛团过期商品 - 首位位置
-    private boolean outOfCompassIsFold = false; // 不在配送范围商品 - 是否折叠状态
-    private boolean expireGrouponIsFold = false; // 联盛团过期商品 - 是否折叠状态
+    private final int outOfCompassFirstPosition = 0;  // 不在配送范围商品 - 首位位置
+    private final int expireGrouponFirstPosition = 0;  // 联盛团过期商品 - 首位位置
+    private final boolean outOfCompassIsFold = false; // 不在配送范围商品 - 是否折叠状态
+    private final boolean expireGrouponIsFold = false; // 联盛团过期商品 - 是否折叠状态
 
-    private boolean isDelChecked = false; // 是否选中删除的全选
+    private final boolean isDelChecked = false; // 是否选中删除的全选
     private boolean isToLogin = false; // 兼容一下从登录页返回的情况
     private boolean isCouponGoods;//券商品
     String TAG = "购物车";
@@ -451,7 +451,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             public void onClick(View v) {
                                 if (invalidProductItemAdapter != null && invalidProductItemAdapter.getData() != null) {
                                     for (int i = 0; i < invalidProductItemAdapter.getData().size(); i++) {
-                                        ItemList item = new ItemList(invalidProductItemAdapter.getData().get(i).getItemId() + "");
+                                        ItemList item = new ItemList(invalidProductItemAdapter.getData().get(i).getItemId());
                                         itemList.add(item);
                                     }
 
@@ -1062,7 +1062,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                     for (int i = 1; i < firstItemAdapter.getItemCount(); i++) {
                                         itemView = rvListOne.findViewHolderForAdapterPosition(i).itemView;
                                         layoutParams= (RecyclerView.LayoutParams) itemView.getLayoutParams();
-                                        positionHeight[i] = positionHeight[i - 1] + itemView.getHeight()+layoutParams.topMargin;;
+                                        positionHeight[i] = positionHeight[i - 1] + itemView.getHeight()+layoutParams.topMargin;
                                     }
                                 }
 
@@ -1114,7 +1114,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 @Override
                                 public void onClick(View v) {
                                     ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
-                                            "" + hermesBean.getHermesId(), hermesBean.getType() + ""));
+                                            hermesBean.getHermesId(), hermesBean.getType() + ""));
 
                                 }
                             });
@@ -1615,7 +1615,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             TextView go_coudan = baseViewHolder.getView(R.id.go_coudan);
             TextView tips = baseViewHolder.getView(R.id.tips);
             RelativeLayout rl_manjian = baseViewHolder.getView(R.id.rl_manjian);
-            SwipeMenuLayout swipeMenuLayout = (SwipeMenuLayout) baseViewHolder.getView(R.id.root);
+            SwipeMenuLayout swipeMenuLayout = baseViewHolder.getView(R.id.root);
             swipeMenuLayout.setSwipeEnable(true);
             BuyWidgetCart buyWidget = baseViewHolder.getView(R.id.ly_buy_widget);
 
@@ -1755,7 +1755,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     .into(pic);
             baseViewHolder.setText(R.id.goods_des, itemListBean.getChineseName());
             if (!TextUtils.isEmpty(itemListBean.getEstimatePrice()) && itemListBean.getItemType() != 8) {
-                baseViewHolder.setText(R.id.price, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(itemListBean.getEstimatePrice()) + ""));
+                baseViewHolder.setText(R.id.price, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(itemListBean.getEstimatePrice())));
 //                AppCommonValueUtils.setTextPriceNoUnit(mContext, baseViewHolder.getView(R.id.price), Double.parseDouble(itemListBean.getEstimatePrice()), 16, 12);
 
                 price.setVisibility(View.VISIBLE);
@@ -1771,7 +1771,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 baseViewHolder.setText(R.id.price1, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(Double.min(itemListBean.getPrice(), !TextUtils.isEmpty(itemListBean.getHermesPrice()) ? Double.parseDouble(itemListBean.getHermesPrice()) : itemListBean.getPrice()) + ""), true));
 //                AppCommonValueUtils.setTextPriceNoUnit(mContext, baseViewHolder.getView(R.id.price1), Double.min(itemListBean.getPrice(), !TextUtils.isEmpty(itemListBean.getHermesPrice()) ? Double.parseDouble(itemListBean.getHermesPrice()) : itemListBean.getPrice()), 18, 12);
             } catch (Exception e) {
-                baseViewHolder.setText(R.id.price1, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(itemListBean.getPrice()) + "", true));
+                baseViewHolder.setText(R.id.price1, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(itemListBean.getPrice()), true));
 
                 e.printStackTrace();
             }
@@ -1781,21 +1781,13 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             cb_all_cart_type_choice.setChecked(itemListBean.getChecked() == 1);
             Log.i(TAG, "isChecked=getChecked" + cb_all_cart_type_choice.isChecked());
             if (itemListBean.getChecked() == 1) {
-                if (!checkedList.contains(itemListBean.getItemId())) {
-                    checkedList.add(itemListBean.getItemId());
-
-                }
+                checkedList.add(itemListBean.getItemId());
                 if (unCheckedList.contains(itemListBean.getItemId())) {
                     checkedList.remove(itemListBean.getItemId());
                 }
             } else {
-                if (checkedList.contains(itemListBean.getItemId())) {
-                    checkedList.remove(itemListBean.getItemId());
-                }
-                if (!unCheckedList.contains(itemListBean.getItemId())) {
-                    unCheckedList.add(itemListBean.getItemId());
-
-                }
+                checkedList.remove(itemListBean.getItemId());
+                unCheckedList.add(itemListBean.getItemId());
             }
 
 
@@ -1853,21 +1845,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 public void onClick(View v) {
                     boolean isChecked = cb_all_cart_type_choice.isChecked();
                     if (isChecked) {
-                        if (!checkedList.contains(itemListBean.getItemId())) {
-                            checkedList.add(itemListBean.getItemId());
-
-                        }
-                        if (unCheckedList.contains(itemListBean.getItemId())) {
-                            unCheckedList.remove(itemListBean.getItemId());
-                        }
+                        checkedList.add(itemListBean.getItemId());
+                        unCheckedList.remove(itemListBean.getItemId());
                     } else {
-                        if (checkedList.contains(itemListBean.getItemId())) {
-                            checkedList.remove(itemListBean.getItemId());
-                        }
-                        if (!unCheckedList.contains(itemListBean.getItemId())) {
-                            unCheckedList.add(itemListBean.getItemId());
-
-                        }
+                        checkedList.remove(itemListBean.getItemId());
+                        unCheckedList.add(itemListBean.getItemId());
                     }
 
 
@@ -1912,7 +1894,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         public void deleteCart(NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean itemListBean) {
             List<ItemList> itemdeleteList = new ArrayList<>();
 
-            ItemList item = new ItemList(itemListBean.getItemId() + "");
+            ItemList item = new ItemList(itemListBean.getItemId());
             itemdeleteList.add(item);
 
             Map<String, Object> options = new HashMap<>();

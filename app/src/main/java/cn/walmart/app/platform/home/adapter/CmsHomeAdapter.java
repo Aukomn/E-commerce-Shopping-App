@@ -66,7 +66,7 @@ import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem, BaseViewHolderExt> {
 
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     PlatformHomeFragment platformHomeFragment;
     //实例化页签，去分页加载

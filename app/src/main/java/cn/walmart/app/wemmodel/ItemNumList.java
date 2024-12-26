@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.cart.bean;
+package cn.walmart.app.wemmodel;
 
 public class ItemNumList {
     public String itemId;

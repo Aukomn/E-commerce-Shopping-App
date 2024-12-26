@@ -131,7 +131,7 @@ public class NewHomeShopAllCateFragment extends HomeShopBaseFragment implements 
     private int mLeftTagSelectPos = 0;
     private ShopAllCateDataAdapter shopDataAdapter;
 
-    private int mPageNum = 10;
+    private final int mPageNum = 10;
     private String shopOpenState;
     LinearLayoutManager linearLayoutManager;
 

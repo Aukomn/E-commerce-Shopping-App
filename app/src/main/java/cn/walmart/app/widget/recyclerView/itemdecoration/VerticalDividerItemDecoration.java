@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 public class VerticalDividerItemDecoration extends FlexibleDividerDecoration {
 
-    private MarginProvider mMarginProvider;
+    private final MarginProvider mMarginProvider;
 
     protected VerticalDividerItemDecoration(Builder builder) {
         super(builder);

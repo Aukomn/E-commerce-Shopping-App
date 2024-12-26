@@ -254,11 +254,7 @@ public class HomeShopProjectActivitiesFragment extends BaseFragment implements O
     private void setData(List<GoodsSearchBean.ProductList> itemList) {
         refreshLayout.finishRefresh();
         refreshLayout.finishLoadMore();
-        if (itemList == null || itemList.isEmpty()) {
-            refreshLayout.setEnableLoadMore(false);
-        } else {
-            refreshLayout.setEnableLoadMore(true);
-        }
+        refreshLayout.setEnableLoadMore(itemList != null && !itemList.isEmpty());
         if (page == 1) {
             gridGoodsAdapter.setNewData(itemList);
         } else {

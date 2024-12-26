@@ -137,7 +137,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                     String totalresult="0";
                     for (int index = 0; index < itemsDTOList.size(); index++) {
                         if (itemsDTOList.get(index).getChecked().equals("1")) {
-                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
+                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, RoundingMode.DOWN).toString();
                             selectList.add(itemsDTOList.get(index).getChecked());
                         }
                     }
@@ -153,11 +153,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                     }else {
                         go_pay.setBackgroundResource(R.drawable.shape_34dp_cfe9ff);
                     }
-                    if (itemsDTOList.size() == selectList.size()) {
-                        cb_item_choice.setChecked(true);
-                    } else {
-                        cb_item_choice.setChecked(false);
-                    }
+                    cb_item_choice.setChecked(itemsDTOList.size() == selectList.size());
                 }
                 if (view.getId() == R.id.iv_reduce) {
                     if(itemsDTOList.get(position).getApplynum().equals("1")){
@@ -172,7 +168,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                     String totalresult="0";
                     for (int index = 0; index < itemsDTOList.size(); index++) {
                         if (itemsDTOList.get(index).getChecked().equals("1")) {
-                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
+                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, RoundingMode.DOWN).toString();
                         }
                     }
                     selecttotal=totalresult;
@@ -198,7 +194,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                     String totalresult="0";
                     for (int index = 0; index < itemsDTOList.size(); index++) {
                         if (itemsDTOList.get(index).getChecked().equals("1")) {
-                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
+                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, RoundingMode.DOWN).toString();
                         }
                     }
                     selecttotal=totalresult;
@@ -234,7 +230,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                 String totalresult="0";
                 for (int index = 0; index < itemsDTOList.size(); index++) {
                     if (itemsDTOList.get(index).getChecked().equals("1")) {
-                        totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
+                        totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, RoundingMode.DOWN).toString();
                         selectList.add(itemsDTOList.get(index).getChecked());
                     }
                 }
@@ -270,7 +266,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                 String totalresult="0";
                 for (int index = 0; index < itemsDTOList.size(); index++) {
                     if (itemsDTOList.get(index).getChecked().equals("1")) {
-                        totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
+                        totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, RoundingMode.DOWN).toString();
                         selectList.add(itemsDTOList.get(index).getChecked());
                     }
                 }
@@ -294,7 +290,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                 for (int index = 0; index < itemsDTOList.size(); index++) {
                     for (int kkk = 0; kkk < itemsDTOList.get(index).getSupportedReturnTypes().size(); kkk++) {
                         if(itemsDTOList.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")){
-                            selecttotalAll=BigDecimalUtils.add1(selecttotalAll,itemsDTOList.get(index).getSupportedReturnTypes().get(kkk).getAvailableReturnProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
+                            selecttotalAll=BigDecimalUtils.add1(selecttotalAll,itemsDTOList.get(index).getSupportedReturnTypes().get(kkk).getAvailableReturnProductItemNum()).setScale( 0, RoundingMode.DOWN).toString();
 
                         }
                     }

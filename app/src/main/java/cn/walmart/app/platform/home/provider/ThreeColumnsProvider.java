@@ -67,7 +67,7 @@ import timber.log.Timber;
 
 //首页挂件--一行三列
 public class ThreeColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     //搜索商品id
     long id;
     //分类id
@@ -110,11 +110,7 @@ public class ThreeColumnsProvider extends BaseItemProvider<PlatformPageMultiItem
         displayNav = item.getModuleListBean().getTemplateVariable().getDisplayNav();
         displayBuyBtn = item.getModuleListBean().getTemplateVariable().getDisplayBuyBtn();
         String tuanZhangId = CacheUtil.getObject(App.getInstance(), Constants.TUAN_ZHANG_ID);
-        if (!StringUtil.isEmpty(tuanZhangId)) {
-            isTuanZhang = true;
-        } else {
-            isTuanZhang = false;
-        }
+        isTuanZhang = !StringUtil.isEmpty(tuanZhangId);
         getGoods(helper,true);
         checkIsInStore();
     }

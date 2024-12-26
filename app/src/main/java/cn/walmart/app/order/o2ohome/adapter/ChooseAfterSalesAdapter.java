@@ -95,6 +95,6 @@ public class ChooseAfterSalesAdapter extends BaseQuickAdapter<MyorderdetailOrder
             }
     }
     public interface  Choosepercent{
-        public void selectResultVoid();
+        void selectResultVoid();
     }
 }

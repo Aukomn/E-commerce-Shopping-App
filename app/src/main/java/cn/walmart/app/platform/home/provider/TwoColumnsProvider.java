@@ -88,7 +88,7 @@ import timber.log.Timber;
 //首页挂件--一行两列
 public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
 
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     //搜索商品id
     long id;
     //分类id

@@ -3,8 +3,7 @@ package cn.walmart.app.platform.cart.model;
 import androidx.annotation.DrawableRes;
 
 import cn.walmart.app.R;
-import cn.walmart.app.pay.bean.OrderVO;
-import cn.walmart.app.platform.cart.bean.CartAdSourceItemBean;
+import cn.walmart.app.wemcart.model.CartAdSourceItemBean;
 
 import java.util.ArrayList;
 import java.util.List;

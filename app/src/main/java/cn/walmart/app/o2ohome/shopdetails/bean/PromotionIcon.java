@@ -59,7 +59,7 @@ public class PromotionIcon {
         this.promotionId = promotionId;
     }
 
-    private List<PromotionBean> promotions = new ArrayList<>();
+    private final List<PromotionBean> promotions = new ArrayList<>();
 
     public String getPromotionName() {
         return promotionName;

@@ -32,11 +32,7 @@ public class PlatformCouponsAdapter extends BaseQuickAdapter<CouponItemBean, Bas
 
     @Override
     protected void convert(@NonNull BaseViewHolderExt helper, CouponItemBean item) {
-        if(TextUtils.isEmpty(item.getUseRule())){
-            helper.setGone(R.id.tv_coupons_des,false);
-        }else {
-            helper.setGone(R.id.tv_coupons_des,true);
-        }
+        helper.setGone(R.id.tv_coupons_des, !TextUtils.isEmpty(item.getUseRule()));
         if (item.getCouponDeductionType() == 1) {//运费券
             helper.setGone(R.id.tv_left,true);
             helper.setText(R.id.tv_coupons_num, doubleTrans(item.getCouponValue()));

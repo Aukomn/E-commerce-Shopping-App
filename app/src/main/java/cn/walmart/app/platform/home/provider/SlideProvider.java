@@ -27,7 +27,7 @@ import java.util.List;
 
 //首页挂件--单行多图
 public class SlideProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     //背景色
     String pageBgColor;
     private boolean showChoice;

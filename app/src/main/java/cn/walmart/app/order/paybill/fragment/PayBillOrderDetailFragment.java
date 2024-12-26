@@ -218,11 +218,7 @@ public class PayBillOrderDetailFragment extends BaseFragment {
                 // 0：到家商家1：实物类商家2：跨境购商家3：服务类商家4：全平台
                 int operateType = detailInfo.getProductOperateType().getOperateType();
                 //判断是否是全球购，全球购传false支付方式只有微信和支付宝
-                if (operateType == 2) {
-                    showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), true);
-                } else {
-                    showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), false);
-                }
+                showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), operateType == 2);
 //
 //                //支付
 //                showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount());
@@ -493,7 +489,7 @@ public class PayBillOrderDetailFragment extends BaseFragment {
             helper.setGone(R.id.tw_active_timer, false);
         }
 
-        SpannableString span = StringUtil.changTVsize(String.format("%.2f", result.getProductAmount()) + "", 0.5f);
+        SpannableString span = StringUtil.changTVsize(String.format("%.2f", result.getProductAmount()), 0.5f);
 
         SpannableString span1;
         //title

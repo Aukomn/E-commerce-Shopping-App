@@ -60,7 +60,7 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.cart.fragment.CartFragment;
+import cn.walmart.app.wemcart.fragment.CartFragment;
 import cn.walmart.app.platform.cart.model.CartListBean;
 import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;

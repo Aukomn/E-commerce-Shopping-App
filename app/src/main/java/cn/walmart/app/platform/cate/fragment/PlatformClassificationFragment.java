@@ -363,7 +363,7 @@ public class PlatformClassificationFragment extends BaseFragment {
                 });
     }
 
-    private List<CategoryLeftBean.Data> rightTitleListData = new ArrayList<>();
+    private final List<CategoryLeftBean.Data> rightTitleListData = new ArrayList<>();
 
     /**
      * 遍历 "右侧_二级标题项" 根据id请求 "二级标题底部_三级商品集合" 的数据接口

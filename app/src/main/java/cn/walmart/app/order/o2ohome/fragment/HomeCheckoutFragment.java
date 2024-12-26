@@ -312,7 +312,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     /**
      * 判断是否重新选择配送时间
      */
-    private boolean isResetSelectTime = false;
+    private final boolean isResetSelectTime = false;
 
     /**
      * 选择自提点地址弹框
@@ -328,8 +328,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     /**
      * 获取页面店铺营业时间
      */
-    private String selectDate = "";
-    private String selectedTimeEndStr = "";
+    private final String selectDate = "";
+    private final String selectedTimeEndStr = "";
     /**
      * id	标示id	Long	是
      * advanceFlag	是否预订时间 0 否 1 是	Integer	是
@@ -355,7 +355,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     boolean isClickBubble;
 
     private String telPhone1;
-    private List<ConnectBean> connectBeans = new ArrayList<>();
+    private final List<ConnectBean> connectBeans = new ArrayList<>();
 
     private MultiFloorOrdersAdapter multiFloorOrdersAdapter;
 
@@ -1131,7 +1131,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     /**
      * 判断是否营业
      */
-    private int flag = 0;
+    private final int flag = 0;
 
     /**
      * 保存配送时间
@@ -1184,7 +1184,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     boolean ignoreChildrenOnSummary;
 
     //当前选择的优惠组合
-    private ArrayList<String> currentCouponList = new ArrayList<>();
+    private final ArrayList<String> currentCouponList = new ArrayList<>();
 
     /**
      * 绑定商品信息
@@ -2039,7 +2039,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     public class RechargeChannelItemAdapter extends BaseQuickAdapter<PaymentChannelVO, BaseViewHolderExt> {
         private PaymentChannelVO choiceOuterChannel;
-        private boolean isUserTriggered = true; // 默认是用户触发的
+        private final boolean isUserTriggered = true; // 默认是用户触发的
 
         public RechargeChannelItemAdapter(@Nullable List<PaymentChannelVO> data) {
             super(R.layout.popup_recharge_channel_item, data);
@@ -2063,7 +2063,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         cb_item_choice.setEnabled(false);
                         cb_item_choice.setClickable(false);
                     }
-                    String ye = "当前可用余额（" + "<b><font color=\'#111314\'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal) + "</font></b>" + "）";
+                    String ye = "当前可用余额（" + "<b><font color='#111314'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal) + "</font></b>" + "）";
                     helper.setText(R.id.tv_gift_card_tips, Html.fromHtml(ye));
                 }
             } else {
@@ -2142,7 +2142,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         cb_item_choice.setEnabled(false);
                         cb_item_choice.setClickable(false);
                     }
-                    String ye = "当前可用余额（" + "<b><font color=\'#111314\'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal) + "</font></b>" + "）";
+                    String ye = "当前可用余额（" + "<b><font color='#111314'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal) + "</font></b>" + "）";
                     helper.setText(R.id.tv_gift_card_tips, Html.fromHtml(ye));
                 }
             } else {

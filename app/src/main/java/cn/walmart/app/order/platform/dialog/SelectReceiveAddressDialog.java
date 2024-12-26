@@ -192,11 +192,7 @@ public class SelectReceiveAddressDialog extends BaseDialog {
             } else {
                 holder.setVisible(R.id.tv_mobile, false);
             }
-            if (!TextUtils.isEmpty(mReceiverId) && mReceiverId.equals(receiver.getId())) {
-                holder.setChecked(R.id.checkbox, true);
-            } else {
-                holder.setChecked(R.id.checkbox, false);
-            }
+            holder.setChecked(R.id.checkbox, !TextUtils.isEmpty(mReceiverId) && mReceiverId.equals(receiver.getId()));
             holder.addOnClickListener(R.id.checkbox);
         }
     }

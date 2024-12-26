@@ -37,7 +37,7 @@ import timber.log.Timber;
 public class ExpressDeliverySelection2Dialog extends BaseDialog {
     private RecyclerView rv_express_content;
 
-    private List<String> catalogueList = new ArrayList<>();
+    private final List<String> catalogueList = new ArrayList<>();
 
     private static CatalogueContentAdapter catalogueContentAdapter;
 

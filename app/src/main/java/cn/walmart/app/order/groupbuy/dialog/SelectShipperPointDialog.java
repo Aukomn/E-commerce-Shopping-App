@@ -183,7 +183,7 @@ public class SelectShipperPointDialog extends NewBaseDialog {
      * 自提点地址适配器
      */
     static class ShipperAddressAdapter extends BaseQuickAdapter<MerchantSelfBean, BaseViewHolderExt> {
-        private int mSelectSelfPositionId;
+        private final int mSelectSelfPositionId;
 
         public ShipperAddressAdapter(@Nullable List<MerchantSelfBean> data, int selectSelfPositionId) {
             super(R.layout.dialog_update_shipper_point_item, data);

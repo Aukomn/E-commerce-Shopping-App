@@ -809,7 +809,7 @@ public class GroupBuyCheckoutFragment extends CheckoutBaseFragment {
     /**
      * 自提地址id
      */
-    private HashMap<Integer, Integer> selfPositionIdMap = new HashMap<>();
+    private final HashMap<Integer, Integer> selfPositionIdMap = new HashMap<>();
 
     class ShopListAdapter extends BaseQuickAdapter<CheckoutBean.MerchantList, BaseViewHolderExt> {
 

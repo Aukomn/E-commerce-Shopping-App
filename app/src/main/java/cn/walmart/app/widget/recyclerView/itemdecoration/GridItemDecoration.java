@@ -90,8 +90,7 @@ public class GridItemDecoration extends RecyclerView.ItemDecoration {
         RecyclerView.LayoutManager layoutManager = parent.getLayoutManager();
         if (layoutManager instanceof GridLayoutManager
                 || layoutManager instanceof StaggeredGridLayoutManager) {
-            if (pos < spanCount)
-                return true;
+            return pos < spanCount;
         }
         return false;
     }
@@ -101,8 +100,7 @@ public class GridItemDecoration extends RecyclerView.ItemDecoration {
         RecyclerView.LayoutManager layoutManager = parent.getLayoutManager();
         if (layoutManager instanceof GridLayoutManager) {
             //childCount = childCount - childCount % spanCount;
-            if (pos >= childCount)
-                return true;
+            return pos >= childCount;
         } else if (layoutManager instanceof StaggeredGridLayoutManager) {
             int orientation = ((StaggeredGridLayoutManager) layoutManager)
                     .getOrientation();
@@ -110,15 +108,12 @@ public class GridItemDecoration extends RecyclerView.ItemDecoration {
             if (orientation == StaggeredGridLayoutManager.VERTICAL) {
                 //childCount = childCount - childCount % spanCount;
 
-                if (pos >= childCount)
-                    return true;
+                return pos >= childCount;
             } else
             // StaggeredGridLayoutManager 且横向滚动
             {
 
-                if ((pos + 1) % spanCount == 0) {
-                    return true;
-                }
+                return (pos + 1) % spanCount == 0;
             }
         }
         return false;
@@ -176,7 +171,7 @@ public class GridItemDecoration extends RecyclerView.ItemDecoration {
     }
 
     public static class Builder {
-        private Context c;
+        private final Context c;
         int horColor;
         int verColor;
         int dividerHorSize;

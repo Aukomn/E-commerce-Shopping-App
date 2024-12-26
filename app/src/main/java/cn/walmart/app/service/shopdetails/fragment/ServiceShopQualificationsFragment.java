@@ -68,7 +68,6 @@ public class ServiceShopQualificationsFragment extends BaseFragment implements V
         ivBig = findViewById(R.id.iv_big);
         ivBig.setOnClickListener(this);
         if (null == pics || pics.size() == 0) {
-            return;
         }
     }
 

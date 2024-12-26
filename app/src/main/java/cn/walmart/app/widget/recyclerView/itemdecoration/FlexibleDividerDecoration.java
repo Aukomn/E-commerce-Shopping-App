@@ -324,7 +324,7 @@ public abstract class FlexibleDividerDecoration extends RecyclerView.ItemDecorat
 
     public static class Builder<T extends Builder> {
 
-        private Context mContext;
+        private final Context mContext;
         protected Resources mResources;
         private PaintProvider mPaintProvider;
         private ColorProvider mColorProvider;

@@ -362,7 +362,6 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                         et_reason.setText(sss);
                         tv_wordText.setText(Html.fromHtml("<font color='#111314'>" + sss.length() + "</font>"+"/200"));
                         ToastUtil.alert(getActivity(),"评价字数超出范围");
-                        return;
                     }else {
                         tv_wordText.setText(Html.fromHtml("<font color='#111314'>" + content.length() + "</font>"+"/200"));
                     }
@@ -636,7 +635,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getShopMessageData(getArguments().getString(STOREID, "").toString())
+                .getShopMessageData(getArguments().getString(STOREID, ""))
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
@@ -747,7 +746,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                             List<CancelOrderReason> cancelOrderReasonList = new ArrayList<>();
                             ConcurrentHashMap<String, String> proportionMap = JSONObject.parseObject(jsonObject.getJSONObject("data").getJSONObject("RETURN_REASON_NEW").toString(), ConcurrentHashMap.class);
                             for (ConcurrentHashMap.Entry<String, String> entry : proportionMap.entrySet()) {
-                                cancelOrderReasonList.add(new CancelOrderReason(entry.getKey().toString(), entry.getValue().toString()));
+                                cancelOrderReasonList.add(new CancelOrderReason(entry.getKey(), entry.getValue()));
                             }
                             cancelOrderReasonList.add(cancelOrderReasonList.get(0));
                             cancelOrderReasonList.remove(0);
@@ -832,8 +831,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                         final byte[] bytes = FileUtil.bmpToByteArray(bm, urlType);
                         final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
 
-                        StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);
-                        String str = stringBuilder.toString();
+                        String str = "data:image/png;base64," + photoBase64;
                         Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
 
                         HashMap<String, String> map = new HashMap<>();

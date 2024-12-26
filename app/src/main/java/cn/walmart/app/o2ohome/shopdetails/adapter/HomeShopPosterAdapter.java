@@ -25,8 +25,8 @@ import java.util.List;
  */
 public class HomeShopPosterAdapter extends BannerAdapter<PosterListBean.DataBean.PostersBean, BaseViewHolderExt> {
 
-    private Fragment fragment;
-    private View.OnClickListener onClickListener;
+    private final Fragment fragment;
+    private final View.OnClickListener onClickListener;
 
     public HomeShopPosterAdapter(Fragment fragment, List<PosterListBean.DataBean.PostersBean> datas, View.OnClickListener onClickListener) {
         super(datas);

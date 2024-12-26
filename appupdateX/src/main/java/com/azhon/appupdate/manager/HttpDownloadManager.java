@@ -71,7 +71,7 @@ public class HttpDownloadManager extends BaseHttpDownloadManager {
         executor.shutdown();
     }
 
-    private Runnable runnable = new Runnable() {
+    private final Runnable runnable = new Runnable() {
         @Override
         public void run() {
             //删除之前的安装包

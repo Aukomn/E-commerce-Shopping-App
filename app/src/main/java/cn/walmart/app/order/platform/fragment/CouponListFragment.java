@@ -87,8 +87,8 @@ public class CouponListFragment extends BaseFragment {
     /**
      * 选择的code
      */
-    private List<Integer> couponTypeList = new ArrayList<>();
-    private List<Long> themeIdTypeList = new ArrayList<>();
+    private final List<Integer> couponTypeList = new ArrayList<>();
+    private final List<Long> themeIdTypeList = new ArrayList<>();
 
     //最佳优惠
     List<String> bestCouponList = new ArrayList<>();
@@ -98,8 +98,8 @@ public class CouponListFragment extends BaseFragment {
 
     BaseFragment mFragment;
 
-    private List<Long> conflictedCouponAllIds = new ArrayList<>();//选中的优惠券，所有的conflictedCouponIds
-    private List<Long> checkedCouponAllHermesId = new ArrayList<>();//选中的优惠券，所有的hermesId
+    private final List<Long> conflictedCouponAllIds = new ArrayList<>();//选中的优惠券，所有的conflictedCouponIds
+    private final List<Long> checkedCouponAllHermesId = new ArrayList<>();//选中的优惠券，所有的hermesId
 
     public static CouponListFragment newInstance(int type) {
         final CouponListFragment fragment = new CouponListFragment();
@@ -432,11 +432,7 @@ public class CouponListFragment extends BaseFragment {
             if(checkedCouponAllHermesId.size() == 0){
                 item.setIsStackable(false);
             } else {
-                if(item.getChecked() != 1 && !conflictedCouponAllIds.contains(item.getHermesId()) && hasAnyDuplicates(item.getConflictedCouponIds(), checkedCouponAllHermesId)){
-                    item.setIsStackable(true);
-                } else {
-                    item.setIsStackable(false);
-                }
+                item.setIsStackable(item.getChecked() != 1 && !conflictedCouponAllIds.contains(item.getHermesId()) && hasAnyDuplicates(item.getConflictedCouponIds(), checkedCouponAllHermesId));
             }
             helper.setGone(R.id.iv_stackable_coupons, item.getIsStackable());
             if (item.getInterestsCoupon() == 1) {
@@ -567,11 +563,7 @@ public class CouponListFragment extends BaseFragment {
             Calendar now = Calendar.getInstance();
             Calendar start = Calendar.getInstance();
             start.setTime(DateUtil.parseTime(item.getStartTime(), "yyyy-MM-dd HH:mm:ss"));
-            if (now.before(start)) {
-                return true;
-            } else {
-                return false;
-            }
+            return now.before(start);
         }
 
         public boolean hasAnyDuplicates(List<Long> list1, List<Long> list2) {

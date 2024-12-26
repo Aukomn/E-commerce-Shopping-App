@@ -6,12 +6,12 @@ import android.util.ArrayMap;
 import java.util.Map;
 
 public class OrderReq {
-    private int itemsPerPage = 10;
+    private final int itemsPerPage = 10;
     private int currentPage = 1;
-    private String flag = "fprsci";
+    private final String flag = "fprsci";
     private String orderStatus = "";
-    private String excludeOrderSourceList = "17,7";
-    private String leaf = "4";
+    private final String excludeOrderSourceList = "17,7";
+    private final String leaf = "4";
 
 
     public void setOrderStatus(String orderStatus) {

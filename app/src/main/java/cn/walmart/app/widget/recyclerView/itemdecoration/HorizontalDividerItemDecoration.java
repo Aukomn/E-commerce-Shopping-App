@@ -13,7 +13,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 
 public class HorizontalDividerItemDecoration extends FlexibleDividerDecoration {
 
-    private MarginProvider mMarginProvider;
+    private final MarginProvider mMarginProvider;
 
     protected HorizontalDividerItemDecoration(Builder builder) {
         super(builder);

@@ -66,8 +66,8 @@ public class CouponListDialog extends DialogFragment {
     private CommonTabLayout mTabLy;
     private NoScrollViewPager2 viewPager;
 
-    private List<WalmartCheckoutBean.CouponList> couponsAvailable;
-    private List<WalmartCheckoutBean.CouponList> couponsNoAvailable;
+    private final List<WalmartCheckoutBean.CouponList> couponsAvailable;
+    private final List<WalmartCheckoutBean.CouponList> couponsNoAvailable;
 
     private QuickPagerAdapter pagerAdapter;
     private int height;
@@ -79,7 +79,7 @@ public class CouponListDialog extends DialogFragment {
 
     public Map<String, Integer> couponsStatus;
     //优惠金额
-    private double discountAmount;
+    private final double discountAmount;
 
     BaseFragment mFragment;
 

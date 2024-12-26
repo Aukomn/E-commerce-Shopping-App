@@ -33,7 +33,7 @@ import java.util.List;
 
 //首页挂件--跑马灯消息
 public class BulletinProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     //背景色
     String backgroundColor;
     private boolean showChoice;

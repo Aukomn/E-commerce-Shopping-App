@@ -47,7 +47,7 @@ import timber.log.Timber;
 //商品挂件公共方法
 public class WidgetsGoodsCommonsHelper {
 
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public WidgetsGoodsCommonsHelper(BaseFragment fragment) {
         mFragment = fragment;
@@ -463,7 +463,7 @@ public class WidgetsGoodsCommonsHelper {
                 });
     }
 
-    private List<CartListBean.ProductList> cartList = new ArrayList<>();
+    private final List<CartListBean.ProductList> cartList = new ArrayList<>();
 
     protected void getShopcarInfo(String mpId, MinPurchaseQtyBean minPurchaseQtyBean) {
         Map<String, Object> options = new HashMap<>();
@@ -600,7 +600,6 @@ public class WidgetsGoodsCommonsHelper {
                         EventBus.getDefault().post(event);
                         if (mFragment instanceof UserCenterFragment) {
                             ((UserCenterFragment) mFragment).refreshCarInfo();
-                            return;
                         }
                     } else {
                         mFragment.showToast(result.getMessage());

@@ -19,8 +19,8 @@ import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.widget.HorizontalGridLayoutDecoration;
 
 public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdapterBean>, BaseViewHolder> {
-    private MainNavOnClick clickListener;
-    private int clown;
+    private final MainNavOnClick clickListener;
+    private final int clown;
 
     public MainNavigationListAdapter(int clown, MainNavOnClick listener) {
         super(R.layout.item_main_nav_list);

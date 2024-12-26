@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.cart.fragment;
+package cn.walmart.app.wemcart.fragment;
 
 import android.os.Build;
 import android.os.Bundle;

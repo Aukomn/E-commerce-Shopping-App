@@ -221,7 +221,7 @@ public class NewServiceShopDetailFragment extends BaseFragment implements View.O
     private ShopSearchBean mShopGoodsData;
     private NewServiceShopDetailAdapter mAdapter;
 
-    private List<ConnectBean> connectBeans = new ArrayList<>();//联系商家弹窗需要的数据，包括电话号码、客服id
+    private final List<ConnectBean> connectBeans = new ArrayList<>();//联系商家弹窗需要的数据，包括电话号码、客服id
     /**
      * 第一个电话
      */
@@ -1154,7 +1154,6 @@ public class NewServiceShopDetailFragment extends BaseFragment implements View.O
 
         if (shop_latitude == 0 && shop_longitude == 0) {
             showToast("店铺经纬度不存在");
-            return;
         }
 
     }

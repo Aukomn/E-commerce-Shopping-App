@@ -37,8 +37,8 @@ import androidx.annotation.Nullable;
  * 商品列表数据
  */
 public class ShopDataAdapter extends BaseQuickAdapter<GoodsSearchBean.ProductList, BaseViewHolderExt> {
-    private int roundCornerSize;
-    private String mShopOpenState;
+    private final int roundCornerSize;
+    private final String mShopOpenState;
     private boolean outDistance;
 
     public ShopDataAdapter(String shopId, @Nullable List<GoodsSearchBean.ProductList> data, boolean outDistance) {

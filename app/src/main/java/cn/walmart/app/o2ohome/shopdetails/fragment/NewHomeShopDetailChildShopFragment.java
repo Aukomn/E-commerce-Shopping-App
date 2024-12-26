@@ -107,7 +107,7 @@ public class NewHomeShopDetailChildShopFragment extends HomeShopBaseFragment {
     private int mLeftTagSelectPos;
     private ShopAllCateDataAdapter shopDataAdapter;
 
-    private int mPageNum = 10;
+    private final int mPageNum = 10;
     private String shopOpenState;
 
     //商品列表三级类目

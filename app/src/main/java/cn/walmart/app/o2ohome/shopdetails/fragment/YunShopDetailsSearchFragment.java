@@ -492,7 +492,7 @@ public class YunShopDetailsSearchFragment extends HomeShopBaseFragment {
         }
         map.put("platformId", 3);
         map.put("isAllChannel", 1);
-        map.put("mCategoryIds", sortId + "");//
+        map.put("mCategoryIds", sortId);//
         map.put("pageNo", page);
         map.put("keyword", mKeyword);
 

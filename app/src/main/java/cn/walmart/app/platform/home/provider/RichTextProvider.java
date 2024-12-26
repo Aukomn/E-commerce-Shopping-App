@@ -16,7 +16,7 @@ import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 //首页挂件--富文本
 public class RichTextProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public RichTextProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;

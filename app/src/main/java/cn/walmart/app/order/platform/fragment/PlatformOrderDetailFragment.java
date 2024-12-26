@@ -123,7 +123,7 @@ import cn.walmart.app.order.platform.bean.ShopMessageDataBean;
 import cn.walmart.app.order.platform.dialog.CancelOrderReasonDialog;
 import cn.walmart.app.pay.bean.PaymentResultPopBean;
 import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.cart.bean.CartAdSourceBean;
+import cn.walmart.app.wemmodel.CartAdSourceBean;
 import cn.walmart.app.platform.cart.bean.PlusVipBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.bean.ShareData;
@@ -332,7 +332,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     private String shopKfId;//客服id
     private String orderId;//订单id
     private String captainMobile;//团长电话
-    private int operateType = 0;//订单类型
+    private final int operateType = 0;//订单类型
     private String extField1;//配送方式 1-极速达 2-准时达 3-全城配
     private long storeId;//店铺id
 
@@ -352,7 +352,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
     private PaymentResultPopBean paymentResultPopBean;
     Bitmap mSharedBitmap = null;
-    private ShareData shareData = new ShareData();
+    private final ShareData shareData = new ShareData();
     private ShareNavPopup shareNavPopup;//分享弹窗
     private String extField4 = "0";//订单类型（区分一下普通和联盛团）
     private boolean isJdStore;
@@ -711,7 +711,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         }
     }
-    private List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS=new ArrayList<>();
+    private final List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS=new ArrayList<>();
     //再次购买
     private void getCartAgainPay(){
         Map<String, Object> option = new HashMap<>();
@@ -721,7 +721,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         option.put("addAddress", params);
         option.put("businessType", "1");
         option.put("activityPlatform", "1");
-        option.put("positioner", ShareInfo.getInstance().getPositioner()+"");
+        option.put("positioner", ShareInfo.getInstance().getPositioner());
         option.put("areaCode", params.cityCode);
         showLoading();
 
@@ -792,9 +792,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         TextView tv_mendianMessage=inflateCard.findViewById(R.id.tv_mendianMessage);
         TextView tv_mendianAddress=inflateCard.findViewById(R.id.tv_mendianAddress);
         TextView tv_mendianPhone=inflateCard.findViewById(R.id.tv_mendianPhone);
-        tv_mendianMessage.setText(""+result.data.storeName);
-        tv_mendianAddress.setText(""+result.data.provinceName+result.data.cityName+result.data.regionName+result.data.detailAddress);
-        tv_mendianPhone.setText(""+result.data.contactMobileNo);
+        tv_mendianMessage.setText(result.data.storeName);
+        tv_mendianAddress.setText(result.data.provinceName+result.data.cityName+result.data.regionName+result.data.detailAddress);
+        tv_mendianPhone.setText(result.data.contactMobileNo);
 
         popupWindowShop.setOnDismissListener(new PopupWindow.OnDismissListener() {
             @Override
@@ -1184,7 +1184,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                             popupWindowCard.dismiss();
                         }
                     } else {
-                        showToast(""+result.getMessage());
+                        showToast(result.getMessage());
                     }
 
                 }, throwable -> {
@@ -1255,7 +1255,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     String[] mStrs = new String[6];
     String[] mImgs = new String[6];
     Long[] prizeId = new Long[6];
-    private Bitmap[] mImgsBitmap = new Bitmap[6];
+    private final Bitmap[] mImgsBitmap = new Bitmap[6];
     private Bitmap bgBitmap;
     long themeRefId;
     int luckNum;
@@ -1354,7 +1354,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     });
                     mPaymentPopup.showPopupWindow();
                     if(!result.getCode().equals("0")){
-                        showToast(""+result.getMessage());
+                        showToast(result.getMessage());
                     }
                     hideLoading();
                 }, throwable -> {
@@ -1414,7 +1414,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .init();
     }
     private BaseRVAdapter baseRVAdapter;
-    private List<OrderListBean.Orders>ordersList=new ArrayList<>();
+    private final List<OrderListBean.Orders>ordersList=new ArrayList<>();
     AMap aMap;
 
     @Override
@@ -1526,7 +1526,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 });
                 tv_goods_list_New.setAdapter(orderDetailItemAdapter2);
                 TextView tv_shop_New=holder.getTextView(R.id.tv_shop_New);
-                tv_shop_New.setText(""+ordersList.get(position).getStoreName());
+                tv_shop_New.setText(ordersList.get(position).getStoreName());
                 LinearLayout ll_LookMoreShopList_New= holder.getView(R.id.ll_LookMoreShopList_New);
                 LinearLayout ll_RecyViewMore_New=holder.getView(R.id.ll_RecyViewMore_New);
                 TextView tv_AllShopNum_New=holder.getTextView(R.id.tv_AllShopNum_New);
@@ -1681,6 +1681,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                                         String key = custItem.getKey();
                                         if ("SVIP".equals(key)) {
                                             isPlus = true;
+                                            break;
                                         }
                                     }
                                 }
@@ -1805,9 +1806,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     }
 
     private PopupWindow popupWindowOrder;
-    private List<OrderListBean.Orders>  orderList1=new ArrayList<>();
-    private List<OrderListBean.Orders>  orderList2=new ArrayList<>();
-    private List<OrderListBean.Orders>  orderList3=new ArrayList<>();
+    private final List<OrderListBean.Orders>  orderList1=new ArrayList<>();
+    private final List<OrderListBean.Orders>  orderList2=new ArrayList<>();
+    private final List<OrderListBean.Orders>  orderList3=new ArrayList<>();
     private void getGoodList(String orderCode,boolean isPayOrcancle) {
         Map<String, Object> options = new HashMap<>();
 //        options.put("flag", "fdpimcsr");
@@ -1816,7 +1817,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         options.put("flag", "fdpimcsro");
         options.put("orderCode", orderCode);
         options.put("platformId", 3);
-        Log.d("==参数==","=="+options.toString());
+        Log.d("==参数==","=="+ options);
         showLoading();
         RetrofitClient.getInstance().getNewApiService()
                 .getOrderDetails(options)
@@ -2261,23 +2262,23 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         binding.viewOrderInfo.tvPayType.setText(result.getPaymentChannelStr());
         binding.viewOrderInfo.tvPayTime.setText(result.getOrderPaymentTimeStr());
         if(!TextUtils.isEmpty(result.getParentOrderCode())&&!result.getParentOrderCode().equals("0")){
-            binding.viewOrderInfo.tvOrderZDDH.setText(""+result.getParentOrderCode());
+            binding.viewOrderInfo.tvOrderZDDH.setText(result.getParentOrderCode());
         }else {
             binding.viewOrderInfo.llZDDH.setVisibility(View.GONE);
         }
         if(!TextUtils.isEmpty(result.getOrderCancelDateStr())){
-            binding.viewOrderInfo.tvCancleTime.setText(""+result.getOrderCancelDateStr());
+            binding.viewOrderInfo.tvCancleTime.setText(result.getOrderCancelDateStr());
         }else {
             binding.viewOrderInfo.llCanCleTime.setVisibility(View.GONE);
         }
         if(!TextUtils.isEmpty(result.getPayNo())){
-            binding.viewOrderInfo.tvOderJYDH.setText(""+result.getPayNo());
+            binding.viewOrderInfo.tvOderJYDH.setText(result.getPayNo());
         }else {
             binding.viewOrderInfo.llJYdanhao.setVisibility(View.GONE);
         }
         Log.d("===已完成==","=="+result.getOrderReceiveDateStr());
         if(!TextUtils.isEmpty(result.getOrderReceiveDateStr())){
-            binding.viewOrderInfo.tvQRSHTime.setText(""+result.getOrderReceiveDateStr());
+            binding.viewOrderInfo.tvQRSHTime.setText(result.getOrderReceiveDateStr());
 
         }else {
             binding.viewOrderInfo.llQeshTime.setVisibility(View.GONE);
@@ -2452,7 +2453,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         }else {
             if(result.getOrderStatus()==1050||result.getOrderStatus()==1060||result.getOrderStatus()==1999){
-                binding.viewDelivery.tvDeliveryTime.setText("" + result.getExpectArrivalTimeStr());
+                binding.viewDelivery.tvDeliveryTime.setText(result.getExpectArrivalTimeStr());
                 if(result.getOrderStatus()==1999){
                     binding.viewDelivery.tvDeliveryTime.setText("商品已送达："+result.getOrderReceiveDateStr());
                     tv_stateOrder.setText("");
@@ -2697,9 +2698,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         if (result.getOrderStatus() == 1010) {
             TimerWidget mPaymentTimeoutLy = helper.getView(R.id.tw_active_timer);
 //            String endTime = result.getCountDownEndTimeStr();
-            String endTime = result.headerVO.countDownEndTimeStr+"";
+            String endTime = result.headerVO.countDownEndTimeStr;
             Log.d("====endTime==","=="+endTime);
-            binding.tvTips.setText(result.headerVO.statusDescribe+"");
+            binding.tvTips.setText(result.headerVO.statusDescribe);
 
             if (!TextUtils.isEmpty(endTime)) {
                 long longEndTime = DateUtil.timestampFromTime(endTime, DateUtil.DateFormatYMdHms);
@@ -2709,7 +2710,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 }, 2000));
                 if(longEndTime - System.currentTimeMillis()<=0){
                     tw_activeNew_timer.setVisibility(View.GONE);
-                    binding.tvTips.setText(result.headerVO.statusDescribe+"");
+                    binding.tvTips.setText(result.headerVO.statusDescribe);
                 }else {
                     tw_activeNew_timer.setVisibility(View.VISIBLE);
                     binding.tvTips.setText("后订单关闭,请及时支付");
@@ -2728,7 +2729,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         } else {
             tw_activeNew_timer.setVisibility(View.GONE);
-            binding.tvTips.setText(result.headerVO.statusDescribe+"");
+            binding.tvTips.setText(result.headerVO.statusDescribe);
         }
 
         //信息
@@ -2825,7 +2826,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         ll_lianxiPhone.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                ShowCallDialog("2",""+phonePS);
+                ShowCallDialog("2", phonePS);
             }
         });
     }
@@ -2852,7 +2853,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    Log.d("====极速达=2=",""+result.toString());
+                    Log.d("====极速达=2=", result.toString());
 
                     if (result != null && result.code.equals("0")) {
                         if(!TextUtils.isEmpty(result.data.courierName)){
@@ -2888,12 +2889,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                         if(!TextUtils.isEmpty(result.data.latestUpdateTime)){
                             tv_create_time.setVisibility(View.VISIBLE);
-                            tv_create_time.setText(""+result.data.latestUpdateTime);
+                            tv_create_time.setText(result.data.latestUpdateTime);
                         }else {
                             tv_create_time.setVisibility(View.GONE);
                         }
                         if(!TextUtils.isEmpty(result.data.remark)){
-                            tv_stateOrder.setText(""+result.data.remark);
+                            tv_stateOrder.setText(result.data.remark);
                             tv_stateOrder.setVisibility(View.VISIBLE);
                         }else {
                             tv_stateOrder.setText("");
@@ -3020,13 +3021,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //                        }
                         if(!TextUtils.isEmpty(result.data.latestUpdateTime)){
                             tv_create_time.setVisibility(View.VISIBLE);
-                            tv_create_time.setText(""+result.data.latestUpdateTime);
+                            tv_create_time.setText(result.data.latestUpdateTime);
                         }else {
                             tv_create_time.setVisibility(View.GONE);
                         }
 
                         if(!TextUtils.isEmpty(result.data.remark)){
-                            tv_stateOrder.setText(""+result.data.remark);
+                            tv_stateOrder.setText(result.data.remark);
                             tv_stateOrder.setVisibility(View.VISIBLE);
                         }else {
                             tv_stateOrder.setVisibility(View.GONE);
@@ -3037,7 +3038,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                 }, throwable -> {
                     hideLoading();
-                    Log.d("====物流信息=getMessage=",""+throwable.getMessage());
+                    Log.d("====物流信息=getMessage=", throwable.getMessage());
                 });
     }
 
@@ -3158,7 +3159,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //                        Log.d("===取消原因==","=="+new Gson().toJson(result.getData().getCancelReasonList()));
                         showCancelDialog(orderNo, result.getData().getCancelReasonList(),detailInfo.getOrderSource());
                     }else {
-                        showToast(""+result.getMessage());
+                        showToast(result.getMessage());
                     }
                 }, throwable -> {
                     hideLoading();
@@ -3235,7 +3236,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                                     Log.d("====","==取消=="+result.getMessage()+"=="+result.getData());
                                     hideLoading();
                                     if(!isCheckedAdd){
-                                        showToast(""+result.getMessage());
+                                        showToast(result.getMessage());
                                     }
                                     getGoodList();
                                 }, throwable -> {
@@ -3507,7 +3508,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     if(!TextUtils.isEmpty(tmvalue)){
                         tmvalue=tmvalue+",";
                     }
-                    tmvalue = tmvalue+""+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getReturnIngItemNum()+"件";
+                    tmvalue = tmvalue+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getReturnIngItemNum()+"件";
                 }
                 if(item.getReturnFailItemNum()>0){
                     if(!TextUtils.isEmpty(tmvalue)){
@@ -3530,7 +3531,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                    String merchantCode="";
                     for (int i=0;i<item.getReturnIds().size();i++){
                         if(TextUtils.isEmpty(merchantCode)){
-                            merchantCode=item.getReturnIds().get(i)+"";
+                            merchantCode= item.getReturnIds().get(i);
                         }else {
                             merchantCode +=","+item.getReturnIds().get(i);
                         }
@@ -3540,7 +3541,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //                        start(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
                         start(NewAfterSalesFragment.newInstance(merchantCode));
                     }else {
-                        start(AfterSaleDetailsFragment.newInstance(item.getReturnIds().get(0)+""));
+                        start(AfterSaleDetailsFragment.newInstance(item.getReturnIds().get(0)));
                     }
 
 
@@ -3671,7 +3672,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     }
                 });
 
-        if (shareBitmap != null) return;
+        if (shareBitmap != null) {
+        }
 
     }
 
@@ -4015,11 +4017,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 // 0：到家商家1：实物类商家2：跨境购商家3：服务类商家4：全平台
 //                int operateType = detailInfo.getProductOperateType().getOperateType();
                 //判断是否是全球购，全球购传false支付方式只有微信和支付宝
-                if (operateType == 2) {
-                    showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), true);
-                } else {
-                    showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), false);
-                }
+                showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), operateType == 2);
 //                showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount());
             }
 
