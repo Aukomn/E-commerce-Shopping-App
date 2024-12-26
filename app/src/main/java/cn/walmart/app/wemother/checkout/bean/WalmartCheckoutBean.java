@@ -1,11 +1,11 @@
-package cn.walmart.app.order.platform.bean2;
+package cn.walmart.app.wemother.checkout.bean;
 
 import android.os.Parcel;
 import android.os.Parcelable;
 
-import androidx.annotation.NonNull;
-
 import java.util.List;
+
+import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
 
 public class WalmartCheckoutBean implements Parcelable {
 

@@ -1,4 +1,4 @@
-package cn.walmart.app.order.layout;
+package cn.walmart.app.wemother.checkout.view;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -9,7 +9,7 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 
 import java.util.List;
 

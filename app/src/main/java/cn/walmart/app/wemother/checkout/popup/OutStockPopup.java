@@ -1,4 +1,4 @@
-package cn.walmart.app.popup;
+package cn.walmart.app.wemother.checkout.popup;
 
 import android.content.Context;
 import android.graphics.Color;
@@ -19,7 +19,7 @@ import java.util.Map;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.order.o2ohome.model.OutStockBean;
+import cn.walmart.app.wemother.checkout.bean.OutStockBean;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import razerdp.basepopup.BasePopupWindow;
 

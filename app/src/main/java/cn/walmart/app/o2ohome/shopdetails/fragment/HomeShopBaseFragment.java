@@ -32,7 +32,7 @@ import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
-import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
+import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
 import cn.walmart.app.order.platform.fragment.PlatformCheckoutFragment;
 import cn.walmart.app.order.platform.model.CartMode;
 import cn.walmart.app.order.platform.model.Trade;

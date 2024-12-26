@@ -1,9 +1,8 @@
-package cn.walmart.app.order.layout;
+package cn.walmart.app.wemother.checkout.view;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Color;
-import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
@@ -12,11 +11,7 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
-import cn.walmart.app.order.fragment.CheckoutBaseFragment;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
 import cn.walmart.app.utils.PriceUtils;
-
-import java.util.List;
 
 /**
  * ClassName: CouponLayout

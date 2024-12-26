@@ -39,7 +39,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.pay.dialog.PayPassDialog;
 import cn.walmart.app.pay.dialog.PayPassView;

@@ -2,7 +2,6 @@ package cn.walmart.app.order.layout;
 
 import android.content.Context;
 import android.text.SpannableString;
-import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.AttributeSet;
 import android.view.View;
@@ -12,8 +11,7 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;

@@ -7,41 +7,31 @@ import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.DisplayMetrics;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.LinearLayout;
 
 import com.flyco.tablayout.CommonTabLayout;
 import com.flyco.tablayout.listener.CustomTabEntity;
-import com.scwang.smartrefresh.layout.SmartRefreshLayout;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.group.widget.NoScrollViewPager;
 import cn.walmart.app.group.widget.NoScrollViewPager2;
-import cn.walmart.app.order.fragment.CheckoutBaseFragment;
 import cn.walmart.app.order.platform.bean.AllCouponPagingBean;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.order.platform.fragment.CouponListFragment;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.listener.OnSimpleTabSelectListener;
 import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -50,9 +40,6 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
-import androidx.recyclerview.widget.RecyclerView;
-
-import me.yokeyword.fragmentation.SupportFragment;
 
 /**
  * ClassName: CouponDilaog

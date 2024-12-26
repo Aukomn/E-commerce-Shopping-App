@@ -1,4 +1,4 @@
-package cn.walmart.app.order.o2ohome.model;
+package cn.walmart.app.wemother.checkout.bean;
 
 import android.os.Parcel;
 import android.os.Parcelable;

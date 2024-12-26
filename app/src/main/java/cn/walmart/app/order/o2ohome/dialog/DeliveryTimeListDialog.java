@@ -20,7 +20,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.widget.AppBaseContainer;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.dialog.BaseDialog;

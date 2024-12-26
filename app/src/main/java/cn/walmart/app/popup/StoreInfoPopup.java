@@ -14,7 +14,7 @@ import java.util.ArrayList;
 
 import cn.walmart.app.R;
 import cn.walmart.app.order.o2ohome.model.StoreInfoItemBean;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import razerdp.basepopup.BasePopupWindow;

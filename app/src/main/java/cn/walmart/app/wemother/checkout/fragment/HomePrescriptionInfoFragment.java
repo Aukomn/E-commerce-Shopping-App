@@ -1,4 +1,4 @@
-package cn.walmart.app.order.o2ohome.fragment;
+package cn.walmart.app.wemother.checkout.fragment;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -10,7 +10,6 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.text.TextUtils;
 import android.util.Base64;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.CheckBox;
@@ -34,7 +33,8 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.order.o2ohome.model.PrescriptionInfoBean;
+import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
+import cn.walmart.app.wemother.checkout.bean.PrescriptionInfoBean;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;

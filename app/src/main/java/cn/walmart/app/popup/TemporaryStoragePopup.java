@@ -18,7 +18,7 @@ import com.google.android.flexbox.FlexboxLayoutManager;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.order.o2ohome.model.LocationNameBean;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

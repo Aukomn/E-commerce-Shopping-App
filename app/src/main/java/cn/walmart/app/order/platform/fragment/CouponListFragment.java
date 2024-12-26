@@ -29,7 +29,7 @@ import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.fragment.MyCouponDetail2Fragment;
 import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.event.OrderCouponSelectEvent;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.order.platform.dialog.CouponListDialog;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.wemutil.OtfUtil;

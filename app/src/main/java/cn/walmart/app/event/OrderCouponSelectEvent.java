@@ -2,7 +2,7 @@ package cn.walmart.app.event;
 
 import java.util.List;
 
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 
 /**
  * 下单选择优惠券事件

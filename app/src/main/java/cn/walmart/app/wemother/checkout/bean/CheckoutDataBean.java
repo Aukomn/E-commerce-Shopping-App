@@ -1,6 +1,4 @@
-package cn.walmart.app.order.platform.bean2;
-
-import java.util.List;
+package cn.walmart.app.wemother.checkout.bean;
 
 /**
  * ClassName: CheckoutDataBean

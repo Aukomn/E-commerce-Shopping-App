@@ -1,4 +1,4 @@
-package cn.walmart.app.order.o2ohome.adapter;
+package cn.walmart.app.wemother.checkout.adapter;
 
 
 import android.text.Editable;
@@ -27,7 +27,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bundle.DataHolder;
 import cn.walmart.app.order.layout.DistributeFeeLayout;
 import cn.walmart.app.order.o2ohome.dialog.DeliveryTimeListDialog;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.popup.MultiGoodsDetailPopup;
 import cn.walmart.app.popup.PlacementLocationTipsPopup;
 import cn.walmart.app.popup.StoreInfoPopup;

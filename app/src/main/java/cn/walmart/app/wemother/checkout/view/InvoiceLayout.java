@@ -1,7 +1,6 @@
-package cn.walmart.app.order.layout;
+package cn.walmart.app.wemother.checkout.view;
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.ImageView;
@@ -10,8 +9,7 @@ import android.widget.TextView;
 
 import cn.walmart.app.R;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
-import cn.walmart.app.order.platform.model.Trade;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 
 import androidx.annotation.Nullable;
 

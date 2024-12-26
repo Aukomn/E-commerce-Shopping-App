@@ -67,7 +67,7 @@ import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.order.myorder.fragment.OrderFragment;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.pay.bean.DeductInfo;

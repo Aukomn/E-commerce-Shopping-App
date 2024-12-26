@@ -1,41 +1,23 @@
-package cn.walmart.app.order.fragment;
+package cn.walmart.app.wemother.checkout.fragment;
 
 import android.annotation.SuppressLint;
-import android.graphics.Rect;
-import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
-import android.view.ViewTreeObserver;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
-import com.alibaba.fastjson.JSON;
-import com.amap.api.maps2d.model.LatLng;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.ErrorCode;
 import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.event.RemarkEvent;
-import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.order.o2ohome.model.Ext;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
-import cn.walmart.app.order.platform.bean2.OrderCodeBean;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 import cn.walmart.app.order.platform.dialog.CouponListDialog;
-import cn.walmart.app.pay.fragment.PaymentFragment;
-import cn.walmart.app.pay.fragment.PaymentResultFragment;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.ToastUtil;
-
-import org.greenrobot.eventbus.EventBus;
 
 import java.util.HashMap;
 import java.util.Map;

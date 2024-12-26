@@ -1,4 +1,4 @@
-package cn.walmart.app.order.o2ohome.dialog;
+package cn.walmart.app.wemother.checkout.popup;
 
 import android.content.Context;
 import android.view.View;
@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.order.o2ohome.model.PackingTipBean;
+import cn.walmart.app.wemother.checkout.bean.PackingTipBean;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;

@@ -1,8 +1,6 @@
-package cn.walmart.app.order.o2ohome.model;
+package cn.walmart.app.wemother.checkout.bean;
 
 import java.util.List;
-
-import cn.walmart.app.bean.Result2;
 
 public class PackingTipBean {
     private String packingName;

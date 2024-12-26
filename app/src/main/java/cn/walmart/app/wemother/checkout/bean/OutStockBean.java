@@ -1,4 +1,4 @@
-package cn.walmart.app.order.o2ohome.model;
+package cn.walmart.app.wemother.checkout.bean;
 
 
 public class OutStockBean {
