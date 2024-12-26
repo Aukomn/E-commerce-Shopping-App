@@ -23,7 +23,7 @@ import cn.walmart.app.order.platform.bean.InvoiceVO;
 import cn.walmart.app.platform.usercenter.bean.CompanyListBean;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.widget.SeaEditText;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

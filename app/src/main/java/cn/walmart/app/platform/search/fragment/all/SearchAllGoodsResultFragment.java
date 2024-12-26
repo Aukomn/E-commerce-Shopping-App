@@ -85,7 +85,7 @@ import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SpanUtils;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;

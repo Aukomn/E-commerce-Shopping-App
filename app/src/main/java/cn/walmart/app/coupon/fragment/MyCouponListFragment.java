@@ -20,7 +20,7 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.coupon.adapters.CouponListAdapter;
 import cn.walmart.app.wemhome.bean.MyCouponItemBean;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;

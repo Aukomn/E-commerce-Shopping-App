@@ -17,7 +17,7 @@ import cn.walmart.app.coupon.adapters.CouponChildAdapter;
 import cn.walmart.app.coupon.adapters.CouponsItemAdapter;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.bean.GetCouponListBean;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;

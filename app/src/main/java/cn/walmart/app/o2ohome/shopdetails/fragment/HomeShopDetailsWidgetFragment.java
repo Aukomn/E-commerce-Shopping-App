@@ -22,7 +22,7 @@ import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 
 import java.util.ArrayList;

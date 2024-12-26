@@ -142,7 +142,7 @@ import cn.walmart.app.utils.WidgetPopupHelper;
 import cn.walmart.app.widget.AllkindTabsPopuWinsow;
 import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.widget.CenterSmoothScroller;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.dialog.YJGLoadingDialog;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;

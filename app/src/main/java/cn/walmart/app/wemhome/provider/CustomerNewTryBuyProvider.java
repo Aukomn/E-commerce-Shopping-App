@@ -50,7 +50,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.category.CategoryProductsPriceEntity;
+import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;

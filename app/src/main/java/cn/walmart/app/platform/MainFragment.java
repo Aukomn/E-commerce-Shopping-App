@@ -36,7 +36,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.category.CategoryFragment;
+import cn.walmart.app.wemcategory.CategoryFragment;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.event.CartEvent;
 import cn.walmart.app.event.CartNumberEvent;
@@ -54,7 +54,8 @@ import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
-import cn.walmart.app.platform.usercenter.UserCenterFragment;
+import cn.walmart.app.wemusercenter.UserCenterFragment;
+
 import cn.walmart.app.push.PushAction;
 import cn.walmart.app.push.PushReport;
 import cn.walmart.app.utils.CacheUtil;

@@ -1,6 +1,6 @@
 package cn.walmart.app.platform.search.bean;
 
-import cn.walmart.app.category.CategoryProductEntity;
+import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 
 import java.io.Serializable;
 import java.util.List;

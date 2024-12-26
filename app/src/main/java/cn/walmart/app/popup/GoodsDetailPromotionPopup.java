@@ -21,7 +21,7 @@ import cn.walmart.app.platform.search.fragment.classify.PromotionGoodsFragment;
 import cn.walmart.app.platform.search.widget.CouponView;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

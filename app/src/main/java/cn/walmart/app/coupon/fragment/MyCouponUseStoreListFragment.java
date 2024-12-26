@@ -15,7 +15,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.coupon.adapters.MyCouponUseStoreListAdapter;
 import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 public class MyCouponUseStoreListFragment extends BaseFragment {

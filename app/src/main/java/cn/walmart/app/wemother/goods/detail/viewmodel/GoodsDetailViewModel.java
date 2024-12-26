@@ -20,6 +20,16 @@ import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.HyperBaseViewModel;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
+<<<<<<< HEAD:app/src/main/java/cn/walmart/app/detail/viewmodel/GoodsDetailViewModel.java
+import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
+import cn.walmart.app.detail.entity.EvaluateTag;
+import cn.walmart.app.detail.entity.GoodsDelivery;
+import cn.walmart.app.detail.entity.ReceiveCoupon;
+import cn.walmart.app.detail.entity.RespCouponTag;
+import cn.walmart.app.detail.entity.ReviewsData;
+import cn.walmart.app.detail.entity.StandardUI;
+import cn.walmart.app.detail.entity.Tuple8;
+=======
 import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.wemother.goods.detail.model.EvaluateTag;
 import cn.walmart.app.wemother.goods.detail.model.GoodsDelivery;
@@ -28,6 +38,7 @@ import cn.walmart.app.wemother.goods.detail.model.RespCouponTag;
 import cn.walmart.app.wemother.goods.detail.model.ReviewsData;
 import cn.walmart.app.wemother.goods.detail.model.StandardUI;
 import cn.walmart.app.wemother.goods.detail.model.Tuple8;
+>>>>>>> 34b7069679debb861fcd12bd365d59baff96d0cf:app/src/main/java/cn/walmart/app/wemother/goods/detail/viewmodel/GoodsDetailViewModel.java
 import cn.walmart.app.event.AddCartSuccessEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;

@@ -30,9 +30,9 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.category.CategoryProductEntity;
-import cn.walmart.app.category.CategoryProductReq;
-import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemcategory.model.CategoryProductEntity;
+import cn.walmart.app.wemcategory.data.CategoryProductReq;
+
 import cn.walmart.app.dialog.BaseBottomSheetDialog;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
@@ -46,6 +46,7 @@ import cn.walmart.app.platform.search.helper.IGoodsCallback;
 import cn.walmart.app.platform.search.widget.FilterView;
 import cn.walmart.app.utils.AddToCartAnimator;
 import cn.walmart.app.utils.LogUtils;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 
 public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreListener, IGoodsCallback {
 

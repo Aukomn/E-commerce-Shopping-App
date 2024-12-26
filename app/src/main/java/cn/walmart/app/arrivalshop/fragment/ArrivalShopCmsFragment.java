@@ -40,7 +40,7 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.onekey.utils.DensityUtils;
 import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopBaseFragment;
-import cn.walmart.app.wemcart.fragment.CartFragment;
+
 import cn.walmart.app.platform.goods.event.RefreshCartInfo;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
@@ -57,7 +57,7 @@ import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SizeUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimerHelper;
-import cn.walmart.app.widget.YJGEmptyView;
+
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -69,6 +69,8 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.wemcart.fragment.CartFragment;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import razerdp.basepopup.QuickPopupBuilder;

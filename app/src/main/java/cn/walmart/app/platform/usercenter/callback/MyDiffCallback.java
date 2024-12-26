@@ -4,7 +4,7 @@ import androidx.recyclerview.widget.DiffUtil;
 
 import java.util.List;
 
-import cn.walmart.app.category.CategoryProductEntity;
+import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 
 public class MyDiffCallback extends DiffUtil.Callback{
     private final List<CategoryProductEntity> oldItems;

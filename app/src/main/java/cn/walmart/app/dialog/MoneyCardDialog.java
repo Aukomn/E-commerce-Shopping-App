@@ -20,7 +20,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.platform.usercenter.adapters.UserMoneyCardListAdapter;
+import cn.walmart.app.wemusercenter.adapter.UserMoneyCardListAdapter;
 import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
 import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
 import cn.walmart.app.utils.MySpannableString;

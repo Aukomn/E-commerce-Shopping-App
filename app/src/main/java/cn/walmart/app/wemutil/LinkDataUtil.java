@@ -17,8 +17,8 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
-import cn.walmart.app.category.CategoryBackFragment;
+import cn.walmart.app.wemcategory.CategoryBackFragment;
+
 
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.launcher.PrivacyBigRoundDialog;
@@ -34,7 +34,8 @@ import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.home.fragment.HomeContainerFragment;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.platform.search.fragment.SearchAllFragment;
-import cn.walmart.app.platform.usercenter.fragment.MoneyCardFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemusercenter.MoneyCardFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.H5WebFragment;
 import cn.walmart.app.wemwidget.LinkBean;

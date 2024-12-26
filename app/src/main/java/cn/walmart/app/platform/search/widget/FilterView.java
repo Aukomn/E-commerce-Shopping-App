@@ -4,7 +4,6 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.text.TextUtils;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -26,10 +25,10 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import cn.walmart.app.R;
-import cn.walmart.app.category.FieldType;
-import cn.walmart.app.category.FilterDeliverAdapter;
-import cn.walmart.app.category.FilterEntity;
-import cn.walmart.app.category.SortType;
+import cn.walmart.app.wemcategory.data.FieldType;
+import cn.walmart.app.wemcategory.adapter.FilterDeliverAdapter;
+import cn.walmart.app.wemcategory.model.FilterEntity;
+import cn.walmart.app.wemcategory.data.SortType;
 import cn.walmart.app.platform.improveorder.PriceFilterAdapter;
 
 public class FilterView extends LinearLayout {

@@ -26,8 +26,8 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.o2ohome.shopdetails.adapter.GoodsCommentAdapter;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
-import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 
 import java.util.List;
 

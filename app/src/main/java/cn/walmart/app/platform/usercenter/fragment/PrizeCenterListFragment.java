@@ -2,38 +2,21 @@ package cn.walmart.app.platform.usercenter.fragment;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.Gravity;
-import android.view.View;
 
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.coupon.adapters.CouponChildAdapter;
-import cn.walmart.app.coupon.adapters.MyCouponAdapter;
-import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.coupon.bean.MyCouponListBean;
-import cn.walmart.app.coupon.fragment.CouponDetailFragment;
-import cn.walmart.app.coupon.fragment.MyCouponDetailFragment;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.search.fragment.classify.CouponGoodsFragment;
 import cn.walmart.app.platform.usercenter.adapters.PrizeListAdapter;
-import cn.walmart.app.platform.usercenter.adapters.VipInterestsListAdapter;
 import cn.walmart.app.platform.usercenter.bean.PrizeListBean;
 import cn.walmart.app.popup.PrizesExchangePopup;
-import cn.walmart.app.popup.VipInterestsCodePopup;
-import cn.walmart.app.widget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 
 import java.util.HashMap;
 import java.util.List;
@@ -42,7 +25,6 @@ import java.util.Map;
 import butterknife.BindView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 
 /**
  * @description : 兑奖中心 - 数据列表

@@ -36,8 +36,8 @@ import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.order.groupbuy.bean.SearchSelfStationBean;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.SeaEditText;
-import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 
 import java.util.HashMap;
 import java.util.List;
