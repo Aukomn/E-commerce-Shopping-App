@@ -52,7 +52,7 @@ import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.order.aftersales.bean.OrderlogisticsBean;
 import cn.walmart.app.wemorder.orderbean.DeliveryPSListtBean;
-import cn.walmart.app.order.map.LogisticInfoDataBean;
+import cn.walmart.app.wemorder.orderbean.LogisticInfoDataBean;
 import cn.walmart.app.wemorder.orderbean.TransportDataBean;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.GlideUtils;

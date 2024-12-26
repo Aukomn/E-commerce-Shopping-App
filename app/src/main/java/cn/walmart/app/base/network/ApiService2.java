@@ -98,9 +98,7 @@ import cn.walmart.app.order.comment.bean.QSInfoBean;
 import cn.walmart.app.order.groupbuy.bean.MerchantSelfBean;
 import cn.walmart.app.order.groupbuy.bean.SearchSelfStationBean;
 import cn.walmart.app.wemorder.orderbean.DeliveryPSListtBean;
-import cn.walmart.app.order.map.DeliverySelectBean;
-import cn.walmart.app.order.map.DeliverySelectListtBean;
-import cn.walmart.app.order.map.LogisticInfoDataBean;
+import cn.walmart.app.wemorder.orderbean.LogisticInfoDataBean;
 import cn.walmart.app.wemorder.orderbean.TransportDataBean;
 import cn.walmart.app.wemorder.allorder.bean.JdReturnTypeBean;
 import cn.walmart.app.wemorder.allorder.bean.MyreverseordercenterRequest;
@@ -2044,15 +2042,6 @@ public interface ApiService2 {
     @GET("api/social/vl/message/getMsgSummary")
     Observable<ResultCode<MsgCountBean>> getMsgSummary(@QueryMap Map<String, Object> options);
 
-
-    //地图信息
-    @POST("oms-dataex/transport/api/order/status/query")
-    Observable<ResultCode<DeliverySelectBean>> deliverySelect(@Body Map<String, Object> options);
-
-    //配送查询
-    @POST("oms-dataex/transport/api/deliveryList")
-    Observable<ResultCode<List<DeliverySelectListtBean>>> deliverySelectList(
-            @Body Map<String, Object> options);
 
     //获取骑手位置
     @GET("oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")
