@@ -1,4 +1,4 @@
-package cn.walmart.app.order.aftersales.fragment;
+package cn.walmart.app.wemorder.aftersale;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -63,6 +63,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
+import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
 import cn.walmart.app.wemother.AddressViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;

@@ -1,4 +1,4 @@
-package cn.walmart.app.order.aftersales.bean;
+package cn.walmart.app.wemorder.orderbean;
 
 import java.util.List;
 

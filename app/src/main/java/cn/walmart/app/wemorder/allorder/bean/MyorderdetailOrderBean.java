@@ -4,7 +4,6 @@ import java.util.List;
 
 public class MyorderdetailOrderBean {
 
-
     private String code;
 
     private String message;

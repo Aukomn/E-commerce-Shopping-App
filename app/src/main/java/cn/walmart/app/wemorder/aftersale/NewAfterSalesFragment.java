@@ -16,7 +16,6 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.Viewpager2adapter;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentNewaftersalesBinding;
-import cn.walmart.app.order.aftersales.fragment.OnlineAfterSalesListorderFragment;
 import cn.walmart.app.order.aftersales.fragment.StoreAfterSalesListorderFragment;
 
 public class NewAfterSalesFragment  extends BaseFragment {

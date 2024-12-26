@@ -1,10 +1,11 @@
 /**
  * Copyright 2020 bejson.com
  */
-package cn.walmart.app.order.aftersales.bean;
+package cn.walmart.app.wemorder.orderbean;
 
 
 public class AfterSalesLogisticsBean {
+
 
     private String time;
     private String ftime;
