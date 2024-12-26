@@ -3,8 +3,6 @@ package cn.walmart.app.group.fragment;
 import android.os.Bundle;
 import android.text.SpannableString;
 import android.text.style.AbsoluteSizeSpan;
-import android.util.Log;
-import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -22,16 +20,14 @@ import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import retrofit2.http.POST;
 
 /**
  * 发放明细子页面

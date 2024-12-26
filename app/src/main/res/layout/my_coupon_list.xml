@@ -16,5 +16,5 @@
         android:overScrollMode="never"
         android:scrollbars="none"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        tools:listitem="@layout/coupons_list_item" />
+        tools:listitem="@layout/wem_coupons_list_item" />
 </com.scwang.smartrefresh.layout.SmartRefreshLayout>

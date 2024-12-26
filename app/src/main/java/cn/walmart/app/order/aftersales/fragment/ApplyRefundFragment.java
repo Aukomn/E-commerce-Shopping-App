@@ -50,7 +50,7 @@ import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.SeaEditText;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.io.File;
 import java.io.IOException;

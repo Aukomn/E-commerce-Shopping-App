@@ -15,10 +15,9 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.order.o2ohome.model.PackingTipBean;
-import cn.walmart.app.order.o2ohome.model.StoreInfoItemBean;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import razerdp.basepopup.BasePopupWindow;
 
 //包装费说明

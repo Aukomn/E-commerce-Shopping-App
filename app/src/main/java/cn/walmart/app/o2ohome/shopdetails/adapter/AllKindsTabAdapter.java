@@ -1,8 +1,6 @@
 package cn.walmart.app.o2ohome.shopdetails.adapter;
 
 import android.graphics.Color;
-import android.graphics.Typeface;
-import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -17,11 +15,8 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
-import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
-import cn.walmart.app.utils.GlideUtils;
-import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 public class AllKindsTabAdapter extends BaseQuickAdapter<ThreeColumnsTitle, BaseViewHolderExt> {
 

@@ -10,14 +10,13 @@ import com.bumptech.glide.request.RequestOptions;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
+import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.CubeBean;
 import cn.walmart.app.platform.home.bean.Link;
-import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
-import cn.walmart.app.utils.ImageLoaderUtil;
+import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.WidgetsSkipHelper;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemhome.WidgetsSkipHelper;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.List;

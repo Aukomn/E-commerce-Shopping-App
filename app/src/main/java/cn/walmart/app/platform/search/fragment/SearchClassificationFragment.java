@@ -47,7 +47,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.platform.search.adapter.GridGoodsAdapter;
 import cn.walmart.app.platform.search.adapter.LinearGoodsAdapter;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;

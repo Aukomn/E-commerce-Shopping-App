@@ -1,7 +1,5 @@
 package cn.walmart.app.o2ohome.shopdetails.adapter;
 
-import android.content.Context;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,8 +9,7 @@ import androidx.fragment.app.Fragment;
 
 import cn.walmart.app.R;
 import cn.walmart.app.o2ohome.shopdetails.bean.PosterListBean;
-import cn.walmart.app.widget.RatioImageView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import com.youth.banner.adapter.BannerAdapter;
 
 import java.util.List;

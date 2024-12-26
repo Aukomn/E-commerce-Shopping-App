@@ -11,7 +11,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.platform.search.bean.GroupCustomShareBean;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * ClassName: GroupHomeAdapter

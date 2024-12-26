@@ -29,7 +29,7 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
 import cn.walmart.app.address.bean.AddressListItem;
-import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
+import cn.walmart.app.wemother.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
@@ -42,9 +42,9 @@ import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopBaseFragment;
 import cn.walmart.app.wemcart.fragment.CartFragment;
 import cn.walmart.app.platform.goods.event.RefreshCartInfo;
-import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
-import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
+import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
+import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.bean.ShopBean;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
@@ -77,7 +77,7 @@ import razerdp.util.SimpleAnimationUtils;
 import razerdp.widget.QuickPopup;
 import timber.log.Timber;
 
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_CHOICE;
+import static cn.walmart.app.wemhome.bean.ReleasePageBean.TYPE_CHOICE;
 
 /**
  * 进店模式cms首页

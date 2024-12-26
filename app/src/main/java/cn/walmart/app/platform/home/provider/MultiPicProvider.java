@@ -12,9 +12,7 @@ import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
@@ -23,17 +21,17 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
+import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.ImagesBean;
 import cn.walmart.app.platform.home.bean.Link;
-import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
+import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.utils.SizeUtil;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.WidgetsSkipHelper;
+import cn.walmart.app.wemhome.WidgetsSkipHelper;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.widget.view.MaxHeightRecyclerView;
 
 import java.util.List;

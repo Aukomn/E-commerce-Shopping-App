@@ -1,7 +1,6 @@
 package cn.walmart.app.platform.goods.adapter;
 
 import android.graphics.Color;
-import android.util.Log;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -12,7 +11,7 @@ import cn.walmart.app.platform.goods.bean.GuiGeBean;
 import cn.walmart.app.platform.goods.bean.GuiGePriceBean;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.jetbrains.annotations.NotNull;
 

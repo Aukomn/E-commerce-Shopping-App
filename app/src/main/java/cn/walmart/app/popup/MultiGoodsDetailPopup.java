@@ -1,9 +1,7 @@
 package cn.walmart.app.popup;
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
-import android.view.animation.Animation;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -15,20 +13,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.bundle.DataHolder;
-import cn.walmart.app.order.o2ohome.model.StoreInfoItemBean;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
 import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import razerdp.basepopup.BasePopupWindow;
-import razerdp.util.SimpleAnimationUtils;
 
 //放置位置说明
 public class MultiGoodsDetailPopup extends BasePopupWindow {

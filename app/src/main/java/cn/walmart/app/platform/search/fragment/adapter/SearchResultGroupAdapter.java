@@ -2,7 +2,6 @@ package cn.walmart.app.platform.search.fragment.adapter;
 
 import android.content.Context;
 import android.os.Build;
-import android.util.Log;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -19,7 +18,6 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.group.bean.GroupSearchListBean;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
-import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.search.helper.LabelHelper;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
@@ -27,8 +25,7 @@ import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.TagTextView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-import cn.walmart.app.widget.timber.TimerWidget;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.List;

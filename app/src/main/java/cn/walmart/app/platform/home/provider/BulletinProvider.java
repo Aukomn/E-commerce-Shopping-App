@@ -12,21 +12,18 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONArray;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
-import cn.walmart.app.platform.home.bean.Link;
+import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.ListBean;
-import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
+import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.WidgetsSkipHelper;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.List;

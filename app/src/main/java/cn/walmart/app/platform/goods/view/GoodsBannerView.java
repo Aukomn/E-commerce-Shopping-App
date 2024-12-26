@@ -14,7 +14,6 @@ import org.jetbrains.annotations.NotNull;
 
 import android.Manifest;
 import android.content.Context;
-import android.content.Intent;
 import android.graphics.Bitmap;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
@@ -22,21 +21,18 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import cn.walmart.app.R;
-import cn.walmart.app.activities.BannerImageDetailActivity;
-import cn.walmart.app.activities.bean.BigImageBean;
 import cn.walmart.app.group.widget.BannerRelativeLayoutView;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
 import cn.walmart.app.platform.goods.bean.GoodsDetailBean;
 import cn.walmart.app.platform.goods.helper.GoodsDetailCallback;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.popup.PermissionExplainPopup;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import me.yokeyword.fragmentation.SupportFragment;
 import pub.devrel.easypermissions.EasyPermissions;
 

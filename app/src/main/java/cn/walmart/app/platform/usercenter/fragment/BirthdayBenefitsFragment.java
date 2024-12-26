@@ -20,7 +20,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.popup.ImagePopup;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.HashMap;

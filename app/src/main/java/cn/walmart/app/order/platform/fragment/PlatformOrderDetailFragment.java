@@ -110,7 +110,7 @@ import cn.walmart.app.order.aftersales.fragment.OrderRelationAfterSalesListFragm
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.order.comment.fragment.AddToCommentFragment;
 import cn.walmart.app.order.map.DistributionFragment;
-import cn.walmart.app.order.myorder.NoScrollLayoutManager;
+import cn.walmart.app.wemwidget.NoScrollLayoutManager;
 import cn.walmart.app.order.myorder.bean.ExtFieldBean;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.order.myorder.bean.SoVerificationCodeBean;
@@ -138,7 +138,7 @@ import cn.walmart.app.popup.PromptReceiveRedEnvelopePopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.popup.TurntablePopup;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
-import cn.walmart.app.utils.AppCommonValueUtils;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DateUtil;
@@ -154,7 +154,7 @@ import cn.walmart.app.view.Round8ImageView;
 import cn.walmart.app.widget.RatioImageView;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -1989,7 +1989,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         ImageView imageView = holder2.getView(R.id.imageView);
                         Glide.with(mContext)
                                 .load(orders.get(position).getItems().get(position2).getProductPicPath())
-                                .placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder)
+                                .placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder)
                                 .apply(GlideUtils.circleCrop(8))
                                 .into(imageView);
                     }
@@ -3437,7 +3437,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         .setText(R.id.tv_count, "x" + item.getProductItemNum());
 
                 Glide.with(mContext).load(item.getProductPicPath())
-                        .placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder)
+                        .placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder)
                         .apply(GlideUtils.circleCrop(20)).into(iv_picture);
             }
 
@@ -3982,7 +3982,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     .setTextColor(R.id.tv_package_state, textColor)
                     .setTextColor(R.id.tv_package, textColor)
                     .addOnClickListener(R.id.ly_express_delivery_tab_item)
-                    .setBackgroundRes(R.id.ly_express_delivery_tab_item, isSelect ? R.drawable.bg_ff2942_r12 : R.drawable.bg_ffffff_r12);
+                    .setBackgroundRes(R.id.ly_express_delivery_tab_item, isSelect ? R.drawable.bg_ff2942_r12 : R.drawable.wem_bg_ffffff_r12);
         }
 
         public void setSelectPos(int pos) {

@@ -1,14 +1,11 @@
 package cn.walmart.app.platform.home.provider;
 
 
-import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Build;
 import android.text.SpannableString;
 import android.text.style.AbsoluteSizeSpan;
-import android.util.Log;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.amap.api.maps2d.model.LatLng;
@@ -23,30 +20,25 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.order.service.fragment.ServiceCheckoutFragment;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
+import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
 import cn.walmart.app.platform.home.bean.MinPurchaseQtyBean;
-import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
+import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SpanUtils;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -62,7 +54,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
-import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 //首页挂件--一行三列
@@ -377,7 +368,7 @@ public class ThreeColumnsProvider extends BaseItemProvider<PlatformPageMultiItem
                     if(storeIsRest || !item.getIsOpen() || item.getPlist().getStockNum() <= 0){
                         helper.setImageResource(R.id.add,R.mipmap.add_cart_gray);
                     }else {
-                        helper.setImageResource(R.id.add,R.mipmap.add_cart);
+                        helper.setImageResource(R.id.add,R.mipmap.wem_add_cart);
                     }
 
                     if(item.getPlist().getStockNum() > 0){

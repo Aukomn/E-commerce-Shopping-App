@@ -1,9 +1,5 @@
 package cn.walmart.app.order.myorder;
 
-import static com.igexin.base.api.GTBase.context;
-
-import android.content.Context;
-import android.os.Handler;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
@@ -12,14 +8,11 @@ import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.View;
-import android.view.animation.Animation;
-import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -35,7 +28,6 @@ import cn.walmart.app.R;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.order.myorder.bean.OrderListEntity;
-import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingNewFragment;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.StringUtil;
@@ -152,7 +144,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                 }else {
                     Glide.with(mContext)
                             .load(item.allItems.get(position).productPicPath)
-                            .placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder)
+                            .placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder)
                             .apply(GlideUtils.circleCrop(8))
                             .into(imageView);
                 }

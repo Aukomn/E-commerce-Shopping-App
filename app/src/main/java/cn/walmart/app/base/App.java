@@ -25,7 +25,7 @@ import com.scwang.smartrefresh.layout.footer.ClassicsFooter;
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
 import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.receiver.ApplicationLifecycleListener;
 import cn.walmart.app.receiver.ForegroundChangedReceiver;

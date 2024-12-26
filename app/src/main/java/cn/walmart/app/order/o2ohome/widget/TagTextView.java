@@ -22,7 +22,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatTextView;
 
-import cn.walmart.app.utils.ColorUtil;
+import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.widget.drawable.BaseDrawable;
 

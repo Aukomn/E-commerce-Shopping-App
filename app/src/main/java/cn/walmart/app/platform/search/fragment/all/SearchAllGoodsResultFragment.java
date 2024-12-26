@@ -1,8 +1,8 @@
 package cn.walmart.app.platform.search.fragment.all;
 
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_CHOICE;
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_GLOBAL;
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_MALL;
+import static cn.walmart.app.wemhome.bean.ReleasePageBean.TYPE_CHOICE;
+import static cn.walmart.app.wemhome.bean.ReleasePageBean.TYPE_GLOBAL;
+import static cn.walmart.app.wemhome.bean.ReleasePageBean.TYPE_MALL;
 
 import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
@@ -66,7 +66,7 @@ import cn.walmart.app.o2ohome.shopdetails.adapter.YunShopSearchClassificationAda
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.wemcart.fragment.CartFragment;
 import cn.walmart.app.platform.goods.event.RefreshCartInfo;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.platform.search.adapter.CouponViewAdapter;
 import cn.walmart.app.platform.search.bean.FilterBean;
@@ -88,7 +88,7 @@ import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -782,7 +782,7 @@ public class SearchAllGoodsResultFragment extends BaseFragment {
                 if (item.getPlist().getStockNum() <= 0) {
                     helper.setImageResource(R.id.add, R.mipmap.add_cart_gray);
                 } else {
-                    helper.setImageResource(R.id.add, R.mipmap.add_cart);
+                    helper.setImageResource(R.id.add, R.mipmap.wem_add_cart);
                 }
 
                 if (item.getPlist().getStockNum() > 0) {

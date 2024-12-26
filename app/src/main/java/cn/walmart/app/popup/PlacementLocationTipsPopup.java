@@ -2,7 +2,6 @@ package cn.walmart.app.popup;
 
 import android.content.Context;
 import android.view.View;
-import android.view.animation.Animation;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
@@ -15,11 +14,9 @@ import java.util.ArrayList;
 
 import cn.walmart.app.R;
 import cn.walmart.app.order.o2ohome.model.StoreInfoItemBean;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import razerdp.basepopup.BasePopupWindow;
-import razerdp.util.SimpleAnimationUtils;
 
 //放置位置说明
 public class PlacementLocationTipsPopup extends BasePopupWindow {

@@ -41,7 +41,7 @@ import cn.walmart.app.o2ohome.shopdetails.adapter.ShopSearchClassificationAdapte
 import cn.walmart.app.o2ohome.shopdetails.bean.ChildCategoryBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
 import cn.walmart.app.platform.cart.model.CartListBean;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.utils.DialogUtil;

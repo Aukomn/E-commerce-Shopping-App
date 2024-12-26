@@ -60,7 +60,7 @@ import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.TimeUtils;
 import cn.walmart.app.widget.StateButton;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;

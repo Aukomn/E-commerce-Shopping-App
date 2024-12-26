@@ -3,10 +3,9 @@ package cn.walmart.app.coupon.bean;
 import android.graphics.Color;
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.text.TextUtils;
 
 import cn.walmart.app.base.network.CouponBean;
-import cn.walmart.app.utils.ColorUtil;
+import cn.walmart.app.wemutil.ColorUtil;
 
 import java.util.List;
 

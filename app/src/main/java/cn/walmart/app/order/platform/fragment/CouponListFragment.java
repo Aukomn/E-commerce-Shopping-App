@@ -32,11 +32,11 @@ import cn.walmart.app.event.OrderCouponSelectEvent;
 import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
 import cn.walmart.app.order.platform.dialog.CouponListDialog;
 import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.OtfUtil;
+import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -500,7 +500,7 @@ public class CouponListFragment extends BaseFragment {
             helper.setTextColorRes(R.id.tv_coupons_use, R.color.color_5c6163);
             helper.setTextColorRes(R.id.tv_coupons_type, R.color.color_111314);
 
-            helper.setImageResource(R.id.iv_coupons_over, R.mipmap.bg_coupon_def);
+            helper.setImageResource(R.id.iv_coupons_over, R.mipmap.wem_bg_coupon_def);
 
 
             /*if (isEffective(item)) {
@@ -512,7 +512,7 @@ public class CouponListFragment extends BaseFragment {
             if (item.getType() == 4600) {
                 helper.setBackgroundRes(R.id.tv_coupons_type, R.drawable.bg_coupon_type_two);
             } else {
-                helper.setBackgroundRes(R.id.tv_coupons_type, R.drawable.bg_coupon_type_one);
+                helper.setBackgroundRes(R.id.tv_coupons_type, R.drawable.wem_bg_coupon_type_one);
             }
             //省钱卡显示
             ImageView iv = helper.getView(R.id.iv_coupons_over);
@@ -522,7 +522,7 @@ public class CouponListFragment extends BaseFragment {
                 helper.setTextColorRes(R.id.tv_coupons_rule, R.color.color_014680);
                 helper.setTextColorRes(R.id.tv_coupons_face_pre, R.color.color_014680);
             } else {
-                helper.setImageResource(R.id.iv_coupons_over, R.mipmap.bg_coupon_def);
+                helper.setImageResource(R.id.iv_coupons_over, R.mipmap.wem_bg_coupon_def);
                 helper.setTextColorRes(R.id.tv_coupons_face, R.color.color_ed220b);
                 helper.setTextColorRes(R.id.tv_coupons_rule, R.color.color_ed220b);
                 helper.setTextColorRes(R.id.tv_coupons_face_pre, R.color.color_ed220b);

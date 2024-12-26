@@ -1,35 +1,23 @@
 package cn.walmart.app.platform.home.provider;
 
 
-import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.os.Build;
 import android.text.SpannableString;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.amap.api.maps2d.model.LatLng;
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.request.target.SimpleTarget;
-import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
-import com.google.android.flexbox.FlexDirection;
-import com.google.android.flexbox.FlexWrap;
-import com.google.android.flexbox.FlexboxLayoutManager;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
@@ -43,25 +31,21 @@ import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
+import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
 import cn.walmart.app.platform.home.bean.MinPurchaseQtyBean;
-import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
+import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
-import cn.walmart.app.platform.search.adapter.CouponViewAdapter;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SpanUtils;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -455,7 +439,7 @@ public class ThreeColumnsPagingProvider extends BaseItemProvider<PlatformPageMul
                 if(storeIsRest || !item.getIsOpen() || item.getPlist().getStockNum() <= 0){
                     helper.setImageResource(R.id.add,R.mipmap.add_cart_gray);
                 }else {
-                    helper.setImageResource(R.id.add,R.mipmap.add_cart);
+                    helper.setImageResource(R.id.add,R.mipmap.wem_add_cart);
                 }
 
                 if(item.getPlist().getStockNum() > 0){

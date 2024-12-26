@@ -9,7 +9,7 @@
         android:id="@+id/rl_top_bg"
         android:layout_width="match_parent"
         android:layout_marginTop="12dp"
-        android:background="@drawable/bg_ffffff_r12"
+        android:background="@drawable/wem_bg_ffffff_r12"
         android:layout_height="40dp">
     <TextView
         android:id="@+id/tv_title"

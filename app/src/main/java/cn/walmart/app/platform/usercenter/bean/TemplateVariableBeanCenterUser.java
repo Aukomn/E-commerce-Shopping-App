@@ -10,7 +10,7 @@ import cn.walmart.app.platform.home.bean.GrouponDeliveryLabelBgColor;
 import cn.walmart.app.platform.home.bean.GrouponFoolJumpBean;
 import cn.walmart.app.platform.home.bean.GrouponSelfPickLabelBgColor;
 import cn.walmart.app.platform.home.bean.GrouponServiceLabelBgColor;
-import cn.walmart.app.platform.home.bean.HeatMapDataBean;
+import cn.walmart.app.wemhome.bean.HeatMapDataBean;
 import cn.walmart.app.platform.home.bean.ImagesBean;
 import cn.walmart.app.platform.home.bean.ImmediatelyColorBean;
 import cn.walmart.app.platform.home.bean.LeftIcon;

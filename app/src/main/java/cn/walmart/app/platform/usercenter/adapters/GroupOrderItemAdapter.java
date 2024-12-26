@@ -2,7 +2,6 @@ package cn.walmart.app.platform.usercenter.adapters;
 
 import android.text.TextUtils;
 import android.util.Log;
-import android.view.View;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
@@ -10,23 +9,17 @@ import androidx.annotation.Nullable;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.order.service.fragment.ServiceOrderDetailFragment;
 import cn.walmart.app.platform.usercenter.bean.GroupOrderBean;
-import cn.walmart.app.platform.usercenter.fragment.NormalOrderDetailFragment;
 import cn.walmart.app.platform.usercenter.fragment.OrderChildFragment;
-import cn.walmart.app.platform.usercenter.fragment.ZiTiOrderDetailFragment;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import me.yokeyword.fragmentation.SupportFragment;
 
 /**
  * 作者：张海清

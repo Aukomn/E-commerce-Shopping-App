@@ -1,13 +1,6 @@
 package cn.walmart.app.coupon.bean;
 
-import android.graphics.Color;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-import cn.walmart.app.utils.ColorUtil;
-
 import java.util.ArrayList;
-import java.util.List;
 
 public class GetCouponListBean {
 

@@ -1,7 +1,6 @@
 package cn.walmart.app.order.o2ohome.adapter;
 
 import android.text.SpannableString;
-import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -9,7 +8,6 @@ import androidx.annotation.NonNull;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
-import com.google.gson.Gson;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -39,7 +37,7 @@ public class ApplySaleListAdapter extends BaseQuickAdapter<MyorderdetailOrderBea
 
 
                   Glide.with(mContext).load(itemsDTO.productPicPath)
-                          .placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder)
+                          .placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder)
                           .apply(GlideUtils.circleCrop(8)).into(iv_food);
                   tv_food_introduce.setText(itemsDTO.productCname);
                   MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO supportedReturnTypesDTO=  itemsDTO.getSupportedReturnTypes().get(0);

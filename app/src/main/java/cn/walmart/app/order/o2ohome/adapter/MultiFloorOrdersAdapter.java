@@ -1,9 +1,6 @@
 package cn.walmart.app.order.o2ohome.adapter;
 
 
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Typeface;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -15,7 +12,6 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
@@ -26,40 +22,26 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.gson.Gson;
 import com.makeramen.roundedimageview.RoundedImageView;
 
-import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-import org.greenrobot.eventbus.ThreadMode;
-
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bundle.DataHolder;
-import cn.walmart.app.cmsformat.adapter.HotSellingAdapter;
-import cn.walmart.app.depositcard.dialog.DepositCardBillDialog;
 import cn.walmart.app.order.layout.DistributeFeeLayout;
 import cn.walmart.app.order.o2ohome.dialog.DeliveryTimeListDialog;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
 import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.bean.ShopBean;
 import cn.walmart.app.popup.MultiGoodsDetailPopup;
 import cn.walmart.app.popup.PlacementLocationTipsPopup;
-import cn.walmart.app.popup.ShopListPopup;
 import cn.walmart.app.popup.StoreInfoPopup;
 import cn.walmart.app.popup.TemporaryStoragePopup;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.SeaEditText;
-import cn.walmart.app.widget.keyboad.KeyboardVisibleEvent;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import butterknife.BindView;
 
 public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBean, BaseViewHolderExt> {
 

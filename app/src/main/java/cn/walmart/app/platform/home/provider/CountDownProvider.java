@@ -6,10 +6,8 @@ import android.graphics.Color;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
-import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -21,18 +19,18 @@ import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
 
-import cn.walmart.app.LinkDataUtil;
+import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
-import cn.walmart.app.platform.home.bean.LinkBean;
-import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
-import cn.walmart.app.platform.home.bean.TemplateVariableBean;
+import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
+import cn.walmart.app.wemwidget.LinkBean;
+import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
+import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.WidgetsSkipHelper;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemhome.WidgetsSkipHelper;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
 
 import java.util.List;

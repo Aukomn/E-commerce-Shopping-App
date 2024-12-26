@@ -1,10 +1,7 @@
 package cn.walmart.app.platform.search.fragment;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
-import android.content.Context;
 import android.os.Bundle;
-import android.os.Handler;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -12,18 +9,15 @@ import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-import com.blankj.utilcode.util.ObjectUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseSectionQuickAdapter;
 import com.google.android.flexbox.FlexDirection;
 import com.google.android.flexbox.FlexLine;
 import com.google.android.flexbox.FlexWrap;
-import com.google.android.flexbox.FlexboxLayoutManager;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -34,23 +28,21 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
-import cn.walmart.app.platform.home.bean.TemplateVariableBean;
-import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
+import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.platform.search.bean.HotwordSearchBean;
 import cn.walmart.app.platform.search.bean.SearchHistoryEntity;
 import cn.walmart.app.platform.search.bean.ValuWordSearchBean;
 import cn.walmart.app.platform.search.event.SaveSearchHistoryEvent;
 import cn.walmart.app.platform.search.widget.MaxLineFlexboxLayoutManager;
 import cn.walmart.app.popup.PromptNewPopup;
-import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DeviceUtil;
 import cn.walmart.app.utils.KeyboardUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;

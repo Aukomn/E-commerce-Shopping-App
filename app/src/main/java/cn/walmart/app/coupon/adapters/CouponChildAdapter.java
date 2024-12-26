@@ -1,15 +1,13 @@
 package cn.walmart.app.coupon.adapters;
 
 import android.graphics.Color;
-import android.util.Log;
-import android.widget.EditText;
 
 import androidx.annotation.NonNull;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -38,7 +38,7 @@ import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SpanUtils;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
 import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;

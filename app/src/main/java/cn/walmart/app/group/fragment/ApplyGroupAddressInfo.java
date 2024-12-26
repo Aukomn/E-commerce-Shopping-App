@@ -15,7 +15,7 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
+import cn.walmart.app.wemother.ShopAddressSelectFragment;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.group.model.GroupOnePageInfo;

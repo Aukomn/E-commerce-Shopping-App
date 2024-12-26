@@ -26,7 +26,7 @@ import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.fragment.PeriodAllGoodsFragment;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.RatioImageView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * 活动页 --  联盛团banner

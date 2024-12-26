@@ -15,9 +15,9 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.platform.home.bean.GoodsSectionMultiItem;
 import cn.walmart.app.platform.home.bean.NewWidgets;
-import cn.walmart.app.utils.ColorUtil;
+import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import me.yokeyword.fragmentation.SupportFragment;
 
 //每期团购所有商品

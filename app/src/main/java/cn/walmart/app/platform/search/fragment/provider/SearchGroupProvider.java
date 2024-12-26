@@ -4,36 +4,26 @@ package cn.walmart.app.platform.search.fragment.provider;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
-import android.util.Log;
 import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.azhon.appupdate.utils.LogUtil;
-import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.group.GroupFragment;
-import cn.walmart.app.group.adapter.GroupSearchAdapter;
 import cn.walmart.app.group.bean.GroupHomeSearchBean;
 import cn.walmart.app.group.bean.GroupSearchListBean;
 import cn.walmart.app.group.fragment.PeriodAllGoodsFragment;
-import cn.walmart.app.group.fragment.PeriodAllGoodsOldFragment;
 import cn.walmart.app.platform.search.bean.SearchAllDataBean;
 import cn.walmart.app.platform.search.bean.SearchMultiItem;
-import cn.walmart.app.platform.search.bean.ShopSearchBean;
 import cn.walmart.app.platform.search.fragment.adapter.SearchResultGroupAdapter;
 import cn.walmart.app.platform.search.fragment.adapter.SearchResultListAdapter;
-import cn.walmart.app.platform.search.fragment.all.SearchAllGoodsResultFragment;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
-import java.util.ArrayList;
 import java.util.List;
 
 //搜索-联盛团

@@ -3,7 +3,6 @@ package cn.walmart.app.dialog;
 import static cn.walmart.app.utils.StringUtil.floatToString;
 
 import android.app.Activity;
-import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ImageView;
@@ -15,7 +14,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.R;
@@ -26,7 +24,7 @@ import cn.walmart.app.platform.usercenter.adapters.UserMoneyCardListAdapter;
 import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
 import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
 import cn.walmart.app.utils.MySpannableString;
-import cn.walmart.app.utils.OtfUtil;
+import cn.walmart.app.wemutil.OtfUtil;
 
 /**
  * 省钱卡到账弹框

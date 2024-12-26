@@ -3,7 +3,6 @@ package cn.walmart.app.messagecenter.fragment;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,7 +25,8 @@ import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
 import cn.walmart.app.messagecenter.utils.NotificationPermissionHelper;
 import cn.walmart.app.messagecenter.viewmodel.MsgCentreViewModel;
 import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemhome.AccountMsgFragment;
+import cn.walmart.app.wemhome.MarketingMsgFragment;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 /**

@@ -1,25 +1,15 @@
 package cn.walmart.app.platform.usercenter.adapters;
 
-import android.content.Context;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.RotateAnimation;
 import android.widget.ImageView;
 
-import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
-import com.bumptech.glide.Glide;
-import com.chad.library.adapter.base.BaseMultiItemQuickAdapter;
-import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.group.bean.GroupBannerBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.PosterListBean;
 import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
-import cn.walmart.app.widget.RatioImageView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import com.youth.banner.adapter.BannerAdapter;
 
 import java.util.List;

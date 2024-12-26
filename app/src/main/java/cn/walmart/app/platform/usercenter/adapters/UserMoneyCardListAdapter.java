@@ -15,7 +15,7 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
 import cn.walmart.app.utils.MySpannableString;
-import cn.walmart.app.utils.OtfUtil;
+import cn.walmart.app.wemutil.OtfUtil;
 
 /**
  * 省钱卡优惠券列表适配器

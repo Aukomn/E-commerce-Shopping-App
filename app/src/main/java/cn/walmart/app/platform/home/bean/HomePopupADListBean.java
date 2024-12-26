@@ -3,6 +3,8 @@ package cn.walmart.app.platform.home.bean;
 import com.google.gson.annotations.SerializedName;
 import java.util.List;
 
+import cn.walmart.app.wemwidget.LinkBean;
+
 public class HomePopupADListBean {
 
     @SerializedName("adInfos")

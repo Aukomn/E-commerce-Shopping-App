@@ -1,6 +1,6 @@
 package cn.walmart.app.platform.home.bean;
 
-import cn.walmart.app.platform.home.bean.LinkBean;
+import cn.walmart.app.wemwidget.LinkBean;
 
 /**
  * Copyright 2024 bejson.com

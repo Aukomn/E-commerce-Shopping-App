@@ -13,7 +13,7 @@ import com.makeramen.roundedimageview.RoundedImageView;
 import cn.walmart.app.R;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;
 

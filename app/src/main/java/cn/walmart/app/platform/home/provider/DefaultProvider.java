@@ -3,9 +3,9 @@ package cn.walmart.app.platform.home.provider;
 
 import com.chad.library.adapter.base.provider.BaseItemProvider;
 import cn.walmart.app.R;
-import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
-import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
+import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 //首页挂件--默认挂件
 public class DefaultProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {

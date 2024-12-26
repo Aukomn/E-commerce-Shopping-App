@@ -30,7 +30,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;

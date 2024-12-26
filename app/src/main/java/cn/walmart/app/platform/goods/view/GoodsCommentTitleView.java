@@ -4,18 +4,14 @@ import android.content.Context;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 
 import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
-import cn.walmart.app.group.widget.BannerRelativeLayoutView;
 import cn.walmart.app.platform.goods.bean.GoodsDetailBean;
-import cn.walmart.app.platform.goods.fragment.GoodsEvaluateFragment;
 import cn.walmart.app.platform.goods.helper.GoodsDetailCallback;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import me.yokeyword.fragmentation.SupportFragment;
 
@@ -67,7 +63,7 @@ public class GoodsCommentTitleView extends IGoodItemView{
         if(hasComment){
             rl_top_bg.setBackgroundResource(R.drawable.bg_ffffff_top_r12);
         } else {
-            rl_top_bg.setBackgroundResource(R.drawable.bg_ffffff_r12);
+            rl_top_bg.setBackgroundResource(R.drawable.wem_bg_ffffff_r12);
         }
         holder.setOnClickListener(R.id.tv_more, new View.OnClickListener() {
             @Override

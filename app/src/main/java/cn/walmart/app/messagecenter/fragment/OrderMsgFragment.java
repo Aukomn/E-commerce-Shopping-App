@@ -1,7 +1,6 @@
 package cn.walmart.app.messagecenter.fragment;
 
 import android.text.TextUtils;
-import android.util.Log;
 
 import cn.walmart.app.R;
 import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
@@ -9,6 +8,7 @@ import cn.walmart.app.messagecenter.model.entity.OrderSectionEntity;
 import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
 import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemhome.BaseMsgFragment;
 
 /**
  * @author j0d0pdy

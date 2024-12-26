@@ -13,8 +13,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.platform.home.bean.PictureListBean;
-import cn.walmart.app.platform.home.bean.TemplateVariableBean;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 public class UserCenterNoticeAdAdapter extends BannerAdapter<PictureListBean, BaseViewHolderExt> {
 

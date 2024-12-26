@@ -36,7 +36,7 @@ import cn.walmart.app.platform.search.widget.CouponView;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.VerticalImageSpan;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
 import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;

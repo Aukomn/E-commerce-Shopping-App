@@ -19,9 +19,9 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.platform.home.bean.PictureListBean;
 import cn.walmart.app.platform.home.bean.PlatformPageSectionMultiItem;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.widget.RatioImageView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import me.yokeyword.fragmentation.SupportFragment;
 
 //联盛团banner

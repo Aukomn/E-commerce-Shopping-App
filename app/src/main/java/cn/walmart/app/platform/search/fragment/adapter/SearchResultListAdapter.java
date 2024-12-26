@@ -9,7 +9,7 @@ import cn.walmart.app.platform.search.fragment.provider.SearchGlobalProvider;
 import cn.walmart.app.platform.search.fragment.provider.SearchGroupDiscountProvider;
 import cn.walmart.app.platform.search.fragment.provider.SearchGroupProvider;
 import cn.walmart.app.platform.search.fragment.provider.SearchHomeProvider;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 
 /**

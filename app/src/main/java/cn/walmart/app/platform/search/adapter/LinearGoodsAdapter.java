@@ -1,6 +1,5 @@
 package cn.walmart.app.platform.search.adapter;
 
-import android.graphics.Paint;
 import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
@@ -20,11 +19,10 @@ import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.helper.IGoodsCallback;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SpanUtils;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
 
 import org.jetbrains.annotations.NotNull;

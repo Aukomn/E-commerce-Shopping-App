@@ -1,7 +1,6 @@
 package cn.walmart.app.platform.usercenter.adapters;
 
 import android.content.Context;
-import android.util.Log;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
@@ -9,15 +8,11 @@ import androidx.annotation.NonNull;
 import com.alibaba.fastjson.JSON;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.activities.bean.FloorStoreListBean;
-import cn.walmart.app.platform.goods.bean.ConnectBean;
 import cn.walmart.app.platform.usercenter.bean.VipInterestsBean;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 
 /**
  * Description: vip预约adapter

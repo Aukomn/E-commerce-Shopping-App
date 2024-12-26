@@ -5,7 +5,6 @@ import android.animation.ObjectAnimator;
 import android.graphics.Color;
 import android.os.Build;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -34,9 +33,9 @@ import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.login.onekey.utils.DensityUtils;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
-import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
+import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
+import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
 import cn.walmart.app.platform.home.bean.StorePromotionBean;
 import cn.walmart.app.platform.home.widget.ProviderScreenPop;
@@ -50,7 +49,7 @@ import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimerHelper;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.json.JSONObject;
 
@@ -70,13 +69,6 @@ import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_FIVE_
 import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_ONE;
 import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_THREE;
 import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_TWO;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_THREE_ONE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_THREE_THREE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_THREE_TWO;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_TWO_FOUR;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_TWO_ONE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_TWO_THREE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_TWO_TWO;
 
 //首页挂件--附近商店
 public class NearbyShopsProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {

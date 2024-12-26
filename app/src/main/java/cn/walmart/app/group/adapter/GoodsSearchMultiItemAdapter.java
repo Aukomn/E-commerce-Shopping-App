@@ -15,7 +15,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.group.bean.ProductListBean;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * 主要逻辑：

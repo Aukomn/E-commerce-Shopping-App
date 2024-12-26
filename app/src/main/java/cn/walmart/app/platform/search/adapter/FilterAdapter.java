@@ -10,7 +10,7 @@ import com.chad.library.adapter.base.BaseSectionQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.platform.search.bean.FilterBean;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.jetbrains.annotations.NotNull;
 

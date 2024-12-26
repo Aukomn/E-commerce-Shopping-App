@@ -17,7 +17,7 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.MemberInfoBean;
 import cn.walmart.app.platform.usercenter.bean.ConsumptionDetailsBean;
 import cn.walmart.app.widget.YJGEmptyView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.HashMap;
 import java.util.List;

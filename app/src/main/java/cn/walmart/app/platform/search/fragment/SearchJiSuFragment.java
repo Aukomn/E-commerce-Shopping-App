@@ -63,7 +63,7 @@ import cn.walmart.app.wemcart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
 import cn.walmart.app.platform.home.bean.StorePromotionBean;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.platform.search.adapter.GridGoodsAdapter;
 import cn.walmart.app.platform.search.adapter.LinearShopAdapter;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;

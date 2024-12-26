@@ -3,7 +3,6 @@ package cn.walmart.app.popup;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.text.Html;
-import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
@@ -12,8 +11,6 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
@@ -23,9 +20,7 @@ import cn.walmart.app.o2ohome.goods.bean.PromotionInfoBean;
 import cn.walmart.app.platform.search.adapter.CouponViewAdapter;
 import cn.walmart.app.platform.search.widget.CouponView;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.YJGEmptyView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.HashMap;
 import java.util.List;

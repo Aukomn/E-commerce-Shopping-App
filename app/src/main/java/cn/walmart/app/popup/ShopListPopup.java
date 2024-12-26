@@ -1,7 +1,6 @@
 package cn.walmart.app.popup;
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -23,9 +22,8 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
 import cn.walmart.app.platform.search.bean.BusinessTime;
 import cn.walmart.app.platform.search.bean.ShopBean;
-import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.utils.TimerHelper;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -152,7 +150,7 @@ public class ShopListPopup extends BasePopupWindow {
                 rl_item.setBackgroundResource(R.drawable.bg_ff4050_group_white_bg_12);
             }else {
                 //helper.setVisible(R.id.iv_shop_check,false);
-                rl_item.setBackgroundResource(R.drawable.bg_ffffff_r12);
+                rl_item.setBackgroundResource(R.drawable.wem_bg_ffffff_r12);
             }
             ImageView iv_shop_icon = helper.getView(R.id.iv_shop_icon);
             helper.loadImage(R.id.iv_shop_icon, getContext(),item.getLogo());

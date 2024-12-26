@@ -5,10 +5,8 @@ import android.os.Build;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
-import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
 import android.text.style.ForegroundColorSpan;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -31,8 +29,7 @@ import com.lxj.xpopup.XPopup;
 import com.lxj.xpopup.enums.PopupPosition;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
-import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
-import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
+import cn.walmart.app.wemother.ShopAddressSelectFragment;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
@@ -46,13 +43,8 @@ import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.NewHomeShopAllCateFragment;
-import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
 import cn.walmart.app.platform.home.bean.StorePromotionBean;
-import cn.walmart.app.platform.home.provider.NearbyShopsProvider;
-import cn.walmart.app.platform.home.provider.ShopListProvider;
 import cn.walmart.app.platform.search.bean.BusinessTime;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.bean.SearchAllDataBean;
@@ -70,9 +62,8 @@ import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimerHelper;
-import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.json.JSONObject;
 
@@ -92,13 +83,6 @@ import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_FIVE_
 import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_ONE;
 import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_THREE;
 import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_TWO;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_THREE_ONE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_THREE_THREE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_THREE_TWO;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_TWO_FOUR;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_TWO_ONE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_TWO_THREE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_TWO_TWO;
 
 //搜索-到家
 public class SearchHomeProvider extends BaseItemProvider<SearchMultiItem, BaseViewHolderExt> implements LocationManager.LocationHandler {

@@ -1,9 +1,7 @@
 package cn.walmart.app.platform.usercenter.adapters;
 
 import android.content.Context;
-import android.graphics.Paint;
 import android.text.TextUtils;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -12,17 +10,12 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.order.myorder.bean.NewVerIficationBean;
-import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.order.myorder.bean.VerificationRecordOrderBean;
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.utils.ImageLoaderUtil;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
-import java.util.ArrayList;
 import java.util.List;
-
-import cn.walmart.app.utils.ImageLoaderUtil;
 
 /**
  * 创建时间：2021/8/19

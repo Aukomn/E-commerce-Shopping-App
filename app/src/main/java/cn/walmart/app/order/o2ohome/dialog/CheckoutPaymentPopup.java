@@ -1,51 +1,34 @@
 package cn.walmart.app.order.o2ohome.dialog;
 
 import android.content.Context;
-import android.content.Intent;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.animation.Animation;
-import android.webkit.WebView;
 import android.widget.CheckBox;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.alibaba.fastjson.JSONObject;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.chinapay.mobilepayment.activity.MainActivity;
-import com.chinapay.mobilepayment.utils.Utils;
-import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
-import cn.walmart.app.pay.PaymentHelper;
-import cn.walmart.app.pay.dialog.PayPassDialog;
-import cn.walmart.app.pay.dialog.PayPassView;
 import cn.walmart.app.pay.model.PayGatewayInfo;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import razerdp.basepopup.BasePopupWindow;
 import razerdp.util.SimpleAnimationUtils;
 

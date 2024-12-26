@@ -9,7 +9,6 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
-import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 
 /**

@@ -4,7 +4,7 @@ import android.graphics.Color;
 
 import java.util.List;
 
-import cn.walmart.app.utils.ColorUtil;
+import cn.walmart.app.wemutil.ColorUtil;
 
 public class CouponBean {
 

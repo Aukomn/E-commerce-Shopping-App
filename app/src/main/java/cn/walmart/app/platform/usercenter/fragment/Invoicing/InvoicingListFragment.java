@@ -1,9 +1,7 @@
 package cn.walmart.app.platform.usercenter.fragment.Invoicing;
 
-import android.graphics.Color;
 import android.os.Bundle;
 import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
 import android.text.style.AbsoluteSizeSpan;
 import android.view.Gravity;
 import android.view.View;
@@ -15,15 +13,12 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
-import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.bean.MemberInfoBean;
-import cn.walmart.app.platform.usercenter.bean.IntegralListBean;
 import cn.walmart.app.platform.usercenter.bean.InvoicingListBean;
 import cn.walmart.app.popup.InvoicingResetPopup;
 import cn.walmart.app.utils.DateUtil;
@@ -34,11 +29,10 @@ import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 import butterknife.BindView;

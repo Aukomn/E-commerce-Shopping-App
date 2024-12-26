@@ -17,7 +17,7 @@ import android.view.animation.LinearInterpolator;
 import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 
-import cn.walmart.app.utils.ColorUtil;
+import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.utils.MathUtil;
 
 ///加载菊花
