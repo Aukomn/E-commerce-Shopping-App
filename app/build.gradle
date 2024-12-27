@@ -322,6 +322,7 @@ dependencies {
     // ### 推送 end ###
     implementation 'com.zhihu.android:matisse:0.5.3-beta3'
     implementation 'com.github.wanglu1209:PhotoViewer:0.50'
+    implementation("com.otaliastudios:zoomlayout:1.9.0")
 
     debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.14'
 }

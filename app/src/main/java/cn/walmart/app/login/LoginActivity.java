@@ -415,7 +415,7 @@ public class LoginActivity extends HyperBaseActivity {
         options.put("mobile", mobile);
         options.put("shareCode", shareCode);
         options.put("captchas", phoneCode);
-        options.put("bpId", "");
+        options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
         options.put("deviceInfo", getDeviceInfo());
         return options;
     }

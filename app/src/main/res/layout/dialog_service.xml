@@ -2,49 +2,56 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/white"
+    android:layout_gravity="bottom"
+    android:background="@drawable/bg_ffffff_top_r16"
     android:orientation="vertical">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/dp_12"
-        android:gravity="center_horizontal"
-        android:text="联系客服"
-        android:textColor="@color/main_tv_color"
-        android:textSize="@dimen/sp_16"
-        android:textStyle="bold" />
+        android:layout_height="@dimen/dp_200"
+        android:orientation="vertical">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/dp_6"
-        android:gravity="center"
-        android:textColor="@color/color_5c6163"
-        android:text="服务时间：周一至周日 08:00-22:30"
-        android:textSize="@dimen/sp_14" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_12"
+            android:gravity="center_horizontal"
+            android:text="联系客服"
+            android:textColor="@color/main_tv_color"
+            android:textSize="@dimen/sp_16"
+            android:textStyle="bold" />
 
-    <TextView
-        android:id="@+id/tv_call_phone"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="@dimen/dp_14"
-        android:textSize="@dimen/sp_16"
-        android:text="呼叫 400-830-1366"
-        android:textColor="@color/color_0787f3" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_6"
+            android:gravity="center"
+            android:text="服务时间：周一至周日 08:00-22:30"
+            android:textColor="@color/color_5c6163"
+            android:textSize="@dimen/sp_14" />
 
-    <TextView
-        android:id="@+id/cancel"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginHorizontal="@dimen/dp_16"
-        android:layout_marginTop="@dimen/dp_28"
-        android:layout_marginBottom="@dimen/dp_12"
-        android:background="@drawable/shape_36dp_cancel"
-        android:gravity="center"
-        android:text="取消"
-        android:textColor="@color/color_111314"
-        android:textSize="@dimen/sp_18"
-        android:textStyle="bold" />
+        <TextView
+            android:id="@+id/tv_call_phone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/dp_14"
+            android:text="呼叫 400-830-1366"
+            android:textColor="@color/color_0787f3"
+            android:textSize="@dimen/sp_16" />
+
+        <TextView
+            android:id="@+id/cancel"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginHorizontal="@dimen/dp_16"
+            android:layout_marginTop="@dimen/dp_28"
+            android:layout_marginBottom="@dimen/dp_12"
+            android:background="@drawable/shape_36dp_cancel"
+            android:gravity="center"
+            android:text="取消"
+            android:textColor="@color/color_111314"
+            android:textSize="@dimen/sp_18"
+            android:textStyle="bold" />
+    </LinearLayout>
 </LinearLayout>
