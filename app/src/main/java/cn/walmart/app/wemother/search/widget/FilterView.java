@@ -21,6 +21,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.blankj.utilcode.util.KeyboardUtils;
 
+import java.sql.Array;
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -383,6 +385,11 @@ public class FilterView extends LinearLayout {
         TextView sort_sale_num = findViewById(R.id.sort_sale_num);//销量
         TextView sort_price_high_to_low = findViewById(R.id.sort_price_high_to_low);//价格从高到低
         TextView sort_price_low_to_high = findViewById(R.id.sort_price_low_to_high);//价格从低到高
+
+        for (TextView textView : new TextView[]{sort_default, sort_sale_num, sort_price_high_to_low, sort_price_low_to_high}) {
+            textView.getPaint().setFakeBoldText(textView.getText().toString().equals(currentLabel));
+        }
+
         float density = getResources().getDisplayMetrics().density;
         int padding = 0;
         switch (from) {

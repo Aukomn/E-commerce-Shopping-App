@@ -1414,8 +1414,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             mSoftKeyBoardListener.destroy();
         }
         super.onDestroyView();
-        //移除handler
-        LocationManager.getInstance().removeHandler(this);
+        //移除 handler
+        LocationManager instance = LocationManager.getInstance();
+        if (instance != null) {
+            instance.removeHandler(this);
+        }
         EventBus.getDefault().unregister(this);
     }
 
