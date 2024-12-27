@@ -28,15 +28,12 @@ import cn.walmart.app.activities.adapter.FloorSelectorAdapter;
 import cn.walmart.app.activities.adapter.FloorSelectorTabAdapter;
 import cn.walmart.app.activities.bean.FloorSelectorBean;
 import cn.walmart.app.activities.bean.FloorStoreListBean;
-import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
-import cn.walmart.app.group.fragment.CommissionManagementFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
-import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 
@@ -50,7 +47,6 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 
 //楼层导航
 public class FloorNavigationFragment extends BaseFragment {

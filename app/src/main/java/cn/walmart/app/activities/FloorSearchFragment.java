@@ -1,36 +1,21 @@
 package cn.walmart.app.activities;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.request.target.SimpleTarget;
-import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.R;
-import cn.walmart.app.activities.adapter.FloorCategoryGridAdapter;
-import cn.walmart.app.activities.adapter.FloorCategoryTabGridAdapter;
 import cn.walmart.app.activities.adapter.FloorSearchAdapter;
-import cn.walmart.app.activities.adapter.FloorSelectorAdapter;
-import cn.walmart.app.activities.adapter.FloorSelectorTabAdapter;
-import cn.walmart.app.activities.bean.FloorSelectorBean;
 import cn.walmart.app.activities.bean.FloorStoreListBean;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -40,10 +25,7 @@ import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

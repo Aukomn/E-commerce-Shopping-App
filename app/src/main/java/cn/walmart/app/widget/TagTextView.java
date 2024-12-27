@@ -11,7 +11,6 @@ import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.ImageSpan;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -21,7 +20,6 @@ import android.widget.TextView;
 import androidx.appcompat.widget.AppCompatTextView;
 
 import cn.walmart.app.R;
-import cn.walmart.app.utils.ScreenUtil;
 
 import java.util.List;
 

@@ -1,7 +1,5 @@
 package cn.walmart.app.wemother.search.bean;
 
-import java.util.List;
-
 public class CartExtBean {
 
     public String description;

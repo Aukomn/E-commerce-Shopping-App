@@ -4,9 +4,7 @@ import android.text.TextUtils;
 
 import androidx.annotation.DrawableRes;
 
-import cn.walmart.app.R;
 import cn.walmart.app.pay.bean.OrderVO;
-import cn.walmart.app.platform.goods.model.ShopType;
 
 import java.util.List;
 

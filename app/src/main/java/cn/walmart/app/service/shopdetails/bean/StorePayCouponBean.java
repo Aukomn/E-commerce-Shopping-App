@@ -1,11 +1,8 @@
 package cn.walmart.app.service.shopdetails.bean;
 
-import android.text.TextUtils;
-
 import cn.walmart.app.coupon.bean.CouponItemBean;
 
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * 作者：张海清

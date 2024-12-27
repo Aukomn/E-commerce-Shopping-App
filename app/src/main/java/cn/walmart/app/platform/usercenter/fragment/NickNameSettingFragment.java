@@ -1,7 +1,6 @@
 package cn.walmart.app.platform.usercenter.fragment;
 
 import android.annotation.SuppressLint;
-import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -13,20 +12,9 @@ import androidx.annotation.Nullable;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
-import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.fragment.ForgotPasswordCodeFragment;
-import cn.walmart.app.login.fragment.LoginBaseActivity;
-import cn.walmart.app.platform.usercenter.fragment.paymentsetting.PaymentSettingsFragment;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.SeaEditText;
-
-import java.util.HashMap;
-import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;

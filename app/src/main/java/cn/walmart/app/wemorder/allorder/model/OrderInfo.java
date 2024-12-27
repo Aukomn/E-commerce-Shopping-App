@@ -4,14 +4,13 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.util.Log;
 
-import cn.walmart.app.goods.model.GoodsInfo;
-
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+
+import cn.walmart.app.wemmodel.GoodsInfo;
 
 //订单信息
 public class OrderInfo implements Parcelable {

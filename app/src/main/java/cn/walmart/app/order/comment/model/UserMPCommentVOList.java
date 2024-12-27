@@ -1,7 +1,5 @@
 package cn.walmart.app.order.comment.model;
 
-import java.util.List;
-
 //评价userMPCommentVOList对象
 public class UserMPCommentVOList {
 

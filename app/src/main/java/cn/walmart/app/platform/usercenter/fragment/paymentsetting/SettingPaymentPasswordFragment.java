@@ -18,8 +18,6 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.login.fragment.LoginBaseFragment;
 import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.MD5Utils;
-import cn.walmart.app.utils.StringUtil;
 
 import java.util.HashMap;
 import java.util.Map;

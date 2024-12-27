@@ -1,7 +1,6 @@
 package cn.walmart.app.o2ohome.shopdetails.bean;
 
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * 促销标签

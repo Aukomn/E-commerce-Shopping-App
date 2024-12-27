@@ -1,6 +1,5 @@
 package cn.walmart.app.popup;
 
-import android.app.Activity;
 import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
 import android.view.LayoutInflater;

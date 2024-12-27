@@ -3,7 +3,6 @@ package cn.walmart.app.order.groupbuy.bean;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-import java.io.PipedReader;
 import java.util.List;
 
 /**

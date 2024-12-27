@@ -22,7 +22,6 @@ import cn.walmart.app.base.activity.HyperBaseActivity;
 import cn.walmart.app.utils.DialogUtil;
 
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
 
 
 public class PDFWebViewActivity extends HyperBaseActivity implements View.OnClickListener {

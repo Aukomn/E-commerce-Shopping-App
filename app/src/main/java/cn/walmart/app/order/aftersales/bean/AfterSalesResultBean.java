@@ -4,7 +4,6 @@
 package cn.walmart.app.order.aftersales.bean;
 
 
-import java.util.Arrays;
 import java.util.List;
 
 public class AfterSalesResultBean {
