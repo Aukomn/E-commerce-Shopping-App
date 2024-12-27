@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
-import android.text.Html;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextPaint;
@@ -36,7 +35,6 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.databinding.FragmentDialogPrivacyPolicyBinding;
 import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 
 /**

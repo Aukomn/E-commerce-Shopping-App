@@ -2,7 +2,6 @@ package cn.walmart.app.o2ohome.shopdetails.fragment;
 
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -21,9 +20,7 @@ import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,6 +1,5 @@
 package cn.walmart.app.widget.business;
 
-import android.app.AlertDialog;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
@@ -8,7 +7,6 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.text.method.DigitsKeyListener;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -22,9 +20,7 @@ import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.platform.usercenter.JiuLongVipFragment;
 import cn.walmart.app.popup.CartEditPopup;
-import cn.walmart.app.popup.PhysicalCardActivationPopup;
 
 /**
  * @author : LiChao

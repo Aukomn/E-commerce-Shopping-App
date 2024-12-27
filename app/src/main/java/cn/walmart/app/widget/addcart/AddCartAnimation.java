@@ -2,8 +2,6 @@ package cn.walmart.app.widget.addcart;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Path;
@@ -11,13 +9,11 @@ import android.graphics.PathMeasure;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.AccelerateDecelerateInterpolator;
-import android.view.animation.AccelerateInterpolator;
 import android.view.animation.LinearInterpolator;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 
 import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
 
 public class AddCartAnimation {
 

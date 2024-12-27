@@ -10,8 +10,6 @@ import androidx.annotation.NonNull;
 
 import cn.walmart.app.widget.AppBaseContainer;
 
-import java.io.PipedReader;
-
 /**
  * 基础dailog
  */

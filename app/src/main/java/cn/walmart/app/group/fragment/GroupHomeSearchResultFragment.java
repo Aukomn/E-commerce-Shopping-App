@@ -27,10 +27,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.HttpObserver;
-import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.group.adapter.GroupSearchAdapter;
 import cn.walmart.app.group.bean.GroupHomeSearchBean;
 import cn.walmart.app.group.bean.GroupSearchListBean;
@@ -41,7 +38,6 @@ import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 

@@ -1,15 +1,10 @@
 package cn.walmart.app.wemother.search.widget;
 
 import android.content.Context;
-import android.util.Log;
-import android.view.View;
 
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.flexbox.FlexLine;
 import com.google.android.flexbox.FlexboxLayoutManager;
-
-import java.util.List;
 
 public class MaxLineFlexboxLayoutManager extends FlexboxLayoutManager {
 

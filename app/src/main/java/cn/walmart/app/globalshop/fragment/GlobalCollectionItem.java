@@ -15,8 +15,6 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 
-import org.greenrobot.eventbus.EventBus;
-
 import butterknife.BindView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;

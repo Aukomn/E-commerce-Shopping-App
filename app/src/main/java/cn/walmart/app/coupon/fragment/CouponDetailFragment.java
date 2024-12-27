@@ -17,8 +17,6 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.coupon.bean.GetCouponListBean;
-import cn.walmart.app.order.platform.fragment.CouponListFragment;
 import cn.walmart.app.utils.DateUtil;
 
 import java.util.HashMap;

@@ -51,7 +51,6 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 public class GroupCenterFragment extends BaseFragment {

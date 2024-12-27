@@ -10,10 +10,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import cn.walmart.app.R;
-import cn.walmart.app.base.network.CouponBean;
 import cn.walmart.app.platform.goods.bean.GoodsDetailBean;
-
-import java.util.List;
 
 import me.yokeyword.fragmentation.SupportFragment;
 import razerdp.basepopup.BasePopupWindow;

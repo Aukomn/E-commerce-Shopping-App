@@ -1,14 +1,11 @@
 package cn.walmart.app.platform.usercenter.fragment.paymentsetting;
 
 import android.app.Activity;
-import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.text.method.LinkMovementMethod;
-import android.util.Log;
 import android.view.View;
 import android.webkit.WebView;
 import android.widget.Button;
@@ -18,15 +15,11 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
-import com.dx.mobile.captcha.DXCaptchaEvent;
 import com.dx.mobile.captcha.DXCaptchaListener;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.event.LoginSuccessEvent;
-import cn.walmart.app.event.UserEvent;
-import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.fragment.CaptchaDialog;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.login.fragment.LoginBaseFragment;
@@ -38,7 +31,6 @@ import java.util.Map;
 import butterknife.BindView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 public class SettingPayPasswordFragment extends LoginBaseFragment implements View.OnClickListener {

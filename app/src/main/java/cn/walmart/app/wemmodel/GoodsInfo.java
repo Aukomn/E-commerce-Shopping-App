@@ -1,4 +1,4 @@
-package cn.walmart.app.goods.model;
+package cn.walmart.app.wemmodel;
 
 import android.os.Parcel;
 import android.os.Parcelable;

@@ -7,23 +7,19 @@ import android.util.Pair;
 
 import androidx.lifecycle.MutableLiveData;
 
-import com.blankj.utilcode.util.ObjectUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
 import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -38,54 +34,7 @@ public class GoodsDetailsViewModel extends BaseViewModel {
     public final MutableLiveData<Pair<Boolean, AddCartReq.GoodsReq>> addCartGoods = new MutableLiveData<>();
 
 
-    public void getProductDetails(GoodsDetailFragment context, String productId) {
-        Map<String, Object> params = new HashMap<>();
-        params.put("mpId", productId);
-        params.put("type", "1,2,3,4,5,6,7,8");
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getProductDetails(params)
-                .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-//                    goodsDetails.setValue(result.getData());
-                    if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
-                        getProductsPrice(context, result.getData());
-                    }
-                    hideLoading();
-                }, throwable -> {
-                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
-                    hideLoading();
-                });
-    }
 
-    private void getProductsPrice(GoodsDetailFragment context, MerchantProductBean data) {
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getProductPrice(String.valueOf(data.productVO.id), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner())
-                .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
-                        List<CategoryProductsPriceEntity> productsPrice = result.getData();
-                        for (CategoryProductsPriceEntity priceEntity : productsPrice) {
-                            if (Objects.equals(data.productVO.id, priceEntity.mpId)) {
-                                data.productVO.price = priceEntity.salePriceWithTax;
-                                data.productVO.marketPrice = priceEntity.marketPrice;
-//                                data.productVO.minPrice = priceEntity.livePrice;
-                                data.productVO.stockNum = priceEntity.stockNum;
-                            }
-                        }
-                        goodsDetails.setValue(data);
-                    }
-                    hideLoading();
-                }, throwable -> {
-                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
-                    hideLoading();
-                });
-    }
 
     public void getCommonList(GoodsDetailFragment context, String mpId) {
         Map<String, Object> params = new ArrayMap<>();

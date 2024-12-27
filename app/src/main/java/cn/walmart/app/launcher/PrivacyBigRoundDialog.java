@@ -22,8 +22,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
-import com.google.gson.Gson;
-
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -31,10 +29,8 @@ import java.util.Map;
 import java.util.Objects;
 
 import cn.walmart.app.R;
-import cn.walmart.app.base.App;
 import cn.walmart.app.databinding.FragmentDialogPrivacyPolicyBinding;
 import cn.walmart.app.launcher.bean.EntryTerm;
-import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.ToastUtil;
 
 /**
