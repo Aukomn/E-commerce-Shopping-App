@@ -20,9 +20,9 @@ import cn.walmart.app.base.network.transform.ResultTransformFunction;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.mall.MallVO;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

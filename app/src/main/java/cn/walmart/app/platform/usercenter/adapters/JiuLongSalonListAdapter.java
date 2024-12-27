@@ -10,7 +10,7 @@ import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.platform.usercenter.bean.JiuLongSalonBean;
-import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;

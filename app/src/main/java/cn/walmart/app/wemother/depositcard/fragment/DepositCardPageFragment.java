@@ -17,8 +17,8 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.utils.SizeUtil;
-import cn.walmart.app.wemother.QuickPagerAdapter;
+import cn.walmart.app.wemutil.SizeUtil;
+import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 
 /**
  * @author : LiChao

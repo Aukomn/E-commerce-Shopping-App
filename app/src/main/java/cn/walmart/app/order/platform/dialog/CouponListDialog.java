@@ -21,14 +21,14 @@ import com.flyco.tablayout.listener.CustomTabEntity;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemutil.constant.SysGlobal;
-import cn.walmart.app.group.widget.NoScrollViewPager2;
+import cn.walmart.app.wemother.group.widget.NoScrollViewPager2;
 import cn.walmart.app.order.platform.bean.AllCouponPagingBean;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.order.platform.fragment.CouponListFragment;
-import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.listener.OnSimpleTabSelectListener;
-import cn.walmart.app.wemother.QuickPagerAdapter;
+import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 
 import java.util.ArrayList;
 import java.util.HashMap;

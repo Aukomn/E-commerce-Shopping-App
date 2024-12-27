@@ -18,7 +18,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.launcher.bean.SignEntry;
-import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.wemutil.CacheUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

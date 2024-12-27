@@ -36,11 +36,11 @@ import cn.walmart.app.wemother.search.bean.ValuWordSearchBean;
 import cn.walmart.app.wemother.search.event.SaveSearchHistoryEvent;
 import cn.walmart.app.wemother.search.widget.MaxLineFlexboxLayoutManager;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.DeviceUtil;
-import cn.walmart.app.utils.KeyboardUtils;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.DeviceUtil;
+import cn.walmart.app.wemutil.KeyboardUtils;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

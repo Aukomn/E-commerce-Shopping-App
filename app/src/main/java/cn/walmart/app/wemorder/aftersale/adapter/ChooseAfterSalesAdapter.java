@@ -15,8 +15,8 @@ import com.chad.library.adapter.base.BaseViewHolder;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
-import cn.walmart.app.utils.BigDecimalUtils;
-import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.wemutil.BigDecimalUtils;
+import cn.walmart.app.wemutil.GlideUtils;
 
 public class ChooseAfterSalesAdapter extends BaseQuickAdapter<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO, BaseViewHolder> {
     public ChooseAfterSalesAdapter() {

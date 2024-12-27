@@ -31,10 +31,10 @@ import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.wemmodel.event.OrderCouponSelectEvent;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.order.platform.dialog.CouponListDialog;
-import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.OtfUtil;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

@@ -19,7 +19,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.MemberInfoBean;
 import cn.walmart.app.platform.usercenter.bean.JiuLongDetailsListBean;
-import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;

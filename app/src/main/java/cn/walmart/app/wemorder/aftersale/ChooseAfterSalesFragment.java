@@ -64,7 +64,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
-import cn.walmart.app.wemother.AddressViewModel;
+import cn.walmart.app.wemother.address.viewmodel.AddressViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
@@ -79,11 +79,11 @@ import cn.walmart.app.wemorder.aftersale.adapter.SelectPicAdapter;
 import cn.walmart.app.order.platform.bean.CancelOrderReason;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
-import cn.walmart.app.utils.BigDecimalUtils;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.FileUtil;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.BigDecimalUtils;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.FileUtil;
+import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.ToastUtil;
 import io.reactivex.Observable;
 import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -824,7 +824,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     hideLoading();
                 }, throwable -> {
                     DialogUtil.dismissLoadingDialog();
-                    cn.walmart.app.utils.ToastUtil.alert(getContext(), throwable.getMessage());
+                    ToastUtil.alert(getContext(), throwable.getMessage());
 
                     Timber.e(throwable, throwable.getMessage());
                 });

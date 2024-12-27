@@ -9,7 +9,7 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.widget.TextView;
 
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.StringUtil;
 
 import java.util.Timer;
 import java.util.TimerTask;

@@ -10,7 +10,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.platform.goods.bean.ConnectBean;
-import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;

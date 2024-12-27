@@ -8,7 +8,7 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 
-import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.wemutil.AppUtil;
 
 /**
  * 创建时间：2021/8/10

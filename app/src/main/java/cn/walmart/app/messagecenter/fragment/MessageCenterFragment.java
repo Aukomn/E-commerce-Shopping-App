@@ -19,8 +19,8 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.messagecenter.adapter.MessageItemAdapter;
 import cn.walmart.app.messagecenter.bean.MessageListBean;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 

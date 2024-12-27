@@ -12,7 +12,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.wemorder.allorder.bean.NewVerIficationBean;
 import cn.walmart.app.wemorder.allorder.bean.VerificationRecordOrderBean;
 import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
-import cn.walmart.app.utils.ImageLoaderUtil;
+import cn.walmart.app.wemutil.ImageLoaderUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;

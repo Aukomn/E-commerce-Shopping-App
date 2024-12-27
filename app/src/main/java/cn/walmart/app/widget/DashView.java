@@ -15,7 +15,7 @@ import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
-import cn.walmart.app.utils.SizeUtil;
+import cn.walmart.app.wemutil.SizeUtil;
 
 //虚线
 public class DashView extends View {

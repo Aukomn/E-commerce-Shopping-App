@@ -101,7 +101,7 @@
 
             </RelativeLayout>
 
-            <cn.walmart.app.utils.VerificationCodeView
+            <cn.walmart.app.wemutil.VerificationCodeView
                 android:id="@+id/phone_code"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

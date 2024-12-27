@@ -13,8 +13,8 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.platform.usercenter.bean.RechargeListBean;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 

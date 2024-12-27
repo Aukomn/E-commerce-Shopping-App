@@ -15,7 +15,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.widget.SeaEditText;
 
 import java.util.HashMap;

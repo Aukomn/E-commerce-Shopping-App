@@ -32,8 +32,8 @@ import cn.walmart.app.platform.usercenter.bean.ZiTiOrderListBean;
 import cn.walmart.app.platform.usercenter.bean.ZiTiOrderListClassification;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 
 import java.util.ArrayList;
 import java.util.HashMap;

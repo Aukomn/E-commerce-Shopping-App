@@ -36,9 +36,9 @@ import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
 import cn.walmart.app.wemother.checkout.bean.PrescriptionInfoBean;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.FileUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.FileUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.StateButton;
 
 import java.io.File;

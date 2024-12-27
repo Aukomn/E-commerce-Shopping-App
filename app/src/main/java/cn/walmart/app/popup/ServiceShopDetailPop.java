@@ -12,7 +12,7 @@ import cn.walmart.app.wemother.search.bean.ShopSearchBean;
 import cn.walmart.app.service.shopdetails.bean.ServiceShopInfoBean;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.service.shopdetails.fragment.ServiceShopQualificationsFragment;
-import cn.walmart.app.utils.ImageLoaderUtil;
+import cn.walmart.app.wemutil.ImageLoaderUtil;
 
 import java.util.ArrayList;
 

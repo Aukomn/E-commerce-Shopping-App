@@ -25,7 +25,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
 import cn.walmart.app.R;
-import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.wemutil.PriceUtils;
 
 /**
  * 扩展 API 有限调用

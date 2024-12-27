@@ -40,7 +40,7 @@ import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemwidget.RefBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemutil.ColorUtil;
-import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.widget.GridItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

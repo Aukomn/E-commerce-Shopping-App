@@ -48,27 +48,27 @@ import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
-import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.databinding.LayoutStandardImageItemBinding;
 import cn.walmart.app.databinding.ModuleProductBinding;
+import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
+import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.goods.detail.adapter.BannerMultipleTypesAdapter;
 import cn.walmart.app.wemother.goods.detail.adapter.BannerVideoHolder;
-import cn.walmart.app.wemother.goods.detail.model.RespCouponTag;
-import cn.walmart.app.wemother.goods.detail.model.Standard;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsFullFragment;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsImageFragment;
-import cn.walmart.app.wemutil.AmountUtil;
+import cn.walmart.app.wemother.goods.detail.interfaces.VideoNumIndicatorCallBack;
+import cn.walmart.app.wemother.goods.detail.model.RespCouponTag;
+import cn.walmart.app.wemother.goods.detail.model.Standard;
 import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.wemother.goods.detail.widget.CouponBottomSheet;
 import cn.walmart.app.wemother.goods.detail.widget.GoodsControlVideo;
 import cn.walmart.app.wemother.goods.detail.widget.ImageNumIndicator;
 import cn.walmart.app.wemother.goods.detail.widget.StandardBottomSheet;
 import cn.walmart.app.wemother.goods.detail.widget.VideoNumIndicator;
-import cn.walmart.app.wemother.goods.detail.interfaces.VideoNumIndicatorCallBack;
-import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
-import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
-import cn.walmart.app.utils.ThreadUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.AmountUtil;
+import cn.walmart.app.wemutil.ThreadUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.listener.OnSimplePageChangeListener;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 
@@ -207,14 +207,15 @@ public class ModuleProduct {
                 });
                 banner.addOnPageChangeListener(new OnSimplePageChangeListener() {
                     @Override
-                    public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
+                    public void onPageSelected(int position) {
+                        super.onPageSelected(position);
                         RecyclerView.ViewHolder viewHolder = adapter.getVHMap().get(position);
-                        if (viewHolder instanceof BannerVideoHolder && viewHolder.itemView.getTag() == null) {
-                            viewHolder.itemView.setTag(true);
+                        if (viewHolder instanceof BannerVideoHolder ) {
+                            BannerVideoHolder videoHolder= (BannerVideoHolder) viewHolder;
                             if (NetworkUtils.isWifiConnected()) {
-                                ((BannerVideoHolder) viewHolder).player.startPlayLogic();
+                                videoHolder.player.startPlayLogic();
                             }
-                            ((BannerVideoHolder) viewHolder).player.setVideoAllCallBack(new GSYSampleCallBack() {
+                            videoHolder.player.setVideoAllCallBack(new GSYSampleCallBack() {
                                 @Override
                                 public void onPrepared(String url, Object... objects) {
                                     super.onPrepared(url, objects);

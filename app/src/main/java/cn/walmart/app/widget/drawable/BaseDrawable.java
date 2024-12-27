@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 
-import cn.walmart.app.utils.ViewUtil;
+import cn.walmart.app.wemutil.ViewUtil;
 
 /**
  * 基础drawable

@@ -10,7 +10,7 @@ import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
-import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.wemutil.CacheUtil;
 
 import butterknife.OnClick;
 

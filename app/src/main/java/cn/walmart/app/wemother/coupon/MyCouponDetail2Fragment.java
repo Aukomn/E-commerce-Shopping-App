@@ -26,9 +26,9 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.coupon.bean.MyCouponDetail2Bean;
 import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
-import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.OtfUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 

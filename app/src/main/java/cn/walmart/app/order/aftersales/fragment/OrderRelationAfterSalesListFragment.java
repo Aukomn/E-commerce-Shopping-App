@@ -30,7 +30,7 @@ import cn.walmart.app.popup.AfterSalesLogisticsTracePopup;
 import cn.walmart.app.popup.ContactPopup;
 import cn.walmart.app.popup.LogisticsFillPopup;
 import cn.walmart.app.popup.PromptPopup;
-import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;

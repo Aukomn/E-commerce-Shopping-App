@@ -13,13 +13,13 @@ import com.willy.ratingbar.ScaleRatingBar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.globalshop.GlobalShopFragment;
-import cn.walmart.app.group.GroupFragment;
+import cn.walmart.app.wemother.globalshop.GlobalShopFragment;
+import cn.walmart.app.wemother.group.GroupFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.platform.usercenter.bean.CollectShopInfoBean;
 import cn.walmart.app.platform.usercenter.bean.CollectionShopBean;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

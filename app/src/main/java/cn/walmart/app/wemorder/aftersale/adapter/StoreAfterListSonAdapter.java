@@ -10,7 +10,7 @@ import com.chad.library.adapter.base.BaseViewHolder;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemorder.orderbean.AfterOrderBean;
-import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.wemutil.GlideUtils;
 
 public class StoreAfterListSonAdapter  extends BaseQuickAdapter<AfterOrderBean.DataDTO.ReturnProductDTO, BaseViewHolder> {
     public StoreAfterListSonAdapter() {

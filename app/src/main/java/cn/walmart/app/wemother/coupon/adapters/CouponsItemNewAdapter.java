@@ -14,7 +14,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
-import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.text.DecimalFormat;

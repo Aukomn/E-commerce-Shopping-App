@@ -67,13 +67,13 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.CmsFormatFragment;
 import cn.walmart.app.shimmerlayout.Skeleton;
 import cn.walmart.app.shimmerlayout.SkeletonScreen;
-import cn.walmart.app.wemother.AddressEditFragment;
-import cn.walmart.app.wemother.ShopAddressSelectFragment;
+import cn.walmart.app.wemother.address.fragment.AddressEditFragment;
+import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.event.MainTabSelectEvent;
-import cn.walmart.app.group.GroupFragment;
+import cn.walmart.app.wemother.group.GroupFragment;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
@@ -92,10 +92,10 @@ import cn.walmart.app.platform.dialog.SwitchYtaiDialog;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.popup.PromptCartWeightPopup;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.MoneyTextUtils;
-import cn.walmart.app.utils.PriceTextUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.MoneyTextUtils;
+import cn.walmart.app.wemutil.PriceTextUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.SoftKeyBoardListener;
 import cn.walmart.app.widget.business.BuyWidgetCart;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
@@ -1414,8 +1414,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             mSoftKeyBoardListener.destroy();
         }
         super.onDestroyView();
-        //移除handler
-        LocationManager.getInstance().removeHandler(this);
+        //移除 handler
+        LocationManager instance = LocationManager.getInstance();
+        if (instance != null) {
+            instance.removeHandler(this);
+        }
         EventBus.getDefault().unregister(this);
     }
 

@@ -20,7 +20,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemcart.bean.NewCartBean;
-import cn.walmart.app.utils.MoneyTextUtils;
+import cn.walmart.app.wemutil.MoneyTextUtils;
 import cn.walmart.app.widget.AppBaseContainer;
 import cn.walmart.app.widget.dialog.NewBaseDialog;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;

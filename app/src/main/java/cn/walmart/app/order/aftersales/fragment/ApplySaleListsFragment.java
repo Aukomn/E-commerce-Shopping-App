@@ -35,7 +35,7 @@ import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.wemorder.aftersale.adapter.ApplySaleListAdapter;
 import cn.walmart.app.wemorder.aftersale.adapter.ApplySaleListFinshAdapter;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
-import cn.walmart.app.utils.BigDecimalUtils;
+import cn.walmart.app.wemutil.BigDecimalUtils;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

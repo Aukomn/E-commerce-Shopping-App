@@ -18,7 +18,7 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.wemhome.bean.MyCouponItemBean;
 import cn.walmart.app.wemutil.AmountUtil;
-import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

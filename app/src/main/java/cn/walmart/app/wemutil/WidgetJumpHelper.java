@@ -1,0 +1,140 @@
+package cn.walmart.app.wemutil;
+
+import android.text.TextUtils;
+
+import org.greenrobot.eventbus.EventBus;
+
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+
+import cn.walmart.app.base.App;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemother.CmsFormatFragment;
+import cn.walmart.app.wemother.coupon.fragment.GetCouponFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
+import cn.walmart.app.wemother.group.GroupFragment;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
+import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsSearchFragment;
+import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.platform.cate.fragment.PlatformClassificationContainerFragment;
+import cn.walmart.app.wemother.search.fragment.NewPlatformSearchResultFragment;
+import cn.walmart.app.seckill.fragment.SeckillFragment;
+import timber.log.Timber;
+
+public class WidgetJumpHelper {
+
+    private final BaseFragment mFragment;
+
+    public WidgetJumpHelper(BaseFragment fragment) {
+        mFragment = fragment;
+    }
+
+    public void linkJump(String linkUrl) {
+        if (TextUtils.isEmpty(linkUrl)) {
+            return;
+        }
+
+        linkUrl = URLDecoder.decode(linkUrl, StandardCharsets.UTF_8);
+        //搜索
+        if (linkUrl.contains("/search.html")) {
+            if (linkUrl.length() <= 8) {
+                Timber.e("连接为空");
+                return;
+            }
+            String keyword = linkUrl.substring(linkUrl.indexOf("keyword=") + 8);
+            if (mFragment instanceof HomeShopDetailsFragment) {
+                String shopId = ((HomeShopDetailsFragment) mFragment).getShopId();
+                mFragment.start(HomeShopDetailsSearchFragment.newInstance(shopId, keyword, 0));
+                return;
+            }
+            mFragment.start(NewPlatformSearchResultFragment.newInstance(keyword));
+        } else if(linkUrl.contains("https:") || linkUrl.contains("http:")){
+            //自定义
+            //mFragment.start(H5WebFragment.getInstance(urlSwitch(linkUrl)));
+
+            if (linkUrl.contains("isNeedUT=1")) {
+                String finalLinkUrl = linkUrl;
+                AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
+                    String token = AccountHelper.getInstance().getToken();
+                    String mobile = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
+                    mFragment.start(H5WebFragment.getInstance(urlSwitch(finalLinkUrl) + "&ut=" + token + "&mobile=" + mobile));
+                });
+            } else {
+                mFragment.start(H5WebFragment.getInstance(urlSwitch(linkUrl)));
+            }
+
+
+        } else if(linkUrl.contains("detail.html")){
+            //商品详情
+            if(linkUrl.contains("itemId=")) {
+                String goodsId = linkUrl.substring(linkUrl.indexOf("itemId=") + 7);
+//                    mFragment.start(GoodsDetailFragment.newInstance(goodsId));
+                GoodsDetailFragment.startFragment(mFragment, goodsId);
+            }
+        } else {
+            //站内页
+            //秒杀页
+            if (linkUrl.contains("seckill.html")) {
+                mFragment.start(new SeckillFragment());
+            }
+            //联盛团
+            if (linkUrl.contains("my-group.html")) {
+                AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
+                    mFragment.start(new GroupFragment());
+                });
+            }
+            //领券中心
+            if (linkUrl.contains("coupons-list.html")) {
+                AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
+                    mFragment.start(new GetCouponFragment());
+                });
+            }
+
+            //平台分类
+            if (linkUrl.contains("category.html")) {
+                mFragment.popTo(MainFragment.class, false);
+                EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                        .setIndex(MainFragment.TAB_INDEX_DISCOVER));
+            }
+            //购物车
+            if (linkUrl.contains("cart.html")) {
+                AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
+                    mFragment.popTo(MainFragment.class, false);
+                    EventBus.getDefault().post(new TabBarEvent()
+                            .setPageType(TabBarEvent.PAGE_HOME)
+                            .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                            .setIndex(MainFragment.TAB_INDEX_CART));
+                });
+            }
+            //个人中心
+            if (linkUrl.contains("my/home.html")) {
+                mFragment.popTo(MainFragment.class, false);
+                EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                        .setIndex(MainFragment.TAB_INDEX_MINE));
+            }
+            //商圈分类
+            if (linkUrl.contains("community.html")) {
+                mFragment.start(PlatformClassificationContainerFragment.newInstance(true, "3"));
+            }
+            //精选好货
+            if (linkUrl.contains("promotion/lnvoiceindex.html")) {
+                String pageId = linkUrl.substring(linkUrl.indexOf("id=") + 3);
+                mFragment.start(CmsFormatFragment.newInstance(pageId));
+            }
+        }
+
+    }
+
+    public String urlSwitch(String url) {
+        if (!url.startsWith("http")) {
+            url = "https://" + url;
+        }
+        return url;
+    }
+}

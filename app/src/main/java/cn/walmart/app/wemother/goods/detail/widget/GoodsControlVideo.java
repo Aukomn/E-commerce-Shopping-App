@@ -45,4 +45,11 @@ public class GoodsControlVideo extends StandardGSYVideoPlayer {
         super.touchDoubleUp(e);
     }
 
+    public void start(){
+        getGSYVideoManager().start();
+    }
+    public void pause(){
+        getGSYVideoManager().pause();
+
+    }
 }

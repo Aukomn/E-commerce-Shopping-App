@@ -31,7 +31,7 @@ import java.util.Objects;
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.FragmentDialogPrivacyPolicyBinding;
 import cn.walmart.app.launcher.bean.EntryTerm;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 
 /**
  * 用户隐私协议

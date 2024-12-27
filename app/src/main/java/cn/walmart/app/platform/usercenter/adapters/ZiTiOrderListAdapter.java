@@ -22,7 +22,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.platform.usercenter.bean.ZiTiOrderListBean;
 import cn.walmart.app.platform.usercenter.bean.ZiTiOrderListClassification;
 import cn.walmart.app.platform.usercenter.fragment.ZiTiOrderDetailFragment;
-import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;

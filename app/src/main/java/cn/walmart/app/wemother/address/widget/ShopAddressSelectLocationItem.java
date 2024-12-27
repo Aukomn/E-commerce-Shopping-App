@@ -11,7 +11,7 @@ import androidx.core.content.ContextCompat;
 
 import cn.walmart.app.R;
 import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.utils.ViewUtil;
+import cn.walmart.app.wemutil.ViewUtil;
 import cn.walmart.app.widget.listener.OnSingleClickListener;
 
 //店铺地址选择定位item

@@ -26,9 +26,9 @@ import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.order.aftersales.bean.FillLogisticsBean;
 import cn.walmart.app.qrcode.QRCodeScanActivity;
 import cn.walmart.app.qrcode.QRCodeUtils;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;

@@ -19,7 +19,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.o2ohome.goods.bean.PromotionInfoBean;
 import cn.walmart.app.wemother.search.adapter.CouponViewAdapter;
 import cn.walmart.app.wemother.search.widget.CouponView;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.HashMap;

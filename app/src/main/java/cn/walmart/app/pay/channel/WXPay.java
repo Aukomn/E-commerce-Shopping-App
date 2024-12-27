@@ -9,7 +9,7 @@ import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.pay.bean.WXPayResult;
-import cn.walmart.app.utils.JsonHelper;
+import cn.walmart.app.wemutil.JsonHelper;
 
 /**
  * 微信支付

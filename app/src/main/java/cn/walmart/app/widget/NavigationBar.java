@@ -18,8 +18,8 @@ import androidx.annotation.IntDef;
 import androidx.core.content.ContextCompat;
 
 import cn.walmart.app.R;
-import cn.walmart.app.utils.DrawableUtil;
-import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.wemutil.DrawableUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

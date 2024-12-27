@@ -36,8 +36,6 @@ import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemother.search.fragment.SearchAllFragment;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemusercenter.MoneyCardFragment;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.H5WebFragment;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.RefBean;
 

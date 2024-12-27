@@ -23,8 +23,8 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.login.fragment.CaptchaDialog;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.login.fragment.LoginBaseFragment;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import java.util.HashMap;
 import java.util.Map;
 

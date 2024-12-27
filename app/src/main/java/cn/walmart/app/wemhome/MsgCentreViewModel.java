@@ -17,7 +17,7 @@ import cn.walmart.app.messagecenter.model.entity.MsgDate;
 import cn.walmart.app.messagecenter.model.entity.OrderSectionEntity;
 import cn.walmart.app.messagecenter.model.entity.OrderVO;
 import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 

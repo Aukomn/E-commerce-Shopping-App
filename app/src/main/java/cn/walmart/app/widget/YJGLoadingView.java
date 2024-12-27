@@ -21,7 +21,7 @@ import androidx.annotation.Nullable;
 
 import com.bumptech.glide.Glide;
 import cn.walmart.app.R;
-import cn.walmart.app.utils.SizeUtil;
+import cn.walmart.app.wemutil.SizeUtil;
 import cn.walmart.app.widget.drawable.BaseDrawable;
 import cn.walmart.app.widget.loading.LoadingView;
 
