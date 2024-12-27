@@ -13,7 +13,7 @@ import com.haibin.calendarview.Calendar;
 import com.haibin.calendarview.CalendarView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.group.bean.FilterParamBean;
+import cn.walmart.app.wemother.group.bean.FilterParamBean;
 import cn.walmart.app.widget.SeaEditText;
 
 /**

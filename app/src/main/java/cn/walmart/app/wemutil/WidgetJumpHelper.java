@@ -13,7 +13,7 @@ import cn.walmart.app.wemother.CmsFormatFragment;
 import cn.walmart.app.wemother.coupon.fragment.GetCouponFragment;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
-import cn.walmart.app.group.GroupFragment;
+import cn.walmart.app.wemother.group.GroupFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsSearchFragment;

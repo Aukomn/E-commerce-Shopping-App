@@ -33,7 +33,6 @@ import cn.walmart.app.wemmodel.event.UserEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.wemother.other.AnnulFragment;
-import cn.walmart.app.wemother.ChoiceUseHeadIconFragment;
 import cn.walmart.app.platform.usercenter.personinfo.PersonInfoBean;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.GlideUtils;

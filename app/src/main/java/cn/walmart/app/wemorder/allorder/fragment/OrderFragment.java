@@ -38,7 +38,7 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
 import cn.walmart.app.wemutil.DialogUtil;
-import cn.walmart.app.wemother.QuickPagerAdapter;
+import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
 import io.flutter.embedding.android.FlutterActivity;
 import me.yokeyword.fragmentation.ISupportFragment;

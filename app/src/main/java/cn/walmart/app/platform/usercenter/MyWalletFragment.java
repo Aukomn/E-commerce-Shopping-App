@@ -22,7 +22,7 @@ import cn.walmart.app.wemother.depositcard.fragment.DepositCardPageFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.MemberCashCouponBean;
 import cn.walmart.app.login.bean.MemberInfoBean;
-import cn.walmart.app.wemother.CardRechargeFragment;
+import cn.walmart.app.wemusercenter.about.fragment.CardRechargeFragment;
 import cn.walmart.app.platform.usercenter.fragment.CashCouponFragment;
 import cn.walmart.app.platform.usercenter.fragment.IntegralFragment;
 import cn.walmart.app.platform.usercenter.fragment.RebateCouponFragment;

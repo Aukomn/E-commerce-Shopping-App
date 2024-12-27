@@ -27,7 +27,7 @@ import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
-import cn.walmart.app.wemother.ShopAddressSelectFragment;
+import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;

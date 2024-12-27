@@ -20,7 +20,7 @@ import com.amap.api.services.poisearch.PoiSearch;
 import java.util.ArrayList;
 
 import cn.walmart.app.R;
-import cn.walmart.app.wemother.address.bean.AutoAddressBean;
+import cn.walmart.app.wemother.address.model.AutoAddressBean;
 import cn.walmart.app.wemother.address.model.PoiInfo;
 import cn.walmart.app.wemother.address.widget.AddressSearchItem;
 import cn.walmart.app.wemother.address.widget.ShopAddressSearchBar;

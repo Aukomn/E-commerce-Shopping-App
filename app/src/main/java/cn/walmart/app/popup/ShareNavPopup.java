@@ -26,7 +26,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.group.bean.GroupGoodsListBean;
+import cn.walmart.app.wemother.group.bean.GroupGoodsListBean;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.wemutil.CacheUtil;

@@ -25,7 +25,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.group.bean.GroupGoodsListBean;
+import cn.walmart.app.wemother.group.bean.GroupGoodsListBean;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.wemutil.PriceUtils;
