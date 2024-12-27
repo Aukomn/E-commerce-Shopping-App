@@ -78,7 +78,7 @@ public class PrivacyEmptyFragment extends BaseFragment {
         PushManager.getInstance().initialize(App.getInstance());
 
         // 定位
-        LocationManager.init(App.getInstance());
+        //LocationManager.init(App.getInstance());
         // 图片加载
         ImageLoaderUtil.initialize(App.getInstance());
 

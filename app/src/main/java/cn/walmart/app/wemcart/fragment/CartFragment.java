@@ -31,6 +31,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.amap.api.maps2d.model.LatLng;
+import com.blankj.utilcode.util.ConvertUtils;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
@@ -319,6 +320,32 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         mSoftKeyBoardListener.setListener(new SoftKeyBoardListener.OnSoftKeyBoardChangeListener() {
             @Override
             public void keyBoardShow(int height) {
+                BuyWidgetCart focusedBuyWidget = mFocusedBuyWidget;
+                if (focusedBuyWidget == null) {
+                    return;
+                }
+                View itemView = focusedBuyWidget;
+                while (!(itemView.getParent() instanceof RecyclerView)) {
+                    itemView = (View) itemView.getParent();
+                }
+                // 顶部遮挡
+                int[] outLocation = {0, 0};
+                itemView.getLocationInWindow(outLocation);
+                int itemViewY = outLocation[1];
+                scroll.getLocationInWindow(outLocation);
+                RecyclerView.ViewHolder holder = rvListOne.findViewHolderForAdapterPosition(0);
+                if (holder == null) {
+                    return;
+                }
+                View wholeItem = holder.itemView;
+                View subHeaderItem = wholeItem.findViewById(R.id.rl_store_type);
+                if (subHeaderItem == null) {
+                    return;
+                }
+                int realTop = subHeaderItem.getHeight() + outLocation[1] + ConvertUtils.dp2px(8);
+                if (realTop > itemViewY) {
+                    scroll.smoothScrollBy(0, itemViewY - realTop);
+                }
             }
 
             @Override
