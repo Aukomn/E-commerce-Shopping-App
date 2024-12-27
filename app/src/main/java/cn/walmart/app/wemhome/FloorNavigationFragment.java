@@ -1,4 +1,4 @@
-package cn.walmart.app.activities;
+package cn.walmart.app.wemhome;
 
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
@@ -21,21 +21,6 @@ import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
-import cn.walmart.app.R;
-import cn.walmart.app.activities.adapter.FloorCategoryGridAdapter;
-import cn.walmart.app.activities.adapter.FloorCategoryTabGridAdapter;
-import cn.walmart.app.activities.adapter.FloorSelectorAdapter;
-import cn.walmart.app.activities.adapter.FloorSelectorTabAdapter;
-import cn.walmart.app.activities.bean.FloorSelectorBean;
-import cn.walmart.app.activities.bean.FloorStoreListBean;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.globalshop.GlobalShopFragment;
-import cn.walmart.app.group.GroupFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -45,6 +30,21 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.wemother.floor.adapter.FloorCategoryGridAdapter;
+import cn.walmart.app.wemother.floor.adapter.FloorCategoryTabGridAdapter;
+import cn.walmart.app.wemother.floor.adapter.FloorSelectorAdapter;
+import cn.walmart.app.wemother.floor.adapter.FloorSelectorTabAdapter;
+import cn.walmart.app.wemother.floor.bean.FloorSelectorBean;
+import cn.walmart.app.wemother.floor.bean.FloorStoreListBean;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.globalshop.GlobalShopFragment;
+import cn.walmart.app.group.GroupFragment;
+import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
+import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
+import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 

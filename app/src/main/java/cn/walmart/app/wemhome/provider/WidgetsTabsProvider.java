@@ -46,7 +46,7 @@ import java.util.List;
 import java.util.Map;
 
 import cn.walmart.app.R;
-import cn.walmart.app.adapter.GoodsListItemAdapter;
+import cn.walmart.app.wemwidget.GoodsListItemAdapter;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;

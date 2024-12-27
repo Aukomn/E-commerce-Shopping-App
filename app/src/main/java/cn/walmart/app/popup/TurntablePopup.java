@@ -14,19 +14,18 @@ import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import cn.walmart.app.R;
-import cn.walmart.app.activities.bean.LuckDrawBean;
-import cn.walmart.app.activities.view.LuckyPanView;
+import cn.walmart.app.wemother.floor.bean.LuckDrawBean;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
-
-import java.util.HashMap;
-import java.util.Map;
-
+import cn.walmart.app.wemwidget.LuckyPanView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import razerdp.basepopup.BasePopupWindow;

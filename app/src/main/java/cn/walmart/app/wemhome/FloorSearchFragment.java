@@ -1,4 +1,4 @@
-package cn.walmart.app.activities;
+package cn.walmart.app.wemhome;
 
 import android.os.Bundle;
 import android.util.Log;
@@ -15,8 +15,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.R;
-import cn.walmart.app.activities.adapter.FloorSearchAdapter;
-import cn.walmart.app.activities.bean.FloorStoreListBean;
+import cn.walmart.app.wemother.floor.adapter.FloorSearchAdapter;
+import cn.walmart.app.wemother.floor.bean.FloorStoreListBean;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.globalshop.GlobalShopFragment;

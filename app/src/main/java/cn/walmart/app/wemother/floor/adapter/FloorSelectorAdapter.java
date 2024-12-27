@@ -1,4 +1,4 @@
-package cn.walmart.app.activities.adapter;
+package cn.walmart.app.wemother.floor.adapter;
 
 import android.content.Context;
 import android.graphics.Color;
@@ -8,7 +8,7 @@ import androidx.annotation.NonNull;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.activities.bean.FloorSelectorBean;
+import cn.walmart.app.wemother.floor.bean.FloorSelectorBean;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;

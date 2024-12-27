@@ -5,11 +5,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import cn.walmart.app.activities.bean.FloorSelectorBean;
-import cn.walmart.app.activities.bean.FloorStoreListBean;
-import cn.walmart.app.activities.bean.FloorStyleBean;
-import cn.walmart.app.activities.bean.LotteryListBean;
-import cn.walmart.app.activities.bean.LuckDrawBean;
+import cn.walmart.app.wemother.floor.bean.FloorSelectorBean;
+import cn.walmart.app.wemother.floor.bean.FloorStoreListBean;
+import cn.walmart.app.wemother.floor.bean.FloorStyleBean;
+import cn.walmart.app.wemother.floor.bean.LotteryListBean;
+import cn.walmart.app.wemother.floor.bean.LuckDrawBean;
 import cn.walmart.app.address.bean.AddAddressFromBean;
 import cn.walmart.app.address.bean.AddressListBean;
 import cn.walmart.app.address.bean.AddressListItem;

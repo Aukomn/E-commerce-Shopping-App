@@ -1,4 +1,4 @@
-package cn.walmart.app.activities.bean;
+package cn.walmart.app.wemother.floor.bean;
 
 import java.util.List;
 
