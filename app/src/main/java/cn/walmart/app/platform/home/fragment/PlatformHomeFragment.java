@@ -890,6 +890,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
 
         mRefreshLy.setEnableLoadMore(false);
+        mRefreshLy.setDragRate(0.9f);
         mRefreshLy.setOnMultiPurposeListener(new SimpleMultiPurposeListener() {
             @Override
             public void onRefresh(@NonNull RefreshLayout refreshLayout) {
