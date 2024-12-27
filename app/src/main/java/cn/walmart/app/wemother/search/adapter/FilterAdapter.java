@@ -9,7 +9,7 @@ import android.widget.EditText;
 import com.chad.library.adapter.base.BaseSectionQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.search.bean.FilterBean;
-import cn.walmart.app.wemwidget.recyclerView.itementity.SectionEntityImpl;
+import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.jetbrains.annotations.NotNull;

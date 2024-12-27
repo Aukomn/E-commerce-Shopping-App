@@ -1,4 +1,4 @@
-package cn.walmart.app.wemwidget.viewHoler;
+package cn.walmart.app.wemwidget.viewholer;
 
 import android.util.SparseArray;
 import android.view.View;

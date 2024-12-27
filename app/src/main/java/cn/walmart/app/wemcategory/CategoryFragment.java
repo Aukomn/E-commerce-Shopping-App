@@ -68,13 +68,13 @@ import cn.walmart.app.wemutil.AddToCartAnimator;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemcategory.viewmodel.CategoryViewModel;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.wemwidget.recycleView.CategoryRefreshNextFooter;
-import cn.walmart.app.wemwidget.recycleView.CenterLinearLayoutManager;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.CategoryRefreshNextFooter;
+import cn.walmart.app.wemwidget.recyclerview.CenterLinearLayoutManager;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.wemwidget.refresh.CategoryRefreshFooter;
 import cn.walmart.app.wemwidget.refresh.CategoryRefreshHeader;
-import cn.walmart.app.wemwidget.tabBar.TabLayout;
+import cn.walmart.app.wemwidget.tabbar.TabLayout;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class CategoryFragment extends BaseFragment {

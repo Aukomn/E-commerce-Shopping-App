@@ -66,9 +66,9 @@ import cn.walmart.app.wemorder.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.wemhome.selectcity.activities.SelectCityActivity;
 import cn.walmart.app.wemutil.PreferenceUtil;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemwidget.App;
+import cn.walmart.app.wemutil.constant.AppConstant;
 import cn.walmart.app.wemwidget.listener.OnSingleClickListener;
-import cn.walmart.app.wemwidget.recyclerView.NoRecyclerView;
+import cn.walmart.app.wemwidget.recyclerview.NoRecyclerView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import pub.devrel.easypermissions.EasyPermissions;
 
@@ -666,7 +666,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     //定位结束
     private void onLocateFinish() {
         mPoiInfos = null;
-        mCurPage = App.HttpFirstPage - 1;
+        mCurPage = AppConstant.HttpFirstPage - 1;
         loadShopList(2);
         if (mLocationError == LocationManager.ERROR_NOT) {
             if (!ShareInfo.getInstance().hasAddress() || ShareInfo.getInstance().isDefaultLocation()) {

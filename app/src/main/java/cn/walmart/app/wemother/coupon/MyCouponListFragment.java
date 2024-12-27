@@ -22,7 +22,7 @@ import cn.walmart.app.wemhome.bean.MyCouponItemBean;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.wemwidget.YJGLoadMoreView;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;

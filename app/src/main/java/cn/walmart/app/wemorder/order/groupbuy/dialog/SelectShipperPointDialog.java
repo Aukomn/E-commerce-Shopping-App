@@ -26,7 +26,7 @@ import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.AppBaseContainer;
 import cn.walmart.app.wemwidget.dialog.NewBaseDialog;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.HashMap;

@@ -1,4 +1,4 @@
-package cn.walmart.app.wemwidget.tabBar.listener;
+package cn.walmart.app.wemwidget.tabbar.listener;
 
 import com.flyco.tablayout.listener.OnTabSelectListener;
 

@@ -20,7 +20,7 @@ import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemutil.AppUtil;
-import cn.walmart.app.wemwidget.recyclerView.NoRecyclerView;
+import cn.walmart.app.wemwidget.recyclerview.NoRecyclerView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;

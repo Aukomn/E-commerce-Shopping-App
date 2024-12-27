@@ -1,4 +1,4 @@
-package cn.walmart.app.wemwidget.tabBar;
+package cn.walmart.app.wemwidget.tabbar;
 
 
 public class TabEntityBean {

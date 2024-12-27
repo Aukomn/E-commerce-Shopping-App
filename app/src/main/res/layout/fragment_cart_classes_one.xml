@@ -194,7 +194,7 @@
                 app:timeTextSize="@dimen/sp_11" />
         </LinearLayout>
 
-        <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
+        <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
             android:id="@+id/rv_list_one"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

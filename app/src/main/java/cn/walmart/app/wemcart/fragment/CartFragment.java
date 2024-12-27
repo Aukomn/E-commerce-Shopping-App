@@ -98,7 +98,7 @@ import cn.walmart.app.wemutil.PriceTextUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.SoftKeyBoardListener;
 import cn.walmart.app.wemwidget.business.BuyWidgetCart;
-import cn.walmart.app.wemwidget.recyclerView.NoRecyclerView;
+import cn.walmart.app.wemwidget.recyclerview.NoRecyclerView;
 import cn.walmart.app.wemwidget.view.CartEmptyView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.internal.functions.Functions;

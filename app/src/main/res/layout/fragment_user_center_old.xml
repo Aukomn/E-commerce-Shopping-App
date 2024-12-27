@@ -1449,7 +1449,7 @@
                         android:layout_height="wrap_content"
                         android:descendantFocusability="blocksDescendants">
 
-                        <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
+                        <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                             android:id="@+id/team_leader_tools_rv"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -1532,7 +1532,7 @@
                         android:layout_height="wrap_content"
                         android:descendantFocusability="blocksDescendants">
 
-                        <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
+                        <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                             android:id="@+id/service_navigation_rv"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"

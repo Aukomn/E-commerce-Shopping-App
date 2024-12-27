@@ -41,7 +41,7 @@ import cn.walmart.app.wemutil.DeviceUtil;
 import cn.walmart.app.wemutil.KeyboardUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemwidget.recyclerView.itementity.SectionEntityImpl;
+import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;

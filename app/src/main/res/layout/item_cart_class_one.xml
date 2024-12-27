@@ -140,7 +140,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:visibility="visible" />
-            <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
+            <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                 android:id="@+id/rv_list_one"
                 android:layout_width="match_parent"
 
@@ -182,7 +182,7 @@
                     android:textColor="#0787F3"
                     android:textSize="12sp" />
 
-                <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
+                <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                     android:id="@+id/rv_list_invalid_product"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

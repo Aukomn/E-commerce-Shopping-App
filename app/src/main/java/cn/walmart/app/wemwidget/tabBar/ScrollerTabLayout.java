@@ -1,4 +1,4 @@
-package cn.walmart.app.wemwidget.tabBar;
+package cn.walmart.app.wemwidget.tabbar;
 
 import android.content.Context;
 import android.content.res.TypedArray;

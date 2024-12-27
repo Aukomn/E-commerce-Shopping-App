@@ -10,7 +10,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.wemmodel.GuiGeBean;
 import cn.walmart.app.wemmodel.GuiGePriceBean;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemwidget.recyclerView.itementity.SectionEntityImpl;
+import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.jetbrains.annotations.NotNull;

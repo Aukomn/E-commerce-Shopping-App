@@ -16,6 +16,7 @@ import androidx.annotation.LayoutRes;
 import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
+import cn.walmart.app.wemutil.constant.AppConstant;
 import cn.walmart.app.wemwidget.listener.OnSingleClickListener;
 import cn.walmart.app.wemwidget.loading.DefaultLoadingView;
 import cn.walmart.app.wemwidget.loading.LoadingView;
@@ -261,9 +262,9 @@ public class AppBaseContainer extends RelativeLayout {
             mPageLoading = pageLoading;
 
             if(mPageLoading){
-                if(App.pageLoadingViewClass != null){
+                if(AppConstant.pageLoadingViewClass != null){
                     try {
-                        mPageLoadingView = App.pageLoadingViewClass.getConstructor(Context.class).newInstance(mContext);
+                        mPageLoadingView = AppConstant.pageLoadingViewClass.getConstructor(Context.class).newInstance(mContext);
                     }catch (Exception e){
                         throw new IllegalStateException("pageLoadingViewClass 无法通过context实例化");
                     }
@@ -415,9 +416,9 @@ public class AppBaseContainer extends RelativeLayout {
             mLoading = loading;
 
             if(mLoading){
-                if(App.loadViewClass != null){
+                if(AppConstant.loadViewClass != null){
                     try {
-                        mLoadingView = (LoadingView) App.loadViewClass.getConstructor(Context.class).newInstance
+                        mLoadingView = (LoadingView) AppConstant.loadViewClass.getConstructor(Context.class).newInstance
                                 (mContext);
                     }catch (Exception e){
                         throw new IllegalStateException("loadViewClass 无法通过context实例化");

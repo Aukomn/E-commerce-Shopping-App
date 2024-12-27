@@ -26,7 +26,7 @@ import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.business.BuyWidget;
-import cn.walmart.app.wemwidget.recyclerView.itementity.SectionEntityImpl;
+import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
 
 import org.jetbrains.annotations.NotNull;
 import cn.walmart.app.wemutil.BigDecimalUtils;

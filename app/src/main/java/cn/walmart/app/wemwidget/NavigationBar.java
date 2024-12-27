@@ -20,6 +20,7 @@ import androidx.core.content.ContextCompat;
 import cn.walmart.app.R;
 import cn.walmart.app.wemutil.DrawableUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.constant.AppConstant;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -244,7 +245,7 @@ public class NavigationBar extends RelativeLayout {
         if (show) {
 
             Drawable drawable = null;
-            int icon = App.NavigationBarBackButtonIcon;
+            int icon = AppConstant.NavigationBarBackButtonIcon;
             String title = null;
             if (icon != 0) {
                 drawable = ContextCompat.getDrawable(getContext(), icon);

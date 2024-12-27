@@ -1,4 +1,4 @@
-package cn.walmart.app.wemwidget.recyclerView;
+package cn.walmart.app.wemwidget.recyclerview;
 
 import android.content.Context;
 import android.util.AttributeSet;

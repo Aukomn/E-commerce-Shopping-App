@@ -28,7 +28,7 @@ import com.nostra13.universalimageloader.core.imageaware.ImageAware;
 import com.nostra13.universalimageloader.core.imageaware.ImageViewAware;
 import com.nostra13.universalimageloader.core.listener.ImageLoadingListener;
 import cn.walmart.app.R;
-import cn.walmart.app.wemwidget.App;
+import cn.walmart.app.wemutil.constant.AppConstant;
 import cn.walmart.app.wemwidget.drawable.CornerBorderDrawable;
 
 import java.io.File;
@@ -231,7 +231,7 @@ public class ImageLoaderUtil implements ImageLoadingListener {
     //显示部分圆角图片 px
     public static void displayPartialRoundImage(ImageView imageView, String url, PartialRound partialRound) {
 
-        displayPartialRoundImage(imageView, url, partialRound, App.ImagePlaceHolder);
+        displayPartialRoundImage(imageView, url, partialRound, AppConstant.ImagePlaceHolder);
     }
 
     public static void displayPartialRoundImage(ImageView imageView, String url, PartialRound partialRound, int
@@ -240,7 +240,7 @@ public class ImageLoaderUtil implements ImageLoadingListener {
     }
 
     public static void displayPartialRoundImage(ImageView imageView, String url, PartialRound partialRound, ImageScaleType imageScaleType) {
-        displayPartialRoundImage(imageView, url, partialRound, App.ImagePlaceHolder, imageScaleType);
+        displayPartialRoundImage(imageView, url, partialRound, AppConstant.ImagePlaceHolder, imageScaleType);
     }
 
     public static void displayPartialRoundImage(ImageView imageView, String url, PartialRound partialRound, int
@@ -253,11 +253,11 @@ public class ImageLoaderUtil implements ImageLoadingListener {
     //普通图片选项
 
     public static DisplayImageOptions getDisplayImageOptions(String url) {
-        return getDisplayImageOptions(App.ImagePlaceHolder, url);
+        return getDisplayImageOptions(AppConstant.ImagePlaceHolder, url);
     }
 
     public static DisplayImageOptions getDisplayImageOptions(ImageScaleType type, String url) {
-        return getDisplayImageOptions(App.ImagePlaceHolder, type, url);
+        return getDisplayImageOptions(AppConstant.ImagePlaceHolder, type, url);
     }
 
     public static DisplayImageOptions getDisplayImageOptions(int placeholderImageRes, String url) {
@@ -272,12 +272,12 @@ public class ImageLoaderUtil implements ImageLoadingListener {
 
     public static DisplayImageOptions getRoundDisplayImageOptions(int
                                                                           radiusPixels, String url) {
-        return getRoundDisplayImageOptions(App.ImagePlaceHolder, radiusPixels, url);
+        return getRoundDisplayImageOptions(AppConstant.ImagePlaceHolder, radiusPixels, url);
     }
 
     public static DisplayImageOptions getRoundDisplayImageOptions(ImageScaleType type, int
             radiusPixels, String url) {
-        return getRoundDisplayImageOptions(App.ImagePlaceHolder, type, radiusPixels, url);
+        return getRoundDisplayImageOptions(AppConstant.ImagePlaceHolder, type, radiusPixels, url);
     }
 
     public static DisplayImageOptions getRoundDisplayImageOptions(int placeholderImageRes, int
@@ -293,12 +293,12 @@ public class ImageLoaderUtil implements ImageLoadingListener {
     //圆形图片选项
 
     public static DisplayImageOptions getCircleDisplayImageOptions(String url) {
-        return getCircleDisplayImageOptions(App.ImagePlaceHolderCircle > 0 ? App.ImagePlaceHolderCircle : App
+        return getCircleDisplayImageOptions(AppConstant.ImagePlaceHolderCircle > 0 ? AppConstant.ImagePlaceHolderCircle : AppConstant
                 .ImagePlaceHolder, url);
     }
 
     public static DisplayImageOptions getCircleDisplayImageOptions(ImageScaleType type, String url) {
-        return getCircleDisplayImageOptions(App.ImagePlaceHolderCircle > 0 ? App.ImagePlaceHolderCircle : App.ImagePlaceHolder,
+        return getCircleDisplayImageOptions(AppConstant.ImagePlaceHolderCircle > 0 ? AppConstant.ImagePlaceHolderCircle : AppConstant.ImagePlaceHolder,
                 type, url);
     }
 
@@ -313,12 +313,12 @@ public class ImageLoaderUtil implements ImageLoadingListener {
     //部分圆角图片选项
 
     public static DisplayImageOptions getPartialRoundDisplayImageOptions(PartialRound partialRound, String url) {
-        return getPartialRoundDisplayImageOptions(App.ImagePlaceHolder, partialRound, url);
+        return getPartialRoundDisplayImageOptions(AppConstant.ImagePlaceHolder, partialRound, url);
     }
 
     public static DisplayImageOptions getPartialRoundDisplayImageOptions(ImageScaleType
                                                                                  type, PartialRound partialRound, String url) {
-        return getPartialRoundDisplayImageOptions(App.ImagePlaceHolder, type, partialRound, url);
+        return getPartialRoundDisplayImageOptions(AppConstant.ImagePlaceHolder, type, partialRound, url);
     }
 
     public static DisplayImageOptions getPartialRoundDisplayImageOptions(int placeholderImageRes, PartialRound partialRound, String url) {
@@ -339,7 +339,7 @@ public class ImageLoaderUtil implements ImageLoadingListener {
     }
 
     public static DisplayImageOptions.Builder getDisplayImageOptionsBuilder(String url) {
-        return getDisplayImageOptionsBuilder(App.ImagePlaceHolder, ImageScaleType.EXACTLY, new FadeInBitmapDisplayer(200, true, false, false)
+        return getDisplayImageOptionsBuilder(AppConstant.ImagePlaceHolder, ImageScaleType.EXACTLY, new FadeInBitmapDisplayer(200, true, false, false)
                 , url);
     }
 

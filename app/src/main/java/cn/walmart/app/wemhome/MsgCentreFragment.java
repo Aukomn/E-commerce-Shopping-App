@@ -25,7 +25,7 @@ import cn.walmart.app.wemother.messagecenter.fragment.OrderMsgFragment;
 import cn.walmart.app.wemother.messagecenter.model.entity.UnreadMsg;
 import cn.walmart.app.wemother.messagecenter.utils.NotificationPermissionHelper;
 import cn.walmart.app.wemutil.CacheUtil;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
 /**
  * @author j0d0pdy

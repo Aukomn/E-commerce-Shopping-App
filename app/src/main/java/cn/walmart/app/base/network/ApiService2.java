@@ -238,7 +238,7 @@ import cn.walmart.app.wemother.search.bean.SearchTypeBean;
 import cn.walmart.app.wemother.search.bean.ShopSearchBean;
 import cn.walmart.app.wemother.search.bean.ValuWordSearchBean;
 import cn.walmart.app.wemother.search.model.CartListBean;
-import cn.walmart.app.wemwidget.tabBar.TabEntityBean;
+import cn.walmart.app.wemwidget.tabbar.TabEntityBean;
 import io.reactivex.Observable;
 import okhttp3.RequestBody;
 import okhttp3.ResponseBody;

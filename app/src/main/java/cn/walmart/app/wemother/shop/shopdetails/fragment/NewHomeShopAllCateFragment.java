@@ -63,7 +63,7 @@ import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.TimerHelper;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
-import cn.walmart.app.wemwidget.recycleView.CenterLinearLayoutManager;
+import cn.walmart.app.wemwidget.recyclerview.CenterLinearLayoutManager;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;

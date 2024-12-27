@@ -25,7 +25,7 @@ import cn.walmart.app.wemwidget.AppBaseContainer;
 import cn.walmart.app.wemwidget.dialog.BaseDialog;
 import cn.walmart.app.wemwidget.drawable.CornerBorderDrawable;
 import cn.walmart.app.wemwidget.listview.AbsListViewAdapter;
-import cn.walmart.app.wemwidget.viewHoler.ViewHolder;
+import cn.walmart.app.wemwidget.viewholer.ViewHolder;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 

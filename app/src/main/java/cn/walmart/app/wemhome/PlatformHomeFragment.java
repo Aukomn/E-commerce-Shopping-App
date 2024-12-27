@@ -126,7 +126,7 @@ import cn.walmart.app.wemwidget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.CenterSmoothScroller;
 import cn.walmart.app.wemwidget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.dialog.YJGLoadingDialog;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;

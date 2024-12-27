@@ -26,8 +26,8 @@ import cn.walmart.app.wemorder.order.platform.bean.AllCouponPagingBean;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.wemorder.order.platform.fragment.CouponListFragment;
 import cn.walmart.app.wemutil.ScreenUtil;
-import cn.walmart.app.wemwidget.tabBar.TabEntity;
-import cn.walmart.app.wemwidget.tabBar.listener.OnSimpleTabSelectListener;
+import cn.walmart.app.wemwidget.tabbar.TabEntity;
+import cn.walmart.app.wemwidget.tabbar.listener.OnSimpleTabSelectListener;
 import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 
 import java.util.ArrayList;

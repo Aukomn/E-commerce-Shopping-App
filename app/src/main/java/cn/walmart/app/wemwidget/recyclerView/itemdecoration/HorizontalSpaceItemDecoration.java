@@ -1,4 +1,4 @@
-package cn.walmart.app.wemwidget.recyclerView.itemdecoration;
+package cn.walmart.app.wemwidget.recyclerview.itemdecoration;
 
 import android.graphics.Rect;
 import android.view.View;

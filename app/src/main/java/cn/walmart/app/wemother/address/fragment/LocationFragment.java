@@ -44,9 +44,9 @@ import cn.walmart.app.wemwidget.dialog.AskDialog;
 import cn.walmart.app.wemmodel.location.CityChoiceInfo;
 import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemhome.selectcity.activities.SelectCityActivity;
-import cn.walmart.app.wemwidget.App;
+import cn.walmart.app.wemutil.constant.AppConstant;
 import cn.walmart.app.wemwidget.listener.OnSingleClickListener;
-import cn.walmart.app.wemwidget.recyclerView.NoRecyclerView;
+import cn.walmart.app.wemwidget.recyclerview.NoRecyclerView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import pub.devrel.easypermissions.EasyPermissions;
 
@@ -325,7 +325,7 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
     //定位结束
     private void onLocateFinish() {
         mPoiInfos = null;
-        mCurPage = App.HttpFirstPage - 1;
+        mCurPage = AppConstant.HttpFirstPage - 1;
         if (mLocationError == LocationManager.ERROR_NOT) {
             searchNear();
         }

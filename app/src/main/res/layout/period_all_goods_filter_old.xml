@@ -11,7 +11,7 @@
         android:layout_height="@dimen/dp_8"
         android:background="@color/color_99f2f2f2" />
 
-    <cn.walmart.app.wemwidget.tabBar.ScrollerTabLayout
+    <cn.walmart.app.wemwidget.tabbar.ScrollerTabLayout
         android:id="@+id/ly_tab_bar"
         android:layout_width="match_parent"
         android:layout_height="40dp"

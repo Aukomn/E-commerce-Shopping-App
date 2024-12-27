@@ -39,7 +39,7 @@ import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.YJGLoadMoreView;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
 import java.util.HashMap;
 import java.util.List;

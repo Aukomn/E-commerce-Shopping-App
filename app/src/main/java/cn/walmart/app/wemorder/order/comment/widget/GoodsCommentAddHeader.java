@@ -15,7 +15,7 @@ import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.wemorder.order.comment.model.GoodsCommentReasonInfo;
-import cn.walmart.app.wemwidget.recyclerView.NoRecyclerView;
+import cn.walmart.app.wemwidget.recyclerview.NoRecyclerView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;

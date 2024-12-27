@@ -210,7 +210,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="20dp"/>
 
-            <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
+            <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                 android:id="@+id/rv_promotion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

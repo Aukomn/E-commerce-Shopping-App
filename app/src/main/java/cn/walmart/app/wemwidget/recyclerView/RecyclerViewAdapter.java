@@ -1,4 +1,4 @@
-package cn.walmart.app.wemwidget.recyclerView;
+package cn.walmart.app.wemwidget.recyclerview;
 
 import android.content.Context;
 import android.view.View;
@@ -16,7 +16,7 @@ import cn.walmart.app.wemwidget.loadmore.LoadMoreHandler;
 import cn.walmart.app.wemwidget.seation.OnItemClickListener;
 import cn.walmart.app.wemwidget.seation.RecyclerViewSectionHandler;
 import cn.walmart.app.wemwidget.seation.SectionInfo;
-import cn.walmart.app.wemwidget.viewHoler.RecyclerViewHolder;
+import cn.walmart.app.wemwidget.viewholer.RecyclerViewHolder;
 
 import java.util.ArrayList;
 

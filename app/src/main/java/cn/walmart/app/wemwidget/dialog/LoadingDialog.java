@@ -13,7 +13,7 @@ import androidx.annotation.StyleRes;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemutil.SizeUtil;
-import cn.walmart.app.wemwidget.App;
+import cn.walmart.app.wemutil.constant.AppConstant;
 import cn.walmart.app.wemwidget.loading.LoadingView;
 
 /**
@@ -45,9 +45,9 @@ public class LoadingDialog extends Dialog {
     private void initialization() {
 
         LoadingView contentView;
-        if (App.loadViewClass != null) {
+        if (AppConstant.loadViewClass != null) {
             try {
-                contentView = (LoadingView) App.loadViewClass.getConstructor(Context.class).newInstance(getContext());
+                contentView = (LoadingView) AppConstant.loadViewClass.getConstructor(Context.class).newInstance(getContext());
             } catch (Exception e) {
                 e.printStackTrace();
                 throw new IllegalStateException("pageLoadingViewClass 无法通过context实例化");

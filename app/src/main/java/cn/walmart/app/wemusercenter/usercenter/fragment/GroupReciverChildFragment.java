@@ -19,7 +19,7 @@ import cn.walmart.app.wemusercenter.usercenter.adapters.ZiTiItemAdapter;
 import cn.walmart.app.wemusercenter.usercenter.bean.GroupReciverBean;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.wemwidget.YJGLoadMoreView;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;

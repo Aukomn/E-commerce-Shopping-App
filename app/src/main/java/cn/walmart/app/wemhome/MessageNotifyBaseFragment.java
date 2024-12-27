@@ -27,7 +27,7 @@ import cn.walmart.app.wemhome.bean.Link;
 import cn.walmart.app.wemutil.JiGuangJumpHelper;
 import cn.walmart.app.wemutil.JsonHelper;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.refresh.DefaultRefreshFooter;
 
 import java.util.HashMap;

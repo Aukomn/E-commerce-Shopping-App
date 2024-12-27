@@ -24,7 +24,7 @@ import cn.walmart.app.wemother.shop.shopdetails.bean.RootCategoryWithNologinBean
 import cn.walmart.app.wemother.search.fragment.all.SearchAllGoodsResultFragment;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.GridItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.GridItemDecoration;
 
 import java.io.BufferedReader;
 import java.io.IOException;
