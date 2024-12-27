@@ -187,21 +187,13 @@
                     android:orientation="horizontal"
                     android:visibility="visible">
 
-                    <TextView
+                    <ImageView
                         android:id="@+id/tv_one_price"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/max_price"
-                        android:layout_marginRight="4dp"
-                        android:layout_toRightOf="@+id/goods_img"
-                        android:background="@drawable/shape_new_people_price"
-                        android:gravity="bottom"
-                        android:paddingLeft="@dimen/dp_1"
-                        android:paddingRight="@dimen/dp_1"
-                        android:text=""
-                        android:textColor="@color/white"
-                        android:textSize="12sp"
-                        android:visibility="gone" />
+                        android:layout_width="36dp"
+                        android:layout_gravity="center_vertical"
+                        android:layout_height="15dp"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/ic_goods_new_price_tag" />
 
                     <TextView
                         android:layout_width="wrap_content"
