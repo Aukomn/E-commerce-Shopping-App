@@ -474,7 +474,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         String firstPrice = String.valueOf(firstPriceDouble);
         String[] prices = firstPrice.split("\\.");
         spanUtils.append(prices[0])
-                .setFontSize(ConvertUtils.sp2px(14))
+                .setFontSize(ConvertUtils.sp2px(20))
                 .setTypeface(mPriceTypeface)
                 .setForegroundColor(TEXT_RED)
                 .setBold();
