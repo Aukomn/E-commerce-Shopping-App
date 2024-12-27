@@ -25,7 +25,7 @@ import java.util.concurrent.Executors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.event.AppEvent;
+import cn.walmart.app.wemmodel.event.AppEvent;
 import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.StringUtil;

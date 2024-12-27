@@ -47,7 +47,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
-import cn.walmart.app.event.OrderEvent;
+import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;

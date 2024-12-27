@@ -1,6 +1,6 @@
 package cn.walmart.app.service.shopdetails.bean;
 
-import cn.walmart.app.coupon.bean.CouponItemBean;
+import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 
 import java.util.ArrayList;
 

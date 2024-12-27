@@ -30,7 +30,7 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemwidget.AnnulAccountDialog;
 import cn.walmart.app.platform.about.event.GoHomeEvent;

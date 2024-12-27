@@ -11,7 +11,7 @@ import com.igexin.sdk.message.GTTransmitMessage;
 
 import org.greenrobot.eventbus.EventBus;
 
-import cn.walmart.app.event.PushOnlineEvent;
+import cn.walmart.app.wemmodel.event.PushOnlineEvent;
 
 /**
  * @author j0d0pdy

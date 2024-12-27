@@ -18,7 +18,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.dialog.BaseDialog;
+import cn.walmart.app.wemwidget.dialog.BaseDialog;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.wemusercenter.adapter.UserMoneyCardListAdapter;

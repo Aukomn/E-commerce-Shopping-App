@@ -40,7 +40,7 @@ import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.event.PayEvent;
+import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.pay.bean.PayFailResult;

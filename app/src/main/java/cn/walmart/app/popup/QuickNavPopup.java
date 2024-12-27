@@ -7,8 +7,8 @@ import android.view.animation.Animation;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.wemother.CmsFormatFragment;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.platform.goods.bean.GoodsDetail;

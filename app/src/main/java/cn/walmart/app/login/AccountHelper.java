@@ -14,7 +14,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.walmartCookie;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.event.UserInfoSavedEvent;
+import cn.walmart.app.wemmodel.event.UserInfoSavedEvent;
 import cn.walmart.app.login.bean.MemberInfoBean;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.login.fragment.LoginBaseActivity;

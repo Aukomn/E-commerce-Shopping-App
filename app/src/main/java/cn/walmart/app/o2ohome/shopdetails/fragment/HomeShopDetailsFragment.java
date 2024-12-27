@@ -57,7 +57,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.ShareInfoBean;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.coupon.bean.CouponItemBean;
+import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.group.fragment.GroupHomeFragment;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;

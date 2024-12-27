@@ -26,7 +26,7 @@ import androidx.annotation.RequiresApi;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.event.LoginSuccessEvent;
+import cn.walmart.app.wemmodel.event.LoginSuccessEvent;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.MD5Utils;
 

@@ -26,7 +26,7 @@ import org.greenrobot.eventbus.EventBus;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
-import cn.walmart.app.event.OrderEvent;
+import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemorder.allorder.bean.OrderListEntity;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.GlideUtils;

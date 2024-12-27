@@ -20,7 +20,7 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemcategory.CategoryBackFragment;
 
 
-import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.launcher.PrivacyBigRoundDialog;
 import cn.walmart.app.launcher.PrivacyViewModel;
 import cn.walmart.app.launcher.bean.EntryTerm;

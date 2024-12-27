@@ -12,7 +12,7 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.event.CartNumberEvent;
+import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.group.fragment.GroupHomeFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;

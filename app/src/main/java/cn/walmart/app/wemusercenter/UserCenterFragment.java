@@ -72,12 +72,12 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
-import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemother.MyCouponFragment;
-import cn.walmart.app.event.AddressChangeSuccessEvent;
+import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 
-import cn.walmart.app.event.CartNumberEvent;
-import cn.walmart.app.event.UserEvent;
+import cn.walmart.app.wemmodel.event.CartNumberEvent;
+import cn.walmart.app.wemmodel.event.UserEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.login.bean.UserInfoBean;

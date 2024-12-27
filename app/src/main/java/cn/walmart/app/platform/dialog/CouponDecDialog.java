@@ -4,7 +4,7 @@ import android.content.Context;
 import android.widget.TextView;
 
 import cn.walmart.app.R;
-import cn.walmart.app.dialog.BaseBottomSheetDialog;
+import cn.walmart.app.wemwidget.dialog.BaseBottomSheetDialog;
 
 //优惠券说明
 public class CouponDecDialog extends BaseBottomSheetDialog {

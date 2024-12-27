@@ -15,7 +15,7 @@ import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 
 import cn.walmart.app.R;
-import cn.walmart.app.dialog.BottomDialog;
+import cn.walmart.app.wemwidget.dialog.BottomDialog;
 import cn.walmart.app.utils.AppUtil;
 
 public class ServiceDialog extends BottomDialog {
