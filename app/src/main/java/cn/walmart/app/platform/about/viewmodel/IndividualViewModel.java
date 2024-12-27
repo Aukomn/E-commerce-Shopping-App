@@ -15,7 +15,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;

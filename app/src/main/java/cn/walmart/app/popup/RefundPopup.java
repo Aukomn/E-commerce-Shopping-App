@@ -23,8 +23,8 @@ import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.StringUtil;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

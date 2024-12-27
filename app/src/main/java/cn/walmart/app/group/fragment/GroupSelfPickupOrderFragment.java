@@ -27,7 +27,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.group.bean.FilterParamBean;
 import cn.walmart.app.popup.GroupPickupOrderSearchFilterPopup;
-import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.listener.OnSimpleTabSelectListener;
 import io.reactivex.android.schedulers.AndroidSchedulers;

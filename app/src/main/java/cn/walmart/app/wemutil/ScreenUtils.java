@@ -6,8 +6,6 @@ import android.os.Build;
 import android.view.WindowManager;
 import android.view.WindowMetrics;
 
-import cn.walmart.app.utils.LogUtils;
-
 /**
  * Created by fySpring
  * Date : 2017/4/18

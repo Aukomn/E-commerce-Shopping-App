@@ -19,7 +19,7 @@ import cn.walmart.app.wemother.ShopAddressSelectFragment;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.group.model.GroupOnePageInfo;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.SeaEditText;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;

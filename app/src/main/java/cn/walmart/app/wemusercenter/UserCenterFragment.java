@@ -1,6 +1,6 @@
 package cn.walmart.app.wemusercenter;
 
-import static cn.walmart.app.utils.StringUtil.floatToString;
+import static cn.walmart.app.wemutil.StringUtil.floatToString;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -99,13 +99,13 @@ import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
 import cn.walmart.app.wemother.CardRechargeFragment;
 import cn.walmart.app.platform.usercenter.fragment.CommentCenterFragment;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.GlideUtils;
-import cn.walmart.app.utils.LogUtils;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.GlideUtils;
+import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.OtfUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemusercenter.adapter.UserCenterNoticeAdAdapter;
 import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.widget.BadgeValueTextView;

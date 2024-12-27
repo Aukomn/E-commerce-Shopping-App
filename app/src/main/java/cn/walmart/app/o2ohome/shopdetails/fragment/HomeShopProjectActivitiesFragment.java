@@ -39,7 +39,7 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.wemother.search.adapter.GridGoodsAdapter;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.helper.IGoodsCallback;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;

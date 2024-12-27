@@ -9,7 +9,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import cn.walmart.app.R;
-import cn.walmart.app.utils.SizeUtil;
+import cn.walmart.app.wemutil.SizeUtil;
 
 import androidx.annotation.Nullable;
 

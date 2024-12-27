@@ -35,10 +35,10 @@ import cn.walmart.app.platform.usercenter.adapters.VipInterestsListAdapter;
 import cn.walmart.app.platform.usercenter.bean.VipInterestsBean;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.popup.VipInterestsCodePopup;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemutil.StringUtil;
 
 import java.util.ArrayList;
 import java.util.Arrays;

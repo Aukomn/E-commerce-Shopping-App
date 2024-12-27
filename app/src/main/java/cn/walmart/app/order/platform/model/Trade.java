@@ -6,7 +6,7 @@ import android.text.TextUtils;
 
 import cn.walmart.app.order.o2ohome.model.DeliveryTimeInfo;
 import cn.walmart.app.order.platform.bean.PaymentBillVO;
-import cn.walmart.app.utils.JsonHelper;
+import cn.walmart.app.wemutil.JsonHelper;
 
 import java.util.ArrayList;
 import java.util.List;

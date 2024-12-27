@@ -11,7 +11,7 @@ import android.view.WindowManager;
 import androidx.annotation.NonNull;
 
 import cn.walmart.app.R;
-import cn.walmart.app.utils.SizeUtil;
+import cn.walmart.app.wemutil.SizeUtil;
 import cn.walmart.app.widget.AppBaseContainer;
 import cn.walmart.app.widget.drawable.CornerBorderDrawable;
 import cn.walmart.app.widget.listener.OnSingleClickListener;

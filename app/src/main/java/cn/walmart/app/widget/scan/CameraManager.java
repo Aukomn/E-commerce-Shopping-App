@@ -16,8 +16,8 @@ import androidx.fragment.app.Fragment;
 import com.google.zxing.Result;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.popup.PermissionExplainPopup;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.widget.dialog.AlertController;
 
 import java.io.IOException;

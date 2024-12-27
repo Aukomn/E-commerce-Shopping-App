@@ -21,8 +21,8 @@ import cn.walmart.app.order.platform.activity.SearchInvoiceActivity;
 import cn.walmart.app.order.platform.bean.InvoiceVO;
 import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 import cn.walmart.app.order.platform.model.InvoiceVat;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;

@@ -22,11 +22,11 @@ import cn.walmart.app.o2ohome.shopdetails.bean.ChildCategoryBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.widget.CouponView;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.ImageLoaderUtil;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.Constants;
+import cn.walmart.app.wemutil.ImageLoaderUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;

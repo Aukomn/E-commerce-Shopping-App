@@ -18,7 +18,7 @@ import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 
 import cn.walmart.app.wemutil.ColorUtil;
-import cn.walmart.app.utils.MathUtil;
+import cn.walmart.app.wemutil.MathUtil;
 
 ///加载菊花
 public class LoadingDrawable extends BaseDrawable implements Animatable {

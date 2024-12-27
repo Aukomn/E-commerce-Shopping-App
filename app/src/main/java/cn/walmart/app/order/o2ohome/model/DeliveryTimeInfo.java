@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.utils.TimeUtils;
+import cn.walmart.app.wemutil.TimeUtils;
 
 import java.util.Calendar;
 import java.util.Locale;

@@ -34,10 +34,10 @@ import cn.walmart.app.group.bean.GroupSearchListBean;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.popup.ShareNavPopup;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.Constants;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 

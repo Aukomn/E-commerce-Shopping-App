@@ -10,7 +10,7 @@ import android.widget.ImageView;
 
 import com.bumptech.glide.Glide;
 import cn.walmart.app.R;
-import cn.walmart.app.utils.SizeUtil;
+import cn.walmart.app.wemutil.SizeUtil;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;

@@ -16,7 +16,7 @@ import android.view.WindowManager;
 import android.widget.TextView;
 
 import cn.walmart.app.R;
-import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
 
 //优惠券说明
 public class AutoDismissDialog extends Dialog {

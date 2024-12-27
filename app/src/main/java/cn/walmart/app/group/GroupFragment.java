@@ -17,8 +17,8 @@ import cn.walmart.app.group.fragment.GroupHomeFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
 import cn.walmart.app.wemcart.fragment.CartFragment;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.TabLayout;
 

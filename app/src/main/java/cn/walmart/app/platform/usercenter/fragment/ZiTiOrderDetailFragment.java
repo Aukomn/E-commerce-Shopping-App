@@ -35,10 +35,10 @@ import cn.walmart.app.platform.usercenter.adapters.ZiTiVerificationRecordsGoodAd
 import cn.walmart.app.popup.AfterSaleGoodsPopup;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.ToastUtil;
 
 import java.util.ArrayList;
 import java.util.HashMap;

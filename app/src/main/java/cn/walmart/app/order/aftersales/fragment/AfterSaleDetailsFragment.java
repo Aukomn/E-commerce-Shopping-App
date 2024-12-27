@@ -57,9 +57,9 @@ import cn.walmart.app.order.o2ohome.dialog.DeliveryTimeListDialog;
 import cn.walmart.app.order.platform.bean.ShopMessageDataBean;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
-import cn.walmart.app.utils.BigDecimalUtils;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.BigDecimalUtils;
+import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.StringUtil;
 import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -849,44 +849,29 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getMyorderdetailreturncancel(EXTRA_CODEID)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
-                .subscribe(new Observer<ResponseBody>() {
-                    @Override
-                    public void onSubscribe(Disposable d) {
-
-                    }
-
-                    @Override
-                    public void onNext(ResponseBody responseBody) {
-                        hideLoading();
-
-                        try {
-                            String results = responseBody.string();
-                            Log.v("=======", "results=" + results);
-                            MyorderdetailreturncancelBean myorderdetailreturncancelBean = new Gson().fromJson(results, MyorderdetailreturncancelBean.class);
-                            if (myorderdetailreturncancelBean.getCode().equals("0")) {
-                                pop();
-                            }
-                            showToast(myorderdetailreturncancelBean.getMessage());
-                        } catch (Exception e) {
-                            e.printStackTrace();
-
+                .subscribe(result -> {
+                    hideLoading();
+                    try {
+                        Log.d("====取消==","=="+result.code);
+                        if (result != null && result.isSuccessful()) {
+                            pop();
                         }
-                    }
+                        showToast(result.getMsg()+"");
 
-                    @Override
-                    public void onError(Throwable e) {
-                        hideLoading();
 
-                        Log.v("--->orderdetailcancel", "results=" + e.getMessage());
-                    }
 
-                    @Override
-                    public void onComplete() {
-                        hideLoading();
+                    } catch (Exception e) {
+                        e.printStackTrace();
+
                     }
+                }, throwable -> {
+                    hideLoading();
+                    Timber.e(throwable, throwable.getMessage());
                 });
+
     }
 
     public void queryarriveStoreTimelist() {

@@ -12,9 +12,9 @@ import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.StringUtil;
 
 /**
  * ClassName: BottomSubmitLayout

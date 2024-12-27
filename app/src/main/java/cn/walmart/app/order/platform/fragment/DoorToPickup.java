@@ -27,8 +27,8 @@ import cn.walmart.app.order.platform.dialog.ExpressDeliverySelectionDialog;
 import cn.walmart.app.order.platform.dialog.PickupTimeDialog;
 import cn.walmart.app.qrcode.QRCodeScanActivity;
 import cn.walmart.app.qrcode.QRCodeUtils;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.StateButton;
 
 import java.util.HashMap;

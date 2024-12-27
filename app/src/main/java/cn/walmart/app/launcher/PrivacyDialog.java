@@ -34,8 +34,8 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.databinding.FragmentDialogPrivacyPolicyBinding;
 import cn.walmart.app.launcher.bean.EntryTerm;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 
 /**
  * 用户隐私协议

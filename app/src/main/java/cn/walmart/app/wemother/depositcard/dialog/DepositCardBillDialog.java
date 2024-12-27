@@ -18,7 +18,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemother.depositcard.bean.DepositCardBillItemBean;
 import cn.walmart.app.wemother.depositcard.bean.DepositCardItemBean;
-import cn.walmart.app.utils.SizeUtil;
+import cn.walmart.app.wemutil.SizeUtil;
 import cn.walmart.app.widget.AppBaseContainer;
 import cn.walmart.app.widget.dialog.BaseDialog;
 import cn.walmart.app.widget.drawable.CornerBorderDrawable;

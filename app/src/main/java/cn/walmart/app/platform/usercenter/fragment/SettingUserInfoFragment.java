@@ -21,8 +21,8 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.JsonFileReader;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemutil.JsonFileReader;
 import cn.walmart.app.widget.SeaEditText;
 import cn.walmart.app.widget.StateButton;
 

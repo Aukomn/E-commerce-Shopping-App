@@ -15,10 +15,10 @@ import com.chad.library.adapter.base.BaseViewHolder;
 
 import cn.walmart.app.R;
 import cn.walmart.app.order.aftersales.bean.OrderdetailreturnBean;
-import cn.walmart.app.utils.BigDecimalUtils;
-import cn.walmart.app.utils.GlideUtils;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.BigDecimalUtils;
+import cn.walmart.app.wemutil.GlideUtils;
+import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.StringUtil;
 
 public class AfterSaleDetailsAdapter extends BaseQuickAdapter<OrderdetailreturnBean.DataDTO.ReturnProductDTO, BaseViewHolder> {
 

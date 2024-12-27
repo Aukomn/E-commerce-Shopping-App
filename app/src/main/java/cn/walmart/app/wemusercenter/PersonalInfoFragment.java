@@ -35,8 +35,8 @@ import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.wemother.other.AnnulFragment;
 import cn.walmart.app.wemother.ChoiceUseHeadIconFragment;
 import cn.walmart.app.platform.usercenter.personinfo.PersonInfoBean;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.GlideUtils;
 
 import java.io.File;
 import java.io.IOException;

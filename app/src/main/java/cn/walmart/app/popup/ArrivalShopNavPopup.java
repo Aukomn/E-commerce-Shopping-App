@@ -24,8 +24,8 @@ import cn.walmart.app.platform.goods.bean.ConnectBean;
 import cn.walmart.app.platform.goods.view.ConnectPop;
 import cn.walmart.app.service.shopdetails.bean.ServiceShopInfoBean;
 import cn.walmart.app.service.shopdetails.fragment.ServiceShopQualificationsFragment;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.widget.BadgeValueTextView;
 
 

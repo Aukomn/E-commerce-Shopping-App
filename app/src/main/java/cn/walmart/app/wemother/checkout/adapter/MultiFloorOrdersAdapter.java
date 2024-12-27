@@ -32,9 +32,9 @@ import cn.walmart.app.wemother.checkout.popup.MultiGoodsDetailPopup;
 import cn.walmart.app.popup.PlacementLocationTipsPopup;
 import cn.walmart.app.popup.StoreInfoPopup;
 import cn.walmart.app.popup.TemporaryStoragePopup;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.SeaEditText;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

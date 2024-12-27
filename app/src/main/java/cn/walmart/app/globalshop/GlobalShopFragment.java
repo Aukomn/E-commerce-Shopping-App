@@ -25,8 +25,8 @@ import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.BBCShopNavPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.TabLayout;
 

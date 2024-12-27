@@ -28,11 +28,11 @@ import cn.walmart.app.wemmodel.event.UserEvent;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.DeviceInfo;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.DeviceUtil;
-import cn.walmart.app.utils.NetworkUtils;
-import cn.walmart.app.utils.RSAEncryption;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.DeviceUtil;
+import cn.walmart.app.wemutil.NetworkUtils;
+import cn.walmart.app.wemutil.RSAEncryption;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
 
 import org.greenrobot.eventbus.EventBus;

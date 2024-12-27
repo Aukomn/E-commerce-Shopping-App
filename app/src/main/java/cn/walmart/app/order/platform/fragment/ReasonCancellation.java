@@ -16,7 +16,7 @@ import cn.walmart.app.order.aftersales.bean.RefundCauseBean;
 import cn.walmart.app.order.aftersales.fragment.AfterSalesDetailFragment;
 import cn.walmart.app.order.aftersales.fragment.AfterSalesListFragment;
 import cn.walmart.app.order.platform.bean.OnSiteInfoBean;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

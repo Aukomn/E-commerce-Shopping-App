@@ -3,7 +3,7 @@ package cn.walmart.app.order.o2ohome.model;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.StringUtil;
 
 //时间信息
 public class TimeInfo implements Parcelable {

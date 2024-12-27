@@ -18,7 +18,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.order.aftersales.bean.FillLogisticsBean;
-import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.widget.AppBaseContainer;
 import cn.walmart.app.widget.dialog.BaseDialog;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;

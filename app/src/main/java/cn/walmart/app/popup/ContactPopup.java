@@ -19,7 +19,7 @@ import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

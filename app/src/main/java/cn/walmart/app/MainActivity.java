@@ -37,11 +37,11 @@ import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.wemorder.orderbean.LocalMedia;
 import cn.walmart.app.push.PushAction;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.ClipboardManagerUtil;
-import cn.walmart.app.utils.JiGuangJumpHelper;
-import cn.walmart.app.utils.KeyboardUtils;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.ClipboardManagerUtil;
+import cn.walmart.app.wemutil.JiGuangJumpHelper;
+import cn.walmart.app.wemutil.KeyboardUtils;
+import cn.walmart.app.wemutil.StringUtil;
 import me.yokeyword.fragmentation.ISupportFragment;
 
 /**

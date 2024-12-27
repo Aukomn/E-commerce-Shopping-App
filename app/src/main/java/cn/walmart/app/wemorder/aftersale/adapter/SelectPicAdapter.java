@@ -19,7 +19,7 @@ import com.bumptech.glide.Glide;
 import java.util.ArrayList;
 
 import cn.walmart.app.R;
-import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.wemutil.GlideUtils;
 
 public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.SelectPicHolder> {
     ArrayList<String> localMedialist =new ArrayList<String>();

@@ -11,7 +11,7 @@ import android.widget.RadioGroup;
 import cn.walmart.app.R;
 import cn.walmart.app.order.platform.bean.InvoiceVO;
 import cn.walmart.app.order.platform.model.InvoiceVat;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 
 import razerdp.basepopup.BasePopupWindow;
 import razerdp.util.SimpleAnimationUtils;

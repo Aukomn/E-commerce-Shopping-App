@@ -18,7 +18,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemother.CmsFormatFragment;
 import cn.walmart.app.platform.usercenter.bean.ArticleByCategoryBean;
 import cn.walmart.app.platform.usercenter.bean.CmsCategoryListBean;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;

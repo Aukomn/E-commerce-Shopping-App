@@ -17,7 +17,7 @@ import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
-import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;

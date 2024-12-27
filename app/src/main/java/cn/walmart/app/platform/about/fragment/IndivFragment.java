@@ -20,8 +20,8 @@ import cn.walmart.app.databinding.FragmenyIndivBinding;
 import cn.walmart.app.platform.about.view.Switch;
 import cn.walmart.app.platform.about.viewmodel.IndividualViewModel;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.Constants;
 
 
 public class IndivFragment extends BaseFragment {

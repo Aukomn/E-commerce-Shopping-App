@@ -14,9 +14,9 @@ import com.bumptech.glide.load.resource.bitmap.CircleCrop;
 import com.willy.ratingbar.ScaleRatingBar;
 import cn.walmart.app.R;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.ImageLoaderUtil;
-import cn.walmart.app.utils.StTextUtils;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemutil.ImageLoaderUtil;
+import cn.walmart.app.wemutil.StTextUtils;
 
 import java.util.Date;
 import java.util.List;

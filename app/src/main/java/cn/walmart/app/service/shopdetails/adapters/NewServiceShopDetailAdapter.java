@@ -25,9 +25,9 @@ import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.ImageLoaderUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemutil.ImageLoaderUtil;
+import cn.walmart.app.wemutil.StringUtil;
 
 import java.util.Date;
 import java.util.List;

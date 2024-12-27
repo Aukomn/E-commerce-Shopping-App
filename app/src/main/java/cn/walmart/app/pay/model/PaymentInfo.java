@@ -5,7 +5,7 @@ import org.json.JSONObject;
 
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.wemmodel.PaymentChannelVO;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.StringUtil;
 
 //支付方式
 public class PaymentInfo {

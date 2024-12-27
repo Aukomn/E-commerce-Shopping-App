@@ -21,7 +21,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.event.InvoiceEvent;
 import cn.walmart.app.order.platform.bean.InvoiceVO;
 import cn.walmart.app.platform.usercenter.bean.CompanyListBean;
-import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.widget.SeaEditText;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
