@@ -21,8 +21,8 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.bean.UserInfoBean;
 import cn.walmart.app.wemusercenter.adapter.UserMoneyCardListAdapter;
-import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
-import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.MoneyCardItemBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.MoneySaveCardBean;
 import cn.walmart.app.wemutil.MySpannableString;
 import cn.walmart.app.wemutil.OtfUtil;
 

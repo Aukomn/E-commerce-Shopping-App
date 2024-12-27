@@ -28,7 +28,7 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.order.platform.bean2.OrderCodeBean;
+import cn.walmart.app.wemorder.order.platform.bean2.OrderCodeBean;
 import cn.walmart.app.wemother.shop.shopdetails.bean.OfflineCouponListItemBean;
 import cn.walmart.app.wemother.shop.shopdetails.bean.OfflineInitOrderBean;
 import cn.walmart.app.wemother.shop.shopdetails.bean.PaymentBillDiscountBean;

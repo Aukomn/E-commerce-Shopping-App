@@ -18,7 +18,7 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.PriceUtils;

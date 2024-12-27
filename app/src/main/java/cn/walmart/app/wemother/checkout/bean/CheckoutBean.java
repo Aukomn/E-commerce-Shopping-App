@@ -4,8 +4,8 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 import cn.walmart.app.R;
-import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
-import cn.walmart.app.order.platform.bean2.ShopType;
+import cn.walmart.app.wemorder.order.platform.bean2.PayGatewayListBean;
+import cn.walmart.app.wemorder.order.platform.bean2.ShopType;
 
 import java.util.ArrayList;
 import java.util.List;

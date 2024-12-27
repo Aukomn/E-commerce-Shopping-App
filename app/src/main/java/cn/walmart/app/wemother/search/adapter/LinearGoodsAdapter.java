@@ -14,7 +14,7 @@ import android.widget.TextView;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.helper.IGoodsCallback;
 import cn.walmart.app.wemutil.CacheUtil;

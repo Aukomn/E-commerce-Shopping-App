@@ -1,6 +1,6 @@
 package cn.walmart.app.wemother.seckill.bean;
 
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
 
 import java.util.List;
 

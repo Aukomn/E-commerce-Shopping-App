@@ -23,7 +23,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.event.OrderEvent;
-import cn.walmart.app.order.aftersales.bean.FillLogisticsBean;
+import cn.walmart.app.wemorder.order.aftersales.bean.FillLogisticsBean;
 import cn.walmart.app.wemother.qrcode.QRCodeScanActivity;
 import cn.walmart.app.wemother.qrcode.QRCodeUtils;
 import cn.walmart.app.wemutil.DialogUtil;

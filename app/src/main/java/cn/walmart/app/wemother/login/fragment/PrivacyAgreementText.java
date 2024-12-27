@@ -17,7 +17,7 @@ import com.chinapay.mobilepayment.activity.WebViewActivity;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.base.launcher.LauncherFragment;
-import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
+import cn.walmart.app.wemorder.order.o2ohome.fragment.UserAgreementInfoFragment;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;

@@ -58,7 +58,7 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.location.CurrentAddressInfo;
 import cn.walmart.app.wemmodel.location.LocationAddressInfo;
 import cn.walmart.app.wemother.LocationManager;
-import cn.walmart.app.order.o2ohome.model.LocationNameBean;
+import cn.walmart.app.wemorder.order.o2ohome.model.LocationNameBean;
 import cn.walmart.app.wemhome.bean.StoreIdTypeBean;
 import cn.walmart.app.wemwidget.popup.ListPopup;
 import cn.walmart.app.wemutil.FastClickUtils;

@@ -52,7 +52,7 @@ import cn.walmart.app.wemmodel.ShareInfoBean;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.bean.UserInfoBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.wemother.search.helper.LabelHelper;
 import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.wemwidget.popup.QuickNavPopup;

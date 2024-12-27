@@ -36,7 +36,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.platform.cate.bena.CategoryIdBean;
+import cn.walmart.app.wemmodel.CategoryIdBean;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemcart.fragment.CartFragment;

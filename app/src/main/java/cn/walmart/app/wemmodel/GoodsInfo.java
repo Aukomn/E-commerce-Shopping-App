@@ -8,7 +8,7 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
-import cn.walmart.app.order.comment.model.ImageUploadInfo;
+import cn.walmart.app.wemorder.order.comment.model.ImageUploadInfo;
 
 //商品信息
 public class GoodsInfo implements Parcelable {

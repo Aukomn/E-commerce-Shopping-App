@@ -21,7 +21,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.platform.usercenter.bean.CompanyListBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.CompanyListBean;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.EditTextDoubleNumWatchUtil;
 import cn.walmart.app.wemutil.EmojiInputFilter;

@@ -20,7 +20,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemother.group.bean.FilterParamBean;
-import cn.walmart.app.platform.usercenter.bean.GroupOrderBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.GroupOrderBean;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.ImageLoaderUtil;

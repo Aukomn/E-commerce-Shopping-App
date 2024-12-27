@@ -19,7 +19,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemother.CmsFormatFragment;
-import cn.walmart.app.platform.usercenter.bean.InvoicingListBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.InvoicingListBean;
 import cn.walmart.app.wemwidget.popup.InvoicingResetPopup;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.DialogUtil;

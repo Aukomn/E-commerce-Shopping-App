@@ -36,7 +36,7 @@ import cn.walmart.app.wemmodel.event.RealBackEvent;
 import cn.walmart.app.wemmodel.location.LocationAddressInfo;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
+import cn.walmart.app.wemusercenter.usercenter.fragment.CancellationAccountFragment;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;

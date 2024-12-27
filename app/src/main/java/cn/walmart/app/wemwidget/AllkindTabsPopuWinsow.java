@@ -20,7 +20,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemmodel.event.TabSelectEvent;
-import cn.walmart.app.o2ohome.shopdetails.adapter.AllKindsTabAdapter;
+import cn.walmart.app.wemother.shop.shopdetails.adapter.AllKindsTabAdapter;
 import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemutil.LogUtils;
 

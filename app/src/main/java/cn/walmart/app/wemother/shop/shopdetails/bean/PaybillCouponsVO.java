@@ -1,6 +1,6 @@
 package cn.walmart.app.wemother.shop.shopdetails.bean;
 
-import cn.walmart.app.platform.goods.bean.CouponVO;
+import cn.walmart.app.wemmodel.CouponVO;
 
 import java.util.List;
 

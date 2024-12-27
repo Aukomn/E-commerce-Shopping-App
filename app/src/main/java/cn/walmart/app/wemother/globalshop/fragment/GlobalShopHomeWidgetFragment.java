@@ -46,11 +46,11 @@ import cn.walmart.app.wemmodel.event.RefreshCollectionInfo;
 import cn.walmart.app.wemother.globalshop.dialog.NewGlobalShopDetailDialog;
 import cn.walmart.app.wemother.group.fragment.GroupHomeFragment;
 import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.o2ohome.shopdetails.adapter.PlatformCouponsAdapter;
-import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopBaseFragment;
+import cn.walmart.app.wemother.shop.shopdetails.adapter.PlatformCouponsAdapter;
+import cn.walmart.app.wemother.shop.shopdetails.bean.HomeShopCouponsTagsBean;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopBaseFragment;
 
-import cn.walmart.app.platform.goods.event.RefreshCartInfo;
+import cn.walmart.app.wemmodel.event.RefreshCartInfo;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;

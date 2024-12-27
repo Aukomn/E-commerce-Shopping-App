@@ -254,7 +254,7 @@
             android:name=".wemother.login.fragment.LoginBaseActivity"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize|stateHidden" />
-        <activity android:name=".order.platform.activity.SearchInvoiceActivity" />
+        <activity android:name=".wemorder.order.platform.activity.SearchInvoiceActivity" />
         <activity android:name="com.ccb.ccbnetpay.activity.CcbH5PayActivity" />
         <activity
             android:name=".wxapi.WXPayEntryActivity"

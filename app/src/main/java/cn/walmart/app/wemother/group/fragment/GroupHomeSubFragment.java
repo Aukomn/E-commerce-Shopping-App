@@ -31,23 +31,22 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemother.group.GroupFragment;
-import cn.walmart.app.wemother.group.adapter.GoodSearchAdapter;
 import cn.walmart.app.wemother.group.adapter.GroupHomeAdapter;
 import cn.walmart.app.wemother.group.bean.GroupGoodsListBean;
 import cn.walmart.app.wemother.group.bean.ShareRequestItem;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.bean.UserInfoBean;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
-import cn.walmart.app.wemwidget.popup.ShareNavNewPopup;
-import cn.walmart.app.wemwidget.popup.ShareNavPopup;
+import cn.walmart.app.wemother.shop.bean.DetailPriceNewBean;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemwidget.YJGLoadMoreView;
+import cn.walmart.app.wemwidget.popup.ShareNavNewPopup;
+import cn.walmart.app.wemwidget.popup.ShareNavPopup;
 import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -94,7 +93,6 @@ public class GroupHomeSubFragment extends BaseFragment {
      */
     private ShareNavNewPopup mShareNavNewPopup;
 
-    private GoodSearchAdapter mGoodsAdapter;
 
     //预设海报
     private String activityPoster;

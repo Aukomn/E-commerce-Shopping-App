@@ -1,6 +1,6 @@
 package cn.walmart.app.wemmodel.event;
 
-import cn.walmart.app.order.platform.bean.AddressVO;
+import cn.walmart.app.wemorder.order.platform.bean.AddressVO;
 import cn.walmart.app.wemutil.StringUtil;
 
 public class AddressEvent extends BaseEvent {

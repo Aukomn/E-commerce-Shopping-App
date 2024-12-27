@@ -31,7 +31,7 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemorder.allorder.NoScrollGridLayoutManager;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
-import cn.walmart.app.order.platform.bean.CouponInfo;
+import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;

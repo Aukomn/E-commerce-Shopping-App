@@ -13,7 +13,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import java.util.ArrayList;
 
 import cn.walmart.app.R;
-import cn.walmart.app.order.o2ohome.model.StoreInfoItemBean;
+import cn.walmart.app.wemorder.order.o2ohome.model.StoreInfoItemBean;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;

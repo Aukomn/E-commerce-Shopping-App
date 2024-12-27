@@ -40,7 +40,7 @@ import cn.walmart.app.wemmodel.event.MainTabSelectEvent;
 import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemwidget.popup.PaymentTipsPopup;
 import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
-import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
+import cn.walmart.app.wemorder.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.wemother.pay.PaymentHelper;
 import cn.walmart.app.wemother.pay.dialog.PayPassDialog;
 import cn.walmart.app.wemother.pay.dialog.PayPassView;

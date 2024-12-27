@@ -9,8 +9,8 @@ import android.widget.EditText;
 import android.widget.RadioGroup;
 
 import cn.walmart.app.R;
-import cn.walmart.app.order.platform.bean.InvoiceVO;
-import cn.walmart.app.order.platform.model.InvoiceVat;
+import cn.walmart.app.wemorder.order.platform.bean.InvoiceVO;
+import cn.walmart.app.wemorder.order.platform.model.InvoiceVat;
 import cn.walmart.app.wemutil.ToastUtil;
 
 import razerdp.basepopup.BasePopupWindow;

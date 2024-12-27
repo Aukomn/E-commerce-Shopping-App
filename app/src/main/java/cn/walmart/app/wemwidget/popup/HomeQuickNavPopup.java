@@ -10,7 +10,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemother.CmsFormatFragment;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.platform.goods.bean.GoodsDetail;
+import cn.walmart.app.wemmodel.GoodsDetail;
 
 import org.greenrobot.eventbus.EventBus;
 

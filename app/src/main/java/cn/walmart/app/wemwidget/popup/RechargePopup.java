@@ -41,7 +41,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.event.PayEvent;
-import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
+import cn.walmart.app.wemorder.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.wemother.pay.PaymentHelper;
 import cn.walmart.app.wemother.pay.bean.PayFailResult;
 import cn.walmart.app.wemother.pay.bean.RechargeAmountBean;

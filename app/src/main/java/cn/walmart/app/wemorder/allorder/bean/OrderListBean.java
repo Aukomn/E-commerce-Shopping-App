@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import cn.walmart.app.wemorder.orderbean.LocalMedia;
-import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianDataBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.ShopBiaoQianDataBean;
 
 
 public class OrderListBean {

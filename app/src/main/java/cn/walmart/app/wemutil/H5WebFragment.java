@@ -64,7 +64,7 @@ import cn.walmart.app.wemwidget.dialog.AskDialog;
 import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
+import cn.walmart.app.wemorder.order.o2ohome.fragment.UserAgreementInfoFragment;
 import cn.walmart.app.wemother.pay.PaymentHelper;
 import cn.walmart.app.wemwidget.popup.PermissionExplainPopup;
 import cn.walmart.app.wemcategory.CategoryBackFragment;

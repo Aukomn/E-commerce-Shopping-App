@@ -15,7 +15,7 @@ import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.platform.usercenter.bean.LookInvoiceData;
+import cn.walmart.app.wemusercenter.usercenter.bean.LookInvoiceData;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.StateButton;

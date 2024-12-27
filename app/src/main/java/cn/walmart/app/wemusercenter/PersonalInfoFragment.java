@@ -21,7 +21,7 @@ import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.platform.usercenter.personinfo.PersonInfoBean;
+import cn.walmart.app.wemusercenter.usercenter.personinfo.PersonInfoBean;
 import cn.walmart.app.wemmodel.event.UserEvent;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.bean.UserInfoBean;

@@ -27,9 +27,9 @@ import java.util.Map;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.order.platform.activity.SearchInvoiceActivity;
-import cn.walmart.app.order.platform.bean.InvoiceVO;
-import cn.walmart.app.order.platform.model.InvoiceVat;
+import cn.walmart.app.wemorder.order.platform.activity.SearchInvoiceActivity;
+import cn.walmart.app.wemorder.order.platform.bean.InvoiceVO;
+import cn.walmart.app.wemorder.order.platform.model.InvoiceVat;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.event.InvoiceEvent;
 import cn.walmart.app.wemother.checkout.bean.CheckoutBean;

@@ -36,7 +36,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemother.group.bean.GroupAchievementBean;
 import cn.walmart.app.wemother.group.bean.LastMonthThisMonthBean;
 import cn.walmart.app.wemother.group.bean.WithdrawalAmountBean;
-import cn.walmart.app.platform.usercenter.fragment.OrderChildFragment;
+import cn.walmart.app.wemusercenter.usercenter.fragment.OrderChildFragment;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.tabBar.TabEntity;

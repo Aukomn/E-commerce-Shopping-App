@@ -160,7 +160,7 @@
     </LinearLayout>
 
     <!--配送费-->
-    <cn.walmart.app.order.layout.DistributeFeeLayout
+    <cn.walmart.app.wemorder.order.layout.DistributeFeeLayout
         android:id="@+id/dfl_distribute_fee"
         android:paddingLeft="@dimen/dp_12"
         android:paddingRight="@dimen/dp_12"

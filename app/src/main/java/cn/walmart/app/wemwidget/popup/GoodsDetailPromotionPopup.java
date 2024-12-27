@@ -16,7 +16,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.o2ohome.goods.bean.PromotionInfoBean;
+import cn.walmart.app.wemother.shop.bean.PromotionInfoBean;
 import cn.walmart.app.wemother.search.fragment.classify.PromotionGoodsFragment;
 import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.wemutil.StringUtil;

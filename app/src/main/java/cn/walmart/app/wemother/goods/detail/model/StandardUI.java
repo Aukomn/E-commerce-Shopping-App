@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import cn.walmart.app.wemother.goods.detail.adapter.StandardAdapter;
-import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
+import cn.walmart.app.wemother.shop.bean.MerchantProductBean;
 
 public class StandardUI {
 

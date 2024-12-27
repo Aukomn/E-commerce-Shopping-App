@@ -28,7 +28,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.location.CityChoiceInfo;
 import cn.walmart.app.wemother.LocationManager;
-import cn.walmart.app.order.o2ohome.model.ShopInfo;
+import cn.walmart.app.wemorder.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;

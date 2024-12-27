@@ -21,7 +21,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.wemother.coupon.fragment.CouponDetailFragment;
 import cn.walmart.app.wemother.login.onekey.utils.DensityUtils;
-import cn.walmart.app.o2ohome.goods.bean.PromotionBean;
+import cn.walmart.app.wemother.shop.bean.PromotionBean;
 import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.SpannableStringUtil;

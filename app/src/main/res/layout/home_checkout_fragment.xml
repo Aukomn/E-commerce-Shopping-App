@@ -167,7 +167,7 @@
         android:layout_above="@id/bsl_submit"
         />
 
-    <cn.walmart.app.order.layout.BottomSubmitLayout
+    <cn.walmart.app.wemorder.order.layout.BottomSubmitLayout
         android:id="@+id/bsl_submit"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_56"

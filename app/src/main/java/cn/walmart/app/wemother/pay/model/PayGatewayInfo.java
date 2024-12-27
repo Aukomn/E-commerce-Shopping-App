@@ -4,7 +4,7 @@ package cn.walmart.app.wemother.pay.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
+import cn.walmart.app.wemorder.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.wemmodel.PaymentChannelVO;
 
 //外部支付方式

@@ -13,8 +13,7 @@ import cn.walmart.app.wemmodel.location.CityChoiceInfo;
 import cn.walmart.app.wemmodel.location.CurrentAddressInfo;
 import cn.walmart.app.wemmodel.location.LocationAddressInfo;
 import cn.walmart.app.wemother.LocationManager;
-import cn.walmart.app.order.o2ohome.model.ShopInfo;
-import cn.walmart.app.platform.cate.bena.CategoryIdBean;
+import cn.walmart.app.wemorder.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.wemhome.bean.StoreIdTypeBean;
 
 //共享的地址信息，超市到家地址选择收货地址时，这里的mAddressInfo需要更新

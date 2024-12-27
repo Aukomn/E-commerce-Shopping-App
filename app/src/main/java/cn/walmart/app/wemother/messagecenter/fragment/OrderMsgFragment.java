@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.messagecenter.adapter.PrivateMsgType;
 import cn.walmart.app.wemother.messagecenter.model.entity.OrderSectionEntity;
-import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
+import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSaleDetailsFragment;
 import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemhome.BaseMsgFragment;

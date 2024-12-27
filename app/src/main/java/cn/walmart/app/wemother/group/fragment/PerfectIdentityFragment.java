@@ -51,7 +51,7 @@ import cn.walmart.app.wemother.CmsFormatFragment;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemother.login.fragment.CountDownTimerButton;
 import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.DialogUtil;
