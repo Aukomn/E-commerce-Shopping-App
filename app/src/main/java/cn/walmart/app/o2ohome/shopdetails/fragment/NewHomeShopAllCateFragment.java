@@ -37,11 +37,11 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
+import cn.walmart.app.wemother.shop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemcategory.view.CategoryPopup;
 import cn.walmart.app.wemcategory.viewmodel.CategoryViewModel;
 

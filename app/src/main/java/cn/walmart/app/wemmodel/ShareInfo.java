@@ -1,4 +1,4 @@
-package cn.walmart.app.bean.model;
+package cn.walmart.app.wemmodel;
 
 import android.text.TextUtils;
 

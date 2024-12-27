@@ -22,7 +22,7 @@ import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
 import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;

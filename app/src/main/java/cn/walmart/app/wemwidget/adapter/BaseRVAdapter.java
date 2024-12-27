@@ -1,4 +1,4 @@
-package cn.walmart.app.baseadapter;
+package cn.walmart.app.wemwidget.adapter;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -12,6 +12,8 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import cn.walmart.app.wemwidget.adapter.holder.BaseViewHolder;
 
 /**
  * RecycleView 适配器，

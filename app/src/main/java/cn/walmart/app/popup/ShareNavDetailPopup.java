@@ -30,7 +30,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.ShareInfoBean;
+import cn.walmart.app.wemmodel.ShareInfoBean;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.bean.ShareRequestItem;
 import cn.walmart.app.login.AccountHelper;

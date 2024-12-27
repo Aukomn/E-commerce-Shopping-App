@@ -1,4 +1,4 @@
-package cn.walmart.app.wemwidget;
+package cn.walmart.app.wemwidget.adapter;
 
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -39,6 +39,7 @@ import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.utils.MySpannableString;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.wemwidget.GoodsListItemBean;
 
 public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, BaseViewHolder> {
 

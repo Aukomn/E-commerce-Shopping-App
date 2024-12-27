@@ -32,7 +32,7 @@ import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.Result2;
+import cn.walmart.app.wemmodel.Result2;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.utils.AppUtil;

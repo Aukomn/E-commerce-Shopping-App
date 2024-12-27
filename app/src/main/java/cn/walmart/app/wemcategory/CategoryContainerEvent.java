@@ -1,4 +1,4 @@
-package cn.walmart.app.category;
+package cn.walmart.app.wemcategory;
 
 /**
  * @author j0d0pdy

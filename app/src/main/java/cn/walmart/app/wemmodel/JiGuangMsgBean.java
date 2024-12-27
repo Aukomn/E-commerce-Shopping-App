@@ -1,4 +1,4 @@
-package cn.walmart.app.bean;
+package cn.walmart.app.wemmodel;
 
 public class JiGuangMsgBean {
 

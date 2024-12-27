@@ -10,7 +10,7 @@ import java.util.Map;
 import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.HyperBaseViewModel;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.goods.detail.model.ReviewsData;
 import cn.walmart.app.login.AccountHelper;
 import io.reactivex.Observable;

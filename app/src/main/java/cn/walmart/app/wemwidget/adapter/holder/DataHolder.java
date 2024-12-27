@@ -1,8 +1,8 @@
-package cn.walmart.app.bundle;
-
-import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
+package cn.walmart.app.wemwidget.adapter.holder;
 
 import java.util.List;
+
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 
 /**
  * ClassName: DataHolder

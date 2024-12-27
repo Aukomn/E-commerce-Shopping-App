@@ -6,7 +6,7 @@ import android.text.TextUtils;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.JiGuangMsgBean;
+import cn.walmart.app.wemmodel.JiGuangMsgBean;
 import cn.walmart.app.wemother.MyCouponFragment;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.group.fragment.PeriodAllGoodsFragment;

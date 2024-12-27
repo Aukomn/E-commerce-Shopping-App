@@ -1,4 +1,4 @@
-package cn.walmart.app.arrivalshop.fragment;
+package cn.walmart.app.wemother.shop.fragment;
 
 import android.annotation.SuppressLint;
 import android.os.Build;
@@ -32,7 +32,7 @@ import cn.walmart.app.wemother.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
