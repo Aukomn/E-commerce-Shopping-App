@@ -171,143 +171,143 @@ public class PersonalInfoFragment extends BaseFragment {
         logoutDialog.showPopupWindow();
     }
 
-    private void updateAvatar() {
-        showChoicePictureSourcePopup();
-    }
+//    private void updateAvatar() {
+//        showChoicePictureSourcePopup();
+//    }
 
     private void choiceUseHeadIconAction() {
         start(new ChoiceUseHeadIconFragment());
     }
 
-    /**
-     * 显示选择图片和拍照的弹框
-     */
-    private void showChoicePictureSourcePopup() {
-        QuickPopupBuilder.with(getContext())
-                .contentView(R.layout.popup_choice_picture_source)
-                .config(new QuickPopupConfig()
-                        .gravity(Gravity.BOTTOM)
-                        .withShowAnimation(SimpleAnimationUtils.getTranslateVerticalAnimation(1f, 0f, 400))
-                        .withDismissAnimation(SimpleAnimationUtils.getTranslateVerticalAnimation(0, 1f, 400))
-                        .withClick(R.id.btn_cancel, null, true)
-                        .withClick(R.id.tv_take_photo, v -> {
-                            doTakePhotoWithVerifyPermissions();
-                        }, true)
-                        .withClick(R.id.tv_choice_photo, v -> {
-                            doChoicePhotoWithVerifyPermissions();
-                        }, true)
-                )
-                .show();
-    }
-
-    /**
-     * 拍照
-     */
-    private void doTakePhotoWithVerifyPermissions() {
-        Dexter.withActivity(getActivity())
-                .withPermissions(
-                        Manifest.permission.CAMERA,
-                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                        Manifest.permission.READ_EXTERNAL_STORAGE)
-                .withListener(new BaseMultiplePermissionsListener() {
-                    @Override
-                    public void onPermissionsChecked(MultiplePermissionsReport report) {
-                        super.onPermissionsChecked(report);
-                        if (report.areAllPermissionsGranted()) {
-                            doTakePhoto();
-                        }
-                    }
-                })
-                .check();
-    }
-
-    /**
-     * 选择图片验证权限
-     */
-    private void doChoicePhotoWithVerifyPermissions() {
-        Dexter.withActivity(getActivity())
-                .withPermissions(
-                        Manifest.permission.CAMERA,
-                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                        Manifest.permission.READ_EXTERNAL_STORAGE)
-                .withListener(new BaseMultiplePermissionsListener() {
-                    @Override
-                    public void onPermissionsChecked(MultiplePermissionsReport report) {
-                        super.onPermissionsChecked(report);
-                        if (report.areAllPermissionsGranted()) {
-                            doChoicePhoto();
-                        }
-                    }
-                })
-                .check();
-    }
-
-    /**
-     * 选择照片
-     */
-    private void doChoicePhoto() {
-        final Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-        startActivityForResult(intent, REQUEST_CODE_CHOICE_PHOTO);
-    }
-
-    /**
-     * 拍照
-     */
-    private void doTakePhoto() {
-        Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-        // Ensure that there's a camera activity to handle the intent
-        if (takePictureIntent.resolveActivity(getContext().getPackageManager()) != null) {
-            // Create the File where the photo should go
-            File photoFile = null;
-            try {
-                photoFile = createImageFile();
-            } catch (IOException ex) {
-                // Error occurred while creating the File
-            }
-            // Continue only if the File was successfully created
-            if (photoFile != null) {
-                final String packageName = getContext().getPackageName();
-                photoUri = FileProvider.getUriForFile(getContext(), packageName + ".fileprovider", photoFile);
-                takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoUri);
-                startActivityForResult(takePictureIntent, REQUEST_CODE_TAKE_PHOTO);
-            }
-        }
-    }
-
-    /**
-     * 创建图片路径
-     */
-    private File createImageFile() throws IOException {
-        // Create an image file name
-        String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
-        String imageFileName = "JPEG_" + timeStamp + "_";
-        File storageDir = getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
-        File image = File.createTempFile(
-                imageFileName,  /* prefix */
-                ".jpg",         /* suffix */
-                storageDir      /* directory */
-        );
-        Timber.e("File: %s", image.getAbsolutePath());
-        return image;
-    }
-
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (resultCode == Activity.RESULT_OK) {
-            switch (requestCode) {
-                case REQUEST_CODE_TAKE_PHOTO:
-                case REQUEST_CODE_CHOICE_PHOTO:
-                    if (data != null) {
-                        photoUri = data.getData();
-                    }
-
-                    //获取本地图片更新到头像上
-//                    EventBus.getDefault().post(new PictureEntityEvent(this, 1, photoUri));
-                    break;
-            }
-        }
-    }
+//    /**
+//     * 显示选择图片和拍照的弹框
+//     */
+//    private void showChoicePictureSourcePopup() {
+//        QuickPopupBuilder.with(getContext())
+//                .contentView(R.layout.popup_choice_picture_source)
+//                .config(new QuickPopupConfig()
+//                        .gravity(Gravity.BOTTOM)
+//                        .withShowAnimation(SimpleAnimationUtils.getTranslateVerticalAnimation(1f, 0f, 400))
+//                        .withDismissAnimation(SimpleAnimationUtils.getTranslateVerticalAnimation(0, 1f, 400))
+//                        .withClick(R.id.btn_cancel, null, true)
+//                        .withClick(R.id.tv_take_photo, v -> {
+//                            doTakePhotoWithVerifyPermissions();
+//                        }, true)
+//                        .withClick(R.id.tv_choice_photo, v -> {
+//                            doChoicePhotoWithVerifyPermissions();
+//                        }, true)
+//                )
+//                .show();
+//    }
+//
+//    /**
+//     * 拍照
+//     */
+//    private void doTakePhotoWithVerifyPermissions() {
+//        Dexter.withActivity(getActivity())
+//                .withPermissions(
+//                        Manifest.permission.CAMERA,
+//                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
+//                        Manifest.permission.READ_EXTERNAL_STORAGE)
+//                .withListener(new BaseMultiplePermissionsListener() {
+//                    @Override
+//                    public void onPermissionsChecked(MultiplePermissionsReport report) {
+//                        super.onPermissionsChecked(report);
+//                        if (report.areAllPermissionsGranted()) {
+//                            doTakePhoto();
+//                        }
+//                    }
+//                })
+//                .check();
+//    }
+//
+//    /**
+//     * 选择图片验证权限
+//     */
+//    private void doChoicePhotoWithVerifyPermissions() {
+//        Dexter.withActivity(getActivity())
+//                .withPermissions(
+//                        Manifest.permission.CAMERA,
+//                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
+//                        Manifest.permission.READ_EXTERNAL_STORAGE)
+//                .withListener(new BaseMultiplePermissionsListener() {
+//                    @Override
+//                    public void onPermissionsChecked(MultiplePermissionsReport report) {
+//                        super.onPermissionsChecked(report);
+//                        if (report.areAllPermissionsGranted()) {
+//                            doChoicePhoto();
+//                        }
+//                    }
+//                })
+//                .check();
+//    }
+//
+//    /**
+//     * 选择照片
+//     */
+//    private void doChoicePhoto() {
+//        final Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+//        startActivityForResult(intent, REQUEST_CODE_CHOICE_PHOTO);
+//    }
+//
+//    /**
+//     * 拍照
+//     */
+//    private void doTakePhoto() {
+//        Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+//        // Ensure that there's a camera activity to handle the intent
+//        if (takePictureIntent.resolveActivity(getContext().getPackageManager()) != null) {
+//            // Create the File where the photo should go
+//            File photoFile = null;
+//            try {
+//                photoFile = createImageFile();
+//            } catch (IOException ex) {
+//                // Error occurred while creating the File
+//            }
+//            // Continue only if the File was successfully created
+//            if (photoFile != null) {
+//                final String packageName = getContext().getPackageName();
+//                photoUri = FileProvider.getUriForFile(getContext(), packageName + ".fileprovider", photoFile);
+//                takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoUri);
+//                startActivityForResult(takePictureIntent, REQUEST_CODE_TAKE_PHOTO);
+//            }
+//        }
+//    }
+//
+//    /**
+//     * 创建图片路径
+//     */
+//    private File createImageFile() throws IOException {
+//        // Create an image file name
+//        String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+//        String imageFileName = "JPEG_" + timeStamp + "_";
+//        File storageDir = getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+//        File image = File.createTempFile(
+//                imageFileName,  /* prefix */
+//                ".jpg",         /* suffix */
+//                storageDir      /* directory */
+//        );
+//        Timber.e("File: %s", image.getAbsolutePath());
+//        return image;
+//    }
+//
+//    @Override
+//    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+//        super.onActivityResult(requestCode, resultCode, data);
+//        if (resultCode == Activity.RESULT_OK) {
+//            switch (requestCode) {
+//                case REQUEST_CODE_TAKE_PHOTO:
+//                case REQUEST_CODE_CHOICE_PHOTO:
+//                    if (data != null) {
+//                        photoUri = data.getData();
+//                    }
+//
+//                    //获取本地图片更新到头像上
+////                    EventBus.getDefault().post(new PictureEntityEvent(this, 1, photoUri));
+//                    break;
+//            }
+//        }
+//    }
 
 
     @Override
