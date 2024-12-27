@@ -62,7 +62,7 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.address.bean.AddressInfo;
+import cn.walmart.app.wemother.address.bean.AddressInfo;
 import cn.walmart.app.order.o2ohome.fragment.AgreementInfoFragment;
 import cn.walmart.app.order.o2ohome.fragment.HomeSureMultiDetailFragment;
 import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;

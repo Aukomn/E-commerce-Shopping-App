@@ -1,4 +1,4 @@
-package cn.walmart.app.address.dialog;
+package cn.walmart.app.wemother.address.dialog;
 
 import android.app.Activity;
 import android.app.Dialog;

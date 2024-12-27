@@ -1,4 +1,4 @@
-package cn.walmart.app.address.widget;
+package cn.walmart.app.wemother.address.widget;
 
 import android.content.Context;
 import android.graphics.Color;
@@ -11,7 +11,7 @@ import android.widget.TextView;
 import androidx.core.content.ContextCompat;
 
 import cn.walmart.app.R;
-import cn.walmart.app.address.model.PoiInfo;
+import cn.walmart.app.wemother.address.model.PoiInfo;
 
 //地图地址item
 public class MapAddressItem extends RelativeLayout {

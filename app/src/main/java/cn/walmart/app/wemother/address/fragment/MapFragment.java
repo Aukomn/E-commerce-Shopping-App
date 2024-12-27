@@ -1,4 +1,4 @@
-package cn.walmart.app.address.fragment;
+package cn.walmart.app.wemother.address.fragment;
 
 import android.app.Activity;
 import android.content.Context;
@@ -26,9 +26,9 @@ import java.util.ArrayList;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.address.model.PoiInfo;
-import cn.walmart.app.address.widget.MapAddressItem;
-import cn.walmart.app.address.widget.ShopAddressSearchBar;
+import cn.walmart.app.wemother.address.model.PoiInfo;
+import cn.walmart.app.wemother.address.widget.MapAddressItem;
+import cn.walmart.app.wemother.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.location.CityChoiceInfo;

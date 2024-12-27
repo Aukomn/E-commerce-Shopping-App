@@ -41,7 +41,7 @@ import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
-import cn.walmart.app.address.fragment.AddressManagerFragment;
+import cn.walmart.app.wemother.address.fragment.AddressManagerFragment;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;

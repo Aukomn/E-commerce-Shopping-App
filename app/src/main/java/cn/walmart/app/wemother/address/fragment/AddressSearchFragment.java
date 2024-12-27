@@ -1,4 +1,4 @@
-package cn.walmart.app.address.fragment;
+package cn.walmart.app.wemother.address.fragment;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -20,10 +20,10 @@ import com.amap.api.services.poisearch.PoiSearch;
 import java.util.ArrayList;
 
 import cn.walmart.app.R;
-import cn.walmart.app.address.bean.AutoAddressBean;
-import cn.walmart.app.address.model.PoiInfo;
-import cn.walmart.app.address.widget.AddressSearchItem;
-import cn.walmart.app.address.widget.ShopAddressSearchBar;
+import cn.walmart.app.wemother.address.bean.AutoAddressBean;
+import cn.walmart.app.wemother.address.model.PoiInfo;
+import cn.walmart.app.wemother.address.widget.AddressSearchItem;
+import cn.walmart.app.wemother.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.location.CityChoiceInfo;

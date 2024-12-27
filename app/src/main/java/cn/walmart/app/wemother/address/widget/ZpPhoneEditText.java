@@ -1,4 +1,4 @@
-package cn.walmart.app.address.widget;
+package cn.walmart.app.wemother.address.widget;
 
 import android.content.Context;
 import android.text.InputFilter;

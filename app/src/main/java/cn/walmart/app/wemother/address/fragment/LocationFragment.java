@@ -1,4 +1,4 @@
-package cn.walmart.app.address.fragment;
+package cn.walmart.app.wemother.address.fragment;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -34,10 +34,10 @@ import java.util.List;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.address.model.PoiInfo;
-import cn.walmart.app.address.permission.ApplyPermission;
-import cn.walmart.app.address.permission.ProxyApplyPermissions;
-import cn.walmart.app.address.widget.ShopAddressSearchBar;
+import cn.walmart.app.wemother.address.model.PoiInfo;
+import cn.walmart.app.wemother.address.permission.ApplyPermission;
+import cn.walmart.app.wemother.address.permission.ProxyApplyPermissions;
+import cn.walmart.app.wemother.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.dialog.AskDialog;

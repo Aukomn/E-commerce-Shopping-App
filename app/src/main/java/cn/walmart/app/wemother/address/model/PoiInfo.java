@@ -1,4 +1,4 @@
-package cn.walmart.app.address.model;
+package cn.walmart.app.wemother.address.model;
 
 import android.os.Parcel;
 import android.os.Parcelable;

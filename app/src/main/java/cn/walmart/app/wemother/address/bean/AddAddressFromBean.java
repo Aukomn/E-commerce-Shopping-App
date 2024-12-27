@@ -1,4 +1,4 @@
-package cn.walmart.app.address.bean;
+package cn.walmart.app.wemother.address.bean;
 
 /**
  * ClassName: AddAddressFromBean

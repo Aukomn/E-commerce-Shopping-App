@@ -1,4 +1,4 @@
-package cn.walmart.app.address.widget;
+package cn.walmart.app.wemother.address.widget;
 
 import android.content.Context;
 import android.text.Editable;
@@ -18,7 +18,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
 import cn.walmart.app.R;
-import cn.walmart.app.address.fragment.AddressSearchFragment;
+import cn.walmart.app.wemother.address.fragment.AddressSearchFragment;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.utils.AppUtil;

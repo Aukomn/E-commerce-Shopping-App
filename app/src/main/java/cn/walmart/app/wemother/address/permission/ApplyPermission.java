@@ -1,4 +1,4 @@
-package cn.walmart.app.address.permission;
+package cn.walmart.app.wemother.address.permission;
 
 import android.app.Activity;
 import android.os.Bundle;

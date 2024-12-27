@@ -7,8 +7,8 @@ import com.amap.api.maps2d.model.LatLng;
 import java.util.ArrayList;
 import java.util.List;
 
-import cn.walmart.app.address.bean.AddressListItem;
-import cn.walmart.app.address.bean.AutoAddressBean;
+import cn.walmart.app.wemother.address.bean.AddressListItem;
+import cn.walmart.app.wemother.address.bean.AutoAddressBean;
 import cn.walmart.app.launcher.bean.ADInfoPhp;
 import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.location.CurrentAddressInfo;

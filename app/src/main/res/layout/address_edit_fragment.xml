@@ -307,7 +307,7 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
-                <cn.walmart.app.address.widget.ZpPhoneEditText
+                <cn.walmart.app.wemother.address.widget.ZpPhoneEditText
                     android:id="@+id/mobile"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

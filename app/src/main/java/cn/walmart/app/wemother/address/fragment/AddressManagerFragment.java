@@ -1,4 +1,4 @@
-package cn.walmart.app.address.fragment;
+package cn.walmart.app.wemother.address.fragment;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -16,9 +16,9 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
-import cn.walmart.app.address.bean.AddressInfo;
-import cn.walmart.app.address.bean.AddressListBean;
-import cn.walmart.app.address.bean.AddressListItem;
+import cn.walmart.app.wemother.address.bean.AddressInfo;
+import cn.walmart.app.wemother.address.bean.AddressListBean;
+import cn.walmart.app.wemother.address.bean.AddressListItem;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.constant.SysGlobal;
