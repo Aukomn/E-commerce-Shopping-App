@@ -52,7 +52,7 @@ import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemother.globalshop.GlobalShopFragment;
 import cn.walmart.app.wemother.group.GroupFragment;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.wemcart.fragment.CartContainerFragment;

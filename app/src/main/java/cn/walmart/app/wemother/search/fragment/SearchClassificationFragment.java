@@ -46,7 +46,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemother.search.adapter.GridGoodsAdapter;
 import cn.walmart.app.wemother.search.adapter.LinearGoodsAdapter;

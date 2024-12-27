@@ -37,7 +37,7 @@ import cn.walmart.app.wemmodel.Result2;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemother.group.bean.ProductListBean;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.wemother.search.model.CartListBean;

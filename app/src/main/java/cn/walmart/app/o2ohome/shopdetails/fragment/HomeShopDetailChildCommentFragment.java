@@ -14,7 +14,7 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.o2ohome.shopdetails.adapter.HomeShopCommentAdapter;
 import cn.walmart.app.platform.goods.fragment.GoodsEvaluateFragment;
 import cn.walmart.app.platform.goods.fragment.LookBigImgFragment;

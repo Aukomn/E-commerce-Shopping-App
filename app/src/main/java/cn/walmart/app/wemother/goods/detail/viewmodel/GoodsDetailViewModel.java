@@ -29,7 +29,7 @@ import cn.walmart.app.wemother.goods.detail.model.ReviewsData;
 import cn.walmart.app.wemother.goods.detail.model.StandardUI;
 import cn.walmart.app.wemother.goods.detail.model.Tuple8;
 import cn.walmart.app.wemmodel.event.AddCartSuccessEvent;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;

@@ -23,7 +23,7 @@ import cn.walmart.app.wemcategory.data.CategoryProductReq;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemcategory.viewmodel.CategoryViewModel;
 import cn.walmart.app.wemcategory.model.FilterEntity;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.search.bean.FuzzySearchEntity;
 import cn.walmart.app.wemutil.DeviceUtil;
 import cn.walmart.app.wemutil.ToastUtil;

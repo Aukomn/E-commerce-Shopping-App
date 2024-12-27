@@ -209,7 +209,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:visibility="gone"
-            app:constraint_referenced_ids="fl_coupon_layout,tv_goods_look,iv_goods_look" />
+            app:constraint_referenced_ids="fl_coupon_layout,tv_goods_look" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

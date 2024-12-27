@@ -45,7 +45,7 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemcategory.view.CategoryPopup;
 import cn.walmart.app.wemcategory.viewmodel.CategoryViewModel;
 
-import cn.walmart.app.location.LocationManager;
+import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.o2ohome.shopdetails.adapter.AllHotWorkRecommendAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.CategoryAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.HotWorkRecommendIconAdapter;

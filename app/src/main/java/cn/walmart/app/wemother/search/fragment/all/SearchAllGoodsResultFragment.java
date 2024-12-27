@@ -60,7 +60,7 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.shopdetails.adapter.YunShopSearchClassificationAdapter;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;

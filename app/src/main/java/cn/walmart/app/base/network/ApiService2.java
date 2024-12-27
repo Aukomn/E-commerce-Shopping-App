@@ -6,39 +6,22 @@ import java.util.List;
 import java.util.Map;
 
 import cn.walmart.app.base.BaseReq;
-import cn.walmart.app.wemother.group.bean.ApplyRefundBean;
-import cn.walmart.app.wemother.group.bean.ChiefPromotionBean;
-import cn.walmart.app.wemother.group.bean.CommunityCouponsBean;
-import cn.walmart.app.wemother.group.bean.DistirbutionDetailChildBean;
-import cn.walmart.app.wemother.group.bean.GoodsPosterBean;
-import cn.walmart.app.wemother.group.bean.GroupAchievementBean;
-import cn.walmart.app.wemother.group.bean.GroupPeriodList;
-import cn.walmart.app.wemother.group.bean.LastMonthThisMonthBean;
-import cn.walmart.app.wemother.group.bean.PartnerShareListBean;
-import cn.walmart.app.wemother.group.bean.PeriodCouponData;
-import cn.walmart.app.wemother.group.bean.SelectionGoodsBean;
-import cn.walmart.app.wemother.group.bean.SelfStationAmountBean;
-import cn.walmart.app.wemother.group.bean.WithdrawalAmountBean;
-import cn.walmart.app.wemother.group.bean.WithdrawalDetailListBean;
-import cn.walmart.app.wemother.group.bean.WithdrawalResultBean;
-import cn.walmart.app.wemother.group.bean.ZiTiScanResult;
-import cn.walmart.app.launcher.bean.ADInfoPhp;
-import cn.walmart.app.launcher.bean.EntryTerm;
-import cn.walmart.app.launcher.bean.LauncherMessageBean;
-import cn.walmart.app.launcher.bean.SignEntry;
-import cn.walmart.app.launcher.bean.SignEntryResponse;
-import cn.walmart.app.login.bean.DXVerificationResultsBean;
-import cn.walmart.app.login.bean.EncryptionBean;
-import cn.walmart.app.login.bean.LoginResult;
-import cn.walmart.app.login.bean.LoginUTBean;
-import cn.walmart.app.login.bean.MemberCashCouponBean;
-import cn.walmart.app.login.bean.MemberInfoBean;
-import cn.walmart.app.login.bean.SetPasswordCodeVerificationBean;
-import cn.walmart.app.login.bean.SetPasswordResultBean;
-import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.login.bean.WXAccessTokenBean;
-import cn.walmart.app.login.bean.WXLoginResultBean;
-import cn.walmart.app.mall.MallVO;
+import cn.walmart.app.wemmodel.ADInfoPhp;
+import cn.walmart.app.wemmodel.EntryTerm;
+import cn.walmart.app.wemmodel.SignEntry;
+import cn.walmart.app.wemother.login.bean.SignEntryResponse;
+import cn.walmart.app.wemother.login.bean.DXVerificationResultsBean;
+import cn.walmart.app.wemother.login.bean.EncryptionBean;
+import cn.walmart.app.wemother.login.bean.LoginResult;
+import cn.walmart.app.wemother.login.bean.LoginUTBean;
+import cn.walmart.app.wemother.login.bean.MemberCashCouponBean;
+import cn.walmart.app.wemother.login.bean.MemberInfoBean;
+import cn.walmart.app.wemother.login.bean.SetPasswordCodeVerificationBean;
+import cn.walmart.app.wemother.login.bean.SetPasswordResultBean;
+import cn.walmart.app.wemother.login.bean.UserInfoBean;
+import cn.walmart.app.wemother.login.bean.WXAccessTokenBean;
+import cn.walmart.app.wemother.login.bean.WXLoginResultBean;
+import cn.walmart.app.wemmodel.MallVO;
 import cn.walmart.app.messagecenter.bean.MessageListBean;
 import cn.walmart.app.messagecenter.bean.MessageNotifyBean;
 import cn.walmart.app.messagecenter.model.entity.MsgPage;
@@ -228,6 +211,22 @@ import cn.walmart.app.wemother.goods.detail.model.GoodsDelivery;
 import cn.walmart.app.wemother.goods.detail.model.ReceiveCoupon;
 import cn.walmart.app.wemother.goods.detail.model.RespCouponTag;
 import cn.walmart.app.wemother.goods.detail.model.ReviewsData;
+import cn.walmart.app.wemother.group.bean.ApplyRefundBean;
+import cn.walmart.app.wemother.group.bean.ChiefPromotionBean;
+import cn.walmart.app.wemother.group.bean.CommunityCouponsBean;
+import cn.walmart.app.wemother.group.bean.DistirbutionDetailChildBean;
+import cn.walmart.app.wemother.group.bean.GoodsPosterBean;
+import cn.walmart.app.wemother.group.bean.GroupAchievementBean;
+import cn.walmart.app.wemother.group.bean.GroupPeriodList;
+import cn.walmart.app.wemother.group.bean.LastMonthThisMonthBean;
+import cn.walmart.app.wemother.group.bean.PartnerShareListBean;
+import cn.walmart.app.wemother.group.bean.PeriodCouponData;
+import cn.walmart.app.wemother.group.bean.SelectionGoodsBean;
+import cn.walmart.app.wemother.group.bean.SelfStationAmountBean;
+import cn.walmart.app.wemother.group.bean.WithdrawalAmountBean;
+import cn.walmart.app.wemother.group.bean.WithdrawalDetailListBean;
+import cn.walmart.app.wemother.group.bean.WithdrawalResultBean;
+import cn.walmart.app.wemother.group.bean.ZiTiScanResult;
 import cn.walmart.app.wemother.search.bean.CartExtBean;
 import cn.walmart.app.wemother.search.bean.FuzzySearchEntity;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
@@ -2177,9 +2176,6 @@ public interface ApiService2 {
     Observable<ResultCode<PeriodCouponData>> getStoreCouponThemeList(
             @Query("storeId") String storeId, @Query("companyId") String companyId);
 
-    //温馨提示
-    @POST("ouser-web/entryTerms/getEntryTerms")
-    Observable<LauncherMessageBean> getEntryTermsList(@Body Map<String, Object> options);
 
     //买现金券
     @POST("api/my/coupon/createPayWithCoupon")

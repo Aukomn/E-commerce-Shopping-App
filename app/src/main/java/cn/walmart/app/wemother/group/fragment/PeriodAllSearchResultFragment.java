@@ -44,7 +44,7 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemother.group.adapter.GoodSearchNewAdapter;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.wemcart.fragment.CartFragment;

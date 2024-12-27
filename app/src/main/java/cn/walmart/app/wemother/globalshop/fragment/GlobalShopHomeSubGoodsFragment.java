@@ -61,7 +61,7 @@ import cn.walmart.app.wemmodel.event.RefreshCollectionGoodsInfo;
 import cn.walmart.app.wemmodel.event.RefreshCollectionInfo;
 import cn.walmart.app.wemother.globalshop.dialog.NewGlobalShopDetailDialog;
 import cn.walmart.app.wemother.group.fragment.GroupHomeFragment;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.shopdetails.adapter.PlatformCouponsAdapter;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;

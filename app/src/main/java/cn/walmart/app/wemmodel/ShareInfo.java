@@ -9,11 +9,10 @@ import java.util.List;
 
 import cn.walmart.app.wemother.address.model.AddressListItem;
 import cn.walmart.app.wemother.address.model.AutoAddressBean;
-import cn.walmart.app.launcher.bean.ADInfoPhp;
-import cn.walmart.app.location.CityChoiceInfo;
-import cn.walmart.app.location.CurrentAddressInfo;
-import cn.walmart.app.location.LocationAddressInfo;
-import cn.walmart.app.location.LocationManager;
+import cn.walmart.app.wemmodel.location.CityChoiceInfo;
+import cn.walmart.app.wemmodel.location.CurrentAddressInfo;
+import cn.walmart.app.wemmodel.location.LocationAddressInfo;
+import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.platform.cate.bena.CategoryIdBean;
 import cn.walmart.app.wemhome.bean.StoreIdTypeBean;

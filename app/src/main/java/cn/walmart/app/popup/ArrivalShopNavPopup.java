@@ -18,7 +18,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
 import cn.walmart.app.platform.goods.bean.ConnectBean;
 import cn.walmart.app.platform.goods.view.ConnectPop;

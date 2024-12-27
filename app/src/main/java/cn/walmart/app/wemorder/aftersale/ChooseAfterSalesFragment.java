@@ -68,7 +68,7 @@ import cn.walmart.app.wemother.address.viewmodel.AddressViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.location.CurrentAddressInfo;
+import cn.walmart.app.wemmodel.location.CurrentAddressInfo;
 import cn.walmart.app.order.aftersales.bean.MyreverseordercenterBean;
 import cn.walmart.app.wemorder.dialog.ApplySaleOrderReasonDialog1;
 import cn.walmart.app.wemorder.dialog.StoreaAddressDialog;

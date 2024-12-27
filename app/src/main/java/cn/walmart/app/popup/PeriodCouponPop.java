@@ -18,7 +18,7 @@ import cn.walmart.app.base.network.CouponBean;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.wemother.coupon.fragment.CouponDetailFragment;
-import cn.walmart.app.login.onekey.utils.DensityUtils;
+import cn.walmart.app.wemother.login.onekey.utils.DensityUtils;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.SpannableStringUtil;
 import cn.walmart.app.wemutil.StringUtil;

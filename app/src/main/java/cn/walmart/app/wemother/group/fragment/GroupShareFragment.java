@@ -20,7 +20,7 @@ import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemutil.GetBitmapUtil;
 import cn.walmart.app.wemutil.ShareWXHelper;
 import io.reactivex.android.schedulers.AndroidSchedulers;

@@ -8,7 +8,7 @@ import android.graphics.RectF;
 import android.util.AttributeSet;
 import android.view.View;
 
-import cn.walmart.app.login.onekey.utils.DensityUtils;
+import cn.walmart.app.wemother.login.onekey.utils.DensityUtils;
 
 public class Switch extends View implements View.OnClickListener {
 

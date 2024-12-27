@@ -15,7 +15,7 @@ import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
-import cn.walmart.app.login.onekey.utils.DensityUtils;
+import cn.walmart.app.wemother.login.onekey.utils.DensityUtils;
 import cn.walmart.app.o2ohome.goods.bean.TypeOfOperationBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;

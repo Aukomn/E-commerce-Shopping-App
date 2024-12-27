@@ -14,7 +14,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.platform.usercenter.adapters.JiuLongSalonListAdapter;
 import cn.walmart.app.platform.usercenter.bean.JiuLongSalonBean;
 import cn.walmart.app.wemutil.CacheUtil;

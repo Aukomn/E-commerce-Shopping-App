@@ -20,7 +20,7 @@ import androidx.fragment.app.FragmentTransaction;
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.address.fragment.AddressSearchFragment;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.location.CityChoiceInfo;
+import cn.walmart.app.wemmodel.location.CityChoiceInfo;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.wemutil.SizeUtil;

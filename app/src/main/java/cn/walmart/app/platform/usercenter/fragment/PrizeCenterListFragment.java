@@ -12,7 +12,7 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.platform.usercenter.adapters.PrizeListAdapter;
 import cn.walmart.app.platform.usercenter.bean.PrizeListBean;
 import cn.walmart.app.popup.PrizesExchangePopup;

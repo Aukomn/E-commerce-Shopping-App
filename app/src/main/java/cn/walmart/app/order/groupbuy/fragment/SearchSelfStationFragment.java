@@ -32,7 +32,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.location.LocationManager;
+import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.order.groupbuy.bean.SearchSelfStationBean;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.SeaEditText;

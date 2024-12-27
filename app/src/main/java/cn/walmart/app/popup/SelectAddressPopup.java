@@ -17,8 +17,8 @@ import cn.walmart.app.R;
 import cn.walmart.app.wemother.address.model.AddressListItem;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.location.LocationAddressInfo;
-import cn.walmart.app.location.LocationManager;
+import cn.walmart.app.wemmodel.location.LocationAddressInfo;
+import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;

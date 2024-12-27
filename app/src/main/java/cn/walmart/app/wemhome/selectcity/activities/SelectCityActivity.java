@@ -43,8 +43,8 @@ import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.location.CityChoiceInfo;
-import cn.walmart.app.location.LocationManager;
+import cn.walmart.app.wemmodel.location.CityChoiceInfo;
+import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemhome.selectcity.binding.Bind;
 import cn.walmart.app.wemhome.selectcity.binding.ViewBinder;
 import cn.walmart.app.wemhome.selectcity.model.CityEntity;

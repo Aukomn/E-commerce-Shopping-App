@@ -78,10 +78,10 @@ import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.event.UserEvent;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.LoginActivity;
-import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.login.fragment.LoginBaseActivity;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.login.LoginActivity;
+import cn.walmart.app.wemother.login.bean.UserInfoBean;
+import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
 import cn.walmart.app.wemhome.MsgCentreFragment;
 import cn.walmart.app.order.aftersales.fragment.AfterSalesListFragment;
 import cn.walmart.app.wemorder.aftersale.NewAfterSalesFragment;

@@ -64,7 +64,7 @@ import cn.walmart.app.wemother.depositcard.bean.DepositCardItemBean;
 import cn.walmart.app.wemother.depositcard.dialog.DepositCardSelectPopup;
 import cn.walmart.app.wemmodel.event.MainTabSelectEvent;
 import cn.walmart.app.wemmodel.event.PayEvent;
-import cn.walmart.app.login.fragment.LoginBaseActivity;
+import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
 import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
 import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
 import cn.walmart.app.wemother.checkout.bean.CheckoutBean;

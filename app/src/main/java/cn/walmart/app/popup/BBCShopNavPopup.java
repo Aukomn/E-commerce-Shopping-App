@@ -13,7 +13,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.event.MainTabSelectEvent;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.widget.BadgeValueTextView;
