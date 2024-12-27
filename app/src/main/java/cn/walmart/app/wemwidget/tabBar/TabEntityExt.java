@@ -1,4 +1,4 @@
-package cn.walmart.app.wemwidget.tabbar;
+package cn.walmart.app.wemwidget.tabBar;
 
 import com.flyco.tablayout.listener.CustomTabEntity;
 

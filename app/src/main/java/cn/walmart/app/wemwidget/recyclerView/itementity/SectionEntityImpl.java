@@ -1,4 +1,4 @@
-package cn.walmart.app.wemwidget.recyclerview.itementity;
+package cn.walmart.app.wemwidget.recyclerView.itementity;
 
 import com.chad.library.adapter.base.entity.SectionEntity;
 

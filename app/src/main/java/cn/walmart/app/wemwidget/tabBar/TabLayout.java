@@ -1,4 +1,4 @@
-package cn.walmart.app.wemwidget.tabbar;
+package cn.walmart.app.wemwidget.tabBar;
 
 import android.animation.TypeEvaluator;
 import android.animation.ValueAnimator;

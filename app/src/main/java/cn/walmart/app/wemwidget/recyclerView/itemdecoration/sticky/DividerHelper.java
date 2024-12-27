@@ -1,4 +1,4 @@
-package cn.walmart.app.wemwidget.recyclerview.itemdecoration.sticky;
+package cn.walmart.app.wemwidget.recyclerView.itemdecoration.sticky;
 
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;

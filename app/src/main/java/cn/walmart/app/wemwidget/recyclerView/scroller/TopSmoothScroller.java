@@ -1,4 +1,4 @@
-package cn.walmart.app.wemwidget.recyclerview.scroller;
+package cn.walmart.app.wemwidget.recyclerView.scroller;
 
 import android.content.Context;
 import android.util.DisplayMetrics;
