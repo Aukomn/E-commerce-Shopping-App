@@ -41,6 +41,8 @@ import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.youth.banner.Banner;
 import com.youth.banner.indicator.CircleIndicator;
+import com.youth.banner.indicator.RectangleIndicator;
+import com.youth.banner.indicator.RoundLinesIndicator;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -109,6 +111,7 @@ import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.recycleView.CategoryRefreshNextFooter;
+import cn.walmart.app.widget.indicator.MyRectangleIndicator;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -531,7 +534,8 @@ public class UserCenterFragment extends BaseFragment {
                 }
             }
         });
-        lyUserCenterAd.setIndicator(new CircleIndicator(getContext()));
+       // lyUserCenterAd.setIndicator(new CircleIndicator(getContext()));
+        lyUserCenterAd.setIndicator(new MyRectangleIndicator(getContext()));
         lyUserCenterAd.setAdapter(mBannerAdapter);
     }
 

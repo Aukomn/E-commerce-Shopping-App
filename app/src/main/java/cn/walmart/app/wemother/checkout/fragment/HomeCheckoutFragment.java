@@ -1272,7 +1272,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 tv_distribute_fee.setText("+￥" + PriceUtils.zHuan22(freightAmount));
             } else {
                 dfl_distribute_fee.setVisibility(View.VISIBLE);
-                tv_distribute_fee.setText("免配送费");
+                tv_distribute_fee.setText("免运费");
             }
             setPaymentChannelVOList(PayGatewayInfo.getInstance().getPayGatewayListNew(payGatewayList, false, false));
             List<WalmartCheckoutBean> checkoutBeanList = new ArrayList<>();

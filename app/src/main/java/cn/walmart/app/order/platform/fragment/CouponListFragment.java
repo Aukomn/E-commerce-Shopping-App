@@ -479,9 +479,9 @@ public class CouponListFragment extends BaseFragment {
             if (item.getAppCanUse() && item.getStoreCanUse()) {
                 helper.setText(R.id.tv_coupons_use, "APP可用 | 门店可用");
             } else if (item.getAppCanUse()) {
-                helper.setText(R.id.tv_coupons_use, "APP可用");
+                helper.setText(R.id.tv_coupons_use, "仅APP可用");
             } else if (item.getStoreCanUse()) {
-                helper.setText(R.id.tv_coupons_use, "门店可用");
+                helper.setText(R.id.tv_coupons_use, "仅门店可用");
             } else {
                 helper.setText(R.id.tv_coupons_use, "");
             }
