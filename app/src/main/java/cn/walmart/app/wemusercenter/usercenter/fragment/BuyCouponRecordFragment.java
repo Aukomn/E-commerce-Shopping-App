@@ -47,7 +47,7 @@ public class BuyCouponRecordFragment extends BaseFragment implements View.OnClic
     ImageView iv_goback;
 
     private int pageNo = 1;
-    private int pageSize = 10;
+    private final int pageSize = 10;
 
 
     @Override

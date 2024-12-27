@@ -288,12 +288,11 @@ public class ImageUtils {
             if (path != null) {
                 path = Uri.decode(path);
                 ContentResolver cr = context.getContentResolver();
-                StringBuffer buff = new StringBuffer();
-                buff.append("(").append(MediaStore.Images.ImageColumns.DATA).append("=")
-                        .append("'" + path + "'").append(")");
+                String buff = "(" + MediaStore.Images.ImageColumns.DATA + "=" +
+                        "'" + path + "'" + ")";
                 Cursor cur = cr.query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
                         new String[]{MediaStore.Images.ImageColumns._ID},
-                        buff.toString(), null, null);
+                        buff, null, null);
                 int index = 0;
                 for (cur.moveToFirst(); !cur.isAfterLast(); cur.moveToNext()) {
                     index = cur.getColumnIndex(MediaStore.Images.ImageColumns._ID);

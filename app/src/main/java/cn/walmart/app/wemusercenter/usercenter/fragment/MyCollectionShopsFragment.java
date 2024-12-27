@@ -52,7 +52,7 @@ public class MyCollectionShopsFragment extends BaseFragment {
     private List<Long> storeIds;
 
     private int mCurPage = 1;
-    private int mPageNum = 15;
+    private final int mPageNum = 15;
 
     @Override
     public void onSupportVisible() {
@@ -201,11 +201,7 @@ public class MyCollectionShopsFragment extends BaseFragment {
     }
 
     private void checkNoMoreData(int total) {
-        if (mCurPage * mPageNum >= total) {
-            shopsItemAdapter.setEnableLoadMore(false);
-        } else {
-            shopsItemAdapter.setEnableLoadMore(true);
-        }
+        shopsItemAdapter.setEnableLoadMore(mCurPage * mPageNum < total);
     }
 
 
@@ -270,7 +266,7 @@ public class MyCollectionShopsFragment extends BaseFragment {
             if (item.getMerchantRate() != null) {
                 ScaleRatingBar scaleRatingBar = helper.getView(R.id.ly_rating);
                 scaleRatingBar.setRating(Float.parseFloat(item.getMerchantRate()));
-                helper.setText(R.id.score_tv, item.getMerchantRate() + "");
+                helper.setText(R.id.score_tv, item.getMerchantRate());
             }
         }
     }

@@ -100,7 +100,7 @@ public class PlatformSearchFragment extends BaseFragment {
     //fragment容器
     private FrameLayout mFragmentContainer;
     private GoodsItemAdapter mGoodsItemAdapter;
-    private FuzzySearchAdapter fuzzySearchAdapter = new FuzzySearchAdapter();
+    private final FuzzySearchAdapter fuzzySearchAdapter = new FuzzySearchAdapter();
 
     // 从哪个页面进来的 (用于处理后续跳转页面)
     private String fromTag = "";

@@ -385,11 +385,7 @@ public class CardRechargeFragment extends BaseFragment implements View.OnClickLi
     }
 
     private void verifyRechargeEnable() {
-        if (choiceRechargeAmount != null && choicePaymentChannelVO != null && isVip && userMobile.getText().length() == 11) {
-            mRechargeBtn.setEnabled(true);
-        } else {
-            mRechargeBtn.setEnabled(false);
-        }
+        mRechargeBtn.setEnabled(choiceRechargeAmount != null && choicePaymentChannelVO != null && isVip && userMobile.getText().length() == 11);
     }
 
     @SuppressLint("CheckResult")
@@ -510,7 +506,7 @@ public class CardRechargeFragment extends BaseFragment implements View.OnClickLi
             return null;
         }
 
-        StringBuilder s = new StringBuilder("");
+        StringBuilder s = new StringBuilder();
         try {
             InputStreamReader in = new InputStreamReader(context.getClass().getClassLoader().getResourceAsStream("assets/" + fileName));
             BufferedReader br = new BufferedReader(in);
@@ -790,8 +786,8 @@ public class CardRechargeFragment extends BaseFragment implements View.OnClickLi
                         if (!TextUtils.isEmpty(memberInfoBean.getData().getName())) {
                             String name = memberInfoBean.getData().getName();
                             if (name.length() > 1) {
-                                buffer.append(name.substring(0, 1));
-                                String n = name.substring(1, name.length());
+                                buffer.append(name.charAt(0));
+                                String n = name.substring(1);
                                 for (int i = 0; i < n.length(); i++) {
                                     buffer.append("*");
                                 }
@@ -922,10 +918,7 @@ public class CardRechargeFragment extends BaseFragment implements View.OnClickLi
      */
     public static boolean isEMUI() {
         String manufacturer = Build.MANUFACTURER;
-        if ("HUAWEI".equalsIgnoreCase(manufacturer)) {
-            return true;
-        }
-        return false;
+        return "HUAWEI".equalsIgnoreCase(manufacturer);
     }
 
     // 选择联系人

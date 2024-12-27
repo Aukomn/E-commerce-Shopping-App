@@ -199,11 +199,11 @@ public class NormalOrderDetailFragment extends BaseFragment {
             OrderListBean.Items items = goods.get(i);
             View item = LayoutInflater.from(getContext()).inflate(R.layout.layout_group_normal_order_item, llGoodHolder, false);
             ((TextView) item.findViewById(R.id.tv_good_title)).setText(items.getProductCname());
-            ImageLoaderUtil.displayRoundImage((ImageView) item.findViewById(R.id.iv_cover), items.getProductPicPath(), ScreenUtil.dp2px(5));
+            ImageLoaderUtil.displayRoundImage(item.findViewById(R.id.iv_cover), items.getProductPicPath(), ScreenUtil.dp2px(5));
 
 
             if (TextUtils.isEmpty(items.getStandard())) {
-                ((TextView) item.findViewById(R.id.tv_good_guige)).setVisibility(View.INVISIBLE);
+                item.findViewById(R.id.tv_good_guige).setVisibility(View.INVISIBLE);
             } else {
                 if (!TextUtils.isEmpty(items.getCheckProductAttr())) {
                     ((TextView) item.findViewById(R.id.tv_good_guige)).setText("规格:" + items.getStandard() + "," + items.getCheckProductAttr());
@@ -214,7 +214,7 @@ public class NormalOrderDetailFragment extends BaseFragment {
             ((TextView) item.findViewById(R.id.tv_real_price)).setText(items.getProductPriceFinal() + "");
             ((TextView) item.findViewById(R.id.tv_price)).setText("￥" + items.getProductPriceMarket());
             ((TextView) item.findViewById(R.id.tv_price)).getPaint().setFlags(Paint.STRIKE_THRU_TEXT_FLAG);
-            ((TextView) item.findViewById(R.id.tv_num)).setText("×" + items.getProductItemNum() + "");
+            ((TextView) item.findViewById(R.id.tv_num)).setText("×" + items.getProductItemNum());
             llGoodHolder.addView(item, llGoodHolder.getChildCount() - 1);
         }
         final List<OrderListBean.Orders> ordersBeanList = result.getOrders();

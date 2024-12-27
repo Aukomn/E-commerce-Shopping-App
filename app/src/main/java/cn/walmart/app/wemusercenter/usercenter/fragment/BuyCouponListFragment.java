@@ -50,7 +50,7 @@ public class BuyCouponListFragment extends BaseFragment implements View.OnClickL
     TextView buy_record;
 
     private int pageNo = 1;
-    private int pageSize = 10;
+    private final int pageSize = 10;
 
 
     @Override

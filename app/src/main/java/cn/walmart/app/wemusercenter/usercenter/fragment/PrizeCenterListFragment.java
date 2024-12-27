@@ -47,7 +47,7 @@ public class PrizeCenterListFragment extends BaseFragment {
 
     PrizeListAdapter prizeListAdapter;
 
-    private int mCurPageNum = 1;
+    private final int mCurPageNum = 1;
 
     @Override
     protected int getLayoutId() {

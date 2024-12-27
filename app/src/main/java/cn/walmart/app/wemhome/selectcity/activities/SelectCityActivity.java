@@ -269,12 +269,8 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
     @Override
     public void onScrollStateChanged(AbsListView view, int scrollState) {
-        if (scrollState == SCROLL_STATE_TOUCH_SCROLL
-                || scrollState == SCROLL_STATE_FLING) {
-            isScroll = true;
-        } else {
-            isScroll = false;
-        }
+        isScroll = scrollState == SCROLL_STATE_TOUCH_SCROLL
+                || scrollState == SCROLL_STATE_FLING;
     }
 
     @Override
@@ -303,11 +299,11 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
      * 总城市适配器
      */
     private class CityListAdapter extends BaseAdapter {
-        private Context context;
+        private final Context context;
 
-        private List<CityEntity> cityList = new ArrayList<>();
+        private final List<CityEntity> cityList = new ArrayList<>();
         //        private List<CityEntity> hotCityList;
-        private LayoutInflater inflater;
+        private final LayoutInflater inflater;
         final int VIEW_TYPE = 2;
         final int VIEW_TYPE_LOCATION = 0;
         final int VIEW_TYPE_CITY = 1;

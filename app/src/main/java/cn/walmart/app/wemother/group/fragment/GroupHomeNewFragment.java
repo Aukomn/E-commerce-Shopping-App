@@ -172,7 +172,7 @@ public class GroupHomeNewFragment extends BaseFragment {
     /**
      * 分享id
      */
-    private String shareHermesId = "";
+    private final String shareHermesId = "";
 
     /**
      * 分享弹框
@@ -194,7 +194,7 @@ public class GroupHomeNewFragment extends BaseFragment {
     private int getCount;
 
 
-    private List<CommunityGrouponCategoryBean.DataDTO> dataDTOList = new ArrayList<>();
+    private final List<CommunityGrouponCategoryBean.DataDTO> dataDTOList = new ArrayList<>();
 
     private boolean active = true;
 

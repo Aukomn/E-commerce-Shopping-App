@@ -440,11 +440,7 @@ public class SearchAllGoodsResultFragment extends BaseFragment {
             }
         });*/
         String tuanZhangId = CacheUtil.getObject(App.getInstance(), Constants.TUAN_ZHANG_ID);
-        if (!StringUtil.isEmpty(tuanZhangId)) {
-            isTuanZhang = true;
-        } else {
-            isTuanZhang = false;
-        }
+        isTuanZhang = !StringUtil.isEmpty(tuanZhangId);
 
         getSearchGoodsList(true);
     }

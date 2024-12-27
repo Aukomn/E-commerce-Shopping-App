@@ -75,7 +75,7 @@ import timber.log.Timber;
 
 //搜索-跨境好物
 public class SearchGlobalProvider extends BaseItemProvider<SearchMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     private String mKeyWord;
 
     GoodsListAdapter goodsListAdapter;
@@ -200,11 +200,7 @@ public class SearchGlobalProvider extends BaseItemProvider<SearchMultiItem, Base
                 });
 
         String tuanZhangId = CacheUtil.getObject(App.getInstance(), Constants.TUAN_ZHANG_ID);
-        if (!StringUtil.isEmpty(tuanZhangId)) {
-            isTuanZhang = true;
-        } else {
-            isTuanZhang = false;
-        }
+        isTuanZhang = !StringUtil.isEmpty(tuanZhangId);
 
     }
 

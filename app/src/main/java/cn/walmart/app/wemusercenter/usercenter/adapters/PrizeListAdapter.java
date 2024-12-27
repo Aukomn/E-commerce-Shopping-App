@@ -24,8 +24,8 @@ import java.util.List;
  * 我的客户数据adapter
  */
 public class PrizeListAdapter extends BaseQuickAdapter<PrizeListBean.ListObj, BaseViewHolderExt> {
-    private Context context;
-    private int state;
+    private final Context context;
+    private final int state;
     OnSuccessListener onSuccessListener;
 
     public void setOnSuccessListener(OnSuccessListener onSuccessListener) {
@@ -62,8 +62,8 @@ public class PrizeListAdapter extends BaseQuickAdapter<PrizeListBean.ListObj, Ba
     }
 
     class PrizeListItemAdapter extends BaseQuickAdapter<PrizeListBean.PrizeCenterDetailVOS, BaseViewHolderExt> {
-        private int round;
-        private int state;
+        private final int round;
+        private final int state;
         public PrizeListItemAdapter(int state,Context context, List<PrizeListBean.PrizeCenterDetailVOS> data) {
             super(R.layout.prize_center_list_item_item, data);
             round = DisplayUtil.dip2px(context, 5);

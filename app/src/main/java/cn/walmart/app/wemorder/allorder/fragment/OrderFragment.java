@@ -193,7 +193,6 @@ public class OrderFragment extends BaseFragment {
             latLng = LocationAddressInfo.buildDefault().latLng;
         }
 
-        ;
         startActivity(new FlutterActivity.NewEngineIntentBuilder(HyperFlutterActivity.class)
                 .initialRoute("/sgo/order?uid=" + uid + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude)
                 .dartEntrypointArgs(FlutterConfig.getEntryArgs("order"))

@@ -584,7 +584,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                             dataDTOList.clear();
                             myreverseordercenterquerylist();
                         }
-                        showToast(result.getMsg()+"");
+                        showToast(result.getMsg());
 
                     } catch (Exception e) {
                         e.printStackTrace();

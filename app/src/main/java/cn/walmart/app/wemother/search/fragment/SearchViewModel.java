@@ -87,11 +87,7 @@ public class SearchViewModel extends BaseViewModel {
                         if (result.getData().totalCount != null && result.getData().totalCount != 0) {
                             // totalCount计算
                             int showCount = params.getPageNum() * params.getPageSize();
-                            if (showCount >= result.getData().totalCount) {
-                                result.getData().hasMore = false;
-                            } else {
-                                result.getData().hasMore = true;
-                            }
+                            result.getData().hasMore = showCount < result.getData().totalCount;
                         }
                         boolean hasMore = result.getData().hasMore;
                         if (!ObjectUtils.isEmpty(result.getData().productList)) {

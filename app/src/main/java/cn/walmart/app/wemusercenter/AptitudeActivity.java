@@ -151,8 +151,8 @@ public class AptitudeActivity extends AppCompatActivity {
     }
 
     public class ProtocolAdapter extends BaseAdapter {
-        private List<ProtocolBean> protocolList;
-        private Context context;
+        private final List<ProtocolBean> protocolList;
+        private final Context context;
 
         public ProtocolAdapter(List<ProtocolBean> protocolList, Context context) {
             super();

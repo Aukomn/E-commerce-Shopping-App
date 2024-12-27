@@ -55,7 +55,7 @@ public class InvoicingListFragment extends BaseFragment {
     TextView tv_balance;
 
     private int pageNo = 1;
-    private int pageSize = 15;
+    private final int pageSize = 15;
     private int total = 0;
     private double maxAmount;
 

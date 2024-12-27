@@ -328,7 +328,7 @@ public class SettingFragment extends BaseFragment {
         }
     }
 
-    private long mLastTouchTime = 0;
+    private final long mLastTouchTime = 0;
 
     private void showChoicePictureSourcePopup() {
         QuickPopupBuilder.with(getContext())
@@ -526,8 +526,7 @@ public class SettingFragment extends BaseFragment {
                         final byte[] bytes = bmpToByteArray(bm, urlType);
                         final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
 
-                        StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);
-                        String str = stringBuilder.toString();
+                        String str = "data:image/png;base64," + photoBase64;
                         Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
                         HashMap<String, String> map = new HashMap<>();
                         map.put("file", str);

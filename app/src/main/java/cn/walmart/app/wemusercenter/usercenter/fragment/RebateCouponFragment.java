@@ -62,7 +62,7 @@ public class RebateCouponFragment extends BaseFragment {
     TextView integral_title;
 
     private int pageNo = 1;
-    private int pageSize = 15;
+    private final int pageSize = 15;
     private int pageCount = 0;
 
     private String typeId;

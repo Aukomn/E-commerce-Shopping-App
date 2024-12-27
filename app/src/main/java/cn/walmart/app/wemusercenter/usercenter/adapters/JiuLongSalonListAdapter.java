@@ -19,7 +19,7 @@ import java.util.ArrayList;
  * Description: 沙龙预约adapter
  */
 public class JiuLongSalonListAdapter extends BaseQuickAdapter<JiuLongSalonBean.ListObj, BaseViewHolderExt> {
-    private Context mContext;
+    private final Context mContext;
     private boolean isJiuLongVip;
 
     public JiuLongSalonListAdapter(Context context, ArrayList<JiuLongSalonBean.ListObj> data) {

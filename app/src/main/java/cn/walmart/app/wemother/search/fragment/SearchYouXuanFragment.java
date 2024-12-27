@@ -129,7 +129,7 @@ public class SearchYouXuanFragment extends BaseFragment implements IGoodsCallbac
     private SortPop sortPop;
 
     private YouXuanDrawerPopupView drawerPopupView;
-    private Map<String, String> filterMap = new HashMap<>();
+    private final Map<String, String> filterMap = new HashMap<>();
     private long classifyId;
     private ShopFenLeiPop shopFenLeiPop;
     private ShopLocationPop shopLocationPop;
@@ -506,11 +506,7 @@ public class SearchYouXuanFragment extends BaseFragment implements IGoodsCallbac
 
                     List<ShopBean> itemList = searchResult.getDataList();
 
-                    if (itemList == null || itemList.isEmpty()) {
-                        refreshLayout.setEnableLoadMore(false);
-                    } else {
-                        refreshLayout.setEnableLoadMore(true);
-                    }
+                    refreshLayout.setEnableLoadMore(itemList != null && !itemList.isEmpty());
                     if (page == 1) {
                         if (navCategoryTreeResult == null || navCategoryTreeResult.isEmpty()) {
                             navCategoryTreeResult = searchResult.getNavCategoryTreeResult();

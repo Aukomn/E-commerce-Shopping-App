@@ -16,7 +16,7 @@ import java.util.List;
 public class DynamicFlexboxLayout extends FlexboxLayout {
     private View moreView;
     private boolean isOpen;
-    private LinkedHashSet<View> childs = new LinkedHashSet<>();
+    private final LinkedHashSet<View> childs = new LinkedHashSet<>();
     private int start = 0;
 
     public DynamicFlexboxLayout(Context context) {

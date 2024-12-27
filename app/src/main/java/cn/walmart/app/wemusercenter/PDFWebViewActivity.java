@@ -90,7 +90,7 @@ public class PDFWebViewActivity extends HyperBaseActivity implements View.OnClic
         webview.requestFocus();
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            webSettings.setMixedContentMode(webSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+            webSettings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         }
         webview.addJavascriptInterface(new JavascriptImgInterface(), "Android");
         webview.setWebChromeClient(new WebChromeClient() {

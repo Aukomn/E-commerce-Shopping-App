@@ -70,7 +70,7 @@ public class LinearShopAdapter extends BaseQuickAdapter<ShopBean, BaseViewHolder
         }
         holder.setText(R.id.tv_start_price, sb.toString());
         holder.setGone(R.id.tv_start_price, bean.getMinPrice() != 0);
-        holder.setText(R.id.tv_distance, "" + bean.getAwayFrom());
+        holder.setText(R.id.tv_distance, bean.getAwayFrom());
         //商品
         RecyclerView recycleView = holder.getView(R.id.recyclerView);
         recycleView.setLayoutManager(new LinearLayoutManager(holder.itemView.getContext(), RecyclerView.HORIZONTAL, false));
@@ -216,7 +216,7 @@ public class LinearShopAdapter extends BaseQuickAdapter<ShopBean, BaseViewHolder
             params.height = ViewGroup.LayoutParams.WRAP_CONTENT;
         }else {
             helper.setImageResource(R.id.expand_all,R.mipmap.expand_all_icon);
-            params.height = DensityUtils.dip2px(helper.itemView.getContext(),28);;
+            params.height = DensityUtils.dip2px(helper.itemView.getContext(),28);
         }
         ly_promotion_coupon.setLayoutParams(params);
 

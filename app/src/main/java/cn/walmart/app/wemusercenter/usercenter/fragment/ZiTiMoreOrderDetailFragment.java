@@ -147,7 +147,7 @@ public class ZiTiMoreOrderDetailFragment extends BaseFragment {
         ((TextView) findViewById(R.id.tv_user_name)).setText(lastOrder.getGoodReceiverName());
 
         if (TextUtils.isEmpty(lastOrder.getMobile())) {
-            ((TextView) findViewById(R.id.tv_phone_num)).setVisibility(View.GONE);
+            findViewById(R.id.tv_phone_num).setVisibility(View.GONE);
         } else {
             tv_phone_num.setText(lastOrder.getMobile());
         }
@@ -306,6 +306,7 @@ public class ZiTiMoreOrderDetailFragment extends BaseFragment {
             for(ZiTiOrderListBean.Data data : items.getAllZiTiData()){
                 if (!data.getChecked()) {
                     select = false;
+                    break;
                 }
             }
         }

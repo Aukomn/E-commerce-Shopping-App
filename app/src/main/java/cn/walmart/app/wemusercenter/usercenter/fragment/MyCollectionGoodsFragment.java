@@ -62,7 +62,7 @@ public class MyCollectionGoodsFragment extends BaseFragment {
 
     private GoodsItemAdapter goodsItemAdapter;
     private int mCurPage = 1;
-    private int mPageNum = 15;
+    private final int mPageNum = 15;
 
     @Override
     public void onSupportVisible() {
@@ -265,11 +265,7 @@ public class MyCollectionGoodsFragment extends BaseFragment {
     }
 
     private void checkNoMoreData(int total) {
-        if (mCurPage * mPageNum >= total) {
-            goodsItemAdapter.setEnableLoadMore(false);
-        } else {
-            goodsItemAdapter.setEnableLoadMore(true);
-        }
+        goodsItemAdapter.setEnableLoadMore(mCurPage * mPageNum < total);
     }
 
     /**
@@ -321,7 +317,7 @@ public class MyCollectionGoodsFragment extends BaseFragment {
 
             if (item.getTypeOfOperation() != null && !TextUtils.isEmpty(item.getTypeOfOperation().getIconText())) {
 //                设置对应商品名称标签
-                SpanUtils.setGoodsName1(getContext(), (TextView) helper.getView(R.id.tv_good_title), item.getTypeOfOperation().getIconText(),item.getTypeOfOperation().getBgColor(),item.getTypeOfOperation().getFontColor(), item.getChineseName());
+                SpanUtils.setGoodsName1(getContext(), helper.getView(R.id.tv_good_title), item.getTypeOfOperation().getIconText(),item.getTypeOfOperation().getBgColor(),item.getTypeOfOperation().getFontColor(), item.getChineseName());
             } else {
                 helper.setText(R.id.tv_good_title, item.getChineseName());
             }

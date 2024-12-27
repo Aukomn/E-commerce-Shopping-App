@@ -75,7 +75,7 @@ import timber.log.Timber;
 
 //搜索-团购优惠
 public class SearchGroupDiscountProvider extends BaseItemProvider<SearchMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     private String mKeyWord;
 
     GoodsListAdapter goodsListAdapter;
@@ -202,11 +202,7 @@ public class SearchGroupDiscountProvider extends BaseItemProvider<SearchMultiIte
                 });
 
         String tuanZhangId = CacheUtil.getObject(App.getInstance(), Constants.TUAN_ZHANG_ID);
-        if (!StringUtil.isEmpty(tuanZhangId)) {
-            isTuanZhang = true;
-        } else {
-            isTuanZhang = false;
-        }
+        isTuanZhang = !StringUtil.isEmpty(tuanZhangId);
     }
 
     //获取价格

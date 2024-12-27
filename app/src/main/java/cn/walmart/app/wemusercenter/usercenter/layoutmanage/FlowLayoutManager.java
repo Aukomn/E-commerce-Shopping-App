@@ -14,7 +14,7 @@ public class FlowLayoutManager extends RecyclerView.LayoutManager {
     private int mFirstVisiPos;//屏幕可见的第一个View的Position
     private int mLastVisiPos;//屏幕可见的最后一个View的Position
 
-    private SparseArray<Rect> mItemRects;//key 是View的position，保存View的bounds 和 显示标志，
+    private final SparseArray<Rect> mItemRects;//key 是View的position，保存View的bounds 和 显示标志，
 
 
 

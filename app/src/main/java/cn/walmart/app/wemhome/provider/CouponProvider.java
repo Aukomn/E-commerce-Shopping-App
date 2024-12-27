@@ -61,8 +61,8 @@ import timber.log.Timber;
 
 //首页挂件-优惠券
 public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
-    private String TAG = this.getClass().getSimpleName();
+    private final BaseFragment mFragment;
+    private final String TAG = this.getClass().getSimpleName();
     private BaseViewHolderExt mHelper;
     private String mModuleId;
     private int mBgStyle;

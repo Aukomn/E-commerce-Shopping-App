@@ -67,12 +67,12 @@ public class CommentCenterListFragment extends BaseFragment {
     //类型
     private int mType;
     //页码
-    private int page = 1;
+    private final int page = 1;
     private String status = "1070";//待评价
 
     boolean isGroup;
 
-    private int PAGE_SIZE = 10;
+    private final int PAGE_SIZE = 10;
 
     @Override
     protected int getLayoutId() {

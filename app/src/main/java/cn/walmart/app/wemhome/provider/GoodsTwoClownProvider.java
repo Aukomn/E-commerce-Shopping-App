@@ -63,14 +63,14 @@ import timber.log.Timber;
  * 商品组件--瀑布流
  */
 public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     CmsHomeAdapter cmsHomeAdapter;
     //是否是最后一个挂件
     private boolean isLastWidgets;
     //背景色
     String pageBgColor;
-    private String TAG = this.getClass().getSimpleName();
-    private List<GoodModuleDataBean.ListObj> mCatList = new ArrayList<>(); //  商品列表
+    private final String TAG = this.getClass().getSimpleName();
+    private final List<GoodModuleDataBean.ListObj> mCatList = new ArrayList<>(); //  商品列表
     private RecyclerView recommendGoodsRV;
     private StaggeredGridLayoutManager layoutManager;
     //  商品列表adapter

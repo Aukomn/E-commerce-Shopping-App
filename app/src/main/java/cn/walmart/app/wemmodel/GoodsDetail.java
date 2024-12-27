@@ -82,10 +82,7 @@ public class GoodsDetail {
      * @return 首页活动商品才显示原价
      */
     public boolean isActiveGoods() {
-        if (activityDetail != null || preshellDetail != null || batchpriceDetail != null) {
-            return true;
-        }
-        return false;
+        return activityDetail != null || preshellDetail != null || batchpriceDetail != null;
     }
 
     /**

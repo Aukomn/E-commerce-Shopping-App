@@ -193,6 +193,7 @@ public class ZiTiOrderDetailFragment extends BaseFragment {
         for (OrderListBean.Items item : data) {
             if (!item.getChecked()) {
                 select = false;
+                break;
             }
         }
         if (select) {
@@ -217,7 +218,7 @@ public class ZiTiOrderDetailFragment extends BaseFragment {
 
 
         if (TextUtils.isEmpty(data.getGoodReceiverMobile())) {
-            ((TextView) findViewById(R.id.tv_phone_num)).setVisibility(View.GONE);
+            findViewById(R.id.tv_phone_num).setVisibility(View.GONE);
         } else {
             tv_phone_num.setText(data.getGoodReceiverMobile());
         }

@@ -35,7 +35,7 @@ public class ZiTiItemAdapter extends BaseQuickAdapter<GroupReciverBean.ItemBean,
             view1.setVisibility(View.VISIBLE);
             View view = helper.getView(R.id.fl_middle_holder_one);
             view.setVisibility(View.GONE);
-            ImageLoaderUtil.displayPartialRoundImage(((ImageView) helper.getView(R.id.iv_image)), item.getPictureList().get(0), new ImageLoaderUtil.PartialRound(size, size, size, size));
+            ImageLoaderUtil.displayPartialRoundImage(helper.getView(R.id.iv_image), item.getPictureList().get(0), new ImageLoaderUtil.PartialRound(size, size, size, size));
             helper.setText(R.id.tv_name, item.getProductCname());
 //            helper.setText(R.id.tv_style, "商品规格:" + item.getExtField3());
             helper.setText(R.id.tv_total_order_num_two, "共" + item.getTotalProductNum() + "件");
@@ -45,11 +45,11 @@ public class ZiTiItemAdapter extends BaseQuickAdapter<GroupReciverBean.ItemBean,
             view1.setVisibility(View.GONE);
             View view = helper.getView(R.id.fl_middle_holder_one);
             view.setVisibility(View.VISIBLE);
-            ImageLoaderUtil.displayPartialRoundImage(((ImageView) helper.getView(R.id.iv_order_pic_one)), item.getPictureList().get(0), new ImageLoaderUtil.PartialRound(size, size, size, size));
-            ImageLoaderUtil.displayPartialRoundImage(((ImageView) helper.getView(R.id.iv_order_pic_two)), item.getPictureList().get(1), new ImageLoaderUtil.PartialRound(size, size, size, size));
+            ImageLoaderUtil.displayPartialRoundImage(helper.getView(R.id.iv_order_pic_one), item.getPictureList().get(0), new ImageLoaderUtil.PartialRound(size, size, size, size));
+            ImageLoaderUtil.displayPartialRoundImage(helper.getView(R.id.iv_order_pic_two), item.getPictureList().get(1), new ImageLoaderUtil.PartialRound(size, size, size, size));
             if (conut == 3) {
                 helper.setVisible(R.id.iv_order_pic_three, true);
-                ImageLoaderUtil.displayPartialRoundImage(((ImageView) helper.getView(R.id.iv_order_pic_three)), item.getPictureList().get(2), new ImageLoaderUtil.PartialRound(size, size, size, size));
+                ImageLoaderUtil.displayPartialRoundImage(helper.getView(R.id.iv_order_pic_three), item.getPictureList().get(2), new ImageLoaderUtil.PartialRound(size, size, size, size));
             } else {
                 helper.setVisible(R.id.iv_order_pic_three, false);
             }

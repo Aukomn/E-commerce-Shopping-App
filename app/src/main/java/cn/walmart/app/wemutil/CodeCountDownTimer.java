@@ -11,7 +11,7 @@ import cn.walmart.app.R;
 
 
 public class CodeCountDownTimer extends CountDownTimer {
-    private TextView bt;//声明一个Button
+    private final TextView bt;//声明一个Button
     public Context context;
     //构造方法里面添加Button
     public CodeCountDownTimer(Context context, long millisInFuture, long countDownInterval, TextView mButton) {
@@ -23,7 +23,7 @@ public class CodeCountDownTimer extends CountDownTimer {
     @Override
     public void onTick(long l) {
         bt.setClickable(false);
-        bt.setText(""+l / 1000 + "s");//60s后显示变化的内容
+        bt.setText(l / 1000 + "s");//60s后显示变化的内容
         bt.setTextColor(ContextCompat.getColor(context, R.color.yanzhengma_whq));
         bt.setTextSize(16);
 //        bt.setBackgroundResource(R.color.white);//点击后按钮的颜色

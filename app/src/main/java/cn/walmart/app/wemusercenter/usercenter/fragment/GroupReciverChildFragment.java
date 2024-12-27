@@ -150,11 +150,7 @@ public class GroupReciverChildFragment extends BaseFragment {
     }
 
     private void checkNoMoreData(GroupReciverBean restut) {
-        if (mCurPage * 99 < restut.getTotal()) {
-            mGroupReveiveItemAdapter.setEnableLoadMore(true);
-        } else {
-            mGroupReveiveItemAdapter.setEnableLoadMore(false);
-        }
+        mGroupReveiveItemAdapter.setEnableLoadMore(mCurPage * 99 < restut.getTotal());
         mCurPage++;
     }
 

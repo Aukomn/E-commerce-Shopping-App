@@ -65,11 +65,7 @@ public class CouponVO implements ICoupon {
         final double paymentAmountNum = Double.parseDouble(paymentAmount);
         final double limitAmountNum = Double.parseDouble(limitAmount);
 
-        if (paymentAmountNum < limitAmountNum) {
-            return false;
-        }
-
-        return true;
+        return !(paymentAmountNum < limitAmountNum);
     }
 
     public String getCouponStateDesc() {

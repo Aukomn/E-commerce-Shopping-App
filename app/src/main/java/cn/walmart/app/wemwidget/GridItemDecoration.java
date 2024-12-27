@@ -9,8 +9,8 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 public class GridItemDecoration extends RecyclerView.ItemDecoration{
-    private int hSpace;
-    private int vSpace;
+    private final int hSpace;
+    private final int vSpace;
     private int spanCount = -1;
     public GridItemDecoration(int horizontal,int vertical) {
         hSpace = horizontal;

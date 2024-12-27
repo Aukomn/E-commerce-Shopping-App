@@ -930,7 +930,7 @@ public class OrderListFragment extends BaseFragment {
         if (viewModel == null) {
             return;
         }
-        Log.d("===params==","=="+params.toString());
+        Log.d("===params==","=="+ params);
         viewModel.getOrderList(OrderListFragment.this, params, loading);
 
     }

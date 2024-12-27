@@ -16,7 +16,7 @@ import java.util.ArrayList;
  * Description: jiu long预约adapter
  */
 public class JiuLongInterestsListAdapter extends BaseQuickAdapter<JiuLongInterestsBean.Data, BaseViewHolderExt> {
-    private Context mContext;
+    private final Context mContext;
     private boolean isVip;
 
     public JiuLongInterestsListAdapter(Context context, ArrayList<JiuLongInterestsBean.Data> data) {

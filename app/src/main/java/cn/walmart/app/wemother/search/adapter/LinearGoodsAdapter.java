@@ -162,11 +162,7 @@ public class LinearGoodsAdapter extends BaseQuickAdapter<GoodsSearchBean.Product
 
 
         String tuanZhangId = CacheUtil.getObject(App.getInstance(), Constants.TUAN_ZHANG_ID);
-        if (!StringUtil.isEmpty(tuanZhangId)) {
-            isTuanZhang = true;
-        } else {
-            isTuanZhang = false;
-        }
+        isTuanZhang = !StringUtil.isEmpty(tuanZhangId);
 
 
        // holder.setGone(R.id.ly_share_view, isTuanZhang && bean.isLianSheng());

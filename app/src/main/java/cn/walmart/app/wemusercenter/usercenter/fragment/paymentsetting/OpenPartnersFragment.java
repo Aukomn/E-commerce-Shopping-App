@@ -326,7 +326,7 @@ public class OpenPartnersFragment extends BaseFragment {
                         GeocodeAddress geocodeAddress = geocodeResult.getGeocodeAddressList().get(0);
                         String adcode= geocodeAddress.getAdcode();//区域编码
                         selectCode = adcode;
-                        Log.e("地理编码", geocodeAddress.getAdcode()+"");
+                        Log.e("地理编码", geocodeAddress.getAdcode());
 
                     }
                 }

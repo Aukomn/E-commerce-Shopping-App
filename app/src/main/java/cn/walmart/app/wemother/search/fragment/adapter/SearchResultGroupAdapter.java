@@ -44,9 +44,9 @@ import timber.log.Timber;
  */
 public class SearchResultGroupAdapter extends BaseQuickAdapter<GroupSearchListBean, BaseViewHolderExt> {
 
-    private Context mContext;
+    private final Context mContext;
 
-    private String tuanZhangId;
+    private final String tuanZhangId;
 
     public SearchResultGroupAdapter(Context context, @Nullable List<GroupSearchListBean> data) {
         super(R.layout.provider_search_group_item, data);
@@ -101,11 +101,7 @@ public class SearchResultGroupAdapter extends BaseQuickAdapter<GroupSearchListBe
                     //非团长身份
                     helper.setVisible(R.id.tv_share_earn, false);
                 }
-                if (item.getStockNum()==0) {
-                    helper.setGone(R.id.ll_shop_sell_out, true);
-                } else {
-                    helper.setGone(R.id.ll_shop_sell_out, false);
-                }
+                helper.setGone(R.id.ll_shop_sell_out, item.getStockNum() == 0);
             }
         };
         recyclerView.setAdapter(mAdapter);

@@ -18,7 +18,7 @@ import java.util.ArrayList;
  * Description: vip预约adapter
  */
 public class VipInterestsListAdapter extends BaseQuickAdapter<VipInterestsBean.Data, BaseViewHolderExt> {
-    private Context mContext;
+    private final Context mContext;
     private boolean isVip;
 
     public VipInterestsListAdapter(Context context, ArrayList<VipInterestsBean.Data> data) {

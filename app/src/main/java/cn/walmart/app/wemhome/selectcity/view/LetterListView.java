@@ -21,7 +21,7 @@ public class LetterListView extends View {
     int choose = -1;
     Paint paint = new Paint();
     boolean showBkg = false;
-    private Context mContext;
+    private final Context mContext;
     private int singleHeight;
     private int bgPaddingSize;
     private Paint paintCircle;

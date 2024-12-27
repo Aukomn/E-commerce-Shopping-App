@@ -224,7 +224,7 @@ public class BottomGuiGePop extends BasePopupWindow implements CenterGuiGeAdapte
                     }
                 }
             }
-            Log.e("szfdzf","guige:"+list.toString());
+            Log.e("szfdzf","guige:"+ list);
             adapter.setNewData(list);
         }
     }
@@ -521,14 +521,13 @@ public class BottomGuiGePop extends BasePopupWindow implements CenterGuiGeAdapte
      */
     public void getBanner(String goodsId) {
 
-        StringBuilder sb = new StringBuilder("{");
-        sb.append("\"mpIds\"").append(":").append("[\"" + goodsId + "\"]").append(",");
-        sb.append("\"companyId\"").append(":").append("3000").append(",");
-        sb.append("\"platformId\"").append(":").append("3").append(",");
-        sb.append("\"type\"").append(":").append("0");
-        sb.append("}");
+        String sb = "{" + "\"mpIds\"" + ":" + "[\"" + goodsId + "\"]" + "," +
+                "\"companyId\"" + ":" + "3000" + "," +
+                "\"platformId\"" + ":" + "3" + "," +
+                "\"type\"" + ":" + "0" +
+                "}";
 
-        RequestBody requestBody = MultipartBody.create(MediaType.parse("text/plain"), sb.toString());
+        RequestBody requestBody = MultipartBody.create(MediaType.parse("text/plain"), sb);
 
         RetrofitClient.getInstance().getNewApiService()
                 .getGoodsBanner(requestBody)

@@ -91,7 +91,7 @@ public class GoodsDetailBean implements MultiItemEntity {
     public TypeOfOperationBean typeOfOperation;//标签
     public long startDeliveryOrPickUpTime;
     public long endDeliveryOrPickUpTime;
-    private int itemType;
+    private final int itemType;
     public List<ServiceBean> serviceBeans = new ArrayList<>();//服务
     public boolean isCouponGoods;//是否是券商品
     public ServicePlanBean.ContentObject contentObject;//服务套餐

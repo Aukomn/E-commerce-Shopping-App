@@ -245,7 +245,7 @@ public class InvoicingNewFragment extends BaseFragment {
 
 
         }
-        Log.d("===开发票==","=="+option.toString());
+        Log.d("===开发票==","=="+ option);
         showLoading();
         RetrofitClient.getInstance().getNewApiService()
                 .requestBillingApplyNew(option)
@@ -295,7 +295,7 @@ public class InvoicingNewFragment extends BaseFragment {
             option.put("phone", et_SPRenphoneQY.getText().toString());
 
         }
-        Log.d("===再次开发票==","=="+option.toString());
+        Log.d("===再次开发票==","=="+ option);
 
         showLoading();
         RetrofitClient.getInstance().getNewApiService()

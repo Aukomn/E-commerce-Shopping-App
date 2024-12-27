@@ -24,7 +24,7 @@ import java.util.List;
 public class ZiTiVerificationRecordsGoodAdapter extends BaseQuickAdapter<NewVerIficationBean, BaseViewHolderExt> {
 
 
-    private Context context;
+    private final Context context;
 
     public ZiTiVerificationRecordsGoodAdapter(Context context, @Nullable List<NewVerIficationBean> data) {
         super(R.layout.ziti_verification_records_goods_list, data);

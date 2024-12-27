@@ -459,11 +459,7 @@ public class OrderChildFragment extends BaseFragment {
                 break;
         }
         mOrderItemAdapter.loadMoreComplete();
-        if (mPageNum * 10 >= total) {
-            mOrderItemAdapter.setEnableLoadMore(false);
-        } else {
-            mOrderItemAdapter.setEnableLoadMore(true);
-        }
+        mOrderItemAdapter.setEnableLoadMore(mPageNum * 10 < total);
         mPageNum++;
     }
 

@@ -19,7 +19,7 @@ import java.util.List;
 import razerdp.basepopup.BasePopupWindow;
 
 public class ConnectPop extends BasePopupWindow {
-    private BaseFragment fragment;
+    private final BaseFragment fragment;
     private RecyclerView recyclerView;
     private ConnectAdapter adapter;
     private RelativeLayout rl_root;

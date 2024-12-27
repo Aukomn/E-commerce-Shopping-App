@@ -69,8 +69,8 @@ public class CashCouponFragment extends BaseFragment {
     LinearLayout ll_bg_item;
 
     private int pageNo = 1;
-    private int pageSize = 15;
-    private int pageCount = 0;
+    private final int pageSize = 15;
+    private final int pageCount = 0;
 
     private String typeId;
 

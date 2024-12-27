@@ -47,7 +47,7 @@ public class JiuLongDetailsListFragment extends BaseFragment implements View.OnC
     ImageView iv_goback;
 
     private int pageNo = 1;
-    private int pageSize = 15;
+    private final int pageSize = 15;
 
 
     @Override

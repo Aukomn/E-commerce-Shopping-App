@@ -858,7 +858,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                         if (result != null && result.isSuccessful()) {
                             pop();
                         }
-                        showToast(result.getMsg()+"");
+                        showToast(result.getMsg());
 
 
 

@@ -35,8 +35,8 @@ import java.util.List;
  */
 public class ZiTiOrderListAdapter extends BaseQuickAdapter<ZiTiOrderListClassification, BaseViewHolderExt> {
 
-    private Context context;
-    private BaseFragment fragment;
+    private final Context context;
+    private final BaseFragment fragment;
 
     public ZiTiOrderListAdapter(BaseFragment fragment,Context context, @Nullable List<ZiTiOrderListClassification> data) {
         super(R.layout.fragment_user_center_ziti_order_list, data);
@@ -79,7 +79,7 @@ public class ZiTiOrderListAdapter extends BaseQuickAdapter<ZiTiOrderListClassifi
         }
 
         //核销完的时候，刷新界面。如果该笔订单全部核销，则隐藏不显示
-        if (allVerifiedNum == false){
+        if (!allVerifiedNum){
             CardView cv_item = helper.getView(R.id.cv_item);
             cv_item.setVisibility(View.GONE);
             ViewGroup.LayoutParams layoutParams = cv_item.getLayoutParams();
@@ -214,6 +214,7 @@ public class ZiTiOrderListAdapter extends BaseQuickAdapter<ZiTiOrderListClassifi
         for (ZiTiOrderListBean.Data item : data) {
             if (!item.getChecked()) {
                 select = false;
+                break;
             }
         }
         if (select) {

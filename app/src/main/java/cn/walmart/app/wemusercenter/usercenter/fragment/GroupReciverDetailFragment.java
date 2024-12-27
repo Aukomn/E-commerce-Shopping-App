@@ -131,16 +131,16 @@ public class GroupReciverDetailFragment extends BaseFragment {
             GroupReciverDetailBean.DataBean.ItemListBean itemListBean = restut.getData().getItemList().get(i);
             View item = LayoutInflater.from(getContext()).inflate(R.layout.item_group_good, goodList, false);
             ((ImageView) item.findViewById(R.id.iv_select)).setImageResource(R.mipmap.icon_ziti_selected);
-            ImageLoaderUtil.displayPartialRoundImage((ImageView) item.findViewById(R.id.iv_cover), itemListBean.getProductPicPath(), new ImageLoaderUtil.PartialRound(round, round, round, round));
+            ImageLoaderUtil.displayPartialRoundImage(item.findViewById(R.id.iv_cover), itemListBean.getProductPicPath(), new ImageLoaderUtil.PartialRound(round, round, round, round));
             ((TextView) item.findViewById(R.id.tv_good_title)).setText(itemListBean.getProductCname());
-            ((TextView) item.findViewById(R.id.tv_good_guige)).setVisibility(View.GONE);//不显示规格
-            ((TextView) item.findViewById(R.id.tv_real_price)).setVisibility(View.GONE);//不显示价格
+            item.findViewById(R.id.tv_good_guige).setVisibility(View.GONE);//不显示规格
+            item.findViewById(R.id.tv_real_price).setVisibility(View.GONE);//不显示价格
             item.findViewById(R.id.tv_price_pre).setVisibility(View.GONE);
 //            if (itemListBean.getProductPriceSale() >= itemListBean.getProductItemAmount()) {
 //                ((TextView) item.findViewById(R.id.tv_price)).setText("￥" + itemListBean.getProductItemAmount());
 //                ((TextView) item.findViewById(R.id.tv_price)).getPaint().setFlags(Paint.STRIKE_THRU_TEXT_FLAG);
 //            } else {
-            ((TextView) item.findViewById(R.id.tv_price)).setVisibility(View.GONE);//不显示原价
+            item.findViewById(R.id.tv_price).setVisibility(View.GONE);//不显示原价
 //            }
             switch (restut.getData().getPackageStatus()) {
                 case 3000:
@@ -148,7 +148,7 @@ public class GroupReciverDetailFragment extends BaseFragment {
                     break;
                 case 3030:
                     ((TextView) item.findViewById(R.id.tv_good_num)).setText("发货:  " + itemListBean.getProductItemOutNum());
-                    ((TextView) item.findViewById(R.id.tv_reciver_num)).setVisibility(View.VISIBLE);
+                    item.findViewById(R.id.tv_reciver_num).setVisibility(View.VISIBLE);
                     ((TextView) item.findViewById(R.id.tv_reciver_num)).setText("实收:  " + itemListBean.getProductItemOutNum());
                     break;
             }

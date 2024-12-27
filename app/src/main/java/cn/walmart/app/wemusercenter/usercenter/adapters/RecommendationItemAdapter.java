@@ -22,8 +22,8 @@ import java.util.List;
  */
 public class RecommendationItemAdapter extends BannerAdapter<UserCenterHomePageAdPager.DataBean.PERSIONALHOMEPAGEBean, BaseViewHolderExt> {
 
-    private Fragment fragment;
-    private View.OnClickListener onClickListener;
+    private final Fragment fragment;
+    private final View.OnClickListener onClickListener;
 
     public RecommendationItemAdapter(Fragment fragment, List<UserCenterHomePageAdPager.DataBean.PERSIONALHOMEPAGEBean> datas, View.OnClickListener onClickListener) {
         super(datas);

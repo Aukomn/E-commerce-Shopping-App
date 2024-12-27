@@ -142,7 +142,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     // 搜索字段
     private String mKeyword = "";
 
-    private int page = 1;
+    private final int page = 1;
     private LinearLayoutManager linearLayoutManager;
     private StaggeredGridLayoutManager gridLayoutManager;
     private SortPop sortPop;
@@ -159,18 +159,18 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
      * "23","积分价格从低到高",
      * "24", "积分价格从高到低"
      */
-    private String sortType = "10";
+    private final String sortType = "10";
     private CustomDrawerPopupView drawerPopupView;
-    private Map<String, String> filterMap = new HashMap<>();
+    private final Map<String, String> filterMap = new HashMap<>();
     private boolean isGlobal;//是否是全球购
     private String storeId;
     private boolean isJinXuan;
 
-    private SearchAdapter mAdapter = new SearchAdapter(new ArrayList<>());
+    private final SearchAdapter mAdapter = new SearchAdapter(new ArrayList<>());
 
     private SearchViewModel viewModel;
     private GoodsDetailsViewModel detailsViewModel;
-    private CategoryProductReq params = new CategoryProductReq();
+    private final CategoryProductReq params = new CategoryProductReq();
     private boolean searchMode = true;//搜索模式，见底后转为，推荐模式
 
     public static SearchAllFragment newInstance(String keyword) {
@@ -972,11 +972,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         if (refreshLayout != null) {
             refreshLayout.finishRefresh();//完成刷新
             refreshLayout.finishLoadMore();
-            if (itemList == null || itemList.isEmpty()) {
-                refreshLayout.setEnableLoadMore(false);
-            } else {
-                refreshLayout.setEnableLoadMore(true);
-            }
+            refreshLayout.setEnableLoadMore(itemList != null && !itemList.isEmpty());
         }
         if (page == 1) {
             ((BaseQuickAdapter) recyclerView.getAdapter()).setNewData(itemList);
@@ -1065,7 +1061,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         });
     }
 
-    private List<CartListBean.ProductList> cartList = new ArrayList<>();
+    private final List<CartListBean.ProductList> cartList = new ArrayList<>();
 
     protected void getCartInfo(String mpId, int minPurchaseQty, int minPurchaserTurn, int multiple, GoodsSearchBean.ProductList productData) {
         Map<String, Object> options = new HashMap<>();

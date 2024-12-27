@@ -62,7 +62,7 @@ public class GridGoodsAdapter extends BaseQuickAdapter<GoodsSearchBean.ProductLi
 
     private final int itemWidth;
     private IGoodsCallback iGoodsCallback;
-    private boolean isVisibleShopName;
+    private final boolean isVisibleShopName;
     //是否是团长
     boolean isTuanZhang;
     public GridGoodsAdapter(@Nullable @org.jetbrains.annotations.Nullable List<GoodsSearchBean.ProductList> data, int itemWidth) {
@@ -334,11 +334,7 @@ public class GridGoodsAdapter extends BaseQuickAdapter<GoodsSearchBean.ProductLi
         }*/
 
         String tuanZhangId = CacheUtil.getObject(App.getInstance(), Constants.TUAN_ZHANG_ID);
-        if (!StringUtil.isEmpty(tuanZhangId)) {
-            isTuanZhang = true;
-        } else {
-            isTuanZhang = false;
-        }
+        isTuanZhang = !StringUtil.isEmpty(tuanZhangId);
 
         /*LinearLayout ly_share_view=holder.getView(R.id.ly_share_view);
         if (isTuanZhang && bean.isLianSheng()){

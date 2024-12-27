@@ -105,7 +105,7 @@ public class LookInvoiceFragment extends BaseFragment {
                 pop();
                 break;
             case R.id.commit_btn:
-                start(LookInvoicingFragment.newInstance(imageUrl+"", ""));
+                start(LookInvoicingFragment.newInstance(imageUrl, ""));
                 break;
         }
     }
@@ -164,12 +164,12 @@ public class LookInvoiceFragment extends BaseFragment {
         if(dataDTO.invoiceType==1){
             tv_invoiceType.setText("电子普通发票");
         }
-        tv_FKFText.setText(""+dataDTO.invoiceTitleContent);
+        tv_FKFText.setText(dataDTO.invoiceTitleContent);
         tv_SKFText.setText("沃尔玛");
         tv_InvoiceMoney.setText("￥"+dataDTO.invoiceValue);
-        tv_ShengQTime.setText(""+dataDTO.createTime);
-        tv_PhoneNum.setText(""+dataDTO.goodReceiverMobile);
-        tv_email.setText(""+dataDTO.goodReceiverMail);
+        tv_ShengQTime.setText(dataDTO.createTime);
+        tv_PhoneNum.setText(dataDTO.goodReceiverMobile);
+        tv_email.setText(dataDTO.goodReceiverMail);
     }
 
 }

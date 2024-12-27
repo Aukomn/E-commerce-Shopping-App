@@ -48,7 +48,7 @@ import cn.walmart.app.wemwidget.BaseViewHolderExt;
  * 首页金刚区组件（大金刚+小金刚）
  */
 public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public MainNavigationProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;

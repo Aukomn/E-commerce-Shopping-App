@@ -30,11 +30,11 @@ public class GroupOrderItemAdapter extends BaseQuickAdapter<GroupOrderBean.DataB
     /**
      * 哪个页面
      */
-    private int mOrderType;
+    private final int mOrderType;
     /**
      * 哪个子页面
      */
-    private int mOrderPos;
+    private final int mOrderPos;
 
     public GroupOrderItemAdapter(int mOrderType, int orderPos, @Nullable List<GroupOrderBean.DataBean> data) {
         super(R.layout.fragment_user_center_ziti_list_item, data);
@@ -151,7 +151,7 @@ public class GroupOrderItemAdapter extends BaseQuickAdapter<GroupOrderBean.DataB
         helper.setText(R.id.tv_order_kind, item.getGroupTypeStr());
         helper.setText(R.id.tv_order_num, "订单号:" + item.getOrderCode());
         helper.setText(R.id.tv_order_statue, item.getOrderStatusStr());
-        ImageLoaderUtil.displayCircleImage(((ImageView) helper.getView(R.id.iv_head)), item.getHeadPicUrl());
+        ImageLoaderUtil.displayCircleImage(helper.getView(R.id.iv_head), item.getHeadPicUrl());
         helper.setText(R.id.tv_nick, item.getUserName());
         helper.setText(R.id.tv_name, "提货人:" + item.getGoodReceiverName());
         helper.setText(R.id.tv_order_time, "下单时间:" + item.getOrderCreateTimeStr());
@@ -167,7 +167,7 @@ public class GroupOrderItemAdapter extends BaseQuickAdapter<GroupOrderBean.DataB
 
 
         int size = ScreenUtil.dp2px(5);
-        ImageLoaderUtil.displayPartialRoundImage(((ImageView) helper.getView(R.id.iv_order_pic_one)), item.getItems().get(0).getProductPicPath(), new ImageLoaderUtil.PartialRound(size, size, size, size));
+        ImageLoaderUtil.displayPartialRoundImage(helper.getView(R.id.iv_order_pic_one), item.getItems().get(0).getProductPicPath(), new ImageLoaderUtil.PartialRound(size, size, size, size));
         if (item.getItems().size() == 1) {
             helper.setVisible(R.id.ll_good_guige_holder, true);
             helper.setVisible(R.id.iv_order_pic_two, false);
@@ -182,10 +182,10 @@ public class GroupOrderItemAdapter extends BaseQuickAdapter<GroupOrderBean.DataB
         } else {
             helper.setVisible(R.id.ll_good_guige_holder, false);
             helper.setVisible(R.id.iv_order_pic_two, true);
-            ImageLoaderUtil.displayPartialRoundImage(((ImageView) helper.getView(R.id.iv_order_pic_two)), item.getItems().get(1).getProductPicPath(), new ImageLoaderUtil.PartialRound(size, size, size, size));
+            ImageLoaderUtil.displayPartialRoundImage(helper.getView(R.id.iv_order_pic_two), item.getItems().get(1).getProductPicPath(), new ImageLoaderUtil.PartialRound(size, size, size, size));
             if (item.getItems().size() == 3) {
                 helper.setVisible(R.id.iv_order_pic_three, true);
-                ImageLoaderUtil.displayPartialRoundImage(((ImageView) helper.getView(R.id.iv_order_pic_three)), item.getItems().get(2).getProductPicPath(), new ImageLoaderUtil.PartialRound(size, size, size, size));
+                ImageLoaderUtil.displayPartialRoundImage(helper.getView(R.id.iv_order_pic_three), item.getItems().get(2).getProductPicPath(), new ImageLoaderUtil.PartialRound(size, size, size, size));
             } else {
                 helper.setVisible(R.id.iv_order_pic_three, false);
             }

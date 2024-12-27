@@ -43,7 +43,7 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 
 public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, BaseViewHolder> {
 
-    private int itemWidth;
+    private final int itemWidth;
 
     public GoodsListItemAdapter() {
         super(R.layout.wem_item_goods_list_item_view);

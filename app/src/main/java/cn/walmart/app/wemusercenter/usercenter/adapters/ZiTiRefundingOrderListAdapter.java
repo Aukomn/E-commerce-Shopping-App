@@ -24,7 +24,7 @@ import java.util.List;
  */
 public class ZiTiRefundingOrderListAdapter extends BaseQuickAdapter<ZiTiOrderListClassification, BaseViewHolderExt> {
 
-    private Context context;
+    private final Context context;
 
     public ZiTiRefundingOrderListAdapter(Context context, @Nullable List<ZiTiOrderListClassification> data) {
         super(R.layout.fragment_user_center_ziti_order_list, data);

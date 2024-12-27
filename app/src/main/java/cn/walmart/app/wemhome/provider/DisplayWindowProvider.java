@@ -65,7 +65,7 @@ import io.reactivex.schedulers.Schedulers;
 public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
     private final BaseFragment mFragment;
 
-    private List<Banner> bannerList = new ArrayList<>();
+    private final List<Banner> bannerList = new ArrayList<>();
 
     @Override
     public int viewType() {

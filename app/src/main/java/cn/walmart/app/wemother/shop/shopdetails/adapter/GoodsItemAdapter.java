@@ -100,7 +100,7 @@ public class GoodsItemAdapter extends BaseQuickAdapter<CartListBean.ProductList,
                     @Override
                     public void onClick(View view) {
                         // 跳转_促销活动页
-                        ((SupportFragment) fragment).start(PromotionGoodsFragment.newInstance("" + productGroupsBean.getPromotion().getPromotionId(), "" + productGroupsBean.getStoreId()));
+                        fragment.start(PromotionGoodsFragment.newInstance("" + productGroupsBean.getPromotion().getPromotionId(), "" + productGroupsBean.getStoreId()));
                     }
                 });
             } else {
@@ -299,16 +299,16 @@ public class GoodsItemAdapter extends BaseQuickAdapter<CartListBean.ProductList,
     private void goTypeShopDetails(int operateType, long storeId) {
         switch (operateType) {
             case 0: // 到家商家
-                ((SupportFragment) fragment).start(HomeShopDetailsFragment.getInstance(String.valueOf(storeId)));
+                fragment.start(HomeShopDetailsFragment.getInstance(String.valueOf(storeId)));
                 break;
 
             case 1: // 实物类商家
             case 2: // 跨境购商家
             case 4: // 全平台
-                ((SupportFragment) fragment).start(GlobalShopFragment.newInstance(String.valueOf(storeId)));
+                fragment.start(GlobalShopFragment.newInstance(String.valueOf(storeId)));
                 break;
             case 5: // 联盛团
-                ((SupportFragment) fragment).start(new GroupFragment());
+                fragment.start(new GroupFragment());
                 break;
         }
     }

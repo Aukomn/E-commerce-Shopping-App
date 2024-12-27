@@ -75,7 +75,7 @@ import timber.log.Timber;
 
 //搜索-全国配送
 public class SearchCountryProvider extends BaseItemProvider<SearchMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     private String mKeyWord;
 
     GoodsListAdapter goodsListAdapter;
@@ -199,11 +199,7 @@ public class SearchCountryProvider extends BaseItemProvider<SearchMultiItem, Bas
                             .show();
                 });
         String tuanZhangId = CacheUtil.getObject(App.getInstance(), Constants.TUAN_ZHANG_ID);
-        if (!StringUtil.isEmpty(tuanZhangId)) {
-            isTuanZhang = true;
-        } else {
-            isTuanZhang = false;
-        }
+        isTuanZhang = !StringUtil.isEmpty(tuanZhangId);
     }
 
     //获取价格

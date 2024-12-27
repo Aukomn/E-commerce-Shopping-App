@@ -772,11 +772,7 @@ public class PromotionGoodsFragment extends BaseFragment implements OnRefreshLis
     private void setdata(List<GoodsSearchBean.ProductList> itemList) {
         refreshLayout.finishRefresh();//完成刷新
         refreshLayout.finishLoadMore();
-        if (itemList == null || itemList.isEmpty()) {
-            refreshLayout.setEnableLoadMore(false);
-        } else {
-            refreshLayout.setEnableLoadMore(true);
-        }
+        refreshLayout.setEnableLoadMore(itemList != null && !itemList.isEmpty());
         if (page == 1) {
             linearGoodsAdapter.setNewData(itemList);
         } else {

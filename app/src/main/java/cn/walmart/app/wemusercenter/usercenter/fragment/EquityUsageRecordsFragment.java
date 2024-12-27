@@ -44,7 +44,7 @@ public class EquityUsageRecordsFragment extends BaseFragment {
     RelativeLayout rl_top;
 
     private int pageNo = 1;
-    private int pageSize = 10;
+    private final int pageSize = 10;
     private int total = 0;
 
     @Override

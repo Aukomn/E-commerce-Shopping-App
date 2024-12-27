@@ -46,7 +46,7 @@ public class JiuLongSalonListFragment extends BaseFragment implements View.OnCli
     ImageView iv_goback;
 
     private int pageNo = 1;
-    private int pageSize = 10;
+    private final int pageSize = 10;
 
     public static SupportFragment newInstance(boolean isJiuLongVip) {
         JiuLongSalonListFragment fragment = new JiuLongSalonListFragment();

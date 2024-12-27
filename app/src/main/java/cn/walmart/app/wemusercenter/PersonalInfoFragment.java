@@ -41,9 +41,9 @@ public class PersonalInfoFragment extends BaseFragment {
     TextView personalInfoPhone;
     private static final int REQUEST_CODE_TAKE_PHOTO = 1;
     private static final int REQUEST_CODE_CHOICE_PHOTO = 2;
-    private int haveDrugsSelect = 0;
-    private int drugAllergySelect = 0;
-    private int adverseReactionsSelect = 0;
+    private final int haveDrugsSelect = 0;
+    private final int drugAllergySelect = 0;
+    private final int adverseReactionsSelect = 0;
     /**
      * 服务端路径
      * 上传后的图片链接
