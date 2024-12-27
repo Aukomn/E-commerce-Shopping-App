@@ -9,10 +9,9 @@ import androidx.annotation.Nullable;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.messagecenter.activity.CustomerServiceActivity;
 import cn.walmart.app.platform.goods.bean.ConnectBean;
 import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;
 
@@ -53,9 +52,7 @@ public class ConnectAdapter extends BaseQuickAdapter<ConnectBean, BaseViewHolder
 //                    });
 //                    controller.show();
                 } else {
-                    if (fragment != null) {
-                        fragment.startActivity(CustomerServiceActivity.newInstance(fragment.getActivity()));
-                    }
+
                 }
             }
         });

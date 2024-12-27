@@ -22,15 +22,14 @@ import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.fragment.CouponDetailFragment;
 import cn.walmart.app.login.onekey.utils.DensityUtils;
 import cn.walmart.app.o2ohome.goods.bean.PromotionBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
-import cn.walmart.app.platform.search.widget.CouponView;
+import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.SpannableStringUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -49,8 +48,8 @@ public class CouponNewPop extends BasePopupWindow implements View.OnClickListene
 
     //    private ArrayList<HomeShopCouponsTagsBean.DataBean> mShopCouponsData;
 //    private GetCouponListBean.Data mPlatformData;
-    private List<CouponBean> list = new ArrayList<>();;
-    private SupportFragment mFragment;
+    private List<CouponBean> list = new ArrayList<>();
+    private final SupportFragment mFragment;
     private RecyclerView mRcPlatformDiscountList, mRcShopDiscountList;
     private PlatformCouponsItemAdapter mPlatformAdapter;
     private ShopCouponsItemAdapter mShopAdapter;
@@ -232,12 +231,12 @@ public class CouponNewPop extends BasePopupWindow implements View.OnClickListene
             helper.setText(R.id.deduct_money_unit, "随机金额券");
         }else */
         if (item.getCouponDiscountType() == 0 || item.getCouponDiscountType() == 99) {
-            helper.setText(R.id.deduct_money, StringUtil.getPrice2(doubleTrans(item.getCouponValue())) + "");
+            helper.setText(R.id.deduct_money, StringUtil.getPrice2(doubleTrans(item.getCouponValue())));
             helper.setText(R.id.deduct_money_unit, "元");
             helper.setGone(R.id.deduct_money_unit, !TextUtils.isEmpty(doubleTrans(item.getCouponValue())));
             helper.setGone(R.id.deduct_money, !TextUtils.isEmpty(doubleTrans(item.getCouponValue())));
         } else {
-            helper.setText(R.id.deduct_money, StringUtil.getPrice2(doubleTrans(item.getCouponValue() * 10)) + "");
+            helper.setText(R.id.deduct_money, StringUtil.getPrice2(doubleTrans(item.getCouponValue() * 10)));
             helper.setText(R.id.deduct_money_unit, "折");
             helper.setVisible(R.id.deduct_money_unit, !TextUtils.isEmpty(doubleTrans(item.getCouponValue() * 10)));
         }
@@ -263,11 +262,7 @@ public class CouponNewPop extends BasePopupWindow implements View.OnClickListene
 //        } else {
         //判断是否快过期，如果截止日期小于24小时则显示
         long time = item.getEndTime() - System.currentTimeMillis();
-        if (time < 0 || time > 24 * 60 * 60 * 1000) {
-            helper.setVisible(R.id.iv_will_expire, false);
-        } else {
-            helper.setVisible(R.id.iv_will_expire, true);
-        }
+        helper.setVisible(R.id.iv_will_expire, time >= 0 && time <= 24 * 60 * 60 * 1000);
 //        }
 
 //        helper.addOnClickListener(R.id.tv_more_info, R.id.get_coupon);
@@ -321,7 +316,7 @@ public class CouponNewPop extends BasePopupWindow implements View.OnClickListene
 //            helper.setText(R.id.tv_freight_expair, item.getEffDays() + "天内有效");
 //        }
         // 价值
-        helper.setText(R.id.tv_freight_num, doubleTrans(item.getCouponValue()) + "");
+        helper.setText(R.id.tv_freight_num, doubleTrans(item.getCouponValue()));
         helper.setText(R.id.tv_freight_unit, "元");
         // 设置按钮样式
         StateButton get_coupon_yufei = helper.getView(R.id.get_coupon_yufei);
@@ -336,11 +331,7 @@ public class CouponNewPop extends BasePopupWindow implements View.OnClickListene
             get_coupon_yufei.setPressedBackgroundColor(Color.parseColor("#BABABA"));
         }
         long time = item.getEndTime() - System.currentTimeMillis();
-        if (time < 0 || time > 24 * 60 * 60 * 1000) {
-            helper.setVisible(R.id.iv_will_expire_feight, false);
-        } else {
-            helper.setVisible(R.id.iv_will_expire_feight, true);
-        }
+        helper.setVisible(R.id.iv_will_expire_feight, time >= 0 && time <= 24 * 60 * 60 * 1000);
         // 设置按钮文本 及 点击事件
         helper.setText(R.id.get_coupon_yufei, item.getCouponGetState())
                 .setOnClickListener(R.id.get_coupon_yufei, new View.OnClickListener() {

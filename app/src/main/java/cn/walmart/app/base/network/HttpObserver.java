@@ -20,7 +20,7 @@ import timber.log.Timber;
 
 public abstract class HttpObserver<T> implements Observer<HttpResponse<T>> {
     private final String TAG = HttpObserver.class.getSimpleName();
-    private Context mContext;
+    private final Context mContext;
     private boolean isShowToastErro = true;
     private boolean isShowLoading = false;
     private final String SUCCESS_CODE = "0";  //999

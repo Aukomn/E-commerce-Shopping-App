@@ -1,7 +1,7 @@
 package cn.walmart.app.o2ohome.shopdetails.bean;
 
 import com.chad.library.adapter.base.entity.MultiItemEntity;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 
 import java.util.ArrayList;
 import java.util.List;

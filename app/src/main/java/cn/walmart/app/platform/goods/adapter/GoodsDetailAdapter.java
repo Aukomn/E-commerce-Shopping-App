@@ -21,18 +21,17 @@ import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.CouponBean;
-import cn.walmart.app.group.widget.BannerRelativeLayoutView;
 import cn.walmart.app.o2ohome.goods.bean.PromotionBean;
 import cn.walmart.app.o2ohome.goods.bean.PromotionRule;
 import cn.walmart.app.platform.goods.bean.GoodsDetailBean;
 import cn.walmart.app.platform.goods.bean.ServiceBean;
 import cn.walmart.app.platform.goods.helper.GoodsDetailCallback;
-import cn.walmart.app.platform.search.widget.CouponView;
+import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.listener.OnSimpleTabSelectListener;
 import cn.walmart.app.widget.timber.TimerWidget;
@@ -92,8 +91,6 @@ public class GoodsDetailAdapter extends BaseMultiItemQuickAdapter<GoodsDetailBea
     protected void convert(@NonNull @NotNull BaseViewHolderExt holder, GoodsDetailBean bean) {
         switch (holder.getItemViewType()) {
             case GoodsDetailBean.TYPE_BANNER:
-                BannerRelativeLayoutView view = holder.getView(R.id.banner);
-                //view.setMultiItem(holder, bean.bannerBeans, fragment);
                 break;
             case GoodsDetailBean.TYPE_GOODS_TITLE_DAOJIA:
                 holder.setText(R.id.tv_title, bean.goodsTitle);

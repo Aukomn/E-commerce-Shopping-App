@@ -1,10 +1,8 @@
 package cn.walmart.app.widget;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
-import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -16,8 +14,6 @@ import android.widget.PopupWindow;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.chad.library.adapter.base.BaseQuickAdapter;
-
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.List;
@@ -25,11 +21,8 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.event.TabSelectEvent;
 import cn.walmart.app.o2ohome.shopdetails.adapter.AllKindsTabAdapter;
-import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
-import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
+import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.utils.LogUtils;
-import cn.walmart.app.utils.WidgetsSkipHelper;
 
 /**
  * 首页所有频道 tab popuwindow

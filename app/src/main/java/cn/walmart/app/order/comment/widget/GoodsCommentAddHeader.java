@@ -16,7 +16,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.order.comment.model.GoodsCommentReasonInfo;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.List;

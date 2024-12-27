@@ -1,7 +1,6 @@
 package cn.walmart.app.platform.goods.view;
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.RelativeLayout;
@@ -10,14 +9,10 @@ import android.widget.TextView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.messagecenter.activity.CustomerServiceActivity;
 import cn.walmart.app.platform.goods.adapter.ConnectAdapter;
 import cn.walmart.app.platform.goods.bean.ConnectBean;
-import cn.walmart.app.utils.AppUtil;
 
 import java.util.List;
 

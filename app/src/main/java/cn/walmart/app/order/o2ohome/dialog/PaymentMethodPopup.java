@@ -1,93 +1,57 @@
 package cn.walmart.app.order.o2ohome.dialog;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.net.Uri;
-import android.os.Build;
 import android.text.Html;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.animation.Animation;
-import android.webkit.WebSettings;
 import android.webkit.WebView;
-import android.webkit.WebViewClient;
 import android.widget.CheckBox;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
-import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chinapay.mobilepayment.activity.MainActivity;
 import com.chinapay.mobilepayment.utils.Utils;
-import com.chinaums.pppay.unify.UnifyPayPlugin;
-import com.chinaums.pppay.unify.UnifyPayRequest;
-import com.gnete.upbc.cashier.GnetePayChannel;
-import com.gnete.upbc.cashier.GnetePayConfig;
-import com.gnete.upbc.cashier.GnetePayPlugin;
-import com.gnete.upbc.cashier.GnetePayRequest;
-import com.helipay.sdk.minipay.api.MNApi;
-import com.helipay.sdk.minipay.api.MNApiFailModel;
-import com.helipay.sdk.minipay.api.MNApiSuccessModel;
-import com.helipay.sdk.minipay.api.MNCallbackInterface;
-import com.helipay.sdk.minipay.api.MNRequestParams;
-import com.helipay.zsppay_lib.IPayListener;
-import com.helipay.zsppay_lib.ZSPPayApi;
-import com.helipay.zsppay_lib.ZSP_Param;
-import com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram;
-import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
-import com.tencent.mm.opensdk.openapi.IWXAPI;
-import com.tencent.mm.opensdk.openapi.WXAPIFactory;
+
+
+
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import cn.walmart.app.R;
-import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.event.PayEvent;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
 import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.pay.PaymentHelper;
-import cn.walmart.app.pay.bean.PayFailResult;
-import cn.walmart.app.pay.bean.PromotionMsgBean;
 import cn.walmart.app.pay.dialog.PayPassDialog;
 import cn.walmart.app.pay.dialog.PayPassView;
-import cn.walmart.app.pay.fragment.PaymentResultFragment;
 import cn.walmart.app.pay.model.PayGatewayInfo;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.wemmodel.PaymentChannelVO;
 import cn.walmart.app.popup.PaymentTipsPopup;
 import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.StateButton;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import razerdp.basepopup.BasePopupWindow;
@@ -249,7 +213,7 @@ public class PaymentMethodPopup extends BasePopupWindow {
                     Log.d("====getMessage==","=="+result.toString());
                     mRechargeChannelItemAdapter.setNewData(PayGatewayInfo.getInstance().getPayGatewayList(result, false, true));
                     if(!result.getCode().equals("0")){
-                        mFragment.showToast(""+result.getMessage());
+                        mFragment.showToast(result.getMessage());
                     }
                 }, throwable -> {
 //                    mFragment.showToast(""+throwable.getMessage());
@@ -305,7 +269,7 @@ public class PaymentMethodPopup extends BasePopupWindow {
                         cb_item_choice.setEnabled(false);
                         cb_item_choice.setClickable(false);
                     }
-                    String ye = "当前可用余额（"+"<b><font color=\'#111314\'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal)+ "</font></b>" +"）";
+                    String ye = "当前可用余额（"+ "<b><font color='#111314'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal)+ "</font></b>" +"）";
                     helper.setText(R.id.tv_gift_card_tips, Html.fromHtml(ye));
                 }
             } else {
@@ -328,12 +292,7 @@ public class PaymentMethodPopup extends BasePopupWindow {
 
                     List<PaymentChannelVO> data = getData();
                     for (PaymentChannelVO channelItem : data) {
-                        if(possion==helper.getLayoutPosition()){
-
-                            channelItem.setChoice(true);
-                        }else {
-                            channelItem.setChoice(false);
-                        }
+                        channelItem.setChoice(possion == helper.getLayoutPosition());
                     }
                     notifyDataSetChanged();
                 }

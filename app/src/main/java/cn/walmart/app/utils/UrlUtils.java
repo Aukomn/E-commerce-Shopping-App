@@ -12,7 +12,7 @@ public class UrlUtils {
         new CheckUrlTypeTask(listener).execute(urlStr);
     }
     private static class CheckUrlTypeTask extends AsyncTask<String, Void, String> {
-        private OnUrlTypeCheckedListener listener;
+        private final OnUrlTypeCheckedListener listener;
 
         CheckUrlTypeTask(OnUrlTypeCheckedListener listener) {
             this.listener = listener;

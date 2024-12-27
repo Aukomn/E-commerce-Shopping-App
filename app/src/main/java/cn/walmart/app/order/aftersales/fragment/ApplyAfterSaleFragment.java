@@ -3,12 +3,10 @@ package cn.walmart.app.order.aftersales.fragment;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
-import android.os.Handler;
 import android.provider.MediaStore;
 import android.text.TextUtils;
 import android.util.Base64;
@@ -16,7 +14,6 @@ import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
@@ -47,18 +44,16 @@ import cn.walmart.app.order.aftersales.bean.AfterSalesReasonsBean;
 import cn.walmart.app.order.aftersales.bean.RefundCauseBean;
 import cn.walmart.app.order.aftersales.bean.RefundChangeNumBean;
 import cn.walmart.app.order.aftersales.bean.RefundProductParametersBean;
-import cn.walmart.app.order.myorder.bean.OrderListBean;
+import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.popup.AfterSalesReasonsPopup;
-import cn.walmart.app.popup.LogisticsTracePopup;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.StateButton;
-import cn.walmart.app.widget.business.BuyWidget;
 import cn.walmart.app.widget.business.BuyWidget2;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.io.File;
 import java.io.IOException;
@@ -242,8 +237,7 @@ public class ApplyAfterSaleFragment extends BaseFragment {
                         final byte[] bytes = FileUtil.toByteArray(inputStream);
                         final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
 
-                        StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);
-                        String str = stringBuilder.toString();
+                        String str = "data:image/png;base64," + photoBase64;
                         Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
 
                         HashMap<String, String> map = new HashMap<>();
@@ -751,11 +745,7 @@ public class ApplyAfterSaleFragment extends BaseFragment {
 //            tv_return.setText("￥ " + allMoney);
             afterSaleGoodsItemAdapter.notifyDataSetChanged();
             //单独处理
-            if(isChecked && type == 1){
-                updateAfterSaleGoods(items, true);
-            } else {
-                updateAfterSaleGoods(items, false);
-            }
+            updateAfterSaleGoods(items, isChecked && type == 1);
 
         }
     }

@@ -20,12 +20,12 @@ import cn.walmart.app.R;
  * 扩展 https://github.com/iwgang/CountdownView
  */
 public class TimerWidget extends View {
-    private BaseCountdown mCountdown;
+    private final BaseCountdown mCountdown;
     private CustomCountDownTimer mCustomCountDownTimer;
     private OnCountdownEndListener mOnCountdownEndListener;
     private OnCountdownIntervalListener mOnCountdownIntervalListener;
 
-    private boolean isHideTimeBackground;
+    private final boolean isHideTimeBackground;
     private long mPreviousIntervalCallbackTime;
     private long mInterval;
     private long mRemainTime;
@@ -819,11 +819,7 @@ public class TimerWidget extends View {
          */
         private void initSuffixMargin() {
             int defSuffixLRMargin = dp2px(mContext, DEFAULT_SUFFIX_LR_MARGIN);
-            boolean isSuffixLRMarginNull = true;
-
-            if (mSuffixLRMargin >= 0) {
-                isSuffixLRMarginNull = false;
-            }
+            boolean isSuffixLRMarginNull = !(mSuffixLRMargin >= 0);
 
             if (isShowDay && mSuffixDayTextWidth > 0) {
                 if (mSuffixDayLeftMargin < 0) {
@@ -1986,7 +1982,7 @@ public class TimerWidget extends View {
     }
 
     public static class DynamicConfig {
-        private Builder mBuilder;
+        private final Builder mBuilder;
 
         private DynamicConfig(final Builder builder) {
             mBuilder = builder;
@@ -2641,7 +2637,7 @@ public class TimerWidget extends View {
         public abstract void onFinish();
 
 
-        private Handler mHandler = new Handler() {
+        private final Handler mHandler = new Handler() {
 
             @Override
             public void handleMessage(Message msg) {

@@ -42,7 +42,7 @@
         android:layout_marginTop="12dp"
         android:layout_marginRight="@dimen/dp_12"
         android:layout_marginBottom="68dp"
-        android:background="@drawable/bg_ffffff_r12"
+        android:background="@drawable/wem_bg_ffffff_r12"
         android:overScrollMode="never"
         android:scrollbars="none"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"

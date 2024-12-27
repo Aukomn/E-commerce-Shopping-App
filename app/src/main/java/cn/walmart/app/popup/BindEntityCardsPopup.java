@@ -35,7 +35,7 @@ public class BindEntityCardsPopup extends BasePopupWindow {
     Button bind_button;
 
     //关联的fragment
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     String cid;
 

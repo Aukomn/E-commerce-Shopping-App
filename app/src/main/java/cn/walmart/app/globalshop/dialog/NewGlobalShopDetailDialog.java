@@ -63,8 +63,8 @@ public class NewGlobalShopDetailDialog extends BaseDialog {
     private TextView tvCollectionText;
     private ImageView ivCollection;
 
-    private BaseFragment mFragment;
-    private String mStoreId;
+    private final BaseFragment mFragment;
+    private final String mStoreId;
 
     /**
      * 判断是否已经收藏
@@ -220,7 +220,7 @@ public class NewGlobalShopDetailDialog extends BaseDialog {
             }
             NewGlobalShopDetailDialog.this.dismiss();
             if (mFragment != null) {
-                ((SupportFragment) mFragment).start(ServiceShopQualificationsFragment.getInstance(fileUrls));
+                mFragment.start(ServiceShopQualificationsFragment.getInstance(fileUrls));
             }
         } catch (Exception e) {
             e.printStackTrace();

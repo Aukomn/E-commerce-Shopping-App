@@ -50,17 +50,17 @@ import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.bean.ShareRequestItem;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.order.myorder.bean.OrderListBean;
-import cn.walmart.app.order.myorder.fragment.OrderFragment;
+import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
+import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
 import cn.walmart.app.order.o2ohome.dialog.PaymentMethodPopup;
 import cn.walmart.app.order.paybill.fragment.PayBillOrderDetailFragment;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
-import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
+import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.order.service.fragment.ServiceOrderDetailFragment;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.platform.goods.bean.ShareData;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.wemmodel.PaymentChannelVO;
 import cn.walmart.app.popup.PromptReceiveRedEnvelopePopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.popup.TurntablePopup;
@@ -218,7 +218,7 @@ public class PaymentResultFragment extends BaseFragment {
     private String orderId;//订单id
     private String goodsId;
     String parentOrderCode;//订单父code，区别于子code，用于多店铺订单
-    private ShareData shareData = new ShareData();
+    private final ShareData shareData = new ShareData();
     private ShareNavPopup shareNavPopup;//分享弹窗
     List<OrderListBean.Items> goodsBeanList;
     private String shareCardUrl;//分享的卡片
@@ -263,7 +263,7 @@ public class PaymentResultFragment extends BaseFragment {
         if(mPaymentPopup == null){
             mPaymentPopup = new PaymentMethodPopup(getContext(), checkoutInfo, this, orderCode, orderAmount, paymentChecked, failMessage);
             mPaymentPopup.setOnPaymentListener(() -> {
-                startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", true, deliveryDesc));
+                startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount, true, deliveryDesc));
             });
         }
         mPaymentPopup.showPopupWindow();
@@ -272,8 +272,6 @@ public class PaymentResultFragment extends BaseFragment {
     private void shareOrder() {
         if (shareData != null) {
             goodsId = detailInfo.getOrders().get(0).getSoCommunityGroupon().getId();
-            getSearchHeaderInfo(detailInfo.getOrders().get(0).getSoCommunityGroupon().getHermesId(), detailInfo);
-
         }
     }
 
@@ -395,7 +393,7 @@ public class PaymentResultFragment extends BaseFragment {
                     //hideLoading();
                     if(result!=null&&paySuccess && !StringUtil.isEmpty(result.getExpectArrivalTimeStr())){
                         tv_delivery_desc.setVisibility(View.VISIBLE);
-                        tv_delivery_desc.setText(result.getExpectArrivalTimeStr()+"");
+                        tv_delivery_desc.setText(result.getExpectArrivalTimeStr());
                     }
                 }, throwable -> {
                     //hideLoading();
@@ -422,7 +420,7 @@ public class PaymentResultFragment extends BaseFragment {
     String[] mStrs = new String[6];
     String[] mImgs = new String[6];
     Long[] prizeId = new Long[6];
-    private Bitmap[] mImgsBitmap = new Bitmap[6];
+    private final Bitmap[] mImgsBitmap = new Bitmap[6];
     private Bitmap bgBitmap;
     long themeRefId;
     int luckNum;
@@ -581,36 +579,6 @@ public class PaymentResultFragment extends BaseFragment {
 //
     }
 
-
-    /**
-     * 获取头部信息
-     */
-    @SuppressLint("CheckResult")
-    private void getSearchHeaderInfo(String promotionId, OrderListBean.Data result) {
-        showLoading();
-        RetrofitClient.getInstance().getNewApiService()
-                .getGroupSearchHeaderInfo(promotionId)
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(new HttpObserver<GroupGoodsListBean>(_mActivity) {
-                    @Override
-                    public void onSuccess(GroupGoodsListBean groupGoodsListBean) {
-                        if (groupGoodsListBean != null) {
-                            long getStart = Long.parseLong(groupGoodsListBean.startTime);
-                            long getEnd = Long.parseLong(groupGoodsListBean.endTime);
-
-                            String time = DateUtil.getTime(getStart, 18);
-                            startTime = getStart;
-                            String time1 = DateUtil.getTime(getEnd, 19);
-                            endTime = getEnd;
-                            activityText = time + "-" + time1;
-                            getShareImg(result);
-                        }
-
-                    }
-                });
-    }
-
-
     /**
      * 获取分享数据--shareCode
      * 分联盛团和非联盛团两种
@@ -646,7 +614,8 @@ public class PaymentResultFragment extends BaseFragment {
                     }
                 });
 
-        if (shareBitmap != null) return;
+        if (shareBitmap != null) {
+        }
 
     }
 

@@ -2,22 +2,19 @@ package cn.walmart.app.order.layout;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.graphics.Color;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.util.AttributeSet;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.event.RemarkEvent;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.keyboad.KeyboardVisibleEvent;
 
@@ -44,7 +41,7 @@ public class RemarkLayout extends LinearLayout {
     /**
      * 记录多个备注
      */
-    private HashMap<Long, String> remarkMap = new HashMap<>();
+    private final HashMap<Long, String> remarkMap = new HashMap<>();
 
     private EditText etRemark;
 
@@ -56,7 +53,7 @@ public class RemarkLayout extends LinearLayout {
     /**
      * 主动保持
      */
-    private boolean isActiveSave = false;
+    private final boolean isActiveSave = false;
 
     private CheckoutBean.MerchantList mCurMerchantList;
 

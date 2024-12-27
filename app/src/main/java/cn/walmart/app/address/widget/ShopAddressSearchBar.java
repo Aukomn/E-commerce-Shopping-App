@@ -22,7 +22,7 @@ import cn.walmart.app.address.fragment.AddressSearchFragment;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.ColorUtil;
+import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.utils.SizeUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;

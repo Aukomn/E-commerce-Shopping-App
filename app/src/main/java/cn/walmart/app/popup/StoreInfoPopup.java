@@ -1,39 +1,23 @@
 package cn.walmart.app.popup;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.text.method.ScrollingMovementMethod;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.Animation;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.request.target.SimpleTarget;
-import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
 import cn.walmart.app.order.o2ohome.model.StoreInfoItemBean;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
-import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import razerdp.basepopup.BasePopupWindow;
-import razerdp.util.SimpleAnimationUtils;
 
 public class StoreInfoPopup extends BasePopupWindow {
 

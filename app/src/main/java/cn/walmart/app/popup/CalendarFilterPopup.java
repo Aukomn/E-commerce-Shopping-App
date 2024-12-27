@@ -31,7 +31,7 @@ public class CalendarFilterPopup extends PopupWindow implements CalendarView.OnC
     private TextView mTvCetainTimeSelect, mTvStartTime;
     String startTime;
     String endTime;
-    private View.OnClickListener mOnClickListener = new View.OnClickListener() {
+    private final View.OnClickListener mOnClickListener = new View.OnClickListener() {
         @Override
         public void onClick(View v) {
             switch (v.getId()) {
@@ -60,7 +60,7 @@ public class CalendarFilterPopup extends PopupWindow implements CalendarView.OnC
         java.util.Calendar calc =java.util.Calendar.getInstance();
         try {
             calc.setTime(sdf.parse(maxDateStr));
-            calc.add(calc.DATE, -30);
+            calc.add(java.util.Calendar.DATE, -30);
             Date minDate = calc.getTime();
             int monthAgoYear = minDate.getYear() + 1900;
             int monthAgoMonth = minDate.getMonth() + 1;

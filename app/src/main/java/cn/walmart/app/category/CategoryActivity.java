@@ -9,6 +9,7 @@ import android.view.View;
 import cn.walmart.app.R;
 import cn.walmart.app.base.activity.BaseActivity;
 
+import cn.walmart.app.wemcategory.CategoryFragment;
 import me.yokeyword.fragmentation.ISupportActivity;
 
 public class CategoryActivity extends BaseActivity implements ISupportActivity {

@@ -32,7 +32,7 @@ public abstract class CountDownTimer implements Handler.Callback{
     private boolean mExecuting;
 
     //
-    private Handler mHandler = new Handler(this);
+    private final Handler mHandler = new Handler(this);
 
     public CountDownTimer(long millisToCountDown, long millisInterval) {
         mMillisToCountDown = millisToCountDown;

@@ -29,10 +29,10 @@ public class DashView extends View {
     public static final int VERTICAL = 1; //垂直
 
     //画笔
-    private Paint mPaint;
+    private final Paint mPaint;
 
     //路径
-    private Path mPath;
+    private final Path mPath;
 
     //方向
     private int mOrientation = HORIZONTAL;
@@ -56,7 +56,7 @@ public class DashView extends View {
     private int mCornerRadius;
 
     //矩形范围
-    private RectF mRectF = new RectF();
+    private final RectF mRectF = new RectF();
 
     public DashView(Context context) {
         this(context, null);

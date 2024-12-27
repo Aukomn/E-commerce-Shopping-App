@@ -2,9 +2,9 @@ package cn.walmart.app.platform.goods.bean;
 
 import android.text.TextUtils;
 
-import cn.walmart.app.platform.cart.bean.PromiseVO;
-import cn.walmart.app.platform.home.bean.BatchpriceVO;
-import cn.walmart.app.platform.home.bean.PreSaleVO;
+import cn.walmart.app.wemcart.bean.PromiseVO;
+import cn.walmart.app.wemhome.bean.BatchpriceVO;
+import cn.walmart.app.wemhome.bean.PreSaleVO;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;

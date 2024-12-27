@@ -1,19 +1,17 @@
 package cn.walmart.app.platform.goods.bean;
 
 import android.text.TextUtils;
-import android.util.Log;
 
 import com.chad.library.adapter.base.entity.MultiItemEntity;
 import cn.walmart.app.base.network.CouponBean;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.o2ohome.goods.bean.PromotionBean;
 import cn.walmart.app.o2ohome.goods.bean.PromotionRule;
 import cn.walmart.app.o2ohome.goods.bean.TypeOfOperationBean;
 import cn.walmart.app.order.groupbuy.bean.SearchSelfStationBean;
-import cn.walmart.app.platform.cart.bean.PromiseVO;
-import cn.walmart.app.platform.home.bean.BatchpriceVO;
-import cn.walmart.app.platform.search.bean.ShopBean;
+import cn.walmart.app.wemcart.bean.PromiseVO;
+import cn.walmart.app.wemhome.bean.BatchpriceVO;
+import cn.walmart.app.wemother.search.bean.ShopBean;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
 
 import java.util.ArrayList;

@@ -43,11 +43,11 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.dialog.AskDialog;
 import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
+import cn.walmart.app.wemhome.selectcity.activities.SelectCityActivity;
 import cn.walmart.app.widget.App;
 import cn.walmart.app.widget.listener.OnSingleClickListener;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import pub.devrel.easypermissions.EasyPermissions;
 
 /**
@@ -171,7 +171,7 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
         city_name = findViewById(R.id.city_name);
         mSearchBar.setTranslucentView(findViewById(R.id.translucent_view));
         mSearchBar.setFragment(this);
-        FrameLayout fragmentContainer = (FrameLayout) findViewById(R.id.fragment_container);
+        FrameLayout fragmentContainer = findViewById(R.id.fragment_container);
         mSearchBar.setFragmentContainer(fragmentContainer);
         mSearchBar.setAddressSearchHandler(new AddressSearchFragment.AddressSearchHandler() {
             @Override

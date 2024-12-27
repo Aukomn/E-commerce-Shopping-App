@@ -18,7 +18,7 @@
             android:gravity="center"
             android:orientation="horizontal">
             <View
-                android:layout_width="@dimen/dp_88"
+                android:layout_width="88dp"
                 android:background="@drawable/lin_jianbian_bg"
                 android:layout_height="1dp"/>
             <TextView
@@ -32,7 +32,7 @@
                 android:textSize="14sp"
                 android:layout_centerInParent="true"/>
             <View
-                android:layout_width="@dimen/dp_88"
+                android:layout_width="88dp"
                 android:background="@drawable/lin_jianbianright_bg"
                 android:layout_height="1dp"/>
         </LinearLayout>

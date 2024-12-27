@@ -1,16 +1,13 @@
 package cn.walmart.app.activities.adapter;
 
 import android.content.Context;
-import android.graphics.Color;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.activities.bean.FloorSelectorBean;
 import cn.walmart.app.activities.bean.FloorStoreListBean;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 
@@ -18,7 +15,7 @@ import java.util.ArrayList;
  * Description: 楼层店铺搜索结果
  */
 public class FloorSearchAdapter extends BaseQuickAdapter<FloorStoreListBean.Data, BaseViewHolderExt> {
-    private Context mContext;
+    private final Context mContext;
 
     public FloorSearchAdapter(Context context, ArrayList<FloorStoreListBean.Data> data) {
         super(R.layout.item_floor_search, data);

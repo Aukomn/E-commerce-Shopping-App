@@ -9,15 +9,12 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
+
+
 import cn.walmart.app.R;
-import cn.walmart.app.platform.home.bean.GoodsSectionMultiItem;
-import cn.walmart.app.platform.home.bean.NewWidgets;
-import cn.walmart.app.utils.ColorUtil;
+import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-
-import java.util.List;
-
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import me.yokeyword.fragmentation.SupportFragment;
 
 //每期团购所有商品
@@ -42,32 +39,4 @@ public class PeriodAllGoodsWidgetView extends LinearLayout {
         super.onFinishInflate();
     }
 
-    public void setMultiItem(BaseViewHolderExt helper, GoodsSectionMultiItem item, SupportFragment fragment) {
-        mFragment = fragment;
-        final NewWidgets.ParamsBean paramsBean = item.getParamsBean();
-        final List<NewWidgets.ParamsBean.ItemBean> itemBeans = paramsBean.getItem();
-
-        final BaseQuickAdapter mAdapter = new BaseQuickAdapter<NewWidgets.ParamsBean.ItemBean, BaseViewHolderExt>(
-                R.layout.group_item, itemBeans) {
-            @Override
-            protected void convert(@NonNull BaseViewHolderExt helper, NewWidgets.ParamsBean.ItemBean item2) {
-                GroupItemView itemView = (GroupItemView) helper.getConvertView();
-                itemView.setMultiItem(helper, item, mFragment);
-            }
-        };
-
-        final RecyclerView recommendGoodsRV = helper.getView(R.id.rv_group_widget);
-        if (recommendGoodsRV.getItemDecorationCount() == 0) {
-            // recyclerview 回收导致重复添加 ItemDecoration
-            recommendGoodsRV.addItemDecoration(new VerticalDividerItemDecoration.Builder(getContext())
-                    .showFirstDivider()
-                    .showLastDivider()
-                    .sizeResId(R.dimen.dp_8)
-                    .colorResId(R.color.color_transparent)
-                    .build());
-        }
-        recommendGoodsRV.setAdapter(mAdapter);
-        recommendGoodsRV.setBackgroundColor(ColorUtil.hex2Int(paramsBean.getBgcolor()
-                , getContext().getResources().getColor(R.color.color_f7f7f7)));
-    }
 }

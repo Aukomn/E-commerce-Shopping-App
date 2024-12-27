@@ -5,7 +5,7 @@
     android:id="@+id/ly_item"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_ffffff_r12"
+    android:background="@drawable/wem_bg_ffffff_r12"
     android:divider="@drawable/shape_separator_horizontal"
     android:gravity="center"
     android:orientation="vertical"
@@ -288,7 +288,7 @@
                         android:id="@+id/tv_coupon_common_pre_tag"
                         android:layout_width="15dp"
                         android:layout_height="16dp"
-                        android:background="@drawable/bg_coupon_pre_tag"
+                        android:background="@drawable/wem_bg_coupon_pre_tag"
                         android:gravity="center"
                         android:text="券"
                         android:textColor="#ffffffff"
@@ -314,7 +314,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:visibility="gone"
-                    android:background="@drawable/bg_goods_coupon_info"
+                    android:background="@drawable/wem_bg_goods_coupon_info"
                     android:orientation="horizontal"
                     tools:visibility ="visible">
 
@@ -322,7 +322,7 @@
                         android:id="@+id/tv_coupon_save_pre_tag"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:src="@drawable/ic_saving_card"
+                        android:src="@drawable/wem_ic_saving_card"
                         />
 
                     <TextView
@@ -413,7 +413,7 @@
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         android:layout_centerInParent="true"
-                        android:src="@drawable/bg_text_good_count" />
+                        android:src="@drawable/wem_bg_text_good_count" />
                     <ImageView
                         android:id="@+id/ivAddCart"
                         android:layout_width="22dp"
@@ -427,7 +427,7 @@
                         android:layout_height="@dimen/dp_14"
                         android:layout_alignParentTop="true"
                         android:layout_alignParentEnd="true"
-                        android:background="@drawable/bg_text_good_count"
+                        android:background="@drawable/wem_bg_text_good_count"
                         android:gravity="center"
                         android:minWidth="@dimen/dp_14"
                         android:minHeight="@dimen/dp_14"

@@ -1,6 +1,5 @@
 package cn.walmart.app.order.aftersales.fragment;
 
-import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ClipData;
 import android.content.Context;
@@ -21,30 +20,20 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.core.text.HtmlCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.alibaba.fastjson.JSON;
-import com.blankj.utilcode.util.GsonUtils;
 import com.blankj.utilcode.util.ToastUtils;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
-import com.karumi.dexter.Dexter;
-import com.karumi.dexter.listener.PermissionGrantedResponse;
-import com.karumi.dexter.listener.single.BasePermissionListener;
-import com.karumi.dexter.listener.single.CompositePermissionListener;
-import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
-import com.sobot.chat.utils.HtmlTools;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.wanglu.photoviewerlibrary.PhotoViewer;
 
-import org.json.JSONObject;
-
-import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -53,26 +42,21 @@ import java.util.Map;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
-import cn.walmart.app.base.FileWriteUtils;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.baseadapter.BaseRVAdapter;
-import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.order.aftersales.bean.MyorderdetailreturncancelBean;
 import cn.walmart.app.order.aftersales.bean.MyreverseordercenterBean;
 import cn.walmart.app.order.aftersales.bean.OrderdetailreturnBean;
 import cn.walmart.app.order.aftersales.bean.StoreInfoBean;
-import cn.walmart.app.order.aftersales.dialog.SelectTimeBean;
-import cn.walmart.app.order.aftersales.dialog.SelectTimeDialog;
-import cn.walmart.app.order.aftersales.dialog.SelectTimeResultDialog;
-import cn.walmart.app.order.o2ohome.adapter.AfterSaleDetailsAdapter;
-import cn.walmart.app.order.o2ohome.adapter.AfterSaleDetailsPicAdapter;
+import cn.walmart.app.wemorder.dialog.SelectTimeBean;
+import cn.walmart.app.wemwidget.dialog.SelectTimeDialog;
+import cn.walmart.app.wemwidget.dialog.SelectTimeResultDialog;
+import cn.walmart.app.wemorder.aftersale.adapter.AfterSaleDetailsAdapter;
+import cn.walmart.app.wemorder.aftersale.adapter.AfterSaleDetailsPicAdapter;
 import cn.walmart.app.order.o2ohome.dialog.DeliveryTimeListDialog;
 import cn.walmart.app.order.platform.bean.ShopMessageDataBean;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
-import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
-import cn.walmart.app.popup.PromptPopup;
-import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
+import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
@@ -558,7 +542,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 String totalresult = "0";
 
                                 for (int index = 0; index < returnProductList.size(); index++) {
-                                    totalresult = BigDecimalUtils.add1(totalresult, returnProductList.get(index).getNum() + "").setScale(0, BigDecimal.ROUND_DOWN).toString();
+                                    totalresult = BigDecimalUtils.add1(totalresult, returnProductList.get(index).getNum() + "").setScale(0, RoundingMode.DOWN).toString();
                                 }
                                 tv_total_amount.setText("共" + totalresult + "件");
 
@@ -669,7 +653,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                                 if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getGoodReceiverName())) {
                                     tv_name_phone.setText(orderdetailreturnBean.getData().getGoodReceiverName() + "  " + orderdetailreturnBean.getData().getGoodReceiverMobile());
-                                    tv_consigneeAddress.setText("" + orderdetailreturnBean.getData().getFullGoodReceiverAddress());
+                                    tv_consigneeAddress.setText(orderdetailreturnBean.getData().getFullGoodReceiverAddress());
                                 }
 
 
@@ -744,7 +728,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 tv_arrivestorestarttime.setText(Html.fromHtml(timeContent));
             }
         } else {
-            tv_arrivestorestarttime.setText(""+orderdetailreturnBeandto.getReturnStatusNote());
+            tv_arrivestorestarttime.setText(orderdetailreturnBeandto.getReturnStatusNote());
 
         }
     }
@@ -788,7 +772,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
 
                                 } else {
-                                    cn.walmart.app.platform.home.selectcity.utils.ToastUtils.show(commonResultBean.getMessage());
+                                    cn.walmart.app.wemhome.selectcity.utils.ToastUtils.show(commonResultBean.getMessage());
                                 }
                             }
                             hideLoading();
@@ -983,9 +967,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         TextView tv_mendianMessage=inflateCard.findViewById(R.id.tv_mendianMessage);
         TextView tv_mendianAddress=inflateCard.findViewById(R.id.tv_mendianAddress);
         TextView tv_mendianPhone=inflateCard.findViewById(R.id.tv_mendianPhone);
-        tv_mendianMessage.setText(""+result.data.storeName);
-        tv_mendianAddress.setText(""+result.data.provinceName+result.data.cityName+result.data.regionName+result.data.detailAddress);
-        tv_mendianPhone.setText(""+result.data.contactMobileNo);
+        tv_mendianMessage.setText(result.data.storeName);
+        tv_mendianAddress.setText(result.data.provinceName+result.data.cityName+result.data.regionName+result.data.detailAddress);
+        tv_mendianPhone.setText(result.data.contactMobileNo);
 
         popupWindowShop.setOnDismissListener(new PopupWindow.OnDismissListener() {
             @Override

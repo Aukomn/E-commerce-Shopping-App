@@ -42,9 +42,9 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.category.CategoryPopup;
-import cn.walmart.app.category.CategoryViewModel;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemcategory.view.CategoryPopup;
+import cn.walmart.app.wemcategory.viewmodel.CategoryViewModel;
+
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.o2ohome.shopdetails.adapter.AllHotWorkRecommendAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.CategoryAdapter;
@@ -52,9 +52,9 @@ import cn.walmart.app.o2ohome.shopdetails.adapter.HotWorkRecommendIconAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.ShopAllCateDataAdapter;
 import cn.walmart.app.o2ohome.shopdetails.bean.ChildCategoryBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
-import cn.walmart.app.platform.cart.model.CartListBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.wemother.search.model.CartListBean;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
@@ -62,7 +62,8 @@ import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimerHelper;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.recyclerView.CenterLinearLayoutManager;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemwidget.recycleView.CenterLinearLayoutManager;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -131,7 +132,7 @@ public class NewHomeShopAllCateFragment extends HomeShopBaseFragment implements 
     private int mLeftTagSelectPos = 0;
     private ShopAllCateDataAdapter shopDataAdapter;
 
-    private int mPageNum = 10;
+    private final int mPageNum = 10;
     private String shopOpenState;
     LinearLayoutManager linearLayoutManager;
 

@@ -68,7 +68,7 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
     }
 
     //
-    private Context mContext;
+    private final Context mContext;
 
     //当前定位权限回调
     private LocationPermissionHandler mLocationPermissionHandler;
@@ -77,7 +77,7 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
     private AMapLocationClient mLocationClient;
 
     //定位参数
-    private AMapLocationClientOption mLocationClientOption;
+    private final AMapLocationClientOption mLocationClientOption;
 
     //定位回调
     private final HashSet<LocationHandler> mLocationHandlers = new HashSet<>();
@@ -268,11 +268,7 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
 
     public void LineDistance(LatLng lastLatLng, LatLng latLng) {
         float distance = AMapUtils.calculateLineDistance(lastLatLng, latLng);
-        if (distance > 200) {
-            mShouldCallAddressChange = true;
-        } else {
-            mShouldCallAddressChange = false;
-        }
+        mShouldCallAddressChange = distance > 200;
     }
 
     /**

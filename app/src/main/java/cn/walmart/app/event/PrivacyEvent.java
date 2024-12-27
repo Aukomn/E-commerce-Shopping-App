@@ -11,7 +11,7 @@ public class PrivacyEvent extends BaseEvent {
 
 
     //授权码
-    private String mCode;
+    private final String mCode;
 
     public PrivacyEvent(Object sender, int type, String code) {
         super(sender, type);

@@ -1,15 +1,11 @@
 package cn.walmart.app.group.fragment;
 
 import android.annotation.SuppressLint;
-import android.content.ClipData;
-import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Base64;
-import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -18,8 +14,9 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
-import com.amap.api.maps2d.model.LatLng;
 import com.azhon.appupdate.utils.LogUtil;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
@@ -29,11 +26,17 @@ import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
-import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
-import com.sobot.chat.utils.LogUtils;
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
@@ -52,44 +55,27 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.cart.model.CartListBean;
-import cn.walmart.app.platform.goods.bean.SaleStatus;
-import cn.walmart.app.platform.search.bean.CommunityGrouponBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.bean.GroupCustomShareBean;
-import cn.walmart.app.platform.usercenter.bean.GroupOrderBean;
+import cn.walmart.app.wemother.search.bean.CommunityGrouponBean;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.bean.GroupCustomShareBean;
 import cn.walmart.app.popup.ShareDrawInvisiblePopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.GetBitmapUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ShareWXHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.refresh.DefaultRefreshFooter;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
 import razerdp.util.SimpleAnimationUtils;
 import razerdp.widget.QuickPopup;
 import timber.log.Timber;
-
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 public class GroupShareCustomFragment extends BaseFragment {
     private final static String EXTRA_PROMOTION_ID = "captainName";
@@ -113,7 +99,7 @@ public class GroupShareCustomFragment extends BaseFragment {
      * 每页总数
      */
     private static final int PAGE_SIZE = 6;
-    private String sortType = "";
+    private final String sortType = "";
     private String mPromotionIds;
     //状态 1.正在开团 0：预计开团
     private int mStatus;
@@ -241,7 +227,6 @@ public class GroupShareCustomFragment extends BaseFragment {
         });
         getCommunityGroupon();
         getGoodsListInfo(true, false);
-        getSearchHeaderInfo();
 
     }
 
@@ -279,11 +264,7 @@ public class GroupShareCustomFragment extends BaseFragment {
     }
 
     private void checkNoMoreData(int total) {
-        if (page * PAGE_SIZE >= total) {
-            mGoodsAdapter.setEnableLoadMore(false);
-        } else {
-            mGoodsAdapter.setEnableLoadMore(true);
-        }
+        mGoodsAdapter.setEnableLoadMore(page * PAGE_SIZE < total);
     }
 
 
@@ -473,27 +454,6 @@ public class GroupShareCustomFragment extends BaseFragment {
      * 绑定头部信息
      */
     private GroupGoodsListBean mCurHeaderInfoBean;
-
-    /**
-     * 获取头部信息
-     */
-    @SuppressLint("CheckResult")
-    private void getSearchHeaderInfo() {
-        RetrofitClient.getInstance().getNewApiService()
-                .getGroupSearchHeaderInfo(mPromotionIds)//   2203140000000800
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(new HttpObserver<GroupGoodsListBean>(_mActivity) {
-                    @Override
-                    public void onSuccess(GroupGoodsListBean groupGoodsListBean) {
-                        getShareInfo(groupGoodsListBean.getHermesId() + "");
-                        mCurHeaderInfoBean = groupGoodsListBean;
-
-                        setSharedTitle(mCurHeaderInfoBean.getTitle());
-                        mShareId = mCurHeaderInfoBean.getHermesId() + "";
-                    }
-
-                });
-    }
 
     Bitmap sunCodeBitmap;
     //获取太阳码

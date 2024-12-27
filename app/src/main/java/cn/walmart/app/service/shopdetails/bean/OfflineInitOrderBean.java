@@ -1,8 +1,6 @@
 package cn.walmart.app.service.shopdetails.bean;
 
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.order.platform.bean.AllCouponPagingBean;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
 
 import java.util.List;
 

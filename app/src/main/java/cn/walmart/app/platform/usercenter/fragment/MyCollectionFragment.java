@@ -7,16 +7,11 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager.widget.ViewPager;
 
-import com.flyco.tablayout.CommonTabLayout;
 import com.flyco.tablayout.SlidingTabLayout;
-import com.flyco.tablayout.listener.CustomTabEntity;
 import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
-import cn.walmart.app.order.myorder.fragment.OrderListFragment;
-import cn.walmart.app.widget.tabBar.TabEntity;
-import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
+import cn.walmart.app.wemother.QuickPagerAdapter;
 
 import java.util.ArrayList;
 import java.util.List;

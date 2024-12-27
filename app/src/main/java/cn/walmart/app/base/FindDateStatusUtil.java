@@ -1,11 +1,7 @@
 package cn.walmart.app.base;
 
 
-
-import android.os.Build;
-
 import java.text.SimpleDateFormat;
-import java.util.Calendar;
 import java.util.Date;
 
 public class FindDateStatusUtil {

@@ -278,31 +278,6 @@
                 app:cardCornerRadius="@dimen/dp_5"
                 app:cardElevation="@dimen/dp_0">
 
-                <cn.walmart.app.group.widget.GroupBannerLayoutView
-                    android:id="@+id/cbl_banner"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-
-                    <com.youth.banner.Banner
-                        android:id="@+id/ly_banner"
-                        android:layout_width="match_parent"
-                        android:layout_height="154dp"
-                        app:delay_time="5000"
-                        app:indicator_gravity="center"
-                        app:indicator_marginBottom="@dimen/dp_15"
-                        app:indicator_normal_color="#CCFFFFFF"
-                        app:indicator_normal_width="@dimen/dp_6"
-                        app:indicator_radius="5dp"
-                        app:indicator_selected_color="@color/color_ff4050"
-                        app:indicator_selected_width="@dimen/dp_6"
-                        app:indicator_space="@dimen/dp_6"
-                        app:is_auto_loop="true"
-                        tools:background="@drawable/image_placeholder"
-                        tools:layout_marginBottom="@dimen/dp_1_half" />
-
-
-                </cn.walmart.app.group.widget.GroupBannerLayoutView>
 
             </androidx.cardview.widget.CardView>
 

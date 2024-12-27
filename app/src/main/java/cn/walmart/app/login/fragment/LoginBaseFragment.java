@@ -17,7 +17,7 @@ public class LoginBaseFragment extends BaseFragment {
     protected Activity mActivity;
 
     //当前显示的activity
-    private static ArrayList<Activity> activities = new ArrayList<>();
+    private static final ArrayList<Activity> activities = new ArrayList<>();
 
 
     @Override

@@ -58,7 +58,7 @@ public class AddressInfo implements Parcelable {
 
     //性别字符串
     public boolean getIsChecked() {
-        return isDefault == 1 ? true : false;
+        return isDefault == 1;
     }
 
     public LatLng getLatLng() {

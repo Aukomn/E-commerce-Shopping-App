@@ -54,27 +54,26 @@ import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.group.adapter.GoodSearchNewAdapter;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.bean.ShareRequestItem;
-import cn.walmart.app.group.widget.GroupListBannerLayoutView;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.shopdetails.adapter.PlatformCouponsAdapter;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.cart.fragment.CartFragment;
-import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.wemcart.fragment.CartFragment;
+import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.platform.goods.bean.LimitNumBean;
 import cn.walmart.app.platform.goods.bean.ProductStatusBean;
 import cn.walmart.app.platform.goods.bean.SelectionInfo;
 import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.PeriodCatePopup;
 import cn.walmart.app.popup.PeriodCouponPop;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.popup.ShareNavNewPopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.utils.CacheUtil;
@@ -84,7 +83,7 @@ import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.TagTextView;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.tabBar.ScrollerTabLayout;
@@ -168,8 +167,6 @@ public class PeriodAllGoodsOld2Fragment extends BaseFragment {
 
     @BindView(R.id.ly_banner)
     Banner lyBanner;
-    @BindView(R.id.cbl_banner)
-    GroupListBannerLayoutView cblBanner;
 
     @BindView(R.id.ll_merge)
     LinearLayout ll_merge;
@@ -297,7 +294,6 @@ public class PeriodAllGoodsOld2Fragment extends BaseFragment {
             mPromotionIds = getArguments().getString(EXTRA_PROMOTION_ID);
             mStatus = getArguments().getInt(EXTRA_STATUS);
         }
-        getSearchHeaderInfo();
         initView();
         initRecyclerView();
         getGoodsListInfo(true, false);
@@ -666,37 +662,6 @@ public class PeriodAllGoodsOld2Fragment extends BaseFragment {
             public void onTabReselect(int position) {
             }
         });*/
-    }
-
-    /**
-     * 获取头部信息
-     */
-    @SuppressLint("CheckResult")
-    private void getSearchHeaderInfo() {
-        RetrofitClient.getInstance().getNewApiService()
-                .getGroupSearchHeaderInfo(mPromotionIds)//   2203140000000800
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(new HttpObserver<GroupGoodsListBean>(_mActivity) {
-                    @Override
-                    public void onSuccess(GroupGoodsListBean groupGoodsListBean) {
-                        if (groupGoodsListBean != null) {
-                            activityPoster = groupGoodsListBean.getActivityPoster();
-                            getShareInfo(groupGoodsListBean.getHermesId() + "");
-                            //返回banner数据
-                            if (groupGoodsListBean.getProductSubInfoVOS() != null) {
-                                lyBanner.setVisibility(View.VISIBLE);
-                                cblBanner.setVisibility(View.VISIBLE);
-                                //cblBanner.setMultiItem(lyBanner, groupGoodsListBean.getProductSubInfoVOS(), PeriodAllGoodsOld2Fragment.this);
-                            } else {
-                                lyBanner.setVisibility(View.GONE);
-                                cblBanner.setVisibility(View.GONE);
-
-                            }
-                            bindSearchHeaderData(groupGoodsListBean);
-                        }
-                    }
-
-                });
     }
 
     /**

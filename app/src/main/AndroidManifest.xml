@@ -262,7 +262,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".platform.home.selectcity.activities.SelectCityActivity"
+            android:name=".wemhome.selectcity.activities.SelectCityActivity"
             android:screenOrientation="portrait" />
         <activity
             android:name=".login.fragment.LoginBaseActivity"
@@ -270,10 +270,6 @@
             android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity android:name=".order.platform.activity.SearchInvoiceActivity" />
         <activity android:name="com.ccb.ccbnetpay.activity.CcbH5PayActivity" />
-        <activity
-            android:name=".messagecenter.activity.CustomerServiceActivity"
-            android:theme="@style/AppTheme1"
-            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".wxapi.WXPayEntryActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"

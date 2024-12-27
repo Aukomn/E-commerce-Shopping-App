@@ -1,7 +1,6 @@
 package cn.walmart.app.platform.dialog;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -20,13 +19,12 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.platform.cart.bean.NewCartBean;
+import cn.walmart.app.wemcart.bean.NewCartBean;
 import cn.walmart.app.utils.MoneyTextUtils;
-import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.widget.AppBaseContainer;
 import cn.walmart.app.widget.dialog.NewBaseDialog;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * ClassName: DiscountDetailsDialog
@@ -39,9 +37,9 @@ public class DiscountDetailsDialog extends NewBaseDialog {
 
 
     private DiscountDetailsAdapter discountDetailsAdapter;
-    private int mSelectSelfPositionId = 0;
-    private int id = 0;
-    private NewCartBean.CartSummaryBean cartSummaryBean;
+    private final int mSelectSelfPositionId = 0;
+    private final int id = 0;
+    private final NewCartBean.CartSummaryBean cartSummaryBean;
 
     public DiscountDetailsDialog(Context context, NewCartBean.CartSummaryBean cartSummaryBean) {
         super(context);
@@ -61,7 +59,7 @@ public class DiscountDetailsDialog extends NewBaseDialog {
         View view = LayoutInflater.from(mContext).inflate(R.layout.dialog_order_detail, parent, false);
         total_price_tv = view.findViewById(R.id.total_price_tv);
         if (cartSummaryBean != null) {
-            total_price_tv.setText("" + MoneyTextUtils.to00(cartSummaryBean.getTotalOriginalAmount()));
+            total_price_tv.setText(MoneyTextUtils.to00(cartSummaryBean.getTotalOriginalAmount()));
 
         }
         //关闭

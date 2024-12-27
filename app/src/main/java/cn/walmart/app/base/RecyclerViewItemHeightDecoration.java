@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import io.reactivex.annotations.NonNull;
 
 public class RecyclerViewItemHeightDecoration  extends RecyclerView.ItemDecoration{
-    private OnItemHeightListener listener;
+    private final OnItemHeightListener listener;
 
     public RecyclerViewItemHeightDecoration(OnItemHeightListener listener) {
         this.listener = listener;

@@ -69,6 +69,7 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
     private ImageView icMinus;
     private boolean isAdd;//是否点击的加号
     BaseFragment mFragment;
+    private OnEditorFocusChangeListener mOnEditorFocusChangeListener;
 
     private void init(Context context, AttributeSet attrs, int defStyleAttr) {
         //得到属性
@@ -110,6 +111,11 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
             etInput.addTextChangedListener(this);
             setEditable(editable);
             etInput.setTextColor(contentTextColor);
+            etInput.setOnFocusChangeListener((v, hasFocus) -> {
+                if (mOnEditorFocusChangeListener != null) {
+                    mOnEditorFocusChangeListener.onFocusChange(BuyWidgetCart.this, hasFocus);
+                }
+            });
             etInput.setOnEditorActionListener(new TextView.OnEditorActionListener() {
                 @Override
                 public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
@@ -241,6 +247,10 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
                 icPlus.setImageDrawable(rightResources);
             }
         }
+    }
+
+    public void setOnEditorFocusChangeListener(OnEditorFocusChangeListener onEditorFocusChangeListener) {
+        mOnEditorFocusChangeListener = onEditorFocusChangeListener;
     }
 
     private void setEditable(boolean editable) {
@@ -523,6 +533,18 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
         return mBuyMin;
     }
 
+    public void clearEditorFocus() {
+        if(etInput != null){
+            etInput.clearFocus();
+        }
+    }
+
+    public void tryNotify() {
+        if(inputValue != getNumber()){
+            onNumberInput();
+        }
+    }
+
     public interface OnWarnListener {
         void onWarningForInventory(int inventory);
 
@@ -547,6 +569,10 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
 
     public interface OnChangeValueListener {
         void onChangeValue(int value, int position);
+    }
+
+    public interface OnEditorFocusChangeListener {
+        void onFocusChange(BuyWidgetCart buyWidgetCart, boolean hasFocus);
     }
 
 }

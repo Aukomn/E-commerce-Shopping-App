@@ -10,14 +10,12 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
+
+import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.utils.ViewUtil;
 import cn.walmart.app.widget.scan.CameraManager;
-
-import java.util.List;
-
 import pub.devrel.easypermissions.EasyPermissions;
 
 //扫码结果待处理

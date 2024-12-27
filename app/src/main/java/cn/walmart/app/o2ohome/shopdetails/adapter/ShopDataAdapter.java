@@ -2,31 +2,24 @@ package cn.walmart.app.o2ohome.shopdetails.adapter;
 
 import android.graphics.Paint;
 import android.text.SpannableString;
-import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
-import android.util.Log;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.helper.IGoodsCallback;
-import cn.walmart.app.platform.search.widget.CouponView;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
-import java.util.Iterator;
 import java.util.List;
 
 import androidx.annotation.NonNull;
@@ -37,8 +30,8 @@ import androidx.annotation.Nullable;
  * 商品列表数据
  */
 public class ShopDataAdapter extends BaseQuickAdapter<GoodsSearchBean.ProductList, BaseViewHolderExt> {
-    private int roundCornerSize;
-    private String mShopOpenState;
+    private final int roundCornerSize;
+    private final String mShopOpenState;
     private boolean outDistance;
 
     public ShopDataAdapter(String shopId, @Nullable List<GoodsSearchBean.ProductList> data, boolean outDistance) {

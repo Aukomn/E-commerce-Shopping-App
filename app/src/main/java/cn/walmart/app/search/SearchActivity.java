@@ -1,8 +1,5 @@
 package cn.walmart.app.search;
 
-import android.app.Activity;
-import android.media.Image;
-import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -11,23 +8,21 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.activity.BaseActivity;
-import cn.walmart.app.platform.cart.fragment.CartFragment;
+import cn.walmart.app.wemcart.fragment.CartFragment;
 
 public class SearchActivity extends BaseActivity implements View.OnClickListener {
 
-    private SearchAssistant searchAssistant = new SearchAssistant();
+    private final SearchAssistant searchAssistant = new SearchAssistant();
 
     @BindView(R.id.search_layout)
     LinearLayout searchLayout;

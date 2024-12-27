@@ -1,0 +1,108 @@
+package cn.walmart.app.wemother.search.widget;
+
+import android.app.Dialog;
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import cn.walmart.app.R;
+import cn.walmart.app.wemother.search.adapter.LeftAdapter;
+import cn.walmart.app.wemother.search.adapter.RightAdapter;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+
+import java.util.List;
+
+import razerdp.basepopup.BasePopupWindow;
+
+public class ShopFenLeiPop extends BasePopupWindow {
+
+    private List<GoodsSearchBean.NavCategoryTreeResult> list;
+    private OnSelectListener listener;
+
+    public void setListener(OnSelectListener listener) {
+        this.listener = listener;
+    }
+
+    public ShopFenLeiPop(Context context) {
+        super(context);
+    }
+
+    public ShopFenLeiPop(Context context, int width, int height) {
+        super(context, width, height);
+    }
+
+    public ShopFenLeiPop(Fragment fragment) {
+        super(fragment);
+    }
+
+    public ShopFenLeiPop(Fragment fragment, int width, int height) {
+        super(fragment, width, height);
+    }
+
+    public ShopFenLeiPop(Dialog dialog) {
+        super(dialog);
+    }
+
+    public ShopFenLeiPop(Dialog dialog, int width, int height) {
+        super(dialog, width, height);
+    }
+
+    private RecyclerView recyclerViewLeft;
+    private LeftAdapter leftAdapter;
+    private RecyclerView recyclerViewRight;
+    private RightAdapter rightAdapter;
+
+    @Override
+    public View onCreateContentView() {
+        View view = LayoutInflater.from(getContext()).inflate(R.layout.classify_view, null);
+        recyclerViewLeft = view.findViewById(R.id.recyclerView_left);
+        recyclerViewLeft.setLayoutManager(new LinearLayoutManager(getContext()));
+        leftAdapter = new LeftAdapter(null);
+        recyclerViewLeft.setAdapter(leftAdapter);
+        leftAdapter.setOnLeftSelect(new LeftAdapter.OnLeftSelect() {
+            @Override
+            public void onSelect(GoodsSearchBean.NavCategoryTreeResult leftBean) {
+                rightAdapter.setNewData(leftBean.getChildren());
+            }
+        });
+
+        recyclerViewRight = view.findViewById(R.id.recyclerView_right);
+        recyclerViewRight.setLayoutManager(new LinearLayoutManager(getContext()));
+        rightAdapter = new RightAdapter(null);
+        recyclerViewRight.setAdapter(rightAdapter);
+        rightAdapter.setOnRightSelect(new RightAdapter.OnRightSelect() {
+            @Override
+            public void onSelect(GoodsSearchBean.Children children) {
+                for (GoodsSearchBean.NavCategoryTreeResult result : list) {
+                    if (result != null && !result.isSelect()) {
+                        for (GoodsSearchBean.Children child : result.getChildren()) {
+                            child.setSelect(false);
+                        }
+                    }
+                }
+                if (listener != null) listener.onSelect(children);
+                dismiss();
+            }
+        });
+        return view;
+    }
+
+    public void setData(List<GoodsSearchBean.NavCategoryTreeResult> list) {
+        if (this.list != null && !this.list.isEmpty()) return;
+        this.list = list;
+        if (list != null && !list.isEmpty()) {
+            list.get(0).setSelect(true);
+            leftAdapter.setNewData(list);
+            rightAdapter.setNewData(list.get(0).getChildren());
+        }
+    }
+
+    public interface OnSelectListener {
+        void onSelect(GoodsSearchBean.Children bean);
+    }
+
+}

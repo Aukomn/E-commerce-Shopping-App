@@ -10,9 +10,9 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.order.platform.bean.DeliveryVO;
-import cn.walmart.app.platform.cart.bean.PromiseVO;
+import cn.walmart.app.wemcart.bean.PromiseVO;
 import cn.walmart.app.platform.goods.model.ShopType;
-import cn.walmart.app.platform.home.bean.PreSaleVO;
+import cn.walmart.app.wemhome.bean.PreSaleVO;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimerHelper;
@@ -171,7 +171,7 @@ public class OrderVO {
                 if (isMarkets()) {
                     return "订单已取消";
                 }
-                return TYPE_NORMAL.equals(orderType) ? "已取消" : "已取消";
+                return "已取消";
             case OrderVO.TRADE_EXPIRED:
                 return "已过期";
             case OrderVO.TRADE_FINISHED:
@@ -231,7 +231,7 @@ public class OrderVO {
             case OrderVO.TRADE_CLOSED:
                 return "已取消";
             case OrderVO.TRADE_TYPE_TRADE_CLOSED_BY_SYSTEM:
-                return TYPE_NORMAL.equals(orderType) ? "已取消" : "已取消";
+                return "已取消";
             case OrderVO.TRADE_EXPIRED:
                 return "已过期";
             case OrderVO.TRADE_FINISHED:
@@ -385,10 +385,7 @@ public class OrderVO {
                 if ((is_paybill == 1 && (TRADE_FINISHED.equals(status) || TRADE_TYPE_WAIT_BUYER_CONFIRM_GOODS.equals(status)))) {
                     return false;
                 }
-                if (isService() && (TRADE_FINISHED.equals(status) && buyer_rate >= 1 && hasRateBtn == 0)) {
-                    return false;
-                }
-                return true;
+                return !isService() || (!TRADE_FINISHED.equals(status) || buyer_rate < 1 || hasRateBtn != 0);
         }
 
         return false;
@@ -444,21 +441,14 @@ public class OrderVO {
                 if (ShopType.TYPE_MARKET.equals(shop_type)) {
                     //超市到家
                     final String delivery_status = getDelivery_status();
-                    if (DELIVERY_STATUS_SHOP_RECEIVED.equals(delivery_status)
+                    return DELIVERY_STATUS_SHOP_RECEIVED.equals(delivery_status)
                             || DELIVERY_STATUS_SHOP_STOCK_UP.equals(delivery_status)
                             || DELIVERY_STATUS_RIDER_ARRIVED.equals(delivery_status)
                             || DELIVERY_STATUS_RIDER_PICKED.equals(delivery_status)
-                            || DELIVERY_STATUS_RIDER_RECEIVED.equals(delivery_status)) {
-                        return true;
-                    } else {
-                        return false;
-                    }
+                            || DELIVERY_STATUS_RIDER_RECEIVED.equals(delivery_status);
                 }
 
-                if (is_paybill == 1) {
-                    return false;
-                }
-                return true;
+                return is_paybill != 1;
             }
         }
 
@@ -474,15 +464,11 @@ public class OrderVO {
         }
 
         final String delivery_status = getDelivery_status();
-        if (DELIVERY_STATUS_SHOP_RECEIVED.equals(delivery_status)
+        return DELIVERY_STATUS_SHOP_RECEIVED.equals(delivery_status)
                 || DELIVERY_STATUS_SHOP_STOCK_UP.equals(delivery_status)
                 || DELIVERY_STATUS_RIDER_ARRIVED.equals(delivery_status)
                 || DELIVERY_STATUS_RIDER_PICKED.equals(delivery_status)
-                || DELIVERY_STATUS_RIDER_RECEIVED.equals(delivery_status)) {
-            return true;
-        }
-
-        return false;
+                || DELIVERY_STATUS_RIDER_RECEIVED.equals(delivery_status);
     }
 
     public boolean logisticsCheckEnable() {

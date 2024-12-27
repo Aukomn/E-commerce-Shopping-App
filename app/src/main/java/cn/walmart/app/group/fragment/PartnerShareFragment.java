@@ -4,11 +4,9 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.os.Handler;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -19,18 +17,6 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.Constant;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.home.bean.PictureListBean;
-import cn.walmart.app.platform.usercenter.fragment.paymentsetting.OpenPartnersFragment;
-import cn.walmart.app.utils.GetBitmapUtil;
-import cn.walmart.app.utils.ShareWXHelper;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.RatioImageView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import com.youth.banner.Banner;
 import com.youth.banner.adapter.BannerAdapter;
 import com.youth.banner.indicator.CircleIndicator;
@@ -47,6 +33,14 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.Constant;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.utils.GetBitmapUtil;
+import cn.walmart.app.utils.ShareWXHelper;
+import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import razerdp.basepopup.QuickPopupBuilder;
@@ -297,7 +291,7 @@ public class PartnerShareFragment extends BaseFragment {
         return playbillBitmap;
     }
 
-    private Handler mHandler = new Handler() {
+    private final Handler mHandler = new Handler() {
         public void handleMessage(android.os.Message msg) {
             switch (msg.what) {
                 case REFRESH_COMPLETE:

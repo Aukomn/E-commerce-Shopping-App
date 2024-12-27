@@ -2,7 +2,6 @@ package cn.walmart.app.platform.usercenter.adapters;
 
 import android.content.Context;
 import android.graphics.Color;
-import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.RelativeLayout;
@@ -13,14 +12,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.order.myorder.bean.VerificationRecordOrderBean;
-import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
-import cn.walmart.app.platform.usercenter.bean.GetMyCustomerBean;
+import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.usercenter.bean.PrizeListBean;
-import cn.walmart.app.popup.PrizesExchangePopup;
-import cn.walmart.app.popup.VipInterestsCodePopup;
 import cn.walmart.app.utils.ImageLoaderUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;
 

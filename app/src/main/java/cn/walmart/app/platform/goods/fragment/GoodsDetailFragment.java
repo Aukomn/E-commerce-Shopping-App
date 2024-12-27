@@ -66,16 +66,16 @@ import cn.walmart.app.o2ohome.goods.bean.PromotionBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.order.groupbuy.fragment.GroupBuyCheckoutFragment;
-import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
+import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 import cn.walmart.app.order.platform.fragment.PlatformCheckoutFragment;
 import cn.walmart.app.order.platform.model.CartMode;
 import cn.walmart.app.order.platform.model.Trade;
 import cn.walmart.app.order.service.fragment.ServiceCheckoutFragment;
-import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.cart.bean.ItemNumList;
-import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
-import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.wemmodel.ItemNumList;
+import cn.walmart.app.wemcart.fragment.CartContainerFragment;
+import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.bean.AttrBean;
 import cn.walmart.app.platform.goods.bean.AttrData;
@@ -109,7 +109,7 @@ import cn.walmart.app.platform.goods.view.ConnectPop;
 import cn.walmart.app.platform.goods.view.ICartView;
 import cn.walmart.app.platform.goods.view.IGoodItemView;
 import cn.walmart.app.platform.goods.view.OnPayViewClickListener;
-import cn.walmart.app.platform.search.bean.ShopBean;
+import cn.walmart.app.wemother.search.bean.ShopBean;
 import cn.walmart.app.popup.AddressListPopup;
 import cn.walmart.app.popup.CouponNewPop;
 import cn.walmart.app.popup.GoodItemsListPopup;
@@ -274,6 +274,8 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
     RelativeLayout rl_share_price;
     @BindView(R.id.tv_share_price_top)
     TextView tv_share_price;
+    @BindView(R.id.ll_goodsDetailView)
+    RelativeLayout ll_goodsDetailView;
     //    GoodsDetailAdapter adapter;
     //规格弹窗
     private CenterGuiGePop centerGuiGePop;
@@ -691,21 +693,6 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
      */
     @SuppressLint("CheckResult")
     private void getSearchHeaderInfo(String promotionId) {
-        RetrofitClient.getInstance().getNewApiService().getGroupSearchHeaderInfo(promotionId).compose(HttpSchedulers.applySchedulers()).subscribe(new HttpObserver<GroupGoodsListBean>(_mActivity) {
-            @Override
-            public void onSuccess(GroupGoodsListBean groupGoodsListBean) {
-                if (groupGoodsListBean != null) {
-                    if (groupGoodsListBean.startDeliveryOrPickUpTime > 0 && groupGoodsListBean.endDeliveryOrPickUpTime > 0) {
-                        goodsType.setPromotionTime(groupGoodsListBean.startDeliveryOrPickUpTime, groupGoodsListBean.endDeliveryOrPickUpTime);
-                    }
-                            /*if (groupGoodsListBean != null) {
-                                activityPoster = groupGoodsListBean.getActivityPoster();
-                            }*/
-
-                }
-
-            }
-        });
     }
 
     /**
@@ -1583,17 +1570,6 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
         storeList.add(shopId);
         options.put("storeIds", storeList);
 
-        RetrofitClient.getInstance().getNewApiService().checkStoreTime(options).map(new ResultCodeTransformFunction<>()).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
-//                    if (result.get(0).getStoreState()) {//在营业时间
-//
-//                    } else {
-//
-//                    }
-            goodsType.setDaoJiaStoreStatus(result.get(0).getStoreState());
-
-        }, throwable -> {
-            Timber.e(throwable, throwable.getMessage());
-        });
     }
 
     /**
@@ -2334,6 +2310,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
      */
     @SuppressLint("CheckResult")
     private void normalAndGolbalPay(ArrayList<String> cartIdsList, String mSkusVlaue) {
+        Log.d("===showLoading==","=1=");
         showLoading();
         Map<String, Object> options = getOptions();
         options.put("itemIds", cartIdsList);
@@ -2391,6 +2368,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
      */
     @SuppressLint("CheckResult")
     private void servicePay(ArrayList<String> cartIdsList, String mSkusVlaue, long id) {
+        Log.d("===showLoading==","=2=");
         showLoading();
         Map<String, Object> options = getOptions();
         options.put("itemIds", cartIdsList);
@@ -2435,6 +2413,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
      */
     @SuppressLint("CheckResult")
     private void lianShenPay(ArrayList<String> cartIdsList, String skus, long id) {
+        Log.d("===showLoading==","=3=");
         showLoading();
         Map<String, Object> options = getOptions();
         options.put("companyId", 3000);

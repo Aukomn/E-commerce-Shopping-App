@@ -1,8 +1,5 @@
 package cn.walmart.app.widget.tabBar;
 
-import static cn.walmart.app.platform.MainFragment.TAB_INDEX_HOME;
-import static cn.walmart.app.platform.MainFragment.TAB_INDEX_MEMBER_CODE;
-
 import android.animation.TypeEvaluator;
 import android.animation.ValueAnimator;
 import android.content.Context;
@@ -35,7 +32,6 @@ import com.flyco.tablayout.utils.UnreadMsgUtils;
 import com.flyco.tablayout.widget.MsgView;
 
 import cn.walmart.app.R;
-import cn.walmart.app.login.AccountHelper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,22 +45,22 @@ import java.util.List;
  */
 public class TabLayout extends FrameLayout implements ValueAnimator.AnimatorUpdateListener {
 
-    private Context mContext;
-    private List<TabEntity> mTabEntitys = new ArrayList<>();
-    private LinearLayout mTabsContainer;
+    private final Context mContext;
+    private final List<TabEntity> mTabEntitys = new ArrayList<>();
+    private final LinearLayout mTabsContainer;
     private int mCurrentTab;
     private int mLastTab;
     private int mTabCount;
     /**
      * 用于绘制显示器
      */
-    private Rect mIndicatorRect = new Rect();
-    private GradientDrawable mIndicatorDrawable = new GradientDrawable();
+    private final Rect mIndicatorRect = new Rect();
+    private final GradientDrawable mIndicatorDrawable = new GradientDrawable();
 
-    private Paint mRectPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private Paint mDividerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private Paint mTrianglePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private Path mTrianglePath = new Path();
+    private final Paint mRectPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mDividerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mTrianglePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Path mTrianglePath = new Path();
     private static final int STYLE_NORMAL = 0;
     private static final int STYLE_TRIANGLE = 1;
     private static final int STYLE_BLOCK = 2;
@@ -130,8 +126,8 @@ public class TabLayout extends FrameLayout implements ValueAnimator.AnimatorUpda
     /**
      * anim
      */
-    private ValueAnimator mValueAnimator;
-    private OvershootInterpolator mInterpolator = new OvershootInterpolator(1.5f);
+    private final ValueAnimator mValueAnimator;
+    private final OvershootInterpolator mInterpolator = new OvershootInterpolator(1.5f);
 
     public TabLayout(Context context) {
         this(context, null, 0);
@@ -302,7 +298,7 @@ public class TabLayout extends FrameLayout implements ValueAnimator.AnimatorUpda
         for (int i = 0; i < mTabCount; i++) {
             View tabView = mTabsContainer.getChildAt(i);
             tabView.setPadding((int) mTabPadding, 0, (int) mTabPadding, 0);
-            TextView tv_tab_title = (TextView) tabView.findViewById(R.id.tv_tab_title);
+            TextView tv_tab_title = tabView.findViewById(R.id.tv_tab_title);
             tv_tab_title.setTextColor(i == mCurrentTab ? mTextSelectColor : mTextUnselectColor);
             tv_tab_title.setTextSize(TypedValue.COMPLEX_UNIT_PX, mTextsize);
 //            tv_tab_title.setPadding((int) mTabPadding, 0, (int) mTabPadding, 0);
@@ -827,13 +823,13 @@ public class TabLayout extends FrameLayout implements ValueAnimator.AnimatorUpda
 
     public ImageView getIconView(int tab) {
         View tabView = mTabsContainer.getChildAt(tab);
-        ImageView iv_tab_icon = (ImageView) tabView.findViewById(R.id.iv_tab_icon);
+        ImageView iv_tab_icon = tabView.findViewById(R.id.iv_tab_icon);
         return iv_tab_icon;
     }
 
     public TextView getTitleView(int tab) {
         View tabView = mTabsContainer.getChildAt(tab);
-        TextView tv_tab_title = (TextView) tabView.findViewById(R.id.tv_tab_title);
+        TextView tv_tab_title = tabView.findViewById(R.id.tv_tab_title);
         return tv_tab_title;
     }
 
@@ -847,8 +843,8 @@ public class TabLayout extends FrameLayout implements ValueAnimator.AnimatorUpda
     //setter and getter
 
     // show MsgTipView
-    private Paint mTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private SparseArray<Boolean> mInitSetMap = new SparseArray<>();
+    private final Paint mTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final SparseArray<Boolean> mInitSetMap = new SparseArray<>();
 
     /**
      * 显示未读消息
@@ -862,7 +858,7 @@ public class TabLayout extends FrameLayout implements ValueAnimator.AnimatorUpda
         }
         View tabView = mTabsContainer.getChildAt(position);
         Log.v("dsaaaaa", "tabView==" + tabView);
-        MsgView tipView = (MsgView) tabView.findViewById(R.id.rtv_msg_tip);
+        MsgView tipView = tabView.findViewById(R.id.rtv_msg_tip);
         Log.v("dsaaaaa", "tipView==" + tipView);
         if (tipView != null) {
             UnreadMsgUtils.show(tipView, num);
@@ -886,7 +882,7 @@ public class TabLayout extends FrameLayout implements ValueAnimator.AnimatorUpda
 //                        mIconGravity == Gravity.LEFT || mIconGravity == Gravity.RIGHT ? 4 : 0);
 
                 setMsgMargin(position, -16,
-                        mIconGravity == Gravity.LEFT || mIconGravity == Gravity.RIGHT ? 4 : 4);
+                        4);
             }
 
             mInitSetMap.put(position, true);
@@ -911,7 +907,7 @@ public class TabLayout extends FrameLayout implements ValueAnimator.AnimatorUpda
         }
         if (position >= 0 && position < mTabsContainer.getChildCount()) {
             View tabView = mTabsContainer.getChildAt(position);
-            MsgView tipView = (MsgView) tabView.findViewById(R.id.rtv_msg_tip);
+            MsgView tipView = tabView.findViewById(R.id.rtv_msg_tip);
             if (tipView != null) {
                 tipView.setVisibility(View.GONE);
             }
@@ -928,9 +924,9 @@ public class TabLayout extends FrameLayout implements ValueAnimator.AnimatorUpda
             position = mTabCount - 1;
         }
         View tabView = mTabsContainer.getChildAt(position);
-        MsgView tipView = (MsgView) tabView.findViewById(R.id.rtv_msg_tip);
+        MsgView tipView = tabView.findViewById(R.id.rtv_msg_tip);
         if (tipView != null) {
-            TextView tv_tab_title = (TextView) tabView.findViewById(R.id.tv_tab_title);
+            TextView tv_tab_title = tabView.findViewById(R.id.tv_tab_title);
             mTextPaint.setTextSize(mTextsize);
             float textWidth = mTextPaint.measureText(tv_tab_title.getText().toString());
             float textHeight = mTextPaint.descent() - mTextPaint.ascent();
@@ -965,7 +961,7 @@ public class TabLayout extends FrameLayout implements ValueAnimator.AnimatorUpda
             position = mTabCount - 1;
         }
         View tabView = mTabsContainer.getChildAt(position);
-        MsgView tipView = (MsgView) tabView.findViewById(R.id.rtv_msg_tip);
+        MsgView tipView = tabView.findViewById(R.id.rtv_msg_tip);
         return tipView;
     }
 
@@ -1002,8 +998,8 @@ public class TabLayout extends FrameLayout implements ValueAnimator.AnimatorUpda
         public float right;
     }
 
-    private IndicatorPoint mCurrentP = new IndicatorPoint();
-    private IndicatorPoint mLastP = new IndicatorPoint();
+    private final IndicatorPoint mCurrentP = new IndicatorPoint();
+    private final IndicatorPoint mLastP = new IndicatorPoint();
 
     class PointEvaluator implements TypeEvaluator<IndicatorPoint> {
         @Override

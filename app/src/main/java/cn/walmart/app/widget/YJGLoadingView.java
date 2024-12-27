@@ -30,16 +30,16 @@ public class YJGLoadingView extends LoadingView {
     ImageView mLoadingIV;
 
     //logo
-    private ImageView mLogoImageView;
+    private final ImageView mLogoImageView;
 
     //动画图片
-    private ImageView mAnimatedImageView;
+    private final ImageView mAnimatedImageView;
 
     //动画
-    private CircularAnimatedDrawable mAnimatedDrawable;
+    private final CircularAnimatedDrawable mAnimatedDrawable;
 
     //容器
-    private FrameLayout mContainer;
+    private final FrameLayout mContainer;
 
     public YJGLoadingView(@NonNull Context context) {
         this(context, null);
@@ -120,7 +120,7 @@ public class YJGLoadingView extends LoadingView {
         private boolean mRunning;
 
         //动画对象
-        private ValueAnimator mValueAnimator;
+        private final ValueAnimator mValueAnimator;
 
         //当前弧度
         private float mStartAngle;

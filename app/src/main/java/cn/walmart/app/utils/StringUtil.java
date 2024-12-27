@@ -333,7 +333,7 @@ public class StringUtil {
             return "";
 
         try {
-            return new String(bytes, 0, bytes.length, charset);
+            return new String(bytes, charset);
         } catch (UnsupportedEncodingException e) {
             e.printStackTrace();
             return "";

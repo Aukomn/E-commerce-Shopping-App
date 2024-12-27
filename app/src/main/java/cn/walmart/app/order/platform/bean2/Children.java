@@ -2,6 +2,9 @@ package cn.walmart.app.order.platform.bean2;
 
 import java.util.List;
 
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
+
 public class Children {
 
     private long userId;

@@ -4,11 +4,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import cn.walmart.app.R;
-import cn.walmart.app.base.network.CouponBean;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 import java.util.List;
+
+import cn.walmart.app.R;
+import cn.walmart.app.base.network.CouponBean;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 public class PeriodCouponsItemAdapter extends BaseQuickAdapter<CouponBean, BaseViewHolderExt> {
     public PeriodCouponsItemAdapter(@Nullable List<CouponBean> data) {

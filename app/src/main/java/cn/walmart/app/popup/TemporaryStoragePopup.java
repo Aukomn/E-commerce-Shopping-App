@@ -5,45 +5,27 @@ import android.graphics.Color;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.azhon.appupdate.utils.DensityUtil;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.android.flexbox.FlexDirection;
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
-import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.order.o2ohome.model.LocationNameBean;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
-import cn.walmart.app.platform.goods.bean.GuiGeBean;
-import cn.walmart.app.platform.home.bean.ShopStateBean;
-import cn.walmart.app.platform.search.bean.BusinessTime;
-import cn.walmart.app.platform.search.bean.ShopBean;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.TimerHelper;
-import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
 import razerdp.basepopup.BasePopupWindow;
-import timber.log.Timber;
 
 public class TemporaryStoragePopup extends BasePopupWindow {
     BaseFragment mFragment;
@@ -69,7 +51,7 @@ public class TemporaryStoragePopup extends BasePopupWindow {
         initViews();
     }
 
-    private View.OnClickListener mOnClickListener = new View.OnClickListener() {
+    private final View.OnClickListener mOnClickListener = new View.OnClickListener() {
         @Override
         public void onClick(View v) {
             switch (v.getId()) {

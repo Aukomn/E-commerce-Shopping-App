@@ -3,7 +3,7 @@ package cn.walmart.app.pay.bean;
 import com.chad.library.adapter.base.entity.SectionMultiEntity;
 
 import cn.walmart.app.pay.model.LiansPaymentChannelVO;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.wemmodel.PaymentChannelVO;
 
 public class PaymentChannelItem extends SectionMultiEntity<PaymentChannelVO> {
 

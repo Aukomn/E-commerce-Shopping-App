@@ -17,7 +17,6 @@ import androidx.annotation.Nullable;
 
 import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
-import com.sobot.chat.camera.util.DeviceUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
@@ -30,6 +29,7 @@ import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.DeviceInfo;
 import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.DeviceUtil;
 import cn.walmart.app.utils.NetworkUtils;
 import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;

@@ -30,6 +30,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 
 import com.amap.api.maps2d.model.LatLng;
 import com.azhon.appupdate.utils.LogUtil;
@@ -55,32 +56,24 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentActivity;
-
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.JsRO;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.category.CategoryBackFragment;
-import cn.walmart.app.category.CategoryFragment;
-import cn.walmart.app.coupon.fragment.MyCouponFragment;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.dialog.AskDialog;
 import cn.walmart.app.event.PayEvent;
-import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
 import cn.walmart.app.pay.PaymentHelper;
-import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.home.bean.RefBean;
-import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
-import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
-import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
-import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
-import cn.walmart.app.popup.OpenVipPaymentPopup;
 import cn.walmart.app.popup.PermissionExplainPopup;
+import cn.walmart.app.wemcategory.CategoryBackFragment;
+import cn.walmart.app.wemhome.bean.StoreIdTypeBean;
+import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemother.MemberCodeFragment;
+import cn.walmart.app.wemother.MyCouponFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.widget.MyWebView;
 import me.yokeyword.fragmentation.SupportFragment;
 import pub.devrel.easypermissions.EasyPermissions;
@@ -188,11 +181,13 @@ public class H5WebFragment extends BaseFragment {
         //android10.0 DeviceId获取不到,暂时用ANDROID_ID
         deviceId = Settings.Secure.getString(getContext().getApplicationContext().getContentResolver(), Settings.Secure.ANDROID_ID);
         deviceName = Build.MODEL;
-        TelephonyManager manager = (TelephonyManager) getContext().getSystemService(getContext().TELEPHONY_SERVICE);
+        getContext();
+        TelephonyManager manager = (TelephonyManager) getContext().getSystemService(Context.TELEPHONY_SERVICE);
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
             simCardCount = manager.getPhoneCount();
         }
-        WifiManager wifi = (WifiManager) getContext().getApplicationContext().getSystemService(getContext().WIFI_SERVICE);
+        getContext();
+        WifiManager wifi = (WifiManager) getContext().getApplicationContext().getSystemService(Context.WIFI_SERVICE);
         WifiInfo info = wifi.getConnectionInfo();
         macAddr = info.getMacAddress();
         if (!StringUtil.isEmpty(macAddr)) {
@@ -274,13 +269,10 @@ public class H5WebFragment extends BaseFragment {
                     case JsRO.TYPE_GO_MY_COUPON:
                         goMyCoupon();
                         break;
-                    case JsRO.TYPE_CASH_COUPON:
-                        String payData = result.getData().getString("payData");
-                        toBuyCashCoupon(payData);
-                        break;
+
                     case JsRO.TYPE_GO_DETAILS:
                         String mpId = result.getData().getString("mpId");
-                        GoodsDetailFragment.startFragment(this, String.valueOf(mpId));
+                        GoodsDetailFragment.startFragment(this, mpId);
                         break;
                     case JsRO.TYPE_PHONE_INFO:
                         phoneInfoResult(result.getData().getString("callback"));
@@ -505,17 +497,7 @@ public class H5WebFragment extends BaseFragment {
         });
     }
 
-    OpenVipPaymentPopup mPaymentPopup;
 
-    private void toBuyCashCoupon(String payData) {
-        Map<String, Object> map = getMapForJson(payData);
-        mPaymentPopup = new OpenVipPaymentPopup(getContext(), this, true);
-        mPaymentPopup.setOnPaymentListener(() -> {
-            //付款成功，刷新界面
-        });
-        mPaymentPopup.setCouponPayMap(map);
-        mPaymentPopup.showPopupWindow();
-    }
 
     private void goMyCoupon() {
         SupportFragment fragment = (SupportFragment) getParentFragment();

@@ -3,12 +3,10 @@ package cn.walmart.app.order.layout;
 import android.content.Context;
 import android.util.AttributeSet;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
 
 /**
  * ClassName: OrderNotesLayout

@@ -2,19 +2,13 @@ package cn.walmart.app.platform.goods.adapter;
 
 import android.annotation.SuppressLint;
 import android.graphics.Color;
-import android.os.SystemClock;
 import android.text.SpannableString;
-import android.text.Spanned;
 import android.text.TextUtils;
-import android.text.style.LeadingMarginSpan;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -23,21 +17,16 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.network.CouponBean;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.coupon.bean.GetCouponListBean;
 import cn.walmart.app.coupon.fragment.CouponDetailFragment;
 import cn.walmart.app.login.onekey.utils.DensityUtils;
-import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailCouponsFragment;
-import cn.walmart.app.platform.search.fragment.classify.PromotionGoodsFragment;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.SpannableStringUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

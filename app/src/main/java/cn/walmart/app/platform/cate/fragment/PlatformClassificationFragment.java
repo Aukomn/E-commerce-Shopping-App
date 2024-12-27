@@ -26,22 +26,20 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.platform.cate.bena.CategoryLeftBean;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
-import cn.walmart.app.platform.home.bean.TemplateVariableBean;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
-import cn.walmart.app.platform.search.fragment.NewPlatformSearchResultFragment;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
-import cn.walmart.app.platform.search.fragment.PlatformSearchResultFragment;
-import cn.walmart.app.platform.search.fragment.SearchClassificationFragment;
-import cn.walmart.app.platform.search.fragment.classify.DaoJiaSearchFragment;
-import cn.walmart.app.platform.search.fragment.classify.GlobalSearchFragment;
-import cn.walmart.app.platform.search.fragment.classify.ServiceSearchFragment;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
+import cn.walmart.app.wemhome.bean.TemplateVariableBean;
+import cn.walmart.app.wemutil.ScreenUtils;
+import cn.walmart.app.wemother.search.fragment.NewPlatformSearchResultFragment;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.wemother.search.fragment.classify.DaoJiaSearchFragment;
+import cn.walmart.app.wemother.search.fragment.classify.GlobalSearchFragment;
+import cn.walmart.app.wemother.search.fragment.classify.ServiceSearchFragment;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ThreadUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.RatioImageView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import com.youth.banner.adapter.BannerAdapter;
 
 import java.util.ArrayList;
@@ -363,7 +361,7 @@ public class PlatformClassificationFragment extends BaseFragment {
                 });
     }
 
-    private List<CategoryLeftBean.Data> rightTitleListData = new ArrayList<>();
+    private final List<CategoryLeftBean.Data> rightTitleListData = new ArrayList<>();
 
     /**
      * 遍历 "右侧_二级标题项" 根据id请求 "二级标题底部_三级商品集合" 的数据接口

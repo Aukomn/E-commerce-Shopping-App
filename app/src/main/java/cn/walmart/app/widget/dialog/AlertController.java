@@ -62,7 +62,7 @@ public class AlertController implements DialogInterface.OnDismissListener, View.
     public @interface Style {
     }
 
-    private @AlertController.Style
+    private final @AlertController.Style
     int mStyle;
 
     //弹窗
@@ -136,16 +136,16 @@ public class AlertController implements DialogInterface.OnDismissListener, View.
     private int mDestructivePosition = -1;
 
     //内容视图
-    private View mContentView;
+    private final View mContentView;
 
     //logo
-    private ImageView mLogoImageView;
+    private final ImageView mLogoImageView;
 
     //标题
-    private TextView mTitleTextView;
+    private final TextView mTitleTextView;
 
     //副标题
-    private TextView mSubtitleTextView;
+    private final TextView mSubtitleTextView;
 
     //actionSheet的取消按钮
     private TextView mCancelTextView;
@@ -157,10 +157,10 @@ public class AlertController implements DialogInterface.OnDismissListener, View.
     private LinearLayout mTopContainer;
 
     //按钮列表
-    private RecyclerView mRecyclerView;
+    private final RecyclerView mRecyclerView;
 
     //内容分割线
-    private View mContentDivider;
+    private final View mContentDivider;
 
     //分割线大小px
     private int mDividerHeight;
@@ -178,7 +178,7 @@ public class AlertController implements DialogInterface.OnDismissListener, View.
     private String[] mButtonTitles;
 
     //上下文
-    private Context mContext;
+    private final Context mContext;
 
     //点击按钮后弹窗是否消失
     private boolean mShouldDismissAfterClickItem = true;
@@ -190,8 +190,8 @@ public class AlertController implements DialogInterface.OnDismissListener, View.
     private AlertUIHandler mAlertUIHandler;
 
     //防止内容过多无法看完
-    private ScrollView mScrollView;
-    private LinearLayout mScrollContainer;
+    private final ScrollView mScrollView;
+    private final LinearLayout mScrollContainer;
 
     //是否需要计算内容高度 当内容或者按钮数量过多时可设置，防止内容显示不完
     private boolean mShouldMeasureContentHeight = false;
@@ -262,18 +262,18 @@ public class AlertController implements DialogInterface.OnDismissListener, View.
         mContentView = View.inflate(mContext, mStyle == STYLE_ALERT ? R.layout.alert_dialog : R.layout
                 .action_sheet_dialog, null);
 
-        mScrollView = (ScrollView) mContentView.findViewById(R.id.scrollView);
-        mScrollContainer = (LinearLayout) mContentView.findViewById(R.id.scroll_container);
-        mLogoImageView = (ImageView) mContentView.findViewById(R.id.logo);
-        mTitleTextView = (TextView) mContentView.findViewById(R.id.title);
-        mSubtitleTextView = (TextView) mContentView.findViewById(R.id.subtitle);
+        mScrollView = mContentView.findViewById(R.id.scrollView);
+        mScrollContainer = mContentView.findViewById(R.id.scroll_container);
+        mLogoImageView = mContentView.findViewById(R.id.logo);
+        mTitleTextView = mContentView.findViewById(R.id.title);
+        mSubtitleTextView = mContentView.findViewById(R.id.subtitle);
         mContentDivider = mContentView.findViewById(R.id.divider);
 
         if (mStyle == STYLE_ACTION_SHEET) {
-            mTopContainer = (LinearLayout) mContentView.findViewById(R.id.top_container);
-            mCancelTextView = (TextView) mContentView.findViewById(R.id.cancel);
+            mTopContainer = mContentView.findViewById(R.id.top_container);
+            mCancelTextView = mContentView.findViewById(R.id.cancel);
         }
-        mRecyclerView = (RecyclerView) mContentView.findViewById(R.id.recycler_view);
+        mRecyclerView = mContentView.findViewById(R.id.recycler_view);
     }
 
     public void setDialogBackgroundColor(int dialogBackgroundColor) {

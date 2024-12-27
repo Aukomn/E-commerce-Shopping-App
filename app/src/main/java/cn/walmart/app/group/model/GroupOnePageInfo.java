@@ -3,8 +3,6 @@ package cn.walmart.app.group.model;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-import com.amap.api.maps2d.model.LatLng;
-
 //申请团长第一页数据
 public class GroupOnePageInfo implements Parcelable {
 

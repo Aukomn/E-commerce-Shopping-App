@@ -36,20 +36,20 @@ public class CameraManager implements EasyPermissions.PermissionCallbacks {
     private Camera mCamera;
 
     //自动聚焦回调
-    private CameraAutoFocusCallback mAutoFocusCallback;
+    private final CameraAutoFocusCallback mAutoFocusCallback;
 
     //事件
-    private CameraHandler mHandler;
+    private final CameraHandler mHandler;
 
     //
-    private Context mContext;
+    private final Context mContext;
 
     //预览大小
     private int mSurfaceWidth;
     private int mSurfaceHeight;
 
     //预览回调
-    private CameraPreviewCallback mPreviewCallback;
+    private final CameraPreviewCallback mPreviewCallback;
 
     //是否正在暂停
     private boolean mPausing;
@@ -58,7 +58,7 @@ public class CameraManager implements EasyPermissions.PermissionCallbacks {
     private boolean mPreviewing;
 
     //关联的fragment
-    private Fragment mFragment;
+    private final Fragment mFragment;
 
     //关联的
     private SurfaceTexture mSurfaceTexture;

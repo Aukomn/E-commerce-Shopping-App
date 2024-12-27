@@ -2,14 +2,14 @@ package cn.walmart.app.login.bean;
 
 public class DeviceInfo {
 
-    private String ip;
+    private final String ip;
     private String model;
-    private String browser;
-    private String systemVersion;
-    private String systemType;
-    private String timeZone;
-    private String sourceType;
-    private String sourceParameter;
+    private final String browser;
+    private final String systemVersion;
+    private final String systemType;
+    private final String timeZone;
+    private final String sourceType;
+    private final String sourceParameter;
     private String OS;
     private String brand;
     private String loginAddress;

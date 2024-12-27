@@ -3,9 +3,10 @@ package cn.walmart.app.group.bean;
 import android.text.TextUtils;
 
 import com.google.gson.annotations.SerializedName;
-import cn.walmart.app.utils.StringUtil;
 
 import java.util.List;
+
+import cn.walmart.app.utils.StringUtil;
 
 /**
  * ClassName: GroupGoodsListBean

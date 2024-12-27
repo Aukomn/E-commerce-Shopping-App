@@ -1,27 +1,19 @@
 package cn.walmart.app.popup;
 
 import android.content.Context;
-import android.graphics.drawable.ColorDrawable;
-import android.util.Log;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.coupon.fragment.MyCouponFragment;
-import cn.walmart.app.platform.search.bean.BusinessTime;
-import cn.walmart.app.platform.search.bean.ShopBean;
+import cn.walmart.app.wemother.MyCouponFragment;
 import cn.walmart.app.widget.StateButton;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.widget.view.MaxHeightRecyclerView;
 
 import java.util.ArrayList;

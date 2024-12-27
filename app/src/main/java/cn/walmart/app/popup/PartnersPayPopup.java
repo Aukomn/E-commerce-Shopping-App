@@ -38,10 +38,9 @@ import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.event.PayEvent;
-import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.pay.bean.PayFailResult;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.wemmodel.PaymentChannelVO;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
@@ -49,7 +48,7 @@ import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -66,7 +65,7 @@ import timber.log.Timber;
 
 public class PartnersPayPopup extends PopupWindow {
 
-    private Activity context;
+    private final Activity context;
     BaseFragment mFragment;
 
     StateButton mRechargeBtn;
@@ -294,11 +293,7 @@ public class PartnersPayPopup extends PopupWindow {
     }
 
     private void verifyRechargeEnable() {
-        if (choicePaymentChannelVO != null) {
-            mRechargeBtn.setEnabled(true);
-        } else {
-            mRechargeBtn.setEnabled(false);
-        }
+        mRechargeBtn.setEnabled(choicePaymentChannelVO != null);
     }
 
     @SuppressLint("CheckResult")

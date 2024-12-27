@@ -11,12 +11,12 @@ import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.CircleCrop;
-import com.sobot.chat.utils.StTextUtils;
 import com.willy.ratingbar.ScaleRatingBar;
 import cn.walmart.app.R;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.ImageLoaderUtil;
+import cn.walmart.app.utils.StTextUtils;
 
 import java.util.Date;
 import java.util.List;
@@ -216,7 +216,7 @@ public class HomeShopCommentAdapter extends RecyclerView.Adapter<HomeShopComment
     }
 
     static class HomeShopCommentViewHolder extends RecyclerView.ViewHolder {
-        private ImageView mIvHead;
+        private final ImageView mIvHead;
         TextView tvName, tvTime, tvComment, tvAddComment, tvReply;
         ScaleRatingBar ratingBar;
         LinearLayout llCommontPicHolder;

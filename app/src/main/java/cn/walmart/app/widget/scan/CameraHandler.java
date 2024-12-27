@@ -20,7 +20,7 @@ public class CameraHandler extends Handler {
     public static final int MESSAGE_DECODE_FAIL = 3;
 
     //相机管理
-    private CameraManager mCameraManager;
+    private final CameraManager mCameraManager;
 
     public CameraHandler(CameraManager cameraManager) {
         mCameraManager = cameraManager;

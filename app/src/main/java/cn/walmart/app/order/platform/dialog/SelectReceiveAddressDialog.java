@@ -18,20 +18,15 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.address.bean.AddressInfo;
 import cn.walmart.app.address.bean.AddressListItem;
-import cn.walmart.app.address.fragment.AddressEditFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.order.groupbuy.bean.MerchantSelfBean;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.widget.AppBaseContainer;
 import cn.walmart.app.widget.dialog.BaseDialog;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -192,11 +187,7 @@ public class SelectReceiveAddressDialog extends BaseDialog {
             } else {
                 holder.setVisible(R.id.tv_mobile, false);
             }
-            if (!TextUtils.isEmpty(mReceiverId) && mReceiverId.equals(receiver.getId())) {
-                holder.setChecked(R.id.checkbox, true);
-            } else {
-                holder.setChecked(R.id.checkbox, false);
-            }
+            holder.setChecked(R.id.checkbox, !TextUtils.isEmpty(mReceiverId) && mReceiverId.equals(receiver.getId()));
             holder.addOnClickListener(R.id.checkbox);
         }
     }

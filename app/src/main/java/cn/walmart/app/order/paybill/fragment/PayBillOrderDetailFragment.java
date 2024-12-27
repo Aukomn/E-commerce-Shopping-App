@@ -56,11 +56,11 @@ import cn.walmart.app.order.aftersales.fragment.OrderRelationAfterSalesListFragm
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.order.comment.fragment.CommentFragment;
 import cn.walmart.app.order.comment.fragment.PlatformCommentFragment;
-import cn.walmart.app.order.myorder.bean.OrderListBean;
+import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
 import cn.walmart.app.pay.bean.PaymentResultPopBean;
 import cn.walmart.app.popup.ContactPopup;
 import cn.walmart.app.popup.PaymentPopup;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.popup.PromptReceiveRedEnvelopePopup;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
@@ -72,7 +72,7 @@ import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.ShareWXHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -218,11 +218,7 @@ public class PayBillOrderDetailFragment extends BaseFragment {
                 // 0：到家商家1：实物类商家2：跨境购商家3：服务类商家4：全平台
                 int operateType = detailInfo.getProductOperateType().getOperateType();
                 //判断是否是全球购，全球购传false支付方式只有微信和支付宝
-                if (operateType == 2) {
-                    showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), true);
-                } else {
-                    showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), false);
-                }
+                showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), operateType == 2);
 //
 //                //支付
 //                showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount());
@@ -493,7 +489,7 @@ public class PayBillOrderDetailFragment extends BaseFragment {
             helper.setGone(R.id.tw_active_timer, false);
         }
 
-        SpannableString span = StringUtil.changTVsize(String.format("%.2f", result.getProductAmount()) + "", 0.5f);
+        SpannableString span = StringUtil.changTVsize(String.format("%.2f", result.getProductAmount()), 0.5f);
 
         SpannableString span1;
         //title

@@ -33,7 +33,7 @@ import java.lang.reflect.Field;
 
 public class VerificationCodeView extends LinearLayout implements TextWatcher, View.OnKeyListener, View.OnFocusChangeListener {
 
-    private Context mContext;
+    private final Context mContext;
     private OnCodeFinishListener onCodeFinishListener;
 
     /**
@@ -78,12 +78,12 @@ public class VerificationCodeView extends LinearLayout implements TextWatcher, V
     /**
      * 判断是否平分
      */
-    private boolean isBisect;
+    private final boolean isBisect;
 
     /**
      * 是否显示光标
      */
-    private boolean cursorVisible;
+    private final boolean cursorVisible;
 
     /**
      * 光标样式
@@ -374,11 +374,7 @@ public class VerificationCodeView extends LinearLayout implements TextWatcher, V
         for (int i = 0; i < count; i++) {
             editText = (EditText) getChildAt(i);
             if (editText.getText().length() < 1) {
-                if (cursorVisible) {
-                    editText.setCursorVisible(true);
-                } else {
-                    editText.setCursorVisible(false);
-                }
+                editText.setCursorVisible(cursorVisible);
                 editText.requestFocus();
                 showSoftInputMethod(mContext,editText);
                 return;
@@ -409,11 +405,7 @@ public class VerificationCodeView extends LinearLayout implements TextWatcher, V
             editText = (EditText) getChildAt(i);
             if (editText.getText().length() >= 1) {
                 editText.setText("");
-                if (cursorVisible) {
-                    editText.setCursorVisible(true);
-                } else {
-                    editText.setCursorVisible(false);
-                }
+                editText.setCursorVisible(cursorVisible);
                 editText.requestFocus();
                 return;
             }
@@ -451,11 +443,7 @@ public class VerificationCodeView extends LinearLayout implements TextWatcher, V
             editText = (EditText) getChildAt(i);
             editText.setText("");
             if (i == 0) {
-                if (cursorVisible) {
-                    editText.setCursorVisible(true);
-                } else {
-                    editText.setCursorVisible(false);
-                }
+                editText.setCursorVisible(cursorVisible);
                 editText.requestFocus();
             }
         }

@@ -27,14 +27,14 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.cmsformat.adapter.HotSellingAdapter;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.platform.goods.bean.LimitNumBean;
 import cn.walmart.app.platform.goods.bean.SelectionInfo;
 import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -58,7 +58,7 @@ public class HotSellingListFragment extends BaseFragment {
 
     HotSellingAdapter hotSellingAdapter;
     private int page = 1;
-    private int PAGE_SIZE = 10;
+    private final int PAGE_SIZE = 10;
     private int mTotalCount = 0;
 
     @Override

@@ -8,7 +8,7 @@ import android.widget.RelativeLayout;
 import cn.walmart.app.databinding.ViewFlexBoxBinding;
 
 public class FlexBoxItem extends RelativeLayout {
-    private ViewFlexBoxBinding binding = ViewFlexBoxBinding.inflate(LayoutInflater.from(getContext()));
+    private final ViewFlexBoxBinding binding = ViewFlexBoxBinding.inflate(LayoutInflater.from(getContext()));
 
     public FlexBoxItem(Context context) {
         super(context);

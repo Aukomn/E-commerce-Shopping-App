@@ -1,14 +1,12 @@
 package cn.walmart.app.order.aftersales.fragment;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.alibaba.fastjson.JSON;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 
@@ -17,21 +15,16 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.Constant;
-import cn.walmart.app.base.FileWriteUtils;
 import cn.walmart.app.base.fragment.BaseFragment;
 
-import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.databinding.FragmentStoreAftersaleslistorderBinding;
-import cn.walmart.app.order.aftersales.bean.AfterOrderBean;
-import cn.walmart.app.order.o2ohome.adapter.StoreAfterSalesListorderAdapter;
-import io.reactivex.Observer;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.disposables.Disposable;
-import io.reactivex.schedulers.Schedulers;
-import okhttp3.ResponseBody;
+import cn.walmart.app.wemorder.orderbean.AfterOrderBean;
+import cn.walmart.app.wemorder.aftersale.adapter.StoreAfterSalesListorderAdapter;
+
 //门店订单
 public class StoreAfterSalesListorderFragment extends BaseFragment {
     FragmentStoreAftersaleslistorderBinding binding;
+
     String limit = "10";
     int page = 1;
     List<AfterOrderBean.DataDTO> dataDTOList;

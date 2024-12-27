@@ -1,9 +1,7 @@
 package cn.walmart.app.platform.goods.view;
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -14,11 +12,8 @@ import cn.walmart.app.R;
 import cn.walmart.app.platform.goods.bean.GoodsDetailBean;
 import cn.walmart.app.platform.goods.helper.GoodsDetailCallback;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.ImageLoaderUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
-import java.util.Date;
 import java.util.List;
 
 import me.yokeyword.fragmentation.SupportFragment;

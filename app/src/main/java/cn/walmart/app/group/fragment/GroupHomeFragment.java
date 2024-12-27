@@ -7,12 +7,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Base64;
-import android.util.Log;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.inputmethod.EditorInfo;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
@@ -25,40 +20,10 @@ import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager.widget.ViewPager;
 
-import com.azhon.appupdate.utils.LogUtil;
 import com.flyco.tablayout.listener.CustomTabEntity;
 import com.flyco.tablayout.listener.OnTabSelectListener;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.HttpObserver;
-import cn.walmart.app.base.network.HttpSchedulers;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.ShareInfoBean;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.group.bean.CommunityGrouponCategoryBean;
-import cn.walmart.app.group.bean.GroupBannerBean;
-import cn.walmart.app.group.widget.GroupBannerLayoutView;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
-import cn.walmart.app.popup.GroupClassificationPopup;
-import cn.walmart.app.popup.PeriodCatePopup;
-import cn.walmart.app.popup.ShareNavPopup;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.BadgeValueTextView;
-import cn.walmart.app.widget.tabBar.ScrollerTabLayout;
-import cn.walmart.app.widget.tabBar.TabEntity;
-import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
 import com.youth.banner.Banner;
 
 import java.util.ArrayList;
@@ -68,13 +33,36 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.App;
+import cn.walmart.app.base.Constant;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.HttpObserver;
+import cn.walmart.app.base.network.HttpSchedulers;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.bean.ShareInfoBean;
+import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.group.bean.CommunityGrouponCategoryBean;
+import cn.walmart.app.group.bean.GroupBannerBean;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.bean.UserInfoBean;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.popup.GroupClassificationPopup;
+import cn.walmart.app.popup.ShareNavPopup;
+import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.Constants;
+import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.AutofitViewPager;
+import cn.walmart.app.widget.BadgeValueTextView;
+import cn.walmart.app.widget.tabBar.ScrollerTabLayout;
+import cn.walmart.app.widget.tabBar.TabEntity;
+import cn.walmart.app.wemother.QuickPagerAdapter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
 import razerdp.basepopup.BasePopupWindow;
 import timber.log.Timber;
-
-import cn.walmart.app.widget.AutofitViewPager;
 
 /**
  * 活动页-联盛团首页 (正在开团 开团预告)
@@ -99,8 +87,7 @@ public class GroupHomeFragment extends BaseFragment {
     @BindView(R.id.ly_banner)
     Banner lyBanner;
 
-    @BindView(R.id.cbl_banner)
-    GroupBannerLayoutView cblBanner;
+
 
     @BindView(R.id.cbl_banner_card)
     CardView cblBannerCard;
@@ -233,8 +220,6 @@ public class GroupHomeFragment extends BaseFragment {
         super.onLazyInitView(savedInstanceState);
         initView();
         getShareInfo();
-        getWidgetsInfo(true);
-        getCommunityGrouponCategory(active);
         getWidgetsInfo();
     }
 
@@ -704,12 +689,7 @@ public class GroupHomeFragment extends BaseFragment {
                     group_open_underline.setVisibility(View.VISIBLE);
                     group_close_underline.setVisibility(View.GONE);
                     int status = mVpList.getCurrentItem() == 0 ? 1 : 0;
-                    if (status == 1) {
-                        active = true;
-                    } else {
-                        active = false;
-                    }
-                    getCommunityGrouponCategory(active);
+                    active = status == 1;
 
                     if (fragments != null && fragments.size() > mVpList.getCurrentItem()) {
                         Fragment fragment = fragments.get(mVpList.getCurrentItem());
@@ -734,12 +714,7 @@ public class GroupHomeFragment extends BaseFragment {
                     group_close_underline.setVisibility(View.VISIBLE);
 
                     int status = mVpList.getCurrentItem() == 0 ? 1 : 0;
-                    if (status == 1) {
-                        active = true;
-                    } else {
-                        active = false;
-                    }
-                    getCommunityGrouponCategory(active);
+                    active = status == 1;
                     if (fragments != null && fragments.size() > mVpList.getCurrentItem()) {
                         Fragment fragment = fragments.get(mVpList.getCurrentItem());
                         GroupHomeSubFragment subFragment = null;
@@ -886,128 +861,6 @@ public class GroupHomeFragment extends BaseFragment {
                 });
     }
 
-
-    @SuppressLint("CheckResult")
-    private void getWidgetsInfo(boolean loading) {
-        if (loading) {
-            DialogUtil.showYJGLoadingDialog(getContext());
-        }
-        //pageCode=LS_TEAM_ACTIVITIES_PAGE&adCode=carousel&platform=5&companyId=3000
-        RetrofitClient.getInstance().getNewApiService()
-                .getGroupBannerList("LS_TEAM_ACTIVITIES_PAGE", "carousel,testAd", "5")
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(new HttpObserver<GroupBannerBean>(_mActivity) {
-                    @Override
-                    public void onSuccess(GroupBannerBean groupBannerBean) {
-
-
-                        if (groupBannerBean != null && groupBannerBean.getTestAd() != null && !groupBannerBean.getTestAd().isEmpty()) {
-                            shareImageUrl = groupBannerBean.getTestAd().get(0).getImageUrl();
-                            shareHermesId = groupBannerBean.getTestAd().get(0).getId() + "";
-                        }
-                        if (groupBannerBean != null) {
-                            cblBanner.setMultiItem(lyBanner, groupBannerBean.getCarousel(), (SupportFragment) getParentFragment());
-
-                            int w = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
-                            int h = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
-                            cblBannerCard.measure(w, h);
-                            height = cblBannerCard.getMeasuredHeight();
-                            int width = cblBannerCard.getMeasuredWidth();
-                            if (height == 0) {
-                                cblBannerCard.setVisibility(View.GONE);
-                                groupOpenLinear.setVisibility(View.VISIBLE);
-                                tvPreCommentBadge.setVisibility(View.VISIBLE);
-                                llSearch.setVisibility(View.VISIBLE);
-                                llSearcTitle.setVisibility(View.GONE);
-                                lyTabBarTitleLinear.setVisibility(View.GONE);
-                                lyTabBarLinear.setVisibility(View.VISIBLE);
-                            } else {
-                                cblBannerCard.setVisibility(View.VISIBLE);
-                            }
-                        }
-                    }
-                });
-    }
-
-
-    @SuppressLint("CheckResult")
-    public void getCommunityGrouponCategory(boolean active) {
-        getSelectPstion = 0;
-        DialogUtil.showYJGLoadingDialog(getContext());
-        Map<String, Object> options = new HashMap<>();
-        Map<String, Object> filters = new HashMap<>();
-//        options.put("page", 1);
-//        options.put("limit", 10);
-        filters.put("active", active);
-        options.put("filters", filters);
-        RetrofitClient.getInstance().getNewApiService()
-                .getCommunityGrouponCategory(options)
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(releasePageBean -> {
-                    DialogUtil.dismissYJGLoadingDialog();
-                    if (releasePageBean.getData() == null || releasePageBean.getData().size() == 0) {
-                        dataDTOList.clear();
-                        lyTabBarLinear.setVisibility(View.GONE);
-                        lyTabBarTitleLinear.setVisibility(View.GONE);
-                    } else {
-                        if (height == 0) {
-                            lyTabBarLinear.setVisibility(View.VISIBLE);
-                            lyTabBarTitleLinear.setVisibility(View.GONE);
-                        } else {
-                            lyTabBarLinear.setVisibility(View.VISIBLE);
-                            lyTabBarTitleLinear.setVisibility(View.GONE);
-                        }
-                        dataDTOList.clear();
-                        dataDTOList = releasePageBean.getData();
-                        CommunityGrouponCategoryBean.DataDTO dataDTO = new CommunityGrouponCategoryBean.DataDTO();
-                        dataDTO.setName("全部");
-                        dataDTO.setId("");
-                        dataDTOList.add(0, dataDTO);
-                        String[] arrayTitle = new String[dataDTOList.size()];
-                        for (int i = 0; i < dataDTOList.size(); i++) {
-                            arrayTitle[i] = dataDTOList.get(i).getName();
-                        }
-                        lyTabBar.setTitles(arrayTitle);
-                        lyTabBarTitle.setTitles(arrayTitle);
-                        if(!StringUtil.isEmpty(cateId)){
-                            for (int i=0;i<dataDTOList.size();i++){
-                                if(cateId.equals(dataDTOList.get(i).getId())){
-                                    lyTabBar.setCurrentTab(i);
-                                    lyTabBarTitle.setCurrentTab(i);
-                                    lyTabBarTitle.setCurrentTab(i, true);
-                                    lyTabBar.setCurrentTab(i, true);
-                                    if (fragments != null && fragments.size() > mVpList.getCurrentItem()) {
-                                        Fragment fragment = fragments.get(mVpList.getCurrentItem());
-                                        GroupHomeSubFragment subFragment = null;
-                                        if (fragment instanceof GroupHomeSubFragment) {
-                                            subFragment = (GroupHomeSubFragment) fragment;
-                                        }
-                                        if (subFragment != null) {
-                                            int status = mVpList.getCurrentItem() == 0 ? 1 : 0;
-                                            grouponCategoryId = cateId;
-                                            subFragment.grouponCategoryId = grouponCategoryId;
-                                            subFragment.page = 1;
-                                            subFragment.getWidgetsInfo(status, grouponCategoryId);
-                                        }
-                                    }
-                                }
-                            }
-                        }else {
-                            lyTabBar.setCurrentTab(0);
-                            lyTabBarTitle.setCurrentTab(0);
-                        }
-
-                    }
-                }, throwable -> {
-                    DialogUtil.dismissYJGLoadingDialog();
-                    dataDTOList.clear();
-                    lyTabBarLinear.setVisibility(View.GONE);
-                    lyTabBarTitleLinear.setVisibility(View.GONE);
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
 
     @SuppressLint("CheckResult")
     public void getWidgetsInfo() {

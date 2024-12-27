@@ -21,9 +21,8 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
-import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
-import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
@@ -31,30 +30,21 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.group.adapter.GroupSearchAdapter;
 import cn.walmart.app.group.bean.GroupHomeSearchBean;
 import cn.walmart.app.group.bean.GroupSearchListBean;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
-import org.jetbrains.annotations.NotNull;
-
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -140,7 +130,6 @@ public class GroupHomeSearchResultFragment extends BaseFragment {
 
         initRecyclerView();
         etKeyword.setOnEditorActionListener(actionListener);
-        getSearchGroupList(true);
     }
 
     /**
@@ -169,7 +158,6 @@ public class GroupHomeSearchResultFragment extends BaseFragment {
             @Override
             public void onRefresh(@NonNull RefreshLayout refreshLayout) {
                 page = 1;
-                getSearchGroupList(false);
             }
         });
 
@@ -177,7 +165,6 @@ public class GroupHomeSearchResultFragment extends BaseFragment {
 //        });
         mGroupAdapter.setOnLoadMoreListener(() -> {
             page++;
-            getSearchGroupList(false);
         });
 
 
@@ -197,7 +184,6 @@ public class GroupHomeSearchResultFragment extends BaseFragment {
                 //执行对应的操作
                 hideSoftInput();
                 mKeyword = etKeyword.getText().toString().trim();
-                getSearchGroupList(true);
             }
         });
     }
@@ -235,58 +221,19 @@ public class GroupHomeSearchResultFragment extends BaseFragment {
         }
     }
 
-    private TextView.OnEditorActionListener actionListener = new TextView.OnEditorActionListener() {
+    private final TextView.OnEditorActionListener actionListener = new TextView.OnEditorActionListener() {
         @Override
         public boolean onEditorAction(TextView textView, int actionId, KeyEvent keyEvent) {
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                 //执行对应的操作
                 hideSoftInput();
                 mKeyword = textView.getText().toString().trim();
-                getSearchGroupList(true);
                 return true;
             }
             return false;
         }
     };
 
-    @SuppressLint("CheckResult")
-    private void getSearchGroupList(boolean isShowLoading) {
-        if (TextUtils.isEmpty(mKeyword)) {
-            return;
-        }
-        if (isShowLoading) {
-            showLoading();
-        }
-        ShareInfo instance = ShareInfo.getInstance();
-        Map<String, Object> map = new HashMap<>();
-        map.put("pageNo", page);
-        map.put("pageSize", 10);
-        map.put("areaCode", instance.getAreaCode());
-        map.put("channelCode", "");
-        map.put("companyId", "3000");
-        map.put("keyword", mKeyword);
-        //map.put("storeIds", mPromotionIds);
-        RetrofitClient.getInstance().getNewApiService()
-                .getGroupHomeSearch(mKeyword, instance.getAreaCode(), page, 10, "3000")
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(new HttpObserver<GroupHomeSearchBean>(_mActivity) {
-                    @Override
-                    public void onSuccess(GroupHomeSearchBean groupSearchListBean) {
-                        mGroupSearchListBean = groupSearchListBean;
-                        hideLoading();
-                        bindData(groupSearchListBean.getHermesInfoList());
-                    }
-
-                    @Override
-                    public void onFailure(String code, String message) {
-                        super.onFailure(code, message);
-                        hideLoading();
-                        if (page == 1) {
-                            mGroupAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_DEFAULT));
-                        }
-                    }
-                });
-    }
 
 
     /**
@@ -304,11 +251,7 @@ public class GroupHomeSearchResultFragment extends BaseFragment {
     }
 
     private void checkNoMoreData() {
-        if (page * 10 >= mGroupSearchListBean.getTotalCount()) {
-            mGroupAdapter.setEnableLoadMore(false);
-        } else {
-            mGroupAdapter.setEnableLoadMore(true);
-        }
+        mGroupAdapter.setEnableLoadMore(page * 10 < mGroupSearchListBean.getTotalCount());
     }
 
 

@@ -1,6 +1,5 @@
 package cn.walmart.app.group.fragment;
 
-import static com.sobot.chat.core.http.OkHttpUtils.runOnUiThread;
 
 import android.annotation.SuppressLint;
 import android.graphics.Color;
@@ -65,29 +64,28 @@ import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.group.adapter.GoodSearchNewMultiItemAdapter;
 import cn.walmart.app.group.adapter.GoodsCategoryAdapter;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.bean.ProductListBean;
 import cn.walmart.app.group.bean.SelectionGoodsBean;
-import cn.walmart.app.group.widget.GroupListBannerLayoutView;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.onekey.utils.DensityUtils;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.shopdetails.adapter.PlatformCouponsAdapter;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.cart.fragment.CartFragment;
-import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.wemcart.fragment.CartFragment;
+import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.platform.goods.bean.LimitNumBean;
 import cn.walmart.app.platform.goods.bean.ProductStatusBean;
 import cn.walmart.app.platform.goods.bean.SelectionInfo;
 import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.PeriodCatePopup;
 import cn.walmart.app.popup.PeriodCouponPop;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.popup.ShareNavNewPopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.utils.CacheUtil;
@@ -96,7 +94,7 @@ import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.TagTextView;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.tabBar.ScrollerTabLayout;
@@ -179,8 +177,6 @@ public class PeriodAllGoodsFragment extends BaseFragment {
 
     @BindView(R.id.ly_banner)
     Banner lyBanner;
-    @BindView(R.id.cbl_banner)
-    GroupListBannerLayoutView cblBanner;
 
     @BindView(R.id.ll_merge)
     LinearLayout ll_merge;
@@ -286,7 +282,7 @@ public class PeriodAllGoodsFragment extends BaseFragment {
     /**
      * 记录所有分类数据
      */
-    private List<GoodsSearchBean.NavCategoryTreeResult> mAllCategoryBean = new ArrayList<>();
+    private final List<GoodsSearchBean.NavCategoryTreeResult> mAllCategoryBean = new ArrayList<>();
     /**
      * 用于保存当前大类的位置，和左侧选中的位置不是一个概念
      */
@@ -346,7 +342,6 @@ public class PeriodAllGoodsFragment extends BaseFragment {
             mPromotionIds = getArguments().getString(EXTRA_PROMOTION_ID);
             mStatus = getArguments().getInt(EXTRA_STATUS);
         }
-        getSearchHeaderInfo();
         initView();
         initRecyclerView();
         //searchSelectionGoods();
@@ -480,7 +475,7 @@ public class PeriodAllGoodsFragment extends BaseFragment {
     private class FloatTask extends TimerTask {
         @Override
         public void run() {
-            runOnUiThread(new Runnable() {
+            getActivity().runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
                     showCartView(moveDistance);
@@ -835,11 +830,7 @@ public class PeriodAllGoodsFragment extends BaseFragment {
         if (null == tvCurCateName || null == mLeftCategoryAdapter || null == mAllCategoryBean)
             return;
         tvCurCateName.setText(mLeftCategoryAdapter.getData().get(mLeftTagSelectPos).getName());
-        if(isSelectionGoods && mLeftTagSelectPos == 0){
-            setSortUI(false);
-        } else {
-            setSortUI(true);
-        }
+        setSortUI(!isSelectionGoods || mLeftTagSelectPos != 0);
         GoodsSearchBean.NavCategoryTreeResult bean = mAllCategoryBean.get(mLeftTagSelectPos);
         if(bean != null){
             setSortView(bean.getSortType());
@@ -918,43 +909,6 @@ public class PeriodAllGoodsFragment extends BaseFragment {
 
         //getGoodsListInfo(true, false, attributeResult.get(0));
 
-    }
-
-    /**
-     * 获取头部信息
-     */
-    @SuppressLint("CheckResult")
-    private void getSearchHeaderInfo() {
-        RetrofitClient.getInstance().getNewApiService()
-                .getGroupSearchHeaderInfo(mPromotionIds)//   2203140000000800
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(new HttpObserver<GroupGoodsListBean>(_mActivity) {
-                    @Override
-                    public void onSuccess(GroupGoodsListBean groupGoodsListBean) {
-                        if (groupGoodsListBean != null) {
-                            if(groupGoodsListBean.getCategoryNavigation()){
-                                getGoodsCate();
-                            } else {
-                                initNoCate();
-                                searchSelectionGoods();
-                            }
-                            activityPoster = groupGoodsListBean.getActivityPoster();
-                            getShareInfo(groupGoodsListBean.getHermesId() + "");
-                            //返回banner数据
-                            if (groupGoodsListBean.getProductSubInfoVOS() != null) {
-                                lyBanner.setVisibility(View.VISIBLE);
-                                cblBanner.setVisibility(View.VISIBLE);
-                                cblBanner.setMultiItem(lyBanner, groupGoodsListBean.getProductSubInfoVOS(), PeriodAllGoodsFragment.this);
-                            } else {
-                                lyBanner.setVisibility(View.GONE);
-                                cblBanner.setVisibility(View.GONE);
-
-                            }
-                            bindSearchHeaderData(groupGoodsListBean);
-                        }
-                    }
-
-                });
     }
 
     public void initNoCate(){

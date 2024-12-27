@@ -19,10 +19,9 @@ import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.messagecenter.activity.CustomerServiceActivity;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -64,7 +63,6 @@ public class ContactPopup extends BasePopupWindow implements View.OnClickListene
             @Override
             public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                 if (shopPhone.get(i).equals("联系客服")) {
-                    mContext.startActivity(CustomerServiceActivity.newInstance((Activity) mContext));
                 } else {
                     doContractService(shopPhone.get(i));
 

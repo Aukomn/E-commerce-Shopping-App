@@ -67,7 +67,7 @@
             android:layout_height="match_parent"
             android:divider="@null" />
 
-        <cn.walmart.app.platform.home.selectcity.view.LetterListView
+        <cn.walmart.app.wemhome.selectcity.view.LetterListView
             android:id="@+id/total_city_letters_lv"
             android:layout_width="25dp"
             android:layout_height="match_parent"

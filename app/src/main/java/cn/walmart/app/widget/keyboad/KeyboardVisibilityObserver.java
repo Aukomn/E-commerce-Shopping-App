@@ -44,7 +44,7 @@ public class KeyboardVisibilityObserver {
     public void init(final Application application){
         application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             private boolean wasOpened = false;
-            private Map<String, ViewTreeObserver.OnGlobalLayoutListener> layoutListenerMap = new HashMap<>();
+            private final Map<String, ViewTreeObserver.OnGlobalLayoutListener> layoutListenerMap = new HashMap<>();
             @Override
             public void onActivityCreated(final Activity activity, Bundle savedInstanceState) {
                 try {

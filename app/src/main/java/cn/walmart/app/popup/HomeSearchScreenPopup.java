@@ -4,7 +4,6 @@ import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
 import android.text.TextUtils;
 import android.util.Log;
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -17,16 +16,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.o2ohome.shopdetails.adapter.HomeSearchFilterAdapter;
-import cn.walmart.app.platform.search.bean.FilterBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.bean.FilterBean;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import razerdp.basepopup.BasePopupWindow;
 
 public class HomeSearchScreenPopup extends PopupWindow implements View.OnClickListener {
 

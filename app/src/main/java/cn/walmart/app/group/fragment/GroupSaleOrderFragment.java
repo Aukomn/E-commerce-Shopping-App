@@ -1,31 +1,27 @@
 package cn.walmart.app.group.fragment;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.FrameLayout;
 
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager.widget.ViewPager;
 
-import com.flyco.tablayout.SlidingTabLayout;
-import com.flyco.tablayout.listener.OnTabSelectListener;
 import com.google.android.material.tabs.TabLayout;
 import com.gyf.immersionbar.ImmersionBar;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.group.bean.FilterParamBean;
-import cn.walmart.app.platform.usercenter.fragment.OrderChildFragment;
-import cn.walmart.app.popup.GroupSaleOrderSearchFilterPopup;
-import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.group.bean.FilterParamBean;
+import cn.walmart.app.platform.usercenter.fragment.OrderChildFragment;
+import cn.walmart.app.popup.GroupSaleOrderSearchFilterPopup;
+import cn.walmart.app.wemother.QuickPagerAdapter;
 
 //分销订单
 public class GroupSaleOrderFragment extends BaseFragment {

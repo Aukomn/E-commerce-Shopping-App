@@ -115,7 +115,7 @@ public class FloorNavigationFragment extends BaseFragment {
                 break;
             case R.id.iv_nav_up:
                 if(floorSelectorAdapter.getKeyWorkPos() != 0){
-                    FloorSelectorBean.Data data = (FloorSelectorBean.Data) floorSelectorAdapter.getData().get(floorSelectorAdapter.getKeyWorkPos() - 1);
+                    FloorSelectorBean.Data data = floorSelectorAdapter.getData().get(floorSelectorAdapter.getKeyWorkPos() - 1);
                     floorSelectorAdapter.setSelectPos(floorSelectorAdapter.getKeyWorkPos() - 1);
                     cmsFloorGet(data);
                 }
@@ -123,7 +123,7 @@ public class FloorNavigationFragment extends BaseFragment {
                 break;
             case R.id.iv_nav_down:
                 if(floorSelectorAdapter.getKeyWorkPos() != floorSelectorData.size() - 1){
-                    FloorSelectorBean.Data data = (FloorSelectorBean.Data) floorSelectorAdapter.getData().get(floorSelectorAdapter.getKeyWorkPos() + 1);
+                    FloorSelectorBean.Data data = floorSelectorAdapter.getData().get(floorSelectorAdapter.getKeyWorkPos() + 1);
                     floorSelectorAdapter.setSelectPos(floorSelectorAdapter.getKeyWorkPos() + 1);
                     cmsFloorGet(data);
                 }

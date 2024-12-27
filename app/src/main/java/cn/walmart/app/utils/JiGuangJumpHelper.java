@@ -2,52 +2,35 @@ package cn.walmart.app.utils;
 
 import android.annotation.SuppressLint;
 import android.text.TextUtils;
-import android.view.View;
 
-import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.JiGuangMsgBean;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.coupon.fragment.GetCouponFragment;
-import cn.walmart.app.coupon.fragment.MyCouponFragment;
+import cn.walmart.app.wemother.MyCouponFragment;
 import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.group.fragment.PeriodAllGoodsFragment;
-import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsSearchFragment;
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
-import cn.walmart.app.order.myorder.fragment.OrderFragment;
+import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
 import cn.walmart.app.order.paybill.fragment.PayBillOrderDetailFragment;
-import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
+import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.order.service.fragment.ServiceOrderDetailFragment;
 import cn.walmart.app.pay.fragment.PaymentFragment;
-import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.cate.fragment.PlatformClassificationContainerFragment;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
-import cn.walmart.app.platform.search.fragment.NewPlatformSearchResultFragment;
-import cn.walmart.app.seckill.fragment.SeckillFragment;
+import cn.walmart.app.wemhome.MainFragment;
 
 import org.greenrobot.eventbus.EventBus;
 
-import java.io.UnsupportedEncodingException;
-import java.net.URLDecoder;
 import java.util.HashMap;
 import java.util.Map;
 
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.ISupportFragment;
 import me.yokeyword.fragmentation.SupportFragment;
-import timber.log.Timber;
 
 public class JiGuangJumpHelper {
 
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public JiGuangJumpHelper(BaseFragment fragment) {
         mFragment = fragment;

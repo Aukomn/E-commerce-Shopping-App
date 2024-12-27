@@ -30,7 +30,7 @@ public abstract class AbsListViewAdapter extends BaseAdapter implements AbsListV
     private static final int NO_POSITION = -1;
 
     //section信息数组
-    private ArrayList<SectionInfo> mSections = new ArrayList<>();
+    private final ArrayList<SectionInfo> mSections = new ArrayList<>();
 
     //是否需要刷新数据
     private boolean mShouldReloadData = true;
@@ -58,7 +58,7 @@ public abstract class AbsListViewAdapter extends BaseAdapter implements AbsListV
     private boolean mShouldDisplayEmptyView = true;
 
     //上下文
-    private Context mContext;
+    private final Context mContext;
 
     public AbsListViewAdapter(@NonNull Context context) {
 
@@ -82,13 +82,13 @@ public abstract class AbsListViewAdapter extends BaseAdapter implements AbsListV
     //获取空视图ImageView
     public ImageView getEmptyImageView() {
         View view = getEmptyView();
-        return (ImageView) view.findViewById(R.id.icon);
+        return view.findViewById(R.id.icon);
     }
 
     //获取空视图textView
     public TextView getEmptyTextView() {
         View view = getEmptyView();
-        return (TextView) view.findViewById(R.id.text);
+        return view.findViewById(R.id.text);
     }
 
     public View getEmptyView() {
@@ -147,8 +147,6 @@ public abstract class AbsListViewAdapter extends BaseAdapter implements AbsListV
     public Object getItemForIndexPath(int indexInSection, int section, @ItemType int type) {
         return null;
     }
-
-    ;
 
     @Override
     public int numberOfSection() {

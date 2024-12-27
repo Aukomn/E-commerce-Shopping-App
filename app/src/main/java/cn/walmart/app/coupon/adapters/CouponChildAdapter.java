@@ -1,15 +1,13 @@
 package cn.walmart.app.coupon.adapters;
 
 import android.graphics.Color;
-import android.util.Log;
-import android.widget.EditText;
 
 import androidx.annotation.NonNull;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +24,7 @@ public class CouponChildAdapter extends BaseQuickAdapter<ThreeColumnsTitle, Base
     public static final int TYPE_MY_COUPONS = 0X02;
     public static final int TYPE_MY_COUPONS_HISTORY = 0X03;
 
-    private int mType;
+    private final int mType;
     List<ThreeColumnsTitle> allCate = new ArrayList<>();
 
     public CouponChildAdapter(int type, String couponType) {
@@ -61,11 +59,7 @@ public class CouponChildAdapter extends BaseQuickAdapter<ThreeColumnsTitle, Base
         for (int i = 0; i < allCate.size(); i++) {
             final ThreeColumnsTitle cateInfo = allCate.get(i);
             String title = cateInfo.getTitle();
-            if (cate.getTitle().equals(title)) {
-                cateInfo.setCheck(true);
-            } else {
-                cateInfo.setCheck(false);
-            }
+            cateInfo.setCheck(cate.getTitle().equals(title));
         }
         notifyDataSetChanged();
     }

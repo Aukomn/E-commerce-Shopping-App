@@ -2,7 +2,6 @@ package cn.walmart.app.group.fragment;
 
 import android.os.Bundle;
 import android.os.Parcel;
-import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -15,32 +14,19 @@ import androidx.viewpager.widget.ViewPager;
 import com.flyco.tablayout.SlidingTabLayout;
 import com.flyco.tablayout.listener.OnTabSelectListener;
 import com.gyf.immersionbar.ImmersionBar;
-import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.fragment.ScanFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.platform.usercenter.fragment.OrderChildFragment;
-import cn.walmart.app.platform.usercenter.fragment.ZiTiOrderDetailFragment;
-import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.utils.ZxingUtils;
-import cn.walmart.app.widget.SeaEditText;
-import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.platform.usercenter.fragment.OrderChildFragment;
+import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
+import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.widget.SeaEditText;
+import cn.walmart.app.wemother.QuickPagerAdapter;
 
 //自提管理
 public class ZiTiManagementFragment extends BaseFragment {

@@ -58,7 +58,7 @@ public class ControllerCover extends BaseCover implements OnTimerUpdateListener,
 
     private boolean mTimerUpdateProgressEnable = true;
 
-    private Handler mHandler = new Handler(Looper.getMainLooper()) {
+    private final Handler mHandler = new Handler(Looper.getMainLooper()) {
         @Override
         public void handleMessage(Message msg) {
             super.handleMessage(msg);
@@ -154,7 +154,7 @@ public class ControllerCover extends BaseCover implements OnTimerUpdateListener,
         }
     }
 
-    private IReceiverGroup.OnGroupValueUpdateListener mOnGroupValueUpdateListener =
+    private final IReceiverGroup.OnGroupValueUpdateListener mOnGroupValueUpdateListener =
             new IReceiverGroup.OnGroupValueUpdateListener() {
                 @Override
                 public String[] filterKeys() {
@@ -184,7 +184,7 @@ public class ControllerCover extends BaseCover implements OnTimerUpdateListener,
                 }
             };
 
-    private SeekBar.OnSeekBarChangeListener onSeekBarChangeListener =
+    private final SeekBar.OnSeekBarChangeListener onSeekBarChangeListener =
             new SeekBar.OnSeekBarChangeListener() {
                 @Override
                 public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
@@ -210,7 +210,7 @@ public class ControllerCover extends BaseCover implements OnTimerUpdateListener,
         mHandler.postDelayed(mSeekEventRunnable, 300);
     }
 
-    private Runnable mSeekEventRunnable = new Runnable() {
+    private final Runnable mSeekEventRunnable = new Runnable() {
         @Override
         public void run() {
             if (mSeekProgress < 0)
@@ -285,11 +285,7 @@ public class ControllerCover extends BaseCover implements OnTimerUpdateListener,
     }
 
     private void toggleController() {
-        if (isControllerShow()) {
-            setControllerState(false);
-        } else {
-            setControllerState(true);
-        }
+        setControllerState(!isControllerShow());
     }
 
     private void sendDelayHiddenMessage() {
@@ -427,8 +423,8 @@ public class ControllerCover extends BaseCover implements OnTimerUpdateListener,
 
     @Override
     public void onScroll(MotionEvent e1, MotionEvent e2, float distanceX, float distanceY) {
-        if (!mGestureEnable)
-            return;
+        if (!mGestureEnable) {
+        }
 
 
     }

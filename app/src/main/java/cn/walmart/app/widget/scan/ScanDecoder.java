@@ -23,13 +23,13 @@ public class ScanDecoder extends Thread {
 
 
     //事件
-    private Handler mHandler;
+    private final Handler mHandler;
 
     //相机管理
-    private CameraManager mCameraManager;
+    private final CameraManager mCameraManager;
 
     //解码器
-    private MultiFormatReader mReader;
+    private final MultiFormatReader mReader;
 
     //是否已停止
     private boolean mStop;

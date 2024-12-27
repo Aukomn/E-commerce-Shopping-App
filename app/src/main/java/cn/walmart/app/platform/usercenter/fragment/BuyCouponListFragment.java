@@ -1,6 +1,5 @@
 package cn.walmart.app.platform.usercenter.fragment;
 
-import android.graphics.Color;
 import android.os.Bundle;
 import android.text.SpannableString;
 import android.text.style.AbsoluteSizeSpan;
@@ -14,22 +13,17 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
-import com.scwang.smartrefresh.layout.SmartRefreshLayout;
-import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.bean.MemberInfoBean;
 import cn.walmart.app.platform.usercenter.bean.BuyCouponBean;
-import cn.walmart.app.platform.usercenter.bean.JiuLongDetailsListBean;
-import cn.walmart.app.popup.OpenVipPaymentPopup;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -77,7 +71,7 @@ public class BuyCouponListFragment extends BaseFragment implements View.OnClickL
             switch (view.getId()) {
                 case R.id.tv_buy_coupon:
                     BuyCouponBean.Data dataItem = mDetailsListItemAdapter.getItem(position);
-                    toBuyCashCoupon(dataItem);
+                    //toBuyCashCoupon(dataItem);
                     break;
             }
         });
@@ -86,14 +80,7 @@ public class BuyCouponListFragment extends BaseFragment implements View.OnClickL
         getDetailsList();
     }
 
-    private void toBuyCashCoupon(BuyCouponBean.Data dataItem) {
-        OpenVipPaymentPopup mPaymentPopup = new OpenVipPaymentPopup(getContext(),this,true);
-        mPaymentPopup.setOnPaymentListener(() -> {
-            //付款成功，刷新界面
-        });
-        mPaymentPopup.setDataItem(dataItem);
-        mPaymentPopup.showPopupWindow();
-    }
+
 
     public void getDetailsList(){
         Map<String, Object> option = new HashMap<>();
@@ -176,5 +163,4 @@ public class BuyCouponListFragment extends BaseFragment implements View.OnClickL
         }
         return spanColor;
     }
-
 }

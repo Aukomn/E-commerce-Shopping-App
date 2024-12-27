@@ -1,24 +1,14 @@
 package cn.walmart.app.messagecenter.adapter;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.chaoliu.spanlite.SpanBuilder;
+
 import cn.walmart.app.R;
-import cn.walmart.app.order.myorder.bean.OrderListBean;
-import cn.walmart.app.pay.bean.OrderVO;
-import cn.walmart.app.utils.ColorUtil;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.widget.StateButton;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-import cn.walmart.app.widget.timber.TimerWidget;
+import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;
 
@@ -31,7 +21,7 @@ import java.util.List;
  * @date 2021/7/17 10:35 PM
  */
 public class MyOrderListAdapter extends BaseQuickAdapter<OrderListBean.Data, BaseViewHolderExt> {
-    private Context mContext;
+    private final Context mContext;
 
     public MyOrderListAdapter(Context context, List<OrderListBean.Data> data) {
         super(R.layout.fragment_order_list_item_1, data);

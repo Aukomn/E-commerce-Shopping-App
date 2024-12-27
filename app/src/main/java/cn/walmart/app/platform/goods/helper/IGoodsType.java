@@ -4,7 +4,6 @@ import cn.walmart.app.base.network.CouponBean;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.o2ohome.goods.bean.PromotionBean;
 import cn.walmart.app.o2ohome.goods.bean.TypeOfOperationBean;
-import cn.walmart.app.order.groupbuy.bean.SearchSelfStationBean;
 import cn.walmart.app.platform.goods.bean.GuiGeBean;
 import cn.walmart.app.platform.goods.bean.MultipleData;
 import cn.walmart.app.platform.goods.bean.PicBean;
@@ -13,7 +12,7 @@ import cn.walmart.app.platform.goods.bean.SaleStatus;
 import cn.walmart.app.platform.goods.bean.ServiceBean;
 import cn.walmart.app.platform.goods.bean.ServicePlanBean;
 import cn.walmart.app.platform.goods.view.ICartView;
-import cn.walmart.app.platform.search.bean.ShopBean;
+import cn.walmart.app.wemother.search.bean.ShopBean;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 

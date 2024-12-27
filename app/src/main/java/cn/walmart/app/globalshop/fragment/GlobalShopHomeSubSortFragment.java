@@ -4,7 +4,6 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -14,29 +13,17 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.gyf.immersionbar.ImmersionBar;
-import com.scwang.smartrefresh.layout.api.RefreshLayout;
-import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
-import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.globalshop.adapter.CategoryGridAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.CategoryAdapter;
 import cn.walmart.app.o2ohome.shopdetails.bean.ChildCategoryBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.RootCategoryWithNologinBean;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
-import cn.walmart.app.platform.search.adapter.GridGoodsAdapter;
-import cn.walmart.app.platform.search.adapter.LinearGoodsAdapter;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.fragment.SearchClassificationFragment;
-import cn.walmart.app.platform.search.fragment.all.SearchAllGoodsResultFragment;
+import cn.walmart.app.wemother.search.fragment.all.SearchAllGoodsResultFragment;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 
 import java.io.BufferedReader;
@@ -44,7 +31,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import butterknife.BindView;
@@ -275,7 +261,7 @@ public class GlobalShopHomeSubSortFragment extends BaseFragment {
             return null;
         }
 
-        StringBuilder s = new StringBuilder("");
+        StringBuilder s = new StringBuilder();
         try {
             InputStreamReader in = new InputStreamReader(context.getClass().getClassLoader().getResourceAsStream("assets/" + fileName));
             BufferedReader br = new BufferedReader(in);
@@ -294,8 +280,8 @@ public class GlobalShopHomeSubSortFragment extends BaseFragment {
         return new RecyclerView.OnScrollListener() {
 
             int totalDy = 0;
-            int bannerHeight = ScreenUtil.dp2px(240);
-            int screenHeight = ScreenUtil.getDisplayHeight();
+            final int bannerHeight = ScreenUtil.dp2px(240);
+            final int screenHeight = ScreenUtil.getDisplayHeight();
 
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {

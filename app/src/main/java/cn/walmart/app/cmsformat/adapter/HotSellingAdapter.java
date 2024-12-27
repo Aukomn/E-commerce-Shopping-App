@@ -1,10 +1,7 @@
 package cn.walmart.app.cmsformat.adapter;
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.util.Log;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -16,16 +13,14 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.goods.view.BottomGuiGePop;
-import cn.walmart.app.platform.search.adapter.CouponViewAdapter;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.adapter.CouponViewAdapter;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.TagHelper;
 import cn.walmart.app.widget.TagTextView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -42,9 +37,9 @@ import java.util.List;
  */
 public class HotSellingAdapter extends BaseQuickAdapter<GoodsSearchBean.ProductList, BaseViewHolderExt> {
 
-    private Context mContext;
-    private String tuanZhangId;
-    private BaseFragment mFragment;
+    private final Context mContext;
+    private final String tuanZhangId;
+    private final BaseFragment mFragment;
 
     public HotSellingAdapter(Context context, BaseFragment mFragment) {
         super(R.layout.hot_selling_goods_item);
@@ -89,12 +84,8 @@ public class HotSellingAdapter extends BaseQuickAdapter<GoodsSearchBean.ProductL
         holder.setText(R.id.tv_sub_title, StringUtil.isEmpty(bean.getSubtitle()) ? "" : bean.getSubtitle());
         holder.setGone(R.id.tv_sub_title, !StringUtil.isEmpty(bean.getSubtitle()));
 
-        if (bean.getStockNum() == 0) {
-            //商品已售罄 库存等于0就是售馨
-            holder.setGone(R.id.ll_shop_sell_out, true);
-        } else {
-            holder.setGone(R.id.ll_shop_sell_out, false);
-        }
+        //商品已售罄 库存等于0就是售馨
+        holder.setGone(R.id.ll_shop_sell_out, bean.getStockNum() == 0);
 
         boolean isLianshenGroup = false;
         //标签

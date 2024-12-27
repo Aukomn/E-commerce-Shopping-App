@@ -1,7 +1,5 @@
 package cn.walmart.app.order.platform.bean2;
 
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
-
 import java.util.List;
 
 public class PayGatewayListBean {

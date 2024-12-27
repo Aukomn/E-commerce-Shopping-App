@@ -2,23 +2,19 @@ package cn.walmart.app.depositcard.dialog;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.animation.Animation;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.sobot.chat.utils.ToastUtil;
-import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -26,26 +22,14 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.depositcard.bean.DepositCardItemBean;
 import cn.walmart.app.depositcard.fragment.DepositBindCardFragment;
-import cn.walmart.app.depositcard.fragment.DepositCardListFragment;
-import cn.walmart.app.depositcard.fragment.DepositCardPageFragment;
-import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.MemberInfoBean;
-import cn.walmart.app.pay.PaymentHelper;
-import cn.walmart.app.pay.model.PayGatewayInfo;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
-import cn.walmart.app.popup.OpenVipPaymentPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.widget.StateButton;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-import cn.walmart.app.widget.viewHoler.ViewHolder;
-
-import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-import org.greenrobot.eventbus.ThreadMode;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -294,9 +278,8 @@ public class DepositCardSelectPopup extends BasePopupWindow {
 
                             if (mSelectInfosArr.size() == 5) {
 
-                                ToastUtil.showToast(mContext,"已选卡超过5张");
+                                ToastUtil.alert(mContext,"已选卡超过5张");
 
-                                return;
                             }
                             else {
 

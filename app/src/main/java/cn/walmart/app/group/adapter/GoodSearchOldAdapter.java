@@ -16,6 +16,16 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.amap.api.maps2d.model.LatLng;
 import com.azhon.appupdate.utils.LogUtil;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -29,14 +39,14 @@ import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.platform.goods.bean.AttrBean;
 import cn.walmart.app.platform.goods.bean.AttrData;
 import cn.walmart.app.platform.goods.bean.GuiGeBean;
 import cn.walmart.app.platform.goods.bean.GuiGePriceBean;
 import cn.walmart.app.platform.goods.view.BottomGuiGePop;
-import cn.walmart.app.platform.search.adapter.CouponViewAdapter;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.adapter.CouponViewAdapter;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DialogUtil;
@@ -46,17 +56,7 @@ import cn.walmart.app.utils.TagHelper;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.TagTextView;
 import cn.walmart.app.widget.business.BuyWidget;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-
-import org.jetbrains.annotations.NotNull;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -71,10 +71,10 @@ import timber.log.Timber;
  */
 public class GoodSearchOldAdapter extends BaseQuickAdapter<GoodsSearchBean.ProductList, BaseViewHolderExt> {
 
-    private Context mContext;
-    private String tuanZhangId;
+    private final Context mContext;
+    private final String tuanZhangId;
     private BottomGuiGePop bottomGuiGePop;
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public GoodSearchOldAdapter(Context context, List<GoodsSearchBean.ProductList> data, BaseFragment mFragment) {
         super(R.layout.period_all_goods_old_item, data);
@@ -569,12 +569,12 @@ public class GoodSearchOldAdapter extends BaseQuickAdapter<GoodsSearchBean.Produ
     //店铺id
     private long storeId;
     Map<String, String> guiGeMap = new HashMap<>();//各个规格对应的mapid
-    private Map<String, GuiGePriceBean> mpIdMap= new HashMap<>();//多规格时 所有mpId对应的价格和库存
-    private List<String> mpIdList= new ArrayList<>();//多规格时 所有mpId
-    private Map<String, Double> priceForMpId = new HashMap<>();
+    private final Map<String, GuiGePriceBean> mpIdMap= new HashMap<>();//多规格时 所有mpId对应的价格和库存
+    private final List<String> mpIdList= new ArrayList<>();//多规格时 所有mpId
+    private final Map<String, Double> priceForMpId = new HashMap<>();
     //购物车列表：当前商品所在店铺的购物车列表
-    private List<CartListBean.ProductList> cartList = new ArrayList<>();
-    private List<GuiGeBean> guiGeBeans = new ArrayList<>();
+    private final List<CartListBean.ProductList> cartList = new ArrayList<>();
+    private final List<GuiGeBean> guiGeBeans = new ArrayList<>();
     GoodsSearchBean.ProductList productList;
     /**
      * 获取对应规格的id

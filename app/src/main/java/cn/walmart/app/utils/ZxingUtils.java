@@ -8,8 +8,7 @@ import com.google.zxing.EncodeHintType;
 import com.google.zxing.MultiFormatWriter;
 import com.google.zxing.WriterException;
 import com.google.zxing.common.BitMatrix;
-import com.sobot.chat.widget.zxing.qrcode.QRCodeWriter;
-import com.sobot.chat.widget.zxing.qrcode.decoder.ErrorCorrectionLevel;
+
 
 import java.util.HashMap;
 import java.util.Hashtable;

@@ -26,6 +26,10 @@ import com.bumptech.glide.request.RequestOptions;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -34,8 +38,7 @@ import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.group.bean.GroupSearchListBean;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
-import cn.walmart.app.platform.search.helper.LabelHelper;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DateUtil;
@@ -43,13 +46,8 @@ import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.TagTextView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
-
-import java.util.ArrayList;
-import java.util.List;
-
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -64,13 +62,13 @@ import timber.log.Timber;
  */
 public class GroupSearchAdapter extends BaseQuickAdapter<GroupSearchListBean, BaseViewHolderExt> {
 
-    private Context mContext;
+    private final Context mContext;
 
     /**
      * 1.正在开团 0：预计开团
      */
-    private int mStatus;
-    private String tuanZhangId;
+    private final int mStatus;
+    private final String tuanZhangId;
 
     public GroupSearchAdapter(Context context, @Nullable List<GroupSearchListBean> data, int status) {
         super(R.layout.group_home_goods_item, data);
@@ -190,11 +188,7 @@ public class GroupSearchAdapter extends BaseQuickAdapter<GroupSearchListBean, Ba
                     //非团长身份
                     helper.setVisible(R.id.tv_share_new, false);
                 }
-                if (item.getStockNum() == 0) {
-                    helper.setGone(R.id.ll_shop_sell_out, true);
-                } else {
-                    helper.setGone(R.id.ll_shop_sell_out, false);
-                }
+                helper.setGone(R.id.ll_shop_sell_out, item.getStockNum() == 0);
             }
         };
         recyclerView.setAdapter(mAdapter);

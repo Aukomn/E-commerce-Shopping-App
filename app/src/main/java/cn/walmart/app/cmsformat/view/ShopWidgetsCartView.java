@@ -1,6 +1,5 @@
 package cn.walmart.app.cmsformat.view;
 
-import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Color;
@@ -8,12 +7,9 @@ import android.graphics.Paint;
 import android.os.Build;
 import android.text.TextUtils;
 import android.util.AttributeSet;
-import android.util.Log;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -23,49 +19,30 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.amap.api.maps2d.model.LatLng;
-import com.google.android.flexbox.FlexDirection;
-import com.google.android.flexbox.FlexWrap;
-import com.google.android.flexbox.FlexboxLayoutManager;
-import com.karumi.dexter.Dexter;
-import com.karumi.dexter.listener.PermissionGrantedResponse;
-import com.karumi.dexter.listener.single.BasePermissionListener;
-import com.karumi.dexter.listener.single.CompositePermissionListener;
-import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
-import cn.walmart.app.o2ohome.shopdetails.adapter.ShopCouponsAdapter;
 import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopAllCateFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopBaseFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.NewHomeShopAllCateFragment;
-import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
-import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
+import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.platform.goods.adapter.GoodsItemAdapter;
 import cn.walmart.app.platform.goods.bean.AttrBean;
 import cn.walmart.app.platform.goods.bean.AttrData;
 import cn.walmart.app.platform.goods.bean.AttributeProductListAttrData;
-import cn.walmart.app.platform.goods.bean.ConnectBean;
 import cn.walmart.app.platform.goods.bean.GuiGeBean;
 import cn.walmart.app.platform.goods.bean.GuiGePriceBean;
 import cn.walmart.app.platform.goods.event.RefreshCartInfo;
 import cn.walmart.app.platform.goods.view.CenterGuiGePop;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.bean.ShopBean;
-import cn.walmart.app.popup.PromptPopup;
-import cn.walmart.app.popup.QuickNavPopup;
-import cn.walmart.app.popup.ShareNavPopup;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
-import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.PriceUtils;
@@ -74,7 +51,6 @@ import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.BadgeValueTextView;
 
 import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -114,7 +90,7 @@ public class ShopWidgetsCartView extends FrameLayout {
     //0停用，1营业中，2休息  3超出配送范围
     private static int shopState = 1;
     //购物车列表：当前商品所在店铺的购物车列表
-    private List<CartListBean.ProductList> cartList = new ArrayList<>();
+    private final List<CartListBean.ProductList> cartList = new ArrayList<>();
     private double distributionPrice;
 
     public GoodsSearchBean.ProductList productList;
@@ -308,7 +284,6 @@ public class ShopWidgetsCartView extends FrameLayout {
             case "1"://未停业
             case "2":
                 getShopcarInfo();
-                checkStoreTime(mShopId);
                 break;
         }
         minPrice = data.getMinPrice();
@@ -373,36 +348,6 @@ public class ShopWidgetsCartView extends FrameLayout {
         }
     }
 
-    /**
-     * 检查营业时间
-     *
-     * @param shopId
-     */
-    public void checkStoreTime(String shopId) {
-        ArrayList<String> storeList = new ArrayList<>();
-        Map<String, Object> options = new HashMap<>();
-        storeList.add(shopId);
-        options.put("storeIds", storeList);
-
-        RetrofitClient.getInstance().getNewApiService()
-                .checkStoreTime(options)
-                .map(new ResultCodeTransformFunction<>())
-                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    if (result.get(0).getStoreState()) {//在营业时间
-                        shopState = 1;
-                        checkIsIntersection();
-                    } else {
-                        shopState = 2;
-                        setShopState();
-                    }
-
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
 
     //加载购物车数据
     private void setCartData(CartListBean result) {
@@ -526,7 +471,7 @@ public class ShopWidgetsCartView extends FrameLayout {
             storeId = result.getMerchantList().get(0).getStoreId();
             List<CartListBean.ProductList> productList = result.getMerchantList().get(0).getProductGroups().get(i).getProductList();
             for (CartListBean.ProductList item : productList) {
-                itemIds.add(item.getItemId() + "");
+                itemIds.add(item.getItemId());
             }
         }
         mFragment.start(HomeCheckoutFragment.newInstance(itemIds, storeId));
@@ -658,12 +603,12 @@ public class ShopWidgetsCartView extends FrameLayout {
 
     private CenterGuiGePop centerGuiGePop;
 
-    private List<GuiGeBean> guiGeBeans = new ArrayList<>();
-    private Map<String, String> guiGeMap = new HashMap<>();//各个规格对应的mapid
-    private List<String> mpIdList = new ArrayList<>();//多规格时 所有mpId
-    private Map<String, GuiGePriceBean> mpIdMap = new HashMap<>();//多规格时 所有mpId对应的价格和库存
+    private final List<GuiGeBean> guiGeBeans = new ArrayList<>();
+    private final Map<String, String> guiGeMap = new HashMap<>();//各个规格对应的mapid
+    private final List<String> mpIdList = new ArrayList<>();//多规格时 所有mpId
+    private final Map<String, GuiGePriceBean> mpIdMap = new HashMap<>();//多规格时 所有mpId对应的价格和库存
 
-    private Map<String, Double> priceForMpId = new HashMap<>();
+    private final Map<String, Double> priceForMpId = new HashMap<>();
 
     public void setCenterGuiGePop (CenterGuiGePop centerGuiGePop){
         this.centerGuiGePop = centerGuiGePop;

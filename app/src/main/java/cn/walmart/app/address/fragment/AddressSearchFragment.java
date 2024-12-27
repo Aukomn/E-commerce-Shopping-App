@@ -72,7 +72,7 @@ public class AddressSearchFragment extends BaseFragment implements PoiSearch.OnP
         return R.layout.recycler_view_fragment;
     }
 
-    private Context mContext;
+    private final Context mContext;
 
     public AddressSearchFragment(Context context) {
         this.mContext = context;

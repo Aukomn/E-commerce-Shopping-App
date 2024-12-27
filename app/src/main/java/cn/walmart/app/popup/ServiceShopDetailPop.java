@@ -1,16 +1,14 @@
 package cn.walmart.app.popup;
 
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
 import com.willy.ratingbar.ScaleRatingBar;
 import cn.walmart.app.R;
-import cn.walmart.app.platform.search.bean.ShopSearchBean;
+import cn.walmart.app.wemother.search.bean.ShopSearchBean;
 import cn.walmart.app.service.shopdetails.bean.ServiceShopInfoBean;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.service.shopdetails.fragment.ServiceShopQualificationsFragment;
@@ -25,10 +23,10 @@ import razerdp.basepopup.BasePopupWindow;
  * 服务店铺详情
  */
 public class ServiceShopDetailPop extends BasePopupWindow {
-    private Fragment fragment;
-    private ServiceShopInfoBean shopInfoBean;
-    private ShopDetailBean shopDetailBean;
-    private ShopSearchBean mShopGoodsData;
+    private final Fragment fragment;
+    private final ServiceShopInfoBean shopInfoBean;
+    private final ShopDetailBean shopDetailBean;
+    private final ShopSearchBean mShopGoodsData;
 
     public ServiceShopDetailPop(Fragment fragment, ServiceShopInfoBean result, ShopDetailBean shopDetailBean, ShopSearchBean mShopGoodsData) {
         super(fragment);
@@ -41,7 +39,7 @@ public class ServiceShopDetailPop extends BasePopupWindow {
     }
 
     private void initView() {
-        ImageLoaderUtil.displayImage((ImageView) findViewById(R.id.iv_logo), shopDetailBean.getData().getLogoUrl());
+        ImageLoaderUtil.displayImage(findViewById(R.id.iv_logo), shopDetailBean.getData().getLogoUrl());
         ((TextView) findViewById(R.id.tv_name)).setText(shopDetailBean.getData().getDepartmentName());
         ((ScaleRatingBar) findViewById(R.id.ly_rating)).setRating(Float.parseFloat(shopDetailBean.getData().getMerchantRate()));
         ((TextView) findViewById(R.id.tv_rate_count)).setText(shopDetailBean.getData().getMerchantRate());

@@ -49,12 +49,12 @@ import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ShareInfoBean;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.search.helper.LabelHelper;
-import cn.walmart.app.platform.search.widget.CouponView;
+import cn.walmart.app.wemother.search.helper.LabelHelper;
+import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.popup.QuickNavPopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.seckill.bean.SecondKillGoodsList;
@@ -65,7 +65,7 @@ import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.widget.TagTextView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.widget.refresh.DefaultRefreshFooter;
 import cn.walmart.app.widget.timber.TimerWidget;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -148,7 +148,7 @@ public class SeckillFragment extends BaseFragment implements OnRefreshListener, 
     /**
      * 页面数据总条数
      */
-    private int totalCount = 0;
+    private final int totalCount = 0;
 
     private Bitmap shareBitmap;
     private String shareCardUrl;//分享的卡片
@@ -348,7 +348,6 @@ public class SeckillFragment extends BaseFragment implements OnRefreshListener, 
                     hideLoading();
                     Timber.e(throwable, throwable.getMessage());
                 });
-        ;
     }
 
     /**
@@ -411,11 +410,7 @@ public class SeckillFragment extends BaseFragment implements OnRefreshListener, 
             if (goodsListBean == null) {
                 return;
             }
-            if (goodsListBean.getMerchantProducts() == null || goodsListBean.getMerchantProducts().isEmpty()) {
-                mRefreshLy.setEnableLoadMore(false);
-            } else {
-                mRefreshLy.setEnableLoadMore(true);
-            }
+            mRefreshLy.setEnableLoadMore(goodsListBean.getMerchantProducts() != null && !goodsListBean.getMerchantProducts().isEmpty());
             if (curPage == 1) {
                 mHomeAdapter.setNewData(goodsListBean.getMerchantProducts());
             } else {
@@ -585,7 +580,7 @@ public class SeckillFragment extends BaseFragment implements OnRefreshListener, 
             return null;
         }
 
-        StringBuilder s = new StringBuilder("");
+        StringBuilder s = new StringBuilder();
         try {
             InputStreamReader in = new InputStreamReader(context.getClass().getClassLoader().getResourceAsStream("assets/" + fileName));
             BufferedReader br = new BufferedReader(in);

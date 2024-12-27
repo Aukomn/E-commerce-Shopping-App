@@ -5,24 +5,18 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.util.Log;
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.WindowManager;
-import android.view.animation.Animation;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -34,39 +28,27 @@ import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chinaums.pppay.unify.UnifyPayPlugin;
 import com.chinaums.pppay.unify.UnifyPayRequest;
-import com.helipay.sdk.minipay.api.MNApi;
-import com.helipay.sdk.minipay.api.MNApiFailModel;
-import com.helipay.sdk.minipay.api.MNApiSuccessModel;
-import com.helipay.sdk.minipay.api.MNCallbackInterface;
-import com.helipay.sdk.minipay.api.MNRequestParams;
-import com.helipay.zsppay_lib.IPayListener;
-import com.helipay.zsppay_lib.ZSPPayApi;
-import com.helipay.zsppay_lib.ZSP_Param;
+
 import com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram;
 import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
-import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.base.network.transform.ResultTransformFunction;
 import cn.walmart.app.event.PayEvent;
-import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.pay.PaymentHelper;
-import cn.walmart.app.pay.bean.OrderVO;
 import cn.walmart.app.pay.bean.PayFailResult;
 import cn.walmart.app.pay.bean.RechargeAmountBean;
-import cn.walmart.app.pay.model.RechargeAmount;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.wemmodel.PaymentChannelVO;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.H5WebPaymentFragment;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.MD5Utils;
 import cn.walmart.app.utils.ScreenUtil;
@@ -76,7 +58,7 @@ import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -85,7 +67,6 @@ import org.greenrobot.eventbus.ThreadMode;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -94,19 +75,14 @@ import cn.walmart.app.widget.SeaEditText;
 
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import razerdp.basepopup.BasePopupWindow;
-import razerdp.basepopup.QuickPopupBuilder;
-import razerdp.basepopup.QuickPopupConfig;
-import razerdp.util.SimpleAnimationUtils;
 import timber.log.Timber;
 
 import android.widget.PopupWindow;
-import android.widget.Toast;
 
 
 public class RechargePopup extends PopupWindow {
 
-    private Activity context;
+    private final Activity context;
     BaseFragment mFragment;
 
     List<PayGatewayListBean.CommonPayGatewayList> paymentChannelVOList;
@@ -439,11 +415,7 @@ public class RechargePopup extends PopupWindow {
     }
 
     private void verifyRechargeEnable() {
-        if (choiceRechargeAmount != null && choicePaymentChannelVO != null) {
-            mRechargeBtn.setEnabled(true);
-        } else {
-            mRechargeBtn.setEnabled(false);
-        }
+        mRechargeBtn.setEnabled(choiceRechargeAmount != null && choicePaymentChannelVO != null);
     }
 
     @SuppressLint("CheckResult")
@@ -526,16 +498,7 @@ public class RechargePopup extends PopupWindow {
                             JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
                             String od = paymentMessageJSON.getString("mweb_url");
                             String paymentMessage = dataJSON.getString("paymentMessage");
-                            if("703".equals(appId)){//合利宝支付宝
-                                String payInfo = paymentMessageJSON.getString("payInfo");
-                                payZSP(payInfo);
-                                return;
-                            }
-                            if("702".equals(appId)){//合利宝微信
-                                String payInfo = paymentMessageJSON.getString("payInfo");
-                                payWeiXIN(payInfo);
-                                return;
-                            }
+
                             //webView.loadUrl(od);
                             //mFragment.start(H5WebPaymentFragment.getInstance(od));
                             if(/*PaymentChannelVO.TYPE_CZ_YL_ALI_PAY.equals(appId)*/platformId == 2) {
@@ -571,7 +534,7 @@ public class RechargePopup extends PopupWindow {
             return null;
         }
 
-        StringBuilder s = new StringBuilder("");
+        StringBuilder s = new StringBuilder();
         try {
             InputStreamReader in = new InputStreamReader(context.getClass().getClassLoader().getResourceAsStream("assets/" + fileName));
             BufferedReader br = new BufferedReader(in);
@@ -586,50 +549,7 @@ public class RechargePopup extends PopupWindow {
         }
     }
 
-    public void payWeiXIN(String sdkInfo){
-        MNRequestParams params = new MNRequestParams();
-        params.setPayInfo(sdkInfo);
-        MNApi.INSTANCE.startPay(context, params, new MNCallbackInterface() {
-            @Override
-            public void onSuccess(MNApiSuccessModel resultModel) {
-            }
 
-            @Override
-            public void onFailure(MNApiFailModel error) {
-            }
-        });
-    }
-
-    public void payZSP(String sdkInfo){
-        ZSP_Param param = new ZSP_Param(sdkInfo);
-
-        param.setBackgroundColor(Color.WHITE); // 暂不支持透明色
-        param.isAutoClose(); // 默认自动关闭
-        param.setShowTime(10000L); // web页面显示时间
-        param.setPro(true); // 是否生产环境
-        param.setNeedPage(false); // 是否需要web页面
-        param.setSdkInfo(sdkInfo); // 后端获取的信息
-
-
-        ZSPPayApi.INSTANCE.startPay(context, param, new IPayListener() {
-            @Override
-            public void onPageOpen() {
-            }
-
-            @Override
-            public void onPageClose() {
-            }
-
-            @Override
-            public void onSuccess(Object t) {
-            }
-
-            @Override
-            public void onFail(String code, String desc) {
-                Toast.makeText(context, "code:" + code + " desc:" + desc, Toast.LENGTH_SHORT).show();
-            }
-        });
-    }
 
     private void checkoutZFBOrderPay(String appPayRequest){
         UnifyPayRequest msg = new UnifyPayRequest();

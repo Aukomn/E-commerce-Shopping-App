@@ -1,15 +1,12 @@
 package cn.walmart.app.platform.dialog;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
-import android.graphics.Color;
 import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -19,26 +16,15 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import cn.walmart.app.R;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.order.groupbuy.bean.MerchantSelfBean;
-import cn.walmart.app.platform.cart.bean.NewCartBean;
-import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.wemcart.bean.NewCartBean;
 import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.AppBaseContainer;
 import cn.walmart.app.widget.dialog.NewBaseDialog;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
-import timber.log.Timber;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * ClassName: SwitchYtaiDialog
@@ -52,15 +38,13 @@ public class SwitchYtaiDialog extends NewBaseDialog {
     private TextView type2;
 
     private SwitchYtaiAdapter switchYtaiAdapter;
-    private int mSelectSelfPositionId = 0;
-    private int id = 0;
-    private List<NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean.OptionalDeliveryTypeListBean> list;
+    private final int mSelectSelfPositionId = 0;
+    private final int id = 0;
+    private final List<NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean.OptionalDeliveryTypeListBean> list;
 
     public SwitchYtaiDialog(Context context, List<NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean.OptionalDeliveryTypeListBean> list) {
         super(context);
         this.list = list;
-
-//        getSettlementWithCheckStore(storeId);
     }
 
     /**

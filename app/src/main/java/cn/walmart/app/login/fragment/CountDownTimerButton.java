@@ -17,11 +17,11 @@ import java.util.TimerTask;
 @SuppressLint("AppCompatCustomView")
 public class CountDownTimerButton extends TextView implements View.OnClickListener {
 
-    private Context mContext;
+    private final Context mContext;
     private OnClickListener mOnClickListener;
     private Timer mTimer;//调度器
     private TimerTask mTask;
-    private long duration = 60000;//倒计时时长 设置默认10秒
+    private final long duration = 60000;//倒计时时长 设置默认10秒
     private long temp_duration;
     private String clickBeffor = "重新获取";//点击前
     private String clickAfter = "s";//点击后
@@ -44,7 +44,7 @@ public class CountDownTimerButton extends TextView implements View.OnClickListen
         mCanStartTimer = start;
     }
 
-    private Handler mHandler = new Handler() {
+    private final Handler mHandler = new Handler() {
         @Override
         public void handleMessage(Message msg) {
             CountDownTimerButton.this.setText(temp_duration / 1000 + clickAfter);

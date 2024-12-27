@@ -7,11 +7,10 @@ import androidx.annotation.NonNull;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.order.myorder.bean.OrderListBean;
-import cn.walmart.app.platform.search.helper.LabelHelper;
+import cn.walmart.app.wemother.search.helper.LabelHelper;
 import cn.walmart.app.platform.usercenter.bean.CollectionGoodBean;
 import cn.walmart.app.widget.TagTextView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;
 
@@ -24,7 +23,7 @@ import java.util.List;
  * @date 2021/7/17 10:35 PM
  */
 public class MyFollowAdapter extends BaseQuickAdapter<CollectionGoodBean.ListObj, BaseViewHolderExt> {
-    private Context mContext;
+    private final Context mContext;
 
     public MyFollowAdapter(Context context, List<CollectionGoodBean.ListObj> data) {
         super(R.layout.fragment_order_list_item_2, data);

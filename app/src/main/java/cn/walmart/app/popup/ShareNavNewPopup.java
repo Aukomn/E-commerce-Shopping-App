@@ -2,14 +2,11 @@ package cn.walmart.app.popup;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
-import android.content.ClipData;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.os.Build;
 import android.text.TextUtils;
 import android.util.Base64;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.animation.Animation;
@@ -25,7 +22,6 @@ import com.bumptech.glide.request.transition.Transition;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
-import com.sobot.chat.utils.LogUtils;
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
@@ -42,7 +38,7 @@ import cn.walmart.app.group.fragment.GroupHomeSubFragment;
 import cn.walmart.app.group.fragment.PeriodAllGoodsFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.GetBitmapUtil;
@@ -80,7 +76,7 @@ public class ShareNavNewPopup extends BasePopupWindow {
 
     private static final int THUMB_SIZE = 300;
 
-    private boolean navRequest = true;
+    private final boolean navRequest = true;
     GroupGoodsListBean groupGoodsList;
     List<GoodsSearchBean.ProductList> viewProducts;
     //预设海报
@@ -126,7 +122,6 @@ public class ShareNavNewPopup extends BasePopupWindow {
 //                    }
                     //这一步，应该先生成图片，再分享到朋友圈，相当于执行两步操作
                     if(navRequest/* && playbillBitmap == null*/){
-                        getSearchHeaderInfo(groupGoodsList,true);
                     }else {
                         if (playbillBitmap != null) {
                             ShareWXHelper.getInstance().shareImage(getContext(), SendMessageToWX.Req.WXSceneTimeline, playbillBitmap);
@@ -138,7 +133,6 @@ public class ShareNavNewPopup extends BasePopupWindow {
 //                        copyUrl(mShareText);
 //                    }
                     if(navRequest/* && playbillBitmap == null*/){
-                        getSearchHeaderInfo(groupGoodsList,false);
                     }else {
                         showPlaybillPopup();
                     }
@@ -413,34 +407,6 @@ public class ShareNavNewPopup extends BasePopupWindow {
 //
 //        ToastUtil.alertCenter(getContext(), "分享文案已复制到剪切板");
 //    }
-
-    /**
-     * 获取头部信息
-     */
-    @SuppressLint("CheckResult")
-    private void getSearchHeaderInfo(GroupGoodsListBean item,boolean isMoments) {
-        RetrofitClient.getInstance().getNewApiService()
-                .getGroupSearchHeaderInfo(item.getHermesId()+"")//   2203140000000800
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(new HttpObserver<GroupGoodsListBean>(mFragment.getContext()) {
-                    @Override
-                    public void onSuccess(GroupGoodsListBean groupGoodsListBean) {
-                        if (groupGoodsListBean != null) {
-                            activityPoster = groupGoodsListBean.getActivityPoster();
-                        }
-                        shareName = item.getTitle();
-                        shareGrouponId = item.getHermesId()+"";
-                        if(!StringUtil.isEmpty(activityPoster)){
-                            getActivityPoster(item,isMoments);
-                        }else {
-                            getWxSuncodeUnlimit(item,isMoments);
-                            //注释掉这里，用上面一行代码，自己画图。
-                            //getGroupListShareImgNew(item,isMoments);
-                        }
-                    }
-
-                });
-    }
 
     @SuppressLint("CheckResult")
     private void getActivityPoster(GroupGoodsListBean item,boolean isMoments) {

@@ -39,9 +39,9 @@ import cn.walmart.app.order.aftersales.RefundType;
 import cn.walmart.app.order.aftersales.bean.RefundCauseBean;
 import cn.walmart.app.order.aftersales.bean.RefundProductParametersBean;
 import cn.walmart.app.order.comment.model.ImageUploadInfo;
-import cn.walmart.app.order.myorder.bean.ExtFieldBean;
-import cn.walmart.app.order.myorder.bean.OrderListBean;
-import cn.walmart.app.order.myorder.bean.SoVerificationCodeBean;
+import cn.walmart.app.wemorder.allorder.bean.ExtFieldBean;
+import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
+import cn.walmart.app.wemorder.allorder.bean.SoVerificationCodeBean;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
@@ -50,7 +50,7 @@ import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.SeaEditText;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.io.File;
 import java.io.IOException;
@@ -349,8 +349,7 @@ public class ApplyRefundFragment extends BaseFragment {
                         final byte[] bytes = FileUtil.toByteArray(inputStream);
                         final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
 
-                        StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);
-                        String str = stringBuilder.toString();
+                        String str = "data:image/png;base64," + photoBase64;
                         Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
 
                         HashMap<String, String> map = new HashMap<>();

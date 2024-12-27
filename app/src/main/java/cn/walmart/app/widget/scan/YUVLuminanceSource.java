@@ -4,6 +4,7 @@ import android.graphics.Bitmap;
 
 import com.google.zxing.LuminanceSource;
 
+
 public class YUVLuminanceSource extends LuminanceSource {
 
     private final byte[] yuvData;

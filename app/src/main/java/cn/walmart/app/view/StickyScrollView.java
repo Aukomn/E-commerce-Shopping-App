@@ -16,7 +16,6 @@ import androidx.core.widget.NestedScrollView;
 import java.util.ArrayList;
 
 import cn.walmart.app.R;
-import cn.walmart.app.platform.home.view.AnimationNestedScrollView;
 
 public class StickyScrollView extends NestedScrollView {
 

@@ -2,7 +2,7 @@ package cn.walmart.app.pay.model;
 
 import androidx.annotation.DrawableRes;
 
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.wemmodel.PaymentChannelVO;
 
 
 public class LiansPaymentChannelVO extends PaymentChannelVO {

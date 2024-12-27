@@ -7,7 +7,6 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.text.TextUtils;
 import android.util.Base64;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.animation.Animation;
@@ -34,10 +33,9 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.bean.ShareRequestItem;
-import cn.walmart.app.group.fragment.GroupHomeFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.GetBitmapUtil;
@@ -73,7 +71,7 @@ public class ShareNavDetailPopup extends BasePopupWindow {
     public static final int TYPE_SECOND_KILL = 5; // 秒杀分享
     public static final int TYPE_ORDER = 6; // 商品分享
 
-    private boolean navRequest = true;
+    private final boolean navRequest = true;
     String promotionId;
     List<GoodsSearchBean.ProductList> viewProducts;
     //预设海报
@@ -520,7 +518,7 @@ public class ShareNavDetailPopup extends BasePopupWindow {
         options.put("title", goodsName);
         options.put("activityName", goodsName);
         options.put("goodsUrl", String.format(Constant.web.URL_GROUP_ACTIVE_PAGE + "?hermesId=%s", promotionId));
-        options.put("path", String.format("pages/goods/pages/index"));
+        options.put("path", "pages/goods/pages/index");
         options.put("activityTimeStart", startTime);
         options.put("activityTimeEnd", endTime);
         ArrayList<ShareRequestItem> items = new ArrayList<>();

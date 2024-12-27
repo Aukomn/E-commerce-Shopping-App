@@ -18,12 +18,10 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.order.aftersales.bean.FillLogisticsBean;
-import cn.walmart.app.order.platform.bean.ExpressBean;
 import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.AppBaseContainer;
 import cn.walmart.app.widget.dialog.BaseDialog;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -32,12 +30,11 @@ import java.util.Map;
 
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import timber.log.Timber;
 
 public class ExpressDeliverySelection2Dialog extends BaseDialog {
     private RecyclerView rv_express_content;
 
-    private List<String> catalogueList = new ArrayList<>();
+    private final List<String> catalogueList = new ArrayList<>();
 
     private static CatalogueContentAdapter catalogueContentAdapter;
 

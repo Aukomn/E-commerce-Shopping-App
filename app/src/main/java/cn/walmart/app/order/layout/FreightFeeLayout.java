@@ -2,18 +2,14 @@ package cn.walmart.app.order.layout;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.text.TextUtils;
 import android.util.AttributeSet;
-import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
-
-import java.util.List;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 
 /**
  * ClassName: FreightFeeLayout

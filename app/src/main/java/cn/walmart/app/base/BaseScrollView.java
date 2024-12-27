@@ -5,7 +5,6 @@ import android.os.Handler;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
-import android.widget.ScrollView;
 
 import androidx.core.widget.NestedScrollView;
 
@@ -53,7 +52,7 @@ public class BaseScrollView extends NestedScrollView {
     /**
      * 用于用户手指离开MyScrollView的时候获取MyScrollView滚动的Y距离，然后回调给onScroll方法中
      */
-    private Handler handler = new Handler() {
+    private final Handler handler = new Handler() {
 
         public void handleMessage(android.os.Message msg) {
             int scrollY = BaseScrollView.this.getScrollY();
@@ -67,7 +66,7 @@ public class BaseScrollView extends NestedScrollView {
                 onScrollListener.onScroll(scrollY);
             }
 
-        };
+        }
 
     };
 
@@ -104,7 +103,7 @@ public class BaseScrollView extends NestedScrollView {
          * @param scrollY
          *            、
          */
-        public void onScroll(int scrollY);
+        void onScroll(int scrollY);
     }
     @Override
     public boolean onInterceptTouchEvent(MotionEvent e) {

@@ -35,16 +35,16 @@ public class BubbleProgressView extends View {
     private Path mPathSrc,mPathDst,mPathBubble;
     private int mColorProgressBg;//进度条的背景颜色
     private int mColorProgress;//进度条的进度颜色
-    private int mColorProgressStr = Color.GRAY;//进度条的进度文字的颜色
-    private float mProgressHeight = 5;
+    private final int mColorProgressStr = Color.GRAY;//进度条的进度文字的颜色
+    private final float mProgressHeight = 5;
     private float mProgress=0;//进度条的进度
     private float mProgressQP=0;//气泡的进度
-    private float mBubbleTriangleHeight = 5;//气泡底部小三角高度
-    private float mBubbleRectRound = 5;//气泡的圆角
+    private final float mBubbleTriangleHeight = 5;//气泡底部小三角高度
+    private final float mBubbleRectRound = 5;//气泡的圆角
     private String mProgressStr = "0%";//显示进度的字符串
-    private float mTextSize = 24;//进度条文字大小
+    private final float mTextSize = 24;//进度条文字大小
     private Paint.FontMetricsInt mFontMetricsInt;
-    private float mProgressStrMargin = 15;//气泡的边距
+    private final float mProgressStrMargin = 15;//气泡的边距
     public BubbleProgressView(Context context) {
         this(context,null);
     }
@@ -110,8 +110,8 @@ public class BubbleProgressView extends View {
         int width = (int) (rect.width()+mProgressStrMargin);//计算字符串宽度(加上设置的边距)
         int height = (int) (rect.height()+mProgressStrMargin);//计算字符串高度(加上设置的边距)
         mPathBubble.reset();
-        float p[] = new float[2];//用于存储点坐标的数组
-        float t[] = new float[2];
+        float[] p = new float[2];//用于存储点坐标的数组
+        float[] t = new float[2];
         float stop = mPathMeasure.getLength() * mProgressQP;//计算进度条的进度
         mPathMeasure.getPosTan(stop,p,t);//获取进度所对应点的左边
         /*mPathBubble.moveTo(p[0],p[1]-mProgressHeight);

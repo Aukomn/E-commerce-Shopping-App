@@ -21,9 +21,9 @@ import com.bumptech.glide.load.resource.bitmap.CenterCrop;
 import com.willy.ratingbar.ScaleRatingBar;
 import cn.walmart.app.R;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.widget.CouponView;
+import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.ImageLoaderUtil;
@@ -107,8 +107,9 @@ public class NewServiceShopDetailAdapter extends RecyclerView.Adapter<NewService
                 boolean isLianshenGroup = false;
                 if (shopBean.getPromotionIcon() != null && !shopBean.getPromotionIcon().isEmpty()) {
                     for (PromotionIcon icon : shopBean.getPromotionIcon()) {
-                        if ("联盛团".equals(icon.getIconText())){
+                        if ("联盛团".equals(icon.getIconText())) {
                             isLianshenGroup = true;
+                            break;
                         }
                     }
                 }

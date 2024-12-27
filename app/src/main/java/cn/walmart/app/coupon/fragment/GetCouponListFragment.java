@@ -2,11 +2,8 @@ package cn.walmart.app.coupon.fragment;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.Log;
 import android.view.View;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -20,18 +17,12 @@ import cn.walmart.app.coupon.adapters.CouponChildAdapter;
 import cn.walmart.app.coupon.adapters.CouponsItemAdapter;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.bean.GetCouponListBean;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.widget.StateButton;
-import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import butterknife.BindView;
@@ -165,11 +156,7 @@ public class GetCouponListFragment extends BaseFragment {
      */
     private void checkNoMoreData(int total) {
         couponsItemAdapter.loadMoreComplete();
-        if (mCurPageNum * 99 >= total) {
-            couponsItemAdapter.setEnableLoadMore(false);
-        } else {
-            couponsItemAdapter.setEnableLoadMore(true);
-        }
+        couponsItemAdapter.setEnableLoadMore(mCurPageNum * 99 < total);
     }
 
     @Override

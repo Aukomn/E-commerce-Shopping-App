@@ -9,8 +9,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
-import cn.walmart.app.coupon.bean.MyCouponItemBean;
-import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 
 /**
  * 时间工具类
@@ -337,11 +336,7 @@ public class DateUtil {
             return false;
         }
         start.setTime(DateUtil.parseTime(startTime, "yyyy-MM-dd HH:mm:ss"));
-        if (now.before(start)) {
-            return true;
-        } else {
-            return false;
-        }
+        return now.before(start);
     }
 
     /**

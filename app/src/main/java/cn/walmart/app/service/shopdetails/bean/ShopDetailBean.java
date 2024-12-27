@@ -1,8 +1,5 @@
 package cn.walmart.app.service.shopdetails.bean;
 
-import com.google.gson.annotations.SerializedName;
-import cn.walmart.app.platform.search.fragment.SearchAllFragment;
-
 import java.util.List;
 
 /**

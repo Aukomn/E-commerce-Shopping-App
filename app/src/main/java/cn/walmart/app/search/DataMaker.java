@@ -3,16 +3,14 @@ package cn.walmart.app.search;
 import android.content.Context;
 
 import com.alibaba.fastjson.JSON;
-import com.google.gson.Gson;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-import cn.walmart.app.category.CategoryProductEntity;
-import cn.walmart.app.platform.search.bean.FuzzySearchEntity;
-import cn.walmart.app.utils.FileUtil;
+import cn.walmart.app.wemcategory.model.CategoryProductEntity;
+import cn.walmart.app.wemother.search.bean.FuzzySearchEntity;
 
 public class DataMaker {
     public static List<FuzzySearchEntity> getSuggestData() {

@@ -63,7 +63,7 @@ import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ShareInfoBean;
-import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.bean.ShareRequestItem;
@@ -76,21 +76,21 @@ import cn.walmart.app.order.aftersales.fragment.OrderRelationAfterSalesListFragm
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.order.comment.fragment.CommentFragment;
 import cn.walmart.app.order.comment.fragment.PlatformCommentFragment;
-import cn.walmart.app.order.myorder.bean.ExtFieldBean;
-import cn.walmart.app.order.myorder.bean.OrderListBean;
-import cn.walmart.app.order.myorder.bean.SoVerificationCodeBean;
+import cn.walmart.app.wemorder.allorder.bean.ExtFieldBean;
+import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
+import cn.walmart.app.wemorder.allorder.bean.SoVerificationCodeBean;
 import cn.walmart.app.pay.bean.PaymentResultPopBean;
 import cn.walmart.app.platform.goods.bean.ShareData;
 import cn.walmart.app.popup.ContactPopup;
 import cn.walmart.app.popup.PaymentPopup;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.popup.PromptReceiveRedEnvelopePopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.ColorUtil;
+import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.GetBitmapUtil;
@@ -101,7 +101,7 @@ import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -208,7 +208,7 @@ public class ServiceOrderDetailFragment extends BaseFragment {
 
     String activityText;
     private String goodsId;
-    private ShareData shareData = new ShareData();
+    private final ShareData shareData = new ShareData();
     private ShareNavPopup shareNavPopup;//分享弹窗
 
     List<ExtFieldBean> tipsList = new ArrayList<>();//商品承诺list
@@ -361,11 +361,7 @@ public class ServiceOrderDetailFragment extends BaseFragment {
                 // 0：到家商家1：实物类商家2：跨境购商家3：服务类商家4：全平台
                 int operateType = detailInfo.getProductOperateType().getOperateType();
                 //判断是否是全球购，全球购传false支付方式只有微信和支付宝
-                if (operateType == 2) {
-                    showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), true);
-                } else {
-                    showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), false);
-                }
+                showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), operateType == 2);
 
                 //支付订单
 //                showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount());
@@ -402,7 +398,6 @@ public class ServiceOrderDetailFragment extends BaseFragment {
             case R.id.btn_sun_order:
                 if (shareData != null) {
                     goodsId = detailInfo.getOrders().get(0).getSoCommunityGroupon().getId();
-                    getSearchHeaderInfo(detailInfo.getOrders().get(0).getSoCommunityGroupon().getHermesId(), detailInfo);
                 }
 
                 break;
@@ -741,7 +736,7 @@ public class ServiceOrderDetailFragment extends BaseFragment {
                     tv_shop_name_2.setText(result.data.storeName);
                     tv_shop_address.setText(result.data.detailAddress);
                     ll_all.setVisibility(View.VISIBLE);
-                    if (isClick == true) {
+                    if (isClick) {
                         AppUtil.openGaoDeMap(getContext(), mylat, mylong, Double.parseDouble(result.data.latitude), Double.parseDouble(result.data.longitude), result.data.storeName, city);
                     }
 
@@ -1365,37 +1360,6 @@ public class ServiceOrderDetailFragment extends BaseFragment {
         }
     }
 
-    //获取团期时间
-
-    /**
-     * 获取头部信息
-     */
-    @SuppressLint("CheckResult")
-    private void getSearchHeaderInfo(String promotionId, OrderListBean.Data result) {
-        showLoading();
-        RetrofitClient.getInstance().getNewApiService()
-                .getGroupSearchHeaderInfo(promotionId)
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(new HttpObserver<GroupGoodsListBean>(_mActivity) {
-                    @Override
-                    public void onSuccess(GroupGoodsListBean groupGoodsListBean) {
-                        if (groupGoodsListBean != null) {
-                            long getStart = Long.parseLong(groupGoodsListBean.startTime);
-                            long getEnd = Long.parseLong(groupGoodsListBean.endTime);
-
-                            String time = DateUtil.getTime(getStart, 18);
-                            startTime = getStart;
-                            String time1 = DateUtil.getTime(getEnd, 19);
-                            endTime = getEnd;
-                            activityText = time + "-" + time1;
-                            getShareImg(result);
-                        }
-
-                    }
-                });
-    }
-
-
     /**
      * 获取分享数据--shareCode
      * 分联盛团和非联盛团两种
@@ -1431,7 +1395,8 @@ public class ServiceOrderDetailFragment extends BaseFragment {
                     }
                 });
 
-        if (shareBitmap != null) return;
+        if (shareBitmap != null) {
+        }
 
     }
 

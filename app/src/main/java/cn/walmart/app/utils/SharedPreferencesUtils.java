@@ -14,7 +14,7 @@ public class SharedPreferencesUtils {
 
         if (sp == null) {
 
-            sp = context.getSharedPreferences(SP_NAME, context.MODE_PRIVATE);
+            sp = context.getSharedPreferences(SP_NAME, Context.MODE_PRIVATE);
         }
 
         sp.edit().putString(key, value).commit();
@@ -26,7 +26,7 @@ public class SharedPreferencesUtils {
 
         if (sp == null) {
 
-            sp = context.getSharedPreferences(SP_NAME, context.MODE_PRIVATE);
+            sp = context.getSharedPreferences(SP_NAME, Context.MODE_PRIVATE);
         }
 
         return sp.getString(key, defValue);

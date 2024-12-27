@@ -1,7 +1,6 @@
 package cn.walmart.app.o2ohome.shopdetails.adapter;
 
 import android.text.TextUtils;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -9,8 +8,7 @@ import androidx.annotation.Nullable;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.coupon.bean.GetCouponListBean;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 
@@ -32,11 +30,7 @@ public class PlatformCouponsAdapter extends BaseQuickAdapter<CouponItemBean, Bas
 
     @Override
     protected void convert(@NonNull BaseViewHolderExt helper, CouponItemBean item) {
-        if(TextUtils.isEmpty(item.getUseRule())){
-            helper.setGone(R.id.tv_coupons_des,false);
-        }else {
-            helper.setGone(R.id.tv_coupons_des,true);
-        }
+        helper.setGone(R.id.tv_coupons_des, !TextUtils.isEmpty(item.getUseRule()));
         if (item.getCouponDeductionType() == 1) {//运费券
             helper.setGone(R.id.tv_left,true);
             helper.setText(R.id.tv_coupons_num, doubleTrans(item.getCouponValue()));

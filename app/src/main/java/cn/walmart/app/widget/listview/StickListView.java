@@ -29,7 +29,7 @@ public class StickListView extends ListView {
     private OnScrollListener mOuterOnScrollListener;
 
     //滑动监听
-    private OnScrollListener mOnScrollListener = new OnScrollListener() {
+    private final OnScrollListener mOnScrollListener = new OnScrollListener() {
         @Override
         public void onScrollStateChanged(AbsListView view, int scrollState) {
             if(mOuterOnScrollListener != null){
@@ -90,10 +90,10 @@ public class StickListView extends ListView {
     private MotionEvent mTouchDownEvent;
 
     //可以滑动的最小距离
-    private int mTouchSlop;
+    private final int mTouchSlop;
 
     //开始的点击位置
-    private PointF mTouchPoint = new PointF();
+    private final PointF mTouchPoint = new PointF();
 
     public StickListView(Context context) {
         this(context, null, 0);

@@ -1,7 +1,6 @@
 package cn.walmart.app.coupon.fragment;
 
 import android.os.Bundle;
-import android.os.SystemClock;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,9 +12,7 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
 
-import com.google.zxing.WriterException;
 import com.gyf.immersionbar.ImmersionBar;
-import com.sobot.chat.camera.util.DeviceUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -23,17 +20,11 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.bean.CouponUseRecordBean;
 import cn.walmart.app.coupon.bean.MyCouponDetailBean;
-import cn.walmart.app.coupon.bean.MyCouponListBean;
-import cn.walmart.app.platform.search.fragment.classify.CouponGoodsFragment;
-import cn.walmart.app.platform.search.fragment.classify.PromotionGoodsFragment;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
-import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.wemother.search.fragment.classify.CouponGoodsFragment;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.GetBitmapUtil;
 import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.ZxingUtils;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -42,7 +33,6 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 
 /**
  * 作者：张海清
@@ -233,10 +223,10 @@ public class MyCouponDetailFragment extends BaseFragment {
         }
         //couponDiscountType 0：金额 1：折扣  折扣券展示几折
         if (mCouponBean.getCouponDiscountType() == 0 || mCouponBean.getCouponDiscountType() == 99) {
-            ((TextView) findViewById(R.id.deduct_money)).setText(doubleTrans(mCouponBean.getCouponValue()) + "");
+            ((TextView) findViewById(R.id.deduct_money)).setText(doubleTrans(mCouponBean.getCouponValue()));
             ((TextView) findViewById(R.id.deduct_money_unit)).setText("元");
         } else {
-            ((TextView) findViewById(R.id.deduct_money)).setText(doubleTrans(mCouponBean.getCouponValue() * 10) + "");
+            ((TextView) findViewById(R.id.deduct_money)).setText(doubleTrans(mCouponBean.getCouponValue() * 10));
             ((TextView) findViewById(R.id.deduct_money_unit)).setText("折");
         }
         if (TextUtils.isEmpty(mCouponBean.getCouponThreshold())) {//
@@ -324,14 +314,14 @@ public class MyCouponDetailFragment extends BaseFragment {
         final String endDate = DateUtil.formatTime(mCouponBean.getEndTime(), DateUtil.DateFormatYMdPoint);
         llRoot.addView(LayoutInflater.from(getContext()).inflate(R.layout.my_coupons_list_offline_item, llRoot, false), 1);
         ((TextView) llRoot.findViewById(R.id.tv_coupons_name)).setText("             " +mCouponBean.getThemeTitle());
-        ((TextView) llRoot.findViewById(R.id.tv_more_info)).setVisibility(View.GONE);
+        llRoot.findViewById(R.id.tv_more_info).setVisibility(View.GONE);
         ((TextView) llRoot.findViewById(R.id.tv_coupons_validity)).setText(String.format("%s - %s", startDate, endDate));
 
         if (mCouponBean.getCouponDiscountType() == 0 || mCouponBean.getCouponDiscountType() == 99) {
-            ((TextView) findViewById(R.id.deduct_money)).setText(doubleTrans(mCouponBean.getCouponValue()) + "");
+            ((TextView) findViewById(R.id.deduct_money)).setText(doubleTrans(mCouponBean.getCouponValue()));
             ((TextView) findViewById(R.id.deduct_money_unit)).setText("元");
         } else {
-            ((TextView) findViewById(R.id.deduct_money)).setText(doubleTrans(mCouponBean.getCouponValue() * 10) + "");
+            ((TextView) findViewById(R.id.deduct_money)).setText(doubleTrans(mCouponBean.getCouponValue() * 10));
             ((TextView) findViewById(R.id.deduct_money_unit)).setText("折");
         }
         if (TextUtils.isEmpty(mCouponBean.getCouponThreshold())) {//
@@ -341,7 +331,7 @@ public class MyCouponDetailFragment extends BaseFragment {
             //findViewById(R.id.tv_coupons_num_des).setVisibility(View.VISIBLE);
             ((TextView) findViewById(R.id.tv_coupons_num_des)).setText(mCouponBean.getCouponThreshold());
         }
-        ((TextView) llRoot.findViewById(R.id.get_coupon)).setVisibility(View.GONE);
+        llRoot.findViewById(R.id.get_coupon).setVisibility(View.GONE);
     }
 
     /**

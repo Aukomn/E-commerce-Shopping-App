@@ -12,7 +12,6 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -29,13 +28,13 @@ import java.util.List;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
-import cn.walmart.app.base.FileWriteUtils;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
-import cn.walmart.app.order.o2ohome.adapter.ApplySaleListAdapter;
-import cn.walmart.app.order.o2ohome.adapter.ApplySaleListFinshAdapter;
-import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemorder.aftersale.ChooseAfterSalesFragment;
+import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
+import cn.walmart.app.wemorder.aftersale.adapter.ApplySaleListAdapter;
+import cn.walmart.app.wemorder.aftersale.adapter.ApplySaleListFinshAdapter;
+import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.BigDecimalUtils;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -137,7 +136,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                     String totalresult="0";
                     for (int index = 0; index < itemsDTOList.size(); index++) {
                         if (itemsDTOList.get(index).getChecked().equals("1")) {
-                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
+                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, RoundingMode.DOWN).toString();
                             selectList.add(itemsDTOList.get(index).getChecked());
                         }
                     }
@@ -153,11 +152,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                     }else {
                         go_pay.setBackgroundResource(R.drawable.shape_34dp_cfe9ff);
                     }
-                    if (itemsDTOList.size() == selectList.size()) {
-                        cb_item_choice.setChecked(true);
-                    } else {
-                        cb_item_choice.setChecked(false);
-                    }
+                    cb_item_choice.setChecked(itemsDTOList.size() == selectList.size());
                 }
                 if (view.getId() == R.id.iv_reduce) {
                     if(itemsDTOList.get(position).getApplynum().equals("1")){
@@ -172,7 +167,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                     String totalresult="0";
                     for (int index = 0; index < itemsDTOList.size(); index++) {
                         if (itemsDTOList.get(index).getChecked().equals("1")) {
-                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
+                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, RoundingMode.DOWN).toString();
                         }
                     }
                     selecttotal=totalresult;
@@ -198,7 +193,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                     String totalresult="0";
                     for (int index = 0; index < itemsDTOList.size(); index++) {
                         if (itemsDTOList.get(index).getChecked().equals("1")) {
-                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
+                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, RoundingMode.DOWN).toString();
                         }
                     }
                     selecttotal=totalresult;
@@ -234,7 +229,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                 String totalresult="0";
                 for (int index = 0; index < itemsDTOList.size(); index++) {
                     if (itemsDTOList.get(index).getChecked().equals("1")) {
-                        totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
+                        totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, RoundingMode.DOWN).toString();
                         selectList.add(itemsDTOList.get(index).getChecked());
                     }
                 }
@@ -270,7 +265,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                 String totalresult="0";
                 for (int index = 0; index < itemsDTOList.size(); index++) {
                     if (itemsDTOList.get(index).getChecked().equals("1")) {
-                        totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
+                        totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, RoundingMode.DOWN).toString();
                         selectList.add(itemsDTOList.get(index).getChecked());
                     }
                 }
@@ -294,7 +289,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                 for (int index = 0; index < itemsDTOList.size(); index++) {
                     for (int kkk = 0; kkk < itemsDTOList.get(index).getSupportedReturnTypes().size(); kkk++) {
                         if(itemsDTOList.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")){
-                            selecttotalAll=BigDecimalUtils.add1(selecttotalAll,itemsDTOList.get(index).getSupportedReturnTypes().get(kkk).getAvailableReturnProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
+                            selecttotalAll=BigDecimalUtils.add1(selecttotalAll,itemsDTOList.get(index).getSupportedReturnTypes().get(kkk).getAvailableReturnProductItemNum()).setScale( 0, RoundingMode.DOWN).toString();
 
                         }
                     }

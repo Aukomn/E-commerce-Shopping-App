@@ -9,7 +9,6 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.ImageView;
@@ -26,16 +25,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.amap.api.maps2d.AMap;
 import com.amap.api.maps2d.CameraUpdateFactory;
-import com.amap.api.maps2d.LocationSource;
 import com.amap.api.maps2d.MapView;
-import com.amap.api.maps2d.model.BitmapDescriptor;
 import com.amap.api.maps2d.model.BitmapDescriptorFactory;
 import com.amap.api.maps2d.model.LatLng;
 import com.amap.api.maps2d.model.Marker;
 import com.amap.api.maps2d.model.MarkerOptions;
 import com.amap.api.maps2d.model.MyLocationStyle;
 import com.bumptech.glide.Glide;
-import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
@@ -54,21 +50,14 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.baseadapter.BaseViewHolder;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.order.aftersales.bean.LogisticInfoBean;
 import cn.walmart.app.order.aftersales.bean.OrderlogisticsBean;
-import cn.walmart.app.order.map.DeliveryPSListtBean;
+import cn.walmart.app.wemorder.orderbean.DeliveryPSListtBean;
 import cn.walmart.app.order.map.LogisticInfoDataBean;
-import cn.walmart.app.order.map.TransportDataBean;
-import cn.walmart.app.order.o2ohome.adapter.AfterDetailsLogisticsAdapter;
-import cn.walmart.app.popup.PromptPopup;
+import cn.walmart.app.wemorder.orderbean.TransportDataBean;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.GlideUtils;
-import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
-import okhttp3.ResponseBody;
 
 //head_afterdetailslogistics
 public class AfterDetailsLogisticsFragment extends BaseFragment {
@@ -115,7 +104,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
     private TransportDataBean resultData;
     private String qsPhone;
     private  BaseRVAdapter baseRVAdapter;
-    private List<DeliveryPSListtBean.DataDTO.LogisticsStatusLogsDTO> logisticsStatusLogsDTOS=new ArrayList<>();
+    private final List<DeliveryPSListtBean.DataDTO.LogisticsStatusLogsDTO> logisticsStatusLogsDTOS=new ArrayList<>();
     @BindView(R.id._tv_kuaidiGS)
     TextView _tv_kuaidiGS;
     @BindView(R.id.tv_order_code)
@@ -180,7 +169,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                                 user_info.setVisibility(View.VISIBLE);
                                 tv_name_phone_desc.setText("配送员："+logisticsStatusLogsDTOS.get(position).opeName);
                                 if(!TextUtils.isEmpty(logisticsStatusLogsDTOS.get(position).courierTel)){
-                                    tv_phone_desc.setText(""+logisticsStatusLogsDTOS.get(position).courierTel);
+                                    tv_phone_desc.setText(logisticsStatusLogsDTOS.get(position).courierTel);
                                 }
                             }else {
                                 user_info.setVisibility(View.GONE);
@@ -206,7 +195,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
 
                         TextView tv_date_time=holder.getTextView(R.id.tv_date_time);
                         if(!TextUtils.isEmpty(logisticsStatusLogsDTOS.get(position).opeRemark)){
-                            tv_state_desc.setText(""+logisticsStatusLogsDTOS.get(position).opeRemark);
+                            tv_state_desc.setText(logisticsStatusLogsDTOS.get(position).opeRemark);
                             tv_state_desc.setVisibility(View.VISIBLE);
                         }else {
                             tv_state_desc.setVisibility(View.GONE);
@@ -217,8 +206,8 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                             tv_stateText.setTextColor(Color.parseColor("#888E91"));
 
                         }
-                        tv_stateText.setText(""+logisticsStatusLogsDTOS.get(position).statusName);
-                        tv_date_time.setText(""+logisticsStatusLogsDTOS.get(position).opeTime);
+                        tv_stateText.setText(logisticsStatusLogsDTOS.get(position).statusName);
+                        tv_date_time.setText(logisticsStatusLogsDTOS.get(position).opeTime);
 
                     }
 
@@ -245,7 +234,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                                 if(!TextUtils.isEmpty(resultData.data.courierName)){
                                     user_info.setVisibility(View.VISIBLE);
                                     tv_name_phone_desc.setText("配送员："+resultData.data.courierName);
-                                    tv_phone_desc.setText(""+qsPhone);
+                                    tv_phone_desc.setText(qsPhone);
 
                                 }else {
                                     user_info.setVisibility(View.GONE);
@@ -280,8 +269,8 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                             tv_stateText.setTextColor(Color.parseColor("#888E91"));
 
                         }
-                        tv_stateText.setText(""+detailVOListDTOS.get(position).remark);
-                        tv_date_time.setText(""+detailVOListDTOS.get(position).logisticsTime);
+                        tv_stateText.setText(detailVOListDTOS.get(position).remark);
+                        tv_date_time.setText(detailVOListDTOS.get(position).logisticsTime);
 
                     }
 
@@ -341,7 +330,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                     hideLoading();
                 });
     }
-    private List<LogisticInfoDataBean.DataDTO.DetailVOListDTO> detailVOListDTOS=new ArrayList<>();
+    private final List<LogisticInfoDataBean.DataDTO.DetailVOListDTO> detailVOListDTOS=new ArrayList<>();
     private void ordergetLogisticInfo() {
         HashMap<String, Object> map = new HashMap<>();
         map.put("orderCode",EXTRA_ORDER_orderCode);
@@ -466,12 +455,12 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                         }
                         baseRVAdapter.notifyDataSetChanged();
                     } else {
-                        showToast(result.message+"");
+                        showToast(result.message);
                     }
 
                 }, throwable -> {
                     hideLoading();
-                    Log.d("====物流信息=getMessage=",""+throwable.getMessage());
+                    Log.d("====物流信息=getMessage=", throwable.getMessage());
 
 //                    showToast(throwable.getMessage());
                 });

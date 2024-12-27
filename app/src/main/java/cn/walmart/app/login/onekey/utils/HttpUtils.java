@@ -38,7 +38,7 @@ public class HttpUtils {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        resultData = new String(byteArrayOutputStream.toByteArray());
+        resultData = byteArrayOutputStream.toString();
         return resultData;
     }
 
@@ -105,7 +105,7 @@ public class HttpUtils {
 
 
         } catch (Exception e) {
-            return "url:" + string + ",error:" + e.toString();
+            return "url:" + string + ",error:" + e;
         } finally {
             if (httpURLConnection != null) {
                 httpURLConnection.disconnect();

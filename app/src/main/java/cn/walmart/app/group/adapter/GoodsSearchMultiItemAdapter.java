@@ -1,23 +1,21 @@
 package cn.walmart.app.group.adapter;
 
 import android.content.Context;
-import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseMultiItemQuickAdapter;
+
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.group.bean.ProductListBean;
-import cn.walmart.app.messagecenter.bean.MessageNotifyBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.ChildCategoryBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-
-import java.util.List;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * 主要逻辑：
@@ -29,8 +27,8 @@ import java.util.List;
 public class GoodsSearchMultiItemAdapter extends BaseMultiItemQuickAdapter<ProductListBean, BaseViewHolderExt> {
     public static final int SELECTION_GOODS = 0;
     public static final int SEARCH_GOODS = 1;
-    private Context mContext;
-    private BaseFragment mFragment;
+    private final Context mContext;
+    private final BaseFragment mFragment;
 
     public GoodsSearchMultiItemAdapter(Context context, BaseFragment mFragment) {
         super(null);

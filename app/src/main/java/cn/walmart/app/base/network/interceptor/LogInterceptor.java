@@ -4,6 +4,7 @@ import android.util.Log;
 
 import java.io.IOException;
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -44,7 +45,7 @@ public class LogInterceptor implements Interceptor {
         //获得返回的数据
         Buffer buffer = source.buffer();
         //使用前clone()下，避免直接消耗
-        String responseString = buffer.clone().readString(Charset.forName("UTF-8"));
+        String responseString = buffer.clone().readString(StandardCharsets.UTF_8);
         if (responseString.length() < 4000) {
             Log.i("httpLog", "[response]" + url + "\n\tresponse = " + responseString);
         } else {
@@ -81,10 +82,10 @@ public class LogInterceptor implements Interceptor {
         try {
             Buffer bufferedSink = new Buffer();
             requestBody.writeTo(bufferedSink);
-            Charset charset = Charset.forName("utf-8");
+            Charset charset = StandardCharsets.UTF_8;
             MediaType contentType = requestBody.contentType();
             if (contentType != null) {
-                charset = contentType.charset(Charset.forName("UTF-8"));
+                charset = contentType.charset(StandardCharsets.UTF_8);
             }
             str = bufferedSink.readString(charset);
         } catch (IOException e) {

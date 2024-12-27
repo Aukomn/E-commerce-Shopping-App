@@ -24,19 +24,13 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.globalshop.dialog.GlobalShopDetailDialog;
-import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.goods.bean.GoodsDetail;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.BBCShopNavPopup;
-import cn.walmart.app.popup.QuickNavPopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.ScreenUtil;
-
-import org.greenrobot.eventbus.EventBus;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -161,11 +155,8 @@ public class GlobalShopHomeFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(ReleasePageBeans -> {
                     //配置首页
-                    if (ReleasePageBeans.getData() != null) {
-                        initView(true);
-                    } else {//没有配置
-                        initView(false);
-                    }
+                    //没有配置
+                    initView(ReleasePageBeans.getData() != null);
 
                 }, throwable -> {
                     DialogUtil.dismissYJGLoadingDialog();
@@ -481,7 +472,7 @@ public class GlobalShopHomeFragment extends BaseFragment {
             return null;
         }
 
-        StringBuilder s = new StringBuilder("");
+        StringBuilder s = new StringBuilder();
         try {
             InputStreamReader in = new InputStreamReader(context.getClass().getClassLoader().getResourceAsStream("assets/" + fileName));
             BufferedReader br = new BufferedReader(in);
@@ -500,8 +491,8 @@ public class GlobalShopHomeFragment extends BaseFragment {
         return new RecyclerView.OnScrollListener() {
 
             int totalDy = 0;
-            int bannerHeight = ScreenUtil.dp2px(240);
-            int screenHeight = ScreenUtil.getDisplayHeight();
+            final int bannerHeight = ScreenUtil.dp2px(240);
+            final int screenHeight = ScreenUtil.getDisplayHeight();
 
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {

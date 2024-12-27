@@ -5,19 +5,14 @@ import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 
 import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
-import cn.walmart.app.group.widget.BannerRelativeLayoutView;
 import cn.walmart.app.platform.goods.bean.GoodsDetailBean;
 import cn.walmart.app.platform.goods.helper.GoodsDetailCallback;
-import cn.walmart.app.platform.usercenter.fragment.H5MapFragment;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import me.yokeyword.fragmentation.SupportFragment;
 
@@ -151,9 +146,7 @@ public class GoodsShopView extends IGoodItemView{
             if (callback != null)callback.goToShop();
             return;
         }
-        if (!AppUtil.openGaoDeMap(getContext(), shop_latitude, shop_longitude, address)) {
-            fragment.start(H5MapFragment.getInstance(shop_latitude, shop_longitude, address));
-        }
+
     }
 
 }

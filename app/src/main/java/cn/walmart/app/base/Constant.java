@@ -4,7 +4,7 @@ import cn.walmart.app.BuildConfig;
 
 ///常量
 public interface Constant {
-    public final static int CHOOSE_REQUEST = 1888;//图片回调
+    int CHOOSE_REQUEST = 1888;//图片回调
 
     static String getHost2() {
 //        return environment.online.ODY;    // 正式环境地址
@@ -225,4 +225,8 @@ public interface Constant {
 
     String CURRENTADDRESSINFO="CurrentAddressInfo";
 
+    interface Env {
+        String PRO = "pro";
+        String QA = "qa";
+    }
 }

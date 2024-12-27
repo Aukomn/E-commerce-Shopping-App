@@ -55,7 +55,7 @@ public class LoadMoreControl {
     private View mNoMoreDataView;
 
     ///上下文
-    private Context mContext;
+    private final Context mContext;
 
     ///菊花
     ImageView mImageView;

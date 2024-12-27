@@ -9,13 +9,10 @@ import java.util.HashMap;
 
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.pay.channel.AliPay;
-import cn.walmart.app.pay.channel.CCBPay;
-import cn.walmart.app.pay.channel.CMBPay;
 import cn.walmart.app.pay.channel.DepositPay;
-import cn.walmart.app.pay.channel.ICBCPay;
 import cn.walmart.app.pay.channel.IPay;
 import cn.walmart.app.pay.channel.WXPay;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.wemmodel.PaymentChannelVO;
 import timber.log.Timber;
 
 /**
@@ -29,7 +26,7 @@ public class PaymentHelper {
     private boolean isRecharge;
     private boolean isPaymentFinish;// 处理银行支付渠道返回不会回调问题
     private String paymentChannel;
-    private HashMap<String, IPay> mPayChannelMap;
+    private final HashMap<String, IPay> mPayChannelMap;
 
     public static PaymentHelper getInstance() {
         if (sInstance == null) {
@@ -48,9 +45,6 @@ public class PaymentHelper {
 
         mPayChannelMap.put(PaymentChannelVO.TYPE_ALI_PAY, new AliPay());
         mPayChannelMap.put(PaymentChannelVO.TYPE_WE_CHAT, new WXPay());
-        mPayChannelMap.put(PaymentChannelVO.TYPE_CMB_PAY, new CMBPay());
-        mPayChannelMap.put(PaymentChannelVO.TYPE_CCB_PAY, new CCBPay());
-        mPayChannelMap.put(PaymentChannelVO.TYPE_ICBC_PAY, new ICBCPay());
         mPayChannelMap.put(PaymentChannelVO.TYPE_DEPOSIT, new DepositPay());
     }
 

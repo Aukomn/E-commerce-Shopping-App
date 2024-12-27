@@ -7,7 +7,7 @@ public class AuthEvent extends BaseEvent {
     public static final int TYPE_WEIXIN = 0; //微信授权
 
     //授权码
-    private String mCode;
+    private final String mCode;
 
     public AuthEvent(Object sender, int type, String code) {
         super(sender, type);

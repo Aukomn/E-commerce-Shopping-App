@@ -9,7 +9,7 @@
     <RelativeLayout
         android:id="@+id/rl_root"
         android:layout_marginTop="@dimen/dp_12"
-        android:background="@drawable/bg_ffffff_r12"
+        android:background="@drawable/wem_bg_ffffff_r12"
         android:visibility="gone"
         android:gravity="center_vertical"
         android:layout_width="match_parent"

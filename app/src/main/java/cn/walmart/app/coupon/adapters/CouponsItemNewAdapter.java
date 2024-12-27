@@ -5,7 +5,6 @@ import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.ImageSpan;
-import android.util.Log;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -14,9 +13,9 @@ import androidx.annotation.Nullable;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
+import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.text.DecimalFormat;
 import java.util.List;
@@ -29,7 +28,7 @@ import java.util.List;
  */
 public class CouponsItemNewAdapter extends BaseQuickAdapter<CouponItemBean, BaseViewHolderExt> {
 
-    private String mCouponType;
+    private final String mCouponType;
 
     public CouponsItemNewAdapter(@Nullable List<CouponItemBean> data, String mCouponType) {
         super(R.layout.get_coupons_list_new_item, data);
@@ -104,7 +103,7 @@ public class CouponsItemNewAdapter extends BaseQuickAdapter<CouponItemBean, Base
                     .setGone(R.id.deduct_money_company, true);
             if (item.getCouponDiscountType() == 0 || item.getCouponDiscountType() == 99) {
                 helper.setText(R.id.deduct_money, doubleTrans(item.getCouponValue()))
-                        .setGone(R.id.deduct_money, true);;
+                        .setGone(R.id.deduct_money, true);
                 //helper.setText(R.id.deduct_money_unit, "元");
             } else {
                 double couponValueD = item.getCouponValue() * 10;

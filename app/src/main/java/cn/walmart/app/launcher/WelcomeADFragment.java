@@ -2,10 +2,8 @@ package cn.walmart.app.launcher;
 
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
@@ -14,8 +12,8 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.launcher.bean.ADInfoPhp;
 import cn.walmart.app.login.fragment.SplashCountDownTimerButton;
-import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.utils.WidgetsSkipHelper;
+import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.wemhome.WidgetsSkipHelper;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -27,7 +25,7 @@ public class WelcomeADFragment extends BaseFragment {
     SplashCountDownTimerButton countDownTimerButton;
     @BindView(R.id.tv_experience)
     ImageView mImmediateExperienceTV;
-    private ADInfoPhp adInfo;
+    private final ADInfoPhp adInfo;
     private boolean isClickAdBack = false;
 
     public WelcomeADFragment(ADInfoPhp welcomeAdInfo) {

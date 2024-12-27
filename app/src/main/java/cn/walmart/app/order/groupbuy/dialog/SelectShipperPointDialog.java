@@ -4,7 +4,6 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Color;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -23,14 +22,12 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.order.groupbuy.bean.MerchantSelfBean;
 import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.AppBaseContainer;
-import cn.walmart.app.widget.dialog.BaseDialog;
 import cn.walmart.app.widget.dialog.NewBaseDialog;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.HashMap;
 import java.util.List;
@@ -183,7 +180,7 @@ public class SelectShipperPointDialog extends NewBaseDialog {
      * 自提点地址适配器
      */
     static class ShipperAddressAdapter extends BaseQuickAdapter<MerchantSelfBean, BaseViewHolderExt> {
-        private int mSelectSelfPositionId;
+        private final int mSelectSelfPositionId;
 
         public ShipperAddressAdapter(@Nullable List<MerchantSelfBean> data, int selectSelfPositionId) {
             super(R.layout.dialog_update_shipper_point_item, data);

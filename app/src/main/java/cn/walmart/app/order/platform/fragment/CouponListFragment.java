@@ -9,7 +9,6 @@ import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.DynamicDrawableSpan;
 import android.text.style.ImageSpan;
-import android.util.Log;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.ImageView;
@@ -17,45 +16,27 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import com.amap.api.maps2d.model.LatLng;
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
-import com.bumptech.glide.request.RequestOptions;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.scwang.smartrefresh.layout.SmartRefreshLayout;
-import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
-import cn.walmart.app.address.bean.AddressListItem;
-import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.Result2;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.coupon.bean.MyCouponItemBean;
-import cn.walmart.app.coupon.fragment.MyCouponDetail2Fragment;
-import cn.walmart.app.detail.utils.AmountUtil;
+import cn.walmart.app.wemother.coupon.MyCouponDetail2Fragment;
+import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.event.OrderCouponSelectEvent;
-import cn.walmart.app.order.fragment.CheckoutBaseFragment;
-import cn.walmart.app.order.platform.bean.AllCouponPagingBean;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.order.platform.dialog.CouponListDialog;
-import cn.walmart.app.platform.search.helper.LabelHelper;
-import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.OtfUtil;
+import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.TagTextView;
-import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -75,11 +56,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import butterknife.BindView;
-import butterknife.OnClick;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
-import timber.log.Timber;
 
 /**
  * ClassName: CouponList
@@ -111,8 +87,8 @@ public class CouponListFragment extends BaseFragment {
     /**
      * 选择的code
      */
-    private List<Integer> couponTypeList = new ArrayList<>();
-    private List<Long> themeIdTypeList = new ArrayList<>();
+    private final List<Integer> couponTypeList = new ArrayList<>();
+    private final List<Long> themeIdTypeList = new ArrayList<>();
 
     //最佳优惠
     List<String> bestCouponList = new ArrayList<>();
@@ -122,8 +98,8 @@ public class CouponListFragment extends BaseFragment {
 
     BaseFragment mFragment;
 
-    private List<Long> conflictedCouponAllIds = new ArrayList<>();//选中的优惠券，所有的conflictedCouponIds
-    private List<Long> checkedCouponAllHermesId = new ArrayList<>();//选中的优惠券，所有的hermesId
+    private final List<Long> conflictedCouponAllIds = new ArrayList<>();//选中的优惠券，所有的conflictedCouponIds
+    private final List<Long> checkedCouponAllHermesId = new ArrayList<>();//选中的优惠券，所有的hermesId
 
     public static CouponListFragment newInstance(int type) {
         final CouponListFragment fragment = new CouponListFragment();
@@ -456,11 +432,7 @@ public class CouponListFragment extends BaseFragment {
             if(checkedCouponAllHermesId.size() == 0){
                 item.setIsStackable(false);
             } else {
-                if(item.getChecked() != 1 && !conflictedCouponAllIds.contains(item.getHermesId()) && hasAnyDuplicates(item.getConflictedCouponIds(), checkedCouponAllHermesId)){
-                    item.setIsStackable(true);
-                } else {
-                    item.setIsStackable(false);
-                }
+                item.setIsStackable(item.getChecked() != 1 && !conflictedCouponAllIds.contains(item.getHermesId()) && hasAnyDuplicates(item.getConflictedCouponIds(), checkedCouponAllHermesId));
             }
             helper.setGone(R.id.iv_stackable_coupons, item.getIsStackable());
             if (item.getInterestsCoupon() == 1) {
@@ -528,7 +500,7 @@ public class CouponListFragment extends BaseFragment {
             helper.setTextColorRes(R.id.tv_coupons_use, R.color.color_5c6163);
             helper.setTextColorRes(R.id.tv_coupons_type, R.color.color_111314);
 
-            helper.setImageResource(R.id.iv_coupons_over, R.mipmap.bg_coupon_def);
+            helper.setImageResource(R.id.iv_coupons_over, R.mipmap.wem_bg_coupon_def);
 
 
             /*if (isEffective(item)) {
@@ -540,7 +512,7 @@ public class CouponListFragment extends BaseFragment {
             if (item.getType() == 4600) {
                 helper.setBackgroundRes(R.id.tv_coupons_type, R.drawable.bg_coupon_type_two);
             } else {
-                helper.setBackgroundRes(R.id.tv_coupons_type, R.drawable.bg_coupon_type_one);
+                helper.setBackgroundRes(R.id.tv_coupons_type, R.drawable.wem_bg_coupon_type_one);
             }
             //省钱卡显示
             ImageView iv = helper.getView(R.id.iv_coupons_over);
@@ -550,7 +522,7 @@ public class CouponListFragment extends BaseFragment {
                 helper.setTextColorRes(R.id.tv_coupons_rule, R.color.color_014680);
                 helper.setTextColorRes(R.id.tv_coupons_face_pre, R.color.color_014680);
             } else {
-                helper.setImageResource(R.id.iv_coupons_over, R.mipmap.bg_coupon_def);
+                helper.setImageResource(R.id.iv_coupons_over, R.mipmap.wem_bg_coupon_def);
                 helper.setTextColorRes(R.id.tv_coupons_face, R.color.color_ed220b);
                 helper.setTextColorRes(R.id.tv_coupons_rule, R.color.color_ed220b);
                 helper.setTextColorRes(R.id.tv_coupons_face_pre, R.color.color_ed220b);
@@ -591,11 +563,7 @@ public class CouponListFragment extends BaseFragment {
             Calendar now = Calendar.getInstance();
             Calendar start = Calendar.getInstance();
             start.setTime(DateUtil.parseTime(item.getStartTime(), "yyyy-MM-dd HH:mm:ss"));
-            if (now.before(start)) {
-                return true;
-            } else {
-                return false;
-            }
+            return now.before(start);
         }
 
         public boolean hasAnyDuplicates(List<Long> list1, List<Long> list2) {

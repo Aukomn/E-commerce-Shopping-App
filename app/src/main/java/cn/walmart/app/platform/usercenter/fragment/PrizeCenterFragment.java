@@ -11,11 +11,7 @@ import com.flyco.tablayout.SlidingTabLayout;
 import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.coupon.bean.GetCouponNumBean;
-import cn.walmart.app.coupon.fragment.GetCouponFragment;
-import cn.walmart.app.coupon.fragment.MyCouponHistoryFragment;
-import cn.walmart.app.coupon.fragment.MyCouponListFragment;
-import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
+import cn.walmart.app.wemother.QuickPagerAdapter;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -150,7 +150,7 @@
 
         </com.scwang.smartrefresh.layout.SmartRefreshLayout>
 
-        <cn.walmart.app.platform.search.widget.FilterView
+        <cn.walmart.app.wemother.search.widget.FilterView
             android:id="@+id/filterView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />

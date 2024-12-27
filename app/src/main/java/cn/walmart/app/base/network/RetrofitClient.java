@@ -20,9 +20,9 @@ public class RetrofitClient {
 
     private static RetrofitClient sInstance;
 
-    private OkHttpClient mOkHttpClient;
+    private final OkHttpClient mOkHttpClient;
 
-    private Retrofit mRetrofit;
+    private final Retrofit mRetrofit;
 
     private RetrofitClient() {
         final HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor();

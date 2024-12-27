@@ -1,6 +1,6 @@
 package cn.walmart.app.launcher.bean;
 
-import cn.walmart.app.platform.home.bean.Link;
+import cn.walmart.app.wemhome.bean.Link;
 
 import java.util.List;
 

@@ -1,58 +1,5 @@
 package cn.walmart.app.o2ohome.shopdetails.fragment;
 
-import android.graphics.Color;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.Log;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-
-import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.App;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.o2ohome.shopdetails.adapter.AllHotWorkRecommendAdapter;
-import cn.walmart.app.o2ohome.shopdetails.adapter.CategoryAdapter;
-import cn.walmart.app.o2ohome.shopdetails.adapter.HomeShopPosterAdapter;
-import cn.walmart.app.o2ohome.shopdetails.adapter.HotWorkRecommendAdapter;
-import cn.walmart.app.o2ohome.shopdetails.adapter.ShopDataAdapter;
-import cn.walmart.app.o2ohome.shopdetails.bean.ChildCategoryBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.PosterListBean;
-import cn.walmart.app.platform.cart.model.CartListBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
-import com.youth.banner.Banner;
-import com.youth.banner.indicator.CircleIndicator;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import androidx.annotation.Nullable;
-import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
-import butterknife.BindView;
-import butterknife.OnClick;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
-import timber.log.Timber;
-
 /**
  * 店铺商品子页面
  */

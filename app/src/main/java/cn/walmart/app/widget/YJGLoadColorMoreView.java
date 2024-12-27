@@ -8,7 +8,7 @@ import cn.walmart.app.R;
 
 public class /**/YJGLoadColorMoreView extends LoadMoreView {
 
-    private int backgroundResId;
+    private final int backgroundResId;
 
     public YJGLoadColorMoreView(int backgroundResId) {
         super();

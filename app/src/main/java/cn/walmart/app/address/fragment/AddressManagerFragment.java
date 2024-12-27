@@ -26,8 +26,9 @@ import cn.walmart.app.order.platform.bean.AddressVO;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.YJGEmptyView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemother.AddressEditFragment;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.YJGEmptyView;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -65,9 +66,9 @@ public class AddressManagerFragment extends BaseFragment {
     LinearLayout ll_empty_list;
 
     //可配送的地址
-    private List<AddressListItem> addressVOList1 = new ArrayList<>();
+    private final List<AddressListItem> addressVOList1 = new ArrayList<>();
     //超出的配送地址
-    private List<AddressListItem> addressVOList2 = new ArrayList<>();
+    private final List<AddressListItem> addressVOList2 = new ArrayList<>();
 
     private List<AddressVO> mAllAddressVOList;
     private AddressItemAdapter mAddressItemAdapter;

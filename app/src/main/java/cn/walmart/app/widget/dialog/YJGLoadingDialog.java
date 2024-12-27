@@ -22,7 +22,7 @@ import androidx.annotation.StyleRes;
 
 public class YJGLoadingDialog extends Dialog {
 
-    private Context mContext;
+    private final Context mContext;
 
     public YJGLoadingDialog(@NonNull Context context) {
         super(context, R.style.Theme_dialog_loading);

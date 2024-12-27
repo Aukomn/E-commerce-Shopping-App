@@ -1,19 +1,16 @@
 package cn.walmart.app.coupon.adapters;
 
-import android.os.SystemClock;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 
 import com.azhon.appupdate.utils.DensityUtil;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;
 
@@ -28,7 +25,7 @@ import androidx.annotation.Nullable;
  */
 public class MyCouponAdapter extends BaseQuickAdapter<CouponItemBean, BaseViewHolderExt> {
 
-    private String mCouponType;
+    private final String mCouponType;
     private boolean mCouponHistory = false;
     private String couponStatus;
 
@@ -69,7 +66,7 @@ public class MyCouponAdapter extends BaseQuickAdapter<CouponItemBean, BaseViewHo
                 .setText(R.id.tv_coupons_validity, String.format("%s - %s", startDate, endDate));
         //couponDiscountType 0：金额 1：折扣  折扣券展示几折
         if (item.getCouponDiscountType() == 0 || item.getCouponDiscountType() == 99) {
-            helper.setText(R.id.deduct_money, doubleTrans(item.getCouponValue()) + "");
+            helper.setText(R.id.deduct_money, doubleTrans(item.getCouponValue()));
             helper.setText(R.id.deduct_money_unit, "元");
         } else {
             helper.setText(R.id.deduct_money, PriceUtils.zHuan2(item.getCouponValue() * 10));
@@ -98,11 +95,7 @@ public class MyCouponAdapter extends BaseQuickAdapter<CouponItemBean, BaseViewHo
         } else {
             //判断是否快过期，如果截止日期小于24小时则显示
             long time = item.getEndTime() - System.currentTimeMillis();
-            if (time < 0 || time > 24 * 60 * 60 * 1000) {
-                helper.setVisible(R.id.iv_will_expire, false);
-            } else {
-                helper.setVisible(R.id.iv_will_expire, true);
-            }
+            helper.setVisible(R.id.iv_will_expire, time >= 0 && time <= 24 * 60 * 60 * 1000);
         }
         helper.addOnClickListener(R.id.tv_more_info, R.id.get_coupon, R.id.fl_root);
     }
@@ -157,7 +150,7 @@ public class MyCouponAdapter extends BaseQuickAdapter<CouponItemBean, BaseViewHo
 
         //couponDiscountType 0或99：金额 1：折扣  折扣券展示几折
         if (item.getCouponDiscountType() == 0 || item.getCouponDiscountType() == 99) {
-            helper.setText(R.id.deduct_money, doubleTrans(item.getCouponValue()) + "");
+            helper.setText(R.id.deduct_money, doubleTrans(item.getCouponValue()));
             helper.setText(R.id.deduct_money_unit, "元");
         } else {
             helper.setText(R.id.deduct_money, PriceUtils.zHuan2(item.getCouponValue() * 10));
@@ -185,11 +178,7 @@ public class MyCouponAdapter extends BaseQuickAdapter<CouponItemBean, BaseViewHo
         } else {
             //判断是否快过期，如果截止日期小于24小时则显示
             long time = item.getEndTime() - System.currentTimeMillis();
-            if (time < 0 || time > 24 * 60 * 60 * 1000) {
-                helper.setVisible(R.id.iv_will_expire, false);
-            } else {
-                helper.setVisible(R.id.iv_will_expire, true);
-            }
+            helper.setVisible(R.id.iv_will_expire, time >= 0 && time <= 24 * 60 * 60 * 1000);
         }
 
         helper.addOnClickListener(R.id.tv_more_info, R.id.get_coupon, R.id.fl_root);
@@ -213,7 +202,7 @@ public class MyCouponAdapter extends BaseQuickAdapter<CouponItemBean, BaseViewHo
             helper.setText(R.id.tv_freight_use_shop, "限部分店铺可用");
         }
         helper.setText(R.id.tv_freight_expair, String.format("%s - %s", startDate, endDate));
-        helper.setText(R.id.tv_freight_num, doubleTrans(item.getCouponValue()) + "");
+        helper.setText(R.id.tv_freight_num, doubleTrans(item.getCouponValue()));
         helper.setText(R.id.tv_freight_unit, "元");
         helper.addOnClickListener(R.id.get_coupon_yufei);
         helper.setGone(R.id.get_coupon_yufei, false);
@@ -230,11 +219,7 @@ public class MyCouponAdapter extends BaseQuickAdapter<CouponItemBean, BaseViewHo
         } else {
             //判断是否快过期，如果截止日期小于24小时则显示
             long time = item.getEndTime() - System.currentTimeMillis();
-            if (time < 0 || time > 24 * 60 * 60 * 1000) {
-                helper.setVisible(R.id.iv_will_expire_feight, false);
-            } else {
-                helper.setVisible(R.id.iv_will_expire_feight, true);
-            }
+            helper.setVisible(R.id.iv_will_expire_feight, time >= 0 && time <= 24 * 60 * 60 * 1000);
         }
     }
 }

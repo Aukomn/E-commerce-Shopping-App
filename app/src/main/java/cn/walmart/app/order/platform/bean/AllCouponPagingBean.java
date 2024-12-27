@@ -1,6 +1,6 @@
 package cn.walmart.app.order.platform.bean;
 
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 
 import java.util.List;
 

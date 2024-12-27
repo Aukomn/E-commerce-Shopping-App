@@ -3,10 +3,9 @@ package cn.walmart.app.coupon.bean;
 import android.graphics.Color;
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.text.TextUtils;
 
 import cn.walmart.app.base.network.CouponBean;
-import cn.walmart.app.utils.ColorUtil;
+import cn.walmart.app.wemutil.ColorUtil;
 
 import java.util.List;
 
@@ -180,11 +179,8 @@ public class CouponItemBean implements Parcelable {
      */
     public boolean getIsGetCoupon() {
         boolean getState;
-        if (receiveStatus == 1) {
-            getState = true;
-        } else {//其他情况默认为已领取
-            getState = false;
-        }
+        //其他情况默认为已领取
+        getState = receiveStatus == 1;
         return getState;
     }
 

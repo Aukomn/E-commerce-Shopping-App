@@ -12,7 +12,6 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.text.TextUtils;
 import android.util.Base64;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.CheckBox;
@@ -28,35 +27,11 @@ import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.HttpObserver;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.Result2;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.login.fragment.CountDownTimerButton;
-import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.FileUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.SeaEditText;
-import cn.walmart.app.widget.StateButton;
-import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
 
 import org.greenrobot.eventbus.EventBus;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.text.SimpleDateFormat;
@@ -66,6 +41,25 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.App;
+import cn.walmart.app.base.Constant;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.cmsformat.CmsFormatFragment;
+import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.login.fragment.CountDownTimerButton;
+import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
+import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.Constants;
+import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.SeaEditText;
+import cn.walmart.app.widget.StateButton;
+import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.functions.Function;
@@ -126,7 +120,7 @@ public class PerfectIdentityFragment extends BaseFragment implements View.OnClic
     Map<Boolean, Uri> photoUriMap = new HashMap();// 本地路径
     Map<Boolean, String> photoUrlMap = new HashMap();// 服务端路径
 
-    private double amount;
+    private final double amount;
     public PerfectIdentityFragment(double amount){
         this.amount = amount;
     }
@@ -421,8 +415,7 @@ public class PerfectIdentityFragment extends BaseFragment implements View.OnClic
                         final byte[] bytes = bmpToByteArray(bm, urlType);
                         final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
 
-                        StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);
-                        String str = stringBuilder.toString();
+                        String str = "data:image/png;base64," + photoBase64;
                         Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
 
                         HashMap<String, String> map = new HashMap<>();

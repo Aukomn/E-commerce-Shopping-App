@@ -38,7 +38,7 @@ import timber.log.Timber;
 public class CouponUseExplainDialog extends BaseDialog {
     private TextView tvTitle;
     private TextView tvDesc;
-    private String mEntryType;
+    private final String mEntryType;
 
     public CouponUseExplainDialog(Context context, String entryType) {
         super(context);

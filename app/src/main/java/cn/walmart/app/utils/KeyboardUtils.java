@@ -103,7 +103,7 @@ public class KeyboardUtils {
                 && v instanceof EditText
 //                && !v.getClass().getName().startsWith("android.webkit.")
         ) {
-            int scrcoords[] = new int[2];
+            int[] scrcoords = new int[2];
             v.getLocationOnScreen(scrcoords);
             float x = ev.getRawX() + v.getLeft() - scrcoords[0];
             float y = ev.getRawY() + v.getTop() - scrcoords[1];

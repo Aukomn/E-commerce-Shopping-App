@@ -1,27 +1,18 @@
 package cn.walmart.app.platform.usercenter.fragment;
 
 import android.Manifest;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Log;
-import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
-
-import java.util.HashSet;
-import java.util.Set;
 
 import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
-import java.util.Map.Entry;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
@@ -30,21 +21,19 @@ import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
-import com.nostra13.universalimageloader.utils.L;
-import com.sobot.chat.widget.kpswitch.IFSPanelConflictLayout;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.order.myorder.bean.NewVerIficationBean;
-import cn.walmart.app.order.myorder.bean.OrderListBean;
-import cn.walmart.app.order.myorder.bean.SoVerificationCodeBean;
-import cn.walmart.app.order.myorder.bean.VerificationRecordOrderBean;
+import cn.walmart.app.wemorder.allorder.bean.NewVerIficationBean;
+import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
+import cn.walmart.app.wemorder.allorder.bean.SoVerificationCodeBean;
+import cn.walmart.app.wemorder.allorder.bean.VerificationRecordOrderBean;
 import cn.walmart.app.platform.usercenter.adapters.ZiTiOrderGoodAdapter;
 import cn.walmart.app.platform.usercenter.adapters.ZiTiVerificationRecordsGoodAdapter;
 import cn.walmart.app.popup.AfterSaleGoodsPopup;
-import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DateUtil;

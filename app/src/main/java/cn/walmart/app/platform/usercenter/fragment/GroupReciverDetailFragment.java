@@ -1,8 +1,6 @@
 package cn.walmart.app.platform.usercenter.fragment;
 
-import android.graphics.Paint;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ImageView;
@@ -16,10 +14,8 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.GroupListEvent;
-import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
-import cn.walmart.app.platform.usercenter.bean.GroupReciverBean;
+import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.usercenter.bean.GroupReciverDetailBean;
 import cn.walmart.app.utils.ImageLoaderUtil;
 

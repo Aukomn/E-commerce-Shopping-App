@@ -619,7 +619,7 @@ public class MerchantProductBean {
         return minPurchaseQty;
     }
 
-    private List<CommunityGroup> communityGrouponList = new ArrayList<>();
+    private final List<CommunityGroup> communityGrouponList = new ArrayList<>();
 
     public boolean isWarehouseTypeView() {
         return warehouseTypeView;

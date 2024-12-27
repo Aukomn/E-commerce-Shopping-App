@@ -10,7 +10,7 @@ import androidx.annotation.NonNull;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.activities.bean.FloorSelectorBean;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 
@@ -18,7 +18,7 @@ import java.util.ArrayList;
  * Description: 楼层选择器横板
  */
 public class FloorSelectorTabAdapter extends BaseQuickAdapter<FloorSelectorBean.Data, BaseViewHolderExt> {
-    private Context mContext;
+    private final Context mContext;
     private int mKeyWorkPos = -1;
 
     public int getKeyWorkPos() {

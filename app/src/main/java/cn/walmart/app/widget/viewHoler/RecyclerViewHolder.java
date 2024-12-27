@@ -41,7 +41,7 @@ public class RecyclerViewHolder extends RecyclerView.ViewHolder {
         }
 
         if(view == null){
-            view = (T)itemView.findViewById(id);
+            view = itemView.findViewById(id);
             mViews.put(id, view);
         }
 
