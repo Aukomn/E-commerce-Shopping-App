@@ -1933,6 +1933,15 @@ public interface ApiService2 {
     Observable<ResultCode<MsgCountBean>> getMsgSummary(@QueryMap Map<String, Object> options);
 
 
+    //地图信息
+    @POST("oms-dataex/transport/api/order/status/query")
+    Observable<ResultCode<DeliverySelectBean>> deliverySelect(@Body Map<String, Object> options);
+
+    //配送查询
+    @POST("oms-dataex/transport/api/deliveryList")
+    Observable<ResultCode<List<DeliverySelectListtBean>>> deliverySelectList(
+            @Body Map<String, Object> options);
+
     //获取骑手位置
     @GET("oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")
     Observable<TransportDataBean> transportGetType(@QueryMap Map<String, Object> options);

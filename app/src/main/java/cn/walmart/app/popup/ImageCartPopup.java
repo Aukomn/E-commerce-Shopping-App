@@ -5,7 +5,6 @@ import android.view.View;
 import android.view.animation.Animation;
 import android.widget.ImageView;
 
-import com.bumptech.glide.Glide;
 import cn.walmart.app.R;
 
 import razerdp.basepopup.BasePopupWindow;

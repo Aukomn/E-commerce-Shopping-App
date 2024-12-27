@@ -8,7 +8,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Base64;
-import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -69,7 +68,6 @@ import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.wemcart.fragment.CartFragment;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;

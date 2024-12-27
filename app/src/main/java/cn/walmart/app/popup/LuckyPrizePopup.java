@@ -8,7 +8,7 @@ import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
 import cn.walmart.app.R;
-import cn.walmart.app.activities.bean.LuckDrawBean;
+import cn.walmart.app.wemother.floor.bean.LuckDrawBean;
 
 import razerdp.basepopup.BasePopupWindow;
 import razerdp.util.SimpleAnimationUtils;

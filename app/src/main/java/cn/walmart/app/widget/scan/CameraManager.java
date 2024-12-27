@@ -18,7 +18,6 @@ import cn.walmart.app.base.Constant;
 import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.ToastUtilWhite;
 import cn.walmart.app.widget.dialog.AlertController;
 
 import java.io.IOException;

@@ -1,7 +1,6 @@
 package cn.walmart.app.platform.usercenter.fragment;
 
 import android.annotation.SuppressLint;
-import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -16,25 +15,14 @@ import com.bigkoo.pickerview.listener.OnOptionsSelectListener;
 import com.bigkoo.pickerview.listener.OnTimeSelectListener;
 import com.bigkoo.pickerview.view.OptionsPickerView;
 import com.bigkoo.pickerview.view.TimePickerView;
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.resource.bitmap.CircleCrop;
-import com.bumptech.glide.request.RequestOptions;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
-import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.login.fragment.ForgotPasswordCodeFragment;
-import cn.walmart.app.login.fragment.LoginBaseActivity;
-import cn.walmart.app.platform.usercenter.fragment.paymentsetting.PaymentSettingsFragment;
-import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.JsonFileReader;
-import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.SeaEditText;
 import cn.walmart.app.widget.StateButton;
 

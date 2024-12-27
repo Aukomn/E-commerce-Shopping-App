@@ -4,16 +4,11 @@ import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.text.TextUtils;
-import android.util.Log;
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
-
-import androidx.fragment.app.Fragment;
 
 import com.haibin.calendarview.Calendar;
 import com.haibin.calendarview.CalendarView;
@@ -21,9 +16,6 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.group.bean.FilterParamBean;
 import cn.walmart.app.widget.SeaEditText;
-
-import razerdp.basepopup.BasePopup;
-import razerdp.basepopup.BasePopupWindow;
 
 /**
  * 分销订单搜索筛选框

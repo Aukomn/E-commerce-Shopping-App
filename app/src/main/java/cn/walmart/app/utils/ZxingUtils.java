@@ -1,7 +1,6 @@
 package cn.walmart.app.utils;
 
 import android.graphics.Bitmap;
-import android.graphics.Matrix;
 
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.EncodeHintType;
@@ -10,7 +9,6 @@ import com.google.zxing.WriterException;
 import com.google.zxing.common.BitMatrix;
 
 
-import java.util.HashMap;
 import java.util.Hashtable;
 
 /**

@@ -11,7 +11,6 @@ import androidx.annotation.RequiresApi;
 
 import com.lxj.xpopup.core.DrawerPopupView;
 import cn.walmart.app.R;
-import com.zyl.customrangeseekbar.CustomRangeSeekBar;
 
 import java.util.ArrayList;
 import java.util.List;

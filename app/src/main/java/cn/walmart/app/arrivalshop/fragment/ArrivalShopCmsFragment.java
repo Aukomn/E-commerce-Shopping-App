@@ -7,7 +7,6 @@ import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.style.ForegroundColorSpan;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageView;
@@ -28,7 +27,7 @@ import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
-import cn.walmart.app.address.bean.AddressListItem;
+import cn.walmart.app.wemother.address.bean.AddressListItem;
 import cn.walmart.app.wemother.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -37,7 +36,6 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.onekey.utils.DensityUtils;
 import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopBaseFragment;
 

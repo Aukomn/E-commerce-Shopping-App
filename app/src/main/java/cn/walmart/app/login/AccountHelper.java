@@ -60,11 +60,9 @@ public class AccountHelper {
     private OnLoginHandler loginHandler;
 
     private AccountHelper() {
-//        this.token = KeyStoreDecryption.getInstance()
-//                .decrypt(CacheUtil.loadPrefsString(App.getInstance(),
-//                        "com.yijiago.user.token", ""));
-        this.token = CacheUtil.loadPrefsString(App.getInstance(),
-                        "com.yijiago.user.token", "");
+        this.token=KeyStoreDecryption.getInstance()
+                .decrypt(CacheUtil.loadPrefsString(App.getInstance(),
+                        "com.yijiago.user.token", ""));
         this.shopcart = new Shopcart();
     }
 
@@ -128,8 +126,8 @@ public class AccountHelper {
 //                });
         //}
 
-//        String encrypt = KeyStoreDecryption.getInstance().encrypt(token);
-        CacheUtil.savePrefs(App.getInstance(), "com.yijiago.user.token", token);
+        String encrypt = KeyStoreDecryption.getInstance().encrypt(token);
+        CacheUtil.savePrefs(App.getInstance(), "com.yijiago.user.token", encrypt);
 
     }
 

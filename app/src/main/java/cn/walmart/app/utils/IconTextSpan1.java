@@ -14,8 +14,6 @@ import android.util.TypedValue;
 
 import androidx.annotation.NonNull;
 
-import cn.walmart.app.R;
-
 /**
  * 商品带标签名称  样式为我的收藏商品列表样式（高度13   字体9）  复用需另加set方法
  * Created by llliao on 2021/7/14 15:21.

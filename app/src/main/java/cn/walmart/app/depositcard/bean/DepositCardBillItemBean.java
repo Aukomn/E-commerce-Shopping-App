@@ -1,7 +1,5 @@
 package cn.walmart.app.depositcard.bean;
 
-import java.util.List;
-
 public class DepositCardBillItemBean {
 
     private String date;
