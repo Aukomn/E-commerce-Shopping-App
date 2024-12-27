@@ -106,7 +106,7 @@ public class CategoryViewModel extends BaseViewModel {
 
                         SecondaryCategoryEntity recommend = new SecondaryCategoryEntity();
                         recommend.setSelected(true);
-                        recommend.setName("为您推荐");
+                        recommend.setName("精选推荐");
 
                         entity.getChildren().add(0, recommend);
 
