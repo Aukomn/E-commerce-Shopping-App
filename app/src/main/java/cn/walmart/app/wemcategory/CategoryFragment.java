@@ -380,6 +380,7 @@ public class CategoryFragment extends BaseFragment {
             mViewModel.isHaveNext = 0;
             mViewModel.sequenceId = "";
             params.setSequenceId("");
+            params.setField(null);
             firstIndex = position;
             updateFirstData();
             Long id = primaryCategoryAdapter.getItem(position).getId();
@@ -1067,6 +1068,7 @@ public class CategoryFragment extends BaseFragment {
                     }
                 }
                 params.setThirdFrontCateIdList(thirdFrontCateIdList);
+                params.setField(null);
                 params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
                 getProducts();
             } else {
