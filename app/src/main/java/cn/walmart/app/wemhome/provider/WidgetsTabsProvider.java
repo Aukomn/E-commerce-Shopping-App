@@ -69,7 +69,7 @@ import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TabsBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
-import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
+import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.StringUtil;

@@ -284,7 +284,6 @@ public class ShopWidgetsCartView extends FrameLayout {
             case "1"://未停业
             case "2":
                 getShopcarInfo();
-                checkStoreTime(mShopId);
                 break;
         }
         minPrice = data.getMinPrice();
@@ -349,36 +348,6 @@ public class ShopWidgetsCartView extends FrameLayout {
         }
     }
 
-    /**
-     * 检查营业时间
-     *
-     * @param shopId
-     */
-    public void checkStoreTime(String shopId) {
-        ArrayList<String> storeList = new ArrayList<>();
-        Map<String, Object> options = new HashMap<>();
-        storeList.add(shopId);
-        options.put("storeIds", storeList);
-
-        RetrofitClient.getInstance().getNewApiService()
-                .checkStoreTime(options)
-                .map(new ResultCodeTransformFunction<>())
-                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    if (result.get(0).getStoreState()) {//在营业时间
-                        shopState = 1;
-                        checkIsIntersection();
-                    } else {
-                        shopState = 2;
-                        setShopState();
-                    }
-
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
 
     //加载购物车数据
     private void setCartData(CartListBean result) {

@@ -227,7 +227,6 @@ public class GroupShareCustomFragment extends BaseFragment {
         });
         getCommunityGroupon();
         getGoodsListInfo(true, false);
-        getSearchHeaderInfo();
 
     }
 
@@ -455,27 +454,6 @@ public class GroupShareCustomFragment extends BaseFragment {
      * 绑定头部信息
      */
     private GroupGoodsListBean mCurHeaderInfoBean;
-
-    /**
-     * 获取头部信息
-     */
-    @SuppressLint("CheckResult")
-    private void getSearchHeaderInfo() {
-        RetrofitClient.getInstance().getNewApiService()
-                .getGroupSearchHeaderInfo(mPromotionIds)//   2203140000000800
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(new HttpObserver<GroupGoodsListBean>(_mActivity) {
-                    @Override
-                    public void onSuccess(GroupGoodsListBean groupGoodsListBean) {
-                        getShareInfo(groupGoodsListBean.getHermesId() + "");
-                        mCurHeaderInfoBean = groupGoodsListBean;
-
-                        setSharedTitle(mCurHeaderInfoBean.getTitle());
-                        mShareId = mCurHeaderInfoBean.getHermesId() + "";
-                    }
-
-                });
-    }
 
     Bitmap sunCodeBitmap;
     //获取太阳码

@@ -130,7 +130,6 @@ public class GroupHomeSearchResultFragment extends BaseFragment {
 
         initRecyclerView();
         etKeyword.setOnEditorActionListener(actionListener);
-        getSearchGroupList(true);
     }
 
     /**
@@ -159,7 +158,6 @@ public class GroupHomeSearchResultFragment extends BaseFragment {
             @Override
             public void onRefresh(@NonNull RefreshLayout refreshLayout) {
                 page = 1;
-                getSearchGroupList(false);
             }
         });
 
@@ -167,7 +165,6 @@ public class GroupHomeSearchResultFragment extends BaseFragment {
 //        });
         mGroupAdapter.setOnLoadMoreListener(() -> {
             page++;
-            getSearchGroupList(false);
         });
 
 
@@ -187,7 +184,6 @@ public class GroupHomeSearchResultFragment extends BaseFragment {
                 //执行对应的操作
                 hideSoftInput();
                 mKeyword = etKeyword.getText().toString().trim();
-                getSearchGroupList(true);
             }
         });
     }
@@ -232,51 +228,12 @@ public class GroupHomeSearchResultFragment extends BaseFragment {
                 //执行对应的操作
                 hideSoftInput();
                 mKeyword = textView.getText().toString().trim();
-                getSearchGroupList(true);
                 return true;
             }
             return false;
         }
     };
 
-    @SuppressLint("CheckResult")
-    private void getSearchGroupList(boolean isShowLoading) {
-        if (TextUtils.isEmpty(mKeyword)) {
-            return;
-        }
-        if (isShowLoading) {
-            showLoading();
-        }
-        ShareInfo instance = ShareInfo.getInstance();
-        Map<String, Object> map = new HashMap<>();
-        map.put("pageNo", page);
-        map.put("pageSize", 10);
-        map.put("areaCode", instance.getAreaCode());
-        map.put("channelCode", "");
-        map.put("companyId", "3000");
-        map.put("keyword", mKeyword);
-        //map.put("storeIds", mPromotionIds);
-        RetrofitClient.getInstance().getNewApiService()
-                .getGroupHomeSearch(mKeyword, instance.getAreaCode(), page, 10, "3000")
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(new HttpObserver<GroupHomeSearchBean>(_mActivity) {
-                    @Override
-                    public void onSuccess(GroupHomeSearchBean groupSearchListBean) {
-                        mGroupSearchListBean = groupSearchListBean;
-                        hideLoading();
-                        bindData(groupSearchListBean.getHermesInfoList());
-                    }
-
-                    @Override
-                    public void onFailure(String code, String message) {
-                        super.onFailure(code, message);
-                        hideLoading();
-                        if (page == 1) {
-                            mGroupAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_DEFAULT));
-                        }
-                    }
-                });
-    }
 
 
     /**

@@ -64,8 +64,7 @@ import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
-import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
-import cn.walmart.app.platform.home.bean.ShopStateBean;
+import cn.walmart.app.wemhome.bean.GoodsDistanceBean;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.event.RefreshSearchResultEvent;
 import cn.walmart.app.wemother.search.helper.IGoodsCallback;
@@ -781,7 +780,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             storeList.add(String.valueOf(list.getStoreId()));
         }
         options.put("storeIds", storeList);
-
+/*
         RetrofitClient.getInstance().getNewApiService().checkStoreTime(options).map(new ResultCodeTransformFunction<>()).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
             for (GoodsSearchBean.ProductList proList : productList) {
                 for (ShopStateBean shopStateBean : result) {
@@ -793,7 +792,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             recyclerView.getAdapter().notifyDataSetChanged();
         }, throwable -> {
             Timber.e(throwable, throwable.getMessage());
-        });
+        });*/
     }
 
     private void getFilterBean(GoodsSearchBean searchResult) {

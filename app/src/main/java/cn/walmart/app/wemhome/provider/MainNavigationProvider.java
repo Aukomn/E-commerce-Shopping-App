@@ -34,7 +34,7 @@ import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.adapter.MainNavAdapter;
 import cn.walmart.app.wemhome.adapter.MainNavigationListAdapter;
 import cn.walmart.app.wemwidget.LinkBean;
-import cn.walmart.app.platform.home.bean.ListBean;
+import cn.walmart.app.wemhome.bean.ListBean;
 import cn.walmart.app.wemhome.bean.MainNavAdapterBean;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemwidget.RefBean;

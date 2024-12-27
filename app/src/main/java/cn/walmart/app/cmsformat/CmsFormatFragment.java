@@ -22,7 +22,6 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
 import cn.walmart.app.wemcart.fragment.CartFragment;
 import cn.walmart.app.platform.cate.bena.CategoryIdBean;
-import cn.walmart.app.platform.home.fragment.NewHomeFragment3;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.tabBar.TabEntity;
@@ -329,7 +328,7 @@ public class CmsFormatFragment extends BaseFragment {
             return fragment;
         }
 
-        return new NewHomeFragment3();
+        return null;
     }
 
     private ArrayList<TabEntity> getTabEntities(List<TabEntityBean> listTab) {

@@ -49,7 +49,6 @@ import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.bean.ShopBean;
 import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.ArrivalShopNavPopup;
-import cn.walmart.app.popup.ShopListPopup;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
@@ -206,8 +205,6 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
     String shopId;
     private List<ShopBean> shopList;
     private ShopBean shopInfo;
-
-    private ShopListPopup shopListPopup;
     private ArrivalShopNavPopup arrivalShopNavPopup;
     private ArrivalShopNavPopup arrivalShopNavPopup2;
 
@@ -236,16 +233,6 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
                 if (shopList != null && shopList.size() < 2) {
                     return;
                 }
-                if (shopListPopup == null) {
-                    shopListPopup = new ShopListPopup(getContext(), this, shopList, checkItemNum);
-                }
-                shopListPopup.mCallBack = new ShopListPopup.CallBack() {
-                    @Override
-                    public void callBack(ShopBean shopInfo) {
-                        refreshShopInfo(shopInfo);
-                    }
-                };
-                shopListPopup.showPopupWindow(ly_title_function);
                 break;
             case R.id.iv_back:
             case R.id.iv_back_search:
@@ -387,49 +374,6 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
         });
     }
 
-    //获取精选好货id
-    private void getDefaultPageId() {
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getQrCodeConfig("6")
-                .map(new ResultCodeTransformFunction<>())
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    if (!StringUtil.isEmpty(result.getUrl())) {
-                        showYun = true;
-                        this.isNewUi = true;
-                        shopId = result.getUrl();
-                        mShopId = shopId;
-                        initShopInfo();
-                        rl_mini_cart.setVisibility(View.VISIBLE);
-                        ly_title_yun.setVisibility(View.VISIBLE);
-                        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) mContainerRV.getLayoutParams();
-                        layoutParams.bottomMargin = DensityUtils.dip2px(getContext(), 0);
-                        mContainerRV.setLayoutParams(layoutParams);
-                        getShopWidgetsInfo(result.getUrl());
-                        showShopSupperMarktPopover();
-                    } else {
-                        if (!StringUtil.isEmpty(result.getActivityCode())) {
-                            showChoice = true;
-                            choiceId = result.getActivityCode();
-                            ly_title_choice.setVisibility(View.VISIBLE);
-                            LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) mContainerRV.getLayoutParams();
-                            layoutParams.bottomMargin = DensityUtils.dip2px(getContext(), 0);
-                            mContainerRV.setLayoutParams(layoutParams);
-                            getWidgetsChoiceInfo();
-                            showShopSupperMarktPopover();
-                        } else {
-                            showShopPopover();
-                        }
-                    }
-                }, throwable -> {
-                    ly_title_choice.setVisibility(View.GONE);
-                    ly_title_yun.setVisibility(View.GONE);
-                    showShopPopover();
-                });
-    }
-
     private void getDistributionAddress() {
         Map<String, Object> options = new HashMap<>();
         LatLng latLng = ShareInfo.getInstance().getLatLng();
@@ -555,7 +499,6 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
                         iv_cart.setVisibility(View.VISIBLE);
                         getCartCount();
                         mCmsHomeAdapter.setNewData(null);
-                        getDefaultPageId();
 
                         iv_delivery_time.setVisibility(View.GONE);
                         /*RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams
@@ -1068,7 +1011,6 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
     @Override
     public void onLocationManagerAddressChange() {
         getShopList();
-        shopListPopup = null;
         if (tv_location != null) {
             tv_location.setText(ShareInfo.getInstance().getAddress());
         }

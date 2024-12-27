@@ -21,7 +21,6 @@ import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.CouponBean;
-import cn.walmart.app.group.widget.BannerRelativeLayoutView;
 import cn.walmart.app.o2ohome.goods.bean.PromotionBean;
 import cn.walmart.app.o2ohome.goods.bean.PromotionRule;
 import cn.walmart.app.platform.goods.bean.GoodsDetailBean;
@@ -92,8 +91,6 @@ public class GoodsDetailAdapter extends BaseMultiItemQuickAdapter<GoodsDetailBea
     protected void convert(@NonNull @NotNull BaseViewHolderExt holder, GoodsDetailBean bean) {
         switch (holder.getItemViewType()) {
             case GoodsDetailBean.TYPE_BANNER:
-                BannerRelativeLayoutView view = holder.getView(R.id.banner);
-                //view.setMultiItem(holder, bean.bannerBeans, fragment);
                 break;
             case GoodsDetailBean.TYPE_GOODS_TITLE_DAOJIA:
                 holder.setText(R.id.tv_title, bean.goodsTitle);

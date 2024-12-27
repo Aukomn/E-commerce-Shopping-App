@@ -122,7 +122,6 @@ public class ShareNavNewPopup extends BasePopupWindow {
 //                    }
                     //这一步，应该先生成图片，再分享到朋友圈，相当于执行两步操作
                     if(navRequest/* && playbillBitmap == null*/){
-                        getSearchHeaderInfo(groupGoodsList,true);
                     }else {
                         if (playbillBitmap != null) {
                             ShareWXHelper.getInstance().shareImage(getContext(), SendMessageToWX.Req.WXSceneTimeline, playbillBitmap);
@@ -134,7 +133,6 @@ public class ShareNavNewPopup extends BasePopupWindow {
 //                        copyUrl(mShareText);
 //                    }
                     if(navRequest/* && playbillBitmap == null*/){
-                        getSearchHeaderInfo(groupGoodsList,false);
                     }else {
                         showPlaybillPopup();
                     }
@@ -409,34 +407,6 @@ public class ShareNavNewPopup extends BasePopupWindow {
 //
 //        ToastUtil.alertCenter(getContext(), "分享文案已复制到剪切板");
 //    }
-
-    /**
-     * 获取头部信息
-     */
-    @SuppressLint("CheckResult")
-    private void getSearchHeaderInfo(GroupGoodsListBean item,boolean isMoments) {
-        RetrofitClient.getInstance().getNewApiService()
-                .getGroupSearchHeaderInfo(item.getHermesId()+"")//   2203140000000800
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(new HttpObserver<GroupGoodsListBean>(mFragment.getContext()) {
-                    @Override
-                    public void onSuccess(GroupGoodsListBean groupGoodsListBean) {
-                        if (groupGoodsListBean != null) {
-                            activityPoster = groupGoodsListBean.getActivityPoster();
-                        }
-                        shareName = item.getTitle();
-                        shareGrouponId = item.getHermesId()+"";
-                        if(!StringUtil.isEmpty(activityPoster)){
-                            getActivityPoster(item,isMoments);
-                        }else {
-                            getWxSuncodeUnlimit(item,isMoments);
-                            //注释掉这里，用上面一行代码，自己画图。
-                            //getGroupListShareImgNew(item,isMoments);
-                        }
-                    }
-
-                });
-    }
 
     @SuppressLint("CheckResult")
     private void getActivityPoster(GroupGoodsListBean item,boolean isMoments) {

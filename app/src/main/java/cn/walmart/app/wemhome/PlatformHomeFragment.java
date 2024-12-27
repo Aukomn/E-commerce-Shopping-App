@@ -49,7 +49,6 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
@@ -110,10 +109,8 @@ import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
-import cn.walmart.app.platform.home.bean.ActivityCodeMessageBean;
 import cn.walmart.app.wemhome.bean.BackgroundBean;
 import cn.walmart.app.wemhome.bean.HomePopupADListBean;
-import cn.walmart.app.platform.home.bean.HoverWindowBean;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
@@ -121,7 +118,7 @@ import cn.walmart.app.wemhome.bean.RightIcon;
 import cn.walmart.app.wemhome.bean.StoreIdTypeBean;
 import cn.walmart.app.wemhome.bean.TabsBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
-import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
+import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemwidget.AnimationNestedScrollView;
 import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.CommonPopup;
@@ -139,7 +136,6 @@ import cn.walmart.app.utils.PreferenceUtil;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.utils.WidgetPopupHelper;
 import cn.walmart.app.widget.AllkindTabsPopuWinsow;
 import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.widget.CenterSmoothScroller;
@@ -2005,112 +2001,6 @@ public class PlatformHomeFragment extends BaseFragment {
             });
         }
         return emptyView;
-    }
-
-    /*----------------------无用方法（暂时）--------------------------*/
-    private void getQrCodeConfig() {
-        if (closeApi) {
-            return;
-        }
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getQrCodeConfig("4")
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    if (result != null) {
-                        if (!AccountHelper.getInstance().isLogin() && "1".equals(result.getActivityCode())) {
-                            Gson gson = new Gson();
-                            ActivityCodeMessageBean activityCodeMessageBean = gson.fromJson(result.getUrl(), ActivityCodeMessageBean.class);
-                            loginMessage.setText(activityCodeMessageBean.getDesc());
-                            tvCategoryName.setText(activityCodeMessageBean.getButton());
-                            rl_new_user_login.setVisibility(View.VISIBLE);
-                        } else {
-                            rl_new_user_login.setVisibility(View.GONE);
-                        }
-                    } else {
-                        rl_new_user_login.setVisibility(View.GONE);
-                    }
-                }, throwable -> {
-                });
-    }
-
-    private void hoverWindow() {
-        if (closeApi) {
-            return;
-        }
-        RetrofitClient.getInstance().getNewApiService()
-                .hoverWindow()
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    if (result == null || result.getData() == null
-                            || result.getData().size() == 0) {
-                        return;
-                    }
-
-                    HoverWindowBean.Data linkData = result.getData().get(0);
-                    String imageUrl = linkData.getImgUrl();
-                    String linkUrl = linkData.getJumpLink();
-                    long id = linkData.getId();
-
-                    final boolean[] isClosePopup = new boolean[1];
-                    ImagePopup adImagePopup = new ImagePopup(getContext());
-                    adImagePopup.setImg(imageUrl, v -> {
-                        if (v.getId() == R.id.iv_image) {
-                            closeHoverWindow(id);
-                            isClosePopup[0] = true;
-                            WidgetPopupHelper widgetPopupHelper = new WidgetPopupHelper((BaseFragment) getParentFragment());
-                            widgetPopupHelper.linkJump(linkUrl);
-                            if (adImagePopup != null) {
-                                adImagePopup.dismiss();
-                            }
-                        }
-                    });
-                    Glide.with(getContext()).load(imageUrl).into(iv_hover_Window_small_picture);
-                    adImagePopup.setOnDismissListener(new BasePopupWindow.OnDismissListener() {
-                        @Override
-                        public void onDismiss() {
-                            if (!isClosePopup[0]) {
-                                if (iv_hover_Window_small_picture.getVisibility() != View.VISIBLE) {
-                                    iv_hover_Window_small_picture.setVisibility(View.VISIBLE);
-                                }
-                            } else {
-                                if (iv_hover_Window_small_picture.getVisibility() != View.VISIBLE) {
-                                    iv_hover_Window_small_picture.setVisibility(View.GONE);
-                                }
-                            }
-                        }
-                    });
-                    iv_hover_Window_small_picture.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View view) {
-                            iv_hover_Window_small_picture.setVisibility(View.GONE);
-                            adImagePopup.showPopupWindow();
-                        }
-                    });
-                    if (!adImagePopup.isShowing()) {
-                        adImagePopup.showPopupWindow();
-                    }
-                }, throwable -> {
-                });
-    }
-
-    private void closeHoverWindow(long id) {
-        if (closeApi) {
-            return;
-        }
-        RetrofitClient.getInstance().getNewApiService()
-                .closeHoverWindow(id)
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                }, throwable -> {
-                });
     }
 
     /**

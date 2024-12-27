@@ -693,21 +693,6 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
      */
     @SuppressLint("CheckResult")
     private void getSearchHeaderInfo(String promotionId) {
-        RetrofitClient.getInstance().getNewApiService().getGroupSearchHeaderInfo(promotionId).compose(HttpSchedulers.applySchedulers()).subscribe(new HttpObserver<GroupGoodsListBean>(_mActivity) {
-            @Override
-            public void onSuccess(GroupGoodsListBean groupGoodsListBean) {
-                if (groupGoodsListBean != null) {
-                    if (groupGoodsListBean.startDeliveryOrPickUpTime > 0 && groupGoodsListBean.endDeliveryOrPickUpTime > 0) {
-                        goodsType.setPromotionTime(groupGoodsListBean.startDeliveryOrPickUpTime, groupGoodsListBean.endDeliveryOrPickUpTime);
-                    }
-                            /*if (groupGoodsListBean != null) {
-                                activityPoster = groupGoodsListBean.getActivityPoster();
-                            }*/
-
-                }
-
-            }
-        });
     }
 
     /**
@@ -1585,17 +1570,6 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
         storeList.add(shopId);
         options.put("storeIds", storeList);
 
-        RetrofitClient.getInstance().getNewApiService().checkStoreTime(options).map(new ResultCodeTransformFunction<>()).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
-//                    if (result.get(0).getStoreState()) {//在营业时间
-//
-//                    } else {
-//
-//                    }
-            goodsType.setDaoJiaStoreStatus(result.get(0).getStoreState());
-
-        }, throwable -> {
-            Timber.e(throwable, throwable.getMessage());
-        });
     }
 
     /**

@@ -368,30 +368,6 @@ public class GroupHomeSubFragment extends BaseFragment {
     }
 
     /**
-     * 获取头部信息
-     */
-    @SuppressLint("CheckResult")
-    private void getSearchHeaderInfo(GroupGoodsListBean item) {
-        RetrofitClient.getInstance().getNewApiService()
-                .getGroupSearchHeaderInfo(item.getHermesId() + "")//   2203140000000800
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(new HttpObserver<GroupGoodsListBean>(_mActivity) {
-                    @Override
-                    public void onSuccess(GroupGoodsListBean groupGoodsListBean) {
-                        if (groupGoodsListBean != null) {
-                            activityPoster = groupGoodsListBean.getActivityPoster();
-                        }
-                        if (!StringUtil.isEmpty(activityPoster)) {
-                            getActivityPoster(item);
-                        } else {
-                            getGroupListShareImgNew(item);
-                        }
-                    }
-
-                });
-    }
-
-    /**
      * 联盛团团期分享图片
      * {
      * "name": "明天",

@@ -116,8 +116,7 @@
             android:background="@color/color_f7f7f7"
             android:descendantFocusability="blocksDescendants"
             android:overScrollMode="never"
-            android:scrollbars="none"
-            tools:listitem="@layout/fragment_platform_home_header" />
+            android:scrollbars="none" />
 
     </LinearLayout>
 

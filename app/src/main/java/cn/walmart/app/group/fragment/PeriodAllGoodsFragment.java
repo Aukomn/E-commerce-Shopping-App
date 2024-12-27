@@ -70,7 +70,6 @@ import cn.walmart.app.group.adapter.GoodsCategoryAdapter;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.bean.ProductListBean;
 import cn.walmart.app.group.bean.SelectionGoodsBean;
-import cn.walmart.app.group.widget.GroupListBannerLayoutView;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.onekey.utils.DensityUtils;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
@@ -178,8 +177,6 @@ public class PeriodAllGoodsFragment extends BaseFragment {
 
     @BindView(R.id.ly_banner)
     Banner lyBanner;
-    @BindView(R.id.cbl_banner)
-    GroupListBannerLayoutView cblBanner;
 
     @BindView(R.id.ll_merge)
     LinearLayout ll_merge;
@@ -345,7 +342,6 @@ public class PeriodAllGoodsFragment extends BaseFragment {
             mPromotionIds = getArguments().getString(EXTRA_PROMOTION_ID);
             mStatus = getArguments().getInt(EXTRA_STATUS);
         }
-        getSearchHeaderInfo();
         initView();
         initRecyclerView();
         //searchSelectionGoods();
@@ -913,43 +909,6 @@ public class PeriodAllGoodsFragment extends BaseFragment {
 
         //getGoodsListInfo(true, false, attributeResult.get(0));
 
-    }
-
-    /**
-     * 获取头部信息
-     */
-    @SuppressLint("CheckResult")
-    private void getSearchHeaderInfo() {
-        RetrofitClient.getInstance().getNewApiService()
-                .getGroupSearchHeaderInfo(mPromotionIds)//   2203140000000800
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(new HttpObserver<GroupGoodsListBean>(_mActivity) {
-                    @Override
-                    public void onSuccess(GroupGoodsListBean groupGoodsListBean) {
-                        if (groupGoodsListBean != null) {
-                            if(groupGoodsListBean.getCategoryNavigation()){
-                                getGoodsCate();
-                            } else {
-                                initNoCate();
-                                searchSelectionGoods();
-                            }
-                            activityPoster = groupGoodsListBean.getActivityPoster();
-                            getShareInfo(groupGoodsListBean.getHermesId() + "");
-                            //返回banner数据
-                            if (groupGoodsListBean.getProductSubInfoVOS() != null) {
-                                lyBanner.setVisibility(View.VISIBLE);
-                                cblBanner.setVisibility(View.VISIBLE);
-                                cblBanner.setMultiItem(lyBanner, groupGoodsListBean.getProductSubInfoVOS(), PeriodAllGoodsFragment.this);
-                            } else {
-                                lyBanner.setVisibility(View.GONE);
-                                cblBanner.setVisibility(View.GONE);
-
-                            }
-                            bindSearchHeaderData(groupGoodsListBean);
-                        }
-                    }
-
-                });
     }
 
     public void initNoCate(){
