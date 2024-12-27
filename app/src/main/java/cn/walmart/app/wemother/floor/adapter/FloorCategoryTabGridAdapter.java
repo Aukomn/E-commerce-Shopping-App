@@ -1,0 +1,30 @@
+package cn.walmart.app.wemother.floor.adapter;
+
+import android.content.Context;
+
+import androidx.annotation.NonNull;
+
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import cn.walmart.app.R;
+import cn.walmart.app.wemother.floor.bean.FloorStoreListBean;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
+
+import java.util.ArrayList;
+
+/**
+ * Description: 楼层分类店铺表格展示
+ */
+public class FloorCategoryTabGridAdapter extends BaseQuickAdapter<FloorStoreListBean.Data, BaseViewHolderExt> {
+    private final Context mContext;
+
+    public FloorCategoryTabGridAdapter(Context context, ArrayList<FloorStoreListBean.Data> data) {
+        super(R.layout.item_floor_nav_grid, data);
+        this.mContext = context;
+    }
+
+    @Override
+    protected void convert(@NonNull BaseViewHolderExt helper, FloorStoreListBean.Data item) {
+        helper.loadGoodsImageWithDefault(R.id.iv_goods_cover, mContext, item.getBrandImgUrl());
+        helper.setText(R.id.tv_name, item.getBrandName());
+    }
+}

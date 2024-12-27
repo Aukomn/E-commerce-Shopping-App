@@ -19,7 +19,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import cn.walmart.app.BuildConfig;
-import cn.walmart.app.activities.FloorNavigationFragment;
 import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;

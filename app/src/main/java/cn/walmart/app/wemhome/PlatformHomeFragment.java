@@ -90,7 +90,7 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
-import cn.walmart.app.address.bean.AddressListItem;
+import cn.walmart.app.wemother.address.bean.AddressListItem;
 import cn.walmart.app.wemother.ShopAddressSelectFragment;
 import cn.walmart.app.wemother.AddressViewModel;
 import cn.walmart.app.base.RecyclerViewItemHeightDecoration;

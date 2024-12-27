@@ -36,7 +36,7 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.activities.bean.LotteryListBean;
+import cn.walmart.app.wemother.floor.bean.LotteryListBean;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
