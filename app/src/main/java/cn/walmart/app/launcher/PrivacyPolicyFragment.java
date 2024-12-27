@@ -209,7 +209,7 @@ public class PrivacyPolicyFragment extends BaseFragment {
 //        JPushInterface.setDebugMode(BuildConfig.DEBUG);
         PushManager.getInstance().preInit(App.getInstance());
         PushManager.getInstance().initialize(App.getInstance());
-        LocationManager.init(App.getInstance());// 定位
+        //LocationManager.init(App.getInstance());// 定位
         ImageLoaderUtil.initialize(App.getInstance());// 图片加载
         //StatService.autoTrace(App.getInstance(), true, false);
 
