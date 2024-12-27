@@ -1,7 +1,6 @@
 package cn.walmart.app.seckill.bean;
 
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.goods.bean.PicBean;
 
 import java.util.List;
 

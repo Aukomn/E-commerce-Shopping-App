@@ -1,7 +1,5 @@
 package cn.walmart.app.order.o2ohome.model;
 
-import cn.walmart.app.bean.Result2;
-
 import java.util.List;
 
 public class SubmitOrderBean {

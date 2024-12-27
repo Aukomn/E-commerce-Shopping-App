@@ -25,7 +25,6 @@ import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.login.fragment.LoginBaseFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.scan.CameraHandler;
 
 import java.util.HashMap;
 import java.util.Map;

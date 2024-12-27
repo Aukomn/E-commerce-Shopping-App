@@ -1,11 +1,9 @@
 package cn.walmart.app.popup;
 
 import android.content.Context;
-import android.text.method.ScrollingMovementMethod;
 import android.view.View;
 import android.view.animation.Animation;
 import android.widget.ImageView;
-import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
 import cn.walmart.app.R;

@@ -1,6 +1,5 @@
 package cn.walmart.app.o2ohome.goods.bean;
 
-import com.google.gson.annotations.SerializedName;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 
 import java.util.List;

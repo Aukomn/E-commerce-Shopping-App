@@ -2,7 +2,6 @@ package cn.walmart.app.login.fragment;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.content.Context;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
@@ -22,15 +21,12 @@ import androidx.annotation.RequiresApi;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
-import org.greenrobot.eventbus.EventBus;
-
 import java.util.HashMap;
 import java.util.Map;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.login.bean.EncryptionBean;
 //import cn.walmart.app.utils.PushUtils;

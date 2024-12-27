@@ -18,8 +18,6 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.widget.MyWebView;
 
-import java.net.URISyntaxException;
-
 
 /**
  * 创建时间：2021/9/22

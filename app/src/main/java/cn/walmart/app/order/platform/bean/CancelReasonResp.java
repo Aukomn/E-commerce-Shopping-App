@@ -1,8 +1,6 @@
 package cn.walmart.app.order.platform.bean;
 
 
-import android.util.Log;
-
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;

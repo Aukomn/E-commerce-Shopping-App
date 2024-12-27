@@ -1,8 +1,5 @@
 package cn.walmart.app.coupon.bean;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
 import java.util.List;
 
 public class MyCouponListBean {

@@ -25,7 +25,6 @@ import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 /**
  * A simple {@link Fragment} subclass.

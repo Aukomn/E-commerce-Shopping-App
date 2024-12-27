@@ -63,7 +63,7 @@ import cn.walmart.app.wemusercenter.dialog.MoneyCardDialog;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
-import cn.walmart.app.adapter.GoodsListItemAdapter;
+import cn.walmart.app.wemwidget.GoodsListItemAdapter;
 import cn.walmart.app.wemother.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;

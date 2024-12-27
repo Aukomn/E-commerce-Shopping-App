@@ -11,9 +11,6 @@ import android.view.WindowManager;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.gyf.immersionbar.ImmersionBar;
-
-import cn.walmart.app.R;
 import cn.walmart.app.databinding.ActivityProtocolDetailBinding;
 import cn.walmart.app.launcher.bean.EntryTerm;
 

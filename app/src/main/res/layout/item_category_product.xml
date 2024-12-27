@@ -245,7 +245,7 @@
                 android:id="@+id/llTags"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/dp_8"
+                android:layout_marginTop="@dimen/dp_3"
                 android:orientation="horizontal"
                 tools:visibility="visible">
 

@@ -1,7 +1,6 @@
 package cn.walmart.app.wemhome;
 
 import android.annotation.SuppressLint;
-import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 

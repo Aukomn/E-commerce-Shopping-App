@@ -10,7 +10,6 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import android.text.style.ClickableSpan;
 import android.text.style.URLSpan;
-import android.util.Log;
 import android.view.View;
 
 import com.chinapay.mobilepayment.activity.WebViewActivity;
@@ -21,7 +20,6 @@ import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
 
 import java.io.BufferedReader;
-import java.io.IOException;
 import java.io.InputStreamReader;
 
 public class PrivacyAgreementText {
