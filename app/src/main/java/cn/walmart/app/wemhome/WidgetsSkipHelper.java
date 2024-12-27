@@ -41,8 +41,8 @@ import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsSearchFragment
 import cn.walmart.app.o2ohome.shopdetails.fragment.NewHomeShopAllCateFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.YunShopDetailsSearchFragment;
 import cn.walmart.app.platform.cate.fragment.PlatformClassificationContainerFragment;
-import cn.walmart.app.popup.RandomCouponPopup;
-import cn.walmart.app.seckill.fragment.SeckillFragment;
+import cn.walmart.app.wemwidget.popup.RandomCouponPopup;
+import cn.walmart.app.wemother.seckill.fragment.SeckillFragment;
 import cn.walmart.app.wemother.search.fragment.NewPlatformSearchResultFragment;
 import cn.walmart.app.wemother.search.fragment.all.SearchAllGoodsResultFragment;
 import cn.walmart.app.wemother.search.fragment.all.SearchAllHomeResultFragment;

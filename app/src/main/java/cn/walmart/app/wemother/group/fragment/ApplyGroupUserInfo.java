@@ -13,7 +13,7 @@ import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemother.group.model.GroupOnePageInfo;
-import cn.walmart.app.widget.SeaEditText;
+import cn.walmart.app.wemwidget.SeaEditText;
 
 //团长申请
 public class ApplyGroupUserInfo extends BaseFragment {

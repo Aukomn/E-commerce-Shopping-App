@@ -70,7 +70,7 @@
                         android:textSize="@dimen/sp_13"
                         tools:text="110-110-110" />
 
-                    <cn.walmart.app.widget.StateButton
+                    <cn.walmart.app.wemwidget.StateButton
                         android:id="@+id/is_default_address"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

@@ -69,8 +69,8 @@ import cn.walmart.app.wemother.goods.detail.widget.VideoNumIndicator;
 import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.wemutil.ThreadUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.listener.OnSimplePageChangeListener;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.wemwidget.listener.OnSimplePageChangeListener;
+import cn.walmart.app.wemwidget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 
 public class ModuleProduct {
 

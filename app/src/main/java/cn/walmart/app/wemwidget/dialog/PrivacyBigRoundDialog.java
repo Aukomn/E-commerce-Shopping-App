@@ -30,7 +30,7 @@ import java.util.Objects;
 
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.FragmentDialogPrivacyPolicyBinding;
-import cn.walmart.app.wemother.launcher.ProtocolDetailActivity;
+import cn.walmart.app.base.launcher.ProtocolDetailActivity;
 import cn.walmart.app.wemmodel.EntryTerm;
 import cn.walmart.app.wemutil.ToastUtil;
 

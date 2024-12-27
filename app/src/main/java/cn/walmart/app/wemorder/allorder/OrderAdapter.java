@@ -31,7 +31,7 @@ import cn.walmart.app.wemorder.allorder.bean.OrderListEntity;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.GlideUtils;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.widget.timber.TimerWidget;
+import cn.walmart.app.wemwidget.timber.TimerWidget;
 
 public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHolder> {
     boolean isshowMore=false;

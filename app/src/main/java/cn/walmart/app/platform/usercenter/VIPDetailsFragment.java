@@ -37,7 +37,7 @@ import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.widget.view.BubbleProgressView;
+import cn.walmart.app.wemwidget.view.BubbleProgressView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 

@@ -63,8 +63,8 @@ import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.TagHelper;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.dialog.PrivacyPolicyDialog;
+import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;

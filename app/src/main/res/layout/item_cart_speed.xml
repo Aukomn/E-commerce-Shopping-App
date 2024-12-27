@@ -79,7 +79,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"/>
 
-    <cn.walmart.app.widget.recyclerView.NoRecyclerView
+    <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
         android:id="@+id/rv_list_one"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

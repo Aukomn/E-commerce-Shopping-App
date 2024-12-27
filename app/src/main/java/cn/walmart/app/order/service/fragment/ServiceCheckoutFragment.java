@@ -25,8 +25,8 @@ import cn.walmart.app.platform.goods.bean.ServiceBean;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.TagHelper;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.business.BuyWidget;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.business.BuyWidget;
+import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;

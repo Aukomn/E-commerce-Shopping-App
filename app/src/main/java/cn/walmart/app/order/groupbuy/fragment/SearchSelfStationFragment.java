@@ -35,7 +35,7 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.order.groupbuy.bean.SearchSelfStationBean;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.SeaEditText;
+import cn.walmart.app.wemwidget.SeaEditText;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 

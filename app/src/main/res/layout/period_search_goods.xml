@@ -7,7 +7,7 @@
     android:layout_marginRight="@dimen/dp_12"
     android:orientation="vertical">
 
-    <cn.walmart.app.widget.recyclerView.NoRecyclerView
+    <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
         android:id="@+id/rv_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

@@ -16,7 +16,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.platform.usercenter.bean.CertificationBean;
-import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
+import cn.walmart.app.wemwidget.dialog.PrivacyPolicyDialog;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.jetbrains.annotations.NotNull;

@@ -22,9 +22,9 @@ import cn.walmart.app.wemmodel.event.InvoiceEvent;
 import cn.walmart.app.order.platform.bean.InvoiceVO;
 import cn.walmart.app.platform.usercenter.bean.CompanyListBean;
 import cn.walmart.app.wemutil.DialogUtil;
-import cn.walmart.app.widget.SeaEditText;
+import cn.walmart.app.wemwidget.SeaEditText;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;

@@ -20,7 +20,7 @@ import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsSearchFragment
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.platform.cate.fragment.PlatformClassificationContainerFragment;
 import cn.walmart.app.wemother.search.fragment.NewPlatformSearchResultFragment;
-import cn.walmart.app.seckill.fragment.SeckillFragment;
+import cn.walmart.app.wemother.seckill.fragment.SeckillFragment;
 import timber.log.Timber;
 
 public class WidgetJumpHelper {

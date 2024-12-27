@@ -13,8 +13,8 @@ import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.bean.MemberInfoBean;
 import cn.walmart.app.wemutil.SizeUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.SeaEditText;
-import cn.walmart.app.widget.drawable.CornerBorderDrawable;
+import cn.walmart.app.wemwidget.SeaEditText;
+import cn.walmart.app.wemwidget.drawable.CornerBorderDrawable;
 
 import org.greenrobot.eventbus.EventBus;
 

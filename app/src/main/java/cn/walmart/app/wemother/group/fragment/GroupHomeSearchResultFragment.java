@@ -33,13 +33,13 @@ import cn.walmart.app.wemother.group.bean.GroupHomeSearchBean;
 import cn.walmart.app.wemother.group.bean.GroupSearchListBean;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.bean.UserInfoBean;
-import cn.walmart.app.popup.ShareNavPopup;
+import cn.walmart.app.wemwidget.popup.ShareNavPopup;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.YJGLoadMoreView;
+import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 import java.util.HashMap;
 import java.util.List;

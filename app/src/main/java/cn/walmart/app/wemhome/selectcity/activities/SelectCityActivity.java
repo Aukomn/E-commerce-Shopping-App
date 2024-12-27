@@ -52,8 +52,8 @@ import cn.walmart.app.wemhome.selectcity.utils.JsonReadUtil;
 import cn.walmart.app.wemhome.selectcity.view.LetterListView;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.KeyboardUtils;
-import cn.walmart.app.widget.SeaEditText;
-import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
+import cn.walmart.app.wemwidget.SeaEditText;
+import cn.walmart.app.wemwidget.listener.OnSimpleTextWatcher;
 
 /**
  * @author : LiChao

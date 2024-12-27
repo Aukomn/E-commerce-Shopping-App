@@ -49,16 +49,16 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
-import cn.walmart.app.pay.PaymentHelper;
-import cn.walmart.app.pay.bean.PayFailResult;
-import cn.walmart.app.pay.bean.PromotionMsgBean;
-import cn.walmart.app.pay.bean.RechargeAmountBean;
-import cn.walmart.app.pay.model.PayGatewayInfo;
+import cn.walmart.app.wemother.pay.PaymentHelper;
+import cn.walmart.app.wemother.pay.bean.PayFailResult;
+import cn.walmart.app.wemother.pay.bean.PromotionMsgBean;
+import cn.walmart.app.wemother.pay.bean.RechargeAmountBean;
+import cn.walmart.app.wemother.pay.model.PayGatewayInfo;
 import cn.walmart.app.wemmodel.PaymentChannelVO;
 import cn.walmart.app.platform.usercenter.fragment.ConsumptionDetailsListFragment;
 import cn.walmart.app.wemorder.allorder.fragment.Invoicing.InvoicingListFragment;
 import cn.walmart.app.platform.usercenter.fragment.RechargeBillListFragment;
-import cn.walmart.app.popup.ImageCartPopup;
+import cn.walmart.app.wemwidget.popup.ImageCartPopup;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.DialogUtil;
@@ -67,10 +67,10 @@ import cn.walmart.app.wemutil.MD5Utils;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.SeaEditText;
-import cn.walmart.app.widget.StateButton;
-import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.SeaEditText;
+import cn.walmart.app.wemwidget.StateButton;
+import cn.walmart.app.wemwidget.recyclerView.itemdecoration.GridItemDecoration;
+import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;
@@ -97,7 +97,7 @@ import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
 import timber.log.Timber;
 
-import cn.walmart.app.popup.PromptIconLeftPopup;
+import cn.walmart.app.wemwidget.popup.PromptIconLeftPopup;
 
 /**
  * @author : LiChao

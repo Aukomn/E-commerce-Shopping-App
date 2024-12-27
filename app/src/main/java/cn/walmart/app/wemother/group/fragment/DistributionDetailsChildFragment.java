@@ -18,8 +18,8 @@ import cn.walmart.app.wemother.group.bean.DistirbutionDetailChildBean;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.YJGLoadMoreView;
+import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.HashMap;

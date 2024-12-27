@@ -56,7 +56,7 @@ import cn.walmart.app.wemother.search.widget.CustomDrawerPopupView;
 import cn.walmart.app.wemother.search.widget.SortPop;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.SeaEditText;
+import cn.walmart.app.wemwidget.SeaEditText;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;

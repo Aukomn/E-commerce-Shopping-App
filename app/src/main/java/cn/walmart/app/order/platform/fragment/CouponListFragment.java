@@ -35,7 +35,7 @@ import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;

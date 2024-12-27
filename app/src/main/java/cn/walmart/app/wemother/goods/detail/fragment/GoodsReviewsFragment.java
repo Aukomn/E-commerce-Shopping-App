@@ -41,7 +41,7 @@ import cn.walmart.app.wemmodel.event.AddCartEvent;
 import cn.walmart.app.wemmodel.event.AddCartSuccessEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class GoodsReviewsFragment extends HyperBaseFragment {

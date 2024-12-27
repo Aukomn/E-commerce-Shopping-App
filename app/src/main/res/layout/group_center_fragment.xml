@@ -303,7 +303,7 @@
                         android:layout_height="wrap_content"
                         android:descendantFocusability="blocksDescendants">
 
-                        <cn.walmart.app.widget.recyclerView.NoRecyclerView
+                        <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
                             android:id="@+id/team_leader_tools_rv"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"

@@ -44,7 +44,7 @@ import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemcategory.model.CategoryProductEntity;
-import cn.walmart.app.widget.view.textview.FixedImageTextHelper;
+import cn.walmart.app.wemwidget.view.textview.FixedImageTextHelper;
 
 
 public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryProductEntity, BaseViewHolder> {

@@ -23,7 +23,7 @@
         android:textColor="#ff5c6163"
         android:textSize="14sp" />
 
-    <cn.walmart.app.widget.recyclerView.NoRecyclerView
+    <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
         android:id="@+id/rv_shipping_list"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

@@ -64,7 +64,7 @@
 
             <include layout="@layout/goods_comment_add_header" />
 
-            <cn.walmart.app.widget.recyclerView.NoRecyclerView
+            <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
                 android:id="@+id/rv_comment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

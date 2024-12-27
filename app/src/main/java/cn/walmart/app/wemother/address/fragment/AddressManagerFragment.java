@@ -23,7 +23,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.order.platform.bean.AddressVO;
-import cn.walmart.app.popup.PromptPopup;
+import cn.walmart.app.wemwidget.popup.PromptPopup;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;

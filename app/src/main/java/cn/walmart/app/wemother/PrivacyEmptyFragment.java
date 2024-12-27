@@ -18,11 +18,11 @@ import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemwidget.dialog.PrivacyDialog;
 import cn.walmart.app.wemmodel.viewmodel.PrivacyViewModel;
-import cn.walmart.app.wemother.launcher.LauncherFragment;
-import cn.walmart.app.wemother.launcher.SplashFragment;
+import cn.walmart.app.base.launcher.LauncherFragment;
+import cn.walmart.app.base.launcher.SplashFragment;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.ImageLoaderUtil;
-import cn.walmart.app.widget.keyboad.KeyboardVisibilityObserver;
+import cn.walmart.app.wemwidget.keyboad.KeyboardVisibilityObserver;
 
 /**
  * @author j0d0pdy

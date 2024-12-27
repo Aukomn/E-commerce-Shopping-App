@@ -171,7 +171,7 @@
                         android:textColor="@color/color_333333"
                         android:textSize="@dimen/sp_13" />
 
-                    <cn.walmart.app.widget.SeaEditText
+                    <cn.walmart.app.wemwidget.SeaEditText
                         android:id="@+id/name_edit"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -211,7 +211,7 @@
                         android:textColor="@color/color_333333"
                         android:textSize="@dimen/sp_13" />
 
-                    <cn.walmart.app.widget.SeaEditText
+                    <cn.walmart.app.wemwidget.SeaEditText
                         android:id="@+id/model_edit"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -260,7 +260,7 @@
                 android:textColor="@color/color_333333"
                 android:textSize="@dimen/sp_13" />
 
-            <cn.walmart.app.widget.SeaEditText
+            <cn.walmart.app.wemwidget.SeaEditText
                 android:id="@+id/remarks_edit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

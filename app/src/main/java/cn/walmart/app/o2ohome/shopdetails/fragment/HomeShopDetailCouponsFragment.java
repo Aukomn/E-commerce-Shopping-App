@@ -26,7 +26,7 @@ import cn.walmart.app.o2ohome.shopdetails.bean.ChildCategoryBean;
 import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
-import cn.walmart.app.popup.QuickNavPopup;
+import cn.walmart.app.wemwidget.popup.QuickNavPopup;
 
 import java.util.HashMap;
 import java.util.List;

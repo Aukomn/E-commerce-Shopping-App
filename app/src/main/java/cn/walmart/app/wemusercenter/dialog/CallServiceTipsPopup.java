@@ -13,7 +13,7 @@ import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 
 import cn.walmart.app.R;
-import cn.walmart.app.popup.PermissionExplainPopup;
+import cn.walmart.app.wemwidget.popup.PermissionExplainPopup;
 import cn.walmart.app.wemutil.AppUtil;
 import pub.devrel.easypermissions.EasyPermissions;
 import razerdp.basepopup.BasePopupWindow;

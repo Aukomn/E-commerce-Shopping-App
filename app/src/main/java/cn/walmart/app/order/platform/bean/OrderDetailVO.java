@@ -4,7 +4,7 @@ import android.text.TextUtils;
 
 import androidx.annotation.DrawableRes;
 
-import cn.walmart.app.pay.bean.OrderVO;
+import cn.walmart.app.wemother.pay.bean.OrderVO;
 
 import java.util.List;
 

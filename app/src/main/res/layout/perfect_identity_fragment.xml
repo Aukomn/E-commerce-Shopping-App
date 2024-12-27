@@ -115,7 +115,7 @@
                         android:textColor="#666666"
                         android:textSize="@dimen/sp_14" />
 
-                    <cn.walmart.app.widget.SeaEditText
+                    <cn.walmart.app.wemwidget.SeaEditText
                         android:id="@+id/et_name"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -149,7 +149,7 @@
                         android:textColor="#666666"
                         android:textSize="@dimen/sp_14" />
 
-                    <cn.walmart.app.widget.SeaEditText
+                    <cn.walmart.app.wemwidget.SeaEditText
                         android:id="@+id/et_phone"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -184,7 +184,7 @@
                         android:textColor="#666666"
                         android:textSize="@dimen/sp_14" />
 
-                    <cn.walmart.app.widget.SeaEditText
+                    <cn.walmart.app.wemwidget.SeaEditText
                         android:id="@+id/et_identification"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -234,7 +234,7 @@
                         android:textColor="#666666"
                         android:textSize="@dimen/sp_14" />
 
-                    <cn.walmart.app.widget.SeaEditText
+                    <cn.walmart.app.wemwidget.SeaEditText
                         android:id="@+id/et_identity_no"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -268,7 +268,7 @@
                         android:textColor="#666666"
                         android:textSize="@dimen/sp_14" />
 
-                    <cn.walmart.app.widget.SeaEditText
+                    <cn.walmart.app.wemwidget.SeaEditText
                         android:id="@+id/et_bank_no"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -302,7 +302,7 @@
                         android:textColor="#666666"
                         android:textSize="@dimen/sp_14" />
 
-                    <cn.walmart.app.widget.SeaEditText
+                    <cn.walmart.app.wemwidget.SeaEditText
                         android:id="@+id/et_bank_of_deposit"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -570,7 +570,7 @@
                     android:textSize="@dimen/sp_12" />
             </LinearLayout>
 
-            <cn.walmart.app.widget.StateButton
+            <cn.walmart.app.wemwidget.StateButton
                 android:id="@+id/btn_commit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

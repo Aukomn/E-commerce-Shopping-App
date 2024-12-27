@@ -90,7 +90,7 @@
         android:paddingBottom="@dimen/dp_24">
 
 
-        <cn.walmart.app.widget.StateButton
+        <cn.walmart.app.wemwidget.StateButton
             android:id="@+id/btn_immediately_payment"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

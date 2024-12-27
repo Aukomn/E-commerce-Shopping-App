@@ -127,7 +127,7 @@
                     </LinearLayout>
 
 
-                    <cn.walmart.app.widget.BadgeValueTextView
+                    <cn.walmart.app.wemwidget.BadgeValueTextView
                         android:id="@+id/tv_pre_comment_badge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -286,7 +286,7 @@
                 android:paddingBottom="@dimen/dp_1"
                 android:visibility="gone">
 
-                <cn.walmart.app.widget.tabBar.ScrollerTabLayout
+                <cn.walmart.app.wemwidget.tabBar.ScrollerTabLayout
                     android:id="@+id/ly_tab_bar"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -315,7 +315,7 @@
             </LinearLayout>
 
 
-            <cn.walmart.app.widget.AutofitViewPager
+            <cn.walmart.app.wemwidget.AutofitViewPager
                 android:id="@+id/vp_list"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -385,7 +385,7 @@
         android:paddingBottom="@dimen/dp_2"
         android:visibility="gone">
 
-        <cn.walmart.app.widget.tabBar.ScrollerTabLayout
+        <cn.walmart.app.wemwidget.tabBar.ScrollerTabLayout
             android:id="@+id/ly_tab_title_bar"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

@@ -47,9 +47,9 @@ import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.FileUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.SeaEditText;
-import cn.walmart.app.widget.StateButton;
-import cn.walmart.app.widget.recyclerView.NoRecyclerView;
+import cn.walmart.app.wemwidget.SeaEditText;
+import cn.walmart.app.wemwidget.StateButton;
+import cn.walmart.app.wemwidget.recyclerView.NoRecyclerView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.io.File;

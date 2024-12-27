@@ -25,12 +25,12 @@ import cn.walmart.app.platform.goods.bean.GuiGePriceBean;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.business.BuyWidget;
-import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
+import cn.walmart.app.wemwidget.business.BuyWidget;
+import cn.walmart.app.wemwidget.recyclerView.itementity.SectionEntityImpl;
 
 import org.jetbrains.annotations.NotNull;
 import cn.walmart.app.wemutil.BigDecimalUtils;
-import cn.walmart.app.widget.view.MaxHeightRecyclerView;
+import cn.walmart.app.wemwidget.view.MaxHeightRecyclerView;
 
 import java.util.ArrayList;
 import java.util.Collections;

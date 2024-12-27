@@ -29,13 +29,13 @@ import cn.walmart.app.order.layout.DistributeFeeLayout;
 import cn.walmart.app.order.o2ohome.dialog.DeliveryTimeListDialog;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.wemother.checkout.popup.MultiGoodsDetailPopup;
-import cn.walmart.app.popup.PlacementLocationTipsPopup;
-import cn.walmart.app.popup.StoreInfoPopup;
-import cn.walmart.app.popup.TemporaryStoragePopup;
+import cn.walmart.app.wemwidget.popup.PlacementLocationTipsPopup;
+import cn.walmart.app.wemwidget.popup.StoreInfoPopup;
+import cn.walmart.app.wemwidget.popup.TemporaryStoragePopup;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.SeaEditText;
+import cn.walmart.app.wemwidget.SeaEditText;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;

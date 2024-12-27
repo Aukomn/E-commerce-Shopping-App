@@ -77,7 +77,7 @@
                             android:textColor="#111314"
                             android:paddingLeft="@dimen/dp_16"
                             android:text="商品评价"/>
-                        <cn.walmart.app.widget.StateButton
+                        <cn.walmart.app.wemwidget.StateButton
                             android:id="@+id/btn_yijianHP"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"

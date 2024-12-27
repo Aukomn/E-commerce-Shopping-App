@@ -30,9 +30,9 @@ import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.business.BuyWidget2;
-import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
-import cn.walmart.app.widget.view.MaxHeightRecyclerView;
+import cn.walmart.app.wemwidget.business.BuyWidget2;
+import cn.walmart.app.wemwidget.recyclerView.itementity.SectionEntityImpl;
+import cn.walmart.app.wemwidget.view.MaxHeightRecyclerView;
 
 import org.jetbrains.annotations.NotNull;
 

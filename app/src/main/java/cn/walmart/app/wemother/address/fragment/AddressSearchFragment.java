@@ -32,9 +32,9 @@ import cn.walmart.app.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.App;
-import cn.walmart.app.widget.listview.AbsListViewAdapter;
-import cn.walmart.app.widget.listview.StickListView;
+import cn.walmart.app.wemwidget.App;
+import cn.walmart.app.wemwidget.listview.AbsListViewAdapter;
+import cn.walmart.app.wemwidget.listview.StickListView;
 
 /**
  * @author : LiChao

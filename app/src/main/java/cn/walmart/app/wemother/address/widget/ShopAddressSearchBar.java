@@ -26,9 +26,9 @@ import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.wemutil.SizeUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.SeaEditText;
-import cn.walmart.app.widget.drawable.CornerBorderDrawable;
-import cn.walmart.app.widget.listener.OnSingleClickListener;
+import cn.walmart.app.wemwidget.SeaEditText;
+import cn.walmart.app.wemwidget.drawable.CornerBorderDrawable;
+import cn.walmart.app.wemwidget.listener.OnSingleClickListener;
 
 //店铺地址搜索栏
 public class ShopAddressSearchBar extends RelativeLayout {

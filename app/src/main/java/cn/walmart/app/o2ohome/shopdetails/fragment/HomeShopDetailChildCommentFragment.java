@@ -18,7 +18,7 @@ import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.o2ohome.shopdetails.adapter.HomeShopCommentAdapter;
 import cn.walmart.app.platform.goods.fragment.GoodsEvaluateFragment;
 import cn.walmart.app.platform.goods.fragment.LookBigImgFragment;
-import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.ShopCommentBean;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;

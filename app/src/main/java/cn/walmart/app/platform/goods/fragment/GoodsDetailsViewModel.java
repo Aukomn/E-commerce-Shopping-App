@@ -17,7 +17,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
-import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.ShopCommentBean;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import io.reactivex.android.schedulers.AndroidSchedulers;

@@ -49,7 +49,7 @@
 />
 
 
-        <cn.walmart.app.widget.TagTextView
+        <cn.walmart.app.wemwidget.TagTextView
             android:id="@+id/tv_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

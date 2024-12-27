@@ -39,9 +39,9 @@ import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.SpanUtils;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.video.DataInter;
+import cn.walmart.app.wemmodel.interfaces.DataInter;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-import cn.walmart.app.widget.timber.TimerWidget;
+import cn.walmart.app.wemwidget.timber.TimerWidget;
 
 import org.jetbrains.annotations.NotNull;
 

@@ -36,7 +36,6 @@ import cn.walmart.app.wemusercenter.about.event.GoHomeEvent;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.SeaEditText;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;

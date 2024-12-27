@@ -6,7 +6,7 @@
     android:visibility="gone"
     tools:visibility="visible">
 
-    <cn.walmart.app.widget.YJGLoadingView
+    <cn.walmart.app.wemwidget.YJGLoadingView
         android:id="@+id/cover_player_loading_view_loading"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

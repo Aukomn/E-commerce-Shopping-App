@@ -35,14 +35,14 @@ import cn.walmart.app.wemother.group.fragment.RecommendGoodFragment;
 import cn.walmart.app.wemother.group.fragment.ZiTiManagementFragment;
 import cn.walmart.app.platform.usercenter.adapters.UserCenterTeamToolsNavItemAdapter;
 import cn.walmart.app.platform.usercenter.model.ServiceNavItem;
-import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
+import cn.walmart.app.wemother.qrcode.fragment.QRCodeScanFragment;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ScreenUtil;
-import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
-import cn.walmart.app.widget.tabBar.TabEntity;
-import cn.walmart.app.widget.tabBar.listener.OnSimpleTabSelectListener;
+import cn.walmart.app.wemwidget.recyclerView.itemdecoration.GridItemDecoration;
+import cn.walmart.app.wemwidget.tabBar.TabEntity;
+import cn.walmart.app.wemwidget.tabBar.listener.OnSimpleTabSelectListener;
 
 import java.util.ArrayList;
 import java.util.List;

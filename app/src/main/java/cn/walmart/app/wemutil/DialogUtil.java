@@ -10,9 +10,9 @@ import android.view.Gravity;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import cn.walmart.app.widget.dialog.LoadingDialog;
-import cn.walmart.app.widget.dialog.YJGLoadingDialog;
-import cn.walmart.app.widget.drawable.CornerBorderDrawable;
+import cn.walmart.app.wemwidget.dialog.LoadingDialog;
+import cn.walmart.app.wemwidget.dialog.YJGLoadingDialog;
+import cn.walmart.app.wemwidget.drawable.CornerBorderDrawable;
 
 /**
  * 弹窗工具类

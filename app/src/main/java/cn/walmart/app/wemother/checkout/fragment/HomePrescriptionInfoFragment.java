@@ -39,7 +39,7 @@ import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.FileUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.StateButton;
+import cn.walmart.app.wemwidget.StateButton;
 
 import java.io.File;
 import java.io.IOException;

@@ -28,7 +28,7 @@ import cn.walmart.app.wemutil.EmojiInputFilter;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.StateButton;
+import cn.walmart.app.wemwidget.StateButton;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.HashMap;

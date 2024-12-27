@@ -76,7 +76,7 @@
 
 
 
-<!--                    <cn.walmart.app.widget.StateButton-->
+<!--                    <cn.walmart.app.wemwidget.StateButton-->
 <!--                        android:id="@+id/call_phone"-->
 <!--                        android:layout_width="wrap_content"-->
 <!--                        android:layout_height="wrap_content"-->

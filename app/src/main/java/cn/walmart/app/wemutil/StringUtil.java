@@ -13,7 +13,7 @@ import android.text.style.RelativeSizeSpan;
 import android.util.Log;
 import android.widget.TextView;
 
-import cn.walmart.app.widget.SeaEditText;
+import cn.walmart.app.wemwidget.SeaEditText;
 
 import java.io.UnsupportedEncodingException;
 import java.text.SimpleDateFormat;

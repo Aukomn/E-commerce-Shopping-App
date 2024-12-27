@@ -21,14 +21,14 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.messagecenter.adapter.MessageNotifyAdapter;
-import cn.walmart.app.messagecenter.bean.MessageNotifyBean;
+import cn.walmart.app.wemother.messagecenter.adapter.MessageNotifyAdapter;
+import cn.walmart.app.wemother.messagecenter.bean.MessageNotifyBean;
 import cn.walmart.app.wemhome.bean.Link;
 import cn.walmart.app.wemutil.JiGuangJumpHelper;
 import cn.walmart.app.wemutil.JsonHelper;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.refresh.DefaultRefreshFooter;
+import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.refresh.DefaultRefreshFooter;
 
 import java.util.HashMap;
 import java.util.List;

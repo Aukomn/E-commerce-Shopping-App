@@ -34,14 +34,14 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.Result2;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
-import cn.walmart.app.popup.PermissionExplainPopup;
+import cn.walmart.app.wemwidget.popup.PermissionExplainPopup;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.FileUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.SeaEditText;
-import cn.walmart.app.widget.StateButton;
+import cn.walmart.app.wemwidget.SeaEditText;
+import cn.walmart.app.wemwidget.StateButton;
 
 import java.io.File;
 import java.io.InputStream;

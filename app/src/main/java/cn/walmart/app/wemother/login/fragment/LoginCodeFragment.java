@@ -22,7 +22,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.event.LoginSuccessEvent;
 import cn.walmart.app.wemother.login.bean.LoginResult;
-import cn.walmart.app.popup.BindEntityCardsPopup;
+import cn.walmart.app.wemwidget.popup.BindEntityCardsPopup;
 import cn.walmart.app.wemutil.StringUtil;
 
 import org.greenrobot.eventbus.EventBus;

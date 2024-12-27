@@ -24,7 +24,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemusercenter.AptitudeActivity;
-import cn.walmart.app.wemother.launcher.ProtocolDetailActivity;
+import cn.walmart.app.base.launcher.ProtocolDetailActivity;
 import cn.walmart.app.wemmodel.EntryTerm;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;

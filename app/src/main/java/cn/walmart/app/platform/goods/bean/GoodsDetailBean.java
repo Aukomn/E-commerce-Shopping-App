@@ -12,7 +12,7 @@ import cn.walmart.app.order.groupbuy.bean.SearchSelfStationBean;
 import cn.walmart.app.wemcart.bean.PromiseVO;
 import cn.walmart.app.wemhome.bean.BatchpriceVO;
 import cn.walmart.app.wemother.search.bean.ShopBean;
-import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.ShopCommentBean;
 
 import java.util.ArrayList;
 import java.util.List;

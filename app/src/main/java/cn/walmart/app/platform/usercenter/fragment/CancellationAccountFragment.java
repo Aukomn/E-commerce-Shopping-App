@@ -22,14 +22,14 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.wemother.launcher.LauncherFragment;
+import cn.walmart.app.base.launcher.LauncherFragment;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.fragment.PrivacyAgreementText;
 import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
 import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.popup.GiveUpMoneyPopup;
+import cn.walmart.app.wemwidget.popup.GiveUpMoneyPopup;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
-import cn.walmart.app.popup.WithdrawPopup;
+import cn.walmart.app.wemwidget.popup.WithdrawPopup;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;

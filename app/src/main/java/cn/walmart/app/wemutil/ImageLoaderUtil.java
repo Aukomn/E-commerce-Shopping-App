@@ -28,8 +28,8 @@ import com.nostra13.universalimageloader.core.imageaware.ImageAware;
 import com.nostra13.universalimageloader.core.imageaware.ImageViewAware;
 import com.nostra13.universalimageloader.core.listener.ImageLoadingListener;
 import cn.walmart.app.R;
-import cn.walmart.app.widget.App;
-import cn.walmart.app.widget.drawable.CornerBorderDrawable;
+import cn.walmart.app.wemwidget.App;
+import cn.walmart.app.wemwidget.drawable.CornerBorderDrawable;
 
 import java.io.File;
 import java.io.IOException;

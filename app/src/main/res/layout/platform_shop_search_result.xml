@@ -31,7 +31,7 @@
             app:cardCornerRadius="@dimen/dp_4"
             app:cardElevation="@dimen/dp_0">
 
-            <cn.walmart.app.widget.SeaEditText
+            <cn.walmart.app.wemwidget.SeaEditText
                 android:id="@+id/et_keyword"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/dp_32"

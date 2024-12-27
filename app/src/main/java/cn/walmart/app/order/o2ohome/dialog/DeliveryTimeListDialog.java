@@ -18,19 +18,19 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
-import cn.walmart.app.widget.AppBaseContainer;
-import cn.walmart.app.widget.StateButton;
-import cn.walmart.app.widget.dialog.BaseDialog;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
-
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
+import cn.walmart.app.wemwidget.AppBaseContainer;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.StateButton;
+import cn.walmart.app.wemwidget.dialog.BaseDialog;
 
 /**
  * ClassName: DeliveryTimeListDialog

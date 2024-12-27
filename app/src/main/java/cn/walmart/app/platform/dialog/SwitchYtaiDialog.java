@@ -21,9 +21,9 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.wemcart.bean.NewCartBean;
 import cn.walmart.app.wemutil.ScreenUtil;
-import cn.walmart.app.widget.AppBaseContainer;
-import cn.walmart.app.widget.dialog.NewBaseDialog;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.wemwidget.AppBaseContainer;
+import cn.walmart.app.wemwidget.dialog.NewBaseDialog;
+import cn.walmart.app.wemwidget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**

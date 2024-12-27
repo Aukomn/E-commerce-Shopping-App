@@ -30,8 +30,8 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemutil.ScreenUtil;
-import cn.walmart.app.widget.AppBaseContainer;
-import cn.walmart.app.widget.NavigationBar;
+import cn.walmart.app.wemwidget.AppBaseContainer;
+import cn.walmart.app.wemwidget.NavigationBar;
 import me.yokeyword.fragmentation.SupportFragment;
 
 /**

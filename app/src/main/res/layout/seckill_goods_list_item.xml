@@ -29,7 +29,7 @@
         android:layout_toRightOf="@+id/iv_goods_cover"
         android:orientation="vertical">
 
-        <cn.walmart.app.widget.TagTextView
+        <cn.walmart.app.wemwidget.TagTextView
             android:id="@+id/ttv_shop_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

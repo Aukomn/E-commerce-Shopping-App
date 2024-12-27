@@ -76,7 +76,7 @@ import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.JsonHelper;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.BadgeValueTextView;
+import cn.walmart.app.wemwidget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;

@@ -20,7 +20,7 @@ import cn.walmart.app.platform.usercenter.bean.JiuLongSalonBean;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.H5WebFragment;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
+import cn.walmart.app.wemwidget.YJGLoadMoreView;
 
 import java.util.HashMap;
 import java.util.List;

@@ -45,7 +45,7 @@
         android:layout_toRightOf="@+id/city_name"
         android:background="#F3F5F6">
 
-        <cn.walmart.app.widget.SeaEditText
+        <cn.walmart.app.wemwidget.SeaEditText
             android:id="@+id/edit_text"
             android:layout_width="match_parent"
             android:layout_height="30dp"

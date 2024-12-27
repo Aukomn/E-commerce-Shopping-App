@@ -46,13 +46,13 @@ import cn.walmart.app.order.aftersales.bean.RefundChangeNumBean;
 import cn.walmart.app.order.aftersales.bean.RefundProductParametersBean;
 import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
-import cn.walmart.app.popup.AfterSalesReasonsPopup;
+import cn.walmart.app.wemwidget.popup.AfterSalesReasonsPopup;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.FileUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.StateButton;
-import cn.walmart.app.widget.business.BuyWidget2;
+import cn.walmart.app.wemwidget.StateButton;
+import cn.walmart.app.wemwidget.business.BuyWidget2;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.io.File;

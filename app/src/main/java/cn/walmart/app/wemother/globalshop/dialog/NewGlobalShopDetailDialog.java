@@ -19,19 +19,6 @@ import com.bumptech.glide.Glide;
 import com.makeramen.roundedimageview.RoundedImageView;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.wemmodel.event.RefreshCollectionGoodsInfo;
-import cn.walmart.app.wemmodel.event.RefreshCollectionInfo;
-import cn.walmart.app.service.shopdetails.bean.ServiceShopInfoBean;
-import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
-import cn.walmart.app.service.shopdetails.fragment.ServiceShopQualificationsFragment;
-import cn.walmart.app.wemutil.DialogUtil;
-import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.AppBaseContainer;
-import cn.walmart.app.widget.dialog.BaseDialog;
-
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.ArrayList;
@@ -39,6 +26,18 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemmodel.event.RefreshCollectionGoodsInfo;
+import cn.walmart.app.wemmodel.event.RefreshCollectionInfo;
+import cn.walmart.app.wemother.shop.shopdetails.bean.ServiceShopInfoBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.ShopDetailBean;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.ServiceShopQualificationsFragment;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.AppBaseContainer;
+import cn.walmart.app.wemwidget.dialog.BaseDialog;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import okhttp3.MediaType;

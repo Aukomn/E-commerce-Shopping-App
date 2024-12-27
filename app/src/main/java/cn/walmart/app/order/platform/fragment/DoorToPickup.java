@@ -25,11 +25,11 @@ import cn.walmart.app.order.platform.bean.ExpressBean;
 import cn.walmart.app.order.platform.dialog.ExpressDeliverySelection2Dialog;
 import cn.walmart.app.order.platform.dialog.ExpressDeliverySelectionDialog;
 import cn.walmart.app.order.platform.dialog.PickupTimeDialog;
-import cn.walmart.app.qrcode.QRCodeScanActivity;
-import cn.walmart.app.qrcode.QRCodeUtils;
+import cn.walmart.app.wemother.qrcode.QRCodeScanActivity;
+import cn.walmart.app.wemother.qrcode.QRCodeUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.StateButton;
+import cn.walmart.app.wemwidget.StateButton;
 
 import java.util.HashMap;
 import java.util.Map;

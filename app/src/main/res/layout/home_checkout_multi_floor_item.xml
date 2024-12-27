@@ -216,7 +216,7 @@
             android:textColor="#111314"
             android:textSize="14sp" />
 
-        <cn.walmart.app.widget.SeaEditText
+        <cn.walmart.app.wemwidget.SeaEditText
             android:id="@+id/et_remark"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

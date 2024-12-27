@@ -5,8 +5,8 @@ import android.util.Log;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.MyCouponFragment;
-import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
-import cn.walmart.app.messagecenter.model.entity.OrderSectionEntity;
+import cn.walmart.app.wemother.messagecenter.adapter.PrivateMsgType;
+import cn.walmart.app.wemother.messagecenter.model.entity.OrderSectionEntity;
 import cn.walmart.app.wemwidget.LinkBean;
 
 /**

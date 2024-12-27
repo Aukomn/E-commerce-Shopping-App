@@ -21,7 +21,7 @@ import cn.walmart.app.wemother.login.bean.MemberInfoBean;
 import cn.walmart.app.platform.usercenter.bean.JiuLongDetailsListBean;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
+import cn.walmart.app.wemwidget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;

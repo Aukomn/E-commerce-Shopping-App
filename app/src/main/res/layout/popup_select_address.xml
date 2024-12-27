@@ -52,7 +52,7 @@
                 android:layout_marginTop="18dp"
                 android:orientation="vertical">
 
-                <cn.walmart.app.widget.recyclerView.NoRecyclerView
+                <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
                     android:id="@+id/rv_address_list"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

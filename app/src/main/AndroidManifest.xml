@@ -284,9 +284,9 @@
             android:theme="@style/splashTheme_start" />
 
         <activity
-            android:name=".popup.LogisticsFillPopup"
+            android:name=".wemwidget.popup.LogisticsFillPopup"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-        <activity android:name=".qrcode.QRCodeScanActivity" />
+        <activity android:name=".wemother.qrcode.QRCodeScanActivity" />
 
         <meta-data
             android:name="com.amap.api.v2.apikey"
@@ -416,7 +416,7 @@
                 android:value="true" />
         </activity>
         <activity
-            android:name=".wemother.launcher.ProtocolDetailActivity"
+            android:name=".base.launcher.ProtocolDetailActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
@@ -431,7 +431,7 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
         <activity
-            android:name=".wemother.launcher.ProtocolExplainActivity"
+            android:name=".base.launcher.ProtocolExplainActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
@@ -456,11 +456,11 @@
 
         <!-- 请根据您当前自定义的 PushService 名称路径进行配置-->
         <service
-            android:name=".push.WalmartPushService"
+            android:name=".base.launcher.push.WalmartPushService"
             android:exported="false"
             android:label="PushService"
             android:process=":pushservice" />
-        <service android:name=".push.WalmartPushIntentService" />
+        <service android:name=".base.launcher.push.WalmartPushIntentService" />
 
         <meta-data
             android:name="com.bumptech.glide.integration.modules.GlideModule"

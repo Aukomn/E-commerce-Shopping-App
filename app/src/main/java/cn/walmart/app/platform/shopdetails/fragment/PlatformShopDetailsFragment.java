@@ -6,8 +6,8 @@ import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
-import cn.walmart.app.popup.PlatformShopDetailsPopup;
-import cn.walmart.app.popup.ShareNavPopup;
+import cn.walmart.app.wemwidget.popup.PlatformShopDetailsPopup;
+import cn.walmart.app.wemwidget.popup.ShareNavPopup;
 
 import butterknife.OnClick;
 

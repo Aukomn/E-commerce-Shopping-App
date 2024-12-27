@@ -23,8 +23,8 @@ import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.widget.TagTextView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.wemwidget.TagTextView;
+import cn.walmart.app.wemwidget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;

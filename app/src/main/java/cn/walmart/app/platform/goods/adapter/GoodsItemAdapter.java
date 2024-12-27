@@ -27,7 +27,7 @@ import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.BigDecimalUtils;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.business.BuyWidget;
+import cn.walmart.app.wemwidget.business.BuyWidget;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;

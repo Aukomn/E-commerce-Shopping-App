@@ -25,7 +25,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.event.LoginSuccessEvent;
 import cn.walmart.app.wemmodel.event.UserEvent;
-import cn.walmart.app.wemother.launcher.LauncherFragment;
+import cn.walmart.app.base.launcher.LauncherFragment;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.bean.DeviceInfo;
 import cn.walmart.app.wemutil.CacheUtil;
@@ -33,7 +33,7 @@ import cn.walmart.app.wemutil.DeviceUtil;
 import cn.walmart.app.wemutil.NetworkUtils;
 import cn.walmart.app.wemutil.RSAEncryption;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
+import cn.walmart.app.wemwidget.dialog.PrivacyPolicyDialog;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;

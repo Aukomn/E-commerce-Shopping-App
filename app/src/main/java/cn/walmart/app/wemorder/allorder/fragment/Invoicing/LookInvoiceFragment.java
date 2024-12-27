@@ -18,7 +18,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.platform.usercenter.bean.LookInvoiceData;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.StateButton;
+import cn.walmart.app.wemwidget.StateButton;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

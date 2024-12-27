@@ -27,7 +27,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.event.AppEvent;
-import cn.walmart.app.popup.PermissionExplainPopup;
+import cn.walmart.app.wemwidget.popup.PermissionExplainPopup;
 import cn.walmart.app.wemmodel.location.CityChoiceInfo;
 import cn.walmart.app.wemmodel.location.LocationAddressInfo;
 import cn.walmart.app.wemutil.AppUtil;

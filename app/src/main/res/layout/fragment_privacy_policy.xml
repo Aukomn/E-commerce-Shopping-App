@@ -68,7 +68,7 @@
                 android:textSize="14sp"
                 tools:text="亲爱的用户，感谢您信任并使用沃尔玛!" />
 
-            <cn.walmart.app.widget.MyWebView
+            <cn.walmart.app.wemwidget.MyWebView
                 android:id="@+id/content"
 
                 android:layout_width="match_parent"

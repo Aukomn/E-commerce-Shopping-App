@@ -115,7 +115,7 @@
             android:layout_alignTop="@+id/card"
             android:visibility="gone" />
 
-        <cn.walmart.app.widget.TagTextView
+        <cn.walmart.app.wemwidget.TagTextView
             android:id="@+id/tv_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -267,7 +267,7 @@
                 android:visibility="gone"
                 tool:visibility="visible"/>
 
-            <cn.walmart.app.widget.business.BuyWidget
+            <cn.walmart.app.wemwidget.business.BuyWidget
                 android:id="@+id/ly_buy_widget"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/dp_22"

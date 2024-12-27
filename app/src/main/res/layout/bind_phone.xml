@@ -71,7 +71,7 @@
                 android:layout_toRightOf="@id/tv_86"
                 android:background="#C9CDCF" />
 
-            <cn.walmart.app.widget.SeaEditText
+            <cn.walmart.app.wemwidget.SeaEditText
                 android:id="@+id/phone_number"
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
@@ -112,7 +112,7 @@
             android:layout_height="60dp"
             >
 
-            <cn.walmart.app.widget.SeaEditText
+            <cn.walmart.app.wemwidget.SeaEditText
                 android:id="@+id/phone_code"
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
@@ -167,7 +167,7 @@
             android:layout_height="60dp"
             >
 
-            <cn.walmart.app.widget.SeaEditText
+            <cn.walmart.app.wemwidget.SeaEditText
                 android:id="@+id/invitation_code"
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
@@ -230,7 +230,7 @@
                 android:textSize="12sp" />
 
         </LinearLayout>
-        <cn.walmart.app.widget.StateButton
+        <cn.walmart.app.wemwidget.StateButton
             android:layout_marginHorizontal="@dimen/dp_24"
             android:id="@+id/bt_login"
             android:layout_width="match_parent"

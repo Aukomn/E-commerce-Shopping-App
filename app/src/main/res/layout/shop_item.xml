@@ -144,7 +144,7 @@
                 android:layout_width="28dp"
                 android:layout_height="17dp"/>
 
-            <cn.walmart.app.widget.recyclerView.NoRecyclerView
+            <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
                 android:id="@+id/rv_promotion"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -172,7 +172,7 @@
                 android:layout_width="28dp"
                 android:layout_height="17dp"/>
 
-            <cn.walmart.app.widget.recyclerView.NoRecyclerView
+            <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
                 android:id="@+id/rv_coupon"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

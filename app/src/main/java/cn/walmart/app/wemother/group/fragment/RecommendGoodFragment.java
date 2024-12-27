@@ -13,7 +13,7 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.popup.CreateGoodsListPopup;
+import cn.walmart.app.wemwidget.popup.CreateGoodsListPopup;
 
 //推荐好物
 public class RecommendGoodFragment extends BaseFragment {

@@ -15,7 +15,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.platform.usercenter.adapters.PrizeListAdapter;
 import cn.walmart.app.platform.usercenter.bean.PrizeListBean;
-import cn.walmart.app.popup.PrizesExchangePopup;
+import cn.walmart.app.wemwidget.popup.PrizesExchangePopup;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 
 import java.util.HashMap;

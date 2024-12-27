@@ -50,7 +50,7 @@ import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.bean.UserInfoBean;
 import cn.walmart.app.order.platform.dialog.IdCardVerifyPopup;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
-import cn.walmart.app.popup.LimitsPopup;
+import cn.walmart.app.wemwidget.popup.LimitsPopup;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.CacheUtil;

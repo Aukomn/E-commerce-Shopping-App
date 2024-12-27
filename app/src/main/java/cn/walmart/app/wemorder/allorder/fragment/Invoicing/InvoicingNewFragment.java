@@ -29,7 +29,7 @@ import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
+import cn.walmart.app.wemwidget.listener.OnSimpleTextWatcher;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

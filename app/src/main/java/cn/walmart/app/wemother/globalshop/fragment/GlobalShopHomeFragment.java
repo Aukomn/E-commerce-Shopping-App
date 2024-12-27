@@ -26,9 +26,9 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemother.globalshop.dialog.GlobalShopDetailDialog;
 import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
-import cn.walmart.app.popup.BBCShopNavPopup;
-import cn.walmart.app.popup.ShareNavPopup;
-import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
+import cn.walmart.app.wemwidget.popup.BBCShopNavPopup;
+import cn.walmart.app.wemwidget.popup.ShareNavPopup;
+import cn.walmart.app.wemother.shop.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
 

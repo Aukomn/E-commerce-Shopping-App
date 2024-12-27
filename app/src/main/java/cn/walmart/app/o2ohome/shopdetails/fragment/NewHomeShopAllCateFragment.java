@@ -55,7 +55,7 @@ import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
 import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
-import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.DialogUtil;

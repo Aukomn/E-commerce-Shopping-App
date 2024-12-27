@@ -32,7 +32,7 @@ import cn.walmart.app.wemother.goods.detail.model.StandardStepView;
 import cn.walmart.app.wemother.goods.detail.model.StandardView;
 import cn.walmart.app.wemutil.ThreadUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
+import cn.walmart.app.wemwidget.listener.OnSimpleTextWatcher;
 
 public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, BaseViewHolder> {
 

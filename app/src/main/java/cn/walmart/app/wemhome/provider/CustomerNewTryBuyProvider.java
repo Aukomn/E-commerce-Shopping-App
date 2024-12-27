@@ -66,7 +66,7 @@ import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.widget.HorizontalGridLayoutDecoration;
+import cn.walmart.app.wemwidget.HorizontalGridLayoutDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;

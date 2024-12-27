@@ -66,9 +66,9 @@ import cn.walmart.app.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.wemhome.selectcity.activities.SelectCityActivity;
 import cn.walmart.app.wemutil.PreferenceUtil;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.widget.App;
-import cn.walmart.app.widget.listener.OnSingleClickListener;
-import cn.walmart.app.widget.recyclerView.NoRecyclerView;
+import cn.walmart.app.wemwidget.App;
+import cn.walmart.app.wemwidget.listener.OnSingleClickListener;
+import cn.walmart.app.wemwidget.recyclerView.NoRecyclerView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import pub.devrel.easypermissions.EasyPermissions;
 

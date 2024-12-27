@@ -41,7 +41,7 @@ public static final android.os.Parcelable$Creator *;
 -keep class cn.walmart.app.bean.** { *; }
 -keep class cn.walmart.app.**.bean.** { *; }
 -keep class cn.walmart.app.**.**.bean.** { *; }
--keep class cn.walmart.app.widget.tabBar.**{*;}
+-keep class cn.walmart.app.wemwidget.tabBar.**{*;}
 
 -keep class !cn.walmart.app.**,** {*;}
 
@@ -83,7 +83,7 @@ public static final android.os.Parcelable$Creator *;
 -dontwarn java.util.concurrent.Flow*
 
 # ========== WebView Start ===========
--keepclassmembers class cn.walmart.app.widget.MyWebView {
+-keepclassmembers class cn.walmart.app.wemwidget.MyWebView {
         public *;
 }
 

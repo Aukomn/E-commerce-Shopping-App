@@ -38,7 +38,7 @@ import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ThreadUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.RatioImageView;
+import cn.walmart.app.wemwidget.RatioImageView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import com.youth.banner.adapter.BannerAdapter;
 

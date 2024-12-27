@@ -13,7 +13,7 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.ShopDetailBean;
 
 import butterknife.BindView;
 import io.reactivex.android.schedulers.AndroidSchedulers;

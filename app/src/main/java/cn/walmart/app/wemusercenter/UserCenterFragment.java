@@ -58,7 +58,7 @@ import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemusercenter.about.fragment.AboutFragment;
 import cn.walmart.app.wemusercenter.dialog.CallServiceTipsPopup;
-import cn.walmart.app.wemusercenter.dialog.MoneyCardDialog;
+import cn.walmart.app.wemusercenter.dialog.MoneyCardDialogCard;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
@@ -105,10 +105,10 @@ import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemusercenter.adapter.UserCenterNoticeAdAdapter;
 import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
-import cn.walmart.app.widget.BadgeValueTextView;
+import cn.walmart.app.wemwidget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.recycleView.CategoryRefreshNextFooter;
-import cn.walmart.app.widget.indicator.MyRectangleIndicator;
+import cn.walmart.app.wemwidget.indicator.MyRectangleIndicator;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -1229,7 +1229,7 @@ public class UserCenterFragment extends BaseFragment {
      * 获赠省钱卡到账弹窗
      */
     private void showMoneyCardInfoDialog(MoneySaveCardBean bean) {
-        new MoneyCardDialog(requireActivity()).setData(bean)
+        new MoneyCardDialogCard(requireActivity()).setData(bean)
                 .withNextClick(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {

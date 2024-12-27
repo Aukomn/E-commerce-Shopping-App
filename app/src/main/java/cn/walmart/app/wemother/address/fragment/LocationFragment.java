@@ -44,9 +44,9 @@ import cn.walmart.app.wemwidget.dialog.AskDialog;
 import cn.walmart.app.wemmodel.location.CityChoiceInfo;
 import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemhome.selectcity.activities.SelectCityActivity;
-import cn.walmart.app.widget.App;
-import cn.walmart.app.widget.listener.OnSingleClickListener;
-import cn.walmart.app.widget.recyclerView.NoRecyclerView;
+import cn.walmart.app.wemwidget.App;
+import cn.walmart.app.wemwidget.listener.OnSingleClickListener;
+import cn.walmart.app.wemwidget.recyclerView.NoRecyclerView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import pub.devrel.easypermissions.EasyPermissions;
 

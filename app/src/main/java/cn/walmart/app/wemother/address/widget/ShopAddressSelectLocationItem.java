@@ -12,7 +12,7 @@ import androidx.core.content.ContextCompat;
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemutil.ViewUtil;
-import cn.walmart.app.widget.listener.OnSingleClickListener;
+import cn.walmart.app.wemwidget.listener.OnSingleClickListener;
 
 //店铺地址选择定位item
 public class ShopAddressSelectLocationItem extends RelativeLayout {
