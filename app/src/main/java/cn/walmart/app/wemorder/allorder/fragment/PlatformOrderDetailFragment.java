@@ -78,7 +78,7 @@ import cn.walmart.app.wemother.floor.bean.LotteryListBean;
 import cn.walmart.app.wemwidget.JudgeNestedScrollView;
 import cn.walmart.app.wemother.shop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;

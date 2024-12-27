@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 
 import cn.walmart.app.databinding.FragmentStoreAftersaleslistorderBinding;

@@ -2,6 +2,7 @@ package cn.walmart.app.wemmodel;
 
 import android.text.TextUtils;
 
+import cn.walmart.app.wemmodel.interfaces.ICoupon;
 import cn.walmart.app.wemutil.DateUtil;
 
 import java.util.List;

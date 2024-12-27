@@ -1,4 +1,4 @@
-package cn.walmart.app.base;
+package cn.walmart.app.wemwidget.adapter;
 
 import android.os.Bundle;
 
@@ -7,6 +7,8 @@ import androidx.fragment.app.Fragment;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 
 import java.util.ArrayList;
+
+import cn.walmart.app.wemutil.constant.Constant;
 
 public class Viewpager2adapter extends FragmentStateAdapter {
     private final ArrayList<Fragment> fragmentArrayList;

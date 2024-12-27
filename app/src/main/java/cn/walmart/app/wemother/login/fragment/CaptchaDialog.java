@@ -9,7 +9,7 @@ import com.dx.mobile.captcha.DXCaptchaView;
 import com.dx.mobile.captcha.DXCaptchaViewV5;
 import com.dx.mobile.risk.dx.PrivacyFlag;
 import cn.walmart.app.R;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 
 /**
  * @author : LuoSheng

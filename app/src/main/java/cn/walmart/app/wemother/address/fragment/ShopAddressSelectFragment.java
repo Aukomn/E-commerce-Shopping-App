@@ -52,7 +52,7 @@ import cn.walmart.app.wemother.address.permission.ProxyApplyPermissions;
 import cn.walmart.app.wemother.address.viewmodel.AddressViewModel;
 import cn.walmart.app.wemother.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.wemother.address.widget.TagSpan;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemwidget.dialog.AskDialog;

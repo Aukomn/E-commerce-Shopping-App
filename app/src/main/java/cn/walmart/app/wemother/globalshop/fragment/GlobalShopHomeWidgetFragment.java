@@ -30,7 +30,7 @@ import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.CouponBean;
 import cn.walmart.app.base.network.HttpObserver;

@@ -14,7 +14,7 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
 import com.google.zxing.Result;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.popup.PermissionExplainPopup;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.CacheUtil;

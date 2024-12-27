@@ -1,4 +1,4 @@
-package cn.walmart.app.wemother;
+package cn.walmart.app.base.launcher;
 
 import android.os.Bundle;
 import android.view.View;
@@ -14,12 +14,10 @@ import com.igexin.sdk.PushManager;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemwidget.dialog.PrivacyDialog;
 import cn.walmart.app.wemmodel.viewmodel.PrivacyViewModel;
-import cn.walmart.app.base.launcher.LauncherFragment;
-import cn.walmart.app.base.launcher.SplashFragment;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.ImageLoaderUtil;
 import cn.walmart.app.wemwidget.keyboad.KeyboardVisibilityObserver;

@@ -21,7 +21,7 @@ import com.gyf.immersionbar.ImmersionBar;
 import com.makeramen.roundedimageview.RoundedImageView;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemother.globalshop.dialog.GlobalShopDetailDialog;

@@ -26,13 +26,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.activity.BaseActivity;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemmodel.event.PushEvent;
 import cn.walmart.app.base.launcher.LauncherFragment;
-import cn.walmart.app.wemother.PrivacyEmptyFragment;
+import cn.walmart.app.base.launcher.PrivacyEmptyFragment;
 import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.wemorder.orderbean.LocalMedia;

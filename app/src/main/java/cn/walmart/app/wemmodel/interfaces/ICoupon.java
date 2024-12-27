@@ -1,4 +1,4 @@
-package cn.walmart.app.wemmodel;
+package cn.walmart.app.wemmodel.interfaces;
 
 import cn.walmart.app.R;
 

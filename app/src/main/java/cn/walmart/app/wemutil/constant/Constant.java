@@ -1,4 +1,4 @@
-package cn.walmart.app.base;
+package cn.walmart.app.wemutil.constant;
 
 import cn.walmart.app.BuildConfig;
 

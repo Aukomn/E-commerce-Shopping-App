@@ -1,4 +1,4 @@
-package cn.walmart.app.base;
+package cn.walmart.app.wemhome.widget;
 
 import android.graphics.Rect;
 import android.view.View;

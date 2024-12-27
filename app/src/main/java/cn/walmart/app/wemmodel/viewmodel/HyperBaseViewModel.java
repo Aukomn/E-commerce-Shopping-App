@@ -1,4 +1,4 @@
-package cn.walmart.app.base;
+package cn.walmart.app.wemmodel.viewmodel;
 
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;

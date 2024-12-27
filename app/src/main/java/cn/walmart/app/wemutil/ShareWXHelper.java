@@ -10,7 +10,7 @@ import com.tencent.mm.opensdk.modelmsg.WXMediaMessage;
 import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import cn.walmart.app.BuildConfig;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.popup.ShareNavPopup;
 
 import java.io.ByteArrayOutputStream;

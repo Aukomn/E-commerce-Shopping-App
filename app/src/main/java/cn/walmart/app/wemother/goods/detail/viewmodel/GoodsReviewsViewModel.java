@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Map;
 
 import cn.walmart.app.base.BaseReq;
-import cn.walmart.app.base.HyperBaseViewModel;
+import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.goods.detail.model.ReviewsData;
