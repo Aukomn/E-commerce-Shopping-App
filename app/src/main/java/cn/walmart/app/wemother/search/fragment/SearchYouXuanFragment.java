@@ -46,9 +46,9 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.coupon.bean.CouponItemBean;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemutil.constant.SysGlobal;
+import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
@@ -65,7 +65,6 @@ import cn.walmart.app.wemother.search.widget.ShopFenLeiPop;
 import cn.walmart.app.wemother.search.widget.ShopLocationPop;
 import cn.walmart.app.wemother.search.widget.SortPop;
 import cn.walmart.app.wemother.search.widget.YouXuanDrawerPopupView;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.ToastUtil;
@@ -897,9 +896,7 @@ public class SearchYouXuanFragment extends BaseFragment implements IGoodsCallbac
                 case 0: // 到家商家
                     ((SupportFragment) getParentFragment()).start(HomeShopDetailsFragment.getInstance(String.valueOf(data.getStoreId())));
                     break;
-                case 3: // 服务类商家
-                    ((SupportFragment) getParentFragment()).start(NewServiceShopDetailFragment.getInstance(String.valueOf(data.getStoreId())));
-                    break;
+
                 case 1: // 实物类商家
                 case 2: // 跨境购商家
                 case 4: // 全平台

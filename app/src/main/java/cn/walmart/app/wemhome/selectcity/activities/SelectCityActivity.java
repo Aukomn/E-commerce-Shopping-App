@@ -42,7 +42,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.wemhome.selectcity.binding.Bind;

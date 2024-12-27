@@ -9,7 +9,7 @@ import com.alipay.sdk.app.PayTask;
 
 import org.greenrobot.eventbus.EventBus;
 
-import cn.walmart.app.event.PayEvent;
+import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.utils.StringUtil;
 import io.reactivex.Observable;
 import io.reactivex.schedulers.Schedulers;

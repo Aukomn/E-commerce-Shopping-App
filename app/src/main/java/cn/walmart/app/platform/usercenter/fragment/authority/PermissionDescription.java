@@ -13,7 +13,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

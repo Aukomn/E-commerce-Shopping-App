@@ -22,7 +22,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.event.OrderEvent;
+import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.order.aftersales.bean.FillLogisticsBean;
 import cn.walmart.app.qrcode.QRCodeScanActivity;
 import cn.walmart.app.qrcode.QRCodeUtils;

@@ -19,7 +19,7 @@ import org.greenrobot.eventbus.EventBus;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.event.TabSelectEvent;
+import cn.walmart.app.wemmodel.event.TabSelectEvent;
 import cn.walmart.app.o2ohome.shopdetails.adapter.AllKindsTabAdapter;
 import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.utils.LogUtils;

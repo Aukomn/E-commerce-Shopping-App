@@ -28,10 +28,9 @@ import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.launcher.bean.ADInfoPhp;
 import cn.walmart.app.launcher.bean.EntryTerm;
-import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.fragment.PrivacyAgreementText;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
@@ -180,7 +179,7 @@ public class LauncherFragment extends BaseFragment {
         PushManager.getInstance().initialize(App.getInstance());
 
 
-        LocationManager.init(App.getInstance());// 定位
+        //LocationManager.init(App.getInstance());// 定位
         ImageLoaderUtil.initialize(App.getInstance());// 图片加载
 
         KeyboardVisibilityObserver.getInstance().init(App.getInstance());

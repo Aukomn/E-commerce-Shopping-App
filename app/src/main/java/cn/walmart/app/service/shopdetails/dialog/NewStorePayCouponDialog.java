@@ -23,7 +23,7 @@ import com.flyco.tablayout.listener.CustomTabEntity;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.coupon.bean.CouponItemBean;
+import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
 import cn.walmart.app.service.shopdetails.bean.OfflineInitOrderBean;
 import cn.walmart.app.utils.CacheUtil;

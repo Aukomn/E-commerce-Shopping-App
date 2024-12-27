@@ -22,7 +22,7 @@ import androidx.annotation.NonNull;
 import com.flyco.tablayout.CommonTabLayout;
 import com.flyco.tablayout.listener.CustomTabEntity;
 import cn.walmart.app.R;
-import cn.walmart.app.coupon.bean.CouponItemBean;
+import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.PriceUtils;

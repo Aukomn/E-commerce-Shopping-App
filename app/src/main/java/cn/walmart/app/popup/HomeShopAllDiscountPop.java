@@ -15,7 +15,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.coupon.bean.CouponItemBean;
+import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailCouponsFragment;

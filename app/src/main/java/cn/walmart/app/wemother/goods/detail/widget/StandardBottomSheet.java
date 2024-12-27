@@ -31,7 +31,7 @@ import cn.walmart.app.wemother.goods.detail.model.StandardUI;
 import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.wemother.goods.detail.adapter.StandardAdapter;
 import cn.walmart.app.wemutil.AmountUtil;
-import cn.walmart.app.event.AddCartEvent;
+import cn.walmart.app.wemmodel.event.AddCartEvent;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 public class StandardBottomSheet extends BottomSheetDialogFragment {

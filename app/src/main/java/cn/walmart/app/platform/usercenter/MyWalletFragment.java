@@ -18,7 +18,7 @@ import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.depositcard.fragment.DepositCardPageFragment;
+import cn.walmart.app.wemother.depositcard.fragment.DepositCardPageFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.MemberCashCouponBean;
 import cn.walmart.app.login.bean.MemberInfoBean;

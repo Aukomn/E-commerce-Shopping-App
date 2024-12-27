@@ -16,7 +16,7 @@ import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.coupon.adapter.CouponListAdapter;
 import cn.walmart.app.wemhome.bean.MyCouponItemBean;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;

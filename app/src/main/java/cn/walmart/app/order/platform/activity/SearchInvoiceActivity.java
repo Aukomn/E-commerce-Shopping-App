@@ -18,7 +18,7 @@ import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.event.InvoiceEvent;
+import cn.walmart.app.wemmodel.event.InvoiceEvent;
 import cn.walmart.app.order.platform.bean.InvoiceVO;
 import cn.walmart.app.platform.usercenter.bean.CompanyListBean;
 import cn.walmart.app.utils.DialogUtil;

@@ -37,7 +37,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
@@ -586,7 +586,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         public void onBindView(BaseViewHolderExt holder, GoodModuleDataBean.ListObj data, int position, int size) {
             setTextPrice(holder.getView(R.id.tvValue),data.getPrice());
             RatioImageView imageView = holder.getView(R.id.ivImage);
-            Glide.with(mContext).load(data.getPicUrl()).into(imageView);
+            Glide.with(mContext).load(data.getPicUrl()).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView);
             imageView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -639,8 +639,8 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             RatioImageView imageView2 = holder.getView(R.id.ivImage2);
             setTextPrice(holder.getView(R.id.tvValue1),data.getPrice1());
             setTextPrice(holder.getView(R.id.tvValue2),data.getPrice2());
-            Glide.with(mContext).load(data.getPicUrl1()).into(imageView1);
-            Glide.with(mContext).load(data.getPicUrl2()).into(imageView2);
+            Glide.with(mContext).load(data.getPicUrl1()).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView1);
+            Glide.with(mContext).load(data.getPicUrl2()).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView2);
             clItem.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {

@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.address.bean.PopTextBean;
+import cn.walmart.app.wemother.address.bean.PopTextBean;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**

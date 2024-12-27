@@ -105,7 +105,7 @@ public class App extends Application {
 //            JPushInterface.init(this);
 //            JPushInterface.setDebugMode(BuildConfig.DEBUG);
 
-            LocationManager.init(this);// 定位
+            //LocationManager.init(this);// 定位
             ImageLoaderUtil.initialize(this);// 图片加载
             //StatService.autoTrace(this, true, false);
 

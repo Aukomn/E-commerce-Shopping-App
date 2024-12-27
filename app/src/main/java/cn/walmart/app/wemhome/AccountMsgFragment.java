@@ -9,7 +9,7 @@ import org.greenrobot.eventbus.EventBus;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.MyCouponFragment;
-import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.messagecenter.adapter.AccountMsgAdapter;
 import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
 import cn.walmart.app.messagecenter.model.entity.OrderSectionEntity;

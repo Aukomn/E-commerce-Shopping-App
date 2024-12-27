@@ -61,7 +61,7 @@
             android:orientation="vertical">
 
 
-            <cn.walmart.app.activities.view.JudgeNestedScrollView
+            <cn.walmart.app.wemwidget.JudgeNestedScrollView
                 android:id="@+id/ns_info"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -218,7 +218,7 @@
                         android:layout_height="57dp"/>
                 </LinearLayout>
 
-            </cn.walmart.app.activities.view.JudgeNestedScrollView>
+            </cn.walmart.app.wemwidget.JudgeNestedScrollView>
             <RelativeLayout
                 android:id="@+id/rl_buttomView"
                 android:layout_width="match_parent"

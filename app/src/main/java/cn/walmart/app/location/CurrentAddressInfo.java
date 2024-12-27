@@ -8,8 +8,8 @@ import org.json.JSONObject;
 
 import java.io.Serializable;
 
-import cn.walmart.app.address.bean.AddressInfo;
-import cn.walmart.app.address.bean.AddressListItem;
+import cn.walmart.app.wemother.address.bean.AddressInfo;
+import cn.walmart.app.wemother.address.bean.AddressListItem;
 
 //收货地址信息
 public class CurrentAddressInfo implements Serializable {

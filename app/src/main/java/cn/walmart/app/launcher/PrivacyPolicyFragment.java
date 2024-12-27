@@ -19,7 +19,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.utils.AppUtil;
@@ -209,7 +209,7 @@ public class PrivacyPolicyFragment extends BaseFragment {
 //        JPushInterface.setDebugMode(BuildConfig.DEBUG);
         PushManager.getInstance().preInit(App.getInstance());
         PushManager.getInstance().initialize(App.getInstance());
-        LocationManager.init(App.getInstance());// 定位
+        //LocationManager.init(App.getInstance());// 定位
         ImageLoaderUtil.initialize(App.getInstance());// 图片加载
         //StatService.autoTrace(App.getInstance(), true, false);
 

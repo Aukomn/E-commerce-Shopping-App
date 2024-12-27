@@ -165,6 +165,9 @@ public class PriceUtils {
         if (!TextUtils.isEmpty(f)) {
             DecimalFormat format = new DecimalFormat("#,###.##");
             String a = format.format(new BigDecimal(f));
+            if(a.startsWith(".")){
+                return "0"+a;
+            }
             return a;
         }
         return "";
@@ -175,6 +178,9 @@ public class PriceUtils {
         if (!TextUtils.isEmpty(f)) {
             DecimalFormat format = new DecimalFormat("#,###.00");
             String a = format.format(new BigDecimal(f));
+            if(a.startsWith(".")){
+                return "0"+a;
+            }
             return a;
         }
         return "";

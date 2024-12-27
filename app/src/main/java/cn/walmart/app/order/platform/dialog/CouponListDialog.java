@@ -20,7 +20,7 @@ import com.flyco.tablayout.listener.CustomTabEntity;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.group.widget.NoScrollViewPager2;
 import cn.walmart.app.order.platform.bean.AllCouponPagingBean;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
