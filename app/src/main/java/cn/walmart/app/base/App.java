@@ -86,7 +86,7 @@ public class App extends Application {
         //DebuggerUtils.checkDebuggableInNotDebugModel(this);
         initFragmentation();
 
-        initPlayer(this);
+        //initPlayer(this);
 
 
         LocalBroadcastManager.getInstance(this).registerReceiver(new ForegroundChangedReceiver()
@@ -106,7 +106,7 @@ public class App extends Application {
 //            JPushInterface.setDebugMode(BuildConfig.DEBUG);
 
             //LocationManager.init(this);// 定位
-            ImageLoaderUtil.initialize(this);// 图片加载
+            //ImageLoaderUtil.initialize(this);// 图片加载
             //StatService.autoTrace(this, true, false);
 
             KeyboardVisibilityObserver.getInstance().init(this);

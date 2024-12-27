@@ -33,6 +33,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.location.LocationManager;
+import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemmodel.event.CartEvent;
@@ -147,6 +148,7 @@ public class MainFragment extends BaseFragment {
         //暂时没用
         //getPageFooterConfig();
         LocationManager.init(App.getInstance());// 定位
+        ImageLoaderUtil.initialize(getContext());// 图片加载
     }
 
     boolean isNetTab = true;//导航是否网络获取

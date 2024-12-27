@@ -662,10 +662,8 @@ public class PlatformHomeFragment extends BaseFragment {
 
             //根据定位获取店铺，positioner
             if (locationEnable() && isGpsOPen(getContext())) {
-//                rl_new_location.setVisibility(View.GONE);
                 homePageLocation(true);
             } else {
-//                rl_new_location.setVisibility(View.VISIBLE);
                 //自动弹位置授权
                 boolean isFirstCome = PreferenceUtil.getBoolean(getContext(), "first_come", true);
                 if (isFirstCome) {
@@ -686,11 +684,9 @@ public class PlatformHomeFragment extends BaseFragment {
             }, 3000);
 
             if (AccountHelper.getInstance().isLogin()) {
-                //hoverWindow();
                 mPushViewModel.bindUser(this);
                 getUnreadMsg();
             }
-            //adimationShow();
         } else {
             if (getView() == null) return;
             getView().findViewById(R.id.ly_search_style_A).setVisibility(View.GONE);
@@ -707,7 +703,7 @@ public class PlatformHomeFragment extends BaseFragment {
         initRecyclerView();
     }
     //骨架屏
-    private void startSkeletonScreen(){
+    private void startSkeletonScreen() {
         StatusTopBar(true);
         skeletonScreen = Skeleton.bind(rl_home_bg)
                 .load(R.layout.layout_home_layout_skeleton)
