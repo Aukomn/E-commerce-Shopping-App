@@ -22,7 +22,7 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.event.LoginSuccessEvent;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.launcher.LauncherFragment;

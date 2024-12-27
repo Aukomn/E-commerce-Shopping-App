@@ -18,7 +18,7 @@ import android.widget.TextView;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.event.InvoiceEvent;
 import cn.walmart.app.order.platform.activity.SearchInvoiceActivity;
 import cn.walmart.app.order.platform.bean.InvoiceVO;

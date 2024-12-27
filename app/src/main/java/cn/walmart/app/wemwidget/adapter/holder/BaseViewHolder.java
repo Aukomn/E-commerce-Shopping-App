@@ -1,4 +1,4 @@
-package cn.walmart.app.baseadapter;
+package cn.walmart.app.wemwidget.adapter.holder;
 
 import android.graphics.Bitmap;
 import android.util.SparseArray;

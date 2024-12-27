@@ -28,7 +28,7 @@ import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.launcher.bean.ADInfoPhp;
 import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.location.LocationManager;

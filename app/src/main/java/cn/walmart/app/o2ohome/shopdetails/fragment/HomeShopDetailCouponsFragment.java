@@ -18,7 +18,7 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.o2ohome.shopdetails.adapter.CategoryAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.ShopDataAdapter;

@@ -53,7 +53,7 @@ import cn.walmart.app.wemother.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.wemother.address.widget.TagSpan;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.dialog.AskDialog;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.location.CityChoiceInfo;

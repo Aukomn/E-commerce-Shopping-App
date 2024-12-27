@@ -56,7 +56,7 @@ import cn.walmart.app.base.network.HttpObserver2;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.dialog.AskDialog;
 import cn.walmart.app.event.MoneyCardEvent;
 import cn.walmart.app.launcher.ProtocolDetailActivity;

@@ -1,6 +1,6 @@
 package cn.walmart.app.order.o2ohome.model;
 
-import cn.walmart.app.bean.Result2;
+import cn.walmart.app.wemmodel.Result2;
 
 /**
  * ClassName: DeliveryTimeBean

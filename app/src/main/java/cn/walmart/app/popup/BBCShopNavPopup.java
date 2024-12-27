@@ -11,7 +11,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.wemhome.MainFragment;

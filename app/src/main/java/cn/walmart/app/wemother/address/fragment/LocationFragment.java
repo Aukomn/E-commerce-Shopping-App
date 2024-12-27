@@ -39,7 +39,7 @@ import cn.walmart.app.wemother.address.permission.ApplyPermission;
 import cn.walmart.app.wemother.address.permission.ProxyApplyPermissions;
 import cn.walmart.app.wemother.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.dialog.AskDialog;
 import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.location.LocationManager;
