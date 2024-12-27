@@ -61,8 +61,6 @@ import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.wemcart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
-import cn.walmart.app.platform.home.bean.ShopStateBean;
-import cn.walmart.app.platform.home.bean.StorePromotionBean;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemother.search.adapter.GridGoodsAdapter;
 import cn.walmart.app.wemother.search.adapter.LinearShopAdapter;
@@ -632,7 +630,7 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
         }
         options.put("storeIds", storeList);
 
-        RetrofitClient.getInstance().getNewApiService()
+        /*RetrofitClient.getInstance().getNewApiService()
                 .checkStoreTime(options)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
@@ -650,7 +648,7 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
                     linearShopAdapter.notifyDataSetChanged();
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
-                });
+                });*/
     }
 
     /**
@@ -718,7 +716,7 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
                     JSONObject jsonObject = new JSONObject(result);
                     JSONObject dataJSON = jsonObject.getJSONObject("data");
 
-                    Iterator<String> iterator = dataJSON.keys();
+                    /*Iterator<String> iterator = dataJSON.keys();
                     while (iterator.hasNext()) {
                         String key = iterator.next();
                         String keyJSON = dataJSON.getString(key);
@@ -730,7 +728,7 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
                                 obj.setPromotionIconList(tagList);
                             }
                         }
-                    }
+                    }*/
                     //setMultiItem(helper, listObj);
                     //还要查一下券
 //                    couponThemeListMap(helper, listObj);
@@ -841,7 +839,7 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
         }
         options.put("storeIds", storeList);
 
-        RetrofitClient.getInstance().getNewApiService()
+        /*RetrofitClient.getInstance().getNewApiService()
                 .checkStoreTime(options)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
@@ -859,7 +857,7 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
                     recyclerView.getAdapter().notifyDataSetChanged();
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
-                });
+                });*/
     }
 
     /**

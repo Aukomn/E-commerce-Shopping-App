@@ -915,7 +915,7 @@ public class SearchAllGoodsResultFragment extends BaseFragment {
 
                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(SearchAllGoodsResultFragment.this);
                     String promotionId = "0";
-                    widgetsGoodsCommonsHelper.clickAddSearchButtonIfLogin(item, Long.parseLong(promotionId));
+                    //widgetsGoodsCommonsHelper.clickAddSearchButtonIfLogin(item, Long.parseLong(promotionId));
 //                    getCartCount();
                 });
 

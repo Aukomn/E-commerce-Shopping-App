@@ -423,7 +423,7 @@ public class SearchGlobalProvider extends BaseItemProvider<SearchMultiItem, Base
 
                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                     String promotionId = "0";
-                    widgetsGoodsCommonsHelper.clickAddSearchButtonIfLogin(item, Long.parseLong(promotionId));
+                    //widgetsGoodsCommonsHelper.clickAddSearchButtonIfLogin(item, Long.parseLong(promotionId));
 
 
                 });

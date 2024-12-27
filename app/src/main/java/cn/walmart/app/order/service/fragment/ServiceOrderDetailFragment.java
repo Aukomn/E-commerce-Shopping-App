@@ -398,7 +398,6 @@ public class ServiceOrderDetailFragment extends BaseFragment {
             case R.id.btn_sun_order:
                 if (shareData != null) {
                     goodsId = detailInfo.getOrders().get(0).getSoCommunityGroupon().getId();
-                    getSearchHeaderInfo(detailInfo.getOrders().get(0).getSoCommunityGroupon().getHermesId(), detailInfo);
                 }
 
                 break;
@@ -1360,37 +1359,6 @@ public class ServiceOrderDetailFragment extends BaseFragment {
             helper.loadImage(R.id.iv_promise_logo, getContext(), item.url);
         }
     }
-
-    //获取团期时间
-
-    /**
-     * 获取头部信息
-     */
-    @SuppressLint("CheckResult")
-    private void getSearchHeaderInfo(String promotionId, OrderListBean.Data result) {
-        showLoading();
-        RetrofitClient.getInstance().getNewApiService()
-                .getGroupSearchHeaderInfo(promotionId)
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(new HttpObserver<GroupGoodsListBean>(_mActivity) {
-                    @Override
-                    public void onSuccess(GroupGoodsListBean groupGoodsListBean) {
-                        if (groupGoodsListBean != null) {
-                            long getStart = Long.parseLong(groupGoodsListBean.startTime);
-                            long getEnd = Long.parseLong(groupGoodsListBean.endTime);
-
-                            String time = DateUtil.getTime(getStart, 18);
-                            startTime = getStart;
-                            String time1 = DateUtil.getTime(getEnd, 19);
-                            endTime = getEnd;
-                            activityText = time + "-" + time1;
-                            getShareImg(result);
-                        }
-
-                    }
-                });
-    }
-
 
     /**
      * 获取分享数据--shareCode

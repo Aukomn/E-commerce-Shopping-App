@@ -7,7 +7,6 @@ import android.widget.LinearLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import cn.walmart.app.platform.home.bean.GoodsSectionMultiItem;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import me.yokeyword.fragmentation.SupportFragment;
 
@@ -31,9 +30,5 @@ public class PeriodAllGoodsItemView extends LinearLayout {
     @Override
     protected void onFinishInflate() {
         super.onFinishInflate();
-    }
-
-    public void setMultiItem(BaseViewHolderExt helper, GoodsSectionMultiItem item, SupportFragment fragment) {
-        mFragment = fragment;
     }
 }

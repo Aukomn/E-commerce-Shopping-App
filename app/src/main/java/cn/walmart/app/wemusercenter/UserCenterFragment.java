@@ -29,6 +29,7 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 import com.amap.api.maps2d.model.LatLng;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
@@ -54,6 +55,8 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.BuildConfig;
+import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemusercenter.dialog.CallServiceTipsPopup;
 import cn.walmart.app.wemusercenter.dialog.MoneyCardDialog;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
@@ -88,13 +91,9 @@ import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.PictureListBean;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
-import cn.walmart.app.platform.usercenter.adapters.RecommendationItemAdapter;
 import cn.walmart.app.wemusercenter.adapter.UserMoneyCardListAdapter;
 import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
 import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
-import cn.walmart.app.platform.usercenter.bean.PlatformPageMultiItemAdUser;
-import cn.walmart.app.platform.usercenter.bean.ReleaseUserBeanPageBean;
-import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
 import cn.walmart.app.wemother.CardRechargeFragment;
 import cn.walmart.app.platform.usercenter.fragment.CommentCenterFragment;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
@@ -105,7 +104,6 @@ import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.utils.WidgetJumpHelper;
 import cn.walmart.app.wemusercenter.adapter.UserCenterNoticeAdAdapter;
 import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.widget.BadgeValueTextView;
@@ -475,40 +473,17 @@ public class UserCenterFragment extends BaseFragment {
                 });
     }
 
-    private void bindWidgetsInfo(UserCenterHomePageAdPager widgetsList) {
-        mFlRVHolder.setVisibility(View.GONE);
-        if (widgetsList == null || widgetsList.getData() == null
-                || widgetsList.getData().getPERSIONAL_HOME_PAGE() == null ||
-                widgetsList.getData().getPERSIONAL_HOME_PAGE().size() == 0) {
-            return;
-        }
-        //设置广告
-        mFlRVHolder.setVisibility(View.VISIBLE);
-        RecommendationItemAdapter mBannerAdapter = new RecommendationItemAdapter(this, widgetsList.getData().getPERSIONAL_HOME_PAGE(), new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                UserCenterHomePageAdPager.DataBean.PERSIONALHOMEPAGEBean persionalhomepageBean = (UserCenterHomePageAdPager.DataBean.PERSIONALHOMEPAGEBean) v.getTag();
-                if (persionalhomepageBean != null && persionalhomepageBean.getLinkUrl() != null) {
-                    WidgetJumpHelper widgetJumpHelper = new WidgetJumpHelper((BaseFragment) getParentFragment());
-                    widgetJumpHelper.linkJump(persionalhomepageBean.getLinkUrl());
-                }
-            }
-        });
-        lyBanner.setIndicator(new CircleIndicator(getContext()));
-        lyBanner.setAdapter(mBannerAdapter);
-    }
-
-    private List<PlatformPageMultiItemAdUser> transformDataForProvider(ReleaseUserBeanPageBean releasePageBean) {
-        final List<PlatformPageMultiItemAdUser> multiItems = new ArrayList<>();
+    private List<PlatformPageMultiItem> transformDataForProvider(ReleasePageBean releasePageBean) {
+        final List<PlatformPageMultiItem> multiItems = new ArrayList<>();
         if (releasePageBean.getModuleList().size() != 0) {
             //记录最后一个组件的id
             long id = releasePageBean.getModuleList().get(releasePageBean.getModuleList().size() - 1).getId();
             int i = 0;
-            for (ReleaseUserBeanPageBean.ModuleListBean module : releasePageBean.getModuleList()) {
+            for (ReleasePageBean.ModuleListBean module : releasePageBean.getModuleList()) {
                 final String widgets_type = module.getTemplateCode();
                 Log.v("accv2", "widgets_type==55" + widgets_type);
                 if ("swiper".equals(widgets_type)) {
-                    multiItems.add(new PlatformPageMultiItemAdUser(CmsHomeAdapter.RICH_TEXT, module));
+                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.RICH_TEXT, module));
                     return multiItems;
                 }
             }
@@ -516,22 +491,26 @@ public class UserCenterFragment extends BaseFragment {
         return multiItems;
     }
 
-    private void bindAdInfo(ReleaseUserBeanPageBean releasePageBean) {
+    private void bindAdInfo(ReleasePageBean releasePageBean) {
         /*cvUserCenterAd.setVisibility(View.VISIBLE);*/
         if (releasePageBean == null || releasePageBean.getModuleList() == null) {
             cvUserCenterAd.setVisibility(View.GONE);
             return;
         }
-        List<PlatformPageMultiItemAdUser> platformPageMultiItemList = transformDataForProvider(releasePageBean);
-        List<PictureListBean> pictureListBeans = null;
+        List<PlatformPageMultiItem> platformPageMultiItemList = transformDataForProvider(releasePageBean);
+        List<PictureListBean> pictureListBeans = new ArrayList<>();
         if (null != platformPageMultiItemList && 0 < platformPageMultiItemList.size()) {
-            PlatformPageMultiItemAdUser platformPageMultiItem = platformPageMultiItemList.get(0);
+            PlatformPageMultiItem platformPageMultiItem = platformPageMultiItemList.get(0);
                 if (null != platformPageMultiItem) {
                     if (null != platformPageMultiItem.getModuleListBean()) {
                         if (null != platformPageMultiItem.getModuleListBean().getTemplateVariable()) {
-                            ReleaseUserBeanPageBean.ModuleListBean moduleListBean = platformPageMultiItem.getModuleListBean();
+                            ReleasePageBean.ModuleListBean moduleListBean = platformPageMultiItem.getModuleListBean();
                             if (null != moduleListBean) {
-                                pictureListBeans = moduleListBean.getTemplateVariable().getList();
+                                List<String> picString = moduleListBean.getTemplateVariable().getList();
+                                Gson gson = new Gson();
+                                for (String pic : picString){
+                                    pictureListBeans.add(gson.fromJson(pic, PictureListBean.class));
+                                }
                             }
                             if (null != pictureListBeans && pictureListBeans.size() > 0) {
                                 //展示ad

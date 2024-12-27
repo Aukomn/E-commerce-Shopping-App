@@ -38,8 +38,6 @@ import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.NewHomeShopAllCateFragment;
-import cn.walmart.app.platform.home.bean.ShopStateBean;
-import cn.walmart.app.platform.home.bean.StorePromotionBean;
 import cn.walmart.app.wemother.search.bean.BusinessTime;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.bean.SearchResultTypeBean;
@@ -301,7 +299,7 @@ public class SearchAllHomeResultFragment extends BaseFragment {
                     JSONObject jsonObject = new JSONObject(result);
                     JSONObject dataJSON = jsonObject.getJSONObject("data");
 
-                    Iterator<String> iterator = dataJSON.keys();
+                    /*Iterator<String> iterator = dataJSON.keys();
                     while (iterator.hasNext()) {
                         String key = iterator.next();
                         String keyJSON = dataJSON.getString(key);
@@ -312,7 +310,7 @@ public class SearchAllHomeResultFragment extends BaseFragment {
                                 obj.setPromotionIconList(tagList);
                             }
                         }
-                    }
+                    }*/
                     //还要查一下券
                     couponThemeListMap(itemList);
 
@@ -366,7 +364,7 @@ public class SearchAllHomeResultFragment extends BaseFragment {
         Map<String, Object> options = new HashMap<>();
         options.put("storeIds", storeList);
 
-        RetrofitClient.getInstance().getNewApiService()
+        /*RetrofitClient.getInstance().getNewApiService()
                 .checkStoreTime(options)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
@@ -391,7 +389,7 @@ public class SearchAllHomeResultFragment extends BaseFragment {
                     setMultiItem(itemList);
 
                     Timber.e(throwable, throwable.getMessage());
-                });
+                });*/
     }
 
     public void setMultiItem(List<ShopBean> itemList) {

@@ -26,7 +26,6 @@ import java.util.List;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import cn.walmart.app.R;
-import cn.walmart.app.group.widget.BannerRelativeLayoutView;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
 import cn.walmart.app.platform.goods.bean.GoodsDetailBean;
 import cn.walmart.app.platform.goods.helper.GoodsDetailCallback;
@@ -41,7 +40,7 @@ public class GoodsBannerView extends IGoodItemView {
     private BaseViewHolderExt holder;
     private SupportFragment fragment;
     private GoodsDetailCallback callback;
-    private BannerRelativeLayoutView view;
+
 
     /**
      * 是否允许放大
@@ -83,31 +82,13 @@ public class GoodsBannerView extends IGoodItemView {
 
     @Override
     public void setData(GoodsDetailBean bean) {
-        view = holder.getView(R.id.banner);
+
         if (bean.bannerBeans.isEmpty()) {
             return;
         }
-        LinearLayout indicatorLayout = holder.getView(R.id.ll_indicator);
-        indicatorLayout.setVisibility(View.VISIBLE);
-        ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-        layoutParams.width = ScreenUtils.getScreenWidth();
+        /*LinearLayout indicatorLayout = holder.getView(R.id.ll_indicator);
+        indicatorLayout.setVisibility(View.VISIBLE);*/
         GoodsBannerBean goodsBannerBean = bean.bannerBeans.get(0);
-        Glide.with(getContext()).asBitmap().load(goodsBannerBean.pictureUrl)
-             .into(new SimpleTarget<Bitmap>() {
-                 @Override
-                 public void onResourceReady(@NonNull @NotNull Bitmap resource,
-                                             @Nullable @org.jetbrains.annotations.Nullable Transition<? super Bitmap> transition) {
-                     try {
-                         int picHeight = (int) (layoutParams.width * (resource.getHeight() * 1f
-                                 / resource.getWidth()));
-                         layoutParams.height = ScreenUtils.getScreenWidth();
-                         view.setLayoutParams(layoutParams);
-                         choiceReadPhoneState(holder, bean.bannerBeans, fragment, picHeight);
-                     } catch (Exception e) {
-                         e.printStackTrace();
-                     }
-                 }
-             });
 
         // 点击进入大图详情
 //        view.setListener((position, data) -> {
@@ -160,7 +141,6 @@ public class GoodsBannerView extends IGoodItemView {
                       if (permissionExplainPopup != null && permissionExplainPopup.isShowing()) {
                           permissionExplainPopup.dismiss();
                       }
-                      view.setMultiItem(helper, item, fragment, picHeight);
                   }
 
                   @Override
@@ -179,8 +159,6 @@ public class GoodsBannerView extends IGoodItemView {
     }
 
     public void needCloseVideo() {
-        if (view != null) {
-            view.stopVideo();
-        }
+
     }
 }

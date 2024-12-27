@@ -57,7 +57,7 @@ import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
-import cn.walmart.app.platform.home.bean.PriceNewBean;
+import cn.walmart.app.wemhome.bean.PriceNewBean;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemutil.ScreenUtils;

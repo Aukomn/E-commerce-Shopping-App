@@ -423,7 +423,7 @@ public class SearchGroupDiscountProvider extends BaseItemProvider<SearchMultiIte
 
                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                     String promotionId = "0";
-                    widgetsGoodsCommonsHelper.clickAddSearchButtonIfLogin(item, Long.parseLong(promotionId));
+                    //widgetsGoodsCommonsHelper.clickAddSearchButtonIfLogin(item, Long.parseLong(promotionId));
 
 
                 });
