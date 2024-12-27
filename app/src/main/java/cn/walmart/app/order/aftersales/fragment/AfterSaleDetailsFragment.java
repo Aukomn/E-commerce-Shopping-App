@@ -849,44 +849,29 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getMyorderdetailreturncancel(EXTRA_CODEID)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
-                .subscribe(new Observer<ResponseBody>() {
-                    @Override
-                    public void onSubscribe(Disposable d) {
-
-                    }
-
-                    @Override
-                    public void onNext(ResponseBody responseBody) {
-                        hideLoading();
-
-                        try {
-                            String results = responseBody.string();
-                            Log.v("=======", "results=" + results);
-                            MyorderdetailreturncancelBean myorderdetailreturncancelBean = new Gson().fromJson(results, MyorderdetailreturncancelBean.class);
-                            if (myorderdetailreturncancelBean.getCode().equals("0")) {
-                                pop();
-                            }
-                            showToast(myorderdetailreturncancelBean.getMessage());
-                        } catch (Exception e) {
-                            e.printStackTrace();
-
+                .subscribe(result -> {
+                    hideLoading();
+                    try {
+                        Log.d("====取消==","=="+result.code);
+                        if (result != null && result.isSuccessful()) {
+                            pop();
                         }
-                    }
+                        showToast(result.getMsg()+"");
 
-                    @Override
-                    public void onError(Throwable e) {
-                        hideLoading();
 
-                        Log.v("--->orderdetailcancel", "results=" + e.getMessage());
-                    }
 
-                    @Override
-                    public void onComplete() {
-                        hideLoading();
+                    } catch (Exception e) {
+                        e.printStackTrace();
+
                     }
+                }, throwable -> {
+                    hideLoading();
+                    Timber.e(throwable, throwable.getMessage());
                 });
+
     }
 
     public void queryarriveStoreTimelist() {

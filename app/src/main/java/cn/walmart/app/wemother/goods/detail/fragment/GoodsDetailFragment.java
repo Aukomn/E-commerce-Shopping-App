@@ -88,7 +88,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     //骨架屏
     private void starShimmerLayout(){
 //        StatusTopBar(true);
-        skeletonScreen = Skeleton.bind(binding.rootContainer)
+        skeletonScreen = Skeleton.bind(binding.nestedScrollView)
                 .load(R.layout.layout_goodsdetail_layout_skeleton)
                 .angle(0)
                 .duration(1200)
