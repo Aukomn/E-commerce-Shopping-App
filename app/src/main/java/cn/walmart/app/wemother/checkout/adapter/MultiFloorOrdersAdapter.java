@@ -28,7 +28,7 @@ import cn.walmart.app.wemwidget.adapter.holder.DataHolder;
 import cn.walmart.app.order.layout.DistributeFeeLayout;
 import cn.walmart.app.order.o2ohome.dialog.DeliveryTimeListDialog;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
-import cn.walmart.app.popup.MultiGoodsDetailPopup;
+import cn.walmart.app.wemother.checkout.popup.MultiGoodsDetailPopup;
 import cn.walmart.app.popup.PlacementLocationTipsPopup;
 import cn.walmart.app.popup.StoreInfoPopup;
 import cn.walmart.app.popup.TemporaryStoragePopup;

@@ -1,4 +1,4 @@
-package cn.walmart.app.popup;
+package cn.walmart.app.wemother.checkout.popup;
 
 import android.content.Context;
 import android.view.View;
@@ -66,9 +66,9 @@ public class MultiGoodsDetailPopup extends BasePopupWindow {
         recycler_view.setOverScrollMode(View.OVER_SCROLL_NEVER);
         if(!StringUtil.isEmpty(orderWeight)){
             if(isSplit){
-                tv_total_weight.setText("包裹"+interestsIndex+"重量约为："+ PriceUtils.zHuan2String2(orderWeight)+"kg");
+                tv_total_weight.setText("包裹"+interestsIndex+"重量约为："+ PriceUtils.zHuan2String(orderWeight)+"kg");
             } else {
-                tv_total_weight.setText("包裹重量约为："+ PriceUtils.zHuan2String2(orderWeight)+"kg");
+                tv_total_weight.setText("包裹重量约为："+ PriceUtils.zHuan2String(orderWeight)+"kg");
             }
         }
     }
