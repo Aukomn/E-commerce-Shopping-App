@@ -160,6 +160,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                         if(dataDTO.getType()==3&&dataDTO.getGoodsReturnType().equals("1")&&!TextUtils.isEmpty(dataDTO.getArriveStoreStartTime())){
                             ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(dataDTO.getOrderCode(), false));
                         }
+                        Log.d("===点击取消==","=="+dataDTO.getReturnStatus());
                         if(dataDTO.getReturnStatus()==4000){
                             getMyorderdetailreturncancel(dataDTO.getId()+"");
                         }
@@ -576,15 +577,20 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
 
                     @Override
                     public void onNext(ResponseBody responseBody) {
+
+                        hideLoading();
                         try {
                             String results = responseBody.string();
-                            Log.d("====取消==","=="+results);
+                            Log.d("====取消==","=="+responseBody.string());
+
                             MyorderdetailreturncancelBean myorderdetailreturncancelBean = new Gson().fromJson(results, MyorderdetailreturncancelBean.class);
                             if (myorderdetailreturncancelBean.getCode().equals("0")) {
                                  page=1;
                                 dataDTOList.clear();
                                 myreverseordercenterquerylist();
                             }
+                            showToast(myorderdetailreturncancelBean.getMessage()+"");
+
                         } catch (Exception e) {
                             e.printStackTrace();
 
@@ -594,6 +600,8 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     @Override
                     public void onError(Throwable e) {
                         Log.v("--->orderdetailcancel","results="+e.getMessage());
+                        hideLoading();
+
                     }
 
                     @Override

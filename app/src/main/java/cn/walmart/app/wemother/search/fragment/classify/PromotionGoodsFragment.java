@@ -60,7 +60,6 @@ import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.helper.IPromotionGoodsCallback;
 import cn.walmart.app.wemother.search.widget.CustomDrawerPopupView;
 import cn.walmart.app.wemother.search.widget.SortPop;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DateUtil;
@@ -877,9 +876,7 @@ public class PromotionGoodsFragment extends BaseFragment implements OnRefreshLis
                 case 0: // 到家商家
                     start(HomeShopDetailsFragment.getInstance(String.valueOf(data.getStoreId())));
                     break;
-                case 3: // 服务类商家
-                    start(NewServiceShopDetailFragment.getInstance(String.valueOf(data.getStoreId())));
-                    break;
+
                 case 1: // 实物类商家
                 case 2: // 跨境购商家
                 case 4: // 全平台

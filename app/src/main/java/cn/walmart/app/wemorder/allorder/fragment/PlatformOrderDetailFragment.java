@@ -135,7 +135,6 @@ import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.popup.PromptReceiveRedEnvelopePopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.popup.TurntablePopup;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
@@ -446,9 +445,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     start(HomeShopDetailsFragment.getInstance(String.valueOf(storeId)));
                 }
                 break;
-            case 3: // 服务类商家
-                start(NewServiceShopDetailFragment.getInstance(String.valueOf(storeId)));
-                break;
+
             case 1: // 实物类商家
             case 2: // 跨境购商家
             case 4: // 全平台

@@ -5,23 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import cn.walmart.app.activities.bean.FloorSelectorBean;
-import cn.walmart.app.activities.bean.FloorStoreListBean;
-import cn.walmart.app.activities.bean.FloorStyleBean;
-import cn.walmart.app.activities.bean.LotteryListBean;
-import cn.walmart.app.activities.bean.LuckDrawBean;
-import cn.walmart.app.address.bean.AddAddressFromBean;
-import cn.walmart.app.address.bean.AddressListBean;
-import cn.walmart.app.address.bean.AddressListItem;
-import cn.walmart.app.arrivalshop.bean.MsgCountBean;
 import cn.walmart.app.base.BaseReq;
-import cn.walmart.app.bean.MainCouponResultBean;
-import cn.walmart.app.bean.Result;
-import cn.walmart.app.bean.Result2;
-import cn.walmart.app.bean.ResultCode;
-import cn.walmart.app.bean.ResultCode2;
-import cn.walmart.app.bean.ShareInfoBean;
-import cn.walmart.app.bean.UpgradeBean;
 import cn.walmart.app.coupon.bean.CouponDetailBean;
 import cn.walmart.app.coupon.bean.CouponUseRecordBean;
 import cn.walmart.app.coupon.bean.GetCouponListBean;
@@ -80,6 +64,14 @@ import cn.walmart.app.o2ohome.shopdetails.bean.PosterListBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.RootCategoryWithNologinBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.StoreSoCountBean;
 import cn.walmart.app.order.aftersales.bean.AfterSalesBean;
+import cn.walmart.app.wemmodel.MainCouponResultBean;
+import cn.walmart.app.wemmodel.MsgCountBean;
+import cn.walmart.app.wemmodel.Result;
+import cn.walmart.app.wemmodel.Result2;
+import cn.walmart.app.wemmodel.ResultCode;
+import cn.walmart.app.wemmodel.ResultCode2;
+import cn.walmart.app.wemmodel.ShareInfoBean;
+import cn.walmart.app.wemmodel.UpgradeBean;
 import cn.walmart.app.wemorder.orderbean.AfterSalesLogisticsBean;
 import cn.walmart.app.order.aftersales.bean.AfterSalesReasonsBean;
 import cn.walmart.app.order.aftersales.bean.AfterSalesResultBean;
@@ -148,12 +140,19 @@ import cn.walmart.app.platform.goods.bean.ServiceBean;
 import cn.walmart.app.platform.goods.bean.ServicePlanBean;
 import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
 import cn.walmart.app.platform.goods.bean.ShuiFeiContent;
-import cn.walmart.app.platform.goods.bean.StockStateBean;
 import cn.walmart.app.wemhome.bean.GoodsDistanceBean;
 import cn.walmart.app.wemhome.bean.HomePopupADListBean;
 import cn.walmart.app.wemhome.bean.HomePromotionBean;
 import cn.walmart.app.wemhome.bean.HomepageStoreBean;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
+import cn.walmart.app.wemother.address.bean.AddAddressFromBean;
+import cn.walmart.app.wemother.address.bean.AddressListBean;
+import cn.walmart.app.wemother.address.bean.AddressListItem;
+import cn.walmart.app.wemother.floor.bean.FloorSelectorBean;
+import cn.walmart.app.wemother.floor.bean.FloorStoreListBean;
+import cn.walmart.app.wemother.floor.bean.FloorStyleBean;
+import cn.walmart.app.wemother.floor.bean.LotteryListBean;
+import cn.walmart.app.wemother.floor.bean.LuckDrawBean;
 import cn.walmart.app.wemother.search.bean.CartExtBean;
 import cn.walmart.app.wemother.search.bean.FuzzySearchEntity;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
@@ -1933,15 +1932,6 @@ public interface ApiService2 {
     Observable<ResultCode<MsgCountBean>> getMsgSummary(@QueryMap Map<String, Object> options);
 
 
-    //地图信息
-    @POST("oms-dataex/transport/api/order/status/query")
-    Observable<ResultCode<DeliverySelectBean>> deliverySelect(@Body Map<String, Object> options);
-
-    //配送查询
-    @POST("oms-dataex/transport/api/deliveryList")
-    Observable<ResultCode<List<DeliverySelectListtBean>>> deliverySelectList(
-            @Body Map<String, Object> options);
-
     //获取骑手位置
     @GET("oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")
     Observable<TransportDataBean> transportGetType(@QueryMap Map<String, Object> options);
@@ -2438,8 +2428,6 @@ public interface ApiService2 {
     @POST("/oms-api/kd100/order/cancel")
     Observable<CancellationBean> kd100OrderCancel(@Body Map<String, Object> options);
 
-    @POST("/back-product-web2/product/mp/queryAreaStockState")
-    Observable<StockStateBean> queryAreaStockState(@Body Map<String, Object> options);
 
     @POST("/ouser-web/api/memberBenefits/listPage")
     Observable<EquityUsageRecordsBean> memberBenefitsListPage(@Body Map<String, Object> options);

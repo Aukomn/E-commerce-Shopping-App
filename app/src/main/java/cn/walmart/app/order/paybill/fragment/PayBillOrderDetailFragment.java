@@ -63,7 +63,6 @@ import cn.walmart.app.popup.PaymentPopup;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.popup.PromptReceiveRedEnvelopePopup;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;
@@ -229,10 +228,7 @@ public class PayBillOrderDetailFragment extends BaseFragment {
             case R.id.iv_goback:
                 pop();
                 break;
-            case R.id.tv_shop:
-                //进入店铺详情
-                start(NewServiceShopDetailFragment.getInstance(String.valueOf(storeId)));
-                break;
+
 
             case R.id.tv_order_code_copy:
                 //点击复制订单号

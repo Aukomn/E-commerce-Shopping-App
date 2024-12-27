@@ -76,7 +76,6 @@ import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.wemother.search.fragment.adapter.SearchResultCateAdapter;
 import cn.walmart.app.wemother.search.helper.SerializableMap;
 import cn.walmart.app.wemother.search.widget.CustomDrawerPopupView;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DialogUtil;
@@ -909,7 +908,6 @@ public class SearchAllGoodsResultFragment extends BaseFragment {
 //                            start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
                             GoodsDetailFragment.startFragment(SearchAllGoodsResultFragment.this, String.valueOf(item.getMpId()));
                         }).setOnClickListener(R.id.ly_store, v -> {
-                    start(NewServiceShopDetailFragment.getInstance(String.valueOf(item.getStoreId())));
                 }).setOnClickListener(R.id.add, v -> {
 
 

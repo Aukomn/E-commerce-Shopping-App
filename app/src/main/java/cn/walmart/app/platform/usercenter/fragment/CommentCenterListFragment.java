@@ -23,7 +23,6 @@ import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
 import cn.walmart.app.order.paybill.fragment.PayBillOrderDetailFragment;
 import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.order.service.fragment.ServiceOrderDetailFragment;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.SpanUtils;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.wemwidget.YJGEmptyView;
@@ -300,9 +299,7 @@ public class CommentCenterListFragment extends BaseFragment {
                     ((SupportFragment) getParentFragment()).start(HomeShopDetailsFragment.getInstance(String.valueOf(storeId)));
                 }
                 break;
-            case 3: // 服务类商家
-                ((SupportFragment) getParentFragment()).start(NewServiceShopDetailFragment.getInstance(String.valueOf(storeId)));
-                break;
+
             case 1: // 实物类商家
             case 2: // 跨境购商家
             case 4: // 全平台

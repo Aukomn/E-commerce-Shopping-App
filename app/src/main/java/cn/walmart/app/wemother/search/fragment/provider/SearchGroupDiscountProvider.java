@@ -61,7 +61,6 @@ import cn.walmart.app.wemother.search.fragment.adapter.SearchResultCateAdapter;
 import cn.walmart.app.wemother.search.fragment.adapter.SearchResultListAdapter;
 import cn.walmart.app.wemother.search.fragment.all.SearchAllGoodsResultFragment;
 import cn.walmart.app.wemother.search.widget.CustomDrawerPopupView;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.ImageLoaderUtil;
@@ -417,7 +416,6 @@ public class SearchGroupDiscountProvider extends BaseItemProvider<SearchMultiIte
 //                            mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
                             GoodsDetailFragment.startFragment(mFragment, String.valueOf(item.getMpId()));
                         }).setOnClickListener(R.id.ly_store, v -> {
-                    mFragment.start(NewServiceShopDetailFragment.getInstance(String.valueOf(item.getStoreId())));
                 }).setOnClickListener(R.id.add, v -> {
 
 

@@ -72,7 +72,6 @@ import cn.walmart.app.wemother.search.widget.CustomDrawerPopupView;
 import cn.walmart.app.wemother.search.widget.ShopDrawerPopupView;
 import cn.walmart.app.wemother.search.widget.ShopFenLeiPop;
 import cn.walmart.app.wemother.search.widget.SortPop;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.JsonHelper;
@@ -1297,9 +1296,7 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
                         ((SupportFragment) getParentFragment()).start(ArrivalShopCmsFragment.getInstance(data.getMerchantId(),data.getStoreId()));
                     }
                     break;
-                case 3: // 服务类商家
-                    ((SupportFragment) getParentFragment()).start(NewServiceShopDetailFragment.getInstance(String.valueOf(data.getStoreId())));
-                    break;
+
                 case 1: // 实物类商家
                 case 2: // 跨境购商家
                 case 4: // 全平台

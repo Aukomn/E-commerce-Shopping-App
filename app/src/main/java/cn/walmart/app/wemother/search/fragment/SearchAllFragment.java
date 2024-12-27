@@ -71,7 +71,6 @@ import cn.walmart.app.wemother.search.helper.IGoodsCallback;
 import cn.walmart.app.wemother.search.widget.CustomDrawerPopupView;
 import cn.walmart.app.wemother.search.widget.FilterView;
 import cn.walmart.app.wemother.search.widget.SortPop;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.AddToCartAnimator;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
@@ -1137,9 +1136,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                         ((SupportFragment) getParentFragment()).start(ArrivalShopCmsFragment.getInstance(data.getMerchantId(), data.getStoreId()));
                     }
                     break;
-                case 3: // 服务类商家
-                    ((SupportFragment) getParentFragment()).start(NewServiceShopDetailFragment.getInstance(String.valueOf(data.getStoreId())));
-                    break;
+
                 case 1: // 实物类商家
                 case 2: // 跨境购商家
                 case 4: // 全平台
