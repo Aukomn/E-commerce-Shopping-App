@@ -21,7 +21,7 @@ import cn.walmart.app.wemother.address.bean.AddressListBean;
 import cn.walmart.app.wemother.address.bean.AddressListItem;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.order.platform.bean.AddressVO;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.DialogUtil;

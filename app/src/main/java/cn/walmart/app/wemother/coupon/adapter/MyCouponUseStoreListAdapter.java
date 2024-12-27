@@ -8,7 +8,7 @@ import java.util.List;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import cn.walmart.app.R;
-import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
+import cn.walmart.app.wemother.coupon.bean.MyCouponDetail2Bean;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 

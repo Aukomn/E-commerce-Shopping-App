@@ -5,7 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 
 import cn.walmart.app.base.App;
-import cn.walmart.app.event.AppEvent;
+import cn.walmart.app.wemmodel.event.AppEvent;
 
 import org.greenrobot.eventbus.EventBus;
 

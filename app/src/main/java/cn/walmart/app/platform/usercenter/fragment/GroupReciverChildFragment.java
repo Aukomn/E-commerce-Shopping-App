@@ -14,7 +14,7 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.event.GroupListEvent;
+import cn.walmart.app.wemmodel.event.GroupListEvent;
 import cn.walmart.app.platform.usercenter.adapters.ZiTiItemAdapter;
 import cn.walmart.app.platform.usercenter.bean.GroupReciverBean;
 import cn.walmart.app.wemwidget.YJGEmptyView;

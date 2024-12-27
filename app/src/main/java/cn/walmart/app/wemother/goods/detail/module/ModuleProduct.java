@@ -48,7 +48,7 @@ import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.databinding.LayoutStandardImageItemBinding;
 import cn.walmart.app.databinding.ModuleProductBinding;
 import cn.walmart.app.wemother.goods.detail.adapter.BannerMultipleTypesAdapter;

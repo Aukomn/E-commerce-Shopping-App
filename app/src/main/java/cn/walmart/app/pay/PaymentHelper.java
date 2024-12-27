@@ -7,7 +7,7 @@ import org.greenrobot.eventbus.EventBus;
 
 import java.util.HashMap;
 
-import cn.walmart.app.event.PayEvent;
+import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.pay.channel.AliPay;
 import cn.walmart.app.pay.channel.DepositPay;
 import cn.walmart.app.pay.channel.IPay;

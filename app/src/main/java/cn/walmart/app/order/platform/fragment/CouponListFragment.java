@@ -23,12 +23,12 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.Result2;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.wemmodel.Result2;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemother.coupon.MyCouponDetail2Fragment;
 import cn.walmart.app.wemutil.AmountUtil;
-import cn.walmart.app.event.OrderCouponSelectEvent;
+import cn.walmart.app.wemmodel.event.OrderCouponSelectEvent;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.order.platform.dialog.CouponListDialog;
 import cn.walmart.app.utils.DateUtil;
@@ -479,9 +479,9 @@ public class CouponListFragment extends BaseFragment {
             if (item.getAppCanUse() && item.getStoreCanUse()) {
                 helper.setText(R.id.tv_coupons_use, "APP可用 | 门店可用");
             } else if (item.getAppCanUse()) {
-                helper.setText(R.id.tv_coupons_use, "APP可用");
+                helper.setText(R.id.tv_coupons_use, "仅APP可用");
             } else if (item.getStoreCanUse()) {
-                helper.setText(R.id.tv_coupons_use, "门店可用");
+                helper.setText(R.id.tv_coupons_use, "仅门店可用");
             } else {
                 helper.setText(R.id.tv_coupons_use, "");
             }

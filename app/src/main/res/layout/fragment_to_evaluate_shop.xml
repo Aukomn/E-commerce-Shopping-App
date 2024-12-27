@@ -306,7 +306,7 @@
             android:text="匿名评价"
             android:textColor="#222222"
             android:textSize="14dp" />
-        <cn.walmart.app.widget.StateButton
+        <TextView
             android:id="@+id/commit_btn"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_40"
@@ -314,13 +314,9 @@
             android:text="提交评价"
             android:textSize="16dp"
             android:layout_marginRight="@dimen/dp_16"
-            app:normalBackgroundColor="@color/color_0787f3"
-            app:normalTextColor="@color/color_white"
-            app:pressedBackgroundColor="@color/color_b1b1b1"
-            app:pressedTextColor="@color/color_white"
-            app:radius="@dimen/dp_25"
-            app:unableBackgroundColor="@color/color_999999"
-            app:unableTextColor="@color/color_white" />
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:background="@drawable/cimmit_bt_bgtj" />
     </LinearLayout>
 
 </LinearLayout>

@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.util.Objects;
 
 import cn.walmart.app.base.App;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.StringUtil;

@@ -62,9 +62,9 @@ import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.ShareInfoBean;
+import cn.walmart.app.wemmodel.ShareInfoBean;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
-import cn.walmart.app.event.OrderEvent;
+import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.group.bean.ShareRequestItem;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
@@ -86,7 +86,6 @@ import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.popup.PromptReceiveRedEnvelopePopup;
 import cn.walmart.app.popup.ShareNavPopup;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.wemutil.ColorUtil;
@@ -372,14 +371,7 @@ public class ServiceOrderDetailFragment extends BaseFragment {
                 //取消订单
                 cancelOrder(detailInfo.getOrderCode(), true);
                 break;
-            case R.id.ll_shop_name:
-            case R.id.ll_shop_name_2:
-                //进入店铺详情
-                if(detailInfo.getOrderSource() == 6){
-                    return;
-                }
-                start(NewServiceShopDetailFragment.getInstance(String.valueOf(storeId)));
-                break;
+
             case R.id.iv_goback:
                 pop();
 //

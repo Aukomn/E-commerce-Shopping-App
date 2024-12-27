@@ -12,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerVertical="true"
-        android:text="发票信息"
+        android:text="发票"
         android:textColor="@color/color_333333"
         android:textSize="13sp" />
 

@@ -38,7 +38,7 @@ import java.util.concurrent.TimeUnit;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
+import cn.walmart.app.wemother.shop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
@@ -54,7 +54,6 @@ import cn.walmart.app.popup.AfterSalesLogisticsTracePopup;
 import cn.walmart.app.popup.ContactPopup;
 import cn.walmart.app.popup.LogisticsFillPopup;
 import cn.walmart.app.popup.PromptPopup;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.PriceUtils;
@@ -214,9 +213,7 @@ public class AfterSalesDetailFragment extends BaseFragment {
                     start(HomeShopDetailsFragment.getInstance(String.valueOf(storeId)));
                 }
                 break;
-            case 3: // 服务类商家
-                start(NewServiceShopDetailFragment.getInstance(String.valueOf(storeId)));
-                break;
+
             case 1: // 实物类商家
             case 2: // 跨境购商家
             case 4: // 全平台

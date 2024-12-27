@@ -15,7 +15,7 @@ import androidx.annotation.Nullable;
 import com.gyf.immersionbar.ImmersionBar;
 
 import cn.walmart.app.R;
-import cn.walmart.app.event.LoginSuccessEvent;
+import cn.walmart.app.wemmodel.event.LoginSuccessEvent;
 import cn.walmart.app.login.AccountHelper;
 //import cn.walmart.app.utils.PushUtils;
 

@@ -54,7 +54,7 @@ import cn.walmart.app.wemother.address.model.PoiInfo;
 import cn.walmart.app.wemother.address.widget.ZpPhoneEditText;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;

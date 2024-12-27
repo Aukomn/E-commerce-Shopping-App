@@ -71,12 +71,12 @@ import cn.walmart.app.wemother.ShopAddressSelectFragment;
 import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.event.AddressChangeSuccessEvent;
-import cn.walmart.app.event.MainTabSelectEvent;
-import cn.walmart.app.event.OrderCouponSelectEvent;
-import cn.walmart.app.event.PayEvent;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemutil.constant.SysGlobal;
+import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
+import cn.walmart.app.wemmodel.event.MainTabSelectEvent;
+import cn.walmart.app.wemmodel.event.OrderCouponSelectEvent;
+import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.order.groupbuy.bean.MerchantSelfBean;
 import cn.walmart.app.order.groupbuy.dialog.SelectShipperPointDialog;
 import cn.walmart.app.order.layout.BottomSubmitLayout;
@@ -1272,7 +1272,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 tv_distribute_fee.setText("+￥" + PriceUtils.zHuan22(freightAmount));
             } else {
                 dfl_distribute_fee.setVisibility(View.VISIBLE);
-                tv_distribute_fee.setText("免配送费");
+                tv_distribute_fee.setText("免运费");
             }
             setPaymentChannelVOList(PayGatewayInfo.getInstance().getPayGatewayListNew(payGatewayList, false, false));
             List<WalmartCheckoutBean> checkoutBeanList = new ArrayList<>();

@@ -19,7 +19,6 @@ import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.platform.usercenter.bean.CollectShopInfoBean;
 import cn.walmart.app.platform.usercenter.bean.CollectionShopBean;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
@@ -121,9 +120,7 @@ public class MyCollectionShopsFragment extends BaseFragment {
             case 0: // 到家商家
                 ((SupportFragment) getParentFragment()).start(HomeShopDetailsFragment.getInstance(String.valueOf(storeId)));
                 break;
-            case 3: // 服务类商家
-                ((SupportFragment) getParentFragment()).start(NewServiceShopDetailFragment.getInstance(String.valueOf(storeId)));
-                break;
+
             case 1: // 实物类商家
             case 2: // 跨境购商家
             case 4: // 全平台

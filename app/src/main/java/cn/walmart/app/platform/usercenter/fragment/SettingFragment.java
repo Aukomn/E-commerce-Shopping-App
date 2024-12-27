@@ -45,7 +45,7 @@ import cn.walmart.app.wemother.address.fragment.AddressManagerFragment;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.event.UserEvent;
+import cn.walmart.app.wemmodel.event.UserEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.order.platform.dialog.IdCardVerifyPopup;

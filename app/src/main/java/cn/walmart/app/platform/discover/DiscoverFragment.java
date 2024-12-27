@@ -6,7 +6,7 @@ import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.coupon.fragment.GetCouponFragment;
+import cn.walmart.app.wemother.coupon.fragment.GetCouponFragment;
 
 
 public class DiscoverFragment extends BaseFragment {

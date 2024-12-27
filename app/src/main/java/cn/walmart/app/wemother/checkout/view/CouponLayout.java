@@ -66,7 +66,7 @@ public class CouponLayout extends LinearLayout {
         tvChoiceCoupons.setVisibility(isBestCoupon ? VISIBLE : GONE);
         tvChoiceCoupons.setText(bestCouponSize > 1 ? getContext().getString(R.string.already_best_coupon_group) : getContext().getString(R.string.already_best_coupon));
         if (discountAmount <= 0) {
-            tvCouponsPrice.setText("暂无可用优惠券");
+            tvCouponsPrice.setText("请选择优惠券");
             tvCouponsPrice.setTextColor(Color.parseColor("#888E91"));
             tvChoiceCoupons.setVisibility(GONE);
         } else {

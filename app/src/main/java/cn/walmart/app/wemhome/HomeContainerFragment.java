@@ -15,7 +15,7 @@ import org.greenrobot.eventbus.ThreadMode;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.event.HomeContainerEvent;
+import cn.walmart.app.wemmodel.event.HomeContainerEvent;
 
 public class HomeContainerFragment extends BaseFragment {
 

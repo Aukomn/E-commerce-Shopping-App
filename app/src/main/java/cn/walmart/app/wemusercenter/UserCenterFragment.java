@@ -41,6 +41,8 @@ import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.youth.banner.Banner;
 import com.youth.banner.indicator.CircleIndicator;
+import com.youth.banner.indicator.RectangleIndicator;
+import com.youth.banner.indicator.RoundLinesIndicator;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -62,22 +64,22 @@ import cn.walmart.app.wemusercenter.dialog.MoneyCardDialog;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
-import cn.walmart.app.wemwidget.GoodsListItemAdapter;
+import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
 import cn.walmart.app.wemother.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
-import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemother.MyCouponFragment;
-import cn.walmart.app.event.AddressChangeSuccessEvent;
+import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 
-import cn.walmart.app.event.CartNumberEvent;
-import cn.walmart.app.event.UserEvent;
+import cn.walmart.app.wemmodel.event.CartNumberEvent;
+import cn.walmart.app.wemmodel.event.UserEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.login.bean.UserInfoBean;
@@ -109,6 +111,7 @@ import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.recycleView.CategoryRefreshNextFooter;
+import cn.walmart.app.widget.indicator.MyRectangleIndicator;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -531,7 +534,8 @@ public class UserCenterFragment extends BaseFragment {
                 }
             }
         });
-        lyUserCenterAd.setIndicator(new CircleIndicator(getContext()));
+       // lyUserCenterAd.setIndicator(new CircleIndicator(getContext()));
+        lyUserCenterAd.setIndicator(new MyRectangleIndicator(getContext()));
         lyUserCenterAd.setAdapter(mBannerAdapter);
     }
 

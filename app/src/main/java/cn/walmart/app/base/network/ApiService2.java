@@ -5,33 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import cn.walmart.app.wemother.floor.bean.FloorSelectorBean;
-import cn.walmart.app.wemother.floor.bean.FloorStoreListBean;
-import cn.walmart.app.wemother.floor.bean.FloorStyleBean;
-import cn.walmart.app.wemother.floor.bean.LotteryListBean;
-import cn.walmart.app.wemother.floor.bean.LuckDrawBean;
-import cn.walmart.app.wemother.address.bean.AddAddressFromBean;
-import cn.walmart.app.wemother.address.bean.AddressListBean;
-import cn.walmart.app.wemother.address.bean.AddressListItem;
-import cn.walmart.app.arrivalshop.bean.MsgCountBean;
 import cn.walmart.app.base.BaseReq;
-import cn.walmart.app.bean.MainCouponResultBean;
-import cn.walmart.app.bean.Result;
-import cn.walmart.app.bean.Result2;
-import cn.walmart.app.bean.ResultCode;
-import cn.walmart.app.bean.ResultCode2;
-import cn.walmart.app.bean.ShareInfoBean;
-import cn.walmart.app.bean.UpgradeBean;
-import cn.walmart.app.coupon.bean.CouponDetailBean;
-import cn.walmart.app.coupon.bean.CouponUseRecordBean;
-import cn.walmart.app.coupon.bean.GetCouponListBean;
-import cn.walmart.app.coupon.bean.GetCouponNumBean;
-import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
-import cn.walmart.app.coupon.bean.MyCouponDetailBean;
-import cn.walmart.app.coupon.bean.MyCouponListBean;
-import cn.walmart.app.depositcard.bean.DepositCardBillItemBean;
-import cn.walmart.app.depositcard.bean.DepositCardCodeBean;
-import cn.walmart.app.depositcard.bean.DepositCardItemBean;
 import cn.walmart.app.group.bean.ApplyRefundBean;
 import cn.walmart.app.group.bean.ChiefPromotionBean;
 import cn.walmart.app.group.bean.CommunityCouponsBean;
@@ -91,9 +65,6 @@ import cn.walmart.app.order.comment.bean.CommentGoodsBean;
 import cn.walmart.app.order.comment.bean.QSInfoBean;
 import cn.walmart.app.order.groupbuy.bean.MerchantSelfBean;
 import cn.walmart.app.order.groupbuy.bean.SearchSelfStationBean;
-import cn.walmart.app.order.map.DeliverySelectBean;
-import cn.walmart.app.order.map.DeliverySelectListtBean;
-import cn.walmart.app.order.map.LogisticInfoDataBean;
 import cn.walmart.app.order.o2ohome.model.DeliveryTimeBean;
 import cn.walmart.app.order.o2ohome.model.JiJiBaoBean;
 import cn.walmart.app.order.o2ohome.model.SubmitOrderBean;
@@ -214,6 +185,14 @@ import cn.walmart.app.wemhome.bean.HomepageStoreBean;
 import cn.walmart.app.wemhome.bean.MyCouponItemBean;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemmodel.CartAdSourceBean;
+import cn.walmart.app.wemmodel.MainCouponResultBean;
+import cn.walmart.app.wemmodel.MsgCountBean;
+import cn.walmart.app.wemmodel.Result;
+import cn.walmart.app.wemmodel.Result2;
+import cn.walmart.app.wemmodel.ResultCode;
+import cn.walmart.app.wemmodel.ResultCode2;
+import cn.walmart.app.wemmodel.ShareInfoBean;
+import cn.walmart.app.wemmodel.UpgradeBean;
 import cn.walmart.app.wemorder.allorder.bean.JdReturnTypeBean;
 import cn.walmart.app.wemorder.allorder.bean.MyreverseordercenterRequest;
 import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
@@ -222,9 +201,28 @@ import cn.walmart.app.wemorder.allorder.bean.TipsColorBean;
 import cn.walmart.app.wemorder.allorder.bean.VerificationRecordOrderBean;
 import cn.walmart.app.wemorder.orderbean.AfterSalesLogisticsBean;
 import cn.walmart.app.wemorder.orderbean.DeliveryPSListtBean;
+import cn.walmart.app.wemorder.orderbean.LogisticInfoDataBean;
 import cn.walmart.app.wemorder.orderbean.TransportDataBean;
+import cn.walmart.app.wemother.address.bean.AddAddressFromBean;
+import cn.walmart.app.wemother.address.bean.AddressListBean;
+import cn.walmart.app.wemother.address.bean.AddressListItem;
 import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
+import cn.walmart.app.wemother.coupon.bean.CouponDetailBean;
+import cn.walmart.app.wemother.coupon.bean.CouponUseRecordBean;
+import cn.walmart.app.wemother.coupon.bean.GetCouponListBean;
+import cn.walmart.app.wemother.coupon.bean.GetCouponNumBean;
+import cn.walmart.app.wemother.coupon.bean.MyCouponDetail2Bean;
+import cn.walmart.app.wemother.coupon.bean.MyCouponDetailBean;
+import cn.walmart.app.wemother.coupon.bean.MyCouponListBean;
+import cn.walmart.app.wemother.depositcard.bean.DepositCardBillItemBean;
+import cn.walmart.app.wemother.depositcard.bean.DepositCardCodeBean;
+import cn.walmart.app.wemother.depositcard.bean.DepositCardItemBean;
+import cn.walmart.app.wemother.floor.bean.FloorSelectorBean;
+import cn.walmart.app.wemother.floor.bean.FloorStoreListBean;
+import cn.walmart.app.wemother.floor.bean.FloorStyleBean;
+import cn.walmart.app.wemother.floor.bean.LotteryListBean;
+import cn.walmart.app.wemother.floor.bean.LuckDrawBean;
 import cn.walmart.app.wemother.goods.detail.model.EvaluateTag;
 import cn.walmart.app.wemother.goods.detail.model.GoodsDelivery;
 import cn.walmart.app.wemother.goods.detail.model.ReceiveCoupon;
@@ -1933,15 +1931,6 @@ public interface ApiService2 {
     @GET("api/social/vl/message/getMsgSummary")
     Observable<ResultCode<MsgCountBean>> getMsgSummary(@QueryMap Map<String, Object> options);
 
-
-    //地图信息
-    @POST("oms-dataex/transport/api/order/status/query")
-    Observable<ResultCode<DeliverySelectBean>> deliverySelect(@Body Map<String, Object> options);
-
-    //配送查询
-    @POST("oms-dataex/transport/api/deliveryList")
-    Observable<ResultCode<List<DeliverySelectListtBean>>> deliverySelectList(
-            @Body Map<String, Object> options);
 
     //获取骑手位置
     @GET("oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")

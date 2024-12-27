@@ -27,7 +27,7 @@ import java.util.Map;
 import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.event.UserEvent;
+import cn.walmart.app.wemmodel.event.UserEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.VerificationCodeView;

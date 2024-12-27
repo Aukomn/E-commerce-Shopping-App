@@ -13,7 +13,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.event.OrderCouponSelectEvent;
+import cn.walmart.app.wemmodel.event.OrderCouponSelectEvent;
 import cn.walmart.app.wemother.checkout.fragment.CheckoutBaseFragment;
 import cn.walmart.app.order.layout.BottomSubmitLayout;
 import cn.walmart.app.wemother.checkout.view.CouponLayout;

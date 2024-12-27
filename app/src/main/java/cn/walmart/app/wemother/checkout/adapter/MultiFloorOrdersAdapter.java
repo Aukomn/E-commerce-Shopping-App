@@ -24,7 +24,7 @@ import com.makeramen.roundedimageview.RoundedImageView;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.bundle.DataHolder;
+import cn.walmart.app.wemwidget.adapter.holder.DataHolder;
 import cn.walmart.app.order.layout.DistributeFeeLayout;
 import cn.walmart.app.order.o2ohome.dialog.DeliveryTimeListDialog;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
