@@ -1,8 +1,6 @@
 package cn.walmart.app.platform.goods.bean;
 
 
-import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
-
 import java.util.List;
 
 public class GoodsDetailEntity {

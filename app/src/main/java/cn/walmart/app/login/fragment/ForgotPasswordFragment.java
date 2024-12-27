@@ -13,12 +13,10 @@ import android.webkit.WebView;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
-import com.dx.mobile.captcha.DXCaptchaEvent;
 import com.dx.mobile.captcha.DXCaptchaListener;
 import com.gyf.immersionbar.ImmersionBar;
 import com.tencent.mm.opensdk.utils.Log;

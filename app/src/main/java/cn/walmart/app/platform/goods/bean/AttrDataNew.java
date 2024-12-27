@@ -1,6 +1,5 @@
 package cn.walmart.app.platform.goods.bean;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class AttrDataNew {

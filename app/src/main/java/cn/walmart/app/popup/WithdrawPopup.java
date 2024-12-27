@@ -2,10 +2,8 @@ package cn.walmart.app.popup;
 
 import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
@@ -13,7 +11,6 @@ import android.widget.TextView;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.utils.PriceUtils;
 
 /**
  * 注销确认

@@ -25,8 +25,8 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import org.greenrobot.eventbus.EventBus;
 
 import cn.walmart.app.R;
-import cn.walmart.app.baseadapter.BaseRVAdapter;
-import cn.walmart.app.event.OrderEvent;
+import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
+import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemorder.allorder.bean.OrderListEntity;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.GlideUtils;
@@ -136,7 +136,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             }
 
             @Override
-            public void onBind(cn.walmart.app.baseadapter.BaseViewHolder holder2, int position) {
+            public void onBind(cn.walmart.app.wemwidget.adapter.holder.BaseViewHolder holder2, int position) {
                 ImageView imageView = holder2.getView(R.id.imageView);
 
                 if(item.orderSource==19){

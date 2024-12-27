@@ -2,8 +2,6 @@ package cn.walmart.app.order.o2ohome.fragment;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
-import android.text.Html;
-import android.text.TextUtils;
 import android.view.View;
 import android.widget.TextView;
 
@@ -12,18 +10,9 @@ import androidx.annotation.Nullable;
 import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.utils.ToastUtil;
-
-import java.util.HashMap;
-import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
-import timber.log.Timber;
 
 public class VipAgreementInfoFragment extends BaseFragment {
 

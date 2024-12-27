@@ -18,12 +18,12 @@ import androidx.annotation.NonNull;
 import com.bumptech.glide.Glide;
 import com.makeramen.roundedimageview.RoundedImageView;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import com.willy.ratingbar.ScaleRatingBar;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.event.RefreshCollectionGoodsInfo;
-import cn.walmart.app.event.RefreshCollectionInfo;
+import cn.walmart.app.wemmodel.event.RefreshCollectionGoodsInfo;
+import cn.walmart.app.wemmodel.event.RefreshCollectionInfo;
 import cn.walmart.app.service.shopdetails.bean.ServiceShopInfoBean;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.service.shopdetails.fragment.ServiceShopQualificationsFragment;
@@ -41,7 +41,6 @@ import java.util.Map;
 
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 import okhttp3.MediaType;
 import okhttp3.RequestBody;
 import timber.log.Timber;

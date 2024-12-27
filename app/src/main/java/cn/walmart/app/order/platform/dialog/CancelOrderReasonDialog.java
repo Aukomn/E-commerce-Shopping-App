@@ -2,24 +2,18 @@ package cn.walmart.app.order.platform.dialog;
 
 import android.app.Dialog;
 import android.content.Context;
-import android.util.Log;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
-import android.widget.CheckBox;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.blankj.utilcode.util.ScreenUtils;
-import com.chad.library.adapter.base.BaseQuickAdapter;
+
 import cn.walmart.app.R;
-import cn.walmart.app.baseadapter.BaseRVAdapter;
-import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.databinding.DialogCancelOrderReasonBinding;
 import cn.walmart.app.order.platform.adapter.CancelOrderReasonAdapter;
 import cn.walmart.app.order.platform.bean.CancelOrderReason;

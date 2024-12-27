@@ -1,7 +1,6 @@
 package cn.walmart.app.wemother.search.widget;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -10,7 +9,6 @@ import androidx.annotation.NonNull;
 
 import com.lxj.xpopup.core.DrawerPopupView;
 import cn.walmart.app.R;
-import com.zyl.customrangeseekbar.CustomRangeSeekBar;
 
 /**
  * Description: 自定义抽屉弹窗

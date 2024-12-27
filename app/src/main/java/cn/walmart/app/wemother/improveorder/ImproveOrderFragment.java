@@ -33,8 +33,8 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 import cn.walmart.app.wemcategory.data.CategoryProductReq;
 
-import cn.walmart.app.dialog.BaseBottomSheetDialog;
-import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.wemwidget.dialog.BaseBottomSheetDialog;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.platform.goods.bean.AddCartReq;

@@ -14,7 +14,6 @@ import io.supercharge.shimmerlayout.ShimmerLayout;
 import androidx.annotation.ColorRes;
 import androidx.annotation.IntRange;
 import androidx.annotation.LayoutRes;
-import androidx.annotation.ArrayRes;
 
 
 public class ViewSkeletonScreen implements SkeletonScreen {

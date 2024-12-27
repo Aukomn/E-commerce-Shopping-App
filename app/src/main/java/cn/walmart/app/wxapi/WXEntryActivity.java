@@ -25,8 +25,8 @@ import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import org.greenrobot.eventbus.EventBus;
 
 import cn.walmart.app.base.Constant;
-import cn.walmart.app.event.AuthEvent;
-import cn.walmart.app.event.PayEvent;
+import cn.walmart.app.wemmodel.event.AuthEvent;
+import cn.walmart.app.wemmodel.event.PayEvent;
 
 
 /**

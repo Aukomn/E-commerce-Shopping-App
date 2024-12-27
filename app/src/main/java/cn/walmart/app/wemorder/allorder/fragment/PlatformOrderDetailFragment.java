@@ -74,9 +74,9 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.activities.bean.LotteryListBean;
-import cn.walmart.app.activities.view.JudgeNestedScrollView;
-import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
+import cn.walmart.app.wemother.floor.bean.LotteryListBean;
+import cn.walmart.app.wemwidget.JudgeNestedScrollView;
+import cn.walmart.app.wemother.shop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -84,18 +84,17 @@ import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.baseadapter.BaseRVAdapter;
-import cn.walmart.app.baseadapter.BaseViewHolder;
-import cn.walmart.app.bean.ShareInfoBean;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
+import cn.walmart.app.wemwidget.adapter.holder.BaseViewHolder;
+import cn.walmart.app.wemmodel.ShareInfoBean;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.databinding.PlatformOrderDetailFragmentBinding;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
-import cn.walmart.app.event.OrderButtonEvent;
-import cn.walmart.app.event.OrderEvent;
-import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.wemmodel.event.OrderButtonEvent;
+import cn.walmart.app.wemmodel.event.OrderEvent;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
-import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.bean.ShareRequestItem;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
@@ -136,7 +135,6 @@ import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.popup.PromptReceiveRedEnvelopePopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.popup.TurntablePopup;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
@@ -447,9 +445,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     start(HomeShopDetailsFragment.getInstance(String.valueOf(storeId)));
                 }
                 break;
-            case 3: // 服务类商家
-                start(NewServiceShopDetailFragment.getInstance(String.valueOf(storeId)));
-                break;
+
             case 1: // 实物类商家
             case 2: // 跨境购商家
             case 4: // 全平台

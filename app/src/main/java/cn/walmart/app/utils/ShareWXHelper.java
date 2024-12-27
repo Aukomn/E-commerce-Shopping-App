@@ -2,7 +2,6 @@ package cn.walmart.app.utils;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.util.Log;
 
 
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;

@@ -15,7 +15,6 @@ import androidx.annotation.NonNull;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.AppBaseContainer;

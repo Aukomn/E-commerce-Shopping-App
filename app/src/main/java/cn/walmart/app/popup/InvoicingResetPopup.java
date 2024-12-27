@@ -1,14 +1,11 @@
 package cn.walmart.app.popup;
 
-import android.app.Activity;
 import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
@@ -18,13 +15,11 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.platform.usercenter.bean.InvoicingListBean;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.SeaEditText;
 import cn.walmart.app.widget.StateButton;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import butterknife.BindView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 

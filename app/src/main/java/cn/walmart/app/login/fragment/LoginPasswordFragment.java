@@ -1,7 +1,6 @@
 package cn.walmart.app.login.fragment;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
@@ -24,11 +23,10 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
-import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.event.LoginSuccessEvent;
+import cn.walmart.app.wemmodel.event.LoginSuccessEvent;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.MD5Utils;
 

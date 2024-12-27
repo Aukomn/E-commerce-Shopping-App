@@ -3,7 +3,7 @@ package cn.walmart.app.order.o2ohome.model;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.utils.TimeUtils;
 
 import java.util.Calendar;

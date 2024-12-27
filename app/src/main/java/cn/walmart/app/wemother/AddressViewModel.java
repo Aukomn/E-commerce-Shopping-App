@@ -18,13 +18,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import cn.walmart.app.address.bean.AddressListBean;
-import cn.walmart.app.address.bean.AddressListItem;
+import cn.walmart.app.wemother.address.bean.AddressListBean;
+import cn.walmart.app.wemother.address.bean.AddressListItem;
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.event.AddressChangeSuccessEvent;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;

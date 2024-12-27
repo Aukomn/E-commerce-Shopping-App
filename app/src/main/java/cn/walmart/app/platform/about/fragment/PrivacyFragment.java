@@ -7,10 +7,7 @@ import android.widget.ImageView;
 import android.widget.RelativeLayout;
 
 import com.gyf.immersionbar.ImmersionBar;
-import com.trello.rxlifecycle3.android.ActivityEvent;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-
-import org.greenrobot.eventbus.EventBus;
 
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -22,8 +19,6 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.event.PrivacyEvent;
-import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.launcher.ProtocolDetailActivity;
 import cn.walmart.app.launcher.bean.EntryTerm;
 import io.reactivex.Observable;

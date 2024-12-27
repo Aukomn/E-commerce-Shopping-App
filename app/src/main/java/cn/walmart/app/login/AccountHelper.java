@@ -13,8 +13,8 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.walmartCookie;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.event.UserInfoSavedEvent;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.event.UserInfoSavedEvent;
 import cn.walmart.app.login.bean.MemberInfoBean;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
@@ -60,11 +60,9 @@ public class AccountHelper {
     private OnLoginHandler loginHandler;
 
     private AccountHelper() {
-//        this.token = KeyStoreDecryption.getInstance()
-//                .decrypt(CacheUtil.loadPrefsString(App.getInstance(),
-//                        "com.yijiago.user.token", ""));
-        this.token = CacheUtil.loadPrefsString(App.getInstance(),
-                        "com.yijiago.user.token", "");
+        this.token=KeyStoreDecryption.getInstance()
+                .decrypt(CacheUtil.loadPrefsString(App.getInstance(),
+                        "com.yijiago.user.token", ""));
         this.shopcart = new Shopcart();
     }
 
@@ -128,8 +126,8 @@ public class AccountHelper {
 //                });
         //}
 
-//        String encrypt = KeyStoreDecryption.getInstance().encrypt(token);
-        CacheUtil.savePrefs(App.getInstance(), "com.yijiago.user.token", token);
+        String encrypt = KeyStoreDecryption.getInstance().encrypt(token);
+        CacheUtil.savePrefs(App.getInstance(), "com.yijiago.user.token", encrypt);
 
     }
 

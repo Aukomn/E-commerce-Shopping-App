@@ -1,10 +1,7 @@
 package cn.walmart.app.popup;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
-import android.text.TextUtils;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -15,8 +12,6 @@ import com.haibin.calendarview.Calendar;
 import com.haibin.calendarview.CalendarView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.group.bean.FilterParamBean;
-import cn.walmart.app.widget.SeaEditText;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;

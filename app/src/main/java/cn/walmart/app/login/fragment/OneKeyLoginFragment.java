@@ -13,11 +13,9 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 
 import com.gyf.immersionbar.ImmersionBar;
-import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.event.LoginSuccessEvent;
-import cn.walmart.app.event.UserEvent;
+import cn.walmart.app.wemmodel.event.LoginSuccessEvent;
 import cn.walmart.app.login.AccountHelper;
 //import cn.walmart.app.utils.PushUtils;
 
@@ -27,8 +25,7 @@ import org.greenrobot.eventbus.ThreadMode;
 
 import butterknife.BindView;
 //import cn.jpush.android.api.JPushInterface;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
+
 
 public class OneKeyLoginFragment extends LoginBaseFragment implements View.OnClickListener {
 

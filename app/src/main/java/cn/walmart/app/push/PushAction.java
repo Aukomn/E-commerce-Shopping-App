@@ -21,7 +21,7 @@ import cn.walmart.app.MainActivity;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.wemother.MyCouponFragment;
-import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.messagecenter.model.entity.MsgItem;
 import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.wemhome.MainFragment;

@@ -2,15 +2,12 @@ package cn.walmart.app.platform.about.dialog;
 
 import android.Manifest;
 import android.app.Activity;
-import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
-import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.single.BasePermissionListener;
@@ -18,7 +15,7 @@ import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 
 import cn.walmart.app.R;
-import cn.walmart.app.dialog.BottomDialog;
+import cn.walmart.app.wemwidget.dialog.BottomDialog;
 import cn.walmart.app.utils.AppUtil;
 
 public class ServiceDialog extends BottomDialog {

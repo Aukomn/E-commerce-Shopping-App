@@ -859,14 +859,16 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                     @Override
                     public void onNext(ResponseBody responseBody) {
+                        hideLoading();
+
                         try {
                             String results = responseBody.string();
-                            Log.v("--->orderdetailcancel", "results=" + results);
+                            Log.v("=======", "results=" + results);
                             MyorderdetailreturncancelBean myorderdetailreturncancelBean = new Gson().fromJson(results, MyorderdetailreturncancelBean.class);
                             if (myorderdetailreturncancelBean.getCode().equals("0")) {
                                 pop();
                             }
-                            ToastUtils.showLong(myorderdetailreturncancelBean.getMessage());
+                            showToast(myorderdetailreturncancelBean.getMessage());
                         } catch (Exception e) {
                             e.printStackTrace();
 
@@ -875,6 +877,8 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                     @Override
                     public void onError(Throwable e) {
+                        hideLoading();
+
                         Log.v("--->orderdetailcancel", "results=" + e.getMessage());
                     }
 

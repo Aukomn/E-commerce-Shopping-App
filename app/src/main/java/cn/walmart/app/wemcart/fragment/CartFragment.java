@@ -62,16 +62,16 @@ import cn.walmart.app.base.network.HttpObserver2;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemother.CmsFormatFragment;
 import cn.walmart.app.shimmerlayout.Skeleton;
 import cn.walmart.app.shimmerlayout.SkeletonScreen;
 import cn.walmart.app.wemother.AddressEditFragment;
 import cn.walmart.app.wemother.ShopAddressSelectFragment;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
-import cn.walmart.app.event.AddressChangeSuccessEvent;
-import cn.walmart.app.event.CartNumberEvent;
-import cn.walmart.app.event.MainTabSelectEvent;
+import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
+import cn.walmart.app.wemmodel.event.CartNumberEvent;
+import cn.walmart.app.wemmodel.event.MainTabSelectEvent;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
@@ -1653,7 +1653,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             TextView change_trans = baseViewHolder.getView(R.id.change_trans);
             TextView price = baseViewHolder.getView(R.id.price);
             TextView price_tip = baseViewHolder.getView(R.id.price_tip);
-            TextView tv_one_price = baseViewHolder.getView(R.id.tv_one_price);
+            ImageView tv_one_price = baseViewHolder.getView(R.id.tv_one_price);
             ImageView cuxiao_line_down = baseViewHolder.getView(R.id.cuxiao_line_down);
             ImageView cuxiao_line_up = baseViewHolder.getView(R.id.cuxiao_line_up);
             //比加入时降价
@@ -1703,7 +1703,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 rl_manjian.setVisibility(View.GONE);
             }
             tv_one_price.setVisibility(itemListBean.getItemType() == 8 ? View.VISIBLE : View.GONE);
-            tv_one_price.setText(itemListBean.getItemType() == 8 ? "新人价" : "");
             max_price.setVisibility(TextUtils.isEmpty(itemListBean.getMax()) ? View.GONE : View.VISIBLE);
             max_price.setText(!TextUtils.isEmpty(itemListBean.getMax()) ? "限购" + itemListBean.getMax() + "件" : "");
             if (!TextUtils.isEmpty(itemListBean.getMax())) {
