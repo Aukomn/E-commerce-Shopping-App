@@ -1,5 +1,7 @@
 package cn.walmart.app.wemhome;
 
+import static cn.walmart.app.wemutil.PermissionsUtils.necessaryPermissions;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -980,20 +982,7 @@ public class PlatformHomeFragment extends BaseFragment {
         return EasyPermissions.hasPermissions(getContext(), necessaryPermissions());
     }
 
-    //定位所需权限
-    public String[] necessaryPermissions() {
-        return new String[]{Manifest.permission.ACCESS_COARSE_LOCATION,
-                Manifest.permission.ACCESS_FINE_LOCATION};
-    }
 
-    //视频挂件所需权限
-    public String[] readPhoneStatePermissions() {
-        return new String[]{Manifest.permission.READ_PHONE_STATE};
-    }
-
-    public boolean readPhoneStateEnable() {
-        return EasyPermissions.hasPermissions(getContext(), readPhoneStatePermissions());
-    }
 
     /**
      * 开启定位是否显示
@@ -1755,6 +1744,9 @@ public class PlatformHomeFragment extends BaseFragment {
     private void setTopViewStyle(boolean isEmpty) {
         if (!isHomeModel) return;
         if (isEmpty) {
+            search_sv_view.smoothScrollTo(0,0);
+            layoutCategoryFilter.setVisibility(View.GONE);
+            tabsIndexY = 1;
             ly_search_style_A.setVisibility(View.GONE);
             clPlatformHomeTop.setVisibility(View.GONE);
             mSearchBarLy_style_A.setBackgroundColor(Color.parseColor("#ffffff"));
@@ -1764,6 +1756,7 @@ public class PlatformHomeFragment extends BaseFragment {
             iv_message_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
             setTittle(true);
         } else {
+            search_sv_view.smoothScrollTo(0,0);
             setStatusBarColor();
             ly_search_style_A.setVisibility(View.VISIBLE);
             mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.transparent));
