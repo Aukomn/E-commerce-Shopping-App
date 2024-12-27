@@ -22,8 +22,8 @@ import cn.walmart.app.o2ohome.shopdetails.adapter.CategoryAdapter;
 import cn.walmart.app.o2ohome.shopdetails.bean.ChildCategoryBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.RootCategoryWithNologinBean;
 import cn.walmart.app.wemother.search.fragment.all.SearchAllGoodsResultFragment;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 
 import java.io.BufferedReader;

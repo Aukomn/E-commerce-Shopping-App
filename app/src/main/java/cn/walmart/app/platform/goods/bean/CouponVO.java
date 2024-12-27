@@ -2,7 +2,7 @@ package cn.walmart.app.platform.goods.bean;
 
 import android.text.TextUtils;
 
-import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.wemutil.DateUtil;
 
 import java.util.List;
 

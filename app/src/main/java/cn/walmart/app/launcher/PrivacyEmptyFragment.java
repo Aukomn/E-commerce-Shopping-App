@@ -17,8 +17,8 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.ImageLoaderUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.ImageLoaderUtil;
 import cn.walmart.app.widget.keyboad.KeyboardVisibilityObserver;
 
 /**

@@ -19,7 +19,7 @@ import android.webkit.WebViewClient;
 import android.widget.TextView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.activity.HyperBaseActivity;
-import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.wemutil.DialogUtil;
 
 import androidx.annotation.Nullable;
 

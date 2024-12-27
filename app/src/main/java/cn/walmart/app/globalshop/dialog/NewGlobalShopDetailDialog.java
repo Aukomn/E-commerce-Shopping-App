@@ -27,8 +27,8 @@ import cn.walmart.app.wemmodel.event.RefreshCollectionInfo;
 import cn.walmart.app.service.shopdetails.bean.ServiceShopInfoBean;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.service.shopdetails.fragment.ServiceShopQualificationsFragment;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.AppBaseContainer;
 import cn.walmart.app.widget.dialog.BaseDialog;
 

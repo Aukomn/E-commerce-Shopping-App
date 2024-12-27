@@ -28,9 +28,9 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import razerdp.basepopup.BasePopupWindow;
 
 public class ShareDrawInvisiblePopup extends BasePopupWindow {

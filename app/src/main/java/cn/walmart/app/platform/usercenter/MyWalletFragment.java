@@ -26,11 +26,11 @@ import cn.walmart.app.wemother.CardRechargeFragment;
 import cn.walmart.app.platform.usercenter.fragment.CashCouponFragment;
 import cn.walmart.app.platform.usercenter.fragment.IntegralFragment;
 import cn.walmart.app.platform.usercenter.fragment.RebateCouponFragment;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.H5WebFragment;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.H5WebFragment;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.StringUtil;
 
 import java.text.DecimalFormat;
 import java.util.HashMap;

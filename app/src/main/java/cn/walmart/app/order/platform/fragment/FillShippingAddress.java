@@ -25,7 +25,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.wemother.address.fragment.MapFragment;
 import cn.walmart.app.wemother.address.model.PoiInfo;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.widget.StateButton;
 
 import butterknife.BindView;

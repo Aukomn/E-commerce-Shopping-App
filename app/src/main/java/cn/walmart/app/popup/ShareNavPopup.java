@@ -29,12 +29,12 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.GetBitmapUtil;
-import cn.walmart.app.utils.ShareWXHelper;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.Constants;
+import cn.walmart.app.wemutil.GetBitmapUtil;
+import cn.walmart.app.wemutil.ShareWXHelper;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

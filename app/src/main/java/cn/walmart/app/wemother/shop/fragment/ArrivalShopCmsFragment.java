@@ -48,12 +48,12 @@ import cn.walmart.app.wemother.search.bean.ShopBean;
 import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.ArrivalShopNavPopup;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.SizeUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.TimerHelper;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.SizeUtil;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.TimerHelper;
 
 
 import org.greenrobot.eventbus.EventBus;

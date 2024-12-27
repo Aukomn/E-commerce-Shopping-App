@@ -11,7 +11,7 @@ import android.widget.TextView;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.wemutil.PriceUtils;
 
 /**
  * 放弃佣金

@@ -24,7 +24,7 @@ import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
 import cn.walmart.app.messagecenter.fragment.OrderMsgFragment;
 import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
 import cn.walmart.app.messagecenter.utils.NotificationPermissionHelper;
-import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 /**

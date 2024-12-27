@@ -11,11 +11,11 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.platform.usercenter.bean.GroupOrderBean;
 import cn.walmart.app.platform.usercenter.fragment.OrderChildFragment;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.ImageLoaderUtil;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemutil.ImageLoaderUtil;
+import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;

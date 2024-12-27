@@ -12,7 +12,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StyleRes;
 
 import cn.walmart.app.R;
-import cn.walmart.app.utils.SizeUtil;
+import cn.walmart.app.wemutil.SizeUtil;
 import cn.walmart.app.widget.App;
 import cn.walmart.app.widget.loading.LoadingView;
 

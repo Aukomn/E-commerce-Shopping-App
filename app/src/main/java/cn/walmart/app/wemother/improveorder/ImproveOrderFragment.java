@@ -44,8 +44,8 @@ import cn.walmart.app.wemother.search.fragment.SearchAdapter;
 import cn.walmart.app.wemother.search.fragment.SearchViewModel;
 import cn.walmart.app.wemother.search.helper.IGoodsCallback;
 import cn.walmart.app.wemother.search.widget.FilterView;
-import cn.walmart.app.utils.AddToCartAnimator;
-import cn.walmart.app.utils.LogUtils;
+import cn.walmart.app.wemutil.AddToCartAnimator;
+import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 
 public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreListener, IGoodsCallback {

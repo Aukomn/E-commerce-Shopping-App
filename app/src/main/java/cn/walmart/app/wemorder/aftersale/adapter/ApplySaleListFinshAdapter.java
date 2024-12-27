@@ -16,7 +16,7 @@ import java.math.RoundingMode;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
-import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.wemutil.GlideUtils;
 import cn.walmart.app.widget.RatioImageView;
 
 public class ApplySaleListFinshAdapter extends BaseQuickAdapter<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO, BaseViewHolder> {

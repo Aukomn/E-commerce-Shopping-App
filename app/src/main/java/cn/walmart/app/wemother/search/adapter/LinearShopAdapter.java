@@ -22,7 +22,7 @@ import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.bean.ShopBean;
 import cn.walmart.app.wemother.search.helper.IGoodsCallback;
 import cn.walmart.app.wemother.search.widget.CouponView;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.jetbrains.annotations.NotNull;

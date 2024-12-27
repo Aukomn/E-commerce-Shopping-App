@@ -41,7 +41,7 @@ import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.utils.AddToCartAnimator;
+import cn.walmart.app.wemutil.AddToCartAnimator;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class GoodsDetailFragment extends HyperBaseFragment {

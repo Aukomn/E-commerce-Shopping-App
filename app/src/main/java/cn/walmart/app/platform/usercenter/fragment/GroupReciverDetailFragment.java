@@ -17,7 +17,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.event.GroupListEvent;
 import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.usercenter.bean.GroupReciverDetailBean;
-import cn.walmart.app.utils.ImageLoaderUtil;
+import cn.walmart.app.wemutil.ImageLoaderUtil;
 
 import org.greenrobot.eventbus.EventBus;
 

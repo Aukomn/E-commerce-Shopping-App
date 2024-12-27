@@ -12,8 +12,8 @@ import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
-import cn.walmart.app.utils.SizeUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.SizeUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 //首页挂件--辅助空白

@@ -31,9 +31,9 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import cn.walmart.app.R;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ViewUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ViewUtil;
 import cn.walmart.app.widget.drawable.CornerBorderDrawable;
 import cn.walmart.app.widget.listener.OnSingleClickListener;
 

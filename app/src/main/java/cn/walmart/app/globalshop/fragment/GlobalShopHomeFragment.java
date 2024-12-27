@@ -29,8 +29,8 @@ import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.BBCShopNavPopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
 
 import java.io.BufferedReader;
 import java.io.IOException;

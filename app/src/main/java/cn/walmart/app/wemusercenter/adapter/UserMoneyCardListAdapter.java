@@ -1,6 +1,6 @@
 package cn.walmart.app.wemusercenter.adapter;
 
-import static cn.walmart.app.utils.StringUtil.floatToString;
+import static cn.walmart.app.wemutil.StringUtil.floatToString;
 
 import android.widget.TextView;
 
@@ -14,7 +14,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
-import cn.walmart.app.utils.MySpannableString;
+import cn.walmart.app.wemutil.MySpannableString;
 import cn.walmart.app.wemutil.OtfUtil;
 
 /**

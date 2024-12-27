@@ -35,9 +35,9 @@ import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
 import cn.walmart.app.popup.ContactPopup;
 import cn.walmart.app.popup.LogisticsTracePopup;
 import cn.walmart.app.popup.PromptPopup;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.ImageLoaderUtil;
-import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.ImageLoaderUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;

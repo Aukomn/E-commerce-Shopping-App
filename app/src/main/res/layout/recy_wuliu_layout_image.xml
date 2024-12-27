@@ -2,7 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-    <cn.walmart.app.view.Round8ImageView
+    <cn.walmart.app.wemwidget.Round8ImageView
         android:id="@+id/image_show"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

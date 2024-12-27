@@ -18,8 +18,8 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 
 import java.util.ArrayList;

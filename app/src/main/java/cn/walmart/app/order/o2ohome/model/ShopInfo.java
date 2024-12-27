@@ -5,9 +5,9 @@ import android.os.Parcelable;
 
 import com.amap.api.maps2d.AMapUtils;
 import com.amap.api.maps2d.model.LatLng;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.TimeUtils;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.TimeUtils;
 
 import org.json.JSONArray;
 import org.json.JSONObject;

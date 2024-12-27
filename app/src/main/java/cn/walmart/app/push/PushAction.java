@@ -25,7 +25,7 @@ import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.messagecenter.model.entity.MsgItem;
 import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import me.yokeyword.fragmentation.SupportFragment;
 
 /**

@@ -28,9 +28,9 @@ import cn.walmart.app.R;
 import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemorder.allorder.bean.OrderListEntity;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.GlideUtils;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemutil.GlideUtils;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.widget.timber.TimerWidget;
 
 public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHolder> {

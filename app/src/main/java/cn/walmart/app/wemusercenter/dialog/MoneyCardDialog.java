@@ -1,6 +1,6 @@
 package cn.walmart.app.wemusercenter.dialog;
 
-import static cn.walmart.app.utils.StringUtil.floatToString;
+import static cn.walmart.app.wemutil.StringUtil.floatToString;
 
 import android.app.Activity;
 import android.view.LayoutInflater;
@@ -24,7 +24,7 @@ import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.wemusercenter.adapter.UserMoneyCardListAdapter;
 import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
 import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
-import cn.walmart.app.utils.MySpannableString;
+import cn.walmart.app.wemutil.MySpannableString;
 import cn.walmart.app.wemutil.OtfUtil;
 
 /**

@@ -20,8 +20,8 @@ import cn.walmart.app.login.fragment.ForgotPasswordCodeFragment;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.platform.usercenter.fragment.authority.PermissionListFragment;
 import cn.walmart.app.platform.usercenter.fragment.paymentsetting.PaymentSettingsFragment;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.StringUtil;
 
 import butterknife.BindView;
 import butterknife.OnClick;

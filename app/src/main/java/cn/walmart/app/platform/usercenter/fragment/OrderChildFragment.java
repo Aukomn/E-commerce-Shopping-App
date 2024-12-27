@@ -37,11 +37,11 @@ import cn.walmart.app.platform.usercenter.adapters.GroupOrderItemAdapter;
 import cn.walmart.app.platform.usercenter.bean.GroupOrderBean;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.Constants;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
@@ -56,7 +56,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
 
-import static cn.walmart.app.utils.DateUtil.DateFormatYMd;
+import static cn.walmart.app.wemutil.DateUtil.DateFormatYMd;
 
 /**
  * 团长自提管理页面 分销订单子页面 佣金管理子页面

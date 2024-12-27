@@ -11,8 +11,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
-import cn.walmart.app.utils.ImageLoaderUtil;
-import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.wemutil.ImageLoaderUtil;
+import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;

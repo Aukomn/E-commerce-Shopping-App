@@ -3,7 +3,7 @@ package cn.walmart.app.order.o2ohome.model;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-import cn.walmart.app.utils.TimeUtils;
+import cn.walmart.app.wemutil.TimeUtils;
 
 import org.json.JSONObject;
 

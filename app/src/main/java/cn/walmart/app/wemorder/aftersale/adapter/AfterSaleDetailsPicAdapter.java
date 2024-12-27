@@ -9,7 +9,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 
 import cn.walmart.app.R;
-import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.wemutil.GlideUtils;
 
 public class AfterSaleDetailsPicAdapter extends BaseQuickAdapter<String, BaseViewHolder> {
     public AfterSaleDetailsPicAdapter() {

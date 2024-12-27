@@ -7,7 +7,7 @@ import com.flyco.tablayout.SlidingTabLayout;
 import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.utils.SizeUtil;
+import cn.walmart.app.wemutil.SizeUtil;
 import cn.walmart.app.wemother.QuickPagerAdapter;
 
 import java.util.ArrayList;

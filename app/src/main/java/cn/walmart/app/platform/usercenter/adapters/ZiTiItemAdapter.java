@@ -9,8 +9,8 @@ import androidx.annotation.Nullable;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.platform.usercenter.bean.GroupReciverBean;
-import cn.walmart.app.utils.ImageLoaderUtil;
-import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.wemutil.ImageLoaderUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;

@@ -22,8 +22,8 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.StringUtil;
 
 import java.util.HashMap;
 import java.util.List;

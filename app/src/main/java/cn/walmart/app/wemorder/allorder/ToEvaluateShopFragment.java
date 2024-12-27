@@ -73,14 +73,14 @@ import cn.walmart.app.wemorder.orderbean.SATISFACTIONDataBean;
 import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianDataBean;
 import cn.walmart.app.platform.usercenter.layoutmanage.FlowLayoutNewManager;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.FileUtil;
-import cn.walmart.app.utils.GlideUtils;
-import cn.walmart.app.utils.KeyboardUtils;
-import cn.walmart.app.utils.NewGlideEngine;
-import cn.walmart.app.utils.SharedPreferencesUtils;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.view.Round8ImageView;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.FileUtil;
+import cn.walmart.app.wemutil.GlideUtils;
+import cn.walmart.app.wemutil.KeyboardUtils;
+import cn.walmart.app.wemutil.NewGlideEngine;
+import cn.walmart.app.wemutil.SharedPreferencesUtils;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.Round8ImageView;
 import cn.walmart.app.widget.StateButton;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -749,7 +749,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
                 }, throwable -> {
                     hideLoading();
-                    cn.walmart.app.utils.ToastUtil.alert(getContext(), "系统异常！");
+                    ToastUtil.alert(getContext(), "系统异常！");
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
@@ -1343,7 +1343,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     baseRVAdapterAll.notifyItemChanged(imageSelPosinfather);
                 }, throwable -> {
                     DialogUtil.dismissLoadingDialog();
-                    cn.walmart.app.utils.ToastUtil.alert(getContext(), throwable.getMessage());
+                    ToastUtil.alert(getContext(), throwable.getMessage());
 
                     Timber.e(throwable, throwable.getMessage());
                 });

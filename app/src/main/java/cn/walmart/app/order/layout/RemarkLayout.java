@@ -15,7 +15,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.keyboad.KeyboardVisibleEvent;
 
 import org.greenrobot.eventbus.EventBus;

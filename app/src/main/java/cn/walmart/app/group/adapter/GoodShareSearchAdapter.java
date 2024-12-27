@@ -22,10 +22,10 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.platform.goods.view.BottomGuiGePop;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.TagHelper;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.Constants;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.TagHelper;
 import cn.walmart.app.widget.TagTextView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

@@ -23,13 +23,13 @@ import cn.walmart.app.platform.goods.adapter.CenterGuiGeAdapter;
 import cn.walmart.app.platform.goods.bean.GuiGeBean;
 import cn.walmart.app.platform.goods.bean.GuiGePriceBean;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.business.BuyWidget;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
 
 import org.jetbrains.annotations.NotNull;
-import cn.walmart.app.utils.BigDecimalUtils;
+import cn.walmart.app.wemutil.BigDecimalUtils;
 import cn.walmart.app.widget.view.MaxHeightRecyclerView;
 
 import java.util.ArrayList;

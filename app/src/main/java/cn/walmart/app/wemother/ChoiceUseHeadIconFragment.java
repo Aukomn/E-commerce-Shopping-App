@@ -38,11 +38,12 @@ import cn.walmart.app.platform.about.viewmodel.PictureBean;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.FileUtil;
-import cn.walmart.app.utils.ImageUtils;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.FileUtil;
+import cn.walmart.app.wemutil.ImageUtils;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.widget.SpaceItemDecoration;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -182,7 +183,7 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
 
                 }, throwable -> {
                     DialogUtil.dismissLoadingDialog();
-                    cn.walmart.app.utils.ToastUtil.alert(getContext(), throwable.getMessage());
+                    ToastUtil.alert(getContext(), throwable.getMessage());
 
                     Timber.e(throwable, throwable.getMessage());
                 });

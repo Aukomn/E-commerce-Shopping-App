@@ -54,8 +54,8 @@ import cn.walmart.app.order.aftersales.bean.OrderlogisticsBean;
 import cn.walmart.app.wemorder.orderbean.DeliveryPSListtBean;
 import cn.walmart.app.wemorder.orderbean.LogisticInfoDataBean;
 import cn.walmart.app.wemorder.orderbean.TransportDataBean;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.GlideUtils;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 

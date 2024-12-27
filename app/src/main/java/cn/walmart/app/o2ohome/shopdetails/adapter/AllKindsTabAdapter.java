@@ -15,7 +15,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 public class AllKindsTabAdapter extends BaseQuickAdapter<ThreeColumnsTitle, BaseViewHolderExt> {

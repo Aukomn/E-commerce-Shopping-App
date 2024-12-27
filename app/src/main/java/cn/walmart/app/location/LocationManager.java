@@ -27,8 +27,8 @@ import cn.walmart.app.R;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.event.AppEvent;
 import cn.walmart.app.popup.PermissionExplainPopup;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import pub.devrel.easypermissions.AfterPermissionGranted;
 import pub.devrel.easypermissions.EasyPermissions;
 

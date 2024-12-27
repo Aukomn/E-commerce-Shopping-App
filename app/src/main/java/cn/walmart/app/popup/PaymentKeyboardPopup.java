@@ -13,7 +13,7 @@ import android.widget.TextView;
 import com.chaoliu.spanlite.SpanBuilder;
 import com.chaoliu.spanlite.SpanLite;
 import cn.walmart.app.R;
-import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
 
 import razerdp.basepopup.BasePopupWindow;

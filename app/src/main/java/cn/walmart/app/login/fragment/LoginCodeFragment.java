@@ -16,14 +16,14 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import com.gyf.immersionbar.ImmersionBar;
-import cn.walmart.app.utils.VerificationCodeView;
+import cn.walmart.app.wemutil.VerificationCodeView;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.event.LoginSuccessEvent;
 import cn.walmart.app.login.bean.LoginResult;
 import cn.walmart.app.popup.BindEntityCardsPopup;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.StringUtil;
 
 import org.greenrobot.eventbus.EventBus;
 

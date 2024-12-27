@@ -13,7 +13,7 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.FragmentTransaction;
 
 import cn.walmart.app.R;
-import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.wemutil.AppUtil;
 
 import me.yokeyword.fragmentation.SupportActivity;
 

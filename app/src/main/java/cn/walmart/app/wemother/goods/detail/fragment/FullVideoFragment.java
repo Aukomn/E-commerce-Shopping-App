@@ -43,6 +43,18 @@ public class FullVideoFragment extends Fragment {
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        binding.player.start();
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        binding.player.pause();
+    }
+
+    @Override
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
