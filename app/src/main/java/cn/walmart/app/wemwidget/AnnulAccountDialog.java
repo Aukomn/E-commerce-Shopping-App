@@ -32,7 +32,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.fragment.CountDownTimerButton;
-import cn.walmart.app.platform.about.event.GoHomeEvent;
+import cn.walmart.app.wemusercenter.about.event.GoHomeEvent;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ToastUtil;

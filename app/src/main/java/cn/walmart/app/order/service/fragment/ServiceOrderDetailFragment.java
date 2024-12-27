@@ -65,7 +65,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.ShareInfoBean;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemmodel.event.OrderEvent;
-import cn.walmart.app.group.bean.ShareRequestItem;
+import cn.walmart.app.wemother.group.bean.ShareRequestItem;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.order.aftersales.bean.AfterSalesBean;

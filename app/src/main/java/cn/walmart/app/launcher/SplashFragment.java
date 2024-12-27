@@ -123,29 +123,6 @@ public class SplashFragment extends BaseFragment {
                 });
     }
 
-    private void doRequestPermissions() {
-        Dexter.withActivity(getActivity())
-                .withPermissions(
-                        Manifest.permission.INTERNET,
-//                        Manifest.permission.CAMERA,
-//                        Manifest.permission.CALL_PHONE,
-//                        Manifest.permission.READ_CONTACTS,
-                        Manifest.permission.READ_PHONE_STATE,
-                        Manifest.permission.ACCESS_COARSE_LOCATION,
-                        Manifest.permission.ACCESS_FINE_LOCATION
-//                        Manifest.permission.READ_EXTERNAL_STORAGE,
-//                        Manifest.permission.WRITE_EXTERNAL_STORAGE
-                )
-                .withListener(new BaseMultiplePermissionsListener())
-                .withErrorListener(new PermissionRequestErrorListener() {
-                    @Override
-                    public void onError(DexterError error) {
-                        Timber.e("请求权限错误：" + error.toString());
-                    }
-                })
-                .check();
-    }
-
     class SplashItemAdapter extends BannerAdapter<ADInfoPhp.ModuleListBean.TemplateVariableBean.PictureListBean, BaseViewHolderExt> {
 
         public SplashItemAdapter(List<ADInfoPhp.ModuleListBean.TemplateVariableBean.PictureListBean> datas) {

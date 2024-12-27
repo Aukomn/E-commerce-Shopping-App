@@ -36,7 +36,7 @@ import cn.walmart.app.shimmerlayout.Skeleton;
 import cn.walmart.app.shimmerlayout.SkeletonScreen;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
-import cn.walmart.app.wemother.ShopAddressSelectFragment;
+import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemcategory.model.CategoryEntity;

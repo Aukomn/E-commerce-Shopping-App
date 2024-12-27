@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.concurrent.Executors;
 
 import cn.walmart.app.R;
+import cn.walmart.app.base.App;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.event.AppEvent;
 import cn.walmart.app.popup.PermissionExplainPopup;
@@ -46,6 +47,9 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
     private static LocationManager locationManager;
 
     public static LocationManager getInstance() {
+        if (locationManager == null){
+            init(App.getInstance());
+        }
         return locationManager;
     }
 

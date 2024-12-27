@@ -9,7 +9,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.JiGuangMsgBean;
 import cn.walmart.app.wemother.MyCouponFragment;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
-import cn.walmart.app.group.fragment.PeriodAllGoodsFragment;
+import cn.walmart.app.wemother.group.fragment.PeriodAllGoodsFragment;
 import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;

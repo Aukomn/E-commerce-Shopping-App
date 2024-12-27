@@ -14,7 +14,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.group.bean.CommunityGrouponCategoryBean;
+import cn.walmart.app.wemother.group.bean.CommunityGrouponCategoryBean;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;

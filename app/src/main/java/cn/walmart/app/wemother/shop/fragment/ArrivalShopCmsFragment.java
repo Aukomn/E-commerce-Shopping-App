@@ -27,8 +27,8 @@ import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
-import cn.walmart.app.wemother.address.bean.AddressListItem;
-import cn.walmart.app.wemother.ShopAddressSelectFragment;
+import cn.walmart.app.wemother.address.model.AddressListItem;
+import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
