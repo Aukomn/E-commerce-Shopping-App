@@ -15,6 +15,7 @@ import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.RelativeSizeSpan;
 import android.util.ArrayMap;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -242,6 +243,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         rvAllKindsTab.setAdapter(mAllKindsAdapter);
         mAllKindsAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             LogUtils.d(TAG, "pos==" + i);
+            if (curTabPos == i) {
+                return;
+            }
             switchTab(i);
             ThreeColumnsTitle threeColumnsTitle = allCate.get(i);
             refreshThreeColumns(threeColumnsTitle);
@@ -368,6 +372,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     cateInfo.setCheck(true);
                     if (mAllKindsAdapter != null) {
                         mAllKindsAdapter.notifyDataSetChanged();
+                    }
+                    if (i == curTabPos){
+                        return;
                     }
                     switchTab(i);
                     long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
