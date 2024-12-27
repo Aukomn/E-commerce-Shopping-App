@@ -7,7 +7,6 @@ import android.text.TextUtils;
 import android.util.Base64;
 
 import java.security.KeyStore;
-import java.security.SecureRandom;
 
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
@@ -35,96 +34,88 @@ public class KeyStoreDecryption {
     }
 
 
+    private static final String KEYSTORE_ALIAS = "my_key_alias";
     private static final String KEYSTORE_PROVIDER = "AndroidKeyStore";
-    private static final String AES_KEY_ALIAS = "my_key_alias";
-    private static final String AES_TRANSFORMATION = "AES/GCM/NoPadding";
+    private static final String TRANSFORMATION = "AES/GCM/NoPadding";
+
 
 
     // 生成并存储AES密钥
-    public SecretKey create() throws Exception {
+    public void create() throws Exception {
 
+        KeyGenerator keyGenerator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, KEYSTORE_PROVIDER);
+
+        KeyGenParameterSpec.Builder builder = null;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-
-            KeyGenerator keyGenerator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, KEYSTORE_PROVIDER);
-
-            KeyGenParameterSpec spec = new KeyGenParameterSpec.Builder(AES_KEY_ALIAS,
+            builder = new KeyGenParameterSpec.Builder(KEYSTORE_ALIAS,
                     KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
                     .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
                     .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                    .build();
+                    .setRandomizedEncryptionRequired(false);
+            keyGenerator.init(builder.build());
+            keyGenerator.generateKey();
 
-            keyGenerator.init(spec);
-
-            return keyGenerator.generateKey();
         }
-        return null;
 
-
-    }
-
-
-    private GCMParameterSpec getGCMParameterSpec(byte[] iv) {
-        return new GCMParameterSpec(128, iv);
     }
 
     public String encrypt(String encrypt) {
-        if (TextUtils.isEmpty(encrypt)) {
+        if (TextUtils.isEmpty(encrypt)){
             return "";
         }
-
         try {
             KeyStore keyStore = KeyStore.getInstance(KEYSTORE_PROVIDER);
             keyStore.load(null);
-            if (!keyStore.containsAlias(AES_KEY_ALIAS)) {
+
+            if (!keyStore.containsAlias(KEYSTORE_ALIAS)) {
                 create();
             }
 
-            SecretKey secretKey = (SecretKey) keyStore.getKey(AES_KEY_ALIAS, null);
+            KeyStore.SecretKeyEntry keyEntry = (KeyStore.SecretKeyEntry) keyStore.getEntry(KEYSTORE_ALIAS, null);
+            SecretKey secretKey = keyEntry.getSecretKey();
 
-//            KeyStore.SecretKeyEntry keyEntry = (KeyStore.SecretKeyEntry) keyStore.getEntry(AES_KEY_ALIAS, null);
-//            SecretKey secretKey = keyEntry.getSecretKey();
+            Cipher cipher = Cipher.getInstance(TRANSFORMATION);
+            cipher.init(Cipher.ENCRYPT_MODE, secretKey);
 
+            byte[] iv = cipher.getIV(); // 获取初始化向量
+            byte[] encryptedBytes = cipher.doFinal(encrypt.getBytes());
 
-            byte[] iv = new byte[12]; // 初始化向量长度，这里示例为12字节，可根据需求调整
-            new SecureRandom().nextBytes(iv);
-
-            Cipher cipher = Cipher.getInstance(AES_TRANSFORMATION);
-            cipher.init(Cipher.ENCRYPT_MODE, secretKey, getGCMParameterSpec(iv));
-
+            // 将IV进行Base64编码后与加密后的字节数组编码结果拼接，用":"隔开作为示例
             String encodedIv = Base64.encodeToString(iv, Base64.DEFAULT);
-
-            byte[] encryptedData = cipher.doFinal(encrypt.getBytes());
-            return encodedIv + ":" + Base64.encodeToString(encryptedData, Base64.DEFAULT);
+            String encodedEncryptedBytes = Base64.encodeToString(encryptedBytes, Base64.DEFAULT);
+            return encodedIv + ":" + encodedEncryptedBytes;
         } catch (Exception e) {
             return "";
         }
     }
 
     public String decrypt(String decrypt) {
-        if (TextUtils.isEmpty(decrypt)) {
+
+        if (TextUtils.isEmpty(decrypt)){
             return "";
         }
         try {
             KeyStore keyStore = KeyStore.getInstance(KEYSTORE_PROVIDER);
             keyStore.load(null);
-//            KeyStore.SecretKeyEntry keyEntry = (KeyStore.SecretKeyEntry) keyStore.getEntry(AES_KEY_ALIAS, null);
-//            SecretKey secretKey = keyEntry.getSecretKey();
 
-            SecretKey secretKey = (SecretKey) keyStore.getKey(AES_KEY_ALIAS, null);
-            Cipher cipher = Cipher.getInstance(AES_TRANSFORMATION);
+            KeyStore.SecretKeyEntry keyEntry = (KeyStore.SecretKeyEntry) keyStore.getEntry(KEYSTORE_ALIAS, null);
+            SecretKey secretKey = keyEntry.getSecretKey();
 
             // 先拆分出IV和加密数据
             String[] parts = decrypt.split(":");
-            if (parts.length != 2) {
+            if (parts.length!= 2) {
                 return "";
             }
             byte[] iv = Base64.decode(parts[0], Base64.DEFAULT);
             byte[] encryptedBytes = Base64.decode(parts[1], Base64.DEFAULT);
 
-            cipher.init(Cipher.DECRYPT_MODE, secretKey, getGCMParameterSpec(iv)); // 初始化 Cipher 对象
+            Cipher cipher = Cipher.getInstance(TRANSFORMATION);
+            // 使用IvParameterSpec传递IV来初始化Cipher用于解密
+            cipher.init(Cipher.DECRYPT_MODE, secretKey, new GCMParameterSpec(128, iv));
 
-            byte[] plaintext = cipher.doFinal(encryptedBytes);
-            return new String(plaintext, "UTF-8");
+            byte[] decryptedBytes = cipher.doFinal(encryptedBytes);
+
+            return new String(decryptedBytes);
         } catch (Exception e) {
             return "";
         }
@@ -132,3 +123,4 @@ public class KeyStoreDecryption {
 
 
 }
+
