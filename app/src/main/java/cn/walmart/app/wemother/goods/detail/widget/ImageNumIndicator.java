@@ -32,7 +32,7 @@ public class ImageNumIndicator extends BaseIndicator {
         super(context, attrs, defStyleAttr);
         mPaint.setTextSize(BannerUtils.dp2px(12));
         mPaint.setTextAlign(Paint.Align.CENTER);
-        width = (int) BannerUtils.dp2px(72);
+        width = (int) BannerUtils.dp2px(67);
         height = (int) BannerUtils.dp2px(25);
         radius = (int) BannerUtils.dp2px(20);
         rectF = new RectF(0, 0, width, height);

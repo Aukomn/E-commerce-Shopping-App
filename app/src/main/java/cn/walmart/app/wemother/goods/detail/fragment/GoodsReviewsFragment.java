@@ -217,7 +217,7 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
         TextView tag = (TextView) getLayoutInflater().inflate(R.layout.layout_reviews_tag_item, binding.flex, false);
         tag.setText(String.format(Locale.getDefault(), "%s(%d)", tagName.trim(), it.getCount()));
         params.bottomMargin = getResources().getDimensionPixelSize(R.dimen.dp_12);
-        params.setMarginEnd(getResources().getDimensionPixelSize(R.dimen.dp_12));
+        params.setMarginEnd(getResources().getDimensionPixelSize(R.dimen.dp_8));
         tag.setLayoutParams(params);
         it.setPosition(position);
         tag.setOnClickListener(v -> setStyle(((EvaluateTag) v.getTag())));
