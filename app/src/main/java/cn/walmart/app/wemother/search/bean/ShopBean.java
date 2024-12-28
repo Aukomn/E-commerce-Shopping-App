@@ -1,7 +1,7 @@
 package cn.walmart.app.wemother.search.bean;
 
 import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
 
 import java.util.List;
 

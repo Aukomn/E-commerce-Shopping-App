@@ -11,8 +11,8 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
 import cn.walmart.app.R;
-import cn.walmart.app.utils.SizeUtil;
-import cn.walmart.app.widget.drawable.CornerBorderDrawable;
+import cn.walmart.app.wemutil.SizeUtil;
+import cn.walmart.app.wemwidget.drawable.CornerBorderDrawable;
 
 //右边分类item
 public class RightCateItem extends FrameLayout {

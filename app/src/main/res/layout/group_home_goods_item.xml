@@ -36,7 +36,7 @@
                     android:layout_marginRight="@dimen/dp_8"
                />
 
-            <cn.walmart.app.widget.TagTextView
+            <cn.walmart.app.wemwidget.TagTextView
                 android:id="@+id/title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -141,7 +141,7 @@
                     android:textSize="@dimen/sp_12"
                     android:textStyle="bold" />
 
-                <cn.walmart.app.widget.timber.TimerWidget
+                <cn.walmart.app.wemwidget.timber.TimerWidget
                     android:id="@+id/ly_active_timer"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

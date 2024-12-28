@@ -14,7 +14,7 @@ import com.youth.banner.util.BannerUtils;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
+import cn.walmart.app.wemmodel.GoodsBannerBean;
 
 
 public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, RecyclerView.ViewHolder> {

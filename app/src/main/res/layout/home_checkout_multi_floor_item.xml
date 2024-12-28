@@ -160,7 +160,7 @@
     </LinearLayout>
 
     <!--配送费-->
-    <cn.walmart.app.order.layout.DistributeFeeLayout
+    <cn.walmart.app.wemorder.order.layout.DistributeFeeLayout
         android:id="@+id/dfl_distribute_fee"
         android:paddingLeft="@dimen/dp_12"
         android:paddingRight="@dimen/dp_12"
@@ -216,7 +216,7 @@
             android:textColor="#111314"
             android:textSize="14sp" />
 
-        <cn.walmart.app.widget.SeaEditText
+        <cn.walmart.app.wemwidget.SeaEditText
             android:id="@+id/et_remark"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

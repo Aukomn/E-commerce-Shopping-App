@@ -10,7 +10,7 @@ import android.util.AttributeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import cn.walmart.app.widget.SeaEditText;
+import cn.walmart.app.wemwidget.SeaEditText;
 
 /**
  * 手机号 344 格式化

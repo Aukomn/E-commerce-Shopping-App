@@ -103,7 +103,7 @@
                         tools:text="商品已售罄"
                         tools:visibility="visible" />
 
-                    <cn.walmart.app.widget.CircularCoverView
+                    <cn.walmart.app.wemwidget.CircularCoverView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         app:cover_color="@color/color_white"
@@ -160,7 +160,7 @@
                             android:showDividers="middle"
                             android:visibility="gone">
 
-                            <cn.walmart.app.widget.StateButton
+                            <cn.walmart.app.wemwidget.StateButton
                                 android:id="@+id/tv_promotions_offer"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -180,7 +180,7 @@
                                 tools:text="满2件减30"
                                 tools:visibility="visible" />
 
-                            <cn.walmart.app.widget.StateButton
+                            <cn.walmart.app.wemwidget.StateButton
                                 android:id="@+id/tv_promotions_special"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -200,7 +200,7 @@
                                 app:radius="@dimen/dp_2"
                                 tools:visibility="visible" />
 
-                            <cn.walmart.app.widget.StateButton
+                            <cn.walmart.app.wemwidget.StateButton
                                 android:id="@+id/tv_promotions_integral"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -255,7 +255,7 @@
                                 android:textSize="@dimen/sp_13"
                                 tools:text="139.00" />
 
-                            <cn.walmart.app.widget.business.BuyWidget
+                            <cn.walmart.app.wemwidget.business.BuyWidget
                                 android:id="@+id/ly_buy_widget"
                                 android:layout_width="wrap_content"
                                 android:layout_height="@dimen/dp_24"

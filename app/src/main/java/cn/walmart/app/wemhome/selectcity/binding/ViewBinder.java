@@ -19,7 +19,7 @@ public class ViewBinder {
 
     public static void bind(Object target, View source) {
         Field[] fields = target.getClass().getDeclaredFields();
-        if (fields != null && fields.length > 0) {
+        if (fields != null) {
             for (Field field : fields) {
                 try {
                     field.setAccessible(true);

@@ -90,7 +90,7 @@
             android:textColor="#333"
             android:textSize="13dp" />
 
-        <cn.walmart.app.widget.SeaEditText
+        <cn.walmart.app.wemwidget.SeaEditText
             android:id="@+id/edt_phone_num"
             android:layout_width="match_parent"
             android:layout_height="40dp"
@@ -121,7 +121,7 @@
             android:textColor="#333"
             android:textSize="13dp" />
 
-        <cn.walmart.app.widget.SeaEditText
+        <cn.walmart.app.wemwidget.SeaEditText
             android:id="@+id/edt_order_num"
             android:layout_width="match_parent"
             android:layout_height="40dp"

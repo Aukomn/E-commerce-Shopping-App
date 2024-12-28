@@ -17,8 +17,8 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.DialogCancelOrderReason1Binding;
-import cn.walmart.app.order.platform.adapter.CancelOrderReasonAdapter1;
-import cn.walmart.app.order.platform.bean.CancelOrderReason;
+import cn.walmart.app.wemorder.order.platform.adapter.CancelOrderReasonAdapter1;
+import cn.walmart.app.wemorder.order.platform.bean.CancelOrderReason;
 
 public class ApplySaleOrderReasonDialog1 extends Dialog {
     private final DialogCancelOrderReason1Binding binding = DialogCancelOrderReason1Binding.inflate(LayoutInflater.from(getContext()));

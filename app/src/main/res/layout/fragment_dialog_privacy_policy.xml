@@ -32,7 +32,7 @@
             android:background="@drawable/bg_line_e3e5e6_r8"
             android:padding="@dimen/dp_12">
 
-            <cn.walmart.app.widget.MyWebView
+            <cn.walmart.app.wemwidget.MyWebView
                 android:id="@+id/content"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -118,8 +118,8 @@
                 android:layout_gravity="center_vertical"
                 android:background="@drawable/bg_line_c9cdcf_r24"
                 android:gravity="center"
-                android:minWidth="107dp"
-                android:text="@string/disagree"
+                android:minWidth="168dp"
+                android:text="@string/unagree_and_continue"
                 android:textColor="@color/color_111314"
                 android:textSize="18sp" />
 
@@ -132,8 +132,8 @@
                 android:layout_marginStart="@dimen/dp_12"
                 android:background="@drawable/shape_bg_button_0787f3_r24"
                 android:gravity="center"
-                android:minWidth="168dp"
-                android:text="@string/agree_and_continue"
+                android:minWidth="107dp"
+                android:text="@string/agree"
                 android:textColor="@color/white"
                 android:textSize="18sp"
                 android:textStyle="bold" />

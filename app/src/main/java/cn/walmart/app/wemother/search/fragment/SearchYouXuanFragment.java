@@ -50,11 +50,11 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
-import cn.walmart.app.globalshop.GlobalShopFragment;
-import cn.walmart.app.group.GroupFragment;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
+import cn.walmart.app.wemother.globalshop.GlobalShopFragment;
+import cn.walmart.app.wemother.group.GroupFragment;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.shop.bean.DetailPriceNewBean;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.wemcart.fragment.CartContainerFragment;
 import cn.walmart.app.wemother.search.adapter.LinearShopAdapter;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
@@ -65,10 +65,10 @@ import cn.walmart.app.wemother.search.widget.ShopFenLeiPop;
 import cn.walmart.app.wemother.search.widget.ShopLocationPop;
 import cn.walmart.app.wemother.search.widget.SortPop;
 import cn.walmart.app.wemother.search.widget.YouXuanDrawerPopupView;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.JsonHelper;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.BadgeValueTextView;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.JsonHelper;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -129,7 +129,7 @@ public class SearchYouXuanFragment extends BaseFragment implements IGoodsCallbac
     private SortPop sortPop;
 
     private YouXuanDrawerPopupView drawerPopupView;
-    private Map<String, String> filterMap = new HashMap<>();
+    private final Map<String, String> filterMap = new HashMap<>();
     private long classifyId;
     private ShopFenLeiPop shopFenLeiPop;
     private ShopLocationPop shopLocationPop;
@@ -506,11 +506,7 @@ public class SearchYouXuanFragment extends BaseFragment implements IGoodsCallbac
 
                     List<ShopBean> itemList = searchResult.getDataList();
 
-                    if (itemList == null || itemList.isEmpty()) {
-                        refreshLayout.setEnableLoadMore(false);
-                    } else {
-                        refreshLayout.setEnableLoadMore(true);
-                    }
+                    refreshLayout.setEnableLoadMore(itemList != null && !itemList.isEmpty());
                     if (page == 1) {
                         if (navCategoryTreeResult == null || navCategoryTreeResult.isEmpty()) {
                             navCategoryTreeResult = searchResult.getNavCategoryTreeResult();

@@ -14,8 +14,8 @@ import androidx.annotation.NonNull;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.utils.ViewUtil;
-import cn.walmart.app.widget.scan.CameraManager;
+import cn.walmart.app.wemutil.ViewUtil;
+import cn.walmart.app.wemwidget.scan.CameraManager;
 import pub.devrel.easypermissions.EasyPermissions;
 
 //扫码结果待处理

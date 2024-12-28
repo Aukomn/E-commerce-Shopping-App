@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.wemother.search.widget.CouponView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

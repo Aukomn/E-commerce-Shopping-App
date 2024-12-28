@@ -1,5 +1,7 @@
 package cn.walmart.app.wemhome;
 
+import static cn.walmart.app.wemutil.PermissionsUtils.necessaryPermissions;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -70,40 +72,20 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.base.App;
-import cn.walmart.app.wemother.address.bean.AddressListItem;
-import cn.walmart.app.base.Constant;
-import cn.walmart.app.base.RecyclerViewItemHeightDecoration;
+import cn.walmart.app.wemhome.widget.RecyclerViewItemHeightDecoration;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
-import cn.walmart.app.wemmodel.event.CartNumberEvent;
-import cn.walmart.app.wemmodel.event.HomeContainerEvent;
-import cn.walmart.app.wemmodel.event.TabBarEvent;
-import cn.walmart.app.wemmodel.event.TabSelectEvent;
-import cn.walmart.app.wemmodel.event.UserEvent;
-import cn.walmart.app.wemmodel.event.UserInfoSavedEvent;
-import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
-import cn.walmart.app.popup.CommonPopup;
-import cn.walmart.app.popup.HomeAdPopup;
-import cn.walmart.app.popup.ImagePopup;
-import cn.walmart.app.popup.PermissionExplainPopup;
-import cn.walmart.app.push.PushViewModel;
+import cn.walmart.app.wemother.LocationManager;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.messagecenter.fragment.MessageCenterFragment;
+import cn.walmart.app.wemwidget.popup.CommonPopup;
+import cn.walmart.app.wemwidget.popup.HomeAdPopup;
+import cn.walmart.app.wemwidget.popup.ImagePopup;
+import cn.walmart.app.wemwidget.popup.PermissionExplainPopup;
+import cn.walmart.app.base.launcher.push.PushViewModel;
 import cn.walmart.app.shimmerlayout.Skeleton;
 import cn.walmart.app.shimmerlayout.SkeletonScreen;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.ContextUtil;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.LogUtils;
-import cn.walmart.app.utils.PreferenceUtil;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.BackgroundBean;
 import cn.walmart.app.wemhome.bean.HomePopupADListBean;
@@ -114,21 +96,37 @@ import cn.walmart.app.wemhome.bean.StoreIdTypeBean;
 import cn.walmart.app.wemhome.bean.TabsBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
-import cn.walmart.app.wemother.AddressViewModel;
-import cn.walmart.app.wemother.ShopAddressSelectFragment;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
+import cn.walmart.app.wemmodel.event.CartNumberEvent;
+import cn.walmart.app.wemmodel.event.HomeContainerEvent;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
+import cn.walmart.app.wemmodel.event.TabSelectEvent;
+import cn.walmart.app.wemmodel.event.UserEvent;
+import cn.walmart.app.wemmodel.event.UserInfoSavedEvent;
+import cn.walmart.app.wemother.address.viewmodel.AddressViewModel;
+import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
+import cn.walmart.app.wemother.address.model.AddressListItem;
 import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
-import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.ContextUtil;
+import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
+import cn.walmart.app.wemutil.LogUtils;
+import cn.walmart.app.wemutil.PreferenceUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.AnimationNestedScrollView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.widget.AllkindTabsPopuWinsow;
-import cn.walmart.app.widget.BadgeValueTextView;
-import cn.walmart.app.widget.CenterSmoothScroller;
-import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.dialog.YJGLoadingDialog;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.wemwidget.AllkindTabsPopuWinsow;
+import cn.walmart.app.wemwidget.BadgeValueTextView;
+import cn.walmart.app.wemwidget.CenterSmoothScroller;
+import cn.walmart.app.wemwidget.YJGLoadMoreView;
+import cn.walmart.app.wemwidget.dialog.YJGLoadingDialog;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -536,8 +534,8 @@ public class PlatformHomeFragment extends BaseFragment {
 
             }
 //            if (!positionList.isEmpty() && tabsTopHeight > 0 && (dy / 0.65f - categoryHeight) > tabsTopHeight) {
-            if (categoryFilterY > 0 && categoryFilterY > tabsIndexY) {
-                Log.e("==position--", dy + "-----" + tabsIndex + "----height---------" + tabsTopHeight + "----" + categoryHeight);
+            if (categoryFilterY > 0 && categoryFilterY > tabsIndexY && dy > 0 && tabsIndex >= 0) {
+                Log.e("==position--", dy + "-----=" + tabsIndexY + "=----height---------=" + tabsTopHeight + "=----=" + categoryHeight);
                 if (layoutCategoryFilter != null) {
                     showTab();
                     layoutCategoryFilter.setVisibility(View.VISIBLE);
@@ -666,10 +664,8 @@ public class PlatformHomeFragment extends BaseFragment {
 
             //根据定位获取店铺，positioner
             if (locationEnable() && isGpsOPen(getContext())) {
-//                rl_new_location.setVisibility(View.GONE);
                 homePageLocation(true);
             } else {
-//                rl_new_location.setVisibility(View.VISIBLE);
                 //自动弹位置授权
                 boolean isFirstCome = PreferenceUtil.getBoolean(getContext(), "first_come", true);
                 if (isFirstCome) {
@@ -690,11 +686,9 @@ public class PlatformHomeFragment extends BaseFragment {
             }, 3000);
 
             if (AccountHelper.getInstance().isLogin()) {
-                //hoverWindow();
                 mPushViewModel.bindUser(this);
                 getUnreadMsg();
             }
-            //adimationShow();
         } else {
             if (getView() == null) return;
             getView().findViewById(R.id.ly_search_style_A).setVisibility(View.GONE);
@@ -711,7 +705,7 @@ public class PlatformHomeFragment extends BaseFragment {
         initRecyclerView();
     }
     //骨架屏
-    private void startSkeletonScreen(){
+    private void startSkeletonScreen() {
         StatusTopBar(true);
         skeletonScreen = Skeleton.bind(rl_home_bg)
                 .load(R.layout.layout_home_layout_skeleton)
@@ -760,6 +754,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
 
         mRefreshLy.setEnableLoadMore(false);
+        mRefreshLy.setDragRate(0.9f);
         mRefreshLy.setOnMultiPurposeListener(new SimpleMultiPurposeListener() {
             @Override
             public void onRefresh(@NonNull RefreshLayout refreshLayout) {
@@ -988,20 +983,7 @@ public class PlatformHomeFragment extends BaseFragment {
         return EasyPermissions.hasPermissions(getContext(), necessaryPermissions());
     }
 
-    //定位所需权限
-    public String[] necessaryPermissions() {
-        return new String[]{Manifest.permission.ACCESS_COARSE_LOCATION,
-                Manifest.permission.ACCESS_FINE_LOCATION};
-    }
 
-    //视频挂件所需权限
-    public String[] readPhoneStatePermissions() {
-        return new String[]{Manifest.permission.READ_PHONE_STATE};
-    }
-
-    public boolean readPhoneStateEnable() {
-        return EasyPermissions.hasPermissions(getContext(), readPhoneStatePermissions());
-    }
 
     /**
      * 开启定位是否显示
@@ -1763,6 +1745,9 @@ public class PlatformHomeFragment extends BaseFragment {
     private void setTopViewStyle(boolean isEmpty) {
         if (!isHomeModel) return;
         if (isEmpty) {
+            search_sv_view.smoothScrollTo(0,0);
+            layoutCategoryFilter.setVisibility(View.INVISIBLE);
+            tabsIndexY = 1;
             ly_search_style_A.setVisibility(View.GONE);
             clPlatformHomeTop.setVisibility(View.GONE);
             mSearchBarLy_style_A.setBackgroundColor(Color.parseColor("#ffffff"));
@@ -1772,6 +1757,9 @@ public class PlatformHomeFragment extends BaseFragment {
             iv_message_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
             setTittle(true);
         } else {
+            search_sv_view.smoothScrollTo(0,0);
+            tabsIndexY = 1;
+            layoutCategoryFilter.setVisibility(View.INVISIBLE);
             setStatusBarColor();
             ly_search_style_A.setVisibility(View.VISIBLE);
             mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.transparent));

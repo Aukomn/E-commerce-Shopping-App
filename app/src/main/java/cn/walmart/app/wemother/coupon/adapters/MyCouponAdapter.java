@@ -8,8 +8,8 @@ import com.azhon.appupdate.utils.DensityUtil;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;

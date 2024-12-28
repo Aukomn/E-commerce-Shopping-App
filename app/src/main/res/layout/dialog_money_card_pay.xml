@@ -72,7 +72,7 @@
             app:layout_constraintEnd_toStartOf="@id/btnPay"
             android:layout_marginEnd="@dimen/dp_12"/>
 
-        <cn.walmart.app.widget.StateButton
+        <cn.walmart.app.wemwidget.StateButton
             android:id="@+id/btnPay"
             android:layout_width="116dp"
             android:layout_height="wrap_content"

@@ -53,7 +53,7 @@
         android:paddingRight="@dimen/dp_12"
         android:paddingBottom="@dimen/dp_24">
 
-        <cn.walmart.app.widget.StateButton
+        <cn.walmart.app.wemwidget.StateButton
             android:id="@+id/add_certification"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_40"

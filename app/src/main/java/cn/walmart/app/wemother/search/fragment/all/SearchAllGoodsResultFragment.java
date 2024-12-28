@@ -60,12 +60,12 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
-import cn.walmart.app.o2ohome.shopdetails.adapter.YunShopSearchClassificationAdapter;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.shop.bean.DetailPriceBean;
+import cn.walmart.app.wemother.shop.shopdetails.adapter.YunShopSearchClassificationAdapter;
+import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.wemcart.fragment.CartFragment;
-import cn.walmart.app.platform.goods.event.RefreshCartInfo;
+import cn.walmart.app.wemmodel.event.RefreshCartInfo;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemother.search.adapter.CouponViewAdapter;
@@ -76,17 +76,17 @@ import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.wemother.search.fragment.adapter.SearchResultCateAdapter;
 import cn.walmart.app.wemother.search.helper.SerializableMap;
 import cn.walmart.app.wemother.search.widget.CustomDrawerPopupView;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.ImageLoaderUtil;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.SpanUtils;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.Constants;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.ImageLoaderUtil;
+import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.SpanUtils;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
+import cn.walmart.app.wemwidget.YJGLoadMoreView;
+import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -440,11 +440,7 @@ public class SearchAllGoodsResultFragment extends BaseFragment {
             }
         });*/
         String tuanZhangId = CacheUtil.getObject(App.getInstance(), Constants.TUAN_ZHANG_ID);
-        if (!StringUtil.isEmpty(tuanZhangId)) {
-            isTuanZhang = true;
-        } else {
-            isTuanZhang = false;
-        }
+        isTuanZhang = !StringUtil.isEmpty(tuanZhangId);
 
         getSearchGoodsList(true);
     }

@@ -5,7 +5,7 @@ import android.os.Parcelable;
 
 import com.amap.api.services.core.LatLonPoint;
 import com.amap.api.services.core.PoiItem;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.StringUtil;
 
 //poi信息
 public class PoiInfo implements Parcelable {

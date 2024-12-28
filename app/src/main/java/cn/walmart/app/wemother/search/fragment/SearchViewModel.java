@@ -23,10 +23,10 @@ import cn.walmart.app.wemcategory.data.CategoryProductReq;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemcategory.viewmodel.CategoryViewModel;
 import cn.walmart.app.wemcategory.model.FilterEntity;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.search.bean.FuzzySearchEntity;
-import cn.walmart.app.utils.DeviceUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.DeviceUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -87,11 +87,7 @@ public class SearchViewModel extends BaseViewModel {
                         if (result.getData().totalCount != null && result.getData().totalCount != 0) {
                             // totalCount计算
                             int showCount = params.getPageNum() * params.getPageSize();
-                            if (showCount >= result.getData().totalCount) {
-                                result.getData().hasMore = false;
-                            } else {
-                                result.getData().hasMore = true;
-                            }
+                            result.getData().hasMore = showCount < result.getData().totalCount;
                         }
                         boolean hasMore = result.getData().hasMore;
                         if (!ObjectUtils.isEmpty(result.getData().productList)) {

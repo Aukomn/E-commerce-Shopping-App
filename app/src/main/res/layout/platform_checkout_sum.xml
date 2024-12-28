@@ -31,7 +31,7 @@
                 android:layout_height="wrap_content" />
 
             <!--运费总计-->
-            <cn.walmart.app.order.layout.FreightFeeTotalLayout
+            <cn.walmart.app.wemorder.order.layout.FreightFeeTotalLayout
                 android:id="@+id/fftl_freight"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>

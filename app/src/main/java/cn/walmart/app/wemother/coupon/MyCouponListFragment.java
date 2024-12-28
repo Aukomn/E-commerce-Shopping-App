@@ -21,8 +21,8 @@ import cn.walmart.app.wemother.coupon.adapter.CouponListAdapter;
 import cn.walmart.app.wemhome.bean.MyCouponItemBean;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.YJGLoadMoreView;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -82,12 +82,12 @@ public class MyCouponListFragment extends BaseFragment {
         couponsItemAdapter.setLoadMoreView(new YJGLoadMoreView());
         couponsItemAdapter.setEnableLoadMore(false);
         couponsItemAdapter.setOnItemChildClickListener((baseQuickAdapter, view, i) -> {
-            if (view.getId() == R.id.viewclick13 || view.getId() == R.id.viewclick23 || view.getId() == R.id.viewclick1 || view.getId() == R.id.viewclick2) {
+            if (view.getId() == R.id.viewclick13  || view.getId() == R.id.viewclick1  ) {
 //                showToast("跳转到优惠券凑单页");
                 MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
                 ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
                         canUseCouponList.getHermesId() + "", canUseCouponList.getType() + ""));
-            } else if (view.getId() == R.id.viewclick12 || view.getId() == R.id.viewclick22) {
+            } else if (view.getId() == R.id.viewclick12  ) {
                 MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
                 if (canUseCouponList.getCouponUsageStatus() == 10) {
                     ((SupportFragment) getParentFragment()).start(MyCouponDetail2Fragment.getInstance(canUseCouponList.getHermesId() + "", canUseCouponList.getCouponId(), couponType));

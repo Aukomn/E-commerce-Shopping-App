@@ -180,7 +180,7 @@
                     android:textSize="11dp"
                     android:visibility="visible" />
 
-                <cn.walmart.app.widget.StateButton
+                <cn.walmart.app.wemwidget.StateButton
                     android:id="@+id/get_coupon"
                     android:layout_width="60dp"
                     android:layout_height="@dimen/dp_19"
@@ -296,7 +296,7 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <cn.walmart.app.widget.StateButton
+                <cn.walmart.app.wemwidget.StateButton
                     android:id="@+id/get_coupon_yufei"
                     android:layout_width="60dp"
                     android:layout_height="@dimen/dp_19"

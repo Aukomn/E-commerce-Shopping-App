@@ -43,17 +43,17 @@ import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.location.CityChoiceInfo;
-import cn.walmart.app.location.LocationManager;
+import cn.walmart.app.wemmodel.location.CityChoiceInfo;
+import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemhome.selectcity.binding.Bind;
 import cn.walmart.app.wemhome.selectcity.binding.ViewBinder;
 import cn.walmart.app.wemhome.selectcity.model.CityEntity;
 import cn.walmart.app.wemhome.selectcity.utils.JsonReadUtil;
 import cn.walmart.app.wemhome.selectcity.view.LetterListView;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.KeyboardUtils;
-import cn.walmart.app.widget.SeaEditText;
-import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.KeyboardUtils;
+import cn.walmart.app.wemwidget.SeaEditText;
+import cn.walmart.app.wemwidget.listener.OnSimpleTextWatcher;
 
 /**
  * @author : LiChao
@@ -269,12 +269,8 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
     @Override
     public void onScrollStateChanged(AbsListView view, int scrollState) {
-        if (scrollState == SCROLL_STATE_TOUCH_SCROLL
-                || scrollState == SCROLL_STATE_FLING) {
-            isScroll = true;
-        } else {
-            isScroll = false;
-        }
+        isScroll = scrollState == SCROLL_STATE_TOUCH_SCROLL
+                || scrollState == SCROLL_STATE_FLING;
     }
 
     @Override
@@ -303,11 +299,11 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
      * 总城市适配器
      */
     private class CityListAdapter extends BaseAdapter {
-        private Context context;
+        private final Context context;
 
-        private List<CityEntity> cityList = new ArrayList<>();
+        private final List<CityEntity> cityList = new ArrayList<>();
         //        private List<CityEntity> hotCityList;
-        private LayoutInflater inflater;
+        private final LayoutInflater inflater;
         final int VIEW_TYPE = 2;
         final int VIEW_TYPE_LOCATION = 0;
         final int VIEW_TYPE_CITY = 1;

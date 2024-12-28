@@ -32,8 +32,9 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.location.LocationManager;
+import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemutil.ImageLoaderUtil;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemmodel.event.CartEvent;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
@@ -44,27 +45,27 @@ import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemmodel.event.UserEvent;
 import cn.walmart.app.wemother.flutter.FlutterConfig;
 import cn.walmart.app.wemother.flutter.HyperFlutterActivity;
-import cn.walmart.app.location.LocationAddressInfo;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.push.PushAction;
-import cn.walmart.app.push.PushReport;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.JiGuangJumpHelper;
-import cn.walmart.app.utils.ShakeHelper;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemmodel.location.LocationAddressInfo;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.base.launcher.push.PushAction;
+import cn.walmart.app.base.launcher.push.PushReport;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.JiGuangJumpHelper;
+import cn.walmart.app.wemutil.ShakeHelper;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemcart.fragment.CartContainerFragment;
 import cn.walmart.app.wemcart.fragment.CartFragment;
 import cn.walmart.app.wemcategory.CategoryFragment;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
-import cn.walmart.app.wemother.MemberCodeFragment;
+import cn.walmart.app.wemmembercode.MemberCodeFragment;
 import cn.walmart.app.wemusercenter.UserCenterFragment;
 import cn.walmart.app.wemutil.LinkDataUtil;
-import cn.walmart.app.widget.addcart.AddCartAnimation;
-import cn.walmart.app.widget.addcart.cartAnimationListener;
-import cn.walmart.app.widget.tabBar.TabEntity;
-import cn.walmart.app.widget.tabBar.TabLayout;
-import cn.walmart.app.widget.tabBar.TabWalmartBean;
+import cn.walmart.app.wemwidget.addcart.AddCartAnimation;
+import cn.walmart.app.wemwidget.addcart.cartAnimationListener;
+import cn.walmart.app.wemwidget.tabbar.TabEntity;
+import cn.walmart.app.wemwidget.tabbar.TabLayout;
+import cn.walmart.app.wemwidget.tabbar.TabWalmartBean;
 import io.flutter.embedding.android.FlutterActivity;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -147,6 +148,7 @@ public class MainFragment extends BaseFragment {
         //暂时没用
         //getPageFooterConfig();
         LocationManager.init(App.getInstance());// 定位
+        ImageLoaderUtil.initialize(getContext());// 图片加载
     }
 
     boolean isNetTab = true;//导航是否网络获取
@@ -434,7 +436,7 @@ public class MainFragment extends BaseFragment {
                     mTabLayout.getTabView(TAB_INDEX_CART).getLocationInWindow(cartLocation);
                     Log.i("YAN", "AddCartAnimation start");
 
-                    AddCartAnimation.addCart(getContext(), fromLocation, mTabLayout.getTabView(TAB_INDEX_CART), mRoot, new cartAnimationListener() {
+                    AddCartAnimation.addCart(getContext(), fromLocation, mTabLayout.getMsgView(TAB_INDEX_CART), mRoot, new cartAnimationListener() {
                         @Override
                         public void success() {
                             Log.i("YAN", "AddCartAnimation success");

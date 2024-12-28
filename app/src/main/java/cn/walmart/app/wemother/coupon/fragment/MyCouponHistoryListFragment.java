@@ -19,9 +19,9 @@ import cn.walmart.app.wemother.coupon.adapters.CouponChildAdapter;
 import cn.walmart.app.wemother.coupon.adapters.MyCouponAdapter;
 import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.wemother.coupon.bean.MyCouponListBean;
-import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.wemwidget.YJGLoadMoreView;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
 
 import java.util.ArrayList;
 import java.util.HashMap;

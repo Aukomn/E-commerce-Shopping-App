@@ -21,9 +21,9 @@ import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.wemother.coupon.bean.CouponUseRecordBean;
 import cn.walmart.app.wemother.coupon.bean.MyCouponDetailBean;
 import cn.walmart.app.wemother.search.fragment.classify.CouponGoodsFragment;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.GetBitmapUtil;
-import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemutil.GetBitmapUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
 
 import java.util.HashMap;
 import java.util.List;

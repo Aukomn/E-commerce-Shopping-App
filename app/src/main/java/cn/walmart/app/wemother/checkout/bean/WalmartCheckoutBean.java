@@ -5,7 +5,7 @@ import android.os.Parcelable;
 
 import java.util.List;
 
-import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
+import cn.walmart.app.wemorder.order.platform.bean2.PayGatewayListBean;
 
 public class WalmartCheckoutBean implements Parcelable {
 

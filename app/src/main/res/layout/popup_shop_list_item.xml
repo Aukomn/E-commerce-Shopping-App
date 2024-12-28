@@ -40,7 +40,7 @@
             android:text="休息中"
             tools:visibility="visible" />
 
-        <cn.walmart.app.widget.CircularCoverView
+        <cn.walmart.app.wemwidget.CircularCoverView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:cover_color="@color/color_white"

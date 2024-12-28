@@ -19,7 +19,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import razerdp.basepopup.BasePopupWindow;
 
 public class ShopLocationPop extends BasePopupWindow {
-    private List<GoodsSearchBean.NavCategoryTreeResult> list = new ArrayList<>();
+    private final List<GoodsSearchBean.NavCategoryTreeResult> list = new ArrayList<>();
     private OnSelectListener listener;
 
     public void setListener(OnSelectListener listener) {

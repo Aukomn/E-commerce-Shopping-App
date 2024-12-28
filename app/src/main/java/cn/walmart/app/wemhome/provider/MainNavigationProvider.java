@@ -40,15 +40,15 @@ import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemwidget.RefBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemutil.ColorUtil;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.widget.GridItemDecoration;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemwidget.GridItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * 首页金刚区组件（大金刚+小金刚）
  */
 public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public MainNavigationProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;

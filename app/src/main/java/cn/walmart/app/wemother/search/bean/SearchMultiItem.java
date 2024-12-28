@@ -7,7 +7,7 @@ public class SearchMultiItem {
 
     private int itemType;
 
-    private SearchAllDataBean module;
+    private final SearchAllDataBean module;
 
     private String mKeyword;
 

@@ -1,6 +1,6 @@
 package cn.walmart.app.wemhome.adapter;
 
-import static cn.walmart.app.utils.DrawableUtil.setRadiusBackground;
+import static cn.walmart.app.wemutil.DrawableUtil.setRadiusBackground;
 
 import android.graphics.Color;
 import android.text.TextUtils;

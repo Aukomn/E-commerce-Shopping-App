@@ -60,7 +60,7 @@
 
     <View style="@style/divide_line_0" />
 
-    <cn.walmart.app.group.widget.NoScrollViewPager
+    <cn.walmart.app.wemother.group.widget.NoScrollViewPager
         android:id="@+id/no_view_pager"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

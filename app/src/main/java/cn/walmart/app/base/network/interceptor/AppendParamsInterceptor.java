@@ -15,9 +15,9 @@ import java.util.Objects;
 
 import cn.walmart.app.base.App;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import okhttp3.HttpUrl;
 import okhttp3.Interceptor;
 import okhttp3.Request;

@@ -37,25 +37,25 @@ import java.util.Map;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
 import cn.walmart.app.wemwidget.adapter.holder.BaseViewHolder;
 import cn.walmart.app.databinding.FragmentOnlineAftersaleslistorderBinding;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemorder.orderbean.AfterOrderBean;
-import cn.walmart.app.order.aftersales.bean.MyorderdetailreturncancelBean;
-import cn.walmart.app.order.aftersales.bean.MyreverseordercenterBean;
-import cn.walmart.app.order.aftersales.bean.StoreInfoBean;
+import cn.walmart.app.wemorder.order.aftersales.bean.MyreverseordercenterBean;
+import cn.walmart.app.wemorder.order.aftersales.bean.StoreInfoBean;
 import cn.walmart.app.wemorder.dialog.SelectTimeBean;
 import cn.walmart.app.wemwidget.dialog.SelectTimeDialog;
 import cn.walmart.app.wemwidget.dialog.SelectTimeResultDialog;
-import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
-import cn.walmart.app.order.aftersales.fragment.ApplySaleListsFragment;
+import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSaleDetailsFragment;
+import cn.walmart.app.wemorder.order.aftersales.fragment.ApplySaleListsFragment;
 import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.wemorder.aftersale.adapter.StoreAfterListSonAdapter;
 import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.utils.BigDecimalUtils;
-import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.wemutil.BigDecimalUtils;
+import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -563,52 +563,38 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                 });
     }
     public void getMyorderdetailreturncancel(String id) {
+
         showLoading();
+        String token = AccountHelper.getInstance().getToken();
+
+//        Log.d("===点击取消==",token+"=22="+id);
+
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getMyorderdetailreturncancel(id)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
-                .subscribe(new Observer<ResponseBody>() {
-                    @Override
-                    public void onSubscribe(Disposable d) {
-
-                    }
-
-                    @Override
-                    public void onNext(ResponseBody responseBody) {
-
-                        hideLoading();
-                        try {
-                            String results = responseBody.string();
-                            Log.d("====取消==","=="+responseBody.string());
-
-                            MyorderdetailreturncancelBean myorderdetailreturncancelBean = new Gson().fromJson(results, MyorderdetailreturncancelBean.class);
-                            if (myorderdetailreturncancelBean.getCode().equals("0")) {
-                                 page=1;
-                                dataDTOList.clear();
-                                myreverseordercenterquerylist();
-                            }
-                            showToast(myorderdetailreturncancelBean.getMessage()+"");
-
-                        } catch (Exception e) {
-                            e.printStackTrace();
-
+                .subscribe(result -> {
+                    hideLoading();
+                    try {
+                        Log.d("====取消==","=="+result.code);
+                        if (result != null && result.isSuccessful()) {
+                            page=1;
+                            dataDTOList.clear();
+                            myreverseordercenterquerylist();
                         }
-                    }
+                        showToast(result.getMsg());
 
-                    @Override
-                    public void onError(Throwable e) {
-                        Log.v("--->orderdetailcancel","results="+e.getMessage());
-                        hideLoading();
+                    } catch (Exception e) {
+                        e.printStackTrace();
 
                     }
-
-                    @Override
-                    public void onComplete() {
-                        hideLoading();
-                    }
+                }, throwable -> {
+                    hideLoading();
+                    Timber.e(throwable, throwable.getMessage());
                 });
+
     }
 
     public void storeInfo(String storeId,int position) {

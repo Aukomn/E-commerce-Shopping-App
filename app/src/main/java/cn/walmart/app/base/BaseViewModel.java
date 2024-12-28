@@ -4,7 +4,7 @@ import android.content.Context;
 
 import androidx.lifecycle.ViewModel;
 
-import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.wemutil.DialogUtil;
 
 public class BaseViewModel extends ViewModel {
     public void showLoading(Context context){

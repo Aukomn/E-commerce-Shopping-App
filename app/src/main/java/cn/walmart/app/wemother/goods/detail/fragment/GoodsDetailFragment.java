@@ -38,10 +38,10 @@ import cn.walmart.app.wemother.goods.detail.widget.StandardBottomSheet;
 import cn.walmart.app.wemmodel.event.AddCartEvent;
 import cn.walmart.app.wemmodel.event.AddCartSuccessEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.LoginActivity;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.utils.AddToCartAnimator;
+import cn.walmart.app.wemutil.AddToCartAnimator;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class GoodsDetailFragment extends HyperBaseFragment {
@@ -88,7 +88,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     //骨架屏
     private void starShimmerLayout(){
 //        StatusTopBar(true);
-        skeletonScreen = Skeleton.bind(binding.rootContainer)
+        skeletonScreen = Skeleton.bind(binding.nestedScrollView)
                 .load(R.layout.layout_goodsdetail_layout_skeleton)
                 .angle(0)
                 .duration(1200)
@@ -270,6 +270,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onAddCartEvent(AddCartSuccessEvent event) {
+        binding.viewCartIcon.startAnimation();
         AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), binding.getRoot(), binding.viewCartIcon);
         addToCartAnimator.startAnimation(
                 binding.btnAddCart,

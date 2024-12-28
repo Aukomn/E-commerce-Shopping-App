@@ -38,7 +38,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
-        <cn.walmart.app.widget.recyclerView.NoRecyclerView
+        <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
             android:id="@+id/rv_selection_goods"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

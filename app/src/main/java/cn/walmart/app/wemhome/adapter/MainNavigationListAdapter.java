@@ -14,8 +14,8 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
 import cn.walmart.app.wemhome.bean.MainNavAdapterBean;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.widget.HorizontalGridLayoutDecoration;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemwidget.HorizontalGridLayoutDecoration;
 
 public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdapterBean>, BaseViewHolder> {
     private final MainNavOnClick clickListener;
