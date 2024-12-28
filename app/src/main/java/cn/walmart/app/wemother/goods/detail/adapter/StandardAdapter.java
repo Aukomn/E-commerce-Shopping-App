@@ -185,9 +185,9 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
     }
 
     private void updateImageIcon(LayoutStandardStepItemBinding itemStepBinding, StandardStepView stepView) {
-        Glide.with(itemStepBinding.ivStepAdd).load(stepView.canAdd() ? R.drawable.ic_goods_detail_add_check : R.drawable.ic_goods_detail_add_normal)
+        Glide.with(itemStepBinding.ivStepAdd).load(stepView.canAdd() ? R.drawable.ic_add_blue : R.drawable.ic_add_white)
                 .into(itemStepBinding.ivStepAdd);
-        Glide.with(itemStepBinding.ivStepRemove).load(stepView.canRemove() ? R.drawable.ic_goods_detail_remove_check : R.drawable.ic_goods_detail_remove_normal)
+        Glide.with(itemStepBinding.ivStepRemove).load(stepView.canRemove() ? R.drawable.ic_subtract_blue : R.drawable.ic_subtract)
                 .into(itemStepBinding.ivStepRemove);
     }
 

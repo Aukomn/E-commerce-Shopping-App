@@ -122,8 +122,6 @@
             app:layout_constraintTop_toTopOf="@id/view_cart_icon"
             app:normalBackgroundColor="#0787F3"
             app:normalTextColor="@color/color_white"
-            app:pressedBackgroundColor="#055598"
-            app:pressedTextColor="@color/color_white"
             app:radius="@dimen/dp_28"
             app:unableBackgroundColor="#C9CDCF"
             app:unableTextColor="@color/color_white" />

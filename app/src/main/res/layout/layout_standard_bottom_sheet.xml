@@ -56,6 +56,7 @@
         app:layout_constraintTop_toBottomOf="@id/iv_image_view">
 
         <TextView
+            android:textStyle="bold"
             android:id="@+id/tv_price"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -115,8 +116,6 @@
             app:layout_constraintTop_toTopOf="parent"
             app:normalBackgroundColor="#0787F3"
             app:normalTextColor="@color/color_white"
-            app:pressedBackgroundColor="#055598"
-            app:pressedTextColor="@color/color_white"
             app:radius="@dimen/dp_28"
             app:unableBackgroundColor="#C9CDCF"
             app:unableTextColor="@color/color_white" />
