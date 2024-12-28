@@ -534,8 +534,8 @@ public class PlatformHomeFragment extends BaseFragment {
 
             }
 //            if (!positionList.isEmpty() && tabsTopHeight > 0 && (dy / 0.65f - categoryHeight) > tabsTopHeight) {
-            if (categoryFilterY > 0 && categoryFilterY > tabsIndexY) {
-                Log.e("==position--", dy + "-----" + tabsIndex + "----height---------" + tabsTopHeight + "----" + categoryHeight);
+            if (categoryFilterY > 0 && categoryFilterY > tabsIndexY && dy > 0 && tabsIndex >= 0) {
+                Log.e("==position--", dy + "-----=" + tabsIndexY + "=----height---------=" + tabsTopHeight + "=----=" + categoryHeight);
                 if (layoutCategoryFilter != null) {
                     showTab();
                     layoutCategoryFilter.setVisibility(View.VISIBLE);
@@ -1746,7 +1746,7 @@ public class PlatformHomeFragment extends BaseFragment {
         if (!isHomeModel) return;
         if (isEmpty) {
             search_sv_view.smoothScrollTo(0,0);
-            layoutCategoryFilter.setVisibility(View.GONE);
+            layoutCategoryFilter.setVisibility(View.INVISIBLE);
             tabsIndexY = 1;
             ly_search_style_A.setVisibility(View.GONE);
             clPlatformHomeTop.setVisibility(View.GONE);
@@ -1758,6 +1758,8 @@ public class PlatformHomeFragment extends BaseFragment {
             setTittle(true);
         } else {
             search_sv_view.smoothScrollTo(0,0);
+            tabsIndexY = 1;
+            layoutCategoryFilter.setVisibility(View.INVISIBLE);
             setStatusBarColor();
             ly_search_style_A.setVisibility(View.VISIBLE);
             mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.transparent));
