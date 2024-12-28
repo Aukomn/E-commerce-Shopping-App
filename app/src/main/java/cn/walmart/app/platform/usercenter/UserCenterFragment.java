@@ -208,6 +208,8 @@ public class UserCenterFragment extends BaseFragment {
 
     private boolean isPositionerSuccess = false;
 
+    private boolean isOnlyRefreshGoodsCount = false;
+
     //修改个人信息接口
 
     private UserMoneyCardListAdapter couponListAdapter;
@@ -1340,6 +1342,7 @@ public class UserCenterFragment extends BaseFragment {
     public void onCartNumberEvent(CartNumberEvent event) {
         LogUtils.d(TAG, "首页商品列表: onCartNumberEvent");
         if (mCatList != null && !mCatList.isEmpty()) {
+            isOnlyRefreshGoodsCount = false;
             getGoodsCount(mCatList);
         }
     }
@@ -1382,11 +1385,22 @@ public class UserCenterFragment extends BaseFragment {
             //省钱卡信息
             round = 0;
             getUserCenterAdInfo();
-            getGoodsShoppingAction();
+            if (mCatList != null && !mCatList.isEmpty()) {
+                if (isOnlyRefreshGoodsCount) {
+                    getGoodsCount(mCatList);
+                    isOnlyRefreshGoodsCount = false;
+                }
+            }
         }
         getMoneySaveCardInfo(true);
     }
 
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        isOnlyRefreshGoodsCount = true;
+    }
 
     @Override
     public void onDestroy() {
