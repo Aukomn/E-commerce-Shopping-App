@@ -1,6 +1,7 @@
 package cn.walmart.app.detail.viewmodel;
 
 import android.util.ArrayMap;
+import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
@@ -89,6 +90,7 @@ public class GoodsReviewsViewModel extends HyperBaseViewModel {
         params.put("page", page);
         params.put("limit", limit);
         params.put("sortBy", sortBy);
+        Log.d("===评价入参==","=11="+params.toString());
         return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getCommonList(params)

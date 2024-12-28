@@ -3,6 +3,7 @@ package cn.walmart.app.detail.fragment;
 import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -191,22 +192,24 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
         }
         tagId = null;
         tagName = null;
-        switch (tag.getPosition()) {
-            case 0:
-                key = 0;
-                break;
-            case 1:
-                key = 2;
-                break;
-            case 2:
-                key = 3;
-                break;
-            default:
-                key = 4;
+        Log.d("===getPosition==",tag.getPosition()+"==="+tag.getKey());
+        key=Integer.parseInt(String.valueOf(tag.getKey()));
+//        switch (tag.getPosition()) {
+//            case 0:
+//                key = 0;
+//                break;
+//            case 1:
+//                key = 2;
+//                break;
+//            case 2:
+//                key = 3;
+//                break;
+//            default:
+//                key = 4;
                 tagId = tag.getEvaluateTagId();
                 tagName = tag.getEvaluateTagName();
-                break;
-        }
+//                break;
+//        }
         binding.srlRefresh.setEnableLoadMore(true);
         fetch();
     }
