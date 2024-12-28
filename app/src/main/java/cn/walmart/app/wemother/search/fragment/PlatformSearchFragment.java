@@ -1,6 +1,7 @@
 package cn.walmart.app.wemother.search.fragment;
 
 import android.annotation.SuppressLint;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextUtils;
@@ -342,6 +343,8 @@ public class PlatformSearchFragment extends BaseFragment {
         } else {
             getWidgetsInfo();
         }
+
+        mKeywordET.setHighlightColor(getResources().getColor(R.color.high_light_color));
 
         mKeywordET.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override

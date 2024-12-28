@@ -14,6 +14,7 @@ import android.widget.ImageView;
 import android.widget.RelativeLayout;
 
 import cn.walmart.app.R;
+import cn.walmart.app.wemutil.ScreenUtil;
 
 public class AddCartAnimation {
 
@@ -31,8 +32,10 @@ public class AddCartAnimation {
         final ImageView goods = new ImageView(context);
         goods.setImageDrawable(context.getDrawable(R.drawable.bg_0787f3));
 
+        int size= ScreenUtil.dp2px(16);
+
         RelativeLayout.LayoutParams params = new RelativeLayout.
-                LayoutParams(50, 50);
+                LayoutParams(size, size);
         parent.addView(goods, params);
 
 //    二、计算动画开始/结束点的坐标的准备工作
