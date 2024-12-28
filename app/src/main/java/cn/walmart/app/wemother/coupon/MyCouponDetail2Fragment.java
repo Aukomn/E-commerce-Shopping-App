@@ -36,13 +36,6 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
     @BindView(R.id.iv_goback)
     ImageView ivGoback;
 
-
-    @BindView(R.id.lila3)
-    LinearLayout lila1;
-
-    @BindView(R.id.lila4)
-    ConstraintLayout lila2;
-
     @BindView(R.id.iv_coupons_over3)
     ImageView iv_coupons_over;
     @BindView(R.id.tv_coupons_type3)
@@ -61,36 +54,15 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
     @BindView(R.id.tv_coupons_use3)
     TextView tv_coupons_use;
 
+    @BindView(R.id.tv_tishi3)
+    TextView tv_tishi1;
+
     @BindView(R.id.tv_shiyong3)
     TextView tv_shiyong;
     @BindView(R.id.iv_stat3)
     ImageView iv_stat;
-
-    @BindView(R.id.iv_coupons_over4)
-    ImageView iv_coupons_over2;
-    @BindView(R.id.tv_coupons_type4)
-    TextView tv_coupons_type2;
-
-    @BindView(R.id.tv_coupons_face_pre4)
-    TextView tv_coupons_face_pre2;
-    @BindView(R.id.tv_coupons_face4)
-    TextView tv_coupons_face2;
-    @BindView(R.id.tv_coupons_rule4)
-    TextView tv_coupons_rule2;
-    @BindView(R.id.tv_coupons_title4)
-    TextView tv_coupons_title2;
-    @BindView(R.id.tv_coupons_time4)
-    TextView tv_coupons_time2;
-    @BindView(R.id.tv_coupons_use4)
-    TextView tv_coupons_use2;
-
-    @BindView(R.id.tv_shiyong4)
-    TextView tv_shiyong2;
-    @BindView(R.id.tv_tishi4)
-    TextView tv_tishi2;
-    @BindView(R.id.iv_stat4)
-    ImageView iv_stat2;
-
+    @BindView(R.id.iv_middle3)
+    ImageView iv_middle1;
 
     @BindView(R.id.tv_shiyongmendian)
     TextView tv_shiyongmendian;
@@ -113,18 +85,12 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
 
     @BindView(R.id.llCoupon3)
     LinearLayout llCoupon1;
-    @BindView(R.id.llCoupon4)
-    LinearLayout llCoupon2;
 
     @BindView(R.id.tvCouponHead3)
     TextView tvCouponHead1;
-    @BindView(R.id.tvCouponHead4)
-    TextView tvCouponHead2;
+
     @BindView(R.id.tvCouponName3)
     TextView tvCouponName1;
-    @BindView(R.id.tvCouponName4)
-    TextView tvCouponName2;
-
 
     private String hermesId;
     private String couponId;
@@ -239,101 +205,56 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         if (item.getIsInterestCard().equals("1")) {
 
             llCoupon1.setVisibility(View.VISIBLE);
-            llCoupon2.setVisibility(View.VISIBLE);
             tvCouponHead1.setVisibility(View.VISIBLE);
-            tvCouponHead2.setVisibility(View.VISIBLE);
             if (TextUtils.isEmpty(item.getInterestCardTag())) {
 
                 tvCouponName1.setVisibility(View.GONE);
-                tvCouponName2.setVisibility(View.GONE);
 
                 tvCouponHead1.setBackgroundResource(R.mipmap.coupon_saving_b);
-                tvCouponHead2.setBackgroundResource(R.mipmap.coupon_saving_b);
-//                //创建SpannableString对象
-//                SpannableString string = new SpannableString("  " + item.getTitle());
-//                //创建ImageSpan对象
-//                ImageSpan imageSpan2 = new ImageSpan(getActivity(), couponType.equals("-1") ? R.mipmap.coupon_saving_xianshi_h : R.mipmap.coupon_saving_xianshi, DynamicDrawableSpan.ALIGN_CENTER);
-//                //给SpannableString对象设置ImageSpan
-//                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-//                tv_coupons_title.setText(string);
-//                tv_coupons_title2.setText(string);
             } else {
 
                 tvCouponName1.setVisibility(View.VISIBLE);
-                tvCouponName2.setVisibility(View.VISIBLE);
 
                 tvCouponHead1.setBackgroundResource(R.mipmap.coupon_saving_xianshi);
-                tvCouponHead2.setBackgroundResource(R.mipmap.coupon_saving_xianshi);
 
                 tvCouponName1.setText(StringUtil.isEmpty(item.getInterestCardTag()) ? "" : item.getInterestCardTag());
-                tvCouponName2.setText(StringUtil.isEmpty(item.getInterestCardTag()) ? "" : item.getInterestCardTag());
 
-//                //创建SpannableString对象
-//                SpannableString string = new SpannableString("  " + item.getTitle());
-//                //创建ImageSpan对象
-//                ImageSpan imageSpan2 = new ImageSpan(getActivity(), couponType.equals("-1") ? R.mipmap.coupon_saving_h : R.mipmap.coupon_saving, DynamicDrawableSpan.ALIGN_CENTER);
-//                //给SpannableString对象设置ImageSpan
-//                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-//                tv_coupons_title.setText(string);
-//                tv_coupons_title2.setText(string);
             }
         } else {
             llCoupon1.setVisibility(View.GONE);
-            llCoupon2.setVisibility(View.GONE);
         }
         tv_coupons_title.setText(item.getTitle());
-        tv_coupons_title2.setText(item.getTitle());
-
-        tv_coupons_time2.setText(DateUtil.formatTime(item.getStartTime(), "yyyy.MM.dd") + " - " + DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd"));
-//        tv_coupons_face.setText(item.getFaceValue() + "");
-//        tv_coupons_face2.setText(item.getFaceValue() + "");
         tv_coupons_face.setTypeface(OtfUtil.getBogleBold());
-        tv_coupons_face2.setTypeface(OtfUtil.getBogleBold());
         AmountUtil.formatCouponAmount(tv_coupons_face, Double.valueOf(item.getFaceValue()));
-        AmountUtil.formatCouponAmount(tv_coupons_face2, Double.valueOf(item.getFaceValue()));
         if (!StringUtil.isEmpty(item.getUseLimit()) && !item.getUseLimit().equals("0")) {
             tv_coupons_rule.setText(String.format("满%s可用", item.getUseLimit()));
-            tv_coupons_rule2.setText(String.format("满%s可用", item.getUseLimit()));
 
             tv_coupons_rule.setVisibility(View.VISIBLE);
-            tv_coupons_rule2.setVisibility(View.VISIBLE);
         } else {
             tv_coupons_rule.setVisibility(View.GONE);
-            tv_coupons_rule2.setVisibility(View.GONE);
         }
         if (item.getAppCanUse() == 1 && item.getStoreCanUse() == 1) {
             tv_coupons_use.setText("APP可用 | 门店可用");
-            tv_coupons_use2.setText("APP可用 | 门店可用");
         } else if (item.getAppCanUse() == 1) {
             tv_coupons_use.setText("仅APP可用");
-            tv_coupons_use2.setText("仅APP可用");
         } else if (item.getStoreCanUse() == 1) {
             tv_coupons_use.setText("仅门店可用");
-            tv_coupons_use2.setText("仅门店可用");
         } else {
             tv_coupons_use.setText("");
-            tv_coupons_use2.setText("");
         }
         if (item.getCouponScope() == 2) {
             tv_coupons_type.setText("全场券");
-            tv_coupons_type2.setText("全场券");
         } else if (item.getCouponScope() == 21) {
             tv_coupons_type.setText("商品券");
-            tv_coupons_type2.setText("商品券");
         }
 
 
         if (couponType.equals("-1")) {
             tv_coupons_time.setText(DateUtil.formatTime(item.getStartTime(), "yyyy.MM.dd") + " - " + DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd"));
 
-            lila1.setVisibility(View.VISIBLE);
-            lila2.setVisibility(View.GONE);
-
             iv_coupons_over.setImageResource(R.mipmap.bg_coupon_guoqi);
             tv_coupons_type.setBackgroundResource(R.drawable.bg_coupon_type_three);
             tv_coupons_type.setTextColor(getResources().getColor(R.color.color_afb4b6));
-            tv_coupons_type2.setBackgroundResource(R.drawable.bg_coupon_type_three);
-            tv_coupons_type2.setTextColor(getResources().getColor(R.color.color_afb4b6));
             tv_coupons_face_pre.setTextColor(getResources().getColor(R.color.color_afb4b6));
             tv_coupons_face.setTextColor(getResources().getColor(R.color.color_afb4b6));
             tv_coupons_rule.setTextColor(getResources().getColor(R.color.color_afb4b6));
@@ -352,31 +273,24 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
             }
         } else {
             tv_coupons_time.setText(DateUtil.formatData(item.getStartTime(), item.getEndTime()));
-            tv_coupons_time2.setText(DateUtil.formatData(item.getStartTime(), item.getEndTime()));
             iv_stat.setVisibility(View.GONE);
 
             tv_coupons_time.setTextColor(getResources().getColor(R.color.color_888E91));
             tv_coupons_use.setTextColor(getResources().getColor(R.color.color_5c6163));
             tv_coupons_type.setTextColor(getResources().getColor(R.color.color_111314));
-            tv_coupons_type2.setTextColor(getResources().getColor(R.color.color_111314));
             iv_coupons_over.setImageResource(R.mipmap.wem_bg_coupon_def);
 
-
             if (DateUtil.isEffective(item.getStartTime())) {
-                lila1.setVisibility(View.GONE);
-                lila2.setVisibility(View.VISIBLE);
-                tv_tishi2.setText("未到生效日期");
-//                tv_shiyong2.setText("未生效");
-                tv_shiyong2.setVisibility(View.GONE);
-//                tv_shiyong2.setTextColor(getResources().getColor(R.color.color_c9cdcf));
-//                tv_shiyong2.setBackgroundResource(R.drawable.shape_border_c9cdcf2_co_34);
+
+                tv_tishi1.setVisibility(View.VISIBLE);
+                tv_tishi1.setText("未到生效日期");
+                tv_shiyong.setText("适用商品");
+                iv_middle1.setImageResource(R.mipmap.icon_coupon_cut_line);
 
             } else {
-                tv_shiyong.setVisibility(View.GONE);
-                tv_shiyong2.setVisibility(View.GONE);
-                tv_shiyong.setText("去使用");
-                tv_shiyong2.setText("去使用");
 
+                tv_tishi1.setVisibility(View.VISIBLE);
+                iv_middle1.setImageResource(R.mipmap.icon_coupon_cut_line);
 
                 if (item.getUnusableReasons() != null && item.getUnusableReasons().size() > 0) {
                     String unusableReasons = "";
@@ -386,53 +300,37 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
                     if (!TextUtils.isEmpty(unusableReasons)) {
                         unusableReasons = unusableReasons.substring(0, unusableReasons.length() - 1);
                     }
-                    lila2.setVisibility(View.VISIBLE);
-                    lila1.setVisibility(View.GONE);
-                    tv_tishi2.setText(unusableReasons);
-
+                    tv_tishi1.setText(unusableReasons);
                 } else {
-                    lila1.setVisibility(View.VISIBLE);
-                    lila2.setVisibility(View.GONE);
-                    tv_shiyong2.setText("");
+                    tv_shiyong.setText("去使用");
+                    tv_tishi1.setVisibility(View.GONE);
+                    iv_middle1.setImageResource(R.mipmap.icon_coupon_cut_line_bottom);
                 }
             }
 
             if (item.getCouponScope() == 2) {
                 tv_coupons_type.setBackgroundResource(R.drawable.bg_coupon_type_two);
-                tv_coupons_type2.setBackgroundResource(R.drawable.bg_coupon_type_two);
             } else if (item.getCouponScope() == 21) {
                 tv_coupons_type.setBackgroundResource(R.drawable.wem_bg_coupon_type_one);
-                tv_coupons_type2.setBackgroundResource(R.drawable.wem_bg_coupon_type_one);
             }
             //省钱卡显示
             if (item.getIsInterestCard().equals("1")) {
                 RoundedCorners roundedCorners = new RoundedCorners(6);
                 RoundedCorners roundedCorners2 = new RoundedCorners(6);
                 RequestOptions options = RequestOptions.bitmapTransform(roundedCorners);
-                RequestOptions options2 = RequestOptions.bitmapTransform(roundedCorners2);
                 Glide.with(getActivity()).load(R.mipmap.bg_coupon_saving).apply(options).into(iv_coupons_over);
-                Glide.with(getActivity()).load(R.mipmap.bg_coupon_saving).apply(options2).into(iv_coupons_over2);
 
                 tv_coupons_face.setTextColor(getResources().getColor(R.color.color_014680));
-                tv_coupons_face2.setTextColor(getResources().getColor(R.color.color_014680));
                 tv_coupons_rule.setTextColor(getResources().getColor(R.color.color_014680));
-                tv_coupons_rule2.setTextColor(getResources().getColor(R.color.color_014680));
                 tv_coupons_face_pre.setTextColor(getResources().getColor(R.color.color_014680));
-                tv_coupons_face_pre2.setTextColor(getResources().getColor(R.color.color_014680));
             } else {
                 RoundedCorners roundedCorners = new RoundedCorners(6);
-                RoundedCorners roundedCorners2 = new RoundedCorners(6);
                 RequestOptions options = RequestOptions.bitmapTransform(roundedCorners);
-                RequestOptions options2 = RequestOptions.bitmapTransform(roundedCorners2);
                 Glide.with(getActivity()).load(R.mipmap.wem_bg_coupon_def).apply(options).into(iv_coupons_over);
-                Glide.with(getActivity()).load(R.mipmap.wem_bg_coupon_def).apply(options2).into(iv_coupons_over2);
 
                 tv_coupons_face.setTextColor(getResources().getColor(R.color.color_ed220b));
-                tv_coupons_face2.setTextColor(getResources().getColor(R.color.color_ed220b));
                 tv_coupons_rule.setTextColor(getResources().getColor(R.color.color_ed220b));
-                tv_coupons_rule2.setTextColor(getResources().getColor(R.color.color_ed220b));
                 tv_coupons_face_pre.setTextColor(getResources().getColor(R.color.color_ed220b));
-                tv_coupons_face_pre2.setTextColor(getResources().getColor(R.color.color_ed220b));
             }
         }
     }
