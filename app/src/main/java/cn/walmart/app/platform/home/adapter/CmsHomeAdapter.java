@@ -3,6 +3,7 @@ package cn.walmart.app.platform.home.adapter;
 import android.os.Build;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
@@ -248,6 +249,15 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     protected int getViewType(PlatformPageMultiItem platformPageMultiItem) {
         int type = platformPageMultiItem.getItemType();
         return type;
+    }
+
+
+    @Override
+    protected void convert(@NonNull BaseViewHolderExt helper, PlatformPageMultiItem item) {
+        if (item.getItemType()==ITEM_TABS){
+            isHttp = true;
+        }
+        super.convert(helper, item);
     }
 
     @Override
