@@ -28,7 +28,6 @@ public class FuzzySearchAdapter extends BaseQuickAdapter<FuzzySearchEntity, Base
 
     @Override
     protected void convert(@NonNull BaseViewHolder holder, FuzzySearchEntity item) {
-        Log.e("lg", "position-----" + holder.getLayoutPosition());
         TextView textView = holder.getView(R.id.tv_item);
         if (key.equals(item.keyword)) {
             textView.setTextColor(ContextCompat.getColor(mContext, R.color.color_0787f3));

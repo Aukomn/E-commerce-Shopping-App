@@ -2804,18 +2804,6 @@ public interface ApiService2 {
             @Query("areaCode") String areaCode
     );
 
-    @GET("cms-web/frontapi/common/module/product/get")
-    Observable<HomepageStoreBean> getProduct(
-            @Query("moduleId") double moduleId,
-            @Query("storeIdList") String storeIdList,
-            @Query("deliveryTypeList") String deliveryTypeList,
-            @Query("pageType") int pageType,
-            @Query("areaCode") String areaCode,
-            @Query("longitude") double longitude,
-            @Query("latitude") double latitude,
-            @Query("currentPage") int currentPage,
-            @Query("itemsPerPage") int itemsPerPage
-    );
 
     /**
      * 获取首页橱窗商品数据
