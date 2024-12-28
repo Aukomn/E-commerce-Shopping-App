@@ -28,7 +28,7 @@
             android:layout_toRightOf="@+id/back"
             android:background="@drawable/bg_f3f5f6_r15">
 
-            <cn.walmart.app.widget.SeaEditText
+            <cn.walmart.app.wemwidget.SeaEditText
                 android:id="@+id/edit_text"
                 android:layout_width="match_parent"
                 android:layout_height="30dp"

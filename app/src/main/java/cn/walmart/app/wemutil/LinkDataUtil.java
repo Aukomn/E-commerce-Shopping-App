@@ -21,13 +21,13 @@ import cn.walmart.app.wemcategory.CategoryBackFragment;
 
 
 import cn.walmart.app.wemmodel.event.TabBarEvent;
-import cn.walmart.app.launcher.PrivacyBigRoundDialog;
-import cn.walmart.app.launcher.PrivacyViewModel;
-import cn.walmart.app.launcher.bean.EntryTerm;
-import cn.walmart.app.launcher.bean.SignEntry;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.LoginActivity;
-import cn.walmart.app.login.fragment.LoginBaseActivity;
+import cn.walmart.app.wemwidget.dialog.PrivacyBigRoundDialog;
+import cn.walmart.app.wemmodel.viewmodel.PrivacyViewModel;
+import cn.walmart.app.wemmodel.EntryTerm;
+import cn.walmart.app.wemmodel.SignEntry;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.login.LoginActivity;
+import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
 import cn.walmart.app.wemhome.MsgCentreFragment;
 import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
 import cn.walmart.app.wemhome.MainFragment;

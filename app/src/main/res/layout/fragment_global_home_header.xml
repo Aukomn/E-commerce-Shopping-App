@@ -59,7 +59,7 @@
                     android:visibility="gone" />
             </LinearLayout>
 
-            <cn.walmart.app.widget.recyclerView.NoRecyclerView
+            <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                 android:id="@+id/rv_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -138,7 +138,7 @@
         android:visibility="gone"
         tools:visibility="visible">
 
-        <cn.walmart.app.widget.recyclerView.NoRecyclerView
+        <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
             android:id="@+id/rv_coupons"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

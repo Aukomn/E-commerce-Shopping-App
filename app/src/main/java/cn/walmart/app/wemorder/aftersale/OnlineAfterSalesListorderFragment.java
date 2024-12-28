@@ -25,8 +25,6 @@ import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
-import org.json.JSONArray;
-import org.json.JSONObject;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -39,22 +37,19 @@ import java.util.Map;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.wemmodel.ResultCode;
-import cn.walmart.app.wemorder.orderbean.SATISFACTIONDataBean;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
 import cn.walmart.app.wemwidget.adapter.holder.BaseViewHolder;
 import cn.walmart.app.databinding.FragmentOnlineAftersaleslistorderBinding;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemorder.orderbean.AfterOrderBean;
-import cn.walmart.app.order.aftersales.bean.MyorderdetailreturncancelBean;
-import cn.walmart.app.order.aftersales.bean.MyreverseordercenterBean;
-import cn.walmart.app.order.aftersales.bean.StoreInfoBean;
+import cn.walmart.app.wemorder.order.aftersales.bean.MyreverseordercenterBean;
+import cn.walmart.app.wemorder.order.aftersales.bean.StoreInfoBean;
 import cn.walmart.app.wemorder.dialog.SelectTimeBean;
 import cn.walmart.app.wemwidget.dialog.SelectTimeDialog;
 import cn.walmart.app.wemwidget.dialog.SelectTimeResultDialog;
-import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
-import cn.walmart.app.order.aftersales.fragment.ApplySaleListsFragment;
+import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSaleDetailsFragment;
+import cn.walmart.app.wemorder.order.aftersales.fragment.ApplySaleListsFragment;
 import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.wemorder.aftersale.adapter.StoreAfterListSonAdapter;
 import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
@@ -589,7 +584,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                             dataDTOList.clear();
                             myreverseordercenterquerylist();
                         }
-                        showToast(result.getMsg()+"");
+                        showToast(result.getMsg());
 
                     } catch (Exception e) {
                         e.printStackTrace();

@@ -22,10 +22,10 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.platform.usercenter.fragment.OrderChildFragment;
-import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
+import cn.walmart.app.wemusercenter.usercenter.fragment.OrderChildFragment;
+import cn.walmart.app.wemother.qrcode.fragment.QRCodeScanFragment;
 import cn.walmart.app.wemutil.AppUtil;
-import cn.walmart.app.widget.SeaEditText;
+import cn.walmart.app.wemwidget.SeaEditText;
 import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 
 //自提管理

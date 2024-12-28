@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class LabelHelper {
-    private static Map<String, Integer> labelMap = new HashMap<>();
+    private static final Map<String, Integer> labelMap = new HashMap<>();
 
     static {
         labelMap.put("到店", R.drawable.bg_ff4050_r3);

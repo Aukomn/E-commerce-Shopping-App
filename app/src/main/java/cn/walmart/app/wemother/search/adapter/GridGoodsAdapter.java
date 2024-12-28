@@ -31,7 +31,7 @@ import com.kk.taurus.playerbase.receiver.ReceiverGroup;
 import com.kk.taurus.playerbase.widget.BaseVideoView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.helper.IGoodsCallback;
 import cn.walmart.app.wemutil.CacheUtil;
@@ -39,9 +39,9 @@ import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.SpanUtils;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.video.DataInter;
+import cn.walmart.app.wemmodel.interfaces.DataInter;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-import cn.walmart.app.widget.timber.TimerWidget;
+import cn.walmart.app.wemwidget.timber.TimerWidget;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -62,7 +62,7 @@ public class GridGoodsAdapter extends BaseQuickAdapter<GoodsSearchBean.ProductLi
 
     private final int itemWidth;
     private IGoodsCallback iGoodsCallback;
-    private boolean isVisibleShopName;
+    private final boolean isVisibleShopName;
     //是否是团长
     boolean isTuanZhang;
     public GridGoodsAdapter(@Nullable @org.jetbrains.annotations.Nullable List<GoodsSearchBean.ProductList> data, int itemWidth) {
@@ -334,11 +334,7 @@ public class GridGoodsAdapter extends BaseQuickAdapter<GoodsSearchBean.ProductLi
         }*/
 
         String tuanZhangId = CacheUtil.getObject(App.getInstance(), Constants.TUAN_ZHANG_ID);
-        if (!StringUtil.isEmpty(tuanZhangId)) {
-            isTuanZhang = true;
-        } else {
-            isTuanZhang = false;
-        }
+        isTuanZhang = !StringUtil.isEmpty(tuanZhangId);
 
         /*LinearLayout ly_share_view=holder.getView(R.id.ly_share_view);
         if (isTuanZhang && bean.isLianSheng()){

@@ -205,7 +205,7 @@ public class FilterView extends LinearLayout {
         if (!deliverList.isEmpty()) {
             boolean hasSelected = false;
             for (FilterEntity.DeliveryDTO deliveryDTO : deliverList) {
-                if (deliveryDTO.isSelected == true) {
+                if (deliveryDTO.isSelected) {
                     hasSelected = true;
                     break;
                 }
@@ -547,10 +547,7 @@ public class FilterView extends LinearLayout {
     private boolean inputError(EditText min, EditText max) {
         String lowStr = min.getText().toString().trim();
         String highStr = max.getText().toString().trim();
-        if (lowStr.isEmpty() && highStr.isEmpty()) {
-            return true;
-        }
-        return false;
+        return lowStr.isEmpty() && highStr.isEmpty();
     }
 
     private String getPriceRange(EditText min, EditText max) {

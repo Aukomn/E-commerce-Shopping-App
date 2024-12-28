@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/clItem"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-    <cn.walmart.app.widget.RatioImageView
+    <cn.walmart.app.wemwidget.RatioImageView
         android:id="@+id/ivImage1"
         android:layout_width="78dp"
         android:layout_height="78dp"
@@ -13,7 +13,7 @@
         app:layout_constraintEnd_toStartOf="@id/ivImage2"
         app:layout_constraintTop_toTopOf="parent"
         android:scaleType="fitXY"/>
-    <cn.walmart.app.widget.RatioImageView
+    <cn.walmart.app.wemwidget.RatioImageView
         android:id="@+id/ivImage2"
         android:layout_width="78dp"
         android:layout_height="78dp"

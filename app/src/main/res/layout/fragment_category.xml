@@ -91,7 +91,7 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <cn.walmart.app.widget.BadgeValueTextView
+                    <cn.walmart.app.wemwidget.BadgeValueTextView
                         android:id="@+id/tv_cart_badge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

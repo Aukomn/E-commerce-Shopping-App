@@ -11,7 +11,7 @@
         android:layout_height="match_parent"
         android:layout_above="@+id/ly_shop_home_tabs" />
 
-    <cn.walmart.app.widget.tabBar.TabLayout
+    <cn.walmart.app.wemwidget.tabbar.TabLayout
         android:id="@+id/ly_shop_home_tabs"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_56"

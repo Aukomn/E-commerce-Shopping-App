@@ -61,7 +61,7 @@
             android:background="@drawable/bg_f1f1f1_fill_r15"
             android:gravity="center">
 
-            <cn.walmart.app.widget.SeaEditText
+            <cn.walmart.app.wemwidget.SeaEditText
                 android:id="@+id/et_keyword"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/dp_30"

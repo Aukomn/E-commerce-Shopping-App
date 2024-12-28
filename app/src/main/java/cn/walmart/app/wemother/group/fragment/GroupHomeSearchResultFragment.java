@@ -25,21 +25,21 @@ import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemother.group.adapter.GroupSearchAdapter;
 import cn.walmart.app.wemother.group.bean.GroupHomeSearchBean;
 import cn.walmart.app.wemother.group.bean.GroupSearchListBean;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.popup.ShareNavPopup;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.login.bean.UserInfoBean;
+import cn.walmart.app.wemwidget.popup.ShareNavPopup;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.YJGLoadMoreView;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
 import java.util.HashMap;
 import java.util.List;

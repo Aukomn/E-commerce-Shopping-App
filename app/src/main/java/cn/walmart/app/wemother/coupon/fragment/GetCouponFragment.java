@@ -22,7 +22,7 @@ import cn.walmart.app.wemother.coupon.adapters.CouponsItemNewAdapter;
 import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.wemother.coupon.bean.GetCouponListBean;
 import cn.walmart.app.wemother.MyCouponFragment;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
 import java.util.HashMap;
 import java.util.Map;

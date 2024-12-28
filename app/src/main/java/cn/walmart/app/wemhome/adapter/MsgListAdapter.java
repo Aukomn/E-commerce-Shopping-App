@@ -13,8 +13,8 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import java.util.Collections;
 
 import cn.walmart.app.R;
-import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
-import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
+import cn.walmart.app.wemother.messagecenter.adapter.PrivateMsgType;
+import cn.walmart.app.wemother.messagecenter.model.entity.UnreadMsg;
 
 /**
  * @author j0d0pdy

@@ -85,7 +85,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="29.5dp">
 
-                <cn.walmart.app.login.fragment.CountDownTimerButton
+                <cn.walmart.app.wemother.login.fragment.CountDownTimerButton
                     android:id="@+id/count_down_text"
                     android:layout_width="60.5dp"
                     android:layout_height="wrap_content"

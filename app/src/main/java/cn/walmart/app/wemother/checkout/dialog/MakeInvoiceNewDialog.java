@@ -16,18 +16,7 @@ import android.widget.RadioGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import cn.walmart.app.R;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemmodel.event.InvoiceEvent;
-import cn.walmart.app.order.platform.activity.SearchInvoiceActivity;
-import cn.walmart.app.order.platform.bean.InvoiceVO;
-import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
-import cn.walmart.app.order.platform.model.InvoiceVat;
-import cn.walmart.app.wemutil.DialogUtil;
-import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.AppBaseContainer;
-import cn.walmart.app.widget.dialog.BaseDialog;
+import androidx.annotation.NonNull;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -36,8 +25,18 @@ import org.greenrobot.eventbus.ThreadMode;
 import java.util.HashMap;
 import java.util.Map;
 
-import androidx.annotation.NonNull;
-
+import cn.walmart.app.R;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemorder.order.platform.activity.SearchInvoiceActivity;
+import cn.walmart.app.wemorder.order.platform.bean.InvoiceVO;
+import cn.walmart.app.wemorder.order.platform.model.InvoiceVat;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.event.InvoiceEvent;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.AppBaseContainer;
+import cn.walmart.app.wemwidget.dialog.BaseDialog;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;

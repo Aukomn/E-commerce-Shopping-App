@@ -106,7 +106,7 @@ public class DeviceUtil {
 
     }
 
-    private static String[] huaweiRongyao = {
+    private static final String[] huaweiRongyao = {
             "hwH60",    //荣耀6
             "hwPE",     //荣耀6 plus
             "hwH30",    //3c

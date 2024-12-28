@@ -84,7 +84,7 @@
                 android:textColor="@color/color_333333"
                 android:textSize="@dimen/sp_13" />
 
-            <cn.walmart.app.widget.recyclerView.NoRecyclerView
+            <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                 android:id="@+id/rv_coupons"
                 android:layout_width="match_parent"
                 android:layout_toRightOf="@+id/tv_t"

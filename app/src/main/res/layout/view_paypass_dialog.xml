@@ -5,7 +5,7 @@
     android:orientation="vertical">
 
 
-    <cn.walmart.app.pay.dialog.PayPassView
+    <cn.walmart.app.wemother.pay.dialog.PayPassView
         android:id="@+id/pay_View"
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>

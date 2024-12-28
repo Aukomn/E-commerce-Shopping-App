@@ -42,7 +42,7 @@
                     android:textSize="16sp"
                     android:visibility="visible" />
 
-                <cn.walmart.app.widget.timber.TimerWidget
+                <cn.walmart.app.wemwidget.timber.TimerWidget
                     android:id="@+id/tw_active_timer"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

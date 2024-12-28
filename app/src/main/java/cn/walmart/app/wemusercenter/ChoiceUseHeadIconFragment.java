@@ -29,12 +29,12 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.bean.UserInfoBean;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.login.bean.UserInfoBean;
 import cn.walmart.app.wemusercenter.about.adapter.PictureAdapter;
 import cn.walmart.app.wemusercenter.about.viewmodel.IndividualViewModel;
 import cn.walmart.app.wemusercenter.about.viewmodel.PictureBean;
-import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.DialogUtil;
@@ -43,7 +43,7 @@ import cn.walmart.app.wemutil.ImageUtils;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.SpaceItemDecoration;
+import cn.walmart.app.wemwidget.SpaceItemDecoration;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.functions.Function;
@@ -155,8 +155,7 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
                         final byte[] bytes = FileUtil.bmpToByteArray(bm, urlType);
                         final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
 
-                        StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);
-                        String str = stringBuilder.toString();
+                        String str = "data:image/png;base64," + photoBase64;
                         Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
 
                         HashMap<String, String> map = new HashMap<>();

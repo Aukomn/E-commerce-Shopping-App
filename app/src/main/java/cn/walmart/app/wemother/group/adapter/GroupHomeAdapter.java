@@ -38,9 +38,9 @@ import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.widget.TagTextView;
+import cn.walmart.app.wemwidget.TagTextView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-import cn.walmart.app.widget.timber.TimerWidget;
+import cn.walmart.app.wemwidget.timber.TimerWidget;
 import timber.log.Timber;
 
 /**

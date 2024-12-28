@@ -51,9 +51,9 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
-import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
+import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
@@ -66,7 +66,7 @@ import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.widget.HorizontalGridLayoutDecoration;
+import cn.walmart.app.wemwidget.HorizontalGridLayoutDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -79,7 +79,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     private final BaseFragment mFragment;
     //背景色
     String pageBgColor;
-    private String TAG = "CustomerNewTryBuyProvider";
+    private final String TAG = "CustomerNewTryBuyProvider";
     private CmsHomeAdapter mCmsHomeAdapter;
     private CustomerNewListAdapter mAdapter;
     private CustomerNewTryBuyViewAdapter mAdapterOne;
@@ -126,18 +126,14 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         showHermesLabel = templateVariableBean.isShowHermesLabel();
         showLinePrice = templateVariableBean.isShowLinePrice();
         mPageNum = 1;
-        if (templateVariableBean.getTextStyle() == 1) {
-            textIsBold = false;
-        } else {
-            textIsBold = true;
-        }
+        textIsBold = templateVariableBean.getTextStyle() != 1;
         itemRadius = templateVariableBean.getGoodsBorderRadius();
         picRadius = templateVariableBean.getImgBorderRadius();
         addButtonColor = templateVariableBean.getBuyButtonColor();
         textSize = templateVariableBean.getTextSize();
         bindGoodsList(helper,item);
     }
-    private List<Long> moduleIds = new ArrayList<>();
+    private final List<Long> moduleIds = new ArrayList<>();
     private void bindGoodsList(BaseViewHolderExt helper, PlatformPageMultiItem item){
         //Log.e(TAG, moduleIds.toString()+"--bindGoodsList: --"+item.getModuleListBean().getId());
         //if (!moduleIds.contains(item.getModuleListBean().getId())){
@@ -331,9 +327,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                         Timber.e(throwable, throwable.getMessage());
                     });
         }
-        if (moduleIds.contains(moduleId)){
-            moduleIds.remove(moduleId);
-        }
+        moduleIds.remove(moduleId);
     }
 
     /**
@@ -679,7 +673,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     obj.setStockNum(entity.getStockNum() + "");
                     obj.setPrice(entity.getSalePriceWithTax() + "");
                     obj.setMarketPrice(entity.getMarketPrice() + "");
-                    obj.setContentType(entity.getUnit() + "");
+                    obj.setContentType(entity.getUnit());
                     obj.setHermesType(entity.getHermesType());
                     targetList.set(targetNum, obj);
                     Log.d(TAG, "stockNum:" + obj.getStockNum() + ":price:" + obj.getPrice());

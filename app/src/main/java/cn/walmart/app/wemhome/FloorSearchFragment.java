@@ -21,7 +21,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemother.globalshop.GlobalShopFragment;
 import cn.walmart.app.wemother.group.GroupFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.StringUtil;
 

@@ -14,7 +14,7 @@ import android.widget.TextView;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.helper.IGoodsCallback;
 import cn.walmart.app.wemutil.CacheUtil;
@@ -23,7 +23,7 @@ import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.SpanUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-import cn.walmart.app.widget.timber.TimerWidget;
+import cn.walmart.app.wemwidget.timber.TimerWidget;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -162,11 +162,7 @@ public class LinearGoodsAdapter extends BaseQuickAdapter<GoodsSearchBean.Product
 
 
         String tuanZhangId = CacheUtil.getObject(App.getInstance(), Constants.TUAN_ZHANG_ID);
-        if (!StringUtil.isEmpty(tuanZhangId)) {
-            isTuanZhang = true;
-        } else {
-            isTuanZhang = false;
-        }
+        isTuanZhang = !StringUtil.isEmpty(tuanZhangId);
 
 
        // holder.setGone(R.id.ly_share_view, isTuanZhang && bean.isLianSheng());

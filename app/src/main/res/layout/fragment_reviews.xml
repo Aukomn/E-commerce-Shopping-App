@@ -149,7 +149,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <cn.walmart.app.widget.StateButton
+        <cn.walmart.app.wemwidget.StateButton
             android:id="@+id/btn_add_cart"
             android:layout_width="0dp"
             android:layout_height="40dp"

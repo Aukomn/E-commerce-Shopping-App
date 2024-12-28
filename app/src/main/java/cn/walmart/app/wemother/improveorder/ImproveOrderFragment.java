@@ -35,10 +35,10 @@ import cn.walmart.app.wemcategory.data.CategoryProductReq;
 
 import cn.walmart.app.wemwidget.dialog.BaseBottomSheetDialog;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.platform.goods.bean.AddCartReq;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
+import cn.walmart.app.wemmodel.AddCartReq;
+import cn.walmart.app.wemmodel.viewmodel.GoodsDetailsViewModel;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.fragment.SearchAdapter;
 import cn.walmart.app.wemother.search.fragment.SearchViewModel;
@@ -327,7 +327,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 
                 // 加购物车动画
                 ViewGroup rootView = (ViewGroup) getRootView();
-                AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, btn_cart);
+                AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, tv_cart_badge);
                 addToCartAnimator.startAnimation(
                         Objects.requireNonNull(mAdapter.getViewByPosition(recyclerView, position, R.id.btn_add)),
                         R.mipmap.ic_add,

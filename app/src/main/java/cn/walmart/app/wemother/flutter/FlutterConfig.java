@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import cn.walmart.app.BuildConfig;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 
 /**
  * @author j0d0pdy

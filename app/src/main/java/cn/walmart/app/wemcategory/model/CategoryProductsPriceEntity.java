@@ -3,7 +3,7 @@ package cn.walmart.app.wemcategory.model;
 import java.io.Serializable;
 import java.util.List;
 
-import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
+import cn.walmart.app.wemmodel.GoodModuleDataBean;
 
 public class CategoryProductsPriceEntity implements Serializable {
 

@@ -187,7 +187,7 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
-                <cn.walmart.app.widget.SeaEditText
+                <cn.walmart.app.wemwidget.SeaEditText
                     android:id="@+id/number"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -230,7 +230,7 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
-                <cn.walmart.app.widget.SeaEditText
+                <cn.walmart.app.wemwidget.SeaEditText
                     android:id="@+id/consignee"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -431,7 +431,7 @@
         </LinearLayout>
     </LinearLayout>
 
-    <cn.walmart.app.widget.StateButton
+    <cn.walmart.app.wemwidget.StateButton
         android:id="@+id/save_btn"
         android:layout_width="match_parent"
         android:layout_height="48dp"
@@ -453,7 +453,7 @@
         app:unableBackgroundColor="#B5DBFB"
         app:unableTextColor="@color/color_white" />
 
-    <cn.walmart.app.widget.StateButton
+    <cn.walmart.app.wemwidget.StateButton
         android:id="@+id/delete_btn"
         android:layout_width="match_parent"
         android:layout_height="48dp"

@@ -40,11 +40,11 @@ import cn.walmart.app.wemother.goods.detail.model.CouponTag;
 import cn.walmart.app.wemother.goods.detail.model.RespCouponTag;
 import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsDetailViewModel;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.LoginActivity;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.wemutil.DateUtil;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class CouponBottomSheet extends BottomSheetDialogFragment {

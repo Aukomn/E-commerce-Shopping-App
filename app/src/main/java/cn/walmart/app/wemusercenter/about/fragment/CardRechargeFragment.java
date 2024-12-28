@@ -41,24 +41,24 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.event.PayEvent;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
-import cn.walmart.app.pay.PaymentHelper;
-import cn.walmart.app.pay.bean.PayFailResult;
-import cn.walmart.app.pay.bean.PromotionMsgBean;
-import cn.walmart.app.pay.bean.RechargeAmountBean;
-import cn.walmart.app.pay.model.PayGatewayInfo;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemorder.order.platform.bean2.PayGatewayListBean;
+import cn.walmart.app.wemother.pay.PaymentHelper;
+import cn.walmart.app.wemother.pay.bean.PayFailResult;
+import cn.walmart.app.wemother.pay.bean.PromotionMsgBean;
+import cn.walmart.app.wemother.pay.bean.RechargeAmountBean;
+import cn.walmart.app.wemother.pay.model.PayGatewayInfo;
 import cn.walmart.app.wemmodel.PaymentChannelVO;
-import cn.walmart.app.platform.usercenter.fragment.ConsumptionDetailsListFragment;
+import cn.walmart.app.wemusercenter.usercenter.fragment.ConsumptionDetailsListFragment;
 import cn.walmart.app.wemorder.allorder.fragment.Invoicing.InvoicingListFragment;
-import cn.walmart.app.platform.usercenter.fragment.RechargeBillListFragment;
-import cn.walmart.app.popup.ImageCartPopup;
+import cn.walmart.app.wemusercenter.usercenter.fragment.RechargeBillListFragment;
+import cn.walmart.app.wemwidget.popup.ImageCartPopup;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.DialogUtil;
@@ -67,10 +67,10 @@ import cn.walmart.app.wemutil.MD5Utils;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.SeaEditText;
-import cn.walmart.app.widget.StateButton;
-import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.SeaEditText;
+import cn.walmart.app.wemwidget.StateButton;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.GridItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;
@@ -97,7 +97,7 @@ import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
 import timber.log.Timber;
 
-import cn.walmart.app.popup.PromptIconLeftPopup;
+import cn.walmart.app.wemwidget.popup.PromptIconLeftPopup;
 
 /**
  * @author : LiChao
@@ -385,11 +385,7 @@ public class CardRechargeFragment extends BaseFragment implements View.OnClickLi
     }
 
     private void verifyRechargeEnable() {
-        if (choiceRechargeAmount != null && choicePaymentChannelVO != null && isVip && userMobile.getText().length() == 11) {
-            mRechargeBtn.setEnabled(true);
-        } else {
-            mRechargeBtn.setEnabled(false);
-        }
+        mRechargeBtn.setEnabled(choiceRechargeAmount != null && choicePaymentChannelVO != null && isVip && userMobile.getText().length() == 11);
     }
 
     @SuppressLint("CheckResult")
@@ -510,7 +506,7 @@ public class CardRechargeFragment extends BaseFragment implements View.OnClickLi
             return null;
         }
 
-        StringBuilder s = new StringBuilder("");
+        StringBuilder s = new StringBuilder();
         try {
             InputStreamReader in = new InputStreamReader(context.getClass().getClassLoader().getResourceAsStream("assets/" + fileName));
             BufferedReader br = new BufferedReader(in);
@@ -790,8 +786,8 @@ public class CardRechargeFragment extends BaseFragment implements View.OnClickLi
                         if (!TextUtils.isEmpty(memberInfoBean.getData().getName())) {
                             String name = memberInfoBean.getData().getName();
                             if (name.length() > 1) {
-                                buffer.append(name.substring(0, 1));
-                                String n = name.substring(1, name.length());
+                                buffer.append(name.charAt(0));
+                                String n = name.substring(1);
                                 for (int i = 0; i < n.length(); i++) {
                                     buffer.append("*");
                                 }
@@ -922,10 +918,7 @@ public class CardRechargeFragment extends BaseFragment implements View.OnClickLi
      */
     public static boolean isEMUI() {
         String manufacturer = Build.MANUFACTURER;
-        if ("HUAWEI".equalsIgnoreCase(manufacturer)) {
-            return true;
-        }
-        return false;
+        return "HUAWEI".equalsIgnoreCase(manufacturer);
     }
 
     // 选择联系人

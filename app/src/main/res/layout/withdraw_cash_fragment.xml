@@ -67,7 +67,7 @@
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
-            <cn.walmart.app.widget.SeaEditText
+            <cn.walmart.app.wemwidget.SeaEditText
                 android:id="@+id/cash_amount"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

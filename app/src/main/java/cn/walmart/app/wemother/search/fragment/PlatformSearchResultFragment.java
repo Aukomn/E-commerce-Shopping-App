@@ -38,10 +38,10 @@ public class PlatformSearchResultFragment extends BaseFragment {
     private static final String EXTRA_NAVCATEGORYIDS = "navCategoryIds";
     private static final String EXTRA_KEY_WORD = "keyword";
 
-    private static int SEARCH_ALL = 0;
-    private static int SEARCH_JISUDA = 1;
-    private static int SEARCH_YOUXUAN = 2;
-    private static int SEARCH_QUANQIU = 3;
+    private static final int SEARCH_ALL = 0;
+    private static final int SEARCH_JISUDA = 1;
+    private static final int SEARCH_YOUXUAN = 2;
+    private static final int SEARCH_QUANQIU = 3;
 
     @BindView(R.id.et_keyword)
     EditText mKeywordTV;

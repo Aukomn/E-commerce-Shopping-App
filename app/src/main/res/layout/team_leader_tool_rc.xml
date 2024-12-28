@@ -41,7 +41,7 @@
             android:layout_height="wrap_content"
             android:descendantFocusability="blocksDescendants">
 
-            <cn.walmart.app.widget.recyclerView.NoRecyclerView
+            <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                 android:id="@+id/rv_team_leader_tools"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

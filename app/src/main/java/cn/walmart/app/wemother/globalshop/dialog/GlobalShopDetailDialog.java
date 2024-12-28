@@ -16,19 +16,19 @@ import androidx.annotation.NonNull;
 import com.bumptech.glide.Glide;
 import com.makeramen.roundedimageview.RoundedImageView;
 import com.willy.ratingbar.ScaleRatingBar;
-import cn.walmart.app.R;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.service.shopdetails.bean.ServiceShopInfoBean;
-import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
-import cn.walmart.app.service.shopdetails.fragment.ServiceShopQualificationsFragment;
-import cn.walmart.app.wemutil.DialogUtil;
-import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.AppBaseContainer;
-import cn.walmart.app.widget.dialog.BaseDialog;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 
+import cn.walmart.app.R;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemother.shop.shopdetails.bean.ServiceShopInfoBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.ShopDetailBean;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.ServiceShopQualificationsFragment;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.AppBaseContainer;
+import cn.walmart.app.wemwidget.dialog.BaseDialog;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;

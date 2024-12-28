@@ -44,7 +44,7 @@ import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemcategory.model.CategoryProductEntity;
-import cn.walmart.app.widget.view.textview.FixedImageTextHelper;
+import cn.walmart.app.wemwidget.view.textview.FixedImageTextHelper;
 
 
 public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryProductEntity, BaseViewHolder> {
@@ -474,7 +474,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         String firstPrice = String.valueOf(firstPriceDouble);
         String[] prices = firstPrice.split("\\.");
         spanUtils.append(prices[0])
-                .setFontSize(ConvertUtils.sp2px(14))
+                .setFontSize(ConvertUtils.sp2px(20))
                 .setTypeface(mPriceTypeface)
                 .setForegroundColor(TEXT_RED)
                 .setBold();

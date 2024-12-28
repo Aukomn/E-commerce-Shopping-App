@@ -19,8 +19,8 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemother.CmsFormatFragment;
-import cn.walmart.app.platform.usercenter.bean.InvoicingListBean;
-import cn.walmart.app.popup.InvoicingResetPopup;
+import cn.walmart.app.wemusercenter.usercenter.bean.InvoicingListBean;
+import cn.walmart.app.wemwidget.popup.InvoicingResetPopup;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.PriceUtils;
@@ -28,7 +28,7 @@ import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
+import cn.walmart.app.wemwidget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.HashMap;
@@ -55,7 +55,7 @@ public class InvoicingListFragment extends BaseFragment {
     TextView tv_balance;
 
     private int pageNo = 1;
-    private int pageSize = 15;
+    private final int pageSize = 15;
     private int total = 0;
     private double maxAmount;
 

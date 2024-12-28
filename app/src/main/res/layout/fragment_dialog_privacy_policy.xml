@@ -32,7 +32,7 @@
             android:background="@drawable/bg_line_e3e5e6_r8"
             android:padding="@dimen/dp_12">
 
-            <cn.walmart.app.widget.MyWebView
+            <cn.walmart.app.wemwidget.MyWebView
                 android:id="@+id/content"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"

@@ -154,7 +154,7 @@
 
             </LinearLayout>
 
-            <cn.walmart.app.order.layout.ReceiverAddressLayout
+            <cn.walmart.app.wemorder.order.layout.ReceiverAddressLayout
                 android:id="@+id/ral_address_info"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
@@ -184,7 +184,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
 
-                <cn.walmart.app.order.layout.FreightFeeTotalLayout
+                <cn.walmart.app.wemorder.order.layout.FreightFeeTotalLayout
                     android:id="@+id/fftl_freight"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
@@ -221,7 +221,7 @@
             </LinearLayout>
 
             <!--进口协议-->
-            <cn.walmart.app.order.layout.ImportPersonAgreeLayout
+            <cn.walmart.app.wemorder.order.layout.ImportPersonAgreeLayout
                 android:id="@+id/ipal_agree"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -273,7 +273,7 @@
 
     </LinearLayout>
 
-    <cn.walmart.app.order.layout.BottomSubmitLayout
+    <cn.walmart.app.wemorder.order.layout.BottomSubmitLayout
         android:id="@+id/bsl_submit"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_56"

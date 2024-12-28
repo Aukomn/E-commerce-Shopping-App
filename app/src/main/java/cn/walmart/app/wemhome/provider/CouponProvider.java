@@ -28,10 +28,10 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemorder.allorder.NoScrollGridLayoutManager;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
-import cn.walmart.app.order.platform.bean.CouponInfo;
+import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
@@ -45,8 +45,8 @@ import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.GridItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.HashMap;
@@ -61,8 +61,8 @@ import timber.log.Timber;
 
 //首页挂件-优惠券
 public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
-    private String TAG = this.getClass().getSimpleName();
+    private final BaseFragment mFragment;
+    private final String TAG = this.getClass().getSimpleName();
     private BaseViewHolderExt mHelper;
     private String mModuleId;
     private int mBgStyle;

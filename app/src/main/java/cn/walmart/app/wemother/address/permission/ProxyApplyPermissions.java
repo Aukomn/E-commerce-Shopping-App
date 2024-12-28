@@ -11,7 +11,7 @@ import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 
-import cn.walmart.app.location.LocationManager;
+import cn.walmart.app.wemother.LocationManager;
 
 /**
  * 权限代理实现类

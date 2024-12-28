@@ -50,8 +50,8 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.LayoutStandardImageItemBinding;
 import cn.walmart.app.databinding.ModuleProductBinding;
-import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
-import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
+import cn.walmart.app.wemother.shop.bean.MerchantProductBean;
+import cn.walmart.app.wemmodel.GoodsBannerBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.goods.detail.adapter.BannerMultipleTypesAdapter;
 import cn.walmart.app.wemother.goods.detail.adapter.BannerVideoHolder;
@@ -69,8 +69,8 @@ import cn.walmart.app.wemother.goods.detail.widget.VideoNumIndicator;
 import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.wemutil.ThreadUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.listener.OnSimplePageChangeListener;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.wemwidget.listener.OnSimplePageChangeListener;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
 
 public class ModuleProduct {
 

@@ -129,7 +129,7 @@ public class LookInvoicingFragment extends BaseFragment {
             //获取网站标题
             @Override
             public void onReceivedTitle(WebView view, String title) {
-                System.out.println("" + title);
+                System.out.println(title);
             }
 
             //图片选取

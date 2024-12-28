@@ -10,7 +10,7 @@
         android:layout_height="match_parent"
         android:scaleType="fitXY" />
 
-    <cn.walmart.app.login.fragment.SplashCountDownTimerButton
+    <cn.walmart.app.wemother.login.fragment.SplashCountDownTimerButton
         android:id="@+id/count_down_text"
         android:layout_width="75dp"
         android:layout_height="@dimen/dp_36"

@@ -34,7 +34,7 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
@@ -42,18 +42,18 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.ShareInfoBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.group.bean.CommunityGrouponCategoryBean;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.bean.UserInfoBean;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.login.bean.UserInfoBean;
 import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
-import cn.walmart.app.popup.GroupClassificationPopup;
-import cn.walmart.app.popup.ShareNavPopup;
+import cn.walmart.app.wemwidget.popup.GroupClassificationPopup;
+import cn.walmart.app.wemwidget.popup.ShareNavPopup;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.DialogUtil;
-import cn.walmart.app.widget.AutofitViewPager;
-import cn.walmart.app.widget.BadgeValueTextView;
-import cn.walmart.app.widget.tabBar.ScrollerTabLayout;
-import cn.walmart.app.widget.tabBar.TabEntity;
+import cn.walmart.app.wemwidget.AutofitViewPager;
+import cn.walmart.app.wemwidget.BadgeValueTextView;
+import cn.walmart.app.wemwidget.tabbar.ScrollerTabLayout;
+import cn.walmart.app.wemwidget.tabbar.TabEntity;
 import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -172,7 +172,7 @@ public class GroupHomeNewFragment extends BaseFragment {
     /**
      * 分享id
      */
-    private String shareHermesId = "";
+    private final String shareHermesId = "";
 
     /**
      * 分享弹框
@@ -194,7 +194,7 @@ public class GroupHomeNewFragment extends BaseFragment {
     private int getCount;
 
 
-    private List<CommunityGrouponCategoryBean.DataDTO> dataDTOList = new ArrayList<>();
+    private final List<CommunityGrouponCategoryBean.DataDTO> dataDTOList = new ArrayList<>();
 
     private boolean active = true;
 

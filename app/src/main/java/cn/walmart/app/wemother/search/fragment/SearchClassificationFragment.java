@@ -46,7 +46,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemother.search.adapter.GridGoodsAdapter;
 import cn.walmart.app.wemother.search.adapter.LinearGoodsAdapter;
@@ -56,7 +56,7 @@ import cn.walmart.app.wemother.search.widget.CustomDrawerPopupView;
 import cn.walmart.app.wemother.search.widget.SortPop;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.SeaEditText;
+import cn.walmart.app.wemwidget.SeaEditText;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -410,11 +410,7 @@ public class SearchClassificationFragment extends BaseFragment implements OnRefr
     private void setdata(List<GoodsSearchBean.ProductList> itemList) {
         refreshLayout.finishRefresh();
         refreshLayout.finishLoadMore();
-        if (itemList == null || itemList.isEmpty()) {
-            refreshLayout.setEnableLoadMore(false);
-        } else {
-            refreshLayout.setEnableLoadMore(true);
-        }
+        refreshLayout.setEnableLoadMore(itemList != null && !itemList.isEmpty());
         if (page == 1) {
             linearGoodsAdapter.setNewData(itemList);
             gridGoodsAdapter.setNewData(itemList);

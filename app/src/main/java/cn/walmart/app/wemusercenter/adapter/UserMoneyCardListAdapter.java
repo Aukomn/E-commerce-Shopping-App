@@ -13,7 +13,7 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.MoneyCardItemBean;
 import cn.walmart.app.wemutil.MySpannableString;
 import cn.walmart.app.wemutil.OtfUtil;
 

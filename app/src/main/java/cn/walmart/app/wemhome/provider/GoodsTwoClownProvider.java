@@ -44,10 +44,10 @@ import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.LoginActivity;
-import cn.walmart.app.login.fragment.LoginBaseActivity;
-import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.login.LoginActivity;
+import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
+import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.StringUtil;
@@ -63,14 +63,14 @@ import timber.log.Timber;
  * 商品组件--瀑布流
  */
 public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     CmsHomeAdapter cmsHomeAdapter;
     //是否是最后一个挂件
     private boolean isLastWidgets;
     //背景色
     String pageBgColor;
-    private String TAG = this.getClass().getSimpleName();
-    private List<GoodModuleDataBean.ListObj> mCatList = new ArrayList<>(); //  商品列表
+    private final String TAG = this.getClass().getSimpleName();
+    private final List<GoodModuleDataBean.ListObj> mCatList = new ArrayList<>(); //  商品列表
     private RecyclerView recommendGoodsRV;
     private StaggeredGridLayoutManager layoutManager;
     //  商品列表adapter

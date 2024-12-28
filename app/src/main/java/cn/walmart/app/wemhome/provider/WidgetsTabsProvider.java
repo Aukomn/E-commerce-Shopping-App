@@ -59,11 +59,11 @@ import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.event.TabSelectEvent;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.LoginActivity;
-import cn.walmart.app.login.fragment.LoginBaseActivity;
-import cn.walmart.app.o2ohome.shopdetails.adapter.AllKindsTabAdapter;
-import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.login.LoginActivity;
+import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
+import cn.walmart.app.wemother.shop.shopdetails.adapter.AllKindsTabAdapter;
+import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
@@ -74,8 +74,8 @@ import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.CenterSmoothScroller;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.wemwidget.CenterSmoothScroller;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.functions.Consumer;
@@ -242,6 +242,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         rvAllKindsTab.setAdapter(mAllKindsAdapter);
         mAllKindsAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             LogUtils.d(TAG, "pos==" + i);
+            if (curTabPos == i) {
+                return;
+            }
             switchTab(i);
             ThreeColumnsTitle threeColumnsTitle = allCate.get(i);
             refreshThreeColumns(threeColumnsTitle);
@@ -368,6 +371,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     cateInfo.setCheck(true);
                     if (mAllKindsAdapter != null) {
                         mAllKindsAdapter.notifyDataSetChanged();
+                    }
+                    if (i == curTabPos){
+                        return;
                     }
                     switchTab(i);
                     long moduleId = tabs.get(curTabPos).getModules().get(0).getId();

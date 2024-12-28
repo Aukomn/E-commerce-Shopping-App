@@ -26,15 +26,15 @@ import cn.walmart.app.wemother.address.widget.AddressSearchItem;
 import cn.walmart.app.wemother.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.location.CityChoiceInfo;
-import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.order.o2ohome.model.ShopInfo;
+import cn.walmart.app.wemmodel.location.CityChoiceInfo;
+import cn.walmart.app.wemother.LocationManager;
+import cn.walmart.app.wemorder.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.App;
-import cn.walmart.app.widget.listview.AbsListViewAdapter;
-import cn.walmart.app.widget.listview.StickListView;
+import cn.walmart.app.wemutil.constant.AppConstant;
+import cn.walmart.app.wemwidget.listview.AbsListViewAdapter;
+import cn.walmart.app.wemwidget.listview.StickListView;
 
 /**
  * @author : LiChao
@@ -172,7 +172,7 @@ public class AddressSearchFragment extends BaseFragment implements PoiSearch.OnP
                 mPoiInfos = new ArrayList<>();
             }
 
-            if (mCurPage == App.HttpFirstPage) {
+            if (mCurPage == AppConstant.HttpFirstPage) {
                 mPoiInfos.clear();
             }
 

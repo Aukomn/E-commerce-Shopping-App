@@ -18,7 +18,7 @@ import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 //首页挂件--辅助空白
 public class BlankSpaceProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public BlankSpaceProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;

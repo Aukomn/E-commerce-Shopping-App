@@ -16,7 +16,7 @@ import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 
 import cn.walmart.app.R;
-import cn.walmart.app.popup.PromptPopup;
+import cn.walmart.app.wemwidget.popup.PromptPopup;
 
 /**
  * 项目公用资源获取工具类

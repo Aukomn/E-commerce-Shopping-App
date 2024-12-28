@@ -13,20 +13,19 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemother.depositcard.bean.DepositCardBillItemBean;
 import cn.walmart.app.wemother.depositcard.bean.DepositCardItemBean;
 import cn.walmart.app.wemutil.SizeUtil;
-import cn.walmart.app.widget.AppBaseContainer;
-import cn.walmart.app.widget.dialog.BaseDialog;
-import cn.walmart.app.widget.drawable.CornerBorderDrawable;
-import cn.walmart.app.widget.listview.AbsListViewAdapter;
-import cn.walmart.app.widget.viewHoler.ViewHolder;
-
-import java.util.List;
-
+import cn.walmart.app.wemwidget.AppBaseContainer;
+import cn.walmart.app.wemwidget.dialog.BaseDialog;
+import cn.walmart.app.wemwidget.drawable.CornerBorderDrawable;
+import cn.walmart.app.wemwidget.listview.AbsListViewAdapter;
+import cn.walmart.app.wemwidget.viewholer.ViewHolder;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 

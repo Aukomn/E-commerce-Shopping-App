@@ -123,7 +123,7 @@
                                 android:gravity="center_vertical"
                                 android:paddingLeft="40dp"
                                 android:orientation="horizontal">
-                                <cn.walmart.app.widget.timber.TimerWidget
+                                <cn.walmart.app.wemwidget.timber.TimerWidget
                                     android:id="@+id/tw_activeNew_timer"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"

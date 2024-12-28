@@ -1,14 +1,8 @@
 package cn.walmart.app.wemusercenter;
 
-import android.Manifest;
 import android.annotation.SuppressLint;
-import android.app.Activity;
-import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Environment;
-import android.provider.MediaStore;
-import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.ImageView;
@@ -16,39 +10,24 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
-import androidx.core.content.FileProvider;
 
 import com.bumptech.glide.Glide;
 import com.gyf.immersionbar.ImmersionBar;
-import com.karumi.dexter.Dexter;
-import com.karumi.dexter.MultiplePermissionsReport;
-import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 
 import org.greenrobot.eventbus.EventBus;
 
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemusercenter.usercenter.personinfo.PersonInfoBean;
 import cn.walmart.app.wemmodel.event.UserEvent;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.wemother.other.AnnulFragment;
-import cn.walmart.app.platform.usercenter.personinfo.PersonInfoBean;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.login.bean.UserInfoBean;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.GlideUtils;
-
-import java.io.File;
-import java.io.IOException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-
-import butterknife.BindView;
-import butterknife.OnClick;
-import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
-import razerdp.basepopup.QuickPopupBuilder;
-import razerdp.basepopup.QuickPopupConfig;
-import razerdp.util.SimpleAnimationUtils;
-import timber.log.Timber;
 
 /**
  * 个人中心页面
@@ -62,9 +41,9 @@ public class PersonalInfoFragment extends BaseFragment {
     TextView personalInfoPhone;
     private static final int REQUEST_CODE_TAKE_PHOTO = 1;
     private static final int REQUEST_CODE_CHOICE_PHOTO = 2;
-    private int haveDrugsSelect = 0;
-    private int drugAllergySelect = 0;
-    private int adverseReactionsSelect = 0;
+    private final int haveDrugsSelect = 0;
+    private final int drugAllergySelect = 0;
+    private final int adverseReactionsSelect = 0;
     /**
      * 服务端路径
      * 上传后的图片链接

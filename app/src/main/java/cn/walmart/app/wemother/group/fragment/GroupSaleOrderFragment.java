@@ -19,8 +19,8 @@ import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemother.group.bean.FilterParamBean;
-import cn.walmart.app.platform.usercenter.fragment.OrderChildFragment;
-import cn.walmart.app.popup.GroupSaleOrderSearchFilterPopup;
+import cn.walmart.app.wemusercenter.usercenter.fragment.OrderChildFragment;
+import cn.walmart.app.wemwidget.popup.GroupSaleOrderSearchFilterPopup;
 import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 
 //分销订单

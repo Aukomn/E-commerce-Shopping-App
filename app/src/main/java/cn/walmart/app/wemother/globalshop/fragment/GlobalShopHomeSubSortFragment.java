@@ -18,13 +18,13 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemother.globalshop.adapter.CategoryGridAdapter;
-import cn.walmart.app.o2ohome.shopdetails.adapter.CategoryAdapter;
-import cn.walmart.app.o2ohome.shopdetails.bean.ChildCategoryBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.RootCategoryWithNologinBean;
+import cn.walmart.app.wemother.shop.shopdetails.adapter.CategoryAdapter;
+import cn.walmart.app.wemother.shop.shopdetails.bean.ChildCategoryBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.RootCategoryWithNologinBean;
 import cn.walmart.app.wemother.search.fragment.all.SearchAllGoodsResultFragment;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.GridItemDecoration;
 
 import java.io.BufferedReader;
 import java.io.IOException;

@@ -33,10 +33,10 @@ import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemother.flutter.FlutterConfig;
 import cn.walmart.app.wemother.flutter.HyperFlutterActivity;
 import cn.walmart.app.wemmodel.event.RealBackEvent;
-import cn.walmart.app.location.LocationAddressInfo;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemmodel.location.LocationAddressInfo;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
+import cn.walmart.app.wemusercenter.usercenter.fragment.CancellationAccountFragment;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
@@ -193,7 +193,6 @@ public class OrderFragment extends BaseFragment {
             latLng = LocationAddressInfo.buildDefault().latLng;
         }
 
-        ;
         startActivity(new FlutterActivity.NewEngineIntentBuilder(HyperFlutterActivity.class)
                 .initialRoute("/sgo/order?uid=" + uid + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude)
                 .dartEntrypointArgs(FlutterConfig.getEntryArgs("order"))

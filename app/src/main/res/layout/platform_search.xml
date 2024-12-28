@@ -39,7 +39,7 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <cn.walmart.app.widget.SeaEditText
+                <cn.walmart.app.wemwidget.SeaEditText
                     android:id="@+id/et_keyword"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"

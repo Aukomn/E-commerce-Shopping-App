@@ -4,7 +4,7 @@
     android:layout_height="match_parent">
 
     <!--listview-->
-    <cn.walmart.app.widget.listview.StickListView
+    <cn.walmart.app.wemwidget.listview.StickListView
         android:id="@+id/list_view"
         style="@style/listview"
         android:layout_width="match_parent"

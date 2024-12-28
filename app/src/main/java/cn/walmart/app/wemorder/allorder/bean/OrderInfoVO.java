@@ -1,6 +1,6 @@
 package cn.walmart.app.wemorder.allorder.bean;
 
-import cn.walmart.app.pay.bean.OrderVO;
+import cn.walmart.app.wemother.pay.bean.OrderVO;
 
 import java.util.List;
 

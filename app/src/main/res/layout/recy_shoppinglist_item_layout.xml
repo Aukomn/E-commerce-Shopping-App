@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/dp_12"
         android:orientation="horizontal">
-        <cn.walmart.app.widget.RatioImageView
+        <cn.walmart.app.wemwidget.RatioImageView
             android:id="@+id/iv_picture"
             android:layout_width="@dimen/dp_60"
             android:layout_height="@dimen/dp_60"

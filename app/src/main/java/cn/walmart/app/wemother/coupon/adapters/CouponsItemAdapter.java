@@ -9,7 +9,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.wemutil.DateUtil;
-import cn.walmart.app.widget.StateButton;
+import cn.walmart.app.wemwidget.StateButton;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;

@@ -16,7 +16,7 @@ import androidx.annotation.Nullable;
 import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.widget.MyWebView;
+import cn.walmart.app.wemwidget.MyWebView;
 
 
 /**

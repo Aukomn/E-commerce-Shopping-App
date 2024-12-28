@@ -18,7 +18,7 @@ import com.youth.banner.util.BannerUtils;
 
 import java.util.ArrayList;
 
-import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
+import cn.walmart.app.wemmodel.GoodsBannerBean;
 import cn.walmart.app.wemother.goods.detail.interfaces.VideoNumIndicatorCallBack;
 
 public class VideoNumIndicator extends BaseIndicator {

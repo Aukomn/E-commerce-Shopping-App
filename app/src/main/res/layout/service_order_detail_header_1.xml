@@ -26,7 +26,7 @@
             android:paddingTop="@dimen/dp_6"
             android:paddingBottom="@dimen/dp_6">
 
-            <cn.walmart.app.widget.StateButton
+            <cn.walmart.app.wemwidget.StateButton
                 android:id="@+id/shop_type_points1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -48,7 +48,7 @@
                 app:normalTextColor="@color/color_ff4050"
                 app:radius="@dimen/dp_4" />
 
-            <cn.walmart.app.widget.StateButton
+            <cn.walmart.app.wemwidget.StateButton
                 android:id="@+id/shop_type"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

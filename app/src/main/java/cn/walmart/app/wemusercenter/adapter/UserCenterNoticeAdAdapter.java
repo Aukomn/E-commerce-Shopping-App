@@ -17,8 +17,8 @@ import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 public class UserCenterNoticeAdAdapter extends BannerAdapter<PictureListBean, BaseViewHolderExt> {
 
-    private Fragment fragment;
-    private View.OnClickListener onClickListener;
+    private final Fragment fragment;
+    private final View.OnClickListener onClickListener;
 
     public UserCenterNoticeAdAdapter(Fragment fragment, List<PictureListBean> datas, View.OnClickListener onClickListener) {
         super(datas);

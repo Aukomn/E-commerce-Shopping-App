@@ -8,7 +8,7 @@ import android.graphics.RectF;
 import android.util.AttributeSet;
 import android.view.View;
 
-import cn.walmart.app.login.onekey.utils.DensityUtils;
+import cn.walmart.app.wemother.login.onekey.utils.DensityUtils;
 
 public class Switch extends View implements View.OnClickListener {
 
@@ -89,7 +89,7 @@ public class Switch extends View implements View.OnClickListener {
         if (specMode == MeasureSpec.EXACTLY) {
             result = specSize;
         } else {
-            result = (int) DensityUtils.dip2px(mContext, 45) + getPaddingLeft() + getPaddingRight();
+            result = DensityUtils.dip2px(mContext, 45) + getPaddingLeft() + getPaddingRight();
             if (specMode == MeasureSpec.AT_MOST) {
                 result = Math.min(result, specSize);
             }
@@ -107,7 +107,7 @@ public class Switch extends View implements View.OnClickListener {
         if (specMode == MeasureSpec.EXACTLY) {
             result = specSize;
         } else {
-            result = (int) DensityUtils.dip2px(mContext, 45) / 2 + getPaddingTop() + getPaddingBottom();
+            result = DensityUtils.dip2px(mContext, 45) / 2 + getPaddingTop() + getPaddingBottom();
             if (specMode == MeasureSpec.AT_MOST) {
                 result = Math.min(result, specSize);
             }
