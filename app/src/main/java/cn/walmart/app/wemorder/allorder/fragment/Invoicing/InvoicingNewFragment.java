@@ -150,6 +150,8 @@ public class InvoicingNewFragment extends BaseFragment {
 
             }
         };
+        et_QYName.setHighlightColor(getResources().getColor(R.color.high_light_color));
+
         et_QYName.addTextChangedListener(onSimpleTextWatcher1);
         et_NSRSbiehao.addTextChangedListener(onSimpleTextWatcher1);
         SPREmail2.addTextChangedListener(onSimpleTextWatcher1);

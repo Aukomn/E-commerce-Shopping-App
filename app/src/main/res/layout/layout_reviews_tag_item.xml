@@ -5,6 +5,7 @@
     android:background="@drawable/shape_reviews_tag_bg"
     android:clickable="true"
     android:focusable="true"
+    android:gravity="center"
     android:paddingStart="12dp"
     android:paddingTop="4dp"
     android:paddingEnd="12dp"

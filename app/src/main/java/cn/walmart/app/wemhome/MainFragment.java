@@ -436,7 +436,7 @@ public class MainFragment extends BaseFragment {
                     mTabLayout.getTabView(TAB_INDEX_CART).getLocationInWindow(cartLocation);
                     Log.i("YAN", "AddCartAnimation start");
 
-                    AddCartAnimation.addCart(getContext(), fromLocation, mTabLayout.getTabView(TAB_INDEX_CART), mRoot, new cartAnimationListener() {
+                    AddCartAnimation.addCart(getContext(), fromLocation, mTabLayout.getMsgView(TAB_INDEX_CART), mRoot, new cartAnimationListener() {
                         @Override
                         public void success() {
                             Log.i("YAN", "AddCartAnimation success");
