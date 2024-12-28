@@ -16,6 +16,7 @@ import android.text.TextUtils;
 import android.text.style.ImageSpan;
 import android.text.style.RelativeSizeSpan;
 import android.util.ArrayMap;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -35,6 +36,7 @@ import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
+import com.google.gson.Gson;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -76,6 +78,7 @@ import cn.walmart.app.utils.OtfUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.functions.Consumer;
@@ -207,6 +210,9 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                         }
                         sequenceId = result.getSequenceId();
                         canLoadMore = result.isHasMore();
+//                        Log.d("===canLoadMore==", result.getListObj().size()+"=="+canLoadMore);
+                        Log.d("===canLoadMore==","=="+new Gson().toJson(result));
+
                         //获取价格再一起显示
                         getPriceStockList(helper, result.getListObj());
                     }, throwable -> {
@@ -260,10 +266,13 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                                 }
                             }
                         }
+                        Log.d("====listObj==","=1111="+listObj.size());
                         GoodsTwoClownProvider.this.setMultiItem2(helper, listObj);
                         GoodsTwoClownProvider.this.getGoodsCount(listObj);
 
                     }, throwable -> {
+                        Log.d("====listObj==","=222="+listObj.size());
+
                         GoodsTwoClownProvider.this.setMultiItem2(helper, listObj);
                         LogUtils.d(TAG, !StringUtil.isEmpty(throwable.getMessage()) ? throwable.getMessage() : "get getPriceStockList fail");
                     });
@@ -331,7 +340,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
     private void setMultiItem2(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj){
         ArrayList<GoodsListItemBean> goodsList = new ArrayList();
         if (listObj != null){
-            for (int i = 0; i< listObj.size() - 1; i++){
+            for (int i = 0; i< listObj.size(); i++){
                 GoodModuleDataBean.ListObj data = listObj.get(i);
                 GoodsListItemBean bean = new GoodsListItemBean();
                 if (!TextUtils.isEmpty(data.getMpId())){
@@ -455,6 +464,8 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                     }
                 }
             });
+
+
         }
         if (recommendGoodsRV == null) {
             recommendGoodsRV = helper.getView(R.id.rvGoodsList);
@@ -467,6 +478,9 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
 
             }
             recommendGoodsRV.setItemAnimator(null);
+            mGoodsListAdapter.setLoadMoreView(new YJGLoadMoreView());
+            mGoodsListAdapter.setEnableLoadMore(true);
+            mGoodsListAdapter.setUpFetchEnable(true);
             recommendGoodsRV.setAdapter(mGoodsListAdapter);
         }
         if (mPageNum == 1) {
@@ -477,14 +491,19 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
             mGoodsListAdapter.addData(goodsList);
             mGoodsListAdapter.notifyItemRangeInserted(start, listObj.size());
         }
+        Log.d("===lastCmsTypeNum==",canLoadMore+"=="+mPageNum);
+
         mCatList.addAll(listObj);
-        cmsHomeAdapter.setOnLoadMoreListener(() -> {
+        mGoodsListAdapter.setOnLoadMoreListener(() -> {
+            Log.d("===lastCmsTypeNum==",canLoadMore+"=="+mPageNum);
+
         });
+
         if (canLoadMore) {
             mPageNum++;
-            cmsHomeAdapter.loadMoreEnd(true);
+            mGoodsListAdapter.loadMoreEnd(true);
         }else {
-            cmsHomeAdapter.loadMoreEnd();
+            mGoodsListAdapter.loadMoreEnd();
         }
 
     }

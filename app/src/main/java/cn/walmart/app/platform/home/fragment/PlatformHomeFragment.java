@@ -56,6 +56,7 @@ import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
+import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 import com.scwang.smartrefresh.layout.listener.SimpleMultiPurposeListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -693,7 +694,7 @@ public class PlatformHomeFragment extends BaseFragment {
             }
 //            if (!positionList.isEmpty() && tabsTopHeight > 0 && (dy / 0.65f - categoryHeight) > tabsTopHeight) {
             if (categoryFilterY > 0 && categoryFilterY > tabsIndexY) {
-                Log.e("==position--", dy + "-----" + tabsIndex + "----height---------" + tabsTopHeight + "----" + categoryHeight);
+//                Log.e("==position--", dy + "-----" + tabsIndex + "----height---------" + tabsTopHeight + "----" + categoryHeight);
                 if (layoutCategoryFilter != null) {
                     showTab();
                     layoutCategoryFilter.setVisibility(View.VISIBLE);
@@ -712,7 +713,7 @@ public class PlatformHomeFragment extends BaseFragment {
             if (mCmsHomeAdapter != null && mCmsHomeAdapter.getData() != null && mCmsHomeAdapter.getData().size() > 0) {
                 List<PlatformPageMultiItem> multiItems = mCmsHomeAdapter.getData();
                 for (int i = 0; i < mCmsHomeAdapter.getData().size(); i++) {
-                    Log.e("plaframHome", "position--" + i + "--type" + multiItems.get(i).getItemType());
+//                    Log.e("plaframHome", "position--" + i + "--type" + multiItems.get(i).getItemType());
                     if (multiItems.get(i).getItemType() == CmsHomeAdapter.ITEM_TABS) {
                         tabsIndex = i;
                     }
@@ -879,18 +880,16 @@ public class PlatformHomeFragment extends BaseFragment {
         mContainerRV.setItemAnimator(null);
         mCmsHomeAdapter = new CmsHomeAdapter((BaseFragment) getParentFragment(), this);
         mCmsHomeAdapter.openLoadAnimation(BaseQuickAdapter.ALPHAIN);
-        mCmsHomeAdapter.setEnableLoadMore(true);
-        mCmsHomeAdapter.setHeaderFooterEmpty(false, false);
+        mCmsHomeAdapter.setEnableLoadMore(false);
+//        mCmsHomeAdapter.setHeaderFooterEmpty(false, false);
         mContainerRV.setAdapter(mCmsHomeAdapter);
-        mCmsHomeAdapter.setLoadMoreView(new YJGLoadMoreView());
-        mCmsHomeAdapter.setEnableLoadMore(true);
-        mCmsHomeAdapter.setUpFetchEnable(true);
-
-//        mCmsHomeAdapter.loadMoreEnd();
-
+//        mCmsHomeAdapter.setLoadMoreView(new YJGLoadMoreView());
+//        mCmsHomeAdapter.setEnableLoadMore(true);
+//        mCmsHomeAdapter.setUpFetchEnable(true);
 
         mRefreshLy.setEnableLoadMore(false);
         mRefreshLy.setDragRate(0.9f);
+
         mRefreshLy.setOnMultiPurposeListener(new SimpleMultiPurposeListener() {
             @Override
             public void onRefresh(@NonNull RefreshLayout refreshLayout) {
@@ -1673,7 +1672,7 @@ public class PlatformHomeFragment extends BaseFragment {
     public void showTab() {
         List<TabsBean> tabs = tabTVB.getTabs();
         if (mAllCateS.isEmpty()) {
-            Log.e("plaframHome", "position--tabCate--" + mAllCateS.toString());
+//            Log.e("plaframHome", "position--tabCate--" + mAllCateS.toString());
             //默认选中的tab项
             int defaultTabItem = defaultTab == 0 ? tabTVB.getDefaultTab() : defaultTab;
             for (int i = 0; i < tabs.size(); i++) {
