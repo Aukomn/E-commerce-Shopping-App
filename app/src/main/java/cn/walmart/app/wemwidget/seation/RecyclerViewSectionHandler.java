@@ -2,7 +2,7 @@ package cn.walmart.app.wemwidget.seation;
 
 import android.view.ViewGroup;
 
-import cn.walmart.app.wemwidget.viewHoler.RecyclerViewHolder;
+import cn.walmart.app.wemwidget.viewholer.RecyclerViewHolder;
 
 /**
  * RecyclerView 分块

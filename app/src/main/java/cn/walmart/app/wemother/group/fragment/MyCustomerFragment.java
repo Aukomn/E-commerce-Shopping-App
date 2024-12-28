@@ -28,7 +28,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemusercenter.usercenter.adapters.CustomerItemAdapter;
 import cn.walmart.app.wemusercenter.usercenter.bean.GetMyCustomerBean;
 import cn.walmart.app.wemwidget.YJGLoadMoreView;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

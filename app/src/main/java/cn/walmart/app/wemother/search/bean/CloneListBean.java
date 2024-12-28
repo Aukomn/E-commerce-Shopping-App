@@ -1,6 +1,6 @@
 package cn.walmart.app.wemother.search.bean;
 
-import cn.walmart.app.wemwidget.recyclerView.itementity.SectionEntityImpl;
+import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
 
 import java.util.List;
 

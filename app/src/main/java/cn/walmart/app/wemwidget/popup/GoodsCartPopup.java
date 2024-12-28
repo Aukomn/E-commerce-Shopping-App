@@ -21,7 +21,7 @@ import cn.walmart.app.wemother.shop.bean.PromotionInfoBean;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.business.BuyWidget;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.HashMap;

@@ -42,7 +42,7 @@ import cn.walmart.app.wemother.search.helper.IGoodsCallback;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.GridItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.GridItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

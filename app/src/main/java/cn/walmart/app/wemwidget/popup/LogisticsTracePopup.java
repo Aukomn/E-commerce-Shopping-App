@@ -26,8 +26,8 @@ import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.wemwidget.tabBar.TabEntity;
-import cn.walmart.app.wemwidget.tabBar.listener.OnSimpleTabSelectListener;
+import cn.walmart.app.wemwidget.tabbar.TabEntity;
+import cn.walmart.app.wemwidget.tabbar.listener.OnSimpleTabSelectListener;
 
 import java.util.ArrayList;
 import java.util.Date;

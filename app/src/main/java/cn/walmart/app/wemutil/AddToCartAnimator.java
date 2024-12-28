@@ -13,6 +13,7 @@ import android.widget.ImageView;
 import android.widget.RelativeLayout;
 
 import cn.walmart.app.R;
+import cn.walmart.app.wemother.goods.detail.widget.CartIconView;
 
 /**
  * @author j0d0pdy
@@ -34,6 +35,7 @@ public class AddToCartAnimator {
         this.context = context;
         this.rootView = rootView;
         this.cartView = cartView;
+
     }
 
     /**
@@ -57,9 +59,13 @@ public class AddToCartAnimator {
             flyingItem.setScaleType(ImageView.ScaleType.FIT_CENTER);
 
             // Set initial size (same as source view)
-            int size = Math.min(sourceView.getWidth(), sourceView.getHeight());
-            RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(
-                    fromType.equals(TYPE_DETAIL) ? size / 2 : size, fromType.equals(TYPE_DETAIL) ? size / 2 : size);
+//            int size = Math.min(sourceView.getWidth(), sourceView.getHeight());
+//            RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(
+//                    fromType.equals(TYPE_DETAIL) ? size / 2 : size, fromType.equals(TYPE_DETAIL) ? size / 2 : size);
+
+            int size=ScreenUtil.dp2px(16);
+            RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(size, size);
+
             flyingItem.setLayoutParams(params);
 
             // Add to root view
@@ -92,7 +98,7 @@ public class AddToCartAnimator {
                 // Control point for bezier curve (peak of the arc)
                 float marginTempY = Math.abs(startX - endX);
                 controlX = startX;
-                endX=endX+ (float) cartView.getWidth() /2;
+                endX = endX + (float) cartView.getWidth() / 2;
                 startX = (float) sourceView.getWidth() / 2 + startX;
 
                 // Adjust this value to change arc height
@@ -160,7 +166,7 @@ public class AddToCartAnimator {
                 sourceView.setEnabled(true);
 
                 // Optional: Add bounce animation to cart
-//                animateCartBounce();
+                animateCartBounce();
 
                 if (null != onFinish) {
                     onFinish.run();
@@ -176,6 +182,9 @@ public class AddToCartAnimator {
      * Animate cart bounce effect when item arrives
      */
     private void animateCartBounce() {
+        if ((cartView instanceof CartIconView)) {
+            return;
+        }
         ValueAnimator bounceAnimator = ValueAnimator.ofFloat(0f, 1f);
         bounceAnimator.setDuration(300);
         bounceAnimator.setInterpolator(new AccelerateDecelerateInterpolator());

@@ -35,7 +35,7 @@ import cn.walmart.app.wemmodel.location.CityChoiceInfo;
 import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemorder.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.wemhome.selectcity.activities.SelectCityActivity;
-import cn.walmart.app.wemwidget.App;
+import cn.walmart.app.wemutil.constant.AppConstant;
 import cn.walmart.app.wemwidget.listener.OnSingleClickListener;
 import cn.walmart.app.wemwidget.listview.AbsListViewAdapter;
 import cn.walmart.app.wemwidget.listview.StickListView;
@@ -248,7 +248,7 @@ public class MapFragment extends BaseFragment implements
     private void onLocateFinish() {
 
         if (mLocated) {
-            mCurPage = App.HttpFirstPage;
+            mCurPage = AppConstant.HttpFirstPage;
             if (mLocationError != LocationManager.ERROR_NOT) {
                 mAdapter.setLoadMoreEnable(false);
                 mAdapter.setShouldDisplayEmptyView(true);

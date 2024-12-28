@@ -106,7 +106,7 @@
                         android:layout_height="wrap_content"
                         android:descendantFocusability="blocksDescendants">
 
-                        <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
+                        <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                             android:id="@+id/rl_online_coupons"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -171,7 +171,7 @@
                         android:layout_height="wrap_content"
                         android:descendantFocusability="blocksDescendants">
 
-                        <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
+                        <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                             android:id="@+id/rl_currency_coupons"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -236,7 +236,7 @@
                         android:layout_height="wrap_content"
                         android:descendantFocusability="blocksDescendants">
 
-                        <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
+                        <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                             android:id="@+id/rl_offline_coupons"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"

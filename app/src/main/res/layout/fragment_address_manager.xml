@@ -52,7 +52,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
+            <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                 android:id="@+id/rv_address_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -74,7 +74,7 @@
                     android:layout_marginTop="10dp"
                     android:text="超出所选门店服务范围" />
 
-                <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
+                <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                     android:id="@+id/rv_address_empty_list"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

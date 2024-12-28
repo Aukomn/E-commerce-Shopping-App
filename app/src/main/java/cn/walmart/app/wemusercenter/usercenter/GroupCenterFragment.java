@@ -40,9 +40,9 @@ import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ScreenUtil;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.GridItemDecoration;
-import cn.walmart.app.wemwidget.tabBar.TabEntity;
-import cn.walmart.app.wemwidget.tabBar.listener.OnSimpleTabSelectListener;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.GridItemDecoration;
+import cn.walmart.app.wemwidget.tabbar.TabEntity;
+import cn.walmart.app.wemwidget.tabbar.listener.OnSimpleTabSelectListener;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -32,7 +32,7 @@ import cn.walmart.app.wemorder.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemwidget.App;
+import cn.walmart.app.wemutil.constant.AppConstant;
 import cn.walmart.app.wemwidget.listview.AbsListViewAdapter;
 import cn.walmart.app.wemwidget.listview.StickListView;
 
@@ -172,7 +172,7 @@ public class AddressSearchFragment extends BaseFragment implements PoiSearch.OnP
                 mPoiInfos = new ArrayList<>();
             }
 
-            if (mCurPage == App.HttpFirstPage) {
+            if (mCurPage == AppConstant.HttpFirstPage) {
                 mPoiInfos.clear();
             }
 

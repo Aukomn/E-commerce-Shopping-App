@@ -58,7 +58,7 @@ import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.TagHelper;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.StateButton;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;

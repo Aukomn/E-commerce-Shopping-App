@@ -280,7 +280,7 @@
 
             </RelativeLayout>
 
-            <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
+            <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                 android:id="@+id/rv_vip_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -327,7 +327,7 @@
                 android:layout_height="wrap_content"
                 android:descendantFocusability="blocksDescendants">
 
-            <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
+            <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                 android:id="@+id/rv_salon_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

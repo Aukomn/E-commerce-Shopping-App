@@ -75,7 +75,7 @@ import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.CenterSmoothScroller;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.functions.Consumer;
@@ -242,6 +242,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         rvAllKindsTab.setAdapter(mAllKindsAdapter);
         mAllKindsAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             LogUtils.d(TAG, "pos==" + i);
+            if (curTabPos == i) {
+                return;
+            }
             switchTab(i);
             ThreeColumnsTitle threeColumnsTitle = allCate.get(i);
             refreshThreeColumns(threeColumnsTitle);
@@ -368,6 +371,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     cateInfo.setCheck(true);
                     if (mAllKindsAdapter != null) {
                         mAllKindsAdapter.notifyDataSetChanged();
+                    }
+                    if (i == curTabPos){
+                        return;
                     }
                     switchTab(i);
                     long moduleId = tabs.get(curTabPos).getModules().get(0).getId();

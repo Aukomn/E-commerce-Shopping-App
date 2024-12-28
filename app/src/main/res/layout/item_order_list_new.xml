@@ -204,7 +204,7 @@
                 android:layout_weight="1"
                 android:orientation="horizontal">
 
-                <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
+                <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                     android:id="@+id/rv_goods_list"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -291,7 +291,7 @@
                         tools:text="雅戈尔男士man年轻帅气的北欧风格西装服饰" />
 
 
-                    <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
+                    <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                         android:id="@+id/rv_consume_promise_list"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"

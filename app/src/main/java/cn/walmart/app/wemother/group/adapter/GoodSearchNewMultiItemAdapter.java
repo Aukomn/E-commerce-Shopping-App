@@ -57,7 +57,7 @@ import cn.walmart.app.wemutil.TagHelper;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.TagTextView;
 import cn.walmart.app.wemwidget.business.BuyWidget;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;

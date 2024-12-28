@@ -20,7 +20,7 @@ import cn.walmart.app.wemusercenter.usercenter.bean.CollectShopInfoBean;
 import cn.walmart.app.wemusercenter.usercenter.bean.CollectionShopBean;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;

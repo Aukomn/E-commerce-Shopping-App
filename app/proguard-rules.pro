@@ -41,7 +41,7 @@ public static final android.os.Parcelable$Creator *;
 -keep class cn.walmart.app.bean.** { *; }
 -keep class cn.walmart.app.**.bean.** { *; }
 -keep class cn.walmart.app.**.**.bean.** { *; }
--keep class cn.walmart.app.wemwidget.tabBar.**{*;}
+-keep class cn.walmart.app.wemwidget.tabbar.**{*;}
 
 -keep class !cn.walmart.app.**,** {*;}
 

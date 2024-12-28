@@ -47,7 +47,7 @@
                     android:textSize="@dimen/sp_13"
                     tools:text="廖记小味鲜（快乐城店）" />
 
-                <cn.walmart.app.wemwidget.recyclerView.NoRecyclerView
+                <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                     android:id="@+id/rv_consume_promise_list"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

@@ -97,7 +97,7 @@ import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemmodel.CartAdSourceBean;
 import cn.walmart.app.wemwidget.StateButton;
-import cn.walmart.app.wemwidget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.timber.TimerWidget;
 import io.reactivex.android.schedulers.AndroidSchedulers;

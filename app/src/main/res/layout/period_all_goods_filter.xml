@@ -6,7 +6,7 @@
     android:background="@color/transparent"
     android:orientation="vertical">
 
-    <cn.walmart.app.wemwidget.tabBar.ScrollerTabLayout
+    <cn.walmart.app.wemwidget.tabbar.ScrollerTabLayout
         android:id="@+id/ly_tab_bar"
         android:layout_width="match_parent"
         android:layout_height="40dp"

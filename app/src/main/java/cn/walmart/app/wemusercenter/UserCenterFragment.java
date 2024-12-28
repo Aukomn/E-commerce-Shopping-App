@@ -107,7 +107,7 @@ import cn.walmart.app.wemusercenter.adapter.UserCenterNoticeAdAdapter;
 import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemwidget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-import cn.walmart.app.wemwidget.recycleView.CategoryRefreshNextFooter;
+import cn.walmart.app.wemwidget.recyclerview.CategoryRefreshNextFooter;
 import cn.walmart.app.wemwidget.indicator.MyRectangleIndicator;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
