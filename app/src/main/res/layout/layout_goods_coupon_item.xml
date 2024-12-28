@@ -190,6 +190,33 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="@id/tv_coupon_title" />
 
+        <LinearLayout
+            android:id="@+id/lila_guize"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="@dimen/dp_12"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <TextView
+                android:id="@+id/tv_guize"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="规则 "
+                android:textColor="@color/color_5c6163"
+                android:textSize="@dimen/sp_12" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_1"
+                android:src="@mipmap/ic_arrow_right" />
+
+        </LinearLayout>
+
         <TextView
             android:id="@+id/tv_coupon_rule"
             android:layout_width="wrap_content"
@@ -197,6 +224,7 @@
             android:layout_marginEnd="12dp"
             android:layout_marginBottom="10dp"
             android:text="规则"
+            android:visibility="gone"
             android:textColor="#5C6163"
             android:drawablePadding="2dp"
             android:textSize="12sp"
@@ -231,7 +259,6 @@
         android:text="未到生效时间"
         android:textColor="#ED220B"
         android:textSize="12sp"
-        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/cl_layout_main" />

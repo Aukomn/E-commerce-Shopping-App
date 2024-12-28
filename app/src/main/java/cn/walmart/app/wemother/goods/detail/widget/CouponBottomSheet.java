@@ -218,12 +218,12 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                     baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
                 }
 
-                baseViewHolder.addOnClickListener(itemBinding.tvCouponRule.getId());
+                baseViewHolder.addOnClickListener(itemBinding.lilaGuize.getId());
             }
         };
         binding.recyclerview.setAdapter(adapter);
         adapter.setOnItemChildClickListener((baseQuickAdapter, v, i) -> {
-            if (v.getId() == R.id.tv_coupon_rule) {
+            if (v.getId() == R.id.lila_guize) {
                 if (getParentFragment() != null) {
                     dismiss();
                     CouponTag couponTag = viewModel.couponTag.getValue().get(0).getCouponTagList().get(i);
