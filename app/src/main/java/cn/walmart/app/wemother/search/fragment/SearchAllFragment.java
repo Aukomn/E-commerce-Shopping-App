@@ -512,7 +512,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
                 // 加购物车动画
                 ViewGroup rootView = (ViewGroup) getRootView();
-                AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, btn_cart);
+                AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, tv_cart_badge);
                 addToCartAnimator.startAnimation(
                         Objects.requireNonNull(mAdapter.getViewByPosition(recyclerView, position, R.id.btn_add)),
                         R.mipmap.ic_add,

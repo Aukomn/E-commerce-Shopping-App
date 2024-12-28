@@ -32,41 +32,41 @@ import java.util.List;
 import java.util.Objects;
 
 import butterknife.BindView;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.databinding.FragmentCategoryBinding;
 import cn.walmart.app.shimmerlayout.Skeleton;
 import cn.walmart.app.shimmerlayout.SkeletonScreen;
-import cn.walmart.app.wemutil.LinkDataUtil;
-import cn.walmart.app.R;
-import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemcategory.model.CategoryEntity;
-import cn.walmart.app.wemcategory.view.CategoryPopup;
 import cn.walmart.app.wemcategory.adapter.CategoryProductAdapter;
-import cn.walmart.app.wemcategory.model.CategoryProductEntity;
-import cn.walmart.app.wemcategory.data.CategoryProductReq;
 import cn.walmart.app.wemcategory.adapter.PrimaryCategoryAdapter;
 import cn.walmart.app.wemcategory.adapter.SecondaryCategoryAdapter;
-import cn.walmart.app.wemcategory.model.SecondaryCategoryEntity;
-import cn.walmart.app.wemcategory.data.SortType;
 import cn.walmart.app.wemcategory.adapter.ThreeCategoryAdapter;
-import cn.walmart.app.databinding.FragmentCategoryBinding;
-import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemcategory.data.CategoryProductReq;
+import cn.walmart.app.wemcategory.data.SortType;
+import cn.walmart.app.wemcategory.model.CategoryEntity;
+import cn.walmart.app.wemcategory.model.CategoryProductEntity;
+import cn.walmart.app.wemcategory.model.SecondaryCategoryEntity;
+import cn.walmart.app.wemcategory.view.CategoryPopup;
+import cn.walmart.app.wemcategory.viewmodel.CategoryViewModel;
+import cn.walmart.app.wemmodel.AddCartReq;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.event.CategoryEvent;
 import cn.walmart.app.wemmodel.event.UserEvent;
 import cn.walmart.app.wemmodel.event.UserInfoSavedEvent;
-import cn.walmart.app.wemother.LocationManager;
-import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.wemmodel.AddCartReq;
 import cn.walmart.app.wemmodel.viewmodel.GoodsDetailsViewModel;
-import cn.walmart.app.wemwidget.LinkBean;
+import cn.walmart.app.wemother.LocationManager;
+import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.wemother.search.fragment.SearchViewModel;
 import cn.walmart.app.wemother.search.widget.FilterView;
 import cn.walmart.app.wemutil.AddToCartAnimator;
+import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemcategory.viewmodel.CategoryViewModel;
+import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.wemwidget.recyclerview.CategoryRefreshNextFooter;
 import cn.walmart.app.wemwidget.recyclerview.CenterLinearLayoutManager;
@@ -495,7 +495,7 @@ public class CategoryFragment extends BaseFragment {
                 params.detail = req;
                 // 加购物车动画
                 ViewGroup rootView = (ViewGroup) getRootView();
-                AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, binding.btnCart);
+                AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, binding.tvCartBadge);
                 addToCartAnimator.startAnimation(
                         Objects.requireNonNull(productAdapter.getViewByPosition(position, R.id.btn_add)),
                         R.mipmap.ic_add,
@@ -506,7 +506,8 @@ public class CategoryFragment extends BaseFragment {
             } else {
                 ViewGroup rootView = (ViewGroup) getParentFragment().getView().getRootView();
                 TabLayout tabLayout = rootView.findViewById(R.id.ly_main_tabs);
-                View cartIcon = tabLayout.getIconView(3);
+                View cartIcon = tabLayout.getMsgView(3);
+
                 AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, cartIcon);
                 addToCartAnimator.startAnimation(
                         Objects.requireNonNull(productAdapter.getViewByPosition(position, R.id.btn_add)),

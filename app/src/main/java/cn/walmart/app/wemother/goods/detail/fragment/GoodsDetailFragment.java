@@ -270,6 +270,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onAddCartEvent(AddCartSuccessEvent event) {
+        binding.viewCartIcon.startAnimation();
         AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), binding.getRoot(), binding.viewCartIcon);
         addToCartAnimator.startAnimation(
                 binding.btnAddCart,
