@@ -457,7 +457,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
             });
         }
         if (recommendGoodsRV == null) {
-            recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
+            recommendGoodsRV = helper.getView(R.id.rvGoodsList);
             layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
             recommendGoodsRV.setLayoutManager(layoutManager);
             if (recommendGoodsRV.getItemDecorationCount() == 0) {
