@@ -2,10 +2,12 @@ package cn.walmart.app.wemother.goods.detail.viewmodel;
 
 import android.text.TextUtils;
 import android.util.ArrayMap;
+import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
+import com.google.gson.Gson;
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -292,6 +294,8 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
         params.put("page", page);
         params.put("limit", 20);
         params.put("sortBy", 0);
+        Log.d("===评价入参==","=22="+params.toString());
+
         return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getCommonList(params)
@@ -326,6 +330,8 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                     return Observable.just(req);
                 })
                 .flatMap(it -> {
+                    Log.d("===req===","=="+new Gson().toJson(it));
+
                     if (it.isSuccess()) {
                         it.getData().removeIf(data -> data.getCount() <= 0);
                         return Observable.just(it);
