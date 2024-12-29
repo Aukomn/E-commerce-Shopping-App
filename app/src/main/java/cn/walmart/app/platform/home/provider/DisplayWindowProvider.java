@@ -214,7 +214,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             }
             int goodsSize = moduleData.size();
             if (moduleType == 1) {//商品数量必须是双的
-                if (goodsSize > 2){
+                if (goodsSize >= 2){
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
                     lp.setMargins(8, 8, 8, 0);
                     if (goodsSize % 2 == 0){
@@ -229,7 +229,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 }
             } else if (moduleType == 2) {
                 if (i == 0 && key == 0) {
-                    if (goodsSize > 2){
+                    if (goodsSize >= 2){
                         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
                         lp.setMargins(8, 8, 8, 0);
                         if (goodsSize % 2 == 0){
