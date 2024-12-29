@@ -104,7 +104,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                 Drawable drw = ColorUtil.parseLinearGradient(bgColor);
                 Glide.with(mContext).load(drw).into(ivBg);
             } else {
-                int c = ColorUtil.hex2Int(bgColor, Color.parseColor("#fff"));
+                int c = ColorUtil.hex2Int(bgColor, Color.parseColor("#ffffff"));
                 Glide.with(mContext).load(c).into(ivBg);
             }
 
