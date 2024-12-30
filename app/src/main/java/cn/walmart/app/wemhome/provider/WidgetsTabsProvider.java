@@ -145,6 +145,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
     private GoodsListItemAdapter mGoodsListAdapter;
 
+    private boolean isGetGoods;
+
     public WidgetsTabsProvider(BaseFragment mFragment, CmsHomeAdapter cmsHomeAdapter) {
         this.mFragment = mFragment;
         this.cmsHomeAdapter = cmsHomeAdapter;
@@ -257,6 +259,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
         LogUtils.d(TAG, "moduleId==" + moduleId);
         if (CmsHomeAdapter.isHttp) {//避免removeItem的时候，接口重复请求
+            isGetGoods=true;
             getGoods(helper, String.valueOf(moduleId), true);
         }
     }
@@ -458,9 +461,11 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         }
                         sequenceId = result.getSequenceId();
                         canLoadMore = result.isHasMore();
+                        isGetGoods=false;
                         //获取价格再一起显示
                         getPriceStockList(helper, result.getListObj());
                     }, throwable -> {
+                        isGetGoods=false;
                         if (mPageNum == 1 && mGoodsListAdapter != null) {
                             mGoodsListAdapter.setNewData(null);
                         }
@@ -468,6 +473,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         Timber.e(throwable, throwable.getMessage());
                     });
         } catch (Exception e) {
+            isGetGoods=false;
             throw new RuntimeException(e);
         }
 
@@ -490,6 +496,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(result -> {
+                        if (isGetGoods){
+                            return;
+                        }
                         List<CategoryProductsPriceEntity> productsPrice = result.getData();
                         for (GoodModuleDataBean.ListObj obj : listObj) {//商品列表匹配价格
                             String id = obj.getMpId();
@@ -577,6 +586,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     }
 
     private void setMultiItem2(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj) {
+        if (isGetGoods){
+            return;
+        }
         ArrayList<GoodsListItemBean> goodsList = new ArrayList();
         if (listObj != null) {
             for (int i = 0; i < listObj.size(); i++) {
@@ -669,7 +681,14 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     }
                 }
                 bean.setGoodsCoupons(couponList);
-                goodsList.add(bean);
+                if (mPageNum == 1) {
+                    goodsList.add(bean);
+                } else {
+                    if (!mGoodsListAdapter.getData().contains(bean)) {
+                        goodsList.add(bean);
+                    }
+                }
+
             }
         }
 
@@ -721,6 +740,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             recommendGoodsRV.setItemAnimator(null);
             recommendGoodsRV.setAdapter(mGoodsListAdapter);
         }
+        int size=mGoodsListAdapter.getData().size();
         if (mPageNum == 1) {
             mGoodsListAdapter.setNewData(goodsList);
             mCatList.clear();
@@ -733,7 +753,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         cmsHomeAdapter.setOnLoadMoreListener(() -> {
         });
         if (canLoadMore) {
-            mPageNum++;
+            if (mGoodsListAdapter.getData().size()!=size){
+                mPageNum++;
+            }
             cmsHomeAdapter.loadMoreEnd(true);
         } else {
             cmsHomeAdapter.loadMoreEnd();
