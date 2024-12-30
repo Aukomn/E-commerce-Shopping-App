@@ -726,14 +726,14 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
         areaCode = "440309";
         positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
 
-        RetrofitClient.getInstance().getNewApiService()
-                .reviewSearch(page, 10,"", longitude, latitude, areaCode, 0, 1, 10, positioner)
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    this.hideLoading();
+//        RetrofitClient.getInstance().getNewApiService()
+//                .reviewSearch(page, 10,"", longitude, latitude, areaCode, 0, 1, 10, positioner)
+//                .map(new ResultCodeTransformFunction<>())
+//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe(result -> {
+//                    this.hideLoading();
 //                    if (result == null || result.productList == null || result.productList.isEmpty()) {
 //                        if (mGoodsAdapter != null) {
 //                            mGoodsAdapter.setNewData(null);
@@ -760,11 +760,11 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
 //                        mGoodsAdapter.notifyDataSetChanged();
 //                    }*/
 //                    mGoodsAdapter.notifyDataSetChanged();
-                }, throwable -> {
-                    Log.v("daasssaa", "==" + throwable.getMessage());
-                    DialogUtil.dismissYJGLoadingDialog();
-                    Timber.e(throwable, throwable.getMessage());
-                });
+//                }, throwable -> {
+//                    Log.v("daasssaa", "==" + throwable.getMessage());
+//                    DialogUtil.dismissYJGLoadingDialog();
+//                    Timber.e(throwable, throwable.getMessage());
+//                });
     }
 
 
