@@ -290,8 +290,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             if (curTabPos == event.getPos()) {
                 return;
             }
-            switchTab(event.getPos());
             refreshThreeColumns(allCate.get(event.getPos()));
+            switchTab(event.getPos());
         }
     }
 

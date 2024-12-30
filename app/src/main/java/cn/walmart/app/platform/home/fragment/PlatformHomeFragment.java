@@ -710,6 +710,7 @@ public class PlatformHomeFragment extends BaseFragment {
 //                Log.e("==position--", dy + "-----" + tabsIndex + "----height---------" + tabsTopHeight + "----" + categoryHeight);
                 if (layoutCategoryFilter != null) {
                     showTab();
+                    mSearchBarLy_style_A.setAlpha(1f);
                     layoutCategoryFilter.setVisibility(View.VISIBLE);
                 }
             } else {
@@ -1517,7 +1518,6 @@ public class PlatformHomeFragment extends BaseFragment {
             }
         }
         if (style == 1) {
-            mSearchBarLy_style_A.setVisibility(View.VISIBLE);
             mSearchBarLy.setVisibility(View.GONE);
 
             boolean hasBackgroundImg = false;
@@ -1553,7 +1553,6 @@ public class PlatformHomeFragment extends BaseFragment {
                 }
 
             }
-            mSearchBarLy_style_A.setVisibility(View.VISIBLE);
             if (!StringUtil.isEmpty(searchIcon)) {
                 //Glide.with(getContext()).load(urlSwitch(searchIcon)).into(tv_search_icon_style_A);
             }
