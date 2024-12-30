@@ -79,6 +79,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.messagecenter.fragment.MessageCenterFragment;
+import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemwidget.popup.CommonPopup;
 import cn.walmart.app.wemwidget.popup.HomeAdPopup;
 import cn.walmart.app.wemwidget.popup.ImagePopup;
@@ -141,7 +142,7 @@ import timber.log.Timber;
  * @date : 2021/7/9 0:07
  * @description : 主页 - 首页
  */
-public class PlatformHomeFragment extends BaseFragment {
+public class PlatformHomeFragment extends BaseFragment implements EasyPermissions.PermissionCallbacks {
     @BindView(R.id.searchLayoutBg)
     View mSearchBarLy_style_A;
     @BindView(R.id.ly_search_bar_style_A)
@@ -294,7 +295,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
                 break;
             case R.id.tv_location_open:
-                doApplyPermissions();
+                locationDialog();
                 break;
             case R.id.location_view_close:
                 if (rl_new_location != null && rl_new_location.getVisibility() == View.VISIBLE) {
@@ -306,6 +307,23 @@ public class PlatformHomeFragment extends BaseFragment {
                 showAllKindTabsWindow(mAllCateS);
                 break;
         }
+    }
+    private void locationDialog(){
+        new PermissionsUtils(this, new PermissionsUtils.OnPermissionListener() {
+            @Override
+            public void isResult(boolean isSuccess) {
+                if (isSuccess){
+                    if (isGpsOPen(getContext())) {
+                        startLocationByEnable();
+                        ly_positioning_instructions.setVisibility(View.GONE);
+                    } else {
+                        Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                        startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+                        goToLocation = true;
+                    }
+                }
+            }
+        }).showPermissionDialog(PermissionsUtils.PERMISSION_LOCATION);
     }
 
     @Override
@@ -795,7 +813,7 @@ public class PlatformHomeFragment extends BaseFragment {
             city_name_style_A.performClick();
         });
         if (!isOpenLocation) {
-            commonPopup.setTopText("开启定位").withTopClick(v -> doApplyPermissions());
+            commonPopup.setTopText("开启定位").withTopClick(v -> locationDialog());
             commonPopup.setBottomText("新增收货地址")
                     .withBottomClick(onClickListener)
                     .showPopupWindow();
@@ -1983,5 +2001,36 @@ public class PlatformHomeFragment extends BaseFragment {
                     badgeValueTextView.setVisibility(View.GONE);
                 }, throwable -> {
                 });
+    }
+
+    @Override
+    public void onPermissionsGranted(int requestCode, @NonNull List<String> perms) {
+        if (isGpsOPen(getContext())) {
+            startLocationByEnable();
+            ly_positioning_instructions.setVisibility(View.GONE);
+        } else {
+            Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+            startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+            goToLocation = true;
+        }
+    }
+
+    @Override
+    public void onPermissionsDenied(int requestCode, @NonNull List<String> perms) {
+        if (!isGpsOPen(getContext())) {
+            Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+            startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+            goToLocation = true;
+        } else {
+            Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            intent.setData(Uri.parse("package:" + getContext().getPackageName()));
+            startActivity(intent);
+            goToLocation = true;
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        EasyPermissions.onRequestPermissionsResult(requestCode,permissions,grantResults,this);
     }
 }
