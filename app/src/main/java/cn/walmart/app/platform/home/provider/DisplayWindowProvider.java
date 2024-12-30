@@ -217,7 +217,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             if (moduleType == 1) {//商品数量必须是双的
                 if (goodsSize >= 2){
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
-                    lp.setMargins(8, 8, 8, 0);
+                    lp.setMargins(8, ScreenUtils.dp2px(8), 8, 0);
                     if (goodsSize % 2 == 0){
                         llProvider.addView(setWindowView2(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
                     }else {//单数,移除最后一个
@@ -232,7 +232,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 if (i == 0 && key == 0) {
                     if (goodsSize >= 2){
                         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
-                        lp.setMargins(8, 8, 8, 0);
+                        lp.setMargins(8, ScreenUtils.dp2px(8), 8, 0);
                         if (goodsSize % 2 == 0){
                             llProvider.addView(setWindowView2(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
                         }else {//单数,移除最后一个
@@ -245,12 +245,12 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                     }
                 } else {
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-                    lp.setMargins(8, 8, 8, 0);
+                    lp.setMargins(8, ScreenUtils.dp2px(8), 8, 0);
                     llProvider.addView(setWindowView1(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
                 }
             } else {
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-                lp.setMargins(8, 8, 8, 0);
+                lp.setMargins(8, ScreenUtils.dp2px(8), 8, 0);
                 llProvider.addView(setWindowView1(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
             }
         }

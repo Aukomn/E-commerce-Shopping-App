@@ -101,9 +101,9 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         if (bgMarginTop > 0){
             bgLayoutParams.topMargin = ScreenUtil.dp2px(bgMarginTop);
         }
-        if (bgMarginBottom > 0){
+        /*if (bgMarginBottom > 0){
             bgLayoutParams.bottomMargin = ScreenUtil.dp2px(bgMarginBottom);
-        }
+        }*/
 
 
         int screenWidth = ScreenUtils.getScreenWidth();
