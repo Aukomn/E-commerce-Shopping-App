@@ -309,7 +309,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         }
     }
     private void locationDialog(){
-        new PermissionsUtils(this, new PermissionsUtils.OnPermissionListener() {
+        PermissionsUtils.getInstance(this, new PermissionsUtils.OnPermissionListener() {
             @Override
             public void isResult(boolean isSuccess) {
                 if (isSuccess){
