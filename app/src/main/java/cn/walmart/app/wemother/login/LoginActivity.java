@@ -1,5 +1,6 @@
 package cn.walmart.app.wemother.login;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
@@ -14,6 +15,7 @@ import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -44,34 +46,35 @@ import java.util.concurrent.TimeUnit;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.activity.HyperBaseActivity;
+import cn.walmart.app.base.launcher.ProtocolDetailActivity;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.databinding.ActivityLoginBinding;
+import cn.walmart.app.wemmodel.EntryTerm;
 import cn.walmart.app.wemmodel.ResultCode;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.databinding.ActivityLoginBinding;
+import cn.walmart.app.wemmodel.SignEntry;
 import cn.walmart.app.wemmodel.event.AuthEvent;
 import cn.walmart.app.wemmodel.event.LoginSuccessEvent;
 import cn.walmart.app.wemmodel.event.MoneyCardEvent;
 import cn.walmart.app.wemmodel.event.UserEvent;
-import cn.walmart.app.base.launcher.ProtocolDetailActivity;
-import cn.walmart.app.wemmodel.EntryTerm;
-import cn.walmart.app.wemmodel.SignEntry;
-import cn.walmart.app.wemother.login.bean.SignEntryResponse;
 import cn.walmart.app.wemother.login.bean.DeviceInfo;
 import cn.walmart.app.wemother.login.bean.EncryptionBean;
 import cn.walmart.app.wemother.login.bean.LoginResult;
 import cn.walmart.app.wemother.login.bean.LoginUTBean;
+import cn.walmart.app.wemother.login.bean.SignEntryResponse;
 import cn.walmart.app.wemother.login.bean.UserInfoBean;
 import cn.walmart.app.wemother.login.bean.WXAccessTokenBean;
 import cn.walmart.app.wemother.login.bean.WXLoginResultBean;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.ClipboardManagerUtil;
 import cn.walmart.app.wemutil.DeviceUtil;
+import cn.walmart.app.wemutil.KeyboardUtils;
 import cn.walmart.app.wemutil.NetworkUtils;
 import cn.walmart.app.wemutil.RSAEncryption;
 import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.listener.OnSimpleTextWatcher;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -113,7 +116,27 @@ public class LoginActivity extends HyperBaseActivity {
         EventBus.getDefault().unregister(this);
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     private void initListener() {
+        binding.getRoot().setOnTouchListener(new View.OnTouchListener() {
+            private boolean newRound = true;
+
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                if (event.getAction() == MotionEvent.ACTION_MOVE) {
+                    if (newRound) {
+                        newRound = false;
+                        KeyboardUtils.hideSoftInput(LoginActivity.this);
+                    }
+                }
+                if (event.getAction() == MotionEvent.ACTION_UP || event.getAction() == MotionEvent.ACTION_CANCEL) {
+                    KeyboardUtils.hideSoftInput(LoginActivity.this);
+                    newRound = true;
+                }
+                return false;
+            }
+        });
+
         binding.ivLoginBack.setOnClickListener(v -> finish());
         binding.btnLogin.setOnClickListener(this::login);
         binding.ivLoginWechat.setOnClickListener(this::wechatClick);
@@ -121,6 +144,7 @@ public class LoginActivity extends HyperBaseActivity {
         binding.editPhoneNumber.addTextChangedListener(new OnSimpleTextWatcher() {
             @Override
             public void afterTextChanged(Editable s) {
+                binding.editPhoneNumber.getPaint().setFakeBoldText(s.length() > 0);
                 binding.btnLogin.setEnabled(s.length() == 11 && Objects.requireNonNull(binding.editPhoneSmsCode.getText()).length() == 6);
                 if (s.length() == 11) {
                     if (smsCodeDisposable == null || smsCodeDisposable.isDisposed()) {
@@ -143,10 +167,17 @@ public class LoginActivity extends HyperBaseActivity {
         binding.editPhoneSmsCode.addTextChangedListener(new OnSimpleTextWatcher() {
             @Override
             public void afterTextChanged(Editable s) {
+                binding.editPhoneSmsCode.getPaint().setFakeBoldText(s.length() > 0);
                 binding.btnLogin.setEnabled(s.length() == 6 && Objects.requireNonNull(binding.editPhoneNumber.getText()).length() == 11);
                 if (binding.tvSmsCodeError.getVisibility() == View.VISIBLE) {
                     binding.tvSmsCodeError.setVisibility(View.GONE);
                 }
+            }
+        });
+        binding.editPhoneInviteCode.addTextChangedListener(new OnSimpleTextWatcher() {
+            @Override
+            public void afterTextChanged(Editable s) {
+                binding.editPhoneInviteCode.getPaint().setFakeBoldText(s.length() > 0);
             }
         });
     }
@@ -183,6 +214,10 @@ public class LoginActivity extends HyperBaseActivity {
             return;
         }
         IWXAPI api = WXAPIFactory.createWXAPI(this, Constant.sdk.tencent.WE_CHAT_APP_ID);
+        if (!api.isWXAppInstalled()) {
+            showToast("请先安装微信客户端");
+            return;
+        }
         SendAuth.Req req = new SendAuth.Req();
         req.scope = "snsapi_userinfo";
         req.state = getString(R.string.app_name) + "微信登录";
@@ -319,7 +354,7 @@ public class LoginActivity extends HyperBaseActivity {
         if (authing) {
             authing = false;
             if (TextUtils.isEmpty(event.getCode())) {
-                showToast("已取消");
+                showToast("第三方授权登录失败");
                 return;
             }
             showLoading();

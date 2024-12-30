@@ -71,6 +71,8 @@ public class CouponListFragment extends BaseFragment {
 
     @BindView(R.id.rl_user_coupon)
     RelativeLayout rl_user_coupon;
+    @BindView(R.id.view1)
+    View view1;
 
     @BindView(R.id.tv_use_best)
     TextView tv_use_best;
@@ -126,13 +128,14 @@ public class CouponListFragment extends BaseFragment {
         if (mType == 0) {
             //0为可用券页面,只有可用券显示确认按钮
             //mTvConfirm.setVisibility(View.VISIBLE);
-            if(couponListVOS.size() > 0){
+            if (couponListVOS.size() > 0) {
                 rl_user_coupon.setVisibility(View.VISIBLE);
-                if(!currentCouponList.isEmpty()){
+                view1.setVisibility(View.VISIBLE);
+                if (!currentCouponList.isEmpty()) {
                     for (int i = 0; i < couponListVOS.size(); i++) {
                         couponListVOS.get(i).setChecked(0);
                         for (int j = 0; j < currentCouponList.size(); j++) {
-                            if(couponListVOS.get(i).getId().equals(currentCouponList.get(j))){
+                            if (couponListVOS.get(i).getId().equals(currentCouponList.get(j))) {
                                 couponListVOS.get(i).setChecked(1);
                             }
                         }
@@ -145,17 +148,18 @@ public class CouponListFragment extends BaseFragment {
         } else {
             //mTvConfirm.setVisibility(View.GONE);
             rl_user_coupon.setVisibility(View.GONE);
+            view1.setVisibility(View.GONE);
         }
 
         tv_use_best.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(bestCouponList.size() > 0){
+                if (bestCouponList.size() > 0) {
                     for (WalmartCheckoutBean.CouponList couponListBean : itemAdapter.getData()) {
                         couponListBean.setChecked(0);
                     }
                     for (WalmartCheckoutBean.CouponList couponListBean : itemAdapter.getData()) {
-                        if(bestCouponList.contains(couponListBean.getId())){
+                        if (bestCouponList.contains(couponListBean.getId())) {
                             couponListBean.setChecked(1);
                         }
                     }
@@ -169,6 +173,7 @@ public class CouponListFragment extends BaseFragment {
     }
 
     List<String> couponId = new ArrayList<>();
+
     /**
      * 确定按钮
      */
@@ -186,7 +191,6 @@ public class CouponListFragment extends BaseFragment {
             ((CouponListDialog) fragment).updateCoupon(couponId);
         }
     }*/
-
     public List<String> getCheckedCoupon() {
         List<WalmartCheckoutBean.CouponList> dataList = itemAdapter.getData();
         for (WalmartCheckoutBean.CouponList couponListBean : dataList) {
@@ -224,7 +228,7 @@ public class CouponListFragment extends BaseFragment {
                         selectCouponListBean.setChecked(0);
                     } else {
                         //选中处理互斥
-                        if(selectCouponListBean.getIsStackable()){
+                        if (selectCouponListBean.getIsStackable()) {
                             //可叠加，不用处理其他券
                         } else {
                             //不可叠加，取消其他所有券
@@ -259,7 +263,7 @@ public class CouponListFragment extends BaseFragment {
         List<String> currentCouponList = new ArrayList<>();
         double currentDiscountAmount = 0;
         for (WalmartCheckoutBean.CouponList couponListBean : itemAdapter.getData()) {
-            if(couponListBean.getChecked() == 1){
+            if (couponListBean.getChecked() == 1) {
                 currentCouponList.add(couponListBean.getId());
                 currentDiscountAmount = currentDiscountAmount + couponListBean.getFaceValue();
             }
@@ -269,7 +273,7 @@ public class CouponListFragment extends BaseFragment {
         Collections.sort(bestCouponList);
 
         boolean areEqual = bestCouponList.equals(currentCouponList);
-        if(areEqual){
+        if (areEqual) {
             tv_use_best.setText(bestCouponList.size() > 1 ? getString(R.string.already_best_coupon_group) : getString(R.string.already_best_coupon));
             tv_use_best.setTextColor(Color.parseColor("#FFC9C3"));
             tv_use_best.setBackgroundResource(R.drawable.bg_ffc9c3_round);
@@ -278,8 +282,8 @@ public class CouponListFragment extends BaseFragment {
             tv_use_best.setTextColor(Color.parseColor("#ffed220b"));
             tv_use_best.setBackgroundResource(R.drawable.bg_ed220b_round);
         }
-        if(currentCouponList.size() > 0){
-            String content = "已选"+"<b>" + currentCouponList.size() + "</b>" + "张券，共优惠" + "<b><font color=\"#FF2942\">" + PriceUtils.zHuan2(currentDiscountAmount) + "</font></b>"+"元";
+        if (currentCouponList.size() > 0) {
+            String content = "已选" + "<b>" + currentCouponList.size() + "</b>" + "张券，共优惠" + "<b><font color=\"#FF2942\">" + PriceUtils.zHuan2(currentDiscountAmount) + "</font></b>" + "元";
             tv_select_coupon.setText(Html.fromHtml(content));
         } else {
             tv_select_coupon.setText("请使用优惠券");
@@ -294,7 +298,7 @@ public class CouponListFragment extends BaseFragment {
         Set<Long> couponIdsSet = new HashSet<>();
         //当前选择的优惠组合
         for (WalmartCheckoutBean.CouponList couponListBean : itemAdapter.getData()) {
-            if(couponListBean.getChecked() == 1){
+            if (couponListBean.getChecked() == 1) {
                 List<Long> conflictedCouponIds = couponListBean.getConflictedCouponIds();
                 couponIdsSet.addAll(conflictedCouponIds);
                 checkedCouponAllHermesId.add(couponListBean.getHermesId());
@@ -429,36 +433,55 @@ public class CouponListFragment extends BaseFragment {
             LinearLayout fl_root = helper.getView(R.id.fl_root);
             fl_root.setAlpha(item.getIsAvailable() == 1 ? 1f : 0.5f);
 
-            if(checkedCouponAllHermesId.size() == 0){
+            if (checkedCouponAllHermesId.size() == 0) {
                 item.setIsStackable(false);
             } else {
                 item.setIsStackable(item.getChecked() != 1 && !conflictedCouponAllIds.contains(item.getHermesId()) && hasAnyDuplicates(item.getConflictedCouponIds(), checkedCouponAllHermesId));
             }
             helper.setGone(R.id.iv_stackable_coupons, item.getIsStackable());
             if (item.getInterestsCoupon() == 1) {
+                helper.setGone(R.id.llCoupon1, true);
+                helper.setGone(R.id.tvCouponHead1, true);
                 if (TextUtils.isEmpty(item.getInterestCardTag())) {
-                    //创建SpannableString对象
-                    SpannableString string = new SpannableString("  " + item.getTitle());
-                    //创建ImageSpan对象
-                    ImageSpan imageSpan2 = new ImageSpan(mContext, item.getCouponType()==-1 ? R.mipmap.coupon_saving_xianshi_h : R.mipmap.coupon_saving_xianshi, DynamicDrawableSpan.ALIGN_CENTER);
-                    //给SpannableString对象设置ImageSpan
-                    string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-                    helper.setText(R.id.tv_coupons_title, string);
+                    helper.setGone(R.id.tvCouponName1, false);
+                    helper.setBackgroundRes(R.id.tvCouponHead1, item.getCouponType() == -1 ? R.mipmap.coupon_saving_h : R.mipmap.coupon_saving_b);
                 } else {
-                    //创建SpannableString对象
-                    SpannableString string = new SpannableString("  " + item.getTitle());
-                    //创建ImageSpan对象
-                    ImageSpan imageSpan2 = new ImageSpan(mContext, item.getCouponType()==-1 ? R.mipmap.coupon_saving_h : R.mipmap.coupon_saving, DynamicDrawableSpan.ALIGN_CENTER);
-                    //给SpannableString对象设置ImageSpan
-                    string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-                    helper.setText(R.id.tv_coupons_title, string);
+                    helper.setGone(R.id.tvCouponName1, true);
+                    helper.setBackgroundRes(R.id.tvCouponHead1, item.getCouponType() == -1 ? R.mipmap.coupon_saving_xianshi_h : R.mipmap.coupon_saving_xianshi);
+                    helper.setText(R.id.tvCouponName1, item.getInterestCardTag());
                 }
+//                if (TextUtils.isEmpty(item.getInterestCardTag())) {
+//                    //创建SpannableString对象
+//                    SpannableString string = new SpannableString("  " + item.getTitle());
+//                    //创建ImageSpan对象
+//                    ImageSpan imageSpan2 = new ImageSpan(mContext, item.getCouponType()==-1 ? R.mipmap.coupon_saving_xianshi_h : R.mipmap.coupon_saving_xianshi, DynamicDrawableSpan.ALIGN_CENTER);
+//                    //给SpannableString对象设置ImageSpan
+//                    string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+//                    helper.setText(R.id.tv_coupons_title, string);
+//                } else {
+//                    //创建SpannableString对象
+//                    SpannableString string = new SpannableString("  " + item.getTitle());
+//                    //创建ImageSpan对象
+//                    ImageSpan imageSpan2 = new ImageSpan(mContext, item.getCouponType()==-1 ? R.mipmap.coupon_saving_h : R.mipmap.coupon_saving, DynamicDrawableSpan.ALIGN_CENTER);
+//                    //给SpannableString对象设置ImageSpan
+//                    string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+//                    helper.setText(R.id.tv_coupons_title, string);
+//                }
             } else {
-                helper.setText(R.id.tv_coupons_title, item.getTitle());
+                helper.setGone(R.id.llCoupon1, false);
+//                helper.setText(R.id.tv_coupons_title, item.getTitle());
             }
+            helper.setText(R.id.tv_coupons_title, item.getTitle());
 
             helper.setGone(R.id.tv_tishi, !StringUtil.isEmpty(item.getTips()))
                     .setText(R.id.tv_tishi, item.getTips());
+
+
+            if (item.getIsAvailable() == 1) {
+                helper.setImageResource(R.id.iv_middle, R.mipmap.icon_coupon_cut_line);
+            } else {
+                helper.setImageResource(R.id.iv_middle, R.mipmap.icon_coupon_cut_line_bottom);
+            }
 
             //是否选中
             helper.setVisible(R.id.cb_item_choice, item.getIsAvailable() == 1);
@@ -467,7 +490,7 @@ public class CouponListFragment extends BaseFragment {
             //helper.setText(R.id.tv_coupons_title, item.getTitle());
             helper.setText(R.id.tv_coupons_time, formatData(item));
             //helper.setText(R.id.tv_coupons_face, PriceUtils.zHuan2(item.getFaceValue()));
-            TextView tv_coupons_face=helper.getView(R.id.tv_coupons_face);
+            TextView tv_coupons_face = helper.getView(R.id.tv_coupons_face);
             tv_coupons_face.setTypeface(OtfUtil.getBogleBold());
             AmountUtil.formatCouponAmount(tv_coupons_face, Double.valueOf(item.getFaceValue()));
             if (item.getUseLimit() != 0d) {
