@@ -66,7 +66,11 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     public CategoryProductAdapter(List<CategoryProductEntity> data, int type) {
         super(data);
         addItemType(0, R.layout.item_category_product2);
-        addItemType(1, R.layout.item_category_product);
+        if(type == 1){// 分类页面
+            addItemType(1, R.layout.item_category_product);
+        }else {// 搜索/凑单页面
+            addItemType(1, R.layout.item_category_product_big);// big 指的是图片大一点
+        }
         this.type = type;
         mPriceTypeface = Typeface.createFromAsset(App.getInstance().getAssets(), "fonts/Bogle-Bold_576244641.otf");
     }
@@ -158,7 +162,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     private void setDeliveryAndCouponLayout(BaseViewHolder holder, CategoryProductEntity item) {
         int screenWidth = ScreenUtils.getScreenWidthNew();
-        int itemWidth = (screenWidth - ScreenUtils.dp2px(type == 1 ? 194 : 112));
+        int itemWidth = (screenWidth - ScreenUtils.dp2px(type == 1 ? 194 : 126));
         int deW = 0;
         ImageView ivSendType = holder.getView(R.id.ivSendType);
         if (item.deliveryTags != null && item.deliveryTags.size() > 0) {
