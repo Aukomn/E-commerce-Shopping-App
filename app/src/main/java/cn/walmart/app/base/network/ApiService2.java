@@ -2778,8 +2778,8 @@ public interface ApiService2 {
     /**
      * 搜索商品
      */
-    @GET("/search/frontapi/search/list")
-    Observable<BaseReq<SearchEntity>> search(@QueryMap Map<String, Object> params);
+    @POST("/search/frontapi/search/list")
+    Observable<BaseReq<SearchEntity>> search(@Body Map<String, Object> params);
 
     @GET("/search/frontapi/search/list")
     Observable<ResultCode<UserCenterTuiJianBean>> reviewSearch(
