@@ -23,19 +23,32 @@
                 android:layout_height="@dimen/dp_0"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="@id/tvSlogan"/>
-            <TextView
-                android:id="@+id/tvName"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/dp_20"
-                tools:text="橱窗组件"
-                android:textColor="@color/color_eeeeee"
-                android:textSize="@dimen/sp_16"
-                android:textStyle="bold"
-                android:gravity="center_vertical"
+            <LinearLayout
+                android:id="@+id/nameFrame"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_8"
+                android:gravity="center_horizontal"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                android:layout_marginHorizontal="@dimen/dp_8"
-                android:layout_marginTop="@dimen/dp_8"/>
+                app:layout_constraintTop_toTopOf="parent">
+                <ImageView
+                    android:id="@+id/ivName"
+                    android:layout_width="67dp"
+                    android:layout_height="@dimen/dp_20"
+                    tools:text="橱窗组件"
+                    android:scaleType="fitXY"
+                    android:visibility="gone"
+                    />
+                <TextView
+                    android:id="@+id/tvName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/dp_20"
+                    tools:text="橱窗组件"
+                    android:textSize="@dimen/sp_16"
+                    android:textColor="@color/color_eeeeee"
+                    android:textStyle="bold"
+                    android:gravity="center_vertical" />
+            </LinearLayout>
             <TextView
                 android:id="@+id/tvSlogan"
                 android:layout_width="match_parent"
@@ -43,13 +56,14 @@
                 android:textSize="@dimen/sp_11"
                 tools:text="今日抢购 直降更划算"
                 android:singleLine="true"
+                android:gravity="center_horizontal"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:textColor="@color/color_54b92a"
                 android:layout_marginTop="@dimen/dp_2"
                 android:layout_marginHorizontal="@dimen/dp_8"
-                app:layout_constraintStart_toStartOf="@id/tvName"
-                app:layout_constraintTop_toBottomOf="@id/tvName" />
+                app:layout_constraintStart_toStartOf="@id/nameFrame"
+                app:layout_constraintTop_toBottomOf="@id/nameFrame" />
             <com.youth.banner.Banner
                 android:id="@+id/banner"
                 android:layout_width="match_parent"
