@@ -307,7 +307,7 @@ public class UserCenterFragment extends BaseFragment {
 
                 break;
             case R.id.ly_pre_service:
-                CallServiceTipsPopup placementLocationTipsPopup = new CallServiceTipsPopup(getActivity());
+                CallServiceTipsPopup placementLocationTipsPopup = new CallServiceTipsPopup((SupportFragment) getParentFragment());
                 placementLocationTipsPopup.showPopupWindow();
 //                ServiceDialog serviceDialog = new ServiceDialog(getActivity());
 //                serviceDialog.setBackgroundColor(CornerRound.Top, 12, getResources().getColor(R.color.white));
