@@ -460,14 +460,17 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
             mGoodsListAdapter.addData(goodsList);
             mGoodsListAdapter.notifyItemRangeInserted(start, listObj.size());
         }
+        View endView = helper.getView(R.id.load_more_load_end_view);
         mCatList.addAll(listObj);
         mGoodsListAdapter.setOnLoadMoreListener(() -> {
         });
         if (canLoadMore) {
             mPageNum++;
             mGoodsListAdapter.loadMoreEnd(true);
+            endView.setVisibility(View.GONE);
         }else {
-            mGoodsListAdapter.loadMoreEnd();
+            mGoodsListAdapter.loadMoreEnd(true);
+            endView.setVisibility(View.VISIBLE);
         }
 
     }

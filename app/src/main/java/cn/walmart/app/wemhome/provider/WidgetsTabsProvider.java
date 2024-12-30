@@ -46,6 +46,7 @@ import java.util.List;
 import java.util.Map;
 
 import cn.walmart.app.R;
+import cn.walmart.app.wemwidget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -738,6 +739,10 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
             }
             recommendGoodsRV.setItemAnimator(null);
+            mGoodsListAdapter.setLoadMoreView(new YJGLoadMoreView());
+            mGoodsListAdapter.setEnableLoadMore(true);
+            mGoodsListAdapter.setUpFetchEnable(true);
+
             recommendGoodsRV.setAdapter(mGoodsListAdapter);
         }
         int size=mGoodsListAdapter.getData().size();
@@ -749,16 +754,19 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             mGoodsListAdapter.addData(goodsList);
             mGoodsListAdapter.notifyItemRangeInserted(start, listObj.size());
         }
+        View endView = helper.getView(R.id.load_more_load_end_view);
         mCatList.addAll(listObj);
-        cmsHomeAdapter.setOnLoadMoreListener(() -> {
+        mGoodsListAdapter.setOnLoadMoreListener(() -> {
         });
         if (canLoadMore) {
             if (mPageNum == 1 || mGoodsListAdapter.getData().size()!=size){
                 mPageNum++;
             }
-            cmsHomeAdapter.loadMoreEnd(true);
+            mGoodsListAdapter.loadMoreEnd(true);
+            endView.setVisibility(View.GONE);
         } else {
-            cmsHomeAdapter.loadMoreEnd();
+            mGoodsListAdapter.loadMoreEnd(true);
+            endView.setVisibility(View.VISIBLE);
         }
 
     }

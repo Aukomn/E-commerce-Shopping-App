@@ -61,7 +61,21 @@
                 android:paddingRight="@dimen/dp_4"
                 app:layoutManager="androidx.recyclerview.widget.StaggeredGridLayoutManager"
                 tools:listitem="@layout/fragment_new_home_goods_two_columns_item2" />
+            <FrameLayout
+                android:id="@+id/load_more_load_end_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone"
+                tools:visibility="visible">
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/dp_48"
+                    android:layout_marginLeft="21dp"
+                    android:layout_marginRight="21dp"
+                    android:src="@drawable/bottom_no_more_data" />
+                <!--        <include layout="@layout/common_load_more_no_data" />-->
 
+            </FrameLayout>
 <!--            <androidx.recyclerview.widget.RecyclerView-->
 <!--                android:id="@+id/rv_recommendation_goods"-->
 <!--                android:layout_width="match_parent"-->
