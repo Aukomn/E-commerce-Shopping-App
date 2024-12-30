@@ -10,6 +10,7 @@ import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.RelativeSizeSpan;
 import android.util.ArrayMap;
+import android.util.Log;
 import android.view.View;
 
 import androidx.annotation.RequiresApi;
@@ -18,6 +19,7 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
+import com.google.gson.Gson;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -29,6 +31,7 @@ import java.util.List;
 import java.util.Map;
 
 import cn.walmart.app.R;
+import cn.walmart.app.wemwidget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -307,7 +310,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
     private void setMultiItem2(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj){
         ArrayList<GoodsListItemBean> goodsList = new ArrayList();
         if (listObj != null){
-            for (int i = 0; i< listObj.size() - 1; i++){
+            for (int i = 0; i< listObj.size(); i++){
                 GoodModuleDataBean.ListObj data = listObj.get(i);
                 GoodsListItemBean bean = new GoodsListItemBean();
                 if (!TextUtils.isEmpty(data.getMpId())){
@@ -443,6 +446,10 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
 
             }
             recommendGoodsRV.setItemAnimator(null);
+            mGoodsListAdapter.setLoadMoreView(new YJGLoadMoreView());
+            mGoodsListAdapter.setEnableLoadMore(true);
+            mGoodsListAdapter.setUpFetchEnable(true);
+
             recommendGoodsRV.setAdapter(mGoodsListAdapter);
         }
         if (mPageNum == 1) {
@@ -454,13 +461,13 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
             mGoodsListAdapter.notifyItemRangeInserted(start, listObj.size());
         }
         mCatList.addAll(listObj);
-        cmsHomeAdapter.setOnLoadMoreListener(() -> {
+        mGoodsListAdapter.setOnLoadMoreListener(() -> {
         });
         if (canLoadMore) {
             mPageNum++;
-            cmsHomeAdapter.loadMoreEnd(true);
+            mGoodsListAdapter.loadMoreEnd(true);
         }else {
-            cmsHomeAdapter.loadMoreEnd();
+            mGoodsListAdapter.loadMoreEnd();
         }
 
     }
