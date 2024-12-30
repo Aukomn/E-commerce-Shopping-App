@@ -66,6 +66,7 @@
 
         <!--优惠券-->
         <LinearLayout
+            android:id="@+id/ll_coupon"
             android:layout_width="match_parent"
             android:layout_height="40dp"
             android:gravity="center_vertical"
