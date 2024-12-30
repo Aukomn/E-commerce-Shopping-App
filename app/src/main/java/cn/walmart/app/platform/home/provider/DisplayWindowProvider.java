@@ -254,43 +254,6 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 llProvider.addView(setWindowView1(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
             }
         }
-        //补全权重
-        /*if (moduleType == 1){
-            int last = 2-map.size();
-            for (int i =0;i<last;i++){
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
-                lp.setMargins(8, 8, 8, 0);
-                llProvider.addView(new View(mFragment.requireContext()), lp);
-            }
-        }else if (moduleType == 2){
-            boolean isHaveFirst = mapKeys.contains(0);//判断1大2小，是否已有1大
-            int last = 3 - map.size();
-            for (int i =0;i<last;i++){
-                if (last == 3 && i == 0){
-                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
-                    lp.setMargins(8, 8, 8, 0);
-                    llProvider.addView(new View(mFragment.requireContext()), lp);
-                }else {
-                    if (isHaveFirst){
-                        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-                        lp.setMargins(8, 8, 8, 0);
-                        llProvider.addView(new View(mFragment.requireContext()), lp);
-                    }else {
-                        isHaveFirst = true;
-                        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
-                        lp.setMargins(8, 8, 8, 0);
-                        llProvider.addView(new View(mFragment.requireContext()), lp);
-                    }
-                }
-            }
-        }else {
-            int last = 4-map.size();
-            for (int i =0;i<last;i++){
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-                lp.setMargins(8, 8, 8, 0);
-                llProvider.addView(new View(mFragment.requireContext()), lp);
-            }
-        }*/
         for (Banner b : bannerList){
             b.isAutoLoop(true);
             b.start();

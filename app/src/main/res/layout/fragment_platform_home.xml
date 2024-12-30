@@ -48,6 +48,7 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_48"
         android:background="#ffffff"
+        android:visibility="gone"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         tools:background="#FF4050">
@@ -171,13 +172,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/titleBar"
-
         android:gravity="center_vertical">
         <View
             android:id="@+id/searchLayoutBg"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_0"
-            android:background="@color/color_0787f3"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"/>
         <RelativeLayout
