@@ -1,6 +1,8 @@
 package cn.walmart.app.platform.home.provider;
 
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
@@ -18,6 +20,7 @@ import android.util.ArrayMap;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
@@ -32,7 +35,12 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.amap.api.maps2d.model.LatLng;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.RequestBuilder;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.SimpleTarget;
+import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
@@ -262,7 +270,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
         LogUtils.d(TAG, "moduleId==" + moduleId);
         if (CmsHomeAdapter.isHttp) {//避免removeItem的时候，接口重复请求
-            isGetGoods=true;
+            isGetGoods = true;
             getGoods(helper, String.valueOf(moduleId), true);
         }
     }
@@ -305,7 +313,32 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     tvTitle.setVisibility(View.VISIBLE);
                 } else {
                     tabIcon.setVisibility(View.VISIBLE);
-                    Glide.with(mContext).load(cate.getPic()).into(tabIcon);
+                    RequestBuilder<Drawable> requestBuilder = Glide.with(mContext).load(cate.getPic());
+                    if (cate.getWidth() > 0) {
+                        ViewGroup.LayoutParams params = tabIcon.getLayoutParams();
+                        params.width = cate.getWidth() ;
+                    } else {
+                        requestBuilder.listener(new RequestListener<>() {
+                            @Override
+                            public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
+                                return false;
+                            }
+
+                            @Override
+                            public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
+                                int width = resource.getIntrinsicWidth();
+                                int height = resource.getIntrinsicHeight();
+                                float aspectRatio = (float) width / height;
+                                ViewGroup.LayoutParams params = tabIcon.getLayoutParams();
+                                int imageViewHeight = params.height;
+                                cate.setWidth((int) (imageViewHeight * aspectRatio));
+                                params.width = cate.getWidth() ;
+                                return false;
+                            }
+                        });
+                    }
+
+                    requestBuilder.into(tabIcon);
                     tvTitle.setVisibility(View.GONE);
                 }
 
@@ -334,6 +367,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     tvTitle.setTextSize(16);
                     tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
                     ivSelectFire.setVisibility(View.VISIBLE);
+                    if (tabIcon.getVisibility()==View.VISIBLE){
+                        animation(tabIcon);
+                    }
                 } else {
                     LogUtils.d(TAG, cate.getTitle() + " is unchecked");
                     ivSelectFire.setVisibility(View.INVISIBLE);
@@ -359,6 +395,15 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     mCategoryFilterRV.setBackgroundColor(Color.parseColor(defaultColorBean.getBgColor()));
                 }*/
             }
+        }
+
+        private void animation(View view){
+            ObjectAnimator scaleUpX = ObjectAnimator.ofFloat(view, "scaleX", 1.2f);
+            ObjectAnimator scaleUpY = ObjectAnimator.ofFloat(view, "scaleY", 1.2f);
+            AnimatorSet animatorSet = new AnimatorSet();
+            animatorSet.playTogether(scaleUpX, scaleUpY);
+            animatorSet.setDuration(300);
+            animatorSet.start();
         }
     }
 
@@ -464,11 +509,11 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         }
                         sequenceId = result.getSequenceId();
                         canLoadMore = result.isHasMore();
-                        isGetGoods=false;
+                        isGetGoods = false;
                         //获取价格再一起显示
                         getPriceStockList(helper, result.getListObj());
                     }, throwable -> {
-                        isGetGoods=false;
+                        isGetGoods = false;
                         if (mPageNum == 1 && mGoodsListAdapter != null) {
                             mGoodsListAdapter.setNewData(null);
                         }
@@ -476,7 +521,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         Timber.e(throwable, throwable.getMessage());
                     });
         } catch (Exception e) {
-            isGetGoods=false;
+            isGetGoods = false;
 
             throw new RuntimeException(e);
         }
@@ -500,7 +545,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(result -> {
-                        if (isGetGoods){
+                        if (isGetGoods) {
                             return;
                         }
                         List<CategoryProductsPriceEntity> productsPrice = result.getData();
@@ -590,7 +635,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     }
 
     private void setMultiItem2(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj) {
-        if (isGetGoods){
+        if (isGetGoods) {
             return;
         }
         ArrayList<GoodsListItemBean> goodsList = new ArrayList();
@@ -748,7 +793,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             mGoodsListAdapter.setUpFetchEnable(true);
             recommendGoodsRV.setAdapter(mGoodsListAdapter);
         }
-        int size=mGoodsListAdapter.getData().size();
+        int size = mGoodsListAdapter.getData().size();
         if (mPageNum == 1) {
             mGoodsListAdapter.setNewData(goodsList);
             mCatList.clear();
@@ -762,7 +807,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         mGoodsListAdapter.setOnLoadMoreListener(() -> {
         });
         if (canLoadMore) {
-            if (mPageNum == 1 || mGoodsListAdapter.getData().size()!=size){
+            if (mPageNum == 1 || mGoodsListAdapter.getData().size() != size) {
                 mPageNum++;
             }
             mGoodsListAdapter.loadMoreEnd(true);
