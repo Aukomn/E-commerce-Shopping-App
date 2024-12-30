@@ -103,12 +103,12 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         if (!TextUtils.isEmpty(item.subtitle)) {
             holder.setGone(R.id.tv_dec, true);
             holder.setText(R.id.tv_dec, item.subtitle);
-            layoutParams.topMargin = mContext.getResources().getDimensionPixelSize(R.dimen.dp_8);
+            layoutParams.topMargin = mContext.getResources().getDimensionPixelSize(R.dimen.dp_4);
             tv_title.setMaxLines(1);
         } else {
             tv_title.setMaxLines(2);
             holder.setGone(R.id.tv_dec, false);
-            layoutParams.topMargin = mContext.getResources().getDimensionPixelSize(R.dimen.dp_20);
+            layoutParams.topMargin = mContext.getResources().getDimensionPixelSize(R.dimen.dp_16);
         }
     }
 
@@ -337,7 +337,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     private void setProductImage(BaseViewHolder holder, CategoryProductEntity item) {
         ImageView imageView = holder.getView(R.id.iv_picture);
-        Transformation<Bitmap> transformation = new RoundedCorners(SizeUtils.dp2px(4));
+        Transformation<Bitmap> transformation = new RoundedCorners(SizeUtils.dp2px(8));
         if (item.stockNum != null && item.stockNum > 0) {
             holder.setGone(R.id.shortage_flag_iv, false);
             holder.setGone(R.id.shortage_cover_iv, false);
