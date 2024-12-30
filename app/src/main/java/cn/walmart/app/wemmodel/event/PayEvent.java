@@ -8,6 +8,8 @@ public class PayEvent extends BaseEvent {
     public static final int TYPE_PAY_FAIL = 1; //支付失败
     public static final int TYPE_PAY_CANCEL = 2; //支付取消
 
+
+    public static final String PAY_CANCEL_MESSAGE ="pay_cancel";
     public static final int TYPE_PAY_SUCCESS_CMB = 100; //H5聚合支付成功单独判断
     private String paymentInfo;
 

@@ -36,6 +36,8 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
+import cn.walmart.app.wemmodel.event.MainTabSelectEvent;
+import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemother.floor.bean.LotteryListBean;
 import cn.walmart.app.base.App;
 import cn.walmart.app.wemutil.constant.Constant;
@@ -173,6 +175,9 @@ public class PaymentResultFragment extends BaseFragment {
     @BindView(R.id.tv_pay_money)
     TextView mPayAmountMoneyTV;
 
+    @BindView(R.id.tv_pay_money2)
+    TextView mPayAmountMoneyTV2;
+
     @BindView(R.id.iv_payment_state)
     ImageView mPaymentState;
 
@@ -252,7 +257,12 @@ public class PaymentResultFragment extends BaseFragment {
                 shareOrder();
                 break;
             case R.id.btn_restart_pay:
-                showPaymentPopup();
+                if(PayEvent.PAY_CANCEL_MESSAGE.equals(failMessage)){
+                    EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_MINE));
+                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false), MainFragment.class, false);
+                }else{
+                    showPaymentPopup();
+                }
                 break;
         }
     }
@@ -347,13 +357,28 @@ public class PaymentResultFragment extends BaseFragment {
             }
         }
         if (!paySuccess) {
-            ll_pay_success.setVisibility(View.GONE);
-            btn_restart_pay.setVisibility(View.VISIBLE);
-            ll_pay_info.setVisibility(View.GONE);
-            tv_pay_fail.setVisibility(View.VISIBLE);
-            mPaymentDescTV.setText("支付失败");
-            mPaymentState.setImageResource(R.mipmap.icon_pay_fail_new);
-            iv_pay_result.setVisibility(View.GONE);
+            if(PayEvent.PAY_CANCEL_MESSAGE.equals(failMessage)){
+                ll_pay_success.setVisibility(View.GONE);
+                btn_restart_pay.setVisibility(View.VISIBLE);
+                btn_restart_pay.setText("查看订单");
+                ll_pay_info.setVisibility(View.GONE);
+                tv_pay_fail.setVisibility(View.VISIBLE);
+                tv_pay_fail.setText("支付结果处理中,  如您已完成支付，请耐心等待支付结果的获取");
+                mPaymentDescTV.setText("支付中");
+                mPayAmountMoneyTV2.setVisibility(View.VISIBLE);
+                mPayAmountMoneyTV2.setText(getPrice("¥" + PriceUtils.zHuan22(Double.valueOf(orderAmount)),24));
+                mPaymentState.setImageResource(R.mipmap.icon_pay_doing);
+                iv_pay_result.setVisibility(View.GONE);
+            }else{
+                ll_pay_success.setVisibility(View.GONE);
+                btn_restart_pay.setVisibility(View.VISIBLE);
+                ll_pay_info.setVisibility(View.GONE);
+                tv_pay_fail.setVisibility(View.VISIBLE);
+                mPaymentDescTV.setText("支付失败");
+                mPaymentState.setImageResource(R.mipmap.icon_pay_fail_new);
+                iv_pay_result.setVisibility(View.GONE);
+            }
+
         }
         if(paySuccess && !StringUtil.isEmpty(deliveryDesc)){
             tv_delivery_desc.setVisibility(View.VISIBLE);
@@ -804,14 +829,16 @@ public class PaymentResultFragment extends BaseFragment {
     }
 
     private SpannableString getPrice(String price) {
+       return getPrice(price,18);
+    }
+    private SpannableString getPrice(String price,int textSize) {
         SpannableString spanColor = new SpannableString(price);
         if(!StringUtil.isEmpty(price) && price.contains(".")){
-            spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.indexOf("."), 0);
+            spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(textSize)), price.indexOf("¥") + 1, price.indexOf("."), 0);
         }else {
-            spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.length(), 0);
+            spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(textSize)), price.indexOf("¥") + 1, price.length(), 0);
         }
         return spanColor;
     }
-
 
 }

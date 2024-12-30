@@ -2376,8 +2376,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "", false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, ""));
                     break;
                 case PayEvent.TYPE_PAY_CANCEL:
-                    EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_MINE));
-                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false), MainFragment.class, false);
+//                    EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_MINE));
+//                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false), MainFragment.class, false);
+                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "", false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, PayEvent.PAY_CANCEL_MESSAGE));
                     showToast("支付取消");
                     break;
             }
