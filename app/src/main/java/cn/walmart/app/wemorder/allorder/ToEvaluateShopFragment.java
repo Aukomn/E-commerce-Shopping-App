@@ -17,6 +17,7 @@ import androidx.core.widget.NestedScrollView;
 
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -50,6 +51,7 @@ import com.zhihu.matisse.internal.entity.CaptureStrategy;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
+import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -697,6 +699,17 @@ public class ToEvaluateShopFragment extends BaseFragment {
         recyclerEvaluate.setAdapter(baseRVAdapterAll);
 
     }
+    private void locationDialog(){
+        PermissionsUtils.getInstance(this, new PermissionsUtils.OnPermissionListener() {
+            @Override
+            public void isResult(boolean isSuccess) {
+                if (isSuccess){
+
+                }
+            }
+        }).showPermissionDialog(PermissionsUtils.PERMISSION_CAMERA);
+    }
+
     private final List<OrderListBean.Items> orderlist=new ArrayList<>();
     private OrderListBean.Data detailInfo;
 
