@@ -23,19 +23,32 @@
                 android:layout_height="@dimen/dp_0"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="@id/tvSlogan"/>
-            <TextView
-                android:id="@+id/tvName"
+            <FrameLayout
+                android:id="@+id/nameFrame"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/dp_20"
-                tools:text="橱窗组件"
-                android:textSize="@dimen/sp_16"
-                android:textColor="@color/color_eeeeee"
-                android:textStyle="bold"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/dp_8"
                 android:layout_marginTop="@dimen/dp_8"
-                android:gravity="center_vertical"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent">
+                <ImageView
+                    android:id="@+id/ivName"
+                    android:layout_width="67dp"
+                    android:layout_height="@dimen/dp_20"
+                    tools:text="橱窗组件"
+                    android:scaleType="fitXY"
+                     />
+                <TextView
+                    android:id="@+id/tvName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/dp_20"
+                    tools:text="橱窗组件"
+                    android:textSize="@dimen/sp_16"
+                    android:textColor="@color/color_eeeeee"
+                    android:textStyle="bold"
+                    android:gravity="center_vertical" />
+            </FrameLayout>
+
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardTab"
                 android:layout_width="wrap_content"
@@ -43,9 +56,9 @@
                 app:cardCornerRadius="@dimen/dp_8"
                 android:layout_marginStart="@dimen/dp_2"
                 app:cardElevation="@dimen/dp_0"
-                app:layout_constraintStart_toEndOf="@id/tvName"
-                app:layout_constraintTop_toTopOf="@id/tvName"
-                app:layout_constraintBottom_toBottomOf="@id/tvName">
+                app:layout_constraintStart_toEndOf="@id/nameFrame"
+                app:layout_constraintTop_toTopOf="@id/nameFrame"
+                app:layout_constraintBottom_toBottomOf="@id/nameFrame">
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent">
@@ -74,9 +87,9 @@
                 android:layout_height="@dimen/dp_16"
                 android:layout_marginStart="@dimen/dp_2"
                 android:visibility="gone"
-                app:layout_constraintStart_toEndOf="@id/tvName"
-                app:layout_constraintTop_toTopOf="@id/tvName"
-                app:layout_constraintBottom_toBottomOf="@id/tvName"/>
+                app:layout_constraintStart_toEndOf="@id/nameFrame"
+                app:layout_constraintTop_toTopOf="@id/nameFrame"
+                app:layout_constraintBottom_toBottomOf="@id/nameFrame"/>
             <TextView
                 android:id="@+id/tvSlogan"
                 android:layout_width="match_parent"
@@ -89,8 +102,8 @@
                 android:textColor="@color/color_54b92a"
                 android:layout_marginTop="@dimen/dp_2"
                 android:layout_marginHorizontal="@dimen/dp_8"
-                app:layout_constraintStart_toStartOf="@id/tvName"
-                app:layout_constraintTop_toBottomOf="@id/tvName" />
+                app:layout_constraintStart_toStartOf="@id/nameFrame"
+                app:layout_constraintTop_toBottomOf="@id/nameFrame" />
             <com.youth.banner.Banner
                 android:id="@+id/banner1"
                 android:layout_width="match_parent"
