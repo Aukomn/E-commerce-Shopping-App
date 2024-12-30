@@ -398,14 +398,15 @@ public class CategoryFragment extends BaseFragment {
                 binding.lilaThree.setVisibility(View.GONE);
                 threeCategoryAdapter.setNewData(null);
                 long id = secondaryCategoryAdapter.getItem(position).getId();
-                params.firstPage();
-                params.setSecondFrontCateIds(String.valueOf(id));
-
                 if (id == 0) {
-                    params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
-                    params.setSearchRequestType(4);
+                    Long firstid = primaryCategoryAdapter.getItem(firstIndex).getId();
+                    params.setNavCategoryIds(firstid);
+                    params.setFirstFrontCateIds(String.valueOf(firstid));
+                    params.setSecondFrontCateIds("0");
                     List<String> thirdFrontCateIdList = getThirdFrontCateIdList();
                     params.setThirdFrontCateIdList(thirdFrontCateIdList);
+                    threeIndex = 0;
+                    params.setSearchRequestType(4);
                 } else {
                     if (threeCategoryAdapter.getData() != null && threeCategoryAdapter.getData().size() > 0) {
                         params.setNavCategoryIds(threeCategoryAdapter.getItem(0).getId());
@@ -689,6 +690,7 @@ public class CategoryFragment extends BaseFragment {
 
     private void refresh(@NonNull RefreshLayout refreshLayout) {
         mViewModel.isNewProduct = 1;
+        mViewModel.isHaveNext = 0;
         // 下拉刷新时，加载前一个三级分类数据，如果没有三级分类或者三级分类已加载完，
         // 就加载二级分类前一个类的数据（此时三级分类默认加载第一个）
         //如果二级分类加载完就加载一级分类前一个分类的数据
@@ -794,14 +796,18 @@ public class CategoryFragment extends BaseFragment {
         if (secondIndex == 0) {
             threeCategoryAdapter.setNewData(null);
             params.firstPage();
-            threeIndex = -1;
+            threeIndex = 0;
+            params.setSearchRequestType(4);
+            //获取分类刷新筛选标签
+            setSelectTagNewStatue();
+            //  刷新二级分类列表、三级分类列表 、 商品列表数据
+            Long id = primaryCategoryAdapter.getItem(firstIndex).getId();
+            params.setNavCategoryIds(id);
+            params.setFirstFrontCateIds(String.valueOf(id));
+            params.setSecondFrontCateIds("0");
+            binding.lilaThree.setVisibility(View.GONE);
             List<String> thirdFrontCateIdList = getThirdFrontCateIdList();
             params.setThirdFrontCateIdList(thirdFrontCateIdList);
-
-            params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
-            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
-            params.setSearchRequestType(4);
-            binding.lilaThree.setVisibility(View.GONE);
 
         } else {
             threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
@@ -903,8 +909,8 @@ public class CategoryFragment extends BaseFragment {
         }
         refreshDeliverImageText(defaultDeliverCode, false);
         params.setPriceRange("0,");
-        params.setField(getContext().getString(R.string.sort_default));
-        params.setSortBy(SortType.ASC);
+        params.setField(null);
+        params.setSortBy(null);
         params.firstPage();
     }
 
