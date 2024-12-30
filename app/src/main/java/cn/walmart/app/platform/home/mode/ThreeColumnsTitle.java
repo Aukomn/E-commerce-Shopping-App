@@ -11,6 +11,8 @@ public class ThreeColumnsTitle {
     //  tab图片地址链接
     private String pic;
 
+    private int width;
+
     public ThreeColumnsTitle(String title, String name, boolean check) {
         this.title = title;
         this.name = name;
@@ -47,5 +49,13 @@ public class ThreeColumnsTitle {
 
     public void setPic(String pic) {
         this.pic = pic;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public void setWidth(int width) {
+        this.width = width;
     }
 }

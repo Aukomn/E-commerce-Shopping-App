@@ -1,6 +1,8 @@
 package cn.walmart.app.platform.home.fragment;
 
 import android.Manifest;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
@@ -46,7 +48,12 @@ import com.azhon.appupdate.config.UpdateConfiguration;
 import com.azhon.appupdate.manager.DownloadManager;
 import com.azhon.appupdate.utils.LogUtil;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.RequestBuilder;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.SimpleTarget;
+import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.gson.Gson;
@@ -364,7 +371,7 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     @SuppressLint("WrongConstant")
-    @OnClick({R.id.iv_scan, R.id.ly_search, R.id.ly_search_style_A, R.id.vSearch,R.id.ivLocation,
+    @OnClick({R.id.iv_scan, R.id.ly_search, R.id.ly_search_style_A, R.id.vSearch, R.id.ivLocation,
             R.id.ly_message, R.id.ly_message_style_A, R.id.tv_location_open,
             R.id.city_name, R.id.city_name_style_A, R.id.location_view_close,
             R.id.iv_location_icon_style_A, R.id.tvDeliveryTime,
@@ -524,9 +531,9 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     private void setStatusBarColor() {
-        if (clPlatformHomeTop.getVisibility() == View.VISIBLE){
+        if (clPlatformHomeTop.getVisibility() == View.VISIBLE) {
             ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#ffffff").init();
-        }else {
+        } else {
             if (!StringUtil.isEmpty(statusBarColor)) {
                 ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(statusBarColor).init();
                 mSearchBarLy_style_A.setBackgroundColor(Color.parseColor(statusBarColor));
@@ -648,7 +655,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     titleAlpha = 0f;
                 }
                 llLocationAddress.setAlpha(titleAlpha);
-                mSearchBarLy_style_A.setAlpha(1f-titleAlpha);
+                mSearchBarLy_style_A.setAlpha(1f - titleAlpha);
                 searchLayoutParams.topMargin = (int) searchLayoutNewTopMargin;
                 searchLayoutParams.width = (int) searchLayoutNewWidth;
                 ly_search_style_A.setLayoutParams(searchLayoutParams);
@@ -670,7 +677,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 if (mCmsHomeAdapter != null
                         && mCmsHomeAdapter.getData() != null
                         && !mCmsHomeAdapter.getData().isEmpty()
-                        && (recyclerCount != mCmsHomeAdapter.getData().size()||recyclerCount==0 || tabsIndex == -1)) {
+                        && (recyclerCount != mCmsHomeAdapter.getData().size() || recyclerCount == 0 || tabsIndex == -1)) {
                     List<PlatformPageMultiItem> multiItems = mCmsHomeAdapter.getData();
                     recyclerCount = multiItems.size();
                     for (int i = 0; i < multiItems.size(); i++) {
@@ -993,7 +1000,8 @@ public class PlatformHomeFragment extends BaseFragment {
                     updateAPK(url, "", forcedUpgrade, versionCode);
                 });
     }
-    private void saveKeyStoreData(){
+
+    private void saveKeyStoreData() {
 
         // 获取 AndroidKeyStore 实例
         KeyStore keyStore = null;
@@ -1023,7 +1031,7 @@ public class PlatformHomeFragment extends BaseFragment {
             byte[] encryptedData = cipher.doFinal("Hello World123".getBytes(StandardCharsets.UTF_8));
             String str = new String(encryptedData, "UTF-8"); // 指定字符编码为UTF-8
 
-            Log.d("=====加密==",str+"");
+            Log.d("=====加密==", str + "");
             // 查看密钥是否存在
             if (keyStore.containsAlias("KeyStoreAlias")) {
                 // 密钥存在
@@ -1039,7 +1047,7 @@ public class PlatformHomeFragment extends BaseFragment {
             byte[] decryptedData = cipher.doFinal(encryptedData);
             String str2 = new String(decryptedData, "UTF-8"); // 指定字符编码为UTF-8
 
-            Log.d("=====解密==",str2+"");
+            Log.d("=====解密==", str2 + "");
 
 
         } catch (KeyStoreException e) {
@@ -1676,7 +1684,9 @@ public class PlatformHomeFragment extends BaseFragment {
             //默认选中的tab项
             int defaultTabItem = defaultTab == 0 ? tabTVB.getDefaultTab() : defaultTab;
             for (int i = 0; i < tabs.size(); i++) {
-                mAllCateS.add(new ThreeColumnsTitle(tabs.get(i).getTitle(), tabs.get(i).getSubtitle(), i == defaultTabItem));
+                ThreeColumnsTitle threeColumnsTitle = new ThreeColumnsTitle(tabs.get(i).getTitle(), tabs.get(i).getSubtitle(), i == defaultTabItem);
+                threeColumnsTitle.setPic(tabs.get(i).getPic());
+                mAllCateS.add(threeColumnsTitle);
             }
         }
         Log.e("plaframHome", "position--defaultTab--" + defaultTab);
@@ -1722,7 +1732,35 @@ public class PlatformHomeFragment extends BaseFragment {
                 tvTitle.setVisibility(View.VISIBLE);
             } else {
                 tabIcon.setVisibility(View.VISIBLE);
-                Glide.with(mContext).load(cate.getPic()).into(tabIcon);
+
+                RequestBuilder<Drawable> requestBuilder = Glide.with(mContext).load(cate.getPic());
+                if (cate.getWidth() > 0) {
+                    ViewGroup.LayoutParams params = tabIcon.getLayoutParams();
+                    params.width = cate.getWidth() ;
+
+                } else {
+                    requestBuilder.listener(new RequestListener<>() {
+                        @Override
+                        public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
+                            return false;
+                        }
+
+                        @Override
+                        public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
+                            int width = resource.getIntrinsicWidth();
+                            int height = resource.getIntrinsicHeight();
+                            float aspectRatio = (float) width / height;
+                            ViewGroup.LayoutParams params = tabIcon.getLayoutParams();
+                            int imageViewHeight = params.height;
+                            cate.setWidth((int) (imageViewHeight * aspectRatio));
+//                            tabs.get(i).setWidth(cate.getWidth());
+                            params.width = cate.getWidth() ;
+                            return false;
+                        }
+                    });
+                }
+
+                requestBuilder.into(tabIcon);
                 tvTitle.setVisibility(View.GONE);
             }
             try {
@@ -1743,7 +1781,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
                 TextView tv_category_name = helper.getView(R.id.tv_category_name);
                 RelativeLayout ly_cate = helper.getView(R.id.ly_cate);
-                ly_cate.setBackgroundColor(getResources().getColor(R.color.white));
+//                ly_cate.setBackgroundColor(getResources().getColor(R.color.white));
                 ly_cate.setGravity(Gravity.CENTER_VERTICAL);
                 ImageView ivSelectFire = helper.getView(R.id.iv_select_fire);
                 if (cate.getCheck()) {
@@ -1751,7 +1789,9 @@ public class PlatformHomeFragment extends BaseFragment {
                     tvTitle.setTextSize(16);
                     tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
                     ivSelectFire.setVisibility(View.VISIBLE);
-                    //helper.setGone(R.id.view_select_indicates, true);
+                    if (tabIcon.getVisibility()==View.VISIBLE){
+                        animation(tabIcon);
+                    }                    //helper.setGone(R.id.view_select_indicates, true);
                     /*if (!StringUtil.isEmpty(subActiveColorBean.getActiveSubBgColor())) {
                         CornerBorderDrawable.setDrawable(tv_category_name,
                                 SizeUtil.pxFormDip(10, mContext),
@@ -1789,6 +1829,15 @@ public class PlatformHomeFragment extends BaseFragment {
                     rv_category_filter.setBackgroundColor(Color.parseColor(defaultColorBean.getBgColor()));
                 }*/
             }
+        }
+
+        private void animation(View view){
+            ObjectAnimator scaleUpX = ObjectAnimator.ofFloat(view, "scaleX", 1.2f);
+            ObjectAnimator scaleUpY = ObjectAnimator.ofFloat(view, "scaleY", 1.2f);
+            AnimatorSet animatorSet = new AnimatorSet();
+            animatorSet.playTogether(scaleUpX, scaleUpY);
+            animatorSet.setDuration(300);
+            animatorSet.start();
         }
     }
 
@@ -1927,7 +1976,8 @@ public class PlatformHomeFragment extends BaseFragment {
                         case 1:
                         case 2:
                             if (!TextUtils.isEmpty(day)) {
-                                if("0".equals(day)){} else if ("1".equals(day)) {
+                                if ("0".equals(day)) {
+                                } else if ("1".equals(day)) {
                                     data = "明天";
                                 } else if ("2".equals(day)) {
                                     data = "后天";
@@ -1941,7 +1991,8 @@ public class PlatformHomeFragment extends BaseFragment {
                             break;
                         case 3:
                             if (!TextUtils.isEmpty(day)) {
-                                if("0".equals(day)){} else if ("1".equals(day)) {
+                                if ("0".equals(day)) {
+                                } else if ("1".equals(day)) {
                                     data = "明天";
                                 } else if ("2".equals(day)) {
                                     data = "后天";
