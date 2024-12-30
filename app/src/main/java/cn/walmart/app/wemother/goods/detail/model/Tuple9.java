@@ -1,6 +1,6 @@
 package cn.walmart.app.wemother.goods.detail.model;
 
-public class Tuple8<A, B, C, D, E, F, G, H> {
+public class Tuple9<A, B, C, D, E, F, G, H, I> {
 
     private A first;
     private B second;
@@ -10,8 +10,9 @@ public class Tuple8<A, B, C, D, E, F, G, H> {
     private F sixth;
     private G seventh;
     private H eighth;
+    private I nine;
 
-    public Tuple8(A first, B second, C third, D fourth, E fifth, F sixth, G seventh, H eighth) {
+    public Tuple9(A first, B second, C third, D fourth, E fifth, F sixth, G seventh, H eighth, I nine) {
         this.first = first;
         this.second = second;
         this.third = third;
@@ -20,6 +21,7 @@ public class Tuple8<A, B, C, D, E, F, G, H> {
         this.sixth = sixth;
         this.seventh = seventh;
         this.eighth = eighth;
+        this.nine = nine;
     }
 
     public void setFirst(A first) {
@@ -54,6 +56,10 @@ public class Tuple8<A, B, C, D, E, F, G, H> {
         this.eighth = eighth;
     }
 
+    public void setNine(I nine) {
+        this.nine = nine;
+    }
+
     public A getFirst() {
         return first;
     }
@@ -85,4 +91,9 @@ public class Tuple8<A, B, C, D, E, F, G, H> {
     public H getEighth() {
         return eighth;
     }
+
+    public I getNine() {
+        return nine;
+    }
+
 }
