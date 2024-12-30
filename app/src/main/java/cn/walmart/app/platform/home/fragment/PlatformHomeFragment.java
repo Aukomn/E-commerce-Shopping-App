@@ -155,6 +155,7 @@ import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.dialog.YJGLoadingDialog;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.widget.refresh.HomeRefreshHeader;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -496,8 +497,8 @@ public class PlatformHomeFragment extends BaseFragment {
     public void onSupportVisible() {
         super.onSupportVisible();
         ImmersionBar.with(this).titleBar(R.id.titleBar).init();
-        setStatusBarColor();
         if (isHomeModel) {
+            setStatusBarColor();
             // 首页悬浮活动按钮弹窗查询
             ShareInfo info = ShareInfo.getInstance();
 
@@ -519,6 +520,11 @@ public class PlatformHomeFragment extends BaseFragment {
 //            getPositioner();
             }
             setRlNewLocationVisible();
+        }else {
+            getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);//黑色
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                getActivity().getWindow().setStatusBarColor(getActivity().getResources().getColor(R.color.color_ffffff));
+            }
         }
 
         if (ShareInfo.getInstance().isPositionerInited()) {
@@ -800,6 +806,7 @@ public class PlatformHomeFragment extends BaseFragment {
         super.onLazyInitView(savedInstanceState);
         EventBus.getDefault().register(this);
         if (isHomeModel) {
+            getView().findViewById(R.id.rlPageTitle).setVisibility(View.GONE);
             mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
             mAddressViewModel.addressInfosLiveData.observe(this, new Observer<List<AddressListItem>>() {
                 @Override
@@ -873,8 +880,7 @@ public class PlatformHomeFragment extends BaseFragment {
             getView().findViewById(R.id.iv_not_home_back).setOnClickListener(v -> {
                 EventBus.getDefault().post(new HomeContainerEvent());
             });
-            getView().findViewById(R.id.iv_not_home_back).setVisibility(View.VISIBLE);
-            getView().findViewById(R.id.tv_not_home_title).setVisibility(View.VISIBLE);
+            getView().findViewById(R.id.rlPageTitle).setVisibility(View.VISIBLE);
         }
 
         imagePopup = new ImagePopup(getContext());
@@ -1376,18 +1382,20 @@ public class PlatformHomeFragment extends BaseFragment {
                     //背景颜色
                     String bgImg = ReleasePageBeans.getBgImg();
                     if (bgImg == null || bgImg.isEmpty()) {
-                        bgHomeTop.setImageResource(R.color.color_0787f3);
+                        bgHomeTop.setImageResource(R.color.color_transparent);
                     } else {
                         mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
                         Glide.with(getContext()).load(bgImg).into(bgHomeTop);
                     }
                     setTopViewStyle(false);
-                    /*String bgColor = ReleasePageBeans.getBgColor();
+                    String bgColor = ReleasePageBeans.getBgColor();
                     if (!StringUtil.isEmpty(bgColor)) {
                         rl_home_bg.setBackgroundColor(Color.parseColor(bgColor));
                         ((HomeRefreshHeader) mRefreshLy.getRefreshHeader()).setBgColor(bgColor);
                         mRefreshLy.setBackgroundColor(Color.parseColor(bgColor));
-                    }*/
+                    }else {
+                        rl_home_bg.setBackgroundColor(getResources().getColor(R.color.color_transparent));
+                    }
                     //分析CMS组件数据
                     final List<PlatformPageMultiItem> multiItems = transformDataForProvider(ReleasePageBeans);
                     if (multiItems == null || multiItems.size() == 0) {
