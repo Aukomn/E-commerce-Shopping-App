@@ -118,6 +118,7 @@ public class MainFragment extends BaseFragment {
     @Override
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
         super.onLazyInitViewExt(savedInstanceState);
+        StatusTopBar(true);
         SysGlobal.setMainFragment(this);
         EventBus.getDefault().register(this);
 

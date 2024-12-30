@@ -95,14 +95,14 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         int bgMarginHor = Integer.parseInt((temp.getPageMargin() == null)? "0":temp.getPageMargin());//左右边距
         ViewGroup.MarginLayoutParams bgLayoutParams = (ViewGroup.MarginLayoutParams) llView.getLayoutParams();
         if (bgMarginHor > 0){
-            bgLayoutParams.leftMargin = ScreenUtil.px2dp(bgMarginHor);
-            bgLayoutParams.rightMargin = ScreenUtil.px2dp(bgMarginHor);
+            bgLayoutParams.leftMargin = ScreenUtil.dp2px(bgMarginHor);
+            bgLayoutParams.rightMargin = ScreenUtil.dp2px(bgMarginHor);
         }
         if (bgMarginTop > 0){
-            bgLayoutParams.topMargin = ScreenUtil.px2dp(bgMarginTop);
+            bgLayoutParams.topMargin = ScreenUtil.dp2px(bgMarginTop);
         }
         if (bgMarginBottom > 0){
-            bgLayoutParams.bottomMargin = ScreenUtil.px2dp(bgMarginBottom);
+            bgLayoutParams.bottomMargin = ScreenUtil.dp2px(bgMarginBottom);
         }
 
 

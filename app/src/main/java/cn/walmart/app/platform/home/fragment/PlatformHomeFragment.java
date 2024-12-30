@@ -1553,7 +1553,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 }
 
             }
-
+            mSearchBarLy_style_A.setVisibility(View.VISIBLE);
             if (!StringUtil.isEmpty(searchIcon)) {
                 //Glide.with(getContext()).load(urlSwitch(searchIcon)).into(tv_search_icon_style_A);
             }
