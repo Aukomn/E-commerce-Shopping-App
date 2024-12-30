@@ -1838,8 +1838,8 @@ public class PlatformHomeFragment extends BaseFragment {
         }
 
         private void animation(View view){
-            ObjectAnimator scaleUpX = ObjectAnimator.ofFloat(view, "scaleX", 1.2f);
-            ObjectAnimator scaleUpY = ObjectAnimator.ofFloat(view, "scaleY", 1.2f);
+            ObjectAnimator scaleUpX = ObjectAnimator.ofFloat(view, "scaleX", 1.1f);
+            ObjectAnimator scaleUpY = ObjectAnimator.ofFloat(view, "scaleY", 1.1f);
             AnimatorSet animatorSet = new AnimatorSet();
             animatorSet.playTogether(scaleUpX, scaleUpY);
             animatorSet.setDuration(300);
