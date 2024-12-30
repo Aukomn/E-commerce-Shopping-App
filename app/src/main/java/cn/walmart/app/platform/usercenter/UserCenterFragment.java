@@ -677,9 +677,9 @@ public class UserCenterFragment extends BaseFragment {
                     if (result.getProductList() == null || result.getProductList().isEmpty()) {
                         ll_cart_no_more.setVisibility(View.VISIBLE);
                         smartRefreshLayout.finishLoadMore();
-//                        if (mPageNum == 1) {
-//                            mGoodsListAdapter.setNewData(null);
-//                        }
+                        if (mPageNum == 1) {
+                            mGoodsListAdapter.setNewData(null);
+                        }
                     } else {
                         getPriceStockList(result.getProductList());
                     }
