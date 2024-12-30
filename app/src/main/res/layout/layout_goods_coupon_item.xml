@@ -65,50 +65,75 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/tv_coupon_symbol"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="¥"
-            android:textColor="#ED220B"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:layout_constraintBaseline_toBaselineOf="@id/tv_coupon_price"
-            app:layout_constraintEnd_toStartOf="@id/tv_coupon_price"
-            app:layout_constraintHorizontal_chainStyle="packed"
-            app:layout_constraintStart_toStartOf="@id/cv_coupon_start_bg"
-            app:layout_constraintVertical_chainStyle="packed" />
-
-
-        <TextView
-            android:id="@+id/tv_coupon_price"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:letterSpacing="-0.02"
-            android:text="28"
-            android:textColor="#ED220B"
-            android:textSize="32sp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toTopOf="@id/tv_coupon_desc"
-            app:layout_constraintEnd_toEndOf="@id/cv_coupon_start_bg"
-            app:layout_constraintStart_toEndOf="@id/tv_coupon_symbol"
-            app:layout_constraintTop_toTopOf="@id/cv_coupon_start_bg"
-            app:layout_constraintVertical_chainStyle="packed" />
-
-        <TextView
-            android:id="@+id/tv_coupon_desc"
+        <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:ellipsize="end"
+            android:layout_height="0dp"
             android:gravity="center"
-            android:maxLines="1"
-            android:text="满200元可用"
-            android:textColor="#ED220B"
-            android:textSize="12sp"
+            android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="@id/cv_coupon_start_bg"
             app:layout_constraintEnd_toEndOf="@id/cv_coupon_start_bg"
             app:layout_constraintStart_toStartOf="@id/cv_coupon_start_bg"
-            app:layout_constraintTop_toBottomOf="@id/tv_coupon_price" />
+            app:layout_constraintTop_toTopOf="@id/cv_coupon_start_bg">
+
+
+            <LinearLayout
+                android:id="@+id/con_coupons_face"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal">
+
+                <TextView
+                    android:id="@+id/tv_coupon_symbol"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="¥"
+                    android:textColor="#ED220B"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBaseline_toBaselineOf="@id/tv_coupon_price"
+                    app:layout_constraintEnd_toStartOf="@id/tv_coupon_price"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toStartOf="@id/cv_coupon_start_bg"
+                    app:layout_constraintVertical_chainStyle="packed" />
+
+
+                <TextView
+                    android:id="@+id/tv_coupon_price"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="-0.02"
+                    android:text="28"
+                    android:textColor="#ED220B"
+                    android:textSize="32sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toTopOf="@id/tv_coupon_desc"
+                    app:layout_constraintEnd_toEndOf="@id/cv_coupon_start_bg"
+                    app:layout_constraintStart_toEndOf="@id/tv_coupon_symbol"
+                    app:layout_constraintTop_toTopOf="@id/cv_coupon_start_bg"
+                    app:layout_constraintVertical_chainStyle="packed" />
+
+            </LinearLayout>
+
+
+            <TextView
+                android:id="@+id/tv_coupon_desc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:layout_marginTop="-6dp"
+                android:maxLines="1"
+                android:text="满200元可用"
+                android:textColor="#ED220B"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="@id/cv_coupon_start_bg"
+                app:layout_constraintEnd_toEndOf="@id/cv_coupon_start_bg"
+                app:layout_constraintStart_toStartOf="@id/cv_coupon_start_bg"
+                app:layout_constraintTop_toBottomOf="@id/tv_coupon_price" />
+        </LinearLayout>
+
+
+
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/cl_layout_line"
