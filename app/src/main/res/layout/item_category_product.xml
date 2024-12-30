@@ -245,7 +245,7 @@
                 android:id="@+id/llTags"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/dp_3"
+                android:layout_marginTop="@dimen/dp_4"
                 android:orientation="horizontal"
                 tools:visibility="visible">
 
@@ -362,7 +362,7 @@
                 android:id="@+id/price_layout"
                 android:layout_width="match_parent"
                 android:layout_height="22dp"
-                android:layout_marginTop="@dimen/dp_1"
+                android:layout_marginTop="@dimen/dp_2"
                 android:orientation="horizontal">
 
                 <ImageView
