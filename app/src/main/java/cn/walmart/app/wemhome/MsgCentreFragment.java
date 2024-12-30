@@ -20,12 +20,12 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentMsgCentreBinding;
 import cn.walmart.app.wemhome.adapter.MsgListAdapter;
-import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
-import cn.walmart.app.messagecenter.fragment.OrderMsgFragment;
-import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
-import cn.walmart.app.messagecenter.utils.NotificationPermissionHelper;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemother.messagecenter.adapter.PrivateMsgType;
+import cn.walmart.app.wemother.messagecenter.fragment.OrderMsgFragment;
+import cn.walmart.app.wemother.messagecenter.model.entity.UnreadMsg;
+import cn.walmart.app.wemother.messagecenter.utils.NotificationPermissionHelper;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
 /**
  * @author j0d0pdy

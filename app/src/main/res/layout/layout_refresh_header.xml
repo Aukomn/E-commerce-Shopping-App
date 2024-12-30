@@ -19,7 +19,7 @@
     <ImageView
         android:id="@+id/iv_refresh"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/dp_56"
+        android:layout_height="46dp"
         android:src="@mipmap/gif_loading"
         app:layout_srlBackgroundColor="@color/color_white"
         app:layout_srlSpinnerStyle="Scale" />

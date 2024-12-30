@@ -36,16 +36,18 @@
 
         <ImageView
             android:id="@+id/iv_close"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentRight="true"
-            android:layout_centerVertical="true"
-            android:padding="@dimen/dp_12"
-            android:src="@mipmap/close_x_black" />
+            android:layout_width="@dimen/dp_24"
+            android:layout_height="@dimen/dp_24"
+            android:layout_marginTop="@dimen/dp_12"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="@dimen/dp_9"
+            android:contentDescription="@string/app_name"
+            android:padding="@dimen/dp_3"
+            android:src="@drawable/ic_goods_coupon_close"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
     </RelativeLayout>
-
-    <View style="@style/divide_line_0" />
 
     <com.flyco.tablayout.CommonTabLayout
         android:id="@+id/ly_tab"
@@ -62,7 +64,7 @@
         app:tl_textUnselectColor="@color/color_333333"
         app:tl_textsize="@dimen/sp_14" />
 
-    <cn.walmart.app.group.widget.NoScrollViewPager2
+    <cn.walmart.app.wemother.group.widget.NoScrollViewPager2
         android:id="@+id/view_pager_coupons"
         android:layout_width="match_parent"
         android:layout_height="0dp"

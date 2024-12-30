@@ -23,11 +23,11 @@ public class SearchAdapter extends CategoryProductAdapter {
 
     public static class DividerItemDecoration extends RecyclerView.ItemDecoration {
 
-        private Paint mPaint;
-        private Paint mPaint2;
-        private float marginLeftPx;
-        private float lineHeightPX;
-        private SearchAdapter adapter;
+        private final Paint mPaint;
+        private final Paint mPaint2;
+        private final float marginLeftPx;
+        private final float lineHeightPX;
+        private final SearchAdapter adapter;
 
         public DividerItemDecoration(SearchAdapter adapter, float marginLeftPx, float lineHeightPX) {
             this.adapter = adapter;

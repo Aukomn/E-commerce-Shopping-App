@@ -21,9 +21,9 @@ import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentCommonMsgBinding;
-import cn.walmart.app.messagecenter.adapter.CommonMsgAdapter;
-import cn.walmart.app.messagecenter.model.entity.OrderSectionEntity;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemother.messagecenter.adapter.CommonMsgAdapter;
+import cn.walmart.app.wemother.messagecenter.model.entity.OrderSectionEntity;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
 /**
  * @author j0d0pdy

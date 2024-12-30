@@ -1,6 +1,7 @@
 package cn.walmart.app.wemother.search.fragment;
 
 import android.annotation.SuppressLint;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextUtils;
@@ -22,12 +23,12 @@ import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemother.search.bean.HotwordSearchBean;
@@ -36,12 +37,12 @@ import cn.walmart.app.wemother.search.bean.ValuWordSearchBean;
 import cn.walmart.app.wemother.search.event.SaveSearchHistoryEvent;
 import cn.walmart.app.wemother.search.widget.MaxLineFlexboxLayoutManager;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.DeviceUtil;
-import cn.walmart.app.utils.KeyboardUtils;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.DeviceUtil;
+import cn.walmart.app.wemutil.KeyboardUtils;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;
@@ -100,7 +101,7 @@ public class PlatformSearchFragment extends BaseFragment {
     //fragment容器
     private FrameLayout mFragmentContainer;
     private GoodsItemAdapter mGoodsItemAdapter;
-    private FuzzySearchAdapter fuzzySearchAdapter = new FuzzySearchAdapter();
+    private final FuzzySearchAdapter fuzzySearchAdapter = new FuzzySearchAdapter();
 
     // 从哪个页面进来的 (用于处理后续跳转页面)
     private String fromTag = "";
@@ -342,6 +343,8 @@ public class PlatformSearchFragment extends BaseFragment {
         } else {
             getWidgetsInfo();
         }
+
+        mKeywordET.setHighlightColor(getResources().getColor(R.color.high_light_color));
 
         mKeywordET.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override

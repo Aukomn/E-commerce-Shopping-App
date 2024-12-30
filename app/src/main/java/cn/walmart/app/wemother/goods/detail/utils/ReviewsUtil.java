@@ -24,7 +24,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.databinding.LayoutReviewsItemBinding;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsImageFragment;
 import cn.walmart.app.wemother.goods.detail.model.ReviewsData;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class ReviewsUtil {

@@ -23,16 +23,16 @@ import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemcategory.model.CategoryEntity;
 import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 import cn.walmart.app.wemcategory.data.CategoryProductReq;
 import cn.walmart.app.wemcategory.data.CategoryProductResp;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemcategory.model.SecondaryCategoryEntity;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -106,7 +106,7 @@ public class CategoryViewModel extends BaseViewModel {
 
                         SecondaryCategoryEntity recommend = new SecondaryCategoryEntity();
                         recommend.setSelected(true);
-                        recommend.setName("为您推荐");
+                        recommend.setName("精选推荐");
 
                         entity.getChildren().add(0, recommend);
 

@@ -17,7 +17,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.wemother.search.adapter.FilterAdapter;
 import cn.walmart.app.wemother.search.bean.FilterBean;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
-import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
+import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
 
 import java.util.ArrayList;
 import java.util.HashMap;

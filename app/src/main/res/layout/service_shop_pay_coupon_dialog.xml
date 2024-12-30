@@ -70,7 +70,7 @@
                     android:textColor="@color/color_333333"
                     android:textSize="@dimen/sp_13" />
 
-                <cn.walmart.app.widget.SeaEditText
+                <cn.walmart.app.wemwidget.SeaEditText
                     android:id="@+id/et_coupon_code"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
@@ -96,7 +96,7 @@
                     android:scaleType="centerInside"
                     android:src="@mipmap/icon_scan_red" />
 
-                <cn.walmart.app.widget.StateButton
+                <cn.walmart.app.wemwidget.StateButton
                     android:id="@+id/btn_active"
                     android:layout_width="@dimen/dp_72"
                     android:layout_height="match_parent"

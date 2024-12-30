@@ -1,6 +1,6 @@
 package cn.walmart.app.wemwidget;
 
-import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
+import cn.walmart.app.wemmodel.GoodModuleDataBean;
 
 /**
  * 商品列表，item的点击

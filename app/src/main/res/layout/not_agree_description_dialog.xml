@@ -46,7 +46,7 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <cn.walmart.app.widget.StateButton
+            <cn.walmart.app.wemwidget.StateButton
                 android:id="@+id/refuse"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
@@ -78,7 +78,7 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <cn.walmart.app.widget.StateButton
+            <cn.walmart.app.wemwidget.StateButton
                 android:id="@+id/agree"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"

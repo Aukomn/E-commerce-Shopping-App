@@ -11,7 +11,7 @@ import com.chad.library.adapter.base.BaseViewHolder;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemcategory.model.CategoryEntity;
-import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.wemutil.GlideUtils;
 
 
 public class PrimaryCategoryAdapter extends BaseQuickAdapter<CategoryEntity.CategoryList, BaseViewHolder> {

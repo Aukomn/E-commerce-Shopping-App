@@ -20,7 +20,7 @@ public class SearchResultListAdapter extends MultipleItemRvAdapter<SearchMultiIt
     public static final int ITEM_GLOBAL = 4;// 跨境好物
     public static final int ITEM_COUNTRY = 5;// 全国配送
 
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
 
     public SearchResultListAdapter(BaseFragment mFragment) {
         super(null);

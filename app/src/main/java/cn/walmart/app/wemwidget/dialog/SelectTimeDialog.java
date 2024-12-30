@@ -27,7 +27,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.wemorder.dialog.SelectTimeAdapter;
 import cn.walmart.app.wemorder.dialog.SelectTimeBean;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 
 public class SelectTimeDialog extends Dialog {
    TextView tv;

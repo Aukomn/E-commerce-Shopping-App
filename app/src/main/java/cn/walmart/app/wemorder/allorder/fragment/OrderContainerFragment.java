@@ -18,11 +18,11 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
-import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.FragmentOrderContainerBinding;
-import cn.walmart.app.location.LocationAddressInfo;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.location.LocationAddressInfo;
 import cn.walmart.app.wemorder.allorder.OrderPageAdapter;
+import cn.walmart.app.wemother.login.AccountHelper;
 import io.flutter.embedding.android.FlutterFragment;
 
 /**

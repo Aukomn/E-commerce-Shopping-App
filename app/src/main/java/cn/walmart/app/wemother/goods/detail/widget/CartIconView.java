@@ -1,5 +1,6 @@
 package cn.walmart.app.wemother.goods.detail.widget;
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -7,6 +8,7 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.View;
+import android.view.animation.LinearInterpolator;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
@@ -24,6 +26,9 @@ public class CartIconView extends View {
     private int iconSize; // 图标大小
     private int badgeRadius; // 徽标半径
     private int labelTextHeight; // 底部文字的高度
+
+    private float scaleFactor = 1f;
+
 
     public CartIconView(Context context) {
         this(context, null);
@@ -89,11 +94,25 @@ public class CartIconView extends View {
             cartDrawable.draw(canvas);
         }
 
-        // 2. 如果徽标数字大于 0，才绘制徽标
+        // 2. 绘制底部文字
+        float labelTextY = (float) height / 2 + iconSize / 2f + labelTextHeight / 2f; // 底部文字位置
+        // 底部文字
+        String labelText = "购物车";
+        canvas.drawText(labelText, width / 2f, labelTextY, labelTextPaint);
+
+
+
+
+        // 3. 如果徽标数字大于 0，才绘制徽标
         if (badgeCount > 0) {
+            canvas.save();
             // 绘制徽标背景 (位于图标右上角)
             float badgeCenterX = (float) width / 2 + iconSize / 2f; // 徽标位置相对右上角
             float badgeCenterY = (float) height / 2 - iconSize / 2f; // 徽标位置相对图标的右上角
+
+            // 对文字和图形进行缩放变换
+            canvas.scale(scaleFactor, scaleFactor,badgeCenterX,badgeCenterY);
+
             canvas.drawCircle(badgeCenterX, badgeCenterY, badgeRadius, badgePaint);
 
             // 绘制徽标文字
@@ -101,13 +120,9 @@ public class CartIconView extends View {
             Paint.FontMetrics badgeFontMetrics = badgeTextPaint.getFontMetrics();
             float badgeTextBaseline = badgeCenterY - (badgeFontMetrics.ascent + badgeFontMetrics.descent) / 2;
             canvas.drawText(badgeText, badgeCenterX, badgeTextBaseline, badgeTextPaint);
-        }
+            canvas.restore();
 
-        // 3. 绘制底部文字
-        float labelTextY = (float) height / 2 + iconSize / 2f + labelTextHeight / 2f; // 底部文字位置
-        // 底部文字
-        String labelText = "购物车";
-        canvas.drawText(labelText, width / 2f, labelTextY, labelTextPaint);
+        }
     }
 
     // 设置徽标数字
@@ -130,5 +145,20 @@ public class CartIconView extends View {
     private int getTextHeight(Paint paint) {
         Paint.FontMetrics metrics = paint.getFontMetrics();
         return (int) (metrics.bottom - metrics.top);
+    }
+
+    public void startAnimation() {
+        // 创建文字和图形的缩放动画
+        ObjectAnimator scaleAnimator = ObjectAnimator.ofFloat(this, "scaleFactor", 1f, 1.2f);
+        scaleAnimator.setDuration(240);
+        scaleAnimator.setRepeatCount(1);
+        scaleAnimator.setRepeatMode(ObjectAnimator.REVERSE);
+        scaleAnimator.setInterpolator(new LinearInterpolator());
+        scaleAnimator.start();
+    }
+
+    public void setScaleFactor(float scaleFactor) {
+        this.scaleFactor = scaleFactor;
+        invalidate();
     }
 }

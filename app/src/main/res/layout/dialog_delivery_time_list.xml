@@ -101,7 +101,7 @@
 
     </LinearLayout>
 
-    <cn.walmart.app.widget.StateButton
+    <cn.walmart.app.wemwidget.StateButton
         android:id="@+id/sb_sure"
         android:layout_width="match_parent"
         android:layout_height="48dp"

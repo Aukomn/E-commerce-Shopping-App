@@ -36,7 +36,7 @@
 
     </RelativeLayout>
 
-    <cn.walmart.app.widget.view.MaxHeightRecyclerView
+    <cn.walmart.app.wemwidget.view.MaxHeightRecyclerView
         android:id="@+id/recycler_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

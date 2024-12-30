@@ -196,13 +196,13 @@
         android:showDividers="middle">
 
         <!--运费-->
-        <cn.walmart.app.order.layout.FreightFeeLayout
+        <cn.walmart.app.wemorder.order.layout.FreightFeeLayout
             android:id="@+id/ffl_freight"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
         <!--订单备注-->
-        <cn.walmart.app.order.layout.RemarkLayout
+        <cn.walmart.app.wemorder.order.layout.RemarkLayout
             android:id="@+id/rl_remark"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />

@@ -14,7 +14,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 
 import cn.walmart.app.R;
-import cn.walmart.app.order.platform.bean.ShopMessageDataBean;
+import cn.walmart.app.wemorder.order.platform.bean.ShopMessageDataBean;
 
 //dialog_storeaaddress
 public class StoreaAddressDialog  extends Dialog {

@@ -1,6 +1,6 @@
 package cn.walmart.app.wemusercenter;
 
-import static cn.walmart.app.utils.StringUtil.floatToString;
+import static cn.walmart.app.wemutil.StringUtil.floatToString;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -40,7 +40,6 @@ import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.youth.banner.Banner;
-import com.youth.banner.indicator.CircleIndicator;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -58,59 +57,62 @@ import cn.walmart.app.BuildConfig;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemorder.allorder.fragment.OrderContainerFragment;
+import cn.walmart.app.wemusercenter.about.fragment.AboutFragment;
+
 import cn.walmart.app.wemusercenter.dialog.CallServiceTipsPopup;
-import cn.walmart.app.wemusercenter.dialog.MoneyCardDialog;
+import cn.walmart.app.wemusercenter.dialog.MoneyCardDialogCard;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
-import cn.walmart.app.wemwidget.GoodsListItemAdapter;
-import cn.walmart.app.wemother.ShopAddressSelectFragment;
+import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
+import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
-import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemother.MyCouponFragment;
-import cn.walmart.app.event.AddressChangeSuccessEvent;
+import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 
-import cn.walmart.app.event.CartNumberEvent;
-import cn.walmart.app.event.UserEvent;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.LoginActivity;
-import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.login.fragment.LoginBaseActivity;
+import cn.walmart.app.wemmodel.event.CartNumberEvent;
+import cn.walmart.app.wemmodel.event.UserEvent;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.login.LoginActivity;
+import cn.walmart.app.wemother.login.bean.UserInfoBean;
+import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
 import cn.walmart.app.wemhome.MsgCentreFragment;
-import cn.walmart.app.order.aftersales.fragment.AfterSalesListFragment;
-import cn.walmart.app.platform.about.dialog.ServiceDialog;
+
+import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSalesListFragment;
+
 import cn.walmart.app.wemorder.aftersale.NewAfterSalesFragment;
 import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
-import cn.walmart.app.wemother.AboutFragment;
-import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
+import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.PictureListBean;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemusercenter.adapter.UserMoneyCardListAdapter;
-import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
-import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
-import cn.walmart.app.wemother.CardRechargeFragment;
-import cn.walmart.app.platform.usercenter.fragment.CommentCenterFragment;
+import cn.walmart.app.wemusercenter.usercenter.bean.MoneyCardItemBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.MoneySaveCardBean;
+import cn.walmart.app.wemusercenter.about.fragment.CardRechargeFragment;
+import cn.walmart.app.wemusercenter.usercenter.fragment.CommentCenterFragment;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.GlideUtils;
-import cn.walmart.app.utils.LogUtils;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.GlideUtils;
+import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.OtfUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemusercenter.adapter.UserCenterNoticeAdAdapter;
 import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
-import cn.walmart.app.widget.BadgeValueTextView;
+import cn.walmart.app.wemwidget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-import cn.walmart.app.wemwidget.recycleView.CategoryRefreshNextFooter;
+import cn.walmart.app.wemwidget.recyclerview.CategoryRefreshNextFooter;
+import cn.walmart.app.wemwidget.indicator.MyRectangleIndicator;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -533,7 +535,8 @@ public class UserCenterFragment extends BaseFragment {
                 }
             }
         });
-        lyUserCenterAd.setIndicator(new CircleIndicator(getContext()));
+       // lyUserCenterAd.setIndicator(new CircleIndicator(getContext()));
+        lyUserCenterAd.setIndicator(new MyRectangleIndicator(getContext()));
         lyUserCenterAd.setAdapter(mBannerAdapter);
     }
 
@@ -1231,7 +1234,7 @@ public class UserCenterFragment extends BaseFragment {
      * 获赠省钱卡到账弹窗
      */
     private void showMoneyCardInfoDialog(MoneySaveCardBean bean) {
-        new MoneyCardDialog(requireActivity()).setData(bean)
+        new MoneyCardDialogCard(requireActivity()).setData(bean)
                 .withNextClick(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {

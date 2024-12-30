@@ -11,7 +11,7 @@ import java.util.Locale;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.ModuleFeatureBinding;
 import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsDetailViewModel;
-import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
 
 public class ModuleFeature {
 

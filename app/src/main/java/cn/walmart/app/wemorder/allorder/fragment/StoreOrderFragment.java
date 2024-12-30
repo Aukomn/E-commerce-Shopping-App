@@ -11,10 +11,10 @@ import com.chinapay.mobilepayment.utils.Utils;
 import java.util.Collections;
 import java.util.Objects;
 
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.flutter.StoreOrderFlutterActivity;
-import cn.walmart.app.location.LocationAddressInfo;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.location.LocationAddressInfo;
+import cn.walmart.app.wemother.flutter.StoreOrderFlutterActivity;
+import cn.walmart.app.wemother.login.AccountHelper;
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.android.FlutterFragment;
 import io.flutter.embedding.engine.FlutterEngine;

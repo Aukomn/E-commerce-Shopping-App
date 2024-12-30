@@ -1,6 +1,6 @@
 package cn.walmart.app.wemother.search.bean;
 
-import cn.walmart.app.group.bean.GroupHomeSearchBean;
+import cn.walmart.app.wemother.group.bean.GroupHomeSearchBean;
 
 public class SearchAllDataBean {
 

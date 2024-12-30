@@ -30,9 +30,9 @@ import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.wemother.goods.detail.model.Standard;
 import cn.walmart.app.wemother.goods.detail.model.StandardStepView;
 import cn.walmart.app.wemother.goods.detail.model.StandardView;
-import cn.walmart.app.utils.ThreadUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
+import cn.walmart.app.wemutil.ThreadUtil;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.listener.OnSimpleTextWatcher;
 
 public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, BaseViewHolder> {
 
@@ -185,9 +185,9 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
     }
 
     private void updateImageIcon(LayoutStandardStepItemBinding itemStepBinding, StandardStepView stepView) {
-        Glide.with(itemStepBinding.ivStepAdd).load(stepView.canAdd() ? R.drawable.ic_goods_detail_add_check : R.drawable.ic_goods_detail_add_normal)
+        Glide.with(itemStepBinding.ivStepAdd).load(stepView.canAdd() ? R.drawable.ic_add_blue : R.drawable.ic_add_white)
                 .into(itemStepBinding.ivStepAdd);
-        Glide.with(itemStepBinding.ivStepRemove).load(stepView.canRemove() ? R.drawable.ic_goods_detail_remove_check : R.drawable.ic_goods_detail_remove_normal)
+        Glide.with(itemStepBinding.ivStepRemove).load(stepView.canRemove() ? R.drawable.ic_subtract_blue : R.drawable.ic_subtract)
                 .into(itemStepBinding.ivStepRemove);
     }
 

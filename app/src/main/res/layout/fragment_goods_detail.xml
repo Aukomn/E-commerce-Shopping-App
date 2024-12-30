@@ -59,7 +59,7 @@
         android:id="@+id/nestedScrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="72dp"
+        android:paddingBottom="72dp"
         android:visibility="invisible">
 
         <androidx.appcompat.widget.LinearLayoutCompat
@@ -107,7 +107,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <cn.walmart.app.widget.StateButton
+        <cn.walmart.app.wemwidget.StateButton
             android:id="@+id/btn_add_cart"
             android:layout_width="0dp"
             android:layout_height="40dp"
@@ -122,8 +122,6 @@
             app:layout_constraintTop_toTopOf="@id/view_cart_icon"
             app:normalBackgroundColor="#0787F3"
             app:normalTextColor="@color/color_white"
-            app:pressedBackgroundColor="#055598"
-            app:pressedTextColor="@color/color_white"
             app:radius="@dimen/dp_28"
             app:unableBackgroundColor="#C9CDCF"
             app:unableTextColor="@color/color_white" />

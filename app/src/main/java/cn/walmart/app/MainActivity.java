@@ -26,22 +26,22 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.activity.BaseActivity;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.event.PayEvent;
-import cn.walmart.app.event.PushEvent;
-import cn.walmart.app.launcher.LauncherFragment;
-import cn.walmart.app.launcher.PrivacyEmptyFragment;
+import cn.walmart.app.wemmodel.event.PayEvent;
+import cn.walmart.app.wemmodel.event.PushEvent;
+import cn.walmart.app.base.launcher.LauncherFragment;
+import cn.walmart.app.base.launcher.PrivacyEmptyFragment;
 import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.wemorder.orderbean.LocalMedia;
-import cn.walmart.app.push.PushAction;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.ClipboardManagerUtil;
-import cn.walmart.app.utils.JiGuangJumpHelper;
-import cn.walmart.app.utils.KeyboardUtils;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.base.launcher.push.PushAction;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.ClipboardManagerUtil;
+import cn.walmart.app.wemutil.JiGuangJumpHelper;
+import cn.walmart.app.wemutil.KeyboardUtils;
+import cn.walmart.app.wemutil.StringUtil;
 import me.yokeyword.fragmentation.ISupportFragment;
 
 /**

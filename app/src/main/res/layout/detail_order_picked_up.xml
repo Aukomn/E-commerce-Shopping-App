@@ -153,7 +153,7 @@
                 android:layout_width="155dp"
                 android:layout_height="70dp" />
 
-            <cn.walmart.app.widget.WrapTextView
+            <cn.walmart.app.wemwidget.WrapTextView
                 android:id="@+id/tv_code_number_tiao"
                 android:layout_width="150dp"
                 android:layout_height="wrap_content"
@@ -324,7 +324,7 @@
                         android:textSize="@dimen/sp_14"
                         android:textStyle="bold" />
 
-                    <cn.walmart.app.widget.StateButton
+                    <cn.walmart.app.wemwidget.StateButton
                         android:id="@+id/btn_nav_tz"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

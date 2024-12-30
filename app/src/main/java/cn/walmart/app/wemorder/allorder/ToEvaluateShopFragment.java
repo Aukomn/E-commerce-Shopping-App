@@ -50,38 +50,38 @@ import com.zhihu.matisse.internal.entity.CaptureStrategy;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.base.Constant;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.baseadapter.BaseRVAdapter;
-import cn.walmart.app.baseadapter.BaseViewHolder;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.event.OrderButtonEvent;
-import cn.walmart.app.event.OrderEvent;
-import cn.walmart.app.launcher.ProtocolDetailActivity;
-import cn.walmart.app.launcher.bean.EntryTerm;
-import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView;
+import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
+import cn.walmart.app.wemwidget.adapter.holder.BaseViewHolder;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.event.OrderButtonEvent;
+import cn.walmart.app.wemmodel.event.OrderEvent;
+import cn.walmart.app.base.launcher.ProtocolDetailActivity;
+import cn.walmart.app.wemmodel.EntryTerm;
+import cn.walmart.app.wemother.LocationManager;
+import cn.walmart.app.wemorder.order.comment.widget.GoodsCommentAddScoreView;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
 import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
 import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
-import cn.walmart.app.platform.usercenter.bean.CommentNewAddBean;
-import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.CommentNewAddBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.wemorder.orderbean.LocalMedia;
 import cn.walmart.app.wemorder.orderbean.SATISFACTIONDataBean;
-import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianDataBean;
-import cn.walmart.app.platform.usercenter.layoutmanage.FlowLayoutNewManager;
+import cn.walmart.app.wemusercenter.usercenter.bean.ShopBiaoQianDataBean;
+import cn.walmart.app.wemusercenter.usercenter.layoutmanage.FlowLayoutNewManager;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.FileUtil;
-import cn.walmart.app.utils.GlideUtils;
-import cn.walmart.app.utils.KeyboardUtils;
-import cn.walmart.app.utils.NewGlideEngine;
-import cn.walmart.app.utils.SharedPreferencesUtils;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.view.Round8ImageView;
-import cn.walmart.app.widget.StateButton;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.FileUtil;
+import cn.walmart.app.wemutil.GlideUtils;
+import cn.walmart.app.wemutil.KeyboardUtils;
+import cn.walmart.app.wemutil.NewGlideEngine;
+import cn.walmart.app.wemutil.SharedPreferencesUtils;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.Round8ImageView;
+import cn.walmart.app.wemwidget.StateButton;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -321,11 +321,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 tv_shuxing.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        if(satisfactionDataBeanListQS.get(position).isSelect()){
-                            satisfactionDataBeanListQS.get(position).setSelect(false);
-                        }else {
-                            satisfactionDataBeanListQS.get(position).setSelect(true);
-                        }
+                        satisfactionDataBeanListQS.get(position).setSelect(!satisfactionDataBeanListQS.get(position).isSelect());
                         notifyDataSetChanged();
 
                     }
@@ -364,11 +360,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 tv_shuxing.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        if(satisfactionDataBeanListSJ.get(position).isSelect()){
-                            satisfactionDataBeanListSJ.get(position).setSelect(false);
-                        }else {
-                            satisfactionDataBeanListSJ.get(position).setSelect(true);
-                        }
+                        satisfactionDataBeanListSJ.get(position).setSelect(!satisfactionDataBeanListSJ.get(position).isSelect());
                         notifyDataSetChanged();
 
                     }
@@ -415,7 +407,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
     private BaseRVAdapter  baseRVAdapterImage;
     private void setRecyCommotView(){
         baseRVAdapterAll= new BaseRVAdapter(getActivity(),orderlist) {
-            private Map<Integer,String> etDataMap = new HashMap<>();
+            private final Map<Integer,String> etDataMap = new HashMap<>();
             private String getEtData(int position){
                 return etDataMap.get(position);
             }
@@ -486,12 +478,12 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                 setEtData(position,sss);
                                 et_pingjia.setText(sss);
                                 orderlist.get(position).setContentPJ(sss);
-                                tv_wordText.setText(""+sss.length()+"/200");
+                                tv_wordText.setText(sss.length()+"/200");
                                 ToastUtil.alert(getActivity(),"评价字数超出范围");
                                 return;
                             }
                         }
-                        tv_wordText.setText(""+content.length()+"/200");
+                        tv_wordText.setText(content.length()+"/200");
                         orderlist.get(position).setContentPJ(s.toString());
                         if(!TextUtils.isEmpty(content)){
                             et_pingjia.setTag(content);
@@ -705,7 +697,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
         recyclerEvaluate.setAdapter(baseRVAdapterAll);
 
     }
-    private List<OrderListBean.Items> orderlist=new ArrayList<>();
+    private final List<OrderListBean.Items> orderlist=new ArrayList<>();
     private OrderListBean.Data detailInfo;
 
     private void getGoodList() {
@@ -749,7 +741,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
                 }, throwable -> {
                     hideLoading();
-                    cn.walmart.app.utils.ToastUtil.alert(getContext(), "系统异常！");
+                    ToastUtil.alert(getContext(), "系统异常！");
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
@@ -895,11 +887,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
 //                reccy_SJMYDView.setVisibility(View.VISIBLE);
                 break;
             case R.id.tv_NMPingJ:
-                if(tv_NMPingJ.isSelected()){
-                    tv_NMPingJ.setSelected(false);
-                }else {
-                    tv_NMPingJ.setSelected(true);
-                }
+                tv_NMPingJ.setSelected(!tv_NMPingJ.isSelected());
                 break;
             case R.id.ll_pingjiaGZ:
 //                showToast("评价规则后台还未配置");
@@ -1007,7 +995,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
         for (int i=0;i<orderlist.size();i++){
             CommentNewAddBean.UserMPCommentListDTO userMPCommentListDTO=new CommentNewAddBean.UserMPCommentListDTO();
             if(!TextUtils.isEmpty(orderlist.get(i).getContentPJ())){
-                userMPCommentListDTO.content=""+orderlist.get(i).getContentPJ();
+                userMPCommentListDTO.content= orderlist.get(i).getContentPJ();
             }else {
                 if(orderlist.get(i).getTypePJ().equals("0")){
                     userMPCommentListDTO.content="用户默认五星好评";
@@ -1023,10 +1011,10 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
             userMPCommentListDTO.areaCode= LocationManager.getInstance().getAreaCode();
             userMPCommentListDTO.areaName=LocationManager.getInstance().getAreaName();
-            userMPCommentListDTO.cityCode=ShareInfo.getInstance().getCityCode()+"";
+            userMPCommentListDTO.cityCode= ShareInfo.getInstance().getCityCode();
             userMPCommentListDTO.cityName=LocationManager.getInstance().getCity();
-            userMPCommentListDTO.provinceCode=ShareInfo.getInstance().getProvinceCode()+"";
-            userMPCommentListDTO.provinceName=LocationManager.getInstance().getProvinceName()+"";
+            userMPCommentListDTO.provinceCode= ShareInfo.getInstance().getProvinceCode();
+            userMPCommentListDTO.provinceName= LocationManager.getInstance().getProvinceName();
             userMPCommentListDTO.mainMpId=orderlist.get(i).getStoreMpId();
             userMPCommentListDTO.soItemId=orderlist.get(i).getSoItemId();
             userMPCommentListDTO.type=orderlist.get(i).getTypePJ();
@@ -1125,7 +1113,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                             for (int i2=0;i2<result.data.get(i).evaluateTagNames.size();i2++){
                                 ShopBiaoQianDataBean.evaluateTagNamesDTO evaluateTagNamesDTO=new ShopBiaoQianDataBean.evaluateTagNamesDTO();
                                 evaluateTagNamesDTO.evaluateTagId=result.data.get(i).evaluateTagId+"";
-                                evaluateTagNamesDTO.evaluateTagNames=result.data.get(i).evaluateTagNames.get(i2)+"";
+                                evaluateTagNamesDTO.evaluateTagNames= result.data.get(i).evaluateTagNames.get(i2);
                                 evaluateTagNamesDTOS.add(evaluateTagNamesDTO);
                             }
                         }
@@ -1177,11 +1165,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                         if(currentFocusView!=null){
                                             currentFocusView.clearFocus();
                                         }
-                                        if(orderlist.get(position).getEvaluateTagNamesDTOList().get(position2).isSelect()){
-                                            orderlist.get(position).getEvaluateTagNamesDTOList().get(position2).setSelect(false);
-                                        }else {
-                                            orderlist.get(position).getEvaluateTagNamesDTOList().get(position2).setSelect(true);
-                                        }
+                                        orderlist.get(position).getEvaluateTagNamesDTOList().get(position2).setSelect(!orderlist.get(position).getEvaluateTagNamesDTOList().get(position2).isSelect());
 //                                        notifyItemChanged(position2);
                                         notifyDataSetChanged();
                                     }
@@ -1198,8 +1182,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
-    private List<SATISFACTIONDataBean> satisfactionDataBeanListQS=new ArrayList<>();
-    private List<SATISFACTIONDataBean> satisfactionDataBeanListSJ=new ArrayList<>();
+    private final List<SATISFACTIONDataBean> satisfactionDataBeanListQS=new ArrayList<>();
+    private final List<SATISFACTIONDataBean> satisfactionDataBeanListSJ=new ArrayList<>();
 
     private void getShopFWBiaoQian(int type){
         Map<String, Object> option = new HashMap<>();
@@ -1271,7 +1255,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
 //           baseRVAdapterAll.notifyItemChanged(imageSelPosinfather);
        }
     }
-    private List<String> mCurrentSelectedPath = new ArrayList<>();//图片集合
+    private final List<String> mCurrentSelectedPath = new ArrayList<>();//图片集合
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
@@ -1308,8 +1292,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
 //                        final byte[] bytes = FileUtil.toByteArray(inputStream);
                         final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
 
-                        StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);
-                        String str = stringBuilder.toString();
+                        String str = "data:image/png;base64," + photoBase64;
                         Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
                         HashMap<String, String> map = new HashMap<>();
                         map.put("file", str);
@@ -1343,7 +1326,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     baseRVAdapterAll.notifyItemChanged(imageSelPosinfather);
                 }, throwable -> {
                     DialogUtil.dismissLoadingDialog();
-                    cn.walmart.app.utils.ToastUtil.alert(getContext(), throwable.getMessage());
+                    ToastUtil.alert(getContext(), throwable.getMessage());
 
                     Timber.e(throwable, throwable.getMessage());
                 });

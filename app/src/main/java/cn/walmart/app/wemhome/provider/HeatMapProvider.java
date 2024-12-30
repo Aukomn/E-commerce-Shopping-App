@@ -29,8 +29,8 @@ import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemutil.ScreenUtils;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemhome.WidgetsSkipHelper;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
@@ -42,7 +42,7 @@ import java.util.List;
  * 单图，动态点击区域
  */
 public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private BaseFragment mFragment;
+    private final BaseFragment mFragment;
     //背景色
     String pageBgColor;
     private boolean showChoice;
@@ -180,7 +180,7 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         float x = event.getX();
         float y = event.getY();
         // 目标点的坐标
-        float dst[] = new float[2];
+        float[] dst = new float[2];
         // 获取到ImageView的matrix
         Matrix imageMatrix = iv.getImageMatrix();
         // 创建一个逆矩阵

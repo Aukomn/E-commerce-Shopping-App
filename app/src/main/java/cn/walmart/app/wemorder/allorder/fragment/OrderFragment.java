@@ -25,20 +25,20 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemother.CmsFormatFragment;
 import cn.walmart.app.databinding.FragmentOrderBinding;
-import cn.walmart.app.event.OrderEvent;
-import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.flutter.FlutterConfig;
-import cn.walmart.app.flutter.HyperFlutterActivity;
-import cn.walmart.app.flutter.RealBackEvent;
-import cn.walmart.app.location.LocationAddressInfo;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemmodel.event.OrderEvent;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
+import cn.walmart.app.wemother.flutter.FlutterConfig;
+import cn.walmart.app.wemother.flutter.HyperFlutterActivity;
+import cn.walmart.app.wemmodel.event.RealBackEvent;
+import cn.walmart.app.wemmodel.location.LocationAddressInfo;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.wemother.QuickPagerAdapter;
+import cn.walmart.app.wemusercenter.usercenter.fragment.CancellationAccountFragment;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
 import io.flutter.embedding.android.FlutterActivity;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -193,7 +193,6 @@ public class OrderFragment extends BaseFragment {
             latLng = LocationAddressInfo.buildDefault().latLng;
         }
 
-        ;
         startActivity(new FlutterActivity.NewEngineIntentBuilder(HyperFlutterActivity.class)
                 .initialRoute("/sgo/order?uid=" + uid + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude)
                 .dartEntrypointArgs(FlutterConfig.getEntryArgs("order"))

@@ -24,15 +24,14 @@ import com.scwang.smartrefresh.layout.footer.ClassicsFooter;
 
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
-import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
-import cn.walmart.app.receiver.ApplicationLifecycleListener;
-import cn.walmart.app.receiver.ForegroundChangedReceiver;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.ImageLoaderUtil;
-import cn.walmart.app.widget.keyboad.KeyboardVisibilityObserver;
-import cn.walmart.app.widget.refresh.HomeRefreshHeader;
+import cn.walmart.app.base.receiver.ApplicationLifecycleListener;
+import cn.walmart.app.base.receiver.ForegroundChangedReceiver;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.constant.Constant;
+import cn.walmart.app.wemwidget.keyboad.KeyboardVisibilityObserver;
+import cn.walmart.app.wemwidget.refresh.HomeRefreshHeader;
 import me.yokeyword.fragmentation.Fragmentation;
 import me.yokeyword.fragmentation.helper.ExceptionHandler;
 import timber.log.Timber;
@@ -86,7 +85,7 @@ public class App extends Application {
         //DebuggerUtils.checkDebuggableInNotDebugModel(this);
         initFragmentation();
 
-        initPlayer(this);
+        //initPlayer(this);
 
 
         LocalBroadcastManager.getInstance(this).registerReceiver(new ForegroundChangedReceiver()
@@ -105,8 +104,8 @@ public class App extends Application {
 //            JPushInterface.init(this);
 //            JPushInterface.setDebugMode(BuildConfig.DEBUG);
 
-            LocationManager.init(this);// 定位
-            ImageLoaderUtil.initialize(this);// 图片加载
+            //LocationManager.init(this);// 定位
+            //ImageLoaderUtil.initialize(this);// 图片加载
             //StatService.autoTrace(this, true, false);
 
             KeyboardVisibilityObserver.getInstance().init(this);

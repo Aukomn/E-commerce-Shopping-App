@@ -1,0 +1,68 @@
+package cn.walmart.app.wemother.shop.shopdetails.fragment;
+
+import android.view.View;
+
+import com.gyf.immersionbar.ImmersionBar;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.wemwidget.popup.PlatformShopDetailsPopup;
+import cn.walmart.app.wemwidget.popup.ShareNavPopup;
+
+import butterknife.OnClick;
+
+public class PlatformShopDetailsFragment extends BaseFragment {
+
+    ShareNavPopup mShareNavPopup;
+    PlatformShopDetailsPopup mPlatformShopDetailsPopup;
+
+    @Override
+    protected int getLayoutId() {
+        return R.layout.shop_platform_details;
+    }
+
+    @Override
+    public void onSupportVisible() {
+        super.onSupportVisible();
+        // 同级 Fragment 设置后导致无法修正，放在每次显示该页面时重新设置
+        ImmersionBar.with(this)
+                .titleBarMarginTop(R.id.ly_search_bar)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.color_white)
+                .init();
+
+    }
+
+    @OnClick({R.id.ly_share,R.id.ly_shop_name,R.id.ly_search})
+    void onClick(View view) {
+        switch (view.getId()) {
+            case R.id.ly_share:
+                showShareNavPopup();
+                break;
+            case R.id.ly_shop_name:
+                showDetailsPopup();
+                break;
+            case R.id.ly_search:
+                start(PlatformSearchFragment.newInstance("platformShopDetails"));
+                break;
+        }
+    }
+
+
+
+    private void showDetailsPopup() {
+        if (mPlatformShopDetailsPopup == null) {
+            mPlatformShopDetailsPopup = new PlatformShopDetailsPopup(getContext());
+        }
+
+        mPlatformShopDetailsPopup.showPopupWindow();
+    }
+
+    private void showShareNavPopup() {
+        if (mShareNavPopup == null) {
+            mShareNavPopup = new ShareNavPopup(getContext());
+        }
+
+        mShareNavPopup.showPopupWindow();
+    }
+}

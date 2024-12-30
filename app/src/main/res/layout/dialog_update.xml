@@ -69,10 +69,11 @@
                     android:layout_marginRight="12dp"
                     android:layout_marginTop="12dp"
                     android:layout_marginBottom="15dp"
-                    android:lineSpacingMultiplier="1.1"
-                    android:textColor="#333333"
-                    android:textSize="14sp"
-                    tools:text="" />
+                    android:textColor="@color/color_222427"
+                    android:textSize="@dimen/sp_14"
+                    tools:text="本次 app 升级带来新特性和优化。界面全新设计。
+此次升级涵盖多方面。性能上深度优化系统，减少内存占用、提高运行速度。
+强化完善核心功能，引入创新元素，如增加社交互动功能、升级搜索算法、还提升兼容性和稳定性，适应不同设备和网络环境。" />
             </ScrollView>
 
             <LinearLayout

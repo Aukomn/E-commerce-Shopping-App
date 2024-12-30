@@ -4,7 +4,9 @@
     <string name="choujiang_xieyi">抽奖协议</string>
     <string name="privacy_policy_update">隐私政策更新提示</string>
     <string name="agree_and_continue">同意并继续使用</string>
+    <string name="unagree_and_continue">不同意仅浏览</string>
     <string name="disagree">不同意</string>
+    <string name="agree">同意</string>
     <string name="pls_read_and_agree_customer_policy">请阅读并勾选用户协议</string>
     <string name="read_and_agree_format">已阅读并同意%s和%s</string>
     <string name="read_and_agree_format2">已阅读并同意%s</string>

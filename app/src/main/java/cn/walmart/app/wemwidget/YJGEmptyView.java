@@ -12,7 +12,6 @@ import android.widget.TextView;
 import androidx.annotation.DrawableRes;
 
 import cn.walmart.app.R;
-import cn.walmart.app.widget.StateButton;
 
 /**
  * @author : LuoSheng

@@ -21,11 +21,12 @@
 
     <ImageView
         android:id="@+id/iv_goods_coupon_close"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:layout_marginEnd="12dp"
+        android:layout_width="@dimen/dp_24"
+        android:layout_height="@dimen/dp_24"
+        android:layout_marginTop="@dimen/dp_12"
+        android:layout_marginEnd="@dimen/dp_9"
         android:contentDescription="@string/app_name"
+        android:padding="@dimen/dp_3"
         android:src="@drawable/ic_goods_coupon_close"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

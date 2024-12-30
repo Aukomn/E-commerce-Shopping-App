@@ -31,6 +31,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.amap.api.maps2d.model.LatLng;
+import com.blankj.utilcode.util.ConvertUtils;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
@@ -62,21 +63,21 @@ import cn.walmart.app.base.network.HttpObserver2;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemother.CmsFormatFragment;
 import cn.walmart.app.shimmerlayout.Skeleton;
 import cn.walmart.app.shimmerlayout.SkeletonScreen;
-import cn.walmart.app.wemother.AddressEditFragment;
-import cn.walmart.app.wemother.ShopAddressSelectFragment;
+import cn.walmart.app.wemother.address.fragment.AddressEditFragment;
+import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
-import cn.walmart.app.event.AddressChangeSuccessEvent;
-import cn.walmart.app.event.CartNumberEvent;
-import cn.walmart.app.event.MainTabSelectEvent;
-import cn.walmart.app.group.GroupFragment;
-import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
+import cn.walmart.app.wemmodel.event.CartNumberEvent;
+import cn.walmart.app.wemmodel.event.MainTabSelectEvent;
+import cn.walmart.app.wemother.group.GroupFragment;
+import cn.walmart.app.wemother.LocationManager;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
-import cn.walmart.app.order.platform.bean2.CartErrorBean;
+import cn.walmart.app.wemorder.order.platform.bean2.CartErrorBean;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemcart.CartConstant;
@@ -84,21 +85,21 @@ import cn.walmart.app.wemcart.model.ItemDeliveryBean;
 import cn.walmart.app.wemcart.model.ItemList;
 import cn.walmart.app.wemmodel.ItemNumList;
 import cn.walmart.app.wemcart.bean.NewCartBean;
-import cn.walmart.app.platform.dialog.AutoDismissDialog;
-import cn.walmart.app.platform.dialog.CouponDecDialog;
-import cn.walmart.app.platform.dialog.DiscountDetailsDialog;
-import cn.walmart.app.platform.dialog.SwitchYtaiDialog;
+import cn.walmart.app.wemcart.dialog.AutoDismissDialog;
+import cn.walmart.app.wemcart.dialog.CouponDecDialog;
+import cn.walmart.app.wemcart.dialog.DiscountDetailsDialog;
+import cn.walmart.app.wemcart.dialog.SwitchYtaiDialog;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
-import cn.walmart.app.popup.PromptCartWeightPopup;
+import cn.walmart.app.wemwidget.popup.PromptCartWeightPopup;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.MoneyTextUtils;
-import cn.walmart.app.utils.PriceTextUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.SoftKeyBoardListener;
-import cn.walmart.app.widget.business.BuyWidgetCart;
-import cn.walmart.app.widget.recyclerView.NoRecyclerView;
-import cn.walmart.app.widget.view.CartEmptyView;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.MoneyTextUtils;
+import cn.walmart.app.wemutil.PriceTextUtil;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.SoftKeyBoardListener;
+import cn.walmart.app.wemwidget.business.BuyWidgetCart;
+import cn.walmart.app.wemwidget.recyclerview.NoRecyclerView;
+import cn.walmart.app.wemwidget.view.CartEmptyView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.internal.functions.Functions;
 import io.reactivex.plugins.RxJavaPlugins;
@@ -319,6 +320,32 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         mSoftKeyBoardListener.setListener(new SoftKeyBoardListener.OnSoftKeyBoardChangeListener() {
             @Override
             public void keyBoardShow(int height) {
+                BuyWidgetCart focusedBuyWidget = mFocusedBuyWidget;
+                if (focusedBuyWidget == null) {
+                    return;
+                }
+                View itemView = focusedBuyWidget;
+                while (!(itemView.getParent() instanceof RecyclerView)) {
+                    itemView = (View) itemView.getParent();
+                }
+                // 顶部遮挡
+                int[] outLocation = {0, 0};
+                itemView.getLocationInWindow(outLocation);
+                int itemViewY = outLocation[1];
+                scroll.getLocationInWindow(outLocation);
+                RecyclerView.ViewHolder holder = rvListOne.findViewHolderForAdapterPosition(0);
+                if (holder == null) {
+                    return;
+                }
+                View wholeItem = holder.itemView;
+                View subHeaderItem = wholeItem.findViewById(R.id.rl_store_type);
+                if (subHeaderItem == null) {
+                    return;
+                }
+                int realTop = subHeaderItem.getHeight() + outLocation[1] + ConvertUtils.dp2px(8);
+                if (realTop > itemViewY) {
+                    scroll.smoothScrollBy(0, itemViewY - realTop);
+                }
             }
 
             @Override
@@ -1387,8 +1414,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             mSoftKeyBoardListener.destroy();
         }
         super.onDestroyView();
-        //移除handler
-        LocationManager.getInstance().removeHandler(this);
+        //移除 handler
+        LocationManager instance = LocationManager.getInstance();
+        if (instance != null) {
+            instance.removeHandler(this);
+        }
         EventBus.getDefault().unregister(this);
     }
 

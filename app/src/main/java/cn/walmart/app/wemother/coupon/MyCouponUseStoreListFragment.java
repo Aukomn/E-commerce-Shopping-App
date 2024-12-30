@@ -14,9 +14,9 @@ import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemother.coupon.adapter.MyCouponUseStoreListAdapter;
-import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
+import cn.walmart.app.wemother.coupon.bean.MyCouponDetail2Bean;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
 public class MyCouponUseStoreListFragment extends BaseFragment {
 

@@ -30,7 +30,7 @@
             android:textStyle="bold" />
 
     </RelativeLayout>
-    <cn.walmart.app.widget.MyWebView
+    <cn.walmart.app.wemwidget.MyWebView
         android:id="@+id/webview"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />

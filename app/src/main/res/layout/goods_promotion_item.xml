@@ -366,7 +366,7 @@
                 android:layout_height="19.5dp"
                 android:src="@mipmap/icon_add_iv" />
 
-            <cn.walmart.app.widget.business.BuyWidget
+            <cn.walmart.app.wemwidget.business.BuyWidget
                 android:id="@+id/ly_buy_widget"
                 android:visibility="gone"
                 android:layout_width="wrap_content"
@@ -397,7 +397,7 @@
             android:layout_height="0.5dp"
             android:background="@color/color_eeeeee" />
 
-        <cn.walmart.app.widget.RatioImageView
+        <cn.walmart.app.wemwidget.RatioImageView
             android:id="@+id/iv_shop_cover"
             android:layout_width="40dp"
             android:layout_height="40dp"

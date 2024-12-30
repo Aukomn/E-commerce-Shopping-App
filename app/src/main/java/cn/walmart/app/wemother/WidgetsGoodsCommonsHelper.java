@@ -9,10 +9,10 @@ import org.greenrobot.eventbus.EventBus;
 
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.event.CartNumberEvent;
-import cn.walmart.app.platform.goods.bean.AddCartReq;
-import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.event.CartNumberEvent;
+import cn.walmart.app.wemmodel.AddCartReq;
+import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemusercenter.UserCenterFragment;

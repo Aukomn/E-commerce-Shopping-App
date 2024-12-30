@@ -83,7 +83,7 @@
                         android:visibility="invisible"
                         tools:text="￥ 139.00" />
 
-                    <cn.walmart.app.widget.business.BuyWidget
+                    <cn.walmart.app.wemwidget.business.BuyWidget
                         android:id="@+id/ly_buy_widget"
                         android:layout_width="wrap_content"
                         android:layout_height="@dimen/dp_24"
@@ -106,7 +106,7 @@
 
     </LinearLayout>
 
-    <cn.walmart.app.widget.StateButton
+    <cn.walmart.app.wemwidget.StateButton
         android:id="@+id/tv_limit"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

@@ -117,7 +117,7 @@
                 android:layout_marginTop="@dimen/dp_12"
                 android:orientation="vertical">
 
-                <cn.walmart.app.widget.recyclerView.NoRecyclerView
+                <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                     android:id="@+id/cancellation_rv_1"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -135,7 +135,7 @@
                     android:textStyle="bold"
                     android:textSize="13sp" />
 
-                <cn.walmart.app.widget.recyclerView.NoRecyclerView
+                <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                     android:id="@+id/cancellation_rv_2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

@@ -13,10 +13,10 @@ import com.gyf.immersionbar.ImmersionBar;
 import java.util.ArrayList;
 
 import cn.walmart.app.R;
-import cn.walmart.app.base.Viewpager2adapter;
+import cn.walmart.app.wemwidget.adapter.Viewpager2adapter;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentNewaftersalesBinding;
-import cn.walmart.app.order.aftersales.fragment.StoreAfterSalesListorderFragment;
+import cn.walmart.app.wemorder.order.aftersales.fragment.StoreAfterSalesListorderFragment;
 
 public class NewAfterSalesFragment  extends BaseFragment {
 

@@ -1,6 +1,7 @@
 package cn.walmart.app.wemother.goods.detail.viewmodel;
 
 import android.util.ArrayMap;
+import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
@@ -8,11 +9,11 @@ import java.util.ArrayList;
 import java.util.Map;
 
 import cn.walmart.app.base.BaseReq;
-import cn.walmart.app.base.HyperBaseViewModel;
+import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.goods.detail.model.ReviewsData;
-import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.wemother.login.AccountHelper;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -89,6 +90,7 @@ public class GoodsReviewsViewModel extends HyperBaseViewModel {
         params.put("page", page);
         params.put("limit", limit);
         params.put("sortBy", sortBy);
+        Log.d("===评价入参==","=11="+params.toString());
         return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getCommonList(params)

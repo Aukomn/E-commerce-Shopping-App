@@ -14,7 +14,6 @@ import androidx.annotation.RequiresApi;
 import androidx.fragment.app.FragmentTransaction;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.category.CategoryContainerEvent;
 
 public class CategoryBackFragment extends BaseFragment {
 

@@ -35,16 +35,16 @@ import cn.walmart.app.R;
 import cn.walmart.app.wemother.coupon.MyCouponDetail2Fragment;
 import cn.walmart.app.databinding.LayoutCouponBottomSheetBinding;
 import cn.walmart.app.databinding.LayoutGoodsCouponItemBinding;
-import cn.walmart.app.utils.MoneyTextUtils;
+import cn.walmart.app.wemutil.MoneyTextUtils;
 import cn.walmart.app.wemother.goods.detail.model.CouponTag;
 import cn.walmart.app.wemother.goods.detail.model.RespCouponTag;
 import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsDetailViewModel;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.LoginActivity;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class CouponBottomSheet extends BottomSheetDialogFragment {
@@ -218,12 +218,12 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                     baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
                 }
 
-                baseViewHolder.addOnClickListener(itemBinding.tvCouponRule.getId());
+                baseViewHolder.addOnClickListener(itemBinding.lilaGuize.getId());
             }
         };
         binding.recyclerview.setAdapter(adapter);
         adapter.setOnItemChildClickListener((baseQuickAdapter, v, i) -> {
-            if (v.getId() == R.id.tv_coupon_rule) {
+            if (v.getId() == R.id.lila_guize) {
                 if (getParentFragment() != null) {
                     dismiss();
                     CouponTag couponTag = viewModel.couponTag.getValue().get(0).getCouponTagList().get(i);

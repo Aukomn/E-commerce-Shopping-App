@@ -15,16 +15,16 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.group.bean.GroupSearchListBean;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
+import cn.walmart.app.wemutil.constant.SysGlobal;
+import cn.walmart.app.wemother.group.bean.GroupSearchListBean;
+import cn.walmart.app.wemother.shop.bean.DetailPriceBean;
 import cn.walmart.app.wemother.search.helper.LabelHelper;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.TagTextView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.Constants;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemwidget.TagTextView;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
@@ -44,9 +44,9 @@ import timber.log.Timber;
  */
 public class SearchResultGroupAdapter extends BaseQuickAdapter<GroupSearchListBean, BaseViewHolderExt> {
 
-    private Context mContext;
+    private final Context mContext;
 
-    private String tuanZhangId;
+    private final String tuanZhangId;
 
     public SearchResultGroupAdapter(Context context, @Nullable List<GroupSearchListBean> data) {
         super(R.layout.provider_search_group_item, data);
@@ -101,11 +101,7 @@ public class SearchResultGroupAdapter extends BaseQuickAdapter<GroupSearchListBe
                     //非团长身份
                     helper.setVisible(R.id.tv_share_earn, false);
                 }
-                if (item.getStockNum()==0) {
-                    helper.setGone(R.id.ll_shop_sell_out, true);
-                } else {
-                    helper.setGone(R.id.ll_shop_sell_out, false);
-                }
+                helper.setGone(R.id.ll_shop_sell_out, item.getStockNum() == 0);
             }
         };
         recyclerView.setAdapter(mAdapter);

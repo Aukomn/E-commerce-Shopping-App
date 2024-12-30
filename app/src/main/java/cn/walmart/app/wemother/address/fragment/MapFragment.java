@@ -30,15 +30,15 @@ import cn.walmart.app.wemother.address.model.PoiInfo;
 import cn.walmart.app.wemother.address.widget.MapAddressItem;
 import cn.walmart.app.wemother.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.location.CityChoiceInfo;
-import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.order.o2ohome.model.ShopInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.location.CityChoiceInfo;
+import cn.walmart.app.wemother.LocationManager;
+import cn.walmart.app.wemorder.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.wemhome.selectcity.activities.SelectCityActivity;
-import cn.walmart.app.widget.App;
-import cn.walmart.app.widget.listener.OnSingleClickListener;
-import cn.walmart.app.widget.listview.AbsListViewAdapter;
-import cn.walmart.app.widget.listview.StickListView;
+import cn.walmart.app.wemutil.constant.AppConstant;
+import cn.walmart.app.wemwidget.listener.OnSingleClickListener;
+import cn.walmart.app.wemwidget.listview.AbsListViewAdapter;
+import cn.walmart.app.wemwidget.listview.StickListView;
 import pub.devrel.easypermissions.EasyPermissions;
 
 /**
@@ -248,7 +248,7 @@ public class MapFragment extends BaseFragment implements
     private void onLocateFinish() {
 
         if (mLocated) {
-            mCurPage = App.HttpFirstPage;
+            mCurPage = AppConstant.HttpFirstPage;
             if (mLocationError != LocationManager.ERROR_NOT) {
                 mAdapter.setLoadMoreEnable(false);
                 mAdapter.setShouldDisplayEmptyView(true);

@@ -35,27 +35,27 @@ import java.util.Map;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.event.MainTabSelectEvent;
-import cn.walmart.app.event.PayEvent;
-import cn.walmart.app.popup.PaymentTipsPopup;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.event.MainTabSelectEvent;
+import cn.walmart.app.wemmodel.event.PayEvent;
+import cn.walmart.app.wemwidget.popup.PaymentTipsPopup;
 import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
-import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
-import cn.walmart.app.pay.PaymentHelper;
-import cn.walmart.app.pay.dialog.PayPassDialog;
-import cn.walmart.app.pay.dialog.PayPassView;
-import cn.walmart.app.pay.fragment.PaymentResultFragment;
-import cn.walmart.app.pay.model.PayGatewayInfo;
+import cn.walmart.app.wemorder.order.platform.bean2.PayGatewayListBean;
+import cn.walmart.app.wemother.pay.PaymentHelper;
+import cn.walmart.app.wemother.pay.dialog.PayPassDialog;
+import cn.walmart.app.wemother.pay.dialog.PayPassView;
+import cn.walmart.app.wemother.pay.fragment.PaymentResultFragment;
+import cn.walmart.app.wemother.pay.model.PayGatewayInfo;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.PaymentChannelVO;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.OtfUtil;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.RSAEncryption;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.StateButton;
+import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.RSAEncryption;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.StateButton;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -140,11 +140,11 @@ public class PaymentMoneyCardPopup extends BasePopupWindow {
                 if (onPaymentListener != null) {
                     onPaymentListener.onPaymentSuccess();
                 }
-                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", true, null));
+                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, true, null));
                 ToastUtil.alert(getContext(), "支付成功");
                 break;
             case PayEvent.TYPE_PAY_FAIL:
-                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", false, null));
+                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, false, null));
 
                 ToastUtil.alert(getContext(), "支付失败");
                 break;
@@ -245,7 +245,7 @@ public class PaymentMoneyCardPopup extends BasePopupWindow {
                         cb_item_choice.setEnabled(false);
                         cb_item_choice.setClickable(false);
                     }
-                    String ye = "当前可用余额（"+"<b><font color=\'#111314\'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal)+ "</font></b>" +"）";
+                    String ye = "当前可用余额（"+ "<b><font color='#111314'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal)+ "</font></b>" +"）";
                     helper.setText(R.id.tv_gift_card_tips, Html.fromHtml(ye));
                 }
             } else {
@@ -269,12 +269,7 @@ public class PaymentMoneyCardPopup extends BasePopupWindow {
 
                     List<PaymentChannelVO> data = getData();
                     for (PaymentChannelVO channelItem : data) {
-                        if(possion==helper.getLayoutPosition()){
-
-                            channelItem.setChoice(true);
-                        }else {
-                            channelItem.setChoice(false);
-                        }
+                        channelItem.setChoice(possion == helper.getLayoutPosition());
                     }
                     notifyDataSetChanged();
                 }
@@ -367,13 +362,13 @@ public class PaymentMoneyCardPopup extends BasePopupWindow {
                             if("PAY_SUCCESS".equals(payStatus)){
                                 if(mFragment!=null){
                                     mFragment.showToast(payResult);
-                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", true, null));
+                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, true, null));
 
                                 }
                             } else {
                                 if(mFragment!=null) {
                                     mFragment.showToast(payResult);
-                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount + "", false, null, null));
+                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, false, null, null));
                                 }
                             }
                         } else {

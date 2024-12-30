@@ -19,16 +19,16 @@ import androidx.fragment.app.FragmentTransaction;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.address.fragment.AddressSearchFragment;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.location.CityChoiceInfo;
-import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.location.CityChoiceInfo;
+import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.ColorUtil;
-import cn.walmart.app.utils.SizeUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.SeaEditText;
-import cn.walmart.app.widget.drawable.CornerBorderDrawable;
-import cn.walmart.app.widget.listener.OnSingleClickListener;
+import cn.walmart.app.wemutil.SizeUtil;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.SeaEditText;
+import cn.walmart.app.wemwidget.drawable.CornerBorderDrawable;
+import cn.walmart.app.wemwidget.listener.OnSingleClickListener;
 
 //店铺地址搜索栏
 public class ShopAddressSearchBar extends RelativeLayout {

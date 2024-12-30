@@ -55,7 +55,7 @@
                 android:layout_height="100dp">
 
 
-                <cn.walmart.app.widget.SeaEditText
+                <cn.walmart.app.wemwidget.SeaEditText
                     android:id="@+id/tv_refund_desc"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -100,7 +100,7 @@
                         android:layout_height="52dp"
                         android:gravity="center">
 
-                        <cn.walmart.app.widget.DashView
+                        <cn.walmart.app.wemwidget.DashView
                             android:layout_width="50dp"
                             android:layout_height="50dp"
                             app:dash_color="@color/color_666666"

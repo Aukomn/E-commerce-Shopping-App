@@ -8,7 +8,7 @@ import android.widget.TextView;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
-import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.wemutil.PriceUtils;
 
 import androidx.annotation.Nullable;
 

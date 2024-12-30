@@ -32,7 +32,7 @@
         app:layoutManager="androidx.recyclerview.widget.StaggeredGridLayoutManager"
         tools:listitem="@layout/fragment_new_home_goods_two_columns_item2" />
 
-    <cn.walmart.app.utils.DrawableCenterTextView
+    <cn.walmart.app.wemutil.DrawableCenterTextView
         android:id="@+id/load_tips"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

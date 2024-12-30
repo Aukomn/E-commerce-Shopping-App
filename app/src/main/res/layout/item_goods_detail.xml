@@ -270,7 +270,7 @@
                     android:textSize="10sp"
                     android:visibility="gone" />
 
-                <cn.walmart.app.widget.business.BuyWidgetCart
+                <cn.walmart.app.wemwidget.business.BuyWidgetCart
                     android:id="@+id/ly_buy_widget"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/dp_24"

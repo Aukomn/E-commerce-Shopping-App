@@ -19,6 +19,7 @@ import java.util.List;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 
 /**
  * @author : LiChao

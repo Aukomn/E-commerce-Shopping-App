@@ -2,10 +2,12 @@ package cn.walmart.app.wemother.goods.detail.viewmodel;
 
 import android.text.TextUtils;
 import android.util.ArrayMap;
+import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
+import com.google.gson.Gson;
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -17,9 +19,9 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import cn.walmart.app.base.BaseReq;
-import cn.walmart.app.base.HyperBaseViewModel;
+import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemother.goods.detail.model.EvaluateTag;
 import cn.walmart.app.wemother.goods.detail.model.GoodsDelivery;
@@ -28,11 +30,11 @@ import cn.walmart.app.wemother.goods.detail.model.RespCouponTag;
 import cn.walmart.app.wemother.goods.detail.model.ReviewsData;
 import cn.walmart.app.wemother.goods.detail.model.StandardUI;
 import cn.walmart.app.wemother.goods.detail.model.Tuple8;
-import cn.walmart.app.event.AddCartSuccessEvent;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
-import cn.walmart.app.platform.goods.bean.AddCartReq;
-import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
+import cn.walmart.app.wemmodel.event.AddCartSuccessEvent;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.shop.bean.MerchantProductBean;
+import cn.walmart.app.wemmodel.AddCartReq;
+import cn.walmart.app.wemmodel.GoodsBannerBean;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -292,6 +294,8 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
         params.put("page", page);
         params.put("limit", 20);
         params.put("sortBy", 0);
+        Log.d("===评价入参==","=22="+params.toString());
+
         return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getCommonList(params)
@@ -326,6 +330,8 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                     return Observable.just(req);
                 })
                 .flatMap(it -> {
+                    Log.d("===req===","=="+new Gson().toJson(it));
+
                     if (it.isSuccess()) {
                         it.getData().removeIf(data -> data.getCount() <= 0);
                         return Observable.just(it);

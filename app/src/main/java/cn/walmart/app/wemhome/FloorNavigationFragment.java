@@ -39,12 +39,11 @@ import cn.walmart.app.wemother.floor.bean.FloorSelectorBean;
 import cn.walmart.app.wemother.floor.bean.FloorStoreListBean;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.globalshop.GlobalShopFragment;
-import cn.walmart.app.group.GroupFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
+import cn.walmart.app.wemother.globalshop.GlobalShopFragment;
+import cn.walmart.app.wemother.group.GroupFragment;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.GridItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 
@@ -312,9 +311,7 @@ public class FloorNavigationFragment extends BaseFragment {
             case 0: // 到家商家
                 start(HomeShopDetailsFragment.getInstance(String.valueOf(storeId)));
                 break;
-            case 3: // 服务类商家
-                start(NewServiceShopDetailFragment.getInstance(String.valueOf(storeId)));
-                break;
+
             case 1: // 实物类商家
             case 2: // 跨境购商家
             case 4: // 全平台

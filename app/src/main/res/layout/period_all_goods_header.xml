@@ -42,7 +42,7 @@
                 android:textColor="#222222"
                 android:textSize="@dimen/sp_14" />
 
-            <cn.walmart.app.widget.timber.TimerWidget
+            <cn.walmart.app.wemwidget.timber.TimerWidget
                 android:id="@+id/ly_active_timer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -115,7 +115,7 @@
         android:paddingRight="@dimen/dp_10"
         android:paddingBottom="8dp">
 
-        <cn.walmart.app.widget.TagTextView
+        <cn.walmart.app.wemwidget.TagTextView
             android:id="@+id/tv_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

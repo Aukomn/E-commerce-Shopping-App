@@ -24,18 +24,17 @@ import java.util.List;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
+
 import cn.walmart.app.databinding.FragmentOnlineOrderBinding;
-import cn.walmart.app.event.OrderEvent;
-import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.flutter.HyperFlutterActivity;
-import cn.walmart.app.location.LocationAddressInfo;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
+
 import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.wemother.QuickPagerAdapter;
+import cn.walmart.app.wemmodel.event.OrderEvent;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
+import cn.walmart.app.wemother.CmsFormatFragment;
 import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemusercenter.usercenter.fragment.CancellationAccountFragment;
+import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 import io.flutter.embedding.android.FlutterActivity;
 import me.yokeyword.fragmentation.ISupportFragment;
 

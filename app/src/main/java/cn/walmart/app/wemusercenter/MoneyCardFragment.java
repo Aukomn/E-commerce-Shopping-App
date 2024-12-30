@@ -1,6 +1,6 @@
 package cn.walmart.app.wemusercenter;
 
-import static cn.walmart.app.utils.StringUtil.floatToString;
+import static cn.walmart.app.wemutil.StringUtil.floatToString;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
@@ -56,21 +56,21 @@ import cn.walmart.app.base.network.HttpObserver2;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.dialog.AskDialog;
-import cn.walmart.app.event.MoneyCardEvent;
-import cn.walmart.app.launcher.ProtocolDetailActivity;
-import cn.walmart.app.launcher.bean.EntryTerm;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemwidget.dialog.AskDialog;
+import cn.walmart.app.wemmodel.event.MoneyCardEvent;
+import cn.walmart.app.base.launcher.ProtocolDetailActivity;
+import cn.walmart.app.wemmodel.EntryTerm;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemorder.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
-import cn.walmart.app.pay.fragment.PaymentResultFragment;
+import cn.walmart.app.wemother.pay.fragment.PaymentResultFragment;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
-import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
-import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
-import cn.walmart.app.utils.MySpannableString;
-import cn.walmart.app.wemusercenter.dialog.MoneyCardDialog;
+import cn.walmart.app.wemusercenter.usercenter.bean.MoneyCardItemBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.MoneySaveCardBean;
+import cn.walmart.app.wemutil.MySpannableString;
+import cn.walmart.app.wemusercenter.dialog.MoneyCardDialogCard;
 import cn.walmart.app.wemusercenter.dialog.PaymentMoneyCardPopup;
 import cn.walmart.app.wemutil.OtfUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -159,7 +159,7 @@ public class MoneyCardFragment extends BaseFragment {
     private boolean isRegister = false;//是否注册成功
     private boolean isLoop;//注册是否赠送省钱卡，赠送需要轮询请求接口刷新数据
     private int round = 0;//轮询次数
-    private MoneyCardDialog dialog;
+    private MoneyCardDialogCard dialog;
     private BaseFragment mFragment;
 
     @Override
@@ -352,7 +352,7 @@ public class MoneyCardFragment extends BaseFragment {
 
     private void showMoneyCardInfoDialog(MoneySaveCardBean bean) {
         if (dialog == null) {
-            dialog = new MoneyCardDialog(requireActivity()).setData(bean)
+            dialog = new MoneyCardDialogCard(requireActivity()).setData(bean)
                     .withNextClick(new View.OnClickListener() {
                         @Override
                         public void onClick(View v) {

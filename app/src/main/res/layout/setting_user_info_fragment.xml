@@ -65,7 +65,7 @@
                     android:textColor="#333333"
                     android:textSize="14sp" />
 
-                <cn.walmart.app.widget.SeaEditText
+                <cn.walmart.app.wemwidget.SeaEditText
                     android:id="@+id/et_cm_name"
                     android:layout_width="wrap_content"
                     android:layout_height="40dp"
@@ -83,7 +83,7 @@
                     android:textSize="14sp"
                     app:clear_icon="@mipmap/clear_btn">
 
-                </cn.walmart.app.widget.SeaEditText>
+                </cn.walmart.app.wemwidget.SeaEditText>
 
                 <ImageView
                     android:layout_width="wrap_content"
@@ -210,7 +210,7 @@
 
     </androidx.cardview.widget.CardView>
 
-    <cn.walmart.app.widget.StateButton
+    <cn.walmart.app.wemwidget.StateButton
         android:id="@+id/btn_commit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

@@ -90,7 +90,7 @@
         android:paddingRight="@dimen/dp_16"
         android:paddingBottom="@dimen/dp_14">
 
-        <cn.walmart.app.widget.SeaEditText
+        <cn.walmart.app.wemwidget.SeaEditText
             android:id="@+id/ed_annul"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -107,7 +107,7 @@
             android:textSize="16sp"
             app:clear_icon="@mipmap/clear_btn" />
 
-        <cn.walmart.app.login.fragment.CountDownTimerButton
+        <cn.walmart.app.wemother.login.fragment.CountDownTimerButton
             android:id="@+id/count_down_text"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
@@ -130,7 +130,7 @@
         android:textSize="12sp"
          />
 
-    <cn.walmart.app.widget.StateButton
+    <cn.walmart.app.wemwidget.StateButton
         android:id="@+id/bt_annul"
         android:layout_width="match_parent"
         android:layout_height="49dp"

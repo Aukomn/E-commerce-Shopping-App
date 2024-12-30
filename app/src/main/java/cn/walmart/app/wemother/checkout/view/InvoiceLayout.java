@@ -8,7 +8,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import cn.walmart.app.R;
-import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 
 import androidx.annotation.Nullable;

@@ -3,6 +3,7 @@ package cn.walmart.app.wemother.goods.detail.fragment;
 import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -37,11 +38,11 @@ import cn.walmart.app.wemother.goods.detail.model.EvaluateTag;
 import cn.walmart.app.wemother.goods.detail.model.ReviewsData;
 import cn.walmart.app.wemother.goods.detail.utils.ReviewsUtil;
 import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsReviewsViewModel;
-import cn.walmart.app.event.AddCartEvent;
-import cn.walmart.app.event.AddCartSuccessEvent;
-import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.wemmodel.event.AddCartEvent;
+import cn.walmart.app.wemmodel.event.AddCartSuccessEvent;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class GoodsReviewsFragment extends HyperBaseFragment {
@@ -191,22 +192,24 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
         }
         tagId = null;
         tagName = null;
-        switch (tag.getPosition()) {
-            case 0:
-                key = 0;
-                break;
-            case 1:
-                key = 2;
-                break;
-            case 2:
-                key = 3;
-                break;
-            default:
-                key = 4;
+        Log.d("===getPosition==",tag.getPosition()+"==="+tag.getKey());
+        key=Integer.parseInt(String.valueOf(tag.getKey()));
+//        switch (tag.getPosition()) {
+//            case 0:
+//                key = 0;
+//                break;
+//            case 1:
+//                key = 2;
+//                break;
+//            case 2:
+//                key = 3;
+//                break;
+//            default:
+//                key = 4;
                 tagId = tag.getEvaluateTagId();
                 tagName = tag.getEvaluateTagName();
-                break;
-        }
+//                break;
+//        }
         binding.srlRefresh.setEnableLoadMore(true);
         fetch();
     }
@@ -217,7 +220,7 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
         TextView tag = (TextView) getLayoutInflater().inflate(R.layout.layout_reviews_tag_item, binding.flex, false);
         tag.setText(String.format(Locale.getDefault(), "%s(%d)", tagName.trim(), it.getCount()));
         params.bottomMargin = getResources().getDimensionPixelSize(R.dimen.dp_12);
-        params.setMarginEnd(getResources().getDimensionPixelSize(R.dimen.dp_12));
+        params.setMarginEnd(getResources().getDimensionPixelSize(R.dimen.dp_8));
         tag.setLayoutParams(params);
         it.setPosition(position);
         tag.setOnClickListener(v -> setStyle(((EvaluateTag) v.getTag())));

@@ -43,28 +43,27 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
-import cn.walmart.app.globalshop.GlobalShopFragment;
-import cn.walmart.app.group.GroupFragment;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
+import cn.walmart.app.wemother.globalshop.GlobalShopFragment;
+import cn.walmart.app.wemother.group.GroupFragment;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.shop.bean.DetailPriceNewBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.wemcart.fragment.CartContainerFragment;
 import cn.walmart.app.wemother.search.model.CartListBean;
-import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
+import cn.walmart.app.wemmodel.ShareMoneyBean;
 import cn.walmart.app.wemother.search.adapter.PromotionGoodsAdapter;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.helper.IPromotionGoodsCallback;
 import cn.walmart.app.wemother.search.widget.CustomDrawerPopupView;
 import cn.walmart.app.wemother.search.widget.SortPop;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.Constants;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -773,11 +772,7 @@ public class PromotionGoodsFragment extends BaseFragment implements OnRefreshLis
     private void setdata(List<GoodsSearchBean.ProductList> itemList) {
         refreshLayout.finishRefresh();//完成刷新
         refreshLayout.finishLoadMore();
-        if (itemList == null || itemList.isEmpty()) {
-            refreshLayout.setEnableLoadMore(false);
-        } else {
-            refreshLayout.setEnableLoadMore(true);
-        }
+        refreshLayout.setEnableLoadMore(itemList != null && !itemList.isEmpty());
         if (page == 1) {
             linearGoodsAdapter.setNewData(itemList);
         } else {
@@ -877,9 +872,7 @@ public class PromotionGoodsFragment extends BaseFragment implements OnRefreshLis
                 case 0: // 到家商家
                     start(HomeShopDetailsFragment.getInstance(String.valueOf(data.getStoreId())));
                     break;
-                case 3: // 服务类商家
-                    start(NewServiceShopDetailFragment.getInstance(String.valueOf(data.getStoreId())));
-                    break;
+
                 case 1: // 实物类商家
                 case 2: // 跨境购商家
                 case 4: // 全平台
