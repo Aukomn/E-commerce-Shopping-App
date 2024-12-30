@@ -9,6 +9,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.text.TextUtils;
+import android.util.ArrayMap;
 import android.util.Log;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -658,6 +659,19 @@ public class UserCenterFragment extends BaseFragment {
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
+
+        Map<String, Object> params = new ArrayMap<>();
+        params.put("pageNum", mPageNum);
+        params.put("pageSize", 10);
+        params.put("sequenceId", sequenceId);
+        params.put("longitude", latLng == null ? 0 : latLng.longitude);
+        params.put("latitude", latLng == null ? 0 : latLng.latitude);
+        params.put("areaCode", areaCode);
+        params.put("historyType", 0);
+        params.put("preview", 1);
+        params.put("searchRequestType", 10);
+        params.put("positioner", positioner);
+
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
 //            mGoodsListAdapter.setNewData(null);
             smartRefreshLayout.setEnableLoadMore(false);
@@ -665,7 +679,8 @@ public class UserCenterFragment extends BaseFragment {
 //            return;
         }
         RetrofitClient.getInstance().getNewApiService()
-                .reviewSearch(mPageNum, 10, sequenceId, latLng == null ? 0 : latLng.longitude, latLng == null ? 0 : latLng.latitude, areaCode, 0, 1, 10, positioner)
+//                .reviewSearch(mPageNum, 10, sequenceId, latLng == null ? 0 : latLng.longitude, latLng == null ? 0 : latLng.latitude, areaCode, 0, 1, 10, positioner)
+                .reviewSearch(params)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())

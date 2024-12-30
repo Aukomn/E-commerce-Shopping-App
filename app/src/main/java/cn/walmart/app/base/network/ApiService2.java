@@ -2781,18 +2781,18 @@ public interface ApiService2 {
     @POST("/search/frontapi/search/list")
     Observable<BaseReq<SearchEntity>> search(@Body Map<String, Object> params);
 
-    @GET("/search/frontapi/search/list")
-    Observable<ResultCode<UserCenterTuiJianBean>> reviewSearch(
-            @Query("pageNum") int pageNum,
-            @Query("pageSize") int pageSize,
-            @Query("sequenceId") String sequenceId,
-            @Query("longitude") double longitude,
-            @Query("latitude") double latitude,
-            @Query("areaCode") String areaCode,
-            @Query("historyType") int historyType,
-            @Query("preview") int preview,
-            @Query("searchRequestType") int searchRequestType,
-            @Query("positioner") String positioner);
+    @POST("/search/frontapi/search/list")
+    Observable<ResultCode<UserCenterTuiJianBean>> reviewSearch(@Body Map<String, Object> params);
+//            @Query("pageNum") int pageNum,
+//            @Query("pageSize") int pageSize,
+//            @Query("sequenceId") String sequenceId,
+//            @Query("longitude") double longitude,
+//            @Query("latitude") double latitude,
+//            @Query("areaCode") String areaCode,
+//            @Query("historyType") int historyType,
+//            @Query("preview") int preview,
+//            @Query("searchRequestType") int searchRequestType,
+//            @Query("positioner") String positioner);
 
     @GET("ouser-web/admin/getEncryption")
     Observable<EncryptionBean> getEncryption();
