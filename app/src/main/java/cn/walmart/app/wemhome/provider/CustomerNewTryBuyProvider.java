@@ -374,7 +374,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 }
             }
             ImageView ivAddCart = holder.getView(R.id.ivAddBack);
-            if (TextUtils.isEmpty(item.getAddButtonColor())) {
+            if (!TextUtils.isEmpty(item.getAddButtonColor())) {
                 ivAddCart.setColorFilter(Color.parseColor(item.getAddButtonColor()), PorterDuff.Mode.SRC_IN);
             }
             TextView tv_goods_count = holder.getView(R.id.tv_goods_count);
