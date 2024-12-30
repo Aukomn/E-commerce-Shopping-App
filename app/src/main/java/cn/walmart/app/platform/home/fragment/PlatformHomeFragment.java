@@ -487,12 +487,16 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#ffffff").init();
+    }
+
+    @Override
     public void onSupportVisible() {
         super.onSupportVisible();
-        setStatusBarColor();
         ImmersionBar.with(this).titleBar(R.id.titleBar).init();
-
-
+        setStatusBarColor();
         if (isHomeModel) {
             // 首页悬浮活动按钮弹窗查询
             ShareInfo info = ShareInfo.getInstance();
@@ -538,7 +542,8 @@ public class PlatformHomeFragment extends BaseFragment {
                 ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(statusBarColor).init();
                 mSearchBarLy_style_A.setBackgroundColor(Color.parseColor(statusBarColor));
             } else {
-                ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#0787F3").init();
+                //ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#0787F3").init();
+                StatusTopBar(true);
             }
         }
 
@@ -688,16 +693,17 @@ public class PlatformHomeFragment extends BaseFragment {
                     }
                 }
 
-                LinearLayoutManager layoutManager = (LinearLayoutManager) mContainerRV.getLayoutManager();
-                View tabsIndexView = layoutManager.getChildAt(tabsIndex);
-                if (tabsIndexView != null) {
-                    int[] location = new int[2];
-                    tabsIndexView.getLocationOnScreen(location);
-                    tabsIndexY = location[1];
-                } else {
-                    tabsIndexY = categoryFilterY + 1;
+                if (mContainerRV != null){
+                    LinearLayoutManager layoutManager = (LinearLayoutManager) mContainerRV.getLayoutManager();
+                    View tabsIndexView = layoutManager.getChildAt(tabsIndex);
+                    if (tabsIndexView != null) {
+                        int[] location = new int[2];
+                        tabsIndexView.getLocationOnScreen(location);
+                        tabsIndexY = location[1];
+                    } else {
+                        tabsIndexY = categoryFilterY + 1;
+                    }
                 }
-
             }
 //            if (!positionList.isEmpty() && tabsTopHeight > 0 && (dy / 0.65f - categoryHeight) > tabsTopHeight) {
             if (categoryFilterY > 0 && categoryFilterY > tabsIndexY) {
@@ -1533,7 +1539,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     }
                 });
                 statusBarStyle = style;
-                ImmersionBar.with(this).titleBar(R.id.titleBar).init();
+                //ImmersionBar.with(this).titleBar(R.id.titleBar).init();
             }
 
             if (backgroundBean != null && !hasBackgroundImg) {
@@ -1543,7 +1549,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     statusBarColor = color;
                     setStatusBarColor();
                 } else {
-                    ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#ffffff").init();
+                    StatusTopBar(true);
                 }
 
             }
