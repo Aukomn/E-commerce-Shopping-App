@@ -916,7 +916,9 @@ public class PlatformHomeFragment extends BaseFragment {
                 super.onRefresh(refreshLayout);
                 //上拉刷新，获取首页组件
                 getWidgetsInfo(true, type, id);
-                mRefreshLy.finishRefresh(1500);
+                if (mRefreshLy != null){
+                    mRefreshLy.finishRefresh(1500);
+                }
             }
 
             @RequiresApi(api = Build.VERSION_CODES.O)
@@ -925,7 +927,9 @@ public class PlatformHomeFragment extends BaseFragment {
                 super.onLoadMore(refreshLayout);
                 mCmsHomeAdapter.load(lastCmsTypeNum);
                 //加载更多,加载更多商品
-                mRefreshLy.finishLoadMore(1000);
+                if (mRefreshLy != null){
+                    mRefreshLy.finishLoadMore(1000);
+                }
             }
         });
     }
