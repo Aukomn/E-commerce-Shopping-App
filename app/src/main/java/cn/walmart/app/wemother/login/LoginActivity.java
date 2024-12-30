@@ -14,7 +14,6 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
-import android.view.GestureDetector;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -120,17 +119,21 @@ public class LoginActivity extends HyperBaseActivity {
     @SuppressLint("ClickableViewAccessibility")
     private void initListener() {
         binding.getRoot().setOnTouchListener(new View.OnTouchListener() {
-            private final GestureDetector mGestureDetector = new GestureDetector(LoginActivity.this, new GestureDetector.SimpleOnGestureListener() {
-                @Override
-                public boolean onSingleTapUp(@NonNull MotionEvent e) {
-                    KeyboardUtils.hideKeyboard(LoginActivity.this);
-                    return true;
-                }
-            });
+            private boolean newRound = true;
+
             @Override
             public boolean onTouch(View v, MotionEvent event) {
-                mGestureDetector.onTouchEvent(event);
-                return true;
+                if (event.getAction() == MotionEvent.ACTION_MOVE) {
+                    if (newRound) {
+                        newRound = false;
+                        KeyboardUtils.hideSoftInput(LoginActivity.this);
+                    }
+                }
+                if (event.getAction() == MotionEvent.ACTION_UP || event.getAction() == MotionEvent.ACTION_CANCEL) {
+                    KeyboardUtils.hideSoftInput(LoginActivity.this);
+                    newRound = true;
+                }
+                return false;
             }
         });
 

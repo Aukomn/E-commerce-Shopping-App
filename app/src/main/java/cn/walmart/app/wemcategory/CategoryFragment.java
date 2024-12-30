@@ -347,12 +347,37 @@ public class CategoryFragment extends BaseFragment {
             List<CategoryEntity.CategoryList> data = primaryCategoryAdapter.getData();
             CategoryPopup.showAllPrimaryCategory(requireContext(), binding.llQuery, data, (item, position) -> {
 
+                //                firstIndex = position;
+//                updateFirstData();
+//                params.setNavCategoryIds(item.getId());
+//                params.firstPage();
+//
+//                binding.rvCategory.post(() -> mViewModel.getNextLevelCateList(CategoryFragment.this, item.getId()));
+
+
+                //获取分类刷新筛选标签
+                setSelectTagNewStatue();
+                //  刷新二级分类列表、三级分类列表 、 商品列表数据
+                mViewModel.isNewProduct = 1;
+                mViewModel.isHaveNext = 0;
+                mViewModel.sequenceId = "";
+                params.setSequenceId("");
+                params.setField(null);
+
                 firstIndex = position;
                 updateFirstData();
-                params.setNavCategoryIds(item.getId());
+                //params.setNavCategoryIds(item.getId());
+                Long id = primaryCategoryAdapter.getItem(position).getId();
+                params.setNavCategoryIds(id);
                 params.firstPage();
 
-                binding.rvCategory.post(() -> mViewModel.getNextLevelCateList(CategoryFragment.this, item.getId()));
+                //binding.rvCategory.post(() -> mViewModel.getNextLevelCateList(CategoryFragment.this, item.getId()));
+                params.setFirstFrontCateIds(String.valueOf(id));
+                secondIndex = 0;
+                threeIndex = 0;
+                secondaryCategoryAdapter.setNewData(null);
+                threeCategoryAdapter.setNewData(null);
+                mViewModel.getNextLevelCateList(CategoryFragment.this, id);
             });
         });
 
