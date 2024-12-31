@@ -75,37 +75,41 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         ImageView ivAddBtn = holder.getView(R.id.ivAddBtn);
 //        Glide.with(ivPic).clear(ivPic);
 //        if (!TextUtils.isEmpty(item.getPictureUrl())) {
-            //Glide.with(mContext).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
+        //Glide.with(mContext).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
 //            ivPic.setImageResource(R.drawable.image_product_placeholder);
-            Glide.with(mContext).asBitmap().load(item.getPictureUrl())
-                    .placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder)
-                    .addListener(new RequestListener<Bitmap>() {
-                        @Override
-                        public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Bitmap> target, boolean isFirstResource) {
-                            ViewGroup.LayoutParams params = ivPic.getLayoutParams();
-                            params.width = itemWidth;
-                            params.height = itemWidth;
-                            ivPic.setLayoutParams(params);
-                            return false;
-                        }
 
-                        @Override
-                        public boolean onResourceReady(Bitmap resource, Object model, Target<Bitmap> target, DataSource dataSource, boolean isFirstResource) {
-                            int width = resource.getWidth();
-                            int height = resource.getHeight();
-                            ViewGroup.LayoutParams params = ivPic.getLayoutParams();
-                            params.width = itemWidth;
-                            params.height = (int) (((float) itemWidth) / width * height);
-                            ivPic.setLayoutParams(params);
-                            ivPic.post(new Runnable() {
-                                @Override
-                                public void run() {
-                                    Glide.with(mContext).load(item.getPictureUrl()).placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder).into(ivPic);
-                                }
-                            });
-                            return false;
-                        }
-                    }).into(ivPic);
+        Glide.with(mContext).load(item.getPictureUrl() + "?eo-img.resize=w/200")
+                .placeholder(R.drawable.image_product_placeholder).error(R.drawable.image_product_placeholder)
+                .addListener(new RequestListener<Drawable>() {
+                    @Override
+                    public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
+                        ViewGroup.LayoutParams params = ivPic.getLayoutParams();
+                        params.width = itemWidth;
+                        params.height = itemWidth;
+                        ivPic.setLayoutParams(params);
+                        return false;
+                    }
+
+                    @Override
+                    public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
+                        int width = resource.getIntrinsicWidth();
+                        int height = resource.getIntrinsicHeight();
+                        ViewGroup.LayoutParams params = ivPic.getLayoutParams();
+                        params.width = itemWidth;
+                        params.height = (int) (((float) itemWidth) / width * height);
+                        ivPic.setLayoutParams(params);
+                        ivPic.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                Glide.with(mContext).load(item.getPictureUrl())
+                                        .override(params.width, params.height)
+                                        .placeholder(resource)
+                                        .error(R.drawable.image_product_placeholder).into(ivPic);
+                            }
+                        });
+                        return false;
+                    }
+                }).into(ivPic);
 //            ivPic.setLayoutParams(params);
 //        } else {
 //            Glide.with(mContext).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
@@ -132,7 +136,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             } else {
                 llCoupon1.setVisibility(View.GONE);
             }
-            float w2  = 0;
+            float w2 = 0;
             if (item.getGoodsCoupons().size() > 1) {
                 GoodsListItemBean.GoodsCouponItemBean coupon = item.getGoodsCoupons().get(1);
                 if (coupon.getType() == 1) {
@@ -143,10 +147,10 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             } else {
                 llCoupon2.setVisibility(View.GONE);
             }
-            if (deW+w1+w2 > itemWidth - ScreenUtils.dp2px(16)){
+            if (deW + w1 + w2 > itemWidth - ScreenUtils.dp2px(16)) {
                 llCoupon2.setVisibility(View.GONE);
             }
-            if (deW+w1 > itemWidth - ScreenUtils.dp2px(16)){
+            if (deW + w1 > itemWidth - ScreenUtils.dp2px(16)) {
                 llCoupon1.setVisibility(View.GONE);
             }
         } else {
@@ -166,9 +170,9 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         }
         tvPrice.setTypeface(OtfUtil.getBogleBold());
         tvPrice.setText(mySpan);
-        if (!TextUtils.isEmpty(item.getGoodsUnit())){
-            setText(holder.getView(R.id.tvGoodsUnit), "/"+item.getGoodsUnit());
-        }else {
+        if (!TextUtils.isEmpty(item.getGoodsUnit())) {
+            setText(holder.getView(R.id.tvGoodsUnit), "/" + item.getGoodsUnit());
+        } else {
             setText(holder.getView(R.id.tvGoodsUnit), "");
         }
         if (0 < item.getStrikePrice()) {

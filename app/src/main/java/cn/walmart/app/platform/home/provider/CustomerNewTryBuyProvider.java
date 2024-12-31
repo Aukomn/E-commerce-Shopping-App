@@ -60,6 +60,7 @@ import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
+import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.utils.DialogUtil;
@@ -371,12 +372,14 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         @Override
         protected void convert(@NonNull BaseViewHolderExt holder, GoodModuleDataBean.ListObj item) {
             ImageView imageView = holder.getView(R.id.iv_home_new_customer_shopping);
+
+           int width= DisplayUtil.dip2px(mContext,104);
             if (null != item.getPicUrl() && !"null".equals(item.getPicUrl())) {
                 if (item.getPicRadius() > 0) {
                     RequestOptions options = new RequestOptions().transform(new RoundedCorners(item.getPicRadius()));
-                    Glide.with(mContext).applyDefaultRequestOptions(options).load(item.getPicUrl()).placeholder(R.drawable.image_product_placeholder).into(imageView);
+                    Glide.with(mContext).applyDefaultRequestOptions(options).load(item.getPicUrl()+"?eo-img.resize=w/"+width).override(width,width).placeholder(R.drawable.image_product_placeholder).into(imageView);
                 } else {
-                    Glide.with(mContext).load(item.getPicUrl()).placeholder(R.drawable.image_product_placeholder).into(imageView);
+                    Glide.with(mContext).load(item.getPicUrl()+"?eo-img.resize=w/"+width).override(width,width).placeholder(R.drawable.image_product_placeholder).into(imageView);
                 }
             }
             ImageView ivAddCart = holder.getView(R.id.ivAddBack);
