@@ -96,15 +96,6 @@ android {
     buildFeatures {
         viewBinding true
     }
-
-    configurations.all {
-        resolutionStrategy {
-            force 'androidx.core:core:1.8.0'
-            force 'androidx.fragment:fragment:1.1.0'
-            force 'androidx.appcompat:appcompat:1.2.0'
-        }
-    }
-
 }
 //修复 butterknife 与 jdk 17 版本冲突
 tasks.withType(JavaCompile).configureEach {
