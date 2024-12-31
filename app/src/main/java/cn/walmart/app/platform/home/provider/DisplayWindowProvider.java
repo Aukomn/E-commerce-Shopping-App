@@ -310,6 +310,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             ImageView ivName = v.findViewById(R.id.ivName);
             TextView tvSlogan = v.findViewById(R.id.tvSlogan);
             MagicCubeDataBean bean = listBean.get(0);
+            link = bean.getLink();
             if (bean.getBgStyle() == 1) {
                 int[] colors = new int[]{
                         Color.parseColor(bean.getBgColor()),
@@ -374,10 +375,11 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             banner.setAdapter(bannerItemAdapter);
             bannerList.add(banner);
         }
+        LinkBean finalLink = link;
         v.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                LinkDataUtil.setLinkClick(mFragment, link);
+                LinkDataUtil.setLinkClick(mFragment, finalLink);
             }
         });
         return v;
