@@ -9,16 +9,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.wemorder.order.aftersales.bean.RefundCauseBean;
-import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSalesDetailFragment;
-import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSalesListFragment;
-import cn.walmart.app.wemorder.order.platform.bean.OnSiteInfoBean;
-import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemwidget.StateButton;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -27,6 +17,16 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemorder.order.aftersales.bean.RefundCauseBean;
+import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSalesDetailFragment;
+import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSalesListFragment;
+import cn.walmart.app.wemorder.order.platform.bean.OnSiteInfoBean;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.StateButton;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;

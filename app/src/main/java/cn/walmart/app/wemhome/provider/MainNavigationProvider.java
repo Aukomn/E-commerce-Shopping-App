@@ -26,23 +26,23 @@ import com.chad.library.adapter.base.provider.BaseItemProvider;
 import java.util.ArrayList;
 import java.util.List;
 
-import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.wemwidget.NoScrollLayoutManager;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.adapter.MainNavAdapter;
 import cn.walmart.app.wemhome.adapter.MainNavigationListAdapter;
-import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemhome.bean.ListBean;
 import cn.walmart.app.wemhome.bean.MainNavAdapterBean;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
-import cn.walmart.app.wemwidget.RefBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemutil.ColorUtil;
+import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
-import cn.walmart.app.wemwidget.GridItemDecoration;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.GridItemDecoration;
+import cn.walmart.app.wemwidget.LinkBean;
+import cn.walmart.app.wemwidget.NoScrollLayoutManager;
+import cn.walmart.app.wemwidget.RefBean;
 
 /**
  * 首页金刚区组件（大金刚+小金刚）

@@ -1,11 +1,11 @@
 package cn.walmart.app.wemmodel;
 
+import java.util.List;
+
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
-import cn.walmart.app.wemother.shop.bean.DetailPriceBean;
 import cn.walmart.app.wemhome.bean.GoodsDistanceBean;
 import cn.walmart.app.wemhome.bean.PriceNewBean;
-
-import java.util.List;
+import cn.walmart.app.wemother.shop.bean.DetailPriceBean;
 
 public class GoodModuleDataBean {
 

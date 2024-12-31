@@ -26,12 +26,12 @@ import java.util.Arrays;
 
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.LayoutStandardBottomSheetBinding;
+import cn.walmart.app.wemmodel.event.AddCartEvent;
+import cn.walmart.app.wemother.goods.detail.adapter.StandardAdapter;
 import cn.walmart.app.wemother.goods.detail.model.StandardStepView;
 import cn.walmart.app.wemother.goods.detail.model.StandardUI;
 import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsDetailViewModel;
-import cn.walmart.app.wemother.goods.detail.adapter.StandardAdapter;
 import cn.walmart.app.wemutil.AmountUtil;
-import cn.walmart.app.wemmodel.event.AddCartEvent;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
 public class StandardBottomSheet extends BottomSheetDialogFragment {

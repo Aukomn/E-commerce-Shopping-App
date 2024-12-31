@@ -2,10 +2,9 @@ package cn.walmart.app.wemmodel;
 
 import android.text.TextUtils;
 
+import java.util.List;
 
 import cn.walmart.app.wemother.shop.bean.ShopType;
-
-import java.util.List;
 
 public class ShopVO {
 

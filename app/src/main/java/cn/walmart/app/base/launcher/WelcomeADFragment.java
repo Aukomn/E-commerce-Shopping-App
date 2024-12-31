@@ -8,15 +8,15 @@ import android.widget.ImageView;
 import androidx.annotation.Nullable;
 
 import com.bumptech.glide.Glide;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.wemmodel.ADInfoPhp;
-import cn.walmart.app.wemother.login.fragment.SplashCountDownTimerButton;
-import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.wemhome.WidgetsSkipHelper;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.wemhome.WidgetsSkipHelper;
+import cn.walmart.app.wemmodel.ADInfoPhp;
+import cn.walmart.app.wemother.login.fragment.SplashCountDownTimerButton;
 
 public class WelcomeADFragment extends BaseFragment {
     @BindView(R.id.ly_splash_banner)

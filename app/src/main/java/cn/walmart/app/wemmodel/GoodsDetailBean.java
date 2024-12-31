@@ -3,19 +3,20 @@ package cn.walmart.app.wemmodel;
 import android.text.TextUtils;
 
 import com.chad.library.adapter.base.entity.MultiItemEntity;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import cn.walmart.app.base.network.CouponBean;
+import cn.walmart.app.wemcart.bean.PromiseVO;
+import cn.walmart.app.wemhome.bean.BatchpriceVO;
+import cn.walmart.app.wemorder.order.groupbuy.bean.SearchSelfStationBean;
+import cn.walmart.app.wemother.search.bean.ShopBean;
 import cn.walmart.app.wemother.shop.bean.MerchantProductBean;
 import cn.walmart.app.wemother.shop.bean.PromotionBean;
 import cn.walmart.app.wemother.shop.bean.PromotionRule;
 import cn.walmart.app.wemother.shop.bean.TypeOfOperationBean;
-import cn.walmart.app.wemorder.order.groupbuy.bean.SearchSelfStationBean;
-import cn.walmart.app.wemcart.bean.PromiseVO;
-import cn.walmart.app.wemhome.bean.BatchpriceVO;
-import cn.walmart.app.wemother.search.bean.ShopBean;
 import cn.walmart.app.wemother.shop.shopdetails.bean.ShopCommentBean;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class GoodsDetailBean implements MultiItemEntity {
     public static final int TYPE_BANNER = 0;

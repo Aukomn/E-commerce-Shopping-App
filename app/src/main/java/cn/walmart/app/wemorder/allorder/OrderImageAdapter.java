@@ -7,6 +7,7 @@ import androidx.annotation.NonNull;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+
 import cn.walmart.app.R;
 import cn.walmart.app.wemorder.allorder.bean.OrderListEntity;
 import cn.walmart.app.wemutil.GlideUtils;

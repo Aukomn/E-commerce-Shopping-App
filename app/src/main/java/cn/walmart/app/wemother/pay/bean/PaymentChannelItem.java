@@ -2,8 +2,8 @@ package cn.walmart.app.wemother.pay.bean;
 
 import com.chad.library.adapter.base.entity.SectionMultiEntity;
 
-import cn.walmart.app.wemother.pay.model.LiansPaymentChannelVO;
 import cn.walmart.app.wemmodel.PaymentChannelVO;
+import cn.walmart.app.wemother.pay.model.LiansPaymentChannelVO;
 
 public class PaymentChannelItem extends SectionMultiEntity<PaymentChannelVO> {
 

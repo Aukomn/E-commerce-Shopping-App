@@ -3,27 +3,26 @@ package cn.walmart.app.wemutil;
 import android.annotation.SuppressLint;
 import android.text.TextUtils;
 
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.wemmodel.JiGuangMsgBean;
-import cn.walmart.app.wemother.MyCouponFragment;
-import cn.walmart.app.wemmodel.event.TabBarEvent;
-import cn.walmart.app.wemother.group.fragment.PeriodAllGoodsFragment;
-import cn.walmart.app.wemother.messagecenter.fragment.MessageCenterFragment;
-import cn.walmart.app.wemorder.order.aftersales.fragment.RefundDetailFragment;
-import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
-import cn.walmart.app.wemorder.order.paybill.fragment.PayBillOrderDetailFragment;
-import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
-import cn.walmart.app.wemorder.order.service.fragment.ServiceOrderDetailFragment;
-import cn.walmart.app.wemother.pay.fragment.PaymentFragment;
-import cn.walmart.app.wemhome.MainFragment;
-
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.HashMap;
 import java.util.Map;
 
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.wemmodel.JiGuangMsgBean;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
+import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
+import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
+import cn.walmart.app.wemorder.order.aftersales.fragment.RefundDetailFragment;
+import cn.walmart.app.wemorder.order.paybill.fragment.PayBillOrderDetailFragment;
+import cn.walmart.app.wemorder.order.service.fragment.ServiceOrderDetailFragment;
+import cn.walmart.app.wemother.MyCouponFragment;
+import cn.walmart.app.wemother.group.fragment.PeriodAllGoodsFragment;
+import cn.walmart.app.wemother.messagecenter.fragment.MessageCenterFragment;
+import cn.walmart.app.wemother.pay.fragment.PaymentFragment;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;

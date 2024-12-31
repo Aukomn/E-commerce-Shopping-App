@@ -42,14 +42,14 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
-import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemmodel.location.CityChoiceInfo;
-import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemhome.selectcity.binding.Bind;
 import cn.walmart.app.wemhome.selectcity.binding.ViewBinder;
 import cn.walmart.app.wemhome.selectcity.model.CityEntity;
 import cn.walmart.app.wemhome.selectcity.utils.JsonReadUtil;
 import cn.walmart.app.wemhome.selectcity.view.LetterListView;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.location.CityChoiceInfo;
+import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.KeyboardUtils;
 import cn.walmart.app.wemwidget.SeaEditText;

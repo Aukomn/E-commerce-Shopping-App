@@ -8,11 +8,11 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 
 import com.gyf.immersionbar.ImmersionBar;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
 
 public class VipAgreementInfoFragment extends BaseFragment {
 

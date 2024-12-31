@@ -11,6 +11,11 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -21,11 +26,6 @@ import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import butterknife.BindView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

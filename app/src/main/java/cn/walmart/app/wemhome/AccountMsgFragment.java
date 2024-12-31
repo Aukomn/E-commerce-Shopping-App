@@ -8,8 +8,8 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import org.greenrobot.eventbus.EventBus;
 
 import cn.walmart.app.R;
-import cn.walmart.app.wemother.MyCouponFragment;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
+import cn.walmart.app.wemother.MyCouponFragment;
 import cn.walmart.app.wemother.messagecenter.adapter.AccountMsgAdapter;
 import cn.walmart.app.wemother.messagecenter.adapter.PrivateMsgType;
 import cn.walmart.app.wemother.messagecenter.model.entity.OrderSectionEntity;

@@ -11,17 +11,17 @@ import com.chad.library.adapter.base.MultipleItemRvAdapter;
 import java.util.List;
 
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemhome.PlatformHomeFragment;
+import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemhome.provider.BlankSpaceProvider;
-import cn.walmart.app.wemhome.PlatformHomeFragment;
-import cn.walmart.app.wemhome.provider.RichTextProvider;
-import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.provider.CouponProvider;
 import cn.walmart.app.wemhome.provider.CustomerNewTryBuyProvider;
 import cn.walmart.app.wemhome.provider.DisplayWindowProvider;
 import cn.walmart.app.wemhome.provider.GoodsTwoClownProvider;
 import cn.walmart.app.wemhome.provider.HeatMapProvider;
 import cn.walmart.app.wemhome.provider.MainNavigationProvider;
+import cn.walmart.app.wemhome.provider.RichTextProvider;
 import cn.walmart.app.wemhome.provider.WidgetsTabsProvider;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 

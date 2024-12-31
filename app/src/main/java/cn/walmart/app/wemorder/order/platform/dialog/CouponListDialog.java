@@ -15,31 +15,31 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.DialogFragment;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+
 import com.flyco.tablayout.CommonTabLayout;
 import com.flyco.tablayout.listener.CustomTabEntity;
-
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.wemutil.constant.SysGlobal;
-import cn.walmart.app.wemother.group.widget.NoScrollViewPager2;
-import cn.walmart.app.wemorder.order.platform.bean.AllCouponPagingBean;
-import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
-import cn.walmart.app.wemorder.order.platform.fragment.CouponListFragment;
-import cn.walmart.app.wemutil.ScreenUtil;
-import cn.walmart.app.wemwidget.tabbar.TabEntity;
-import cn.walmart.app.wemwidget.tabbar.listener.OnSimpleTabSelectListener;
-import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.fragment.app.DialogFragment;
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemorder.order.platform.bean.AllCouponPagingBean;
+import cn.walmart.app.wemorder.order.platform.fragment.CouponListFragment;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
+import cn.walmart.app.wemother.group.widget.NoScrollViewPager2;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.constant.SysGlobal;
+import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
+import cn.walmart.app.wemwidget.tabbar.TabEntity;
+import cn.walmart.app.wemwidget.tabbar.listener.OnSimpleTabSelectListener;
 
 /**
  * ClassName: CouponDilaog

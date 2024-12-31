@@ -40,15 +40,11 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
-
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.shuyu.gsyvideoplayer.utils.NetworkUtils;
-
 import com.trello.rxlifecycle3.android.FragmentEvent;
-
-
 
 import java.io.File;
 import java.io.IOException;
@@ -63,21 +59,21 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
-import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSaleDetailsFragment;
-import cn.walmart.app.wemother.address.viewmodel.AddressViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.wemmodel.location.CurrentAddressInfo;
-import cn.walmart.app.wemorder.order.aftersales.bean.MyreverseordercenterBean;
-import cn.walmart.app.wemorder.dialog.ApplySaleOrderReasonDialog1;
-import cn.walmart.app.wemorder.dialog.StoreaAddressDialog;
-import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
-import cn.walmart.app.wemorder.allorder.bean.MyreverseordercenterRequest;
 import cn.walmart.app.wemorder.aftersale.adapter.ChooseAfterSalesAdapter;
 import cn.walmart.app.wemorder.aftersale.adapter.SelectPicAdapter;
+import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
+import cn.walmart.app.wemorder.allorder.bean.MyreverseordercenterRequest;
+import cn.walmart.app.wemorder.dialog.ApplySaleOrderReasonDialog1;
+import cn.walmart.app.wemorder.dialog.StoreaAddressDialog;
+import cn.walmart.app.wemorder.order.aftersales.bean.MyreverseordercenterBean;
+import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSaleDetailsFragment;
 import cn.walmart.app.wemorder.order.platform.bean.CancelOrderReason;
-import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemother.address.viewmodel.AddressViewModel;
 import cn.walmart.app.wemusercenter.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.wemutil.BigDecimalUtils;
 import cn.walmart.app.wemutil.DialogUtil;

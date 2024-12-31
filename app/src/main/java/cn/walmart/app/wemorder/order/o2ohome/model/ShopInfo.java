@@ -5,9 +5,6 @@ import android.os.Parcelable;
 
 import com.amap.api.maps2d.AMapUtils;
 import com.amap.api.maps2d.model.LatLng;
-import cn.walmart.app.wemutil.AppUtil;
-import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemutil.TimeUtils;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -16,6 +13,10 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
+
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.TimeUtils;
 
 //店铺信息
 public class ShopInfo implements Parcelable {

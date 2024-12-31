@@ -27,14 +27,15 @@ import com.nostra13.universalimageloader.core.download.BaseImageDownloader;
 import com.nostra13.universalimageloader.core.imageaware.ImageAware;
 import com.nostra13.universalimageloader.core.imageaware.ImageViewAware;
 import com.nostra13.universalimageloader.core.listener.ImageLoadingListener;
-import cn.walmart.app.R;
-import cn.walmart.app.wemutil.constant.AppConstant;
-import cn.walmart.app.wemwidget.drawable.CornerBorderDrawable;
 
 import java.io.File;
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.URL;
+
+import cn.walmart.app.R;
+import cn.walmart.app.wemutil.constant.AppConstant;
+import cn.walmart.app.wemwidget.drawable.CornerBorderDrawable;
 
 /**
  * 图片加载工具类

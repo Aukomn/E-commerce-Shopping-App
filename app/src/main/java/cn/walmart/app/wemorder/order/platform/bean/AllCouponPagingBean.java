@@ -1,8 +1,8 @@
 package cn.walmart.app.wemorder.order.platform.bean;
 
-import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
-
 import java.util.List;
+
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
 
 public class AllCouponPagingBean {
 

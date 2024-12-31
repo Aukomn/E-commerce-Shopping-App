@@ -32,18 +32,18 @@ import java.util.List;
 import java.util.Objects;
 
 import cn.walmart.app.R;
-import cn.walmart.app.wemother.coupon.MyCouponDetail2Fragment;
 import cn.walmart.app.databinding.LayoutCouponBottomSheetBinding;
 import cn.walmart.app.databinding.LayoutGoodsCouponItemBinding;
-import cn.walmart.app.wemutil.MoneyTextUtils;
+import cn.walmart.app.wemother.coupon.MyCouponDetail2Fragment;
 import cn.walmart.app.wemother.goods.detail.model.CouponTag;
 import cn.walmart.app.wemother.goods.detail.model.RespCouponTag;
-import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsDetailViewModel;
+import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.LoginActivity;
-import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
+import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemutil.MoneyTextUtils;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import me.yokeyword.fragmentation.SupportFragment;
 

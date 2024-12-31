@@ -25,12 +25,12 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import org.greenrobot.eventbus.EventBus;
 
 import cn.walmart.app.R;
-import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemorder.allorder.bean.OrderListEntity;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.GlideUtils;
 import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
 import cn.walmart.app.wemwidget.timber.TimerWidget;
 
 public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHolder> {

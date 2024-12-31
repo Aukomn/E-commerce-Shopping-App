@@ -17,20 +17,8 @@ import androidx.fragment.app.Fragment;
 import com.google.android.flexbox.FlexDirection;
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
-import cn.walmart.app.R;
-import cn.walmart.app.wemother.search.model.CartListBean;
-import cn.walmart.app.wemother.group.adapter.CenterGuiGeAdapter;
-import cn.walmart.app.wemmodel.GuiGeBean;
-import cn.walmart.app.wemmodel.GuiGePriceBean;
-import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
-import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemwidget.business.BuyWidget;
-import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
 
 import org.jetbrains.annotations.NotNull;
-import cn.walmart.app.wemutil.BigDecimalUtils;
-import cn.walmart.app.wemwidget.view.MaxHeightRecyclerView;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -39,6 +27,18 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
+import cn.walmart.app.R;
+import cn.walmart.app.wemmodel.GuiGeBean;
+import cn.walmart.app.wemmodel.GuiGePriceBean;
+import cn.walmart.app.wemother.group.adapter.CenterGuiGeAdapter;
+import cn.walmart.app.wemother.search.model.CartListBean;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
+import cn.walmart.app.wemutil.BigDecimalUtils;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.business.BuyWidget;
+import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
+import cn.walmart.app.wemwidget.view.MaxHeightRecyclerView;
 import razerdp.basepopup.BasePopupWindow;
 
 public class CenterGuiGePop extends BasePopupWindow implements CenterGuiGeAdapter.SelectChange, View.OnClickListener {

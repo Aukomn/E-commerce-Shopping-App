@@ -13,8 +13,6 @@ import android.text.style.RelativeSizeSpan;
 import android.util.Log;
 import android.widget.TextView;
 
-import cn.walmart.app.wemwidget.SeaEditText;
-
 import java.io.UnsupportedEncodingException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -23,6 +21,8 @@ import java.util.Hashtable;
 import java.util.Random;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import cn.walmart.app.wemwidget.SeaEditText;
 
 /**
  * 字符串功能类

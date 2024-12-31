@@ -4,9 +4,9 @@ import android.text.TextUtils;
 
 import androidx.annotation.DrawableRes;
 
-import cn.walmart.app.wemother.pay.bean.OrderVO;
-
 import java.util.List;
+
+import cn.walmart.app.wemother.pay.bean.OrderVO;
 
 /**
  * 服务端数据结构混乱，根据需要从对应实体中获取数据

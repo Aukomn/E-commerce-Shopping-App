@@ -20,12 +20,12 @@ import com.google.zxing.MultiFormatWriter;
 import com.google.zxing.WriterException;
 import com.google.zxing.common.BitMatrix;
 
-import cn.walmart.app.base.App;
-
 import java.io.File;
 import java.io.FileOutputStream;
 import java.util.EnumMap;
 import java.util.Map;
+
+import cn.walmart.app.base.App;
 
 /**
  * 创建于 : 2019/7/8

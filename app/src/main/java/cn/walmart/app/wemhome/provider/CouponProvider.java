@@ -24,20 +24,23 @@ import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.wemorder.allorder.NoScrollGridLayoutManager;
-import cn.walmart.app.wemwidget.NoScrollLayoutManager;
-import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemorder.allorder.NoScrollGridLayoutManager;
+import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemutil.BitmapUtils;
 import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.wemutil.DateUtil;
@@ -45,14 +48,10 @@ import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.NoScrollLayoutManager;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.GridItemDecoration;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;

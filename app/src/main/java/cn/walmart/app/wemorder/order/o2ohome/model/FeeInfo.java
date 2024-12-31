@@ -3,11 +3,11 @@ package cn.walmart.app.wemorder.order.o2ohome.model;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-import cn.walmart.app.wemutil.TimeUtils;
-
 import org.json.JSONObject;
 
 import java.util.Calendar;
+
+import cn.walmart.app.wemutil.TimeUtils;
 
 //费用信息
 public class FeeInfo implements Parcelable {

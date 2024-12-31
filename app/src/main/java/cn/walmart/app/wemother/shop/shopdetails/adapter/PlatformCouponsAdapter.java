@@ -6,11 +6,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
+
+import java.util.ArrayList;
+
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-
-import java.util.ArrayList;
 
 /**
  * 作者：张海清

@@ -9,11 +9,12 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
+
+import java.util.ArrayList;
+
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.shop.shopdetails.bean.ChildCategoryBean;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-
-import java.util.ArrayList;
 
 /**
  * 作者：张海清

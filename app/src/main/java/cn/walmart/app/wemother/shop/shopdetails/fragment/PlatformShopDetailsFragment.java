@@ -3,13 +3,13 @@ package cn.walmart.app.wemother.shop.shopdetails.fragment;
 import android.view.View;
 
 import com.gyf.immersionbar.ImmersionBar;
+
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.wemwidget.popup.PlatformShopDetailsPopup;
 import cn.walmart.app.wemwidget.popup.ShareNavPopup;
-
-import butterknife.OnClick;
 
 public class PlatformShopDetailsFragment extends BaseFragment {
 

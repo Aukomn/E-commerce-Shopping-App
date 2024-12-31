@@ -4,11 +4,7 @@ import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Html;
-import android.text.Spannable;
-import android.text.SpannableString;
 import android.text.TextUtils;
-import android.text.style.DynamicDrawableSpan;
-import android.text.style.ImageSpan;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.ImageView;
@@ -16,27 +12,13 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import com.chad.library.adapter.base.BaseQuickAdapter;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.HttpObserver;
-import cn.walmart.app.base.network.HttpSchedulers;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.wemmodel.Result2;
-import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemutil.constant.SysGlobal;
-import cn.walmart.app.wemother.coupon.MyCouponDetail2Fragment;
-import cn.walmart.app.wemutil.AmountUtil;
-import cn.walmart.app.wemmodel.event.OrderCouponSelectEvent;
-import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
-import cn.walmart.app.wemorder.order.platform.dialog.CouponListDialog;
-import cn.walmart.app.wemutil.DateUtil;
-import cn.walmart.app.wemutil.OtfUtil;
-import cn.walmart.app.wemutil.PriceUtils;
-import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import com.chad.library.adapter.base.BaseQuickAdapter;
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -49,13 +31,26 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import butterknife.BindView;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.HttpObserver;
+import cn.walmart.app.base.network.HttpSchedulers;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemmodel.Result2;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.event.OrderCouponSelectEvent;
+import cn.walmart.app.wemorder.order.platform.dialog.CouponListDialog;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
+import cn.walmart.app.wemother.coupon.MyCouponDetail2Fragment;
+import cn.walmart.app.wemutil.AmountUtil;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemutil.OtfUtil;
+import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.constant.SysGlobal;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
 /**
  * ClassName: CouponList

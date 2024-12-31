@@ -1,8 +1,8 @@
 package cn.walmart.app.wemorder.allorder.bean;
 
-import cn.walmart.app.wemother.pay.bean.OrderVO;
-
 import java.util.List;
+
+import cn.walmart.app.wemother.pay.bean.OrderVO;
 
 
 public class OrderInfoVO {

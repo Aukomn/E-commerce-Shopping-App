@@ -1,8 +1,8 @@
 package cn.walmart.app.wemother.shop.bean;
 
-import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
-
 import java.util.List;
+
+import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
 
 /**
  * ClassName: PromotionInfo

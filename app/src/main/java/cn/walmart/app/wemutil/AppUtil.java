@@ -22,13 +22,13 @@ import androidx.core.content.ContextCompat;
 
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
-import cn.walmart.app.R;
-import cn.walmart.app.wemutil.constant.Constant;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+import cn.walmart.app.R;
+import cn.walmart.app.wemutil.constant.Constant;
 import pub.devrel.easypermissions.EasyPermissions;
 
 /**

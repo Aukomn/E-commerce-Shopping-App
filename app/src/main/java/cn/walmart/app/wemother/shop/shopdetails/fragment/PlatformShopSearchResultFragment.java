@@ -1,11 +1,13 @@
 package cn.walmart.app.wemother.shop.shopdetails.fragment;
 
 import android.os.Bundle;
+
 import androidx.annotation.Nullable;
+
 import com.gyf.immersionbar.ImmersionBar;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-
 import me.yokeyword.fragmentation.SupportFragment;
 
 /**

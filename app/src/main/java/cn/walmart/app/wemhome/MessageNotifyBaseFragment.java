@@ -16,19 +16,6 @@ import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.HttpObserver;
-import cn.walmart.app.base.network.HttpSchedulers;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.wemother.messagecenter.adapter.MessageNotifyAdapter;
-import cn.walmart.app.wemother.messagecenter.bean.MessageNotifyBean;
-import cn.walmart.app.wemhome.bean.Link;
-import cn.walmart.app.wemutil.JiGuangJumpHelper;
-import cn.walmart.app.wemutil.JsonHelper;
-import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.wemwidget.refresh.DefaultRefreshFooter;
 
 import java.util.HashMap;
 import java.util.List;
@@ -36,6 +23,19 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.HttpObserver;
+import cn.walmart.app.base.network.HttpSchedulers;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemhome.bean.Link;
+import cn.walmart.app.wemother.messagecenter.adapter.MessageNotifyAdapter;
+import cn.walmart.app.wemother.messagecenter.bean.MessageNotifyBean;
+import cn.walmart.app.wemutil.JiGuangJumpHelper;
+import cn.walmart.app.wemutil.JsonHelper;
+import cn.walmart.app.wemwidget.YJGEmptyView;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.wemwidget.refresh.DefaultRefreshFooter;
 
 /**
  * 消息中心基类

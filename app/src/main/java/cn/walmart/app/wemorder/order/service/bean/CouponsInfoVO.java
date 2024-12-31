@@ -1,9 +1,9 @@
 package cn.walmart.app.wemorder.order.service.bean;
 
-import cn.walmart.app.wemorder.order.platform.bean.DiscountVO;
-
 import java.util.LinkedHashMap;
 import java.util.List;
+
+import cn.walmart.app.wemorder.order.platform.bean.DiscountVO;
 
 public class CouponsInfoVO {
 

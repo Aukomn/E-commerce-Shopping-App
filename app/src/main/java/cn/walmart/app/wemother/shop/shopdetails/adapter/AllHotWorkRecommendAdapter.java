@@ -7,11 +7,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
+
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.shop.shopdetails.bean.ChildCategoryBean;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-
-import java.util.List;
 
 /**
  * 创建时间：2021/8/24

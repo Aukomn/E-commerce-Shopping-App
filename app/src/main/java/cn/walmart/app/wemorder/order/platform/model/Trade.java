@@ -4,12 +4,12 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.text.TextUtils;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import cn.walmart.app.wemorder.order.o2ohome.model.DeliveryTimeInfo;
 import cn.walmart.app.wemorder.order.platform.bean.PaymentBillVO;
 import cn.walmart.app.wemutil.JsonHelper;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * 交易明细

@@ -8,11 +8,12 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
+
+import java.util.ArrayList;
+
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.floor.bean.FloorSelectorBean;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-
-import java.util.ArrayList;
 
 /**
  * Description: 楼层选择器横板

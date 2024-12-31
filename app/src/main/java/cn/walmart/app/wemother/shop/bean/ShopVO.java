@@ -2,7 +2,6 @@ package cn.walmart.app.wemother.shop.bean;
 
 import android.text.TextUtils;
 
-
 import java.util.List;
 
 public class ShopVO {

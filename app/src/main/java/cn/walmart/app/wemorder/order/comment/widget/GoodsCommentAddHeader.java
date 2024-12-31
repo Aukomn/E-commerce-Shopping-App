@@ -13,13 +13,14 @@ import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import cn.walmart.app.R;
-import cn.walmart.app.wemorder.order.comment.model.GoodsCommentReasonInfo;
-import cn.walmart.app.wemwidget.recyclerview.NoRecyclerView;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import cn.walmart.app.R;
+import cn.walmart.app.wemorder.order.comment.model.GoodsCommentReasonInfo;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.recyclerview.NoRecyclerView;
 
 
 //超市到家添加评论头部

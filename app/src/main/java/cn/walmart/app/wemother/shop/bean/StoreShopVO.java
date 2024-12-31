@@ -4,10 +4,11 @@ package cn.walmart.app.wemother.shop.bean;
 import android.text.TextUtils;
 
 import com.chad.library.adapter.base.entity.MultiItemEntity;
-import cn.walmart.app.wemhome.bean.BatchpriceVO;
-import cn.walmart.app.wemhome.bean.PreSaleVO;
 
 import java.util.List;
+
+import cn.walmart.app.wemhome.bean.BatchpriceVO;
+import cn.walmart.app.wemhome.bean.PreSaleVO;
 
 /**
  * @program: yijiagou

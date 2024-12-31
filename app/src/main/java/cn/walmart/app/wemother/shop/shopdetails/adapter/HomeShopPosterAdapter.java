@@ -7,12 +7,13 @@ import android.widget.ImageView;
 
 import androidx.fragment.app.Fragment;
 
-import cn.walmart.app.R;
-import cn.walmart.app.wemother.shop.shopdetails.bean.PosterListBean;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import com.youth.banner.adapter.BannerAdapter;
 
 import java.util.List;
+
+import cn.walmart.app.R;
+import cn.walmart.app.wemother.shop.shopdetails.bean.PosterListBean;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * @author : 张海清

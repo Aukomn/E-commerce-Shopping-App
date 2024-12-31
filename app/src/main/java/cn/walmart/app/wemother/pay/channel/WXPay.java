@@ -7,9 +7,9 @@ import com.tencent.mm.opensdk.modelpay.PayReq;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 
-import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemother.pay.bean.WXPayResult;
 import cn.walmart.app.wemutil.JsonHelper;
+import cn.walmart.app.wemutil.constant.Constant;
 
 /**
  * 微信支付

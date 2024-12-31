@@ -9,13 +9,12 @@ import android.widget.TextView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.wemother.shop.shopdetails.adapter.ConnectAdapter;
-import cn.walmart.app.wemmodel.ConnectBean;
-
 import java.util.List;
 
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemmodel.ConnectBean;
+import cn.walmart.app.wemother.shop.shopdetails.adapter.ConnectAdapter;
 import razerdp.basepopup.BasePopupWindow;
 
 public class ConnectPop extends BasePopupWindow {

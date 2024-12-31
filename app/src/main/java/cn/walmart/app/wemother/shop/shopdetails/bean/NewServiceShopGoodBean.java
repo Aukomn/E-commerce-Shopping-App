@@ -1,8 +1,8 @@
 package cn.walmart.app.wemother.shop.shopdetails.bean;
 
-import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
-
 import java.util.List;
+
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 
 /**
  * 作者：张海清
