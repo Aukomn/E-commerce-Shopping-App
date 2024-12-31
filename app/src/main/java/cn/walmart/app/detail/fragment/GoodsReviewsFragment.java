@@ -168,6 +168,7 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
         if (!it.isEmpty()) {
             binding.flex.setMoreView(createMore());
             it.stream().filter(obj -> obj.getKey() == 0).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "全部")));
+            it.stream().filter(obj -> obj.getKey() == 1).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "追加")));
             it.stream().filter(obj -> obj.getKey() == 2).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "图片")));
             it.stream().filter(obj -> obj.getKey() == 3).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "好评")));
             it.stream().filter(obj -> obj.getKey() == 4).collect(Collectors.toList()).forEach(obj -> binding.flex.addView(createTag(obj, obj.getEvaluateTagName())));
@@ -191,22 +192,23 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
         }
         tagId = null;
         tagName = null;
-        switch (tag.getPosition()) {
-            case 0:
-                key = 0;
-                break;
-            case 1:
-                key = 2;
-                break;
-            case 2:
-                key = 3;
-                break;
-            default:
-                key = 4;
+        key=Integer.parseInt(String.valueOf(tag.getKey()));
+//        switch (tag.getPosition()) {
+//            case 0:
+//                key = 0;
+//                break;
+//            case 1:
+//                key = 2;
+//                break;
+//            case 2:
+//                key = 3;
+//                break;
+//            default:
+//                key = 4;
                 tagId = tag.getEvaluateTagId();
                 tagName = tag.getEvaluateTagName();
-                break;
-        }
+//                break;
+//        }
         binding.srlRefresh.setEnableLoadMore(true);
         fetch();
     }
