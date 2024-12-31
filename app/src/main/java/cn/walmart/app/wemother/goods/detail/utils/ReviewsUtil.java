@@ -46,7 +46,7 @@ public class ReviewsUtil {
             boolean good = "true".equals(data.getUp());
             binding.tvReviewsGood.setText(good ? "赞了该商品" : "踩了该商品");
             binding.tvReviewsGood.setTextColor(good ? 0xffffb025 : 0xffc9cdcf);
-            binding.tvReviewsGood.setCompoundDrawablesWithIntrinsicBounds(ContextCompat.getDrawable(binding.tvReviewsGood.getContext(), good ? R.drawable.ic_goods_reviews_good : R.drawable.ic_goods_comment_down), null, null, null);
+            binding.tvReviewsGood.setCompoundDrawablesWithIntrinsicBounds(ContextCompat.getDrawable(binding.tvReviewsGood.getContext(), good ? R.mipmap.ic_praise : R.mipmap.ic_cai), null, null, null);
         }
         if (!isDetail && !TextUtils.isEmpty(data.getMpAttr())) {
             binding.tvReviewsBuy.setVisibility(View.VISIBLE);

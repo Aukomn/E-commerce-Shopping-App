@@ -4,7 +4,7 @@
     android:id="@+id/ll_root_view"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/shape_r5_white_tl_tr"
+    android:background="@drawable/bg_ffffff_top_r16"
     android:orientation="vertical">
 
     <RelativeLayout
@@ -59,6 +59,7 @@
         app:tl_indicator_gravity="BOTTOM"
         app:tl_indicator_height="@dimen/dp_2"
         app:tl_indicator_width="16dp"
+        app:tl_indicator_margin_bottom="7dp"
         app:tl_indicator_width_equal_title="true"
         app:tl_textSelectColor="#0787F3"
         app:tl_textUnselectColor="@color/color_333333"

@@ -1226,8 +1226,15 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     resetScrollHeight();
                 }, throwable -> {
                     if(skeletonScreen!=null){
-                        skeletonScreen.hide();
+                        new Handler().postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                skeletonScreen.hide();
+
+                            }
+                        },1000);
                     }
+
                     DialogUtil.dismissYJGLoadingDialog();
                     cartBean = new NewCartBean();
                     mRefreshLy.finishRefresh();

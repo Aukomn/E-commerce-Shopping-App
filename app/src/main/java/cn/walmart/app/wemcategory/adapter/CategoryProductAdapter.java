@@ -66,7 +66,11 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     public CategoryProductAdapter(List<CategoryProductEntity> data, int type) {
         super(data);
         addItemType(0, R.layout.item_category_product2);
-        addItemType(1, R.layout.item_category_product);
+        if(type == 1){// 分类页面
+            addItemType(1, R.layout.item_category_product);
+        }else {// 搜索/凑单页面
+            addItemType(1, R.layout.item_category_product_big);// big 指的是图片大一点
+        }
         this.type = type;
         mPriceTypeface = Typeface.createFromAsset(App.getInstance().getAssets(), "fonts/Bogle-Bold_576244641.otf");
     }
@@ -103,12 +107,12 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         if (!TextUtils.isEmpty(item.subtitle)) {
             holder.setGone(R.id.tv_dec, true);
             holder.setText(R.id.tv_dec, item.subtitle);
-            layoutParams.topMargin = mContext.getResources().getDimensionPixelSize(R.dimen.dp_8);
+            layoutParams.topMargin = mContext.getResources().getDimensionPixelSize(R.dimen.dp_4);
             tv_title.setMaxLines(1);
         } else {
             tv_title.setMaxLines(2);
             holder.setGone(R.id.tv_dec, false);
-            layoutParams.topMargin = mContext.getResources().getDimensionPixelSize(R.dimen.dp_20);
+            layoutParams.topMargin = mContext.getResources().getDimensionPixelSize(R.dimen.dp_16);
         }
     }
 
@@ -158,7 +162,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     private void setDeliveryAndCouponLayout(BaseViewHolder holder, CategoryProductEntity item) {
         int screenWidth = ScreenUtils.getScreenWidthNew();
-        int itemWidth = (screenWidth - ScreenUtils.dp2px(type == 1 ? 194 : 112));
+        int itemWidth = (screenWidth - ScreenUtils.dp2px(type == 1 ? 194 : 126));
         int deW = 0;
         ImageView ivSendType = holder.getView(R.id.ivSendType);
         if (item.deliveryTags != null && item.deliveryTags.size() > 0) {
@@ -337,7 +341,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     private void setProductImage(BaseViewHolder holder, CategoryProductEntity item) {
         ImageView imageView = holder.getView(R.id.iv_picture);
-        Transformation<Bitmap> transformation = new RoundedCorners(SizeUtils.dp2px(4));
+        Transformation<Bitmap> transformation = new RoundedCorners(SizeUtils.dp2px(8));
         if (item.stockNum != null && item.stockNum > 0) {
             holder.setGone(R.id.shortage_flag_iv, false);
             holder.setGone(R.id.shortage_cover_iv, false);

@@ -120,7 +120,6 @@ public abstract class BaseMsgFragment extends BaseFragment {
 
             onClickMsg(item);
         });
-
         mAdapter.setOnLoadMoreListener(() -> {
             if (mCurrentPageNo < mTotalPage) {
                 mAdapter.setUpFetching(true);
@@ -151,7 +150,8 @@ public abstract class BaseMsgFragment extends BaseFragment {
                 if (mCurrentPageNo < mTotalPage) {
                     mAdapter.loadMoreComplete();
                 } else {
-                    mAdapter.loadMoreEnd(false);
+                    mAdapter.loadMoreEnd(true);
+                    mViewBinding.ivMoreShow.setVisibility(View.VISIBLE);
                 }
 
             } else {

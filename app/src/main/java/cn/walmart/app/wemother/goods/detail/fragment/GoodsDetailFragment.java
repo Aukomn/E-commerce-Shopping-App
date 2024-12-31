@@ -260,11 +260,15 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             }
         });
         binding.viewCartIcon.setOnClickListener(v -> {
-            popTo(MainFragment.class, false);
-            EventBus.getDefault().post(new TabBarEvent()
-                    .setPageType(TabBarEvent.PAGE_HOME)
-                    .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
-                    .setIndex(MainFragment.TAB_INDEX_CART));
+            if (AccountHelper.getInstance().isLogin()) {
+                popTo(MainFragment.class, false);
+                EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                        .setIndex(MainFragment.TAB_INDEX_CART));
+            }else{
+                startActivity(new Intent(getContext(), LoginActivity.class));
+            }
         });
     }
 

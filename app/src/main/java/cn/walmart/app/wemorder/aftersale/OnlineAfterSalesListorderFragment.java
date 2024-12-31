@@ -538,6 +538,12 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                                 }else {
                                     zanwuLayout.setVisibility(View.VISIBLE);
                                 }
+                                if(afterOrderBean.getData().size()==0){
+                                    binding.ivShowMoreView.setVisibility(View.VISIBLE);
+                                }else {
+                                    binding.ivShowMoreView.setVisibility(View.GONE);
+
+                                }
                                 networkErrorLayout.setVisibility(View.GONE);
 
                             }

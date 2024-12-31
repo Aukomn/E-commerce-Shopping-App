@@ -2,12 +2,10 @@ package cn.walmart.app.wemother.goods.detail.viewmodel;
 
 import android.text.TextUtils;
 import android.util.ArrayMap;
-import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
-import com.google.gson.Gson;
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -19,22 +17,22 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import cn.walmart.app.base.BaseReq;
-import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
+import cn.walmart.app.wemmodel.AddCartReq;
+import cn.walmart.app.wemmodel.GoodsBannerBean;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.event.AddCartSuccessEvent;
+import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 import cn.walmart.app.wemother.goods.detail.model.EvaluateTag;
 import cn.walmart.app.wemother.goods.detail.model.GoodsDelivery;
 import cn.walmart.app.wemother.goods.detail.model.ReceiveCoupon;
 import cn.walmart.app.wemother.goods.detail.model.RespCouponTag;
 import cn.walmart.app.wemother.goods.detail.model.ReviewsData;
 import cn.walmart.app.wemother.goods.detail.model.StandardUI;
-import cn.walmart.app.wemother.goods.detail.model.Tuple8;
-import cn.walmart.app.wemmodel.event.AddCartSuccessEvent;
+import cn.walmart.app.wemother.goods.detail.model.Tuple9;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.shop.bean.MerchantProductBean;
-import cn.walmart.app.wemmodel.AddCartReq;
-import cn.walmart.app.wemmodel.GoodsBannerBean;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -65,7 +63,6 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public final MutableLiveData<Integer> receiveCoupon = new MutableLiveData<>();
 
     public void fetchProductInfo(String productId) {
-//        showLoading();
         Disposable subscribe = Observable
                 .zip(
                         getProductDetails(productId),
@@ -74,31 +71,46 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                         getProductsTagList(Long.parseLong(productId)),
                         getCartCount(),
                         getCartItem(productId),
-                        (item1, item2, item3, item4, item5, item6)
-                                -> new Tuple8<MerchantProductBean, BaseReq<ArrayList<ReviewsData>>, ArrayList<EvaluateTag>, List<RespCouponTag>, Integer, Integer, GoodsDelivery, StandardUI>
-                                (item1.getData(), item2, item3.getData(), item4.getData(), item5, item6, null, null)
+                        getProductsPrice(productId),
+                        (item1, item2, item3, item4, item5, item6, item7)
+                                -> new Tuple9<MerchantProductBean, BaseReq<ArrayList<ReviewsData>>, ArrayList<EvaluateTag>, List<RespCouponTag>, Integer, Integer, GoodsDelivery, StandardUI, List<CategoryProductsPriceEntity>>
+                                (item1.getData(), item2, item3.getData(), item4.getData(), item5, item6, null, null, item7.getData())
                 )
-                .flatMap(it -> getProductsPrice(String.valueOf(it.getFirst().productVO.id))
-                        .flatMap(priceItem -> {
-                            if (priceItem.isSuccess() && !ObjectUtils.isEmpty(priceItem.getData())) {
-                                List<CategoryProductsPriceEntity> productsPrice = priceItem.getData();
-                                for (CategoryProductsPriceEntity priceEntity : productsPrice) {
-                                    if (Objects.equals(it.getFirst().productVO.id, priceEntity.mpId)) {
-                                        it.getFirst().productVO.price = priceEntity.salePriceWithTax;
-                                        it.getFirst().productVO.marketPrice = priceEntity.marketPrice;
-                                        it.getFirst().productVO.hermesPrice = priceEntity.hermesPrice;
-                                        it.getFirst().productVO.hermesStockNum = priceEntity.hermesStockNum;
-                                        it.getFirst().productVO.stockNum = priceEntity.stockNum;
-                                        it.getFirst().productVO.hermesType = priceEntity.hermesType;
-                                        it.getFirst().productVO.strikeThroughPrice = priceEntity.strikeThroughPrice;
-                                    }
-                                }
-                                return Observable.just(it);
-                            }
-                            return Observable.error(new RuntimeException(priceItem.getMessage()));
-                        })
-                )
-                .flatMap(it -> getDeliveryTime(String.valueOf(it.getFirst().productVO.storeId))
+                .flatMap(it -> {
+                    List<CategoryProductsPriceEntity> productsPrice = it.getNine();
+                    for (CategoryProductsPriceEntity priceEntity : productsPrice) {
+                        if (Objects.equals(it.getFirst().productVO.id, priceEntity.mpId)) {
+                            it.getFirst().productVO.price = priceEntity.salePriceWithTax;
+                            it.getFirst().productVO.marketPrice = priceEntity.marketPrice;
+                            it.getFirst().productVO.hermesPrice = priceEntity.hermesPrice;
+                            it.getFirst().productVO.hermesStockNum = priceEntity.hermesStockNum;
+                            it.getFirst().productVO.stockNum = priceEntity.stockNum;
+                            it.getFirst().productVO.hermesType = priceEntity.hermesType;
+                            it.getFirst().productVO.strikeThroughPrice = priceEntity.strikeThroughPrice;
+                        }
+                    }
+                    return Observable.just(it);
+                })
+                .flatMap(result -> {
+
+                    bannerList.setValue(mappingBanner(result.getFirst()));
+                    productInfoVO.setValue(result.getFirst().productInfoVO);
+                    productVO.setValue(result.getFirst().productVO);
+                    couponTag.setValue(result.getFourth());
+                    superscriptVO.setValue(result.getFirst().superscriptVO);
+                    reviewsList.setValue(result.getSecond());
+                    evaluateList.setValue(result.getThird());
+                    mpRestrictVO.setValue(result.getFirst().mpRestrictVO);
+                    goodsFeature.setValue(mappingFeature(result.getFirst()));
+
+                    cartCount.setValue(result.getFifth());
+                    cartItemCount.setValue(result.getSixth());
+                    init.setValue(true);
+
+                    return Observable.just(result);
+                })
+                .flatMap(it ->
+                        getDeliveryTime(String.valueOf(it.getFirst().productVO.storeId))
                         .flatMap(result -> {
                             if (result.isSuccess()) {
                                 it.setSeventh(result.getData());
@@ -149,25 +161,11 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                 standardUI.setValue(result.getEighth());
                                 standardTitle.setValue(result.getEighth().getStandardBuild());
                             }
-                            bannerList.setValue(mappingBanner(result.getFirst()));
-                            productInfoVO.setValue(result.getFirst().productInfoVO);
-                            productVO.setValue(result.getFirst().productVO);
-                            couponTag.setValue(result.getFourth());
-                            superscriptVO.setValue(result.getFirst().superscriptVO);
-                            reviewsList.setValue(result.getSecond());
-                            evaluateList.setValue(result.getThird());
-                            mpRestrictVO.setValue(result.getFirst().mpRestrictVO);
-                            goodsFeature.setValue(mappingFeature(result.getFirst()));
                             goodsDelivery.setValue(result.getSeventh());
-                            cartCount.setValue(result.getFifth());
-                            cartItemCount.setValue(result.getSixth());
-                            init.setValue(true);
-                            dismissLoading();
                         }, throwable -> {
                             Timber.e(throwable);
                             showToast(throwable.getMessage());
                             init.setValue(false);
-                            dismissLoading();
                         }
                 );
     }
@@ -222,7 +220,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
         Map<String, Object> params = new HashMap<>();
         params.put("mpId", productId);
         params.put("type", "1,2,3,4,5,6,7,8,9,10");
-        params.put("positioner",ShareInfo.getInstance().getPositioner());
+        params.put("positioner", ShareInfo.getInstance().getPositioner());
         return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProductDetails(params)
@@ -294,8 +292,6 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
         params.put("page", page);
         params.put("limit", 20);
         params.put("sortBy", 0);
-        Log.d("===评价入参==","=22="+params.toString());
-
         return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getCommonList(params)
@@ -330,8 +326,6 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                     return Observable.just(req);
                 })
                 .flatMap(it -> {
-                    Log.d("===req===","=="+new Gson().toJson(it));
-
                     if (it.isSuccess()) {
                         it.getData().removeIf(data -> data.getCount() <= 0);
                         return Observable.just(it);
@@ -367,7 +361,6 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
 
 
     public void addCart(String goodsId, int num) {
-//        showLoading();
         AddCartReq params = AddCartReq.getParams();
         params.detail = new AddCartReq.GoodsReq((productVO.getValue() != null && productVO.getValue().hermesType != null) && productVO.getValue().hermesType == 1400 ? 8 : 0, num, goodsId);
         Disposable subscribe = RetrofitClient.getInstance()
