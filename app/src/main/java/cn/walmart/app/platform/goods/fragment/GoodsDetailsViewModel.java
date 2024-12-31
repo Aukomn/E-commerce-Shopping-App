@@ -88,6 +88,28 @@ public class GoodsDetailsViewModel extends BaseViewModel {
                 });
     }
 
+    public void getCommonList(GoodsDetailFragment context, String mpId) {
+        Map<String, Object> params = new ArrayMap<>();
+        params.put("mainMpId", mpId);
+        params.put("page", 1);
+        params.put("limit", 10);
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getCommonList(params)
+                .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    if (result.isSuccess()) {
+//                        totalCount.setValue(result.getTotal());
+//                        commonList.setValue(result.getData());
+                    }
+                }, throwable -> {
+                    hideLoading();
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
     public void addCart(BaseFragment context, AddCartReq params) {
 //        showLoading(context.requireContext());
         RetrofitClient.getInstance()
