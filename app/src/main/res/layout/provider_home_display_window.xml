@@ -3,7 +3,6 @@
     android:id="@+id/llProvider"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingHorizontal="@dimen/dp_8"
     android:orientation="horizontal"
     android:background="@color/transparent">
 
