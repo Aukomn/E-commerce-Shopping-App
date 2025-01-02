@@ -77,7 +77,7 @@
                 android:layout_marginLeft="8dp"
                 android:layout_marginRight="8dp"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/bg_ffffff_r12"
+                android:background="@drawable/wem_bg_ffffff_r12"
                 android:orientation="vertical">
 
                 <TextView
@@ -167,7 +167,7 @@
         android:layout_above="@id/bsl_submit"
         />
 
-    <cn.walmart.app.order.layout.BottomSubmitLayout
+    <cn.walmart.app.wemorder.order.layout.BottomSubmitLayout
         android:id="@+id/bsl_submit"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_56"

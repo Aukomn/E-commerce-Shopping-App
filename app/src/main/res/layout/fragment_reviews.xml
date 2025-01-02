@@ -50,11 +50,11 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/appBar">
 
-        <cn.walmart.app.detail.widget.DynamicFlexboxLayout
+        <cn.walmart.app.wemother.goods.detail.widget.DynamicFlexboxLayout
             android:id="@+id/flex"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/white"
+            android:background="@drawable/bg_white_bottom_r12"
             android:paddingStart="16dp"
             android:paddingTop="12dp"
             android:paddingEnd="4dp"
@@ -108,6 +108,15 @@
             app:layout_constraintEnd_toStartOf="@id/tv_sort_default"
             app:layout_constraintTop_toTopOf="@id/view_sort_by" />
 
+        <View
+            android:layout_marginTop="12dp"
+            app:layout_constraintTop_toBottomOf="@+id/tv_sort_time"
+            app:layout_constraintEnd_toStartOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:background="#E3E5E6"
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"/>
+
         <com.scwang.smartrefresh.layout.SmartRefreshLayout
             android:id="@+id/srl_refresh"
             android:layout_width="match_parent"
@@ -141,7 +150,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <cn.walmart.app.detail.widget.CartIconView
+        <cn.walmart.app.wemother.goods.detail.widget.CartIconView
             android:id="@+id/view_cart_icon"
             android:layout_width="56dp"
             android:layout_height="56dp"
@@ -149,7 +158,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <cn.walmart.app.widget.StateButton
+        <cn.walmart.app.wemwidget.StateButton
             android:id="@+id/btn_add_cart"
             android:layout_width="0dp"
             android:layout_height="40dp"

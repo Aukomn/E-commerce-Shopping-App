@@ -8,20 +8,20 @@
     android:orientation="vertical"
     android:layout_marginTop="@dimen/dp_8">
     <RelativeLayout
-        android:layout_marginTop="@dimen/dp_13"
+        android:paddingTop="@dimen/dp_13"
         android:layout_width="match_parent"
         android:layout_marginLeft="@dimen/dp_9"
         android:id="@+id/rl_store_type"
+        android:background="@color/white"
         android:layout_height="wrap_content">
 
         <CheckBox
             android:id="@+id/cb_item_choice_fir"
             android:layout_width="@dimen/dp_24"
-            android:layout_height="@dimen/dp_24"
+            android:layout_height="37dp"
+            android:paddingTop="@dimen/dp_13"
             android:layout_centerVertical="true"
             android:layout_gravity="center_vertical"
-
-
             android:layout_marginRight="@dimen/dp_1"
             android:button="@drawable/tick_selector_cart" />
         <TextView
@@ -79,7 +79,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"/>
 
-    <cn.walmart.app.widget.recyclerView.NoRecyclerView
+    <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
         android:id="@+id/rv_list_one"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

@@ -4,7 +4,9 @@
     <string name="choujiang_xieyi">抽奖协议</string>
     <string name="privacy_policy_update">隐私政策更新提示</string>
     <string name="agree_and_continue">同意并继续使用</string>
+    <string name="unagree_and_continue">不同意仅浏览</string>
     <string name="disagree">不同意</string>
+    <string name="agree">同意</string>
     <string name="pls_read_and_agree_customer_policy">请阅读并勾选用户协议</string>
     <string name="read_and_agree_format">已阅读并同意%s和%s</string>
     <string name="read_and_agree_format2">已阅读并同意%s</string>
@@ -51,8 +53,5 @@
     <string name="special_category">特色分类</string>
 
     <string name="coupon">券</string>
-    <string name="detail">详情</string>
     <string name="replenishing">补货中</string>
-    <string name="release_to_next_category">释放 至下一分类</string>
-    <string name="pull_up_to_next_category">上拉 至下一分类</string>
 </resources>

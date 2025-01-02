@@ -53,7 +53,7 @@
             android:textColor="@color/color_111314"
             android:textSize="13dp"
             tools:text="已完成" />
-        <cn.walmart.app.widget.timber.TimerWidget
+        <cn.walmart.app.wemwidget.timber.TimerWidget
             android:id="@+id/tw_active_timer"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

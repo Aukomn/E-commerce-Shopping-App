@@ -44,7 +44,7 @@
     <include layout="@layout/layout_global_empty"
         android:visibility="gone"/>
 
-    <cn.walmart.app.widget.StateButton
+    <cn.walmart.app.wemwidget.StateButton
         android:id="@+id/btn_add_address"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

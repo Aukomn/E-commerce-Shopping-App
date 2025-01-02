@@ -5,267 +5,240 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import cn.walmart.app.activities.bean.FloorSelectorBean;
-import cn.walmart.app.activities.bean.FloorStoreListBean;
-import cn.walmart.app.activities.bean.FloorStyleBean;
-import cn.walmart.app.activities.bean.LotteryListBean;
-import cn.walmart.app.activities.bean.LuckDrawBean;
-import cn.walmart.app.address.bean.AddAddressFromBean;
-import cn.walmart.app.address.bean.AddressListBean;
-import cn.walmart.app.address.bean.AddressListItem;
-import cn.walmart.app.arrivalshop.bean.MsgCountBean;
 import cn.walmart.app.base.BaseReq;
-import cn.walmart.app.bean.MainCouponResultBean;
-import cn.walmart.app.bean.Result;
-import cn.walmart.app.bean.Result2;
-import cn.walmart.app.bean.ResultCode;
-import cn.walmart.app.bean.ResultCode2;
-import cn.walmart.app.bean.ShareInfoBean;
-import cn.walmart.app.bean.UpgradeBean;
-import cn.walmart.app.category.CategoryEntity;
-import cn.walmart.app.category.CategoryProductsPriceEntity;
-import cn.walmart.app.category.FilterEntity;
-import cn.walmart.app.coupon.bean.CouponDetailBean;
-import cn.walmart.app.coupon.bean.CouponUseRecordBean;
-import cn.walmart.app.coupon.bean.GetCouponListBean;
-import cn.walmart.app.coupon.bean.GetCouponNumBean;
-import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
-import cn.walmart.app.coupon.bean.MyCouponDetailBean;
-import cn.walmart.app.coupon.bean.MyCouponItemBean;
-import cn.walmart.app.coupon.bean.MyCouponListBean;
-import cn.walmart.app.depositcard.bean.DepositCardBillItemBean;
-import cn.walmart.app.depositcard.bean.DepositCardCodeBean;
-import cn.walmart.app.depositcard.bean.DepositCardItemBean;
-import cn.walmart.app.detail.entity.EvaluateTag;
-import cn.walmart.app.detail.entity.GoodsDelivery;
-import cn.walmart.app.detail.entity.ReceiveCoupon;
-import cn.walmart.app.detail.entity.RespCouponTag;
-import cn.walmart.app.detail.entity.ReviewsData;
-import cn.walmart.app.group.bean.ApplyRefundBean;
-import cn.walmart.app.group.bean.ChiefPromotionBean;
-import cn.walmart.app.group.bean.CommunityCouponsBean;
-import cn.walmart.app.group.bean.CommunityGrouponCategoryBean;
-import cn.walmart.app.group.bean.DistirbutionDetailChildBean;
-import cn.walmart.app.group.bean.GoodsPosterBean;
-import cn.walmart.app.group.bean.GroupAchievementBean;
-import cn.walmart.app.group.bean.GroupBannerBean;
-import cn.walmart.app.group.bean.GroupGoodsListBean;
-import cn.walmart.app.group.bean.GroupGoodsMessageBean;
-import cn.walmart.app.group.bean.GroupHomeSearchBean;
-import cn.walmart.app.group.bean.GroupPeriodList;
-import cn.walmart.app.group.bean.LastMonthThisMonthBean;
-import cn.walmart.app.group.bean.PartnerShareListBean;
-import cn.walmart.app.group.bean.PeriodCouponData;
-import cn.walmart.app.group.bean.SelectionGoodsBean;
-import cn.walmart.app.group.bean.SelfStationAmountBean;
-import cn.walmart.app.group.bean.WithdrawalAmountBean;
-import cn.walmart.app.group.bean.WithdrawalDetailListBean;
-import cn.walmart.app.group.bean.WithdrawalResultBean;
-import cn.walmart.app.group.bean.ZiTiScanResult;
-import cn.walmart.app.launcher.bean.ADInfoPhp;
-import cn.walmart.app.launcher.bean.EntryTerm;
-import cn.walmart.app.launcher.bean.LauncherMessageBean;
-import cn.walmart.app.launcher.bean.SignEntry;
-import cn.walmart.app.launcher.bean.SignEntryResponse;
-import cn.walmart.app.login.bean.DXVerificationResultsBean;
-import cn.walmart.app.login.bean.EncryptionBean;
-import cn.walmart.app.login.bean.LoginResult;
-import cn.walmart.app.login.bean.LoginUTBean;
-import cn.walmart.app.login.bean.MemberCashCouponBean;
-import cn.walmart.app.login.bean.MemberInfoBean;
-import cn.walmart.app.login.bean.SetPasswordCodeVerificationBean;
-import cn.walmart.app.login.bean.SetPasswordResultBean;
-import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.login.bean.WXAccessTokenBean;
-import cn.walmart.app.login.bean.WXLoginResultBean;
-import cn.walmart.app.mall.MallVO;
-import cn.walmart.app.messagecenter.bean.MessageListBean;
-import cn.walmart.app.messagecenter.bean.MessageNotifyBean;
-import cn.walmart.app.messagecenter.model.entity.MsgPage;
-import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
-import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
-import cn.walmart.app.o2ohome.goods.bean.PromotionInfoBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.ChildCategoryBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.NewServiceShopGoodBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.PosterListBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.RootCategoryWithNologinBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.StoreSoCountBean;
-import cn.walmart.app.order.aftersales.bean.AfterSalesBean;
-import cn.walmart.app.order.aftersales.bean.AfterSalesLogisticsBean;
-import cn.walmart.app.order.aftersales.bean.AfterSalesReasonsBean;
-import cn.walmart.app.order.aftersales.bean.AfterSalesResultBean;
-import cn.walmart.app.order.aftersales.bean.AfterSalesResultBean1;
-import cn.walmart.app.order.aftersales.bean.FillLogisticsBean;
-import cn.walmart.app.order.aftersales.bean.LogisticsInfoBean;
-import cn.walmart.app.order.aftersales.bean.RefundCauseBean;
-import cn.walmart.app.order.comment.bean.AddCommentGoodsBean;
-import cn.walmart.app.order.comment.bean.CommentGoodsBean;
-import cn.walmart.app.order.comment.bean.QSInfoBean;
-import cn.walmart.app.order.groupbuy.bean.MerchantSelfBean;
-import cn.walmart.app.order.groupbuy.bean.SearchSelfStationBean;
-import cn.walmart.app.order.map.DeliveryPSListtBean;
-import cn.walmart.app.order.map.DeliverySelectBean;
-import cn.walmart.app.order.map.DeliverySelectListtBean;
-import cn.walmart.app.order.map.LogisticInfoDataBean;
-import cn.walmart.app.order.map.TransportDataBean;
-import cn.walmart.app.order.map.TransportTypeBean;
-import cn.walmart.app.order.myorder.bean.JdReturnTypeBean;
-import cn.walmart.app.order.myorder.bean.MyreverseordercenterRequest;
-import cn.walmart.app.order.myorder.bean.OrderListBean;
-import cn.walmart.app.order.myorder.bean.OrderListEntity;
-import cn.walmart.app.order.myorder.bean.TipsColorBean;
-import cn.walmart.app.order.myorder.bean.VerificationRecordOrderBean;
-import cn.walmart.app.order.o2ohome.model.DeliveryTimeBean;
-import cn.walmart.app.order.o2ohome.model.JiJiBaoBean;
-import cn.walmart.app.order.o2ohome.model.SubmitOrderBean;
-import cn.walmart.app.order.platform.bean.AllCouponPagingBean;
-import cn.walmart.app.order.platform.bean.CancelReasonResp;
-import cn.walmart.app.order.platform.bean.CancellationBean;
-import cn.walmart.app.order.platform.bean.CouponInfo;
-import cn.walmart.app.order.platform.bean.DeliveryAddressBean;
-import cn.walmart.app.order.platform.bean.ExpressBean;
-import cn.walmart.app.order.platform.bean.ExpressDeliveryInfoBean;
-import cn.walmart.app.order.platform.bean.ExpressPriceBean;
-import cn.walmart.app.order.platform.bean.InvoiceVO;
-import cn.walmart.app.order.platform.bean.OnSiteInfoBean;
-import cn.walmart.app.order.platform.bean.OnSiteSubmissionBean;
-import cn.walmart.app.order.platform.bean.PickUpTimeBean;
-import cn.walmart.app.order.platform.bean.ReceiveAddressBean;
-import cn.walmart.app.order.platform.bean.ReturnAgainCartDataBean;
-import cn.walmart.app.order.platform.bean.ShopMessageDataBean;
-import cn.walmart.app.order.platform.bean2.CheckoutBean;
-import cn.walmart.app.order.platform.bean2.OrderCodeBean;
-import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
-import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
-import cn.walmart.app.order.service.bean.ShopInfoBean;
-import cn.walmart.app.pay.bean.ArrivalTimeBean;
-import cn.walmart.app.pay.bean.InternalAmountInfo;
-import cn.walmart.app.pay.bean.PayFailResult;
-import cn.walmart.app.pay.bean.PayResultBean;
-import cn.walmart.app.pay.bean.PayStatusBean;
-import cn.walmart.app.pay.bean.PaymentResultPopBean;
-import cn.walmart.app.pay.bean.PromotionMsgBean;
-import cn.walmart.app.pay.bean.RechargeAmountBean;
-import cn.walmart.app.platform.cart.bean.CartAdSourceBean;
-import cn.walmart.app.platform.cart.bean.NewCartBean;
-import cn.walmart.app.platform.cart.bean.PlusVipBean;
-import cn.walmart.app.platform.cart.model.CartListBean;
-import cn.walmart.app.platform.cate.bena.CategoryIdBean;
-import cn.walmart.app.platform.cate.bena.CategoryLeftBean;
-import cn.walmart.app.platform.cate.bena.CategoryTypeSecBean;
-import cn.walmart.app.platform.goods.bean.AddCartReq;
-import cn.walmart.app.platform.goods.bean.AttrData;
-import cn.walmart.app.platform.goods.bean.AttrDataNew;
-import cn.walmart.app.platform.goods.bean.AttributeBean;
-import cn.walmart.app.platform.goods.bean.DescBean;
-import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
-import cn.walmart.app.platform.goods.bean.LimitNumBean;
-import cn.walmart.app.platform.goods.bean.PicBean;
-import cn.walmart.app.platform.goods.bean.ProductStatusBean;
-import cn.walmart.app.platform.goods.bean.PromotionData;
-import cn.walmart.app.platform.goods.bean.SaleStatus;
-import cn.walmart.app.platform.goods.bean.ServiceBean;
-import cn.walmart.app.platform.goods.bean.ServicePlanBean;
-import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
-import cn.walmart.app.platform.goods.bean.ShuiFeiContent;
-import cn.walmart.app.platform.goods.bean.StockStateBean;
-import cn.walmart.app.platform.home.bean.ActivityCodeBean;
-import cn.walmart.app.platform.home.bean.BirthdayBenefitsBean;
-import cn.walmart.app.platform.home.bean.CmsCouponBean;
-import cn.walmart.app.platform.home.bean.CmsGroupBean;
-import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
-import cn.walmart.app.platform.home.bean.HomePopupADListBean;
-import cn.walmart.app.platform.home.bean.HomePromotionBean;
-import cn.walmart.app.platform.home.bean.HomepageStoreBean;
-import cn.walmart.app.platform.home.bean.HoverWindowBean;
-import cn.walmart.app.platform.home.bean.KillInfoBean;
-import cn.walmart.app.platform.home.bean.MinPurchaseQtyBean;
-import cn.walmart.app.platform.home.bean.PriceNewBean;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
-import cn.walmart.app.platform.home.bean.ShopStateBean;
-import cn.walmart.app.platform.home.bean.StoreModuleDataBean;
-import cn.walmart.app.platform.membercode.bean.MemberBannerBean;
-import cn.walmart.app.platform.membercode.bean.NeedRealNameBean;
-import cn.walmart.app.platform.membercode.bean.QrCodeBean;
-import cn.walmart.app.platform.membercode.bean.RealNameBean;
-import cn.walmart.app.platform.search.bean.CartExtBean;
-import cn.walmart.app.platform.search.bean.FuzzySearchEntity;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.bean.GroupCustomShareBean;
-import cn.walmart.app.platform.search.bean.HotwordSearchBean;
-import cn.walmart.app.platform.search.bean.PromotionDetailData;
-import cn.walmart.app.platform.search.bean.SearchEntity;
-import cn.walmart.app.platform.search.bean.SearchHistoryEntity;
-import cn.walmart.app.platform.search.bean.SearchTypeBean;
-import cn.walmart.app.platform.search.bean.ShopSearchBean;
-import cn.walmart.app.platform.search.bean.ValuWordSearchBean;
-import cn.walmart.app.platform.usercenter.bean.ApplyPartnersBean;
-import cn.walmart.app.platform.usercenter.bean.ArticleByCategoryBean;
-import cn.walmart.app.platform.usercenter.bean.BankSignBean;
-import cn.walmart.app.platform.usercenter.bean.BankYeBean;
-import cn.walmart.app.platform.usercenter.bean.BuyCouponBean;
-import cn.walmart.app.platform.usercenter.bean.BuyCouponRecordBean;
-import cn.walmart.app.platform.usercenter.bean.CertificationBean;
-import cn.walmart.app.platform.usercenter.bean.CheckCaptainBean;
-import cn.walmart.app.platform.usercenter.bean.CheckOrderBean;
-import cn.walmart.app.platform.usercenter.bean.CheckPwdBean;
-import cn.walmart.app.platform.usercenter.bean.CmsCategoryListBean;
-import cn.walmart.app.platform.usercenter.bean.CollectShopInfoBean;
-import cn.walmart.app.platform.usercenter.bean.CollectionGoodBean;
-import cn.walmart.app.platform.usercenter.bean.CollectionNumBean;
-import cn.walmart.app.platform.usercenter.bean.CollectionShopBean;
-import cn.walmart.app.platform.usercenter.bean.CommentNewAddBean;
-import cn.walmart.app.platform.usercenter.bean.CommissionNewBean;
-import cn.walmart.app.platform.usercenter.bean.CommissionSecBean;
-import cn.walmart.app.platform.usercenter.bean.CompanyListBean;
-import cn.walmart.app.platform.usercenter.bean.ConsumptionDetailsBean;
-import cn.walmart.app.platform.usercenter.bean.CouponNumBean;
-import cn.walmart.app.platform.usercenter.bean.EquityUsageRecordsBean;
-import cn.walmart.app.platform.usercenter.bean.GetDeliveryTimeBean;
-import cn.walmart.app.platform.usercenter.bean.GetMyCustomerBean;
-import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
-import cn.walmart.app.platform.usercenter.bean.GroupOrderBean;
-import cn.walmart.app.platform.usercenter.bean.GroupReciverBean;
-import cn.walmart.app.platform.usercenter.bean.GroupReciverDetailBean;
-import cn.walmart.app.platform.usercenter.bean.HasPayPassWordBean;
-import cn.walmart.app.platform.usercenter.bean.IntegralListBean;
-import cn.walmart.app.platform.usercenter.bean.InvoicingBalanceBean;
-import cn.walmart.app.platform.usercenter.bean.InvoicingListBean;
-import cn.walmart.app.platform.usercenter.bean.JiuLongDetailsListBean;
-import cn.walmart.app.platform.usercenter.bean.JiuLongInterestsBean;
-import cn.walmart.app.platform.usercenter.bean.JiuLongSalonBean;
-import cn.walmart.app.platform.usercenter.bean.LookInvoiceData;
-import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
-import cn.walmart.app.platform.usercenter.bean.OrderStatusNumBean;
-import cn.walmart.app.platform.usercenter.bean.PartnerDataBean;
-import cn.walmart.app.platform.usercenter.bean.PartnerHeadListBean;
-import cn.walmart.app.platform.usercenter.bean.PartnerUserDataBean;
-import cn.walmart.app.platform.usercenter.bean.PartnersStatusBean;
-import cn.walmart.app.platform.usercenter.bean.PrizeListBean;
-import cn.walmart.app.platform.usercenter.bean.RechargeListBean;
-import cn.walmart.app.platform.usercenter.bean.ReleaseUserBeanPageBean;
-import cn.walmart.app.platform.usercenter.bean.SetPayPasswordBean;
-import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianBean;
-import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
-import cn.walmart.app.platform.usercenter.bean.UserCenterTuiJianBean;
-import cn.walmart.app.platform.usercenter.bean.VIPCouponBean;
-import cn.walmart.app.platform.usercenter.bean.VipInterestsBean;
-import cn.walmart.app.platform.usercenter.bean.ZiTiOrderListBean;
-import cn.walmart.app.platform.usercenter.personinfo.PersonInfoBean;
-import cn.walmart.app.seckill.bean.SecondKillGoodsList;
-import cn.walmart.app.seckill.bean.SecondKillTimeList;
-import cn.walmart.app.service.shopdetails.bean.CheckCollectedBean;
-import cn.walmart.app.service.shopdetails.bean.OfflineInitOrderBean;
-import cn.walmart.app.service.shopdetails.bean.OldOfflineInitOrderBean;
-import cn.walmart.app.service.shopdetails.bean.PaymentBillDiscountBean;
-import cn.walmart.app.service.shopdetails.bean.ServiceShopInfoBean;
-import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
-import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
-import cn.walmart.app.service.shopdetails.bean.StorePayCouponBean;
-import cn.walmart.app.widget.tabBar.TabEntityBean;
+import cn.walmart.app.wemcart.bean.CategoryLeftBean;
+import cn.walmart.app.wemcart.bean.CategoryTypeSecBean;
+import cn.walmart.app.wemcart.bean.NewCartBean;
+import cn.walmart.app.wemcart.bean.PlusVipBean;
+import cn.walmart.app.wemcategory.model.CategoryEntity;
+import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
+import cn.walmart.app.wemcategory.model.FilterEntity;
+import cn.walmart.app.wemhome.bean.GoodsDistanceBean;
+import cn.walmart.app.wemhome.bean.HomePopupADListBean;
+import cn.walmart.app.wemhome.bean.HomePromotionBean;
+import cn.walmart.app.wemhome.bean.HomepageStoreBean;
+import cn.walmart.app.wemhome.bean.MyCouponItemBean;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
+import cn.walmart.app.wemmodel.ADInfoPhp;
+import cn.walmart.app.wemmodel.AddCartReq;
+import cn.walmart.app.wemmodel.AttrData;
+import cn.walmart.app.wemmodel.AttrDataNew;
+import cn.walmart.app.wemmodel.AttributeBean;
+import cn.walmart.app.wemmodel.CartAdSourceBean;
+import cn.walmart.app.wemmodel.CategoryIdBean;
+import cn.walmart.app.wemmodel.DescBean;
+import cn.walmart.app.wemmodel.EntryTerm;
+import cn.walmart.app.wemmodel.GoodModuleDataBean;
+import cn.walmart.app.wemmodel.LimitNumBean;
+import cn.walmart.app.wemmodel.MainCouponResultBean;
+import cn.walmart.app.wemmodel.MallVO;
+import cn.walmart.app.wemmodel.MsgCountBean;
+import cn.walmart.app.wemmodel.PicBean;
+import cn.walmart.app.wemmodel.ProductStatusBean;
+import cn.walmart.app.wemmodel.PromotionData;
+import cn.walmart.app.wemmodel.Result;
+import cn.walmart.app.wemmodel.Result2;
+import cn.walmart.app.wemmodel.ResultCode;
+import cn.walmart.app.wemmodel.ResultCode2;
+import cn.walmart.app.wemmodel.SaleStatus;
+import cn.walmart.app.wemmodel.ServiceBean;
+import cn.walmart.app.wemmodel.ServicePlanBean;
+import cn.walmart.app.wemmodel.ShareInfoBean;
+import cn.walmart.app.wemmodel.ShareMoneyBean;
+import cn.walmart.app.wemmodel.ShuiFeiContent;
+import cn.walmart.app.wemmodel.SignEntry;
+import cn.walmart.app.wemmodel.UpgradeBean;
+import cn.walmart.app.wemorder.allorder.bean.JdReturnTypeBean;
+import cn.walmart.app.wemorder.allorder.bean.MyreverseordercenterRequest;
+import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
+import cn.walmart.app.wemorder.allorder.bean.OrderListEntity;
+import cn.walmart.app.wemorder.allorder.bean.TipsColorBean;
+import cn.walmart.app.wemorder.allorder.bean.VerificationRecordOrderBean;
+import cn.walmart.app.wemorder.order.aftersales.bean.AfterSalesBean;
+import cn.walmart.app.wemorder.order.aftersales.bean.AfterSalesReasonsBean;
+import cn.walmart.app.wemorder.order.aftersales.bean.AfterSalesResultBean;
+import cn.walmart.app.wemorder.order.aftersales.bean.AfterSalesResultBean1;
+import cn.walmart.app.wemorder.order.aftersales.bean.FillLogisticsBean;
+import cn.walmart.app.wemorder.order.aftersales.bean.LogisticsInfoBean;
+import cn.walmart.app.wemorder.order.aftersales.bean.RefundCauseBean;
+import cn.walmart.app.wemorder.order.comment.bean.AddCommentGoodsBean;
+import cn.walmart.app.wemorder.order.comment.bean.CommentGoodsBean;
+import cn.walmart.app.wemorder.order.comment.bean.QSInfoBean;
+import cn.walmart.app.wemorder.order.groupbuy.bean.MerchantSelfBean;
+import cn.walmart.app.wemorder.order.groupbuy.bean.SearchSelfStationBean;
+import cn.walmart.app.wemorder.order.o2ohome.model.DeliveryTimeBean;
+import cn.walmart.app.wemorder.order.o2ohome.model.JiJiBaoBean;
+import cn.walmart.app.wemorder.order.o2ohome.model.SubmitOrderBean;
+import cn.walmart.app.wemorder.order.platform.bean.AllCouponPagingBean;
+import cn.walmart.app.wemorder.order.platform.bean.CancelReasonResp;
+import cn.walmart.app.wemorder.order.platform.bean.CancellationBean;
+import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
+import cn.walmart.app.wemorder.order.platform.bean.DeliveryAddressBean;
+import cn.walmart.app.wemorder.order.platform.bean.ExpressBean;
+import cn.walmart.app.wemorder.order.platform.bean.ExpressDeliveryInfoBean;
+import cn.walmart.app.wemorder.order.platform.bean.ExpressPriceBean;
+import cn.walmart.app.wemorder.order.platform.bean.InvoiceVO;
+import cn.walmart.app.wemorder.order.platform.bean.OnSiteInfoBean;
+import cn.walmart.app.wemorder.order.platform.bean.OnSiteSubmissionBean;
+import cn.walmart.app.wemorder.order.platform.bean.PickUpTimeBean;
+import cn.walmart.app.wemorder.order.platform.bean.ReceiveAddressBean;
+import cn.walmart.app.wemorder.order.platform.bean.ReturnAgainCartDataBean;
+import cn.walmart.app.wemorder.order.platform.bean.ShopMessageDataBean;
+import cn.walmart.app.wemorder.order.platform.bean2.OrderCodeBean;
+import cn.walmart.app.wemorder.order.platform.bean2.PayGatewayListBean;
+import cn.walmart.app.wemorder.order.service.bean.ShopInfoBean;
+import cn.walmart.app.wemorder.orderbean.AfterSalesLogisticsBean;
+import cn.walmart.app.wemorder.orderbean.DeliveryPSListtBean;
+import cn.walmart.app.wemorder.orderbean.LogisticInfoDataBean;
+import cn.walmart.app.wemorder.orderbean.TransportDataBean;
+import cn.walmart.app.wemother.address.model.AddAddressFromBean;
+import cn.walmart.app.wemother.address.model.AddressListBean;
+import cn.walmart.app.wemother.address.model.AddressListItem;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
+import cn.walmart.app.wemother.coupon.bean.CouponDetailBean;
+import cn.walmart.app.wemother.coupon.bean.CouponUseRecordBean;
+import cn.walmart.app.wemother.coupon.bean.GetCouponListBean;
+import cn.walmart.app.wemother.coupon.bean.GetCouponNumBean;
+import cn.walmart.app.wemother.coupon.bean.MyCouponDetail2Bean;
+import cn.walmart.app.wemother.coupon.bean.MyCouponDetailBean;
+import cn.walmart.app.wemother.coupon.bean.MyCouponListBean;
+import cn.walmart.app.wemother.depositcard.bean.DepositCardBillItemBean;
+import cn.walmart.app.wemother.depositcard.bean.DepositCardCodeBean;
+import cn.walmart.app.wemother.depositcard.bean.DepositCardItemBean;
+import cn.walmart.app.wemother.floor.bean.FloorSelectorBean;
+import cn.walmart.app.wemother.floor.bean.FloorStoreListBean;
+import cn.walmart.app.wemother.floor.bean.FloorStyleBean;
+import cn.walmart.app.wemother.floor.bean.LotteryListBean;
+import cn.walmart.app.wemother.floor.bean.LuckDrawBean;
+import cn.walmart.app.wemother.goods.detail.model.EvaluateTag;
+import cn.walmart.app.wemother.goods.detail.model.GoodsDelivery;
+import cn.walmart.app.wemother.goods.detail.model.ReceiveCoupon;
+import cn.walmart.app.wemother.goods.detail.model.RespCouponTag;
+import cn.walmart.app.wemother.goods.detail.model.ReviewsData;
+import cn.walmart.app.wemother.group.bean.ApplyRefundBean;
+import cn.walmart.app.wemother.group.bean.ChiefPromotionBean;
+import cn.walmart.app.wemother.group.bean.CommunityCouponsBean;
+import cn.walmart.app.wemother.group.bean.DistirbutionDetailChildBean;
+import cn.walmart.app.wemother.group.bean.GoodsPosterBean;
+import cn.walmart.app.wemother.group.bean.GroupAchievementBean;
+import cn.walmart.app.wemother.group.bean.GroupPeriodList;
+import cn.walmart.app.wemother.group.bean.LastMonthThisMonthBean;
+import cn.walmart.app.wemother.group.bean.PartnerShareListBean;
+import cn.walmart.app.wemother.group.bean.PeriodCouponData;
+import cn.walmart.app.wemother.group.bean.SelectionGoodsBean;
+import cn.walmart.app.wemother.group.bean.SelfStationAmountBean;
+import cn.walmart.app.wemother.group.bean.WithdrawalAmountBean;
+import cn.walmart.app.wemother.group.bean.WithdrawalDetailListBean;
+import cn.walmart.app.wemother.group.bean.WithdrawalResultBean;
+import cn.walmart.app.wemother.group.bean.ZiTiScanResult;
+import cn.walmart.app.wemother.login.bean.DXVerificationResultsBean;
+import cn.walmart.app.wemother.login.bean.EncryptionBean;
+import cn.walmart.app.wemother.login.bean.LoginResult;
+import cn.walmart.app.wemother.login.bean.LoginUTBean;
+import cn.walmart.app.wemother.login.bean.MemberCashCouponBean;
+import cn.walmart.app.wemother.login.bean.MemberInfoBean;
+import cn.walmart.app.wemother.login.bean.SetPasswordCodeVerificationBean;
+import cn.walmart.app.wemother.login.bean.SetPasswordResultBean;
+import cn.walmart.app.wemother.login.bean.SignEntryResponse;
+import cn.walmart.app.wemother.login.bean.UserInfoBean;
+import cn.walmart.app.wemother.login.bean.WXAccessTokenBean;
+import cn.walmart.app.wemother.login.bean.WXLoginResultBean;
+import cn.walmart.app.wemother.messagecenter.bean.MessageListBean;
+import cn.walmart.app.wemother.messagecenter.bean.MessageNotifyBean;
+import cn.walmart.app.wemother.messagecenter.model.entity.MsgPage;
+import cn.walmart.app.wemother.messagecenter.model.entity.UnreadMsg;
+import cn.walmart.app.wemother.pay.bean.ArrivalTimeBean;
+import cn.walmart.app.wemother.pay.bean.InternalAmountInfo;
+import cn.walmart.app.wemother.pay.bean.PayFailResult;
+import cn.walmart.app.wemother.pay.bean.PayResultBean;
+import cn.walmart.app.wemother.pay.bean.PayStatusBean;
+import cn.walmart.app.wemother.pay.bean.PaymentResultPopBean;
+import cn.walmart.app.wemother.pay.bean.PromotionMsgBean;
+import cn.walmart.app.wemother.pay.bean.RechargeAmountBean;
+import cn.walmart.app.wemother.search.bean.CartExtBean;
+import cn.walmart.app.wemother.search.bean.FuzzySearchEntity;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.bean.HotwordSearchBean;
+import cn.walmart.app.wemother.search.bean.PromotionDetailData;
+import cn.walmart.app.wemother.search.bean.SearchEntity;
+import cn.walmart.app.wemother.search.bean.SearchHistoryEntity;
+import cn.walmart.app.wemother.search.bean.SearchTypeBean;
+import cn.walmart.app.wemother.search.bean.ShopSearchBean;
+import cn.walmart.app.wemother.search.bean.ValuWordSearchBean;
+import cn.walmart.app.wemother.search.model.CartListBean;
+import cn.walmart.app.wemother.seckill.bean.SecondKillGoodsList;
+import cn.walmart.app.wemother.seckill.bean.SecondKillTimeList;
+import cn.walmart.app.wemother.shop.bean.DetailPriceBean;
+import cn.walmart.app.wemother.shop.bean.DetailPriceNewBean;
+import cn.walmart.app.wemother.shop.bean.MerchantProductBean;
+import cn.walmart.app.wemother.shop.bean.PromotionInfoBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.CheckCollectedBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.ChildCategoryBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.HomeShopCouponsTagsBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.NewServiceShopGoodBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.OfflineInitOrderBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.OldOfflineInitOrderBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.PaymentBillDiscountBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.PosterListBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.RootCategoryWithNologinBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.ServiceShopInfoBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.ShopCommentBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.ShopDetailBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.StorePayCouponBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.StoreSoCountBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.ApplyPartnersBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.ArticleByCategoryBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.BankSignBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.BankYeBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.BuyCouponBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.BuyCouponRecordBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.CertificationBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.CheckCaptainBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.CheckOrderBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.CheckPwdBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.CmsCategoryListBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.CollectShopInfoBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.CollectionGoodBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.CollectionNumBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.CollectionShopBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.CommentNewAddBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.CommissionNewBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.CommissionSecBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.CompanyListBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.ConsumptionDetailsBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.CouponNumBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.EquityUsageRecordsBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.GetDeliveryTimeBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.GetMyCustomerBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.GetUrlPicBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.GroupOrderBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.GroupReciverBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.GroupReciverDetailBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.HasPayPassWordBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.IntegralListBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.InvoicingBalanceBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.InvoicingListBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.JiuLongDetailsListBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.JiuLongInterestsBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.JiuLongSalonBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.LookInvoiceData;
+import cn.walmart.app.wemusercenter.usercenter.bean.MoneySaveCardBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.OrderStatusNumBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.PartnerDataBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.PartnerHeadListBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.PartnerUserDataBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.PartnersStatusBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.PrizeListBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.RechargeListBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.SetPayPasswordBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.ShopBiaoQianBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.UserCenterTuiJianBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.VIPCouponBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.VipInterestsBean;
+import cn.walmart.app.wemusercenter.usercenter.bean.ZiTiOrderListBean;
+import cn.walmart.app.wemusercenter.usercenter.personinfo.PersonInfoBean;
+import cn.walmart.app.wemwidget.tabbar.TabEntityBean;
 import io.reactivex.Observable;
 import okhttp3.RequestBody;
 import okhttp3.ResponseBody;
@@ -362,7 +335,7 @@ public interface ApiService2 {
     );
 
     @GET("/cms-web/frontapi/common/page/get")
-    Observable<ResultCode<ReleaseUserBeanPageBean>> getPageUserCenterAd(
+    Observable<ResultCode<ReleasePageBean>> getPageUserCenterAd(
             @Query("lang") String lang,
             @Query("type") String type,
             @Query("cityCode") String cityCode,
@@ -549,11 +522,6 @@ public interface ApiService2 {
     Observable<LoginResult> memberBenefits(@Body Map<String, Object> options);
 
 
-    //会员二维码展示接口
-    @GET("ouser-web/third/fj/getFjUserQrcode")
-    Observable<QrCodeBean> getFjUserQrcode(
-            @Query("cid") String cid
-    );
 
     //会员信息
     @POST("ouser-web/api/user/info/detail.do")
@@ -1021,52 +989,6 @@ public interface ApiService2 {
             @Query("longitude") double longitude,
             @Query("pageType") String pageType,
             @Query("channelCode") String channelCode
-    );
-
-    //前端查询秒杀信息
-    @GET("cms-web/api/cmsModule/getSeckillInfo")
-    Observable<ResultCode<KillInfoBean>> getSeckillInfo(
-    );
-
-    //前端查询模板商店列表
-    @GET("cms-web/api/cmsModuleStore/listPage")
-    Observable<StoreModuleDataBean> cmsModuleStore(
-            @Query("moduleId") long moduleId,
-            @Query("page") int page,
-            @Query("limit") int limit,
-            @Query("latitude") double latitude,
-            @Query("longitude") double longitude
-    );
-
-    //前端查询模板商店列表（联盛团）
-    @GET("cms-web/api/cmsModuleRef/listCommunityGrouponPage")
-    Observable<ResultCode<CmsGroupBean>> listCommunityGrouponPage(
-            @Query("moduleId") long moduleId,
-            @Query("pageNum") int pageNum,
-            @Query("pageSize") int pageSize,
-            @Query("queryPartProduct") boolean queryPartProduct,
-            @Query("pageType") int pageType,
-            @Query("preview") int preview,
-            @Query("areaCode") String areaCode
-    );
-
-    @GET("cms-web/api/cmsModuleRef/listCommunityGrouponPageUpgrade")
-    Observable<ResultCode<CmsGroupBean>> listCommunityGrouponPageUpgrade(
-            @Query("moduleId") long moduleId,
-            @Query("pageNum") int pageNum,
-            @Query("pageSize") int pageSize,
-            @Query("queryPartProduct") boolean queryPartProduct,
-            @Query("pageType") int pageType,
-            @Query("preview") int preview,
-            @Query("areaCode") String areaCode
-    );
-
-    //前端查询优惠劵
-    @GET("cms-web/api/cmsModuleRef/listPage")
-    Observable<ResultCode<CmsCouponBean>> cmsModuleRef(
-            @Query("moduleId") long moduleId,
-            @Query("page") int page,
-            @Query("limit") int limit
     );
 
     // 购物车_购物车数量
@@ -1905,55 +1827,9 @@ public interface ApiService2 {
     //获取秒杀分享
     @POST("api/sharePosters/getSeckillPosterShare")
     Observable<ChiefPromotionBean> getSeckillPosterShare(@Body Map<String, Object> options);
-//
-//    Observable<ResultCode<ChiefPromotionBean>> getSeckillPosterShare(
-//            @Body Map<String, Object> options
-//    );
-
-    //获取秒杀商品列表
-    @POST("hermes-web/api/communityGroupon/listPage")
-    Observable<GroupPeriodList> getGroupList(@Body Map<String, Object> options);
 
     @POST("hermes-web/api/communityGroupon/listPageUpgrade")
     Observable<GroupPeriodList> getListPageUpgrade(@Body Map<String, Object> options);
-
-
-    //获取秒杀商品列表
-    @POST("hermes-web/api/communityGroupon/listPage")
-    Observable<GroupGoodsMessageBean> getGroupListCount(@Body Map<String, Object> options);
-
-
-    //联盛团分类
-    @POST("hermes-web/api/communityGrouponCategory/listPage")
-    Observable<ResultCode<List<CommunityGrouponCategoryBean.DataDTO>>> getCommunityGrouponCategory(
-            @Body Map<String, Object> options);
-
-
-    //联盛团头部banner
-    @GET("ad-whale-web/dolphin/getAdSource")
-    Observable<HttpResponse<GroupBannerBean>> getGroupBannerList(@Query("pageCode") String pageCode,
-                                                                 @Query("adCode") String adCode,
-                                                                 @Query("platform") String platform);
-
-
-    //联盛团头部banner
-    @GET("ad-whale-web/dolphin/getAdSource")
-    Observable<UserCenterHomePageAdPager> homeGetGroupBannerList(@Query("pageCode") String pageCode,
-                                                                 @Query("adCode") String adCode,
-                                                                 @Query("platform") String platform);
-
-    //联盛团搜索页头部信息
-    @GET("hermes-web/api/communityGroupon/getById")
-    Observable<HttpResponse<GroupGoodsListBean>> getGroupSearchHeaderInfo(
-            @Query("hermesId") String pageCode);
-
-
-    //联盛团搜索接口
-    @GET("search/hermes/searchYh")
-    Observable<HttpResponse<GroupHomeSearchBean>> getGroupHomeSearch(
-            @Query("keyword") String keyword, @Query("areaCode") String areaCode,
-            @Query("pageNo") int pageNo, @Query("pageSize") int pageSize,
-            @Query("companyId") String companyId);
 
 
     //获取满减信息
@@ -2054,18 +1930,6 @@ public interface ApiService2 {
     @GET("api/social/vl/message/getMsgSummary")
     Observable<ResultCode<MsgCountBean>> getMsgSummary(@QueryMap Map<String, Object> options);
 
-    //外卖快递类型
-    @POST("oms-dataex/transport/api/order/type")
-    Observable<TransportTypeBean> transportType(@Body Map<String, Object> options);
-
-    //地图信息
-    @POST("oms-dataex/transport/api/order/status/query")
-    Observable<ResultCode<DeliverySelectBean>> deliverySelect(@Body Map<String, Object> options);
-
-    //配送查询
-    @POST("oms-dataex/transport/api/deliveryList")
-    Observable<ResultCode<List<DeliverySelectListtBean>>> deliverySelectList(
-            @Body Map<String, Object> options);
 
     //获取骑手位置
     @GET("oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")
@@ -2099,18 +1963,6 @@ public interface ApiService2 {
     Observable<Result<List<MallVO>>> getMallListByPosition(@Query("lat") double lat,
                                                            @Query("lng") double lng);
 
-    /**
-     * 获取会员码页面底部banner数据
-     *
-     * @param pageCode   MEMBER_CHANNEL
-     * @param platformId member_channel
-     * @param platform   5
-     * @return
-     */
-    @GET("ad-whale-web/dolphin/getAdSource")
-    Observable<ResultCode<MemberBannerBean>> getMemberCodeBannerList(
-            @Query("pageCode") String pageCode, @Query("adCode") String platformId,
-            @Query("platform") String platform);
 
     /**
      * 店铺收藏获取店铺评分
@@ -2203,10 +2055,6 @@ public interface ApiService2 {
     @GET("api/share/shareInfo")
     Observable<HttpResponse<ShareInfoBean>> getShareDataNew(@QueryMap Map<String, Object> options);
 
-    // 店铺状态接口
-    @POST("ouser-web/api/store/checkStoreTime")
-    Observable<ResultCode<List<ShopStateBean>>> checkStoreTime(@Body Map<String, Object> options);
-
     // 获取标签颜色
     @POST("ouser-web/storeAction/getIconByMerchantIdOrStoreId")
     Observable<ResultCode<List<TipsColorBean>>> getIconByMerchantIdOrStoreId(
@@ -2262,26 +2110,6 @@ public interface ApiService2 {
     // 同步cid
     @POST("ouser-web/user/syncCid")
     Observable<String> syncCid(@Body Map<String, Object> options);
-
-    // 新人登录活动查询
-    @FormUrlEncoded
-    @POST("api/sharePosters/getQrCodeConfig")
-    Observable<ResultCode<ActivityCodeBean>> getQrCodeConfig(@Field("id") String id);
-
-
-    /**
-     * 团购分享查询列表
-     */
-
-
-    @GET("search/rest/searchList")
-    Observable<ResultCode<GroupCustomShareBean>> getGroupCustomShareList(
-            @Query("promotionIds") String promotionIds, @Query("pageNo") int pageNo,
-            @Query("pageSize") int pageSize, @Query("platformId") int platformId,
-            @Query("areaCode") int areaCode, @Query("isAllChannel") int isAllChannel,
-            @Query("returnCustomFields") String returnCustomFields,
-            @Query("companyId") String companyId, @Query("latitude") double latitude,
-            @Query("longitude") double longitude);
 
     //联盛团商品详情页分享图片
     @POST("/api/sharePosters/getOrderPosterShare")
@@ -2348,9 +2176,6 @@ public interface ApiService2 {
     Observable<ResultCode<PeriodCouponData>> getStoreCouponThemeList(
             @Query("storeId") String storeId, @Query("companyId") String companyId);
 
-    //温馨提示
-    @POST("ouser-web/entryTerms/getEntryTerms")
-    Observable<LauncherMessageBean> getEntryTermsList(@Body Map<String, Object> options);
 
     //买现金券
     @POST("api/my/coupon/createPayWithCoupon")
@@ -2363,15 +2188,6 @@ public interface ApiService2 {
                                                   @Field("pageSize") int pageSize,
                                                   @Field("cid") String cid,
                                                   @Field("groupId") String groupId);
-
-    //积分明细
-    @FormUrlEncoded
-    @POST("/ouser-web/third/fj/getAccountDetail")
-    Observable<IntegralListBean> getAccountDetail(@Field("pageNo") int pageNo,
-                                                  @Field("pageSize") int pageSize,
-                                                  @Field("cid") String cid,
-                                                  @Field("groupId") String groupId,
-                                                  @Field("typeId") String typeId);
 
     //会员码信息
     @POST("/ouser-web/third/fj/getVIPCoupon")
@@ -2429,11 +2245,6 @@ public interface ApiService2 {
     //修改密码重置ut
     @GET("ouser-web/user/cleanUt/{userId}")
     Observable<ShopCommentBean> cleanUt(@Path("userId") String userId);
-
-    //起送量接口
-    @POST("back-product-web2/extra/merchantProduct/listMpPurchaseByMpIds")
-    Observable<ResultCode<List<MinPurchaseQtyBean>>> listMpPurchaseByMpIds(
-            @Body Map<String, Object> options);
 
     @FormUrlEncoded
     @POST("ouser-web/third/fj/updatebase")
@@ -2542,12 +2353,6 @@ public interface ApiService2 {
     @POST("hermes-web/api/cityPartner/addSharePosterRecode")
     Observable<ApplyRefundBean> addSharePosterRecode(@Body Map<String, Object> options);
 
-    @GET("cms-web/api/regressActivity/hoverWindow")
-    Observable<HoverWindowBean> hoverWindow();
-
-    @GET("cms-web/api/regressActivity/closeHoverWindow")
-    Observable<Result2> closeHoverWindow(@Query("id") long id);
-
     //提货明细
     @GET("hermes-web/api/communityGrouponOrder/getSelfStationAmount")
     Observable<SelfStationAmountBean> getSelfStationAmount(@Query("type") int type);
@@ -2557,22 +2362,7 @@ public interface ApiService2 {
     Observable<ExpressDeliveryInfoBean> queryLastOrderInfo(@Query("orderCode") String orderCode,
                                                            @Query("packageCode") String packageCode);
 
-    //是否实名
-    @GET("ouser-web/obp/needThirdRealNameAuth")
-    Observable<RealNameBean> needThirdRealNameAuth();
 
-    //是否开启实名
-    @GET("ouser-web/obp/needRealNameAuth")
-    Observable<NeedRealNameBean> needRealNameAuth();
-
-    //实名
-    @GET("ouser-web/obp/thirdRealNameAuth")
-    Observable<RealNameBean> thirdRealNameAuth(@Query("trueName") String trueName,
-                                               @Query("idNo") String idNo);
-
-    //获取开通链接
-    @POST("ouser-web/obp/buildClientDataAndSign")
-    Observable<RealNameBean> buildClientDataAndSign(@Body Map<String, String> options);
 
     //判断京东订单是取消订单/申请售后接口
     @GET("oms-api/jd/order/getReturnDetailByOrderCode")
@@ -2634,14 +2424,9 @@ public interface ApiService2 {
     @POST("/oms-api/kd100/order/cancel")
     Observable<CancellationBean> kd100OrderCancel(@Body Map<String, Object> options);
 
-    @POST("/back-product-web2/product/mp/queryAreaStockState")
-    Observable<StockStateBean> queryAreaStockState(@Body Map<String, Object> options);
 
     @POST("/ouser-web/api/memberBenefits/listPage")
     Observable<EquityUsageRecordsBean> memberBenefitsListPage(@Body Map<String, Object> options);
-
-    @GET("/api/promotion/mktCustom/listJoinTheme")
-    Observable<BirthdayBenefitsBean> listJoinTheme();
 
     @POST("/api/promotion/mktCustom/recevie")
     Observable<LoginResult> mktCustomRecevie(@Body Map<String, Object> options);
@@ -2862,29 +2647,6 @@ public interface ApiService2 {
             @Body Map<String, Object> options
     );
 
-    @GET("social-web/frontapi/searchresult/mp/pricestock/list")
-    Observable<PriceNewBean> pricestock(
-            @Query("ids") String ids,
-            @Query("areaCode") String areaCode,
-            @Query("activityPlatform") String activityPlatform,
-            @Query("priceType") String priceType,
-            @Query("stockType") String stockType,
-            @Query("pricingMethod") String pricingMethod
-    );
-
-    @GET("social-web/frontapi/searchresult/mp/pricestock/list")
-    Observable<PriceNewBean> pricestockNew(
-            @Query("ids") String ids,
-            @Query("areaCode") String areaCode,
-            @Query("activityPlatform") String activityPlatform,
-            @Query("priceType") String priceType,
-            @Query("stockType") String stockType,
-            @Query("pricingMethod") String pricingMethod,
-            @Query("queryHermesTag") String queryHermesTag,
-            @Query("positioner") String positioner
-
-    );
-
     @GET("/frontier-trade-web/frontapi/cashier/pay/gateway/get")
     Observable<ResultCode<PayGatewayListBean>> getPayGatewayWalmart(
             @Query("isOverseas") String isOverseas,
@@ -3085,7 +2847,7 @@ public interface ApiService2 {
 
     //取消售后申请
     @GET("/oms-api/frontapi/myreverseorderdetail/return/cancel/update")
-    Observable<ResponseBody> getMyorderdetailreturncancel(@Query("id") String id);
+    Observable<ResultCode> getMyorderdetailreturncancel(@Query("id") String id);
 
     @GET("/social-web/frontapi/social/vl/device/bundleAlias?appType=1")
     Observable<BaseReq<String>> bindPushId(@Query("deviceNo") String cid);

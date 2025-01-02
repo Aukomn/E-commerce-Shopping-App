@@ -15,9 +15,9 @@ import com.trello.rxlifecycle3.RxLifecycle;
 import com.trello.rxlifecycle3.android.ActivityEvent;
 import com.trello.rxlifecycle3.android.RxLifecycleAndroid;
 
-import cn.walmart.app.base.HyperBaseViewModel;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import io.reactivex.Observable;
 import io.reactivex.subjects.BehaviorSubject;
 import me.yokeyword.fragmentation.SupportActivity;

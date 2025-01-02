@@ -21,20 +21,17 @@ import androidx.annotation.DimenRes;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.IntegerRes;
 import androidx.annotation.LayoutRes;
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
-import androidx.fragment.app.Fragment;
-
-import cn.walmart.app.R;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.widget.AppBaseContainer;
-import cn.walmart.app.widget.NavigationBar;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+import cn.walmart.app.R;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemwidget.AppBaseContainer;
+import cn.walmart.app.wemwidget.NavigationBar;
 import me.yokeyword.fragmentation.SupportFragment;
 
 /**
@@ -534,9 +531,7 @@ public abstract class AppBaseFragment extends SupportFragment implements AppBase
 
         if (mActivity != null) {
             bundle = mActivity.getIntent().getExtras();
-            if (bundle != null) {
-                return bundle;
-            }
+            return bundle;
         }
         return null;
     }

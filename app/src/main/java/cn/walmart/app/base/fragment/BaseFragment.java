@@ -10,25 +10,25 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 
+import androidx.annotation.CheckResult;
+import androidx.annotation.IdRes;
+import androidx.annotation.LayoutRes;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
 import com.trello.rxlifecycle3.LifecycleProvider;
 import com.trello.rxlifecycle3.LifecycleTransformer;
 import com.trello.rxlifecycle3.RxLifecycle;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.trello.rxlifecycle3.android.RxLifecycleAndroid;
 
-import cn.walmart.app.R;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.ToastUtil;
-
 import org.greenrobot.eventbus.EventBus;
 
-import androidx.annotation.CheckResult;
-import androidx.annotation.IdRes;
-import androidx.annotation.LayoutRes;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import butterknife.ButterKnife;
 import butterknife.Unbinder;
+import cn.walmart.app.R;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import io.reactivex.Observable;
 import io.reactivex.subjects.BehaviorSubject;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -44,7 +44,7 @@ public abstract class BaseFragment extends SupportFragment implements LifecycleP
     public boolean isDestroyed = false;
 
     public <T extends View> T findViewById(@IdRes int id) {
-        return (T) getRootView().findViewById(id);
+        return getRootView().findViewById(id);
     }
 
     public void showToast(CharSequence charSequence) {

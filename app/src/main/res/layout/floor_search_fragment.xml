@@ -62,7 +62,7 @@
                 app:cardCornerRadius="@dimen/dp_15"
                 app:cardElevation="@dimen/dp_0">
 
-                <cn.walmart.app.widget.SeaEditText
+                <cn.walmart.app.wemwidget.SeaEditText
                     android:id="@+id/et_keyword"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/dp_32"
@@ -94,7 +94,7 @@
         android:layout_marginTop="@dimen/dp_12"
         android:orientation="vertical"
         android:overScrollMode="never"
-        android:background="@drawable/bg_ffffff_r12"
+        android:background="@drawable/wem_bg_ffffff_r12"
         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
         app:spanCount="2"
         tools:listitem="@layout/item_floor_nav_grid" />

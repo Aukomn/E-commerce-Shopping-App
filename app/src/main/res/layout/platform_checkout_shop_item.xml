@@ -158,7 +158,7 @@
                     tools:visibility="visible"
                     android:orientation="horizontal">
 
-                    <cn.walmart.app.widget.StateButton
+                    <cn.walmart.app.wemwidget.StateButton
                         android:id="@+id/rb_delivery_express"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -176,7 +176,7 @@
                         app:normalTextColor="#FF2942"
                         app:radius="@dimen/dp_16"/>
 
-                    <cn.walmart.app.widget.StateButton
+                    <cn.walmart.app.wemwidget.StateButton
                         android:id="@+id/rb_delivery_freedom"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -304,12 +304,12 @@
                 android:visibility="gone"
                 tools:visibility="visible" />
 
-            <cn.walmart.app.order.layout.FreightFeeLayout
+            <cn.walmart.app.wemorder.order.layout.FreightFeeLayout
                 android:id="@+id/ffl_freight"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
 
-            <cn.walmart.app.order.layout.RemarkLayout
+            <cn.walmart.app.wemorder.order.layout.RemarkLayout
                 android:id="@+id/rl_remark"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>

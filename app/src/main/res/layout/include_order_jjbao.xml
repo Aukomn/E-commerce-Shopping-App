@@ -4,7 +4,7 @@
     android:id="@+id/ll_ji_ji_bao"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_ffffff_r12"
+    android:background="@drawable/wem_bg_ffffff_r12"
     android:paddingLeft="@dimen/dp_12"
     android:paddingRight="@dimen/dp_12"
     android:paddingTop="10dp"

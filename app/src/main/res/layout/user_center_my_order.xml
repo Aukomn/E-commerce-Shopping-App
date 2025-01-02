@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_ffffff_r12"
+    android:background="@drawable/wem_bg_ffffff_r12"
     android:orientation="vertical">
 
     <LinearLayout
@@ -11,7 +11,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
-        android:layout_marginBottom="15dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="@dimen/dp_8">
@@ -29,8 +28,8 @@
             android:id="@+id/tv_check_orders"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:drawableRight="@mipmap/ic_arrow_right"
-            android:drawablePadding="@dimen/dp_4"
+            android:drawableRight="@mipmap/arrow_dark"
+            android:drawablePadding="@dimen/dp_2"
             android:gravity="center"
             android:text="全部订单"
             android:textColor="#FF5C6163"
@@ -74,7 +73,7 @@
                 android:textColor="#FF323638"
                 android:textSize="@dimen/sp_12" />
 
-            <cn.walmart.app.widget.BadgeValueTextView
+            <cn.walmart.app.wemwidget.BadgeValueTextView
                 android:id="@+id/tv_pre_payment_badge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -119,7 +118,7 @@
                 android:textColor="#FF323638"
                 android:textSize="@dimen/sp_12" />
 
-            <cn.walmart.app.widget.BadgeValueTextView
+            <cn.walmart.app.wemwidget.BadgeValueTextView
                 android:id="@+id/tv_pre_receive_badge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -164,7 +163,7 @@
                 android:textColor="#FF323638"
                 android:textSize="@dimen/sp_12" />
 
-            <cn.walmart.app.widget.BadgeValueTextView
+            <cn.walmart.app.wemwidget.BadgeValueTextView
                 android:id="@+id/tv_distribution_badge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -208,7 +207,7 @@
                 android:textColor="#FF323638"
                 android:textSize="@dimen/sp_12" />
 
-            <cn.walmart.app.widget.BadgeValueTextView
+            <cn.walmart.app.wemwidget.BadgeValueTextView
                 android:id="@+id/tv_pre_comment_badge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -252,7 +251,7 @@
                 android:textColor="#FF323638"
                 android:textSize="@dimen/sp_12" />
 
-            <cn.walmart.app.widget.BadgeValueTextView
+            <cn.walmart.app.wemwidget.BadgeValueTextView
                 android:id="@+id/tv_refund_after_sales_badge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

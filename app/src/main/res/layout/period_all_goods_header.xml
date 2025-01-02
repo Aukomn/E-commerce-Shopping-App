@@ -42,7 +42,7 @@
                 android:textColor="#222222"
                 android:textSize="@dimen/sp_14" />
 
-            <cn.walmart.app.widget.timber.TimerWidget
+            <cn.walmart.app.wemwidget.timber.TimerWidget
                 android:id="@+id/ly_active_timer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -104,41 +104,18 @@
         </LinearLayout>
     </RelativeLayout>
 
-    <cn.walmart.app.group.widget.GroupListBannerLayoutView
-        android:id="@+id/cbl_banner"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp">
-
-        <com.youth.banner.Banner
-            android:id="@+id/ly_banner"
-            android:layout_width="match_parent"
-            android:layout_height="150dp"
-            app:delay_time="5000"
-            app:indicator_gravity="center"
-            app:indicator_marginBottom="@dimen/dp_15"
-            app:indicator_normal_color="#CCFFFFFF"
-            app:indicator_normal_width="@dimen/dp_6"
-            app:indicator_selected_color="@color/color_ff4050"
-            app:indicator_selected_width="@dimen/dp_6"
-            app:indicator_space="@dimen/dp_6"
-            app:is_auto_loop="true"
-            tools:background="@drawable/image_placeholder"
-            tools:layout_marginBottom="@dimen/dp_1_half" />
-    </cn.walmart.app.group.widget.GroupListBannerLayoutView>
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="15dp"
-        android:background="@drawable/bg_ffffff_r12"
+        android:background="@drawable/wem_bg_ffffff_r12"
         android:orientation="vertical"
         android:paddingLeft="@dimen/dp_8"
         android:paddingTop="@dimen/dp_8"
         android:paddingRight="@dimen/dp_10"
         android:paddingBottom="8dp">
 
-        <cn.walmart.app.widget.TagTextView
+        <cn.walmart.app.wemwidget.TagTextView
             android:id="@+id/tv_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

@@ -7,7 +7,7 @@
     android:layout_height="wrap_content"
     android:layout_marginLeft="12dp"
     android:layout_marginRight="12dp"
-    android:background="@drawable/bg_ffffff_r12"
+    android:background="@drawable/wem_bg_ffffff_r12"
     android:clipChildren="false"
     android:orientation="vertical">
 
@@ -166,7 +166,7 @@
             android:textSize="12sp"
             android:textStyle="bold" />
 
-        <cn.walmart.app.widget.timber.TimerWidget
+        <cn.walmart.app.wemwidget.timber.TimerWidget
             android:id="@+id/ly_active_timer"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

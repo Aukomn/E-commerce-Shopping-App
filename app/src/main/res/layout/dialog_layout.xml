@@ -45,7 +45,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/title" />
 
-    <cn.walmart.app.widget.StateButton
+    <cn.walmart.app.wemwidget.StateButton
         android:id="@+id/btn_cancel"
         android:layout_width="0dp"
         android:layout_height="48dp"
@@ -67,7 +67,7 @@
         app:unableBackgroundColor="#B5DBFB"
         app:unableTextColor="#111314" />
 
-    <cn.walmart.app.widget.StateButton
+    <cn.walmart.app.wemwidget.StateButton
         android:id="@+id/btn_ok"
         android:layout_width="0dp"
         android:layout_height="48dp"

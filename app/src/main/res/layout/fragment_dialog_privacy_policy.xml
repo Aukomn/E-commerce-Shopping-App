@@ -7,7 +7,7 @@
         android:layout_width="311dp"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
-        android:background="@drawable/bg_ffffff_r12"
+        android:background="@drawable/wem_bg_ffffff_r12"
         android:orientation="vertical"
         android:paddingTop="@dimen/dp_16"
         android:paddingBottom="@dimen/dp_16">
@@ -32,7 +32,7 @@
             android:background="@drawable/bg_line_e3e5e6_r8"
             android:padding="@dimen/dp_12">
 
-            <cn.walmart.app.widget.MyWebView
+            <cn.walmart.app.wemwidget.MyWebView
                 android:id="@+id/content"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -113,27 +113,27 @@
             <TextView
                 android:id="@+id/refuse"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
+                android:layout_height="40dp"
                 android:layout_alignParentStart="true"
                 android:layout_gravity="center_vertical"
                 android:background="@drawable/bg_line_c9cdcf_r24"
                 android:gravity="center"
-                android:minWidth="107dp"
-                android:text="@string/disagree"
+                android:minWidth="168dp"
+                android:text="@string/unagree_and_continue"
                 android:textColor="@color/color_111314"
                 android:textSize="18sp" />
 
             <TextView
                 android:id="@+id/agree"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
+                android:layout_height="40dp"
                 android:layout_alignParentEnd="true"
                 android:layout_gravity="center_vertical"
                 android:layout_marginStart="@dimen/dp_12"
                 android:background="@drawable/shape_bg_button_0787f3_r24"
                 android:gravity="center"
-                android:minWidth="168dp"
-                android:text="@string/agree_and_continue"
+                android:minWidth="107dp"
+                android:text="@string/agree"
                 android:textColor="@color/white"
                 android:textSize="18sp"
                 android:textStyle="bold" />

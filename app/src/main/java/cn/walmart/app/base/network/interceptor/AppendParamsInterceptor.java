@@ -14,10 +14,10 @@ import java.io.IOException;
 import java.util.Objects;
 
 import cn.walmart.app.base.App;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import okhttp3.HttpUrl;
 import okhttp3.Interceptor;
 import okhttp3.Request;
@@ -36,8 +36,11 @@ public class AppendParamsInterceptor implements Interceptor {
 
         // 标准接口请求通用参数
         final HttpUrl.Builder builder = request.url().newBuilder()
-                .addQueryParameter("companyId", "3000")
-                .addQueryParameter("sids", ShareInfo.getInstance().getSids());
+                .addQueryParameter("companyId", "3000");
+        if (request.method().equalsIgnoreCase("GET")) {
+            builder.addQueryParameter("sids", ShareInfo.getInstance().getSids());
+        }
+
         if (AccountHelper.getInstance().isLogin()) {
 //            final String token = AccountHelper.getInstance().getToken();
 //            builder.addQueryParameter("ut", "11ae1b5c7c7354878a4f788e2e3d5401e");
@@ -54,7 +57,7 @@ public class AppendParamsInterceptor implements Interceptor {
             request = request.newBuilder().url(httpUrl).build();
         }
 
-        if (request.method().equalsIgnoreCase("POST")) {
+        if (request.method().equalsIgnoreCase("POST") && !String.valueOf(httpUrl).contains("ouser-web/frontapi/common/entryTerms/sign")) {
             RequestBody originalBody = request.body();
 
             if (AccountHelper.getInstance().isLogin() && !StringUtil.isEmpty(ShareInfo.getInstance().getSids())) {
@@ -79,9 +82,9 @@ public class AppendParamsInterceptor implements Interceptor {
                 originalBody.writeTo(buffer);
                 String jsonString = buffer.readUtf8();
 //                Log.d("===jsonString==","=="+jsonString);
-                if(!TextUtils.isEmpty(jsonString)){
+                if (!TextUtils.isEmpty(jsonString)) {
 //                    Log.d("===jsonString==","=222="+originalBody.contentType().subtype());
-                    if(!originalBody.contentType().subtype().contains("form-data")){
+                    if (!originalBody.contentType().subtype().contains("form-data")) {
                         Gson gson = new Gson();
                         // 解析JSON字符串为JsonObject
                         JsonObject jsonObject = JsonParser.parseString(jsonString).getAsJsonObject();

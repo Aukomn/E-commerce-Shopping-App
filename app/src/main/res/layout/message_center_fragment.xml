@@ -71,7 +71,7 @@
                     android:layout_marginTop="14dp"
                     android:src="@mipmap/message_logistics_icon" />
 
-                <cn.walmart.app.widget.BadgeValueTextView
+                <cn.walmart.app.wemwidget.BadgeValueTextView
                     android:id="@+id/message_logistics_count"
                     style="@style/badge_value"
                     android:layout_width="wrap_content"
@@ -110,7 +110,7 @@
                     android:layout_marginTop="14dp"
                     android:src="@mipmap/message_account_notification_icon" />
 
-                <cn.walmart.app.widget.BadgeValueTextView
+                <cn.walmart.app.wemwidget.BadgeValueTextView
                     android:id="@+id/account_notification_count"
                     style="@style/badge_value"
                     android:layout_width="wrap_content"
@@ -150,7 +150,7 @@
                     android:layout_marginTop="14dp"
                     android:src="@mipmap/message_event_promotion_icon" />
 
-                <cn.walmart.app.widget.BadgeValueTextView
+                <cn.walmart.app.wemwidget.BadgeValueTextView
                     android:id="@+id/event_promotion_count"
                     style="@style/badge_value"
                     android:layout_width="wrap_content"
@@ -190,7 +190,7 @@
                     android:layout_marginTop="14dp"
                     android:src="@mipmap/message_notification_icon" />
 
-                <cn.walmart.app.widget.BadgeValueTextView
+                <cn.walmart.app.wemwidget.BadgeValueTextView
                     android:id="@+id/message_notification_count"
                     style="@style/badge_value"
                     android:layout_width="wrap_content"

@@ -1,0 +1,36 @@
+package cn.walmart.app.wemorder.aftersale.adapter;
+
+import android.graphics.Color;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
+
+import cn.walmart.app.R;
+import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
+
+public class ChooseAfterSalesSonAdapter extends BaseQuickAdapter<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean, BaseViewHolder> {
+    public ChooseAfterSalesSonAdapter() {
+        super(R.layout.item_chooseaftersalesson);
+    }
+
+
+    @Override
+    protected void convert(@NonNull BaseViewHolder baseViewHolder, MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean proportionDTO) {
+        try {
+           TextView tv= baseViewHolder.getView(R.id.tv);
+            tv.setText(proportionDTO.getProportion());
+           if(proportionDTO.getCheck().equals("1")){
+               tv.setBackgroundResource(R.drawable.shape_ffffff_0787f3_54);
+               tv.setTextColor(Color.parseColor("#0787F3"));
+           }else {
+               tv.setBackgroundResource(R.drawable.shape_ffffff_54);
+               tv.setTextColor(Color.parseColor("#111314"));
+           }
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+    }
+}

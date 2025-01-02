@@ -96,7 +96,7 @@
                 android:gravity="center"
                 android:src="@mipmap/ic_home_message" />
 
-            <cn.walmart.app.widget.BadgeValueTextView
+            <cn.walmart.app.wemwidget.BadgeValueTextView
                 android:id="@+id/tv_message_badge_B"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -404,7 +404,7 @@
                         android:gravity="center"
                         android:src="@mipmap/ic_home_message" />
 
-                    <cn.walmart.app.widget.BadgeValueTextView
+                    <cn.walmart.app.wemwidget.BadgeValueTextView
                         android:id="@+id/tv_message_badge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -468,8 +468,7 @@
             android:background="@color/color_f7f7f7"
             android:descendantFocusability="blocksDescendants"
             android:overScrollMode="never"
-            android:scrollbars="none"
-            tools:listitem="@layout/fragment_platform_home_header" />
+            android:scrollbars="none" />
 
         <!--</androidx.core.widget.NestedScrollView>-->
 

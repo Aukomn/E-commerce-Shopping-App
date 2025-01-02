@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<cn.walmart.app.qrcode.widget.QRCodeScanBackgroundView xmlns:android="http://schemas.android.com/apk/res/android"
+<cn.walmart.app.wemother.qrcode.widget.QRCodeScanBackgroundView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/scan_background"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -109,4 +109,4 @@
 
     </LinearLayout>
 
-</cn.walmart.app.qrcode.widget.QRCodeScanBackgroundView>
+</cn.walmart.app.wemother.qrcode.widget.QRCodeScanBackgroundView>

@@ -12,7 +12,7 @@ import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;
 import java.net.UnknownServiceException;
 
-import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import retrofit2.HttpException;
@@ -20,7 +20,7 @@ import timber.log.Timber;
 
 public abstract class HttpObserver<T> implements Observer<HttpResponse<T>> {
     private final String TAG = HttpObserver.class.getSimpleName();
-    private Context mContext;
+    private final Context mContext;
     private boolean isShowToastErro = true;
     private boolean isShowLoading = false;
     private final String SUCCESS_CODE = "0";  //999

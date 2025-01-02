@@ -24,7 +24,7 @@
             android:orientation="vertical"
             android:paddingLeft="8dp">
 
-            <cn.walmart.app.widget.TagTextView
+            <cn.walmart.app.wemwidget.TagTextView
                 android:id="@+id/title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

@@ -16,7 +16,22 @@
 
         <item name="android:textColorHint">#888E91</item>
     </style>
-
+    <style name="sobot_custom_dialog" parent="@android:style/Theme.Dialog">
+        <item name="android:windowFrame">@null</item>
+        <!-- Dialog的windowFrame框为无 -->
+        <item name="android:windowIsFloating">true</item>
+        <!-- 是否漂现在activity上 -->
+        <item name="android:windowIsTranslucent">true</item>
+        <!-- 是否半透明 -->
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <!-- 去除黑色边框的关键设置项 -->
+        <item name="android:backgroundDimEnabled">true</item>
+        <!-- 屏幕背景是否变暗 -->
+        <item name="android:backgroundDimAmount">0.3</item>
+    </style>
     <style name="AppTheme1" parent="Theme.AppCompat.Light.NoActionBar">
         <!-- Customize your theme here. -->
         <!--防止 Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK 白屏-->
@@ -115,16 +130,6 @@
      </style>-->
 
     <!--图片预览弹窗-->
-    <style name="Theme_img_preview_dialog" parent="@android:style/Theme.Dialog">
-        <item name="android:windowBackground">@color/transparent</item>
-        <item name="android:windowNoTitle">true</item>
-        <item name="android:windowFrame">@null</item>
-        <item name="android:windowIsTranslucent">false</item>
-        <item name="android:background">@color/transparent</item>
-        <item name="android:backgroundDimEnabled">false</item>
-        <item name="android:paddingLeft">0dp</item>
-        <item name="android:paddingRight">0dp</item>
-    </style>
 
     <style name="Separator">
         <item name="android:background">@color/color_e8e8e8</item>
@@ -229,11 +234,6 @@
         <item name="android:backgroundDimEnabled">false</item>
     </style>
 
-    <style name="TabLayoutTextStyle">
-        <item name="android:textSize">@dimen/sp_17</item>
-        <item name="android:textColor">@color/color_333333</item>
-    </style>
-
     <style name="default_line">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1dp</item>
@@ -320,11 +320,6 @@
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowFrame">@null</item>
         <item name="android:windowIsFloating">true</item>
-    </style>
-
-    <style name="DialogTheme.Fade" parent="DialogTheme.Base">
-        <item name="android:backgroundDimEnabled">true</item>
-        <item name="android:windowAnimationStyle">@style/DialogFadeAnimation</item>
     </style>
 
     <style name="DialogTheme.Sheet" parent="DialogTheme.Base">

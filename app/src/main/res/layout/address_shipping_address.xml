@@ -8,7 +8,7 @@
     android:layout_marginLeft="@dimen/dp_8"
     android:layout_marginTop="8dp"
     android:layout_marginRight="@dimen/dp_8"
-    android:background="@drawable/bg_ffffff_r12"
+    android:background="@drawable/wem_bg_ffffff_r12"
     android:gravity="center_vertical"
     android:orientation="vertical"
     android:visibility="gone"
@@ -25,7 +25,7 @@
         android:textColor="#ff5c6163"
         android:textSize="14sp" />
 
-    <cn.walmart.app.widget.recyclerView.NoRecyclerView
+    <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
         android:id="@+id/rv_shipping_list"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

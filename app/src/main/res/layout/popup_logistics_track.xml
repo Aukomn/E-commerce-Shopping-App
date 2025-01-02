@@ -129,7 +129,7 @@
 
         </LinearLayout>
 
-        <cn.walmart.app.widget.view.MaxHeightRecyclerView
+        <cn.walmart.app.wemwidget.view.MaxHeightRecyclerView
             android:id="@+id/rv_logistics_track"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

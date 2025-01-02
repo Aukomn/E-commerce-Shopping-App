@@ -4,10 +4,10 @@ import java.util.concurrent.TimeUnit;
 
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.network.interceptor.AppendParamsInterceptor;
 import cn.walmart.app.base.network.interceptor.LogInterceptor;
 import cn.walmart.app.base.network.interceptor.RetryDelayInterceptor;
+import cn.walmart.app.wemutil.constant.Constant;
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
@@ -20,9 +20,9 @@ public class RetrofitClient {
 
     private static RetrofitClient sInstance;
 
-    private OkHttpClient mOkHttpClient;
+    private final OkHttpClient mOkHttpClient;
 
-    private Retrofit mRetrofit;
+    private final Retrofit mRetrofit;
 
     private RetrofitClient() {
         final HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor();

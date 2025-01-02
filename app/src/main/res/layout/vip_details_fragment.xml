@@ -111,7 +111,7 @@
 
                 </LinearLayout>
 
-                <cn.walmart.app.widget.view.BubbleProgressView
+                <cn.walmart.app.wemwidget.view.BubbleProgressView
                     android:id="@+id/bpv"
                     android:layout_width="match_parent"
                     android:layout_height="30dp"
