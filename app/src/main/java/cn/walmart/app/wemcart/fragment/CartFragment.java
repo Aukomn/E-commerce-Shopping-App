@@ -54,6 +54,8 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -487,9 +489,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 tempList.add(cartBean.getInvalidItemList().get(0));
                                 tempList.add(cartBean.getInvalidItemList().get(1));
                             } else {
-//                                if (invalidProductItemAdapter.getData().size() > 0) {
-//                                    tempList.addAll(invalidProductItemAdapter.getData());
-//                                }
                             }
                             invalidProductItemAdapter.replaceData(tempList);
                         }
@@ -502,7 +501,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             case R.id.btn_invalid_delete:
                 //清空失效商品
 
-                List<ItemList> itemList = new ArrayList<>();
                 new PromptNewPopup(getContext())
                         .setContent("确定清空所有失效商品")
                         .setLeftText("取消")
@@ -511,11 +509,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             @SuppressLint("CheckResult")
                             @Override
                             public void onClick(View v) {
-                                if (invalidProductItemAdapter != null && invalidProductItemAdapter.getData() != null) {
-                                    for (int i = 0; i < invalidProductItemAdapter.getData().size(); i++) {
-                                        ItemList item = new ItemList(invalidProductItemAdapter.getData().get(i).getItemId());
-                                        itemList.add(item);
-                                    }
+                                if (mInvalidItemList != null) {
+                                    List<String> itemList = mInvalidItemList.stream()
+                                            .map(NewCartBean.InvalidItemBean::getItemId)
+                                            .collect(Collectors.toList());
 
                                     Map<String, Object> options = new HashMap<>();
                                     options.put("activityPlatform", 1);
@@ -529,6 +526,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                             .observeOn(AndroidSchedulers.mainThread())
                                             .subscribeOn(Schedulers.io())
                                             .subscribe(o -> {
+                                                mInvalidItemList = null;
                                                 DialogUtil.dismissYJGLoadingDialog();
                                                 // 刷新购物车列表
                                                 getShopcarInfo();
@@ -1028,6 +1026,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     FirstItemAdapter firstItemAdapter;
     private List<NewCartBean.CartStoreListBean> mList = new ArrayList<>();
     private NewCartBean cartBean = new NewCartBean();
+    private List<NewCartBean.InvalidItemBean> mInvalidItemList;
     InvalidProductItemAdapter invalidProductItemAdapter;
 
     /**
@@ -1058,6 +1057,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     try {
                         cartBean = result;
                         mList = cartBean.getCartStoreList();
+                        mInvalidItemList = result.getInvalidItemList();
                         List<NewCartBean.InvalidItemBean> tempList = new ArrayList<>();
                         if (result != null && result.getInvalidItemList() != null) {
                             if (result.getInvalidItemList().size() > 0) {
@@ -1079,7 +1079,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 invalidProductItemAdapter = new InvalidProductItemAdapter(tempList);
                                 rvListInvalidProduct.setAdapter(invalidProductItemAdapter);
 
-                                if (result.getInvalidItemList().size() > 2 && show_more_invalid.getVisibility() == View.VISIBLE && show_more_invalid.getText() != null
+                                if (result.getInvalidItemList().size() > 2
+                                        && show_more_invalid.getVisibility() == View.VISIBLE
+                                        && show_more_invalid.getText() != null
                                         && show_more_invalid.getText().toString().contains("收起")) {
                                     if (invalidProductItemAdapter != null) {
                                         tempList = new ArrayList<>();

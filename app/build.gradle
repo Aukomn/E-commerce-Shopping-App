@@ -37,8 +37,8 @@ android {
                 VIVO_APP_KEY   : "2e93579bfdaa8a78ebc8f31c0c8d3654",
 
                 // 小米相关应用参数
-//                XIAOMI_APP_ID  : "",
-//                XIAOMI_APP_KEY : "",
+                // XIAOMI_APP_ID  : "",
+                // XIAOMI_APP_KEY : "",
         ]
 
         productFlavors {
@@ -97,7 +97,8 @@ android {
         viewBinding true
     }
 }
-//修复 butterknife 与 jdk 17 版本冲突
+
+// 修复 butterknife 与 jdk 17 版本冲突
 tasks.withType(JavaCompile).configureEach {
     options.fork = true
     options.forkOptions.jvmArgs += [
@@ -105,6 +106,7 @@ tasks.withType(JavaCompile).configureEach {
             '--add-exports=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED',
             '--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED']
 }
+
 dependencies {
     implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"])
 
@@ -260,7 +262,7 @@ dependencies {
     implementation 'com.getui.opt:honor:3.6.0' // 荣耀
     implementation 'com.assist-v3:oppo:3.4.0'  // oppo
     implementation 'com.assist-v3:vivo:3.1.2'  // vivo
-//    implementation 'com.getui.opt:xmp:3.3.1'   // 小米
+    // implementation 'com.getui.opt:xmp:3.3.1'   // 小米
     // 推送-厂商离线接入
     implementation 'com.huawei.hms:push:6.12.0.300' // 华为
     implementation 'com.hihonor.mcs:push:7.0.61.303' // 荣耀
@@ -271,7 +273,7 @@ dependencies {
     implementation project(path: ':appupdateX')
     debugImplementation 'cn.walmart.app:flutter_debug:1.0'
     releaseImplementation 'cn.walmart.app:flutter_release:1.0'
-//    implementation(project(":flutter"))
+    // implementation(project(":flutter"))
 
     // 日志记录
     implementation 'com.jakewharton.timber:timber:4.7.1'
