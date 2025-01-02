@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -187,7 +188,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         int radiusStyle = templateVariableBean.getRadiusStyle();
         float radius = templateVariableBean.getRadius();
         String pageMargin = templateVariableBean.getPageMargin();
-        int bgMarginHor = Integer.parseInt((pageMargin == null)? "0":pageMargin);//左右边距
+        int bgMarginHor = Integer.parseInt((TextUtils.isEmpty(pageMargin))? "0":pageMargin);//左右边距
         //处理数据，分成相应类型的数量
         List<MagicCubesBean> magicCubes = templateVariableBean.getMagicCubes();
         HashMap<Integer, List<GoodModuleDataBean.ListObj>> map = new HashMap<>();
