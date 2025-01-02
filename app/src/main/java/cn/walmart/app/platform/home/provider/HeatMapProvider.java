@@ -4,6 +4,7 @@ package cn.walmart.app.platform.home.provider;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Matrix;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
@@ -90,9 +91,9 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         }
         ImageView imageView = helper.getView(R.id.iv_bg);
 
-        int bgMarginTop = Integer.parseInt(temp.getMarginTop());
-        int bgMarginBottom = Integer.parseInt(temp.getMarginBottom());
-        int bgMarginHor = Integer.parseInt((temp.getPageMargin() == null)? "0":temp.getPageMargin());//左右边距
+        int bgMarginTop = Integer.parseInt((TextUtils.isEmpty(temp.getMarginTop()))? "0":temp.getMarginTop());
+        int bgMarginBottom = Integer.parseInt((TextUtils.isEmpty(temp.getMarginBottom()))? "0":temp.getMarginBottom());
+        int bgMarginHor = Integer.parseInt((TextUtils.isEmpty(temp.getPageMargin()))? "0":temp.getPageMargin());//左右边距
         ViewGroup.MarginLayoutParams bgLayoutParams = (ViewGroup.MarginLayoutParams) llView.getLayoutParams();
         if (bgMarginHor > 0){
             bgLayoutParams.leftMargin = ScreenUtil.dp2px(bgMarginHor);
