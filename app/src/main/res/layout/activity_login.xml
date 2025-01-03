@@ -187,7 +187,7 @@
             android:hint="邀请码（非必填）"
             android:inputType="textVisiblePassword"
             android:lines="1"
-            android:maxLength="20"
+            android:maxLength="12"
             android:singleLine="true"
             android:textColor="#111314"
             android:textColorHint="#888E91"

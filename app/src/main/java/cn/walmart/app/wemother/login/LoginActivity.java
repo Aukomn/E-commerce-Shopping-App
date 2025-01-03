@@ -20,6 +20,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -254,6 +255,17 @@ public class LoginActivity extends HyperBaseActivity {
                                 if (binding.groupRegister.getVisibility() == View.VISIBLE) {
                                     showToast("绑定成功");
                                 }
+                                runOnUiThread(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        if (!StringUtil.isEmpty(result.getData().getMessage())) {
+                                            Toast.makeText(LoginActivity.this, result.getData().getMessage(), Toast.LENGTH_SHORT).show();
+                                        } else {
+                                            Toast.makeText(LoginActivity.this, "登录成功", Toast.LENGTH_SHORT).show();
+                                        }
+                                    }
+                                });
+
                                 if (result.getData().getIsNew()) {
                                     EventBus.getDefault().post(new MoneyCardEvent());
                                 }
@@ -266,6 +278,8 @@ public class LoginActivity extends HyperBaseActivity {
 
                                 AccountHelper.getInstance().setUserInfo(userInfoBean);
                                 EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
+
+
                             } else {
                                 assert result != null;
                                 if (result.getCode().equals("010019")) {
@@ -344,7 +358,6 @@ public class LoginActivity extends HyperBaseActivity {
     public void onLoginSuccess(LoginSuccessEvent event) {
         AccountHelper.getInstance().login(null, event.getToken());
         EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGIN));
-        showToast("登录成功");
         setResult(Activity.RESULT_OK);
         finish();
     }

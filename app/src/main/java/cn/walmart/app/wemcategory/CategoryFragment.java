@@ -927,7 +927,7 @@ public class CategoryFragment extends BaseFragment {
     }
 
     private void getProducts() {
-//        showLoading();
+        showLoading();
         mViewModel.getProducts(CategoryFragment.this, params);
     }
 
@@ -1132,7 +1132,7 @@ public class CategoryFragment extends BaseFragment {
 
         detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
             if (success) {
-                showToast("已加入购物车");
+//                showToast("已加入购物车");
                 detailsViewModel.getCartCount(CategoryFragment.this);
             } else {
                 showToast("操作失败，请再次尝试");

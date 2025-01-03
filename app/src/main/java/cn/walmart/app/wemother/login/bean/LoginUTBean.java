@@ -41,9 +41,12 @@ public class LoginUTBean {
 
         private String ut;
         private boolean isNew;
+        private String message;
+
         public void setUt(String ut) {
             this.ut = ut;
         }
+
         public String getUt() {
             return ut;
         }
@@ -51,10 +54,26 @@ public class LoginUTBean {
         public void setIsNew(boolean isNew) {
             this.isNew = isNew;
         }
+
         public boolean getIsNew() {
             return isNew;
         }
 
+        public boolean isNew() {
+            return isNew;
+        }
+
+        public void setNew(boolean aNew) {
+            isNew = aNew;
+        }
+
+        public String getMessage() {
+            return message;
+        }
+
+        public void setMessage(String message) {
+            this.message = message;
+        }
     }
 
 }

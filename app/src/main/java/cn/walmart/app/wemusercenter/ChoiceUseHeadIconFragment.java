@@ -90,6 +90,9 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
                 ((PictureBean) adapter.getData().get(i)).setSelect(i == position);
             }
             adapter.notifyDataSetChanged();
+
+            tvPersionPictureHeadBtn.setEnabled(true);
+            tvPersionPictureHeadBtn.setBackgroundResource(R.drawable.shape_persion_picture_update_button);
         });
         adapter.setNewData(list);
 
