@@ -67,6 +67,7 @@ import cn.walmart.app.wemother.goods.detail.widget.StandardBottomSheet;
 import cn.walmart.app.wemother.goods.detail.widget.VideoNumIndicator;
 import cn.walmart.app.wemother.shop.bean.MerchantProductBean;
 import cn.walmart.app.wemutil.AmountUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ThreadUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.listener.OnSimplePageChangeListener;
@@ -132,6 +133,7 @@ public class ModuleProduct {
             }
         }
         View inflateCard = View.inflate(fragment.getActivity(), R.layout.show_bottom_limit_desc, null);
+        inflateCard.setMinimumHeight(ScreenUtil.getDisplayHeight()/3);
         popupWindowCall = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
         popupWindowCall.setFocusable(true);
         popupWindowCall.setOutsideTouchable(true);
@@ -219,7 +221,7 @@ public class ModuleProduct {
                                 @Override
                                 public void onPrepared(String url, Object... objects) {
                                     super.onPrepared(url, objects);
-                                    GSYVideoManager.instance().setNeedMute(true);
+//                                    GSYVideoManager.instance().setNeedMute(true);
                                     banner.stop();
                                     banner.isAutoLoop(false);
                                 }

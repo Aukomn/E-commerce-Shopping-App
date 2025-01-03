@@ -47,9 +47,9 @@ public class ModuleReviews {
                         FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                         params.setFlexShrink(0);
                         TextView tag = (TextView) fragment.getLayoutInflater().inflate(R.layout.layout_reviews_tag_item, binding.flReviewsLayout, false);
-                        tag.setText(String.format(Locale.getDefault(), "%s(%d)", it.get(i).getEvaluateTagName().trim(), it.get(i).getCount()));
+                        tag.setText(String.format(Locale.getDefault(), "%s(%d)+", it.get(i).getEvaluateTagName().trim(), it.get(i).getCount()));
                         if (binding.flReviewsLayout.getChildCount() > 0) {
-                            params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_12));
+                            params.setMarginStart(fragment.requireContext().getResources().getDimensionPixelSize(R.dimen.dp_12));
                         }
                         tag.setLayoutParams(params);
                         binding.flReviewsLayout.addView(tag);

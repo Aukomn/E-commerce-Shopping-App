@@ -3322,33 +3322,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .showPopupWindow();
     }
 
-    /**
-     * 申请售后，或者退款
-     *
-     * @param orderCode 订单code
-     */
-    private void showApplyAfterSalesPopup(String orderCode) {
-        QuickPopupBuilder.with(getContext())
-                .contentView(R.layout.popup_after_sales)
-                .config(new QuickPopupConfig()
-                        .gravity(Gravity.BOTTOM)
-                        .dismissOnOutSideTouch(true)
-                        .withShowAnimation(SimpleAnimationUtils.getTranslateVerticalAnimation(1.0f, 0f, 400))
-                        .withDismissAnimation(SimpleAnimationUtils.getTranslateVerticalAnimation(0f, 1.0f, 400))
-                        .withClick(R.id.iv_close, null, true)
-                        .withClick(R.id.ly_return, v -> {
-                            start(ApplyAfterSaleFragment.newInstance(orderCode, ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_RETURN));
-                        }, true)
-                        .withClick(R.id.ly_refund, v -> {
-                            start(ApplyAfterSaleFragment.newInstance(orderCode, ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_ONLY));
-                        }, true)
-                )
-                .show();
-    }
 
-//    private void startRatePage(OrderListBean.Data item) {
-//        start(PlatformCommentFragment.newInstance(orderCode, storeId));
-//    }
+
 
     String consigneeInformation;
 

@@ -317,12 +317,15 @@ public class ChooseAfterSalesFragment extends BaseFragment {
             public void afterTextChanged(Editable s) {
                 String content=s.toString().trim();
                 if(content.length()>0){
+                    if (s.length()>=200){
+                        showToast("字数超出范围");
+                    }
                     if(s.length()>200){
                         String content2=et_reason.getText().toString();
                         String sss=content2.substring(0,200);
                         et_reason.setText(sss);
                         tv_wordText.setText(Html.fromHtml("<font color='#111314'>" + sss.length() + "</font>"+"/200"));
-                        ToastUtil.alert(getActivity(),"评价字数超出范围");
+
                     }else {
                         tv_wordText.setText(Html.fromHtml("<font color='#111314'>" + content.length() + "</font>"+"/200"));
                     }
@@ -465,11 +468,12 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 }
 
                 if (type.isEmpty()) {
-                    ToastUtils.show("请选择退款方式");
+                    showToast("请选择我要退款（无需退货）或者我要退货退款");
+
                     return;
                 }
                 if (type.equals("3") && goodsReturnType.isEmpty()) {
-                    ToastUtils.show("请选择退货方式");
+                    showToast("请选择退货方式");
                     return;
                 }
 
@@ -522,13 +526,15 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     itemListDTOList.add(itemListDTO);
                 }
                 if (TextUtils.isEmpty(et_reason.getText().toString())) {
-                    ToastUtils.show("请填写退款说明");
+                    showToast("请填写退款说明");
+
                     return;
                 } else {
                     myreverseordercenterRequest.setReturnRemark(et_reason.getText().toString());
                 }
                 if (TextUtils.isEmpty(returnReason)) {
-                    ToastUtils.show("请选择退款原因");
+                    showToast("请选择退款原因");
+
                     return;
                 } else {
                     myreverseordercenterRequest.setReturnReason(returnReasonId);
@@ -730,7 +736,6 @@ public class ChooseAfterSalesFragment extends BaseFragment {
     }
 
     private void showCancelDialog(List<CancelOrderReason> list) {
-        Log.v("--->CancelOrderReason", "CancelOrderReason=" + new Gson().toJson(list));
         ApplySaleOrderReasonDialog1.newInstance(getContext(), list, returnReason)
                 .setOnCheckListener(item -> {
                     tv_select_reason.setText(item.value);

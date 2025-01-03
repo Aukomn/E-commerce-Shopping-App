@@ -1124,14 +1124,14 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                             scroll.setOnScrollChangeListener((View.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
 
-                                View itemView = rvListOne.findViewHolderForAdapterPosition(0).itemView;
+                                View itemView = Objects.requireNonNull(rvListOne.findViewHolderForAdapterPosition(0)).itemView;
 
                                 RecyclerView.LayoutParams layoutParams = (RecyclerView.LayoutParams) itemView.getLayoutParams();
 
                                 if (positionHeight[0] == 0) {
                                     positionHeight[0] = itemView.getHeight() + layoutParams.topMargin;
                                     for (int i = 1; i < firstItemAdapter.getItemCount(); i++) {
-                                        itemView = rvListOne.findViewHolderForAdapterPosition(i).itemView;
+                                        itemView = Objects.requireNonNull(rvListOne.findViewHolderForAdapterPosition(i)).itemView;
                                         layoutParams = (RecyclerView.LayoutParams) itemView.getLayoutParams();
                                         positionHeight[i] = positionHeight[i - 1] + itemView.getHeight() + layoutParams.topMargin;
                                     }
@@ -1279,17 +1279,22 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             empty_rl.setVisibility(View.GONE);
 
         }
-        findViewById(R.id.cart_root_rl).post(new Runnable() {
-            @Override
-            public void run() {
-                empty_rl.requestLayout();
-                rvListOne.requestLayout();
-//                bottom_view.requestLayout();
-                scroll.requestLayout();
-                findViewById(R.id.cart_root_rl).requestLayout();
+        try {
+            // 这个地方会有找不到id的情况
+            findViewById(R.id.cart_root_rl).post(new Runnable() {
+                @Override
+                public void run() {
+                    empty_rl.requestLayout();
+                    rvListOne.requestLayout();
+    //                bottom_view.requestLayout();
+                    scroll.requestLayout();
+                    findViewById(R.id.cart_root_rl).requestLayout();
 
-            }
-        });
+                }
+            });
+        } catch (Exception e) {
+
+        }
     }
 
 
