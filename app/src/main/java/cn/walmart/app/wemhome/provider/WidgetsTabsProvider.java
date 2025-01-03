@@ -800,9 +800,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             mGoodsListAdapter.setNewData(goodsList);
             mCatList.clear();
         } else {
-            int start = mGoodsListAdapter.getData().size();
-            mGoodsListAdapter.addData(goodsList);
-            mGoodsListAdapter.notifyItemRangeInserted(start, listObj.size());
+            mGoodsListAdapter.getData().addAll(goodsList);
+            mGoodsListAdapter.notifyDataSetChanged();
+
         }
         View endView = helper.getView(R.id.load_more_load_end_view);
         mCatList.addAll(listObj);
