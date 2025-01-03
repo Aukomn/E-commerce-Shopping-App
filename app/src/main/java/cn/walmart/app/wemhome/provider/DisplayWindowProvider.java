@@ -312,6 +312,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         View v = LayoutInflater.from(mContext).inflate(R.layout.provider_home_display_window1, null);
         LinkBean link = null;
         int moveCount = 1;
+        boolean isScroll = true;//是否自动轮播
         if (listBean != null && listBean.size() > 0) {
             CardView cardView = v.findViewById(R.id.cardView);
             if (radiusStyle == 1) {
@@ -325,6 +326,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             ImageView ivName = v.findViewById(R.id.ivName);
             TextView tvSlogan = v.findViewById(R.id.tvSlogan);
             MagicCubeDataBean bean = listBean.get(0);
+            isScroll = (bean.getMoveStyle() == 1);
             link = bean.getLink();
             if (bean.getBgStyle() == 1) {
                 int[] colors = new int[]{
@@ -388,7 +390,9 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 });*/
             BannerItemAdapter bannerItemAdapter = new BannerItemAdapter(goodList, link);
             banner.setAdapter(bannerItemAdapter);
-            bannerList.add(banner);
+            if (isScroll){
+                bannerList.add(banner);
+            }
         }
         LinkBean finalLink = link;
         v.setOnClickListener(new View.OnClickListener() {
@@ -405,6 +409,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         View v = LayoutInflater.from(mContext).inflate(R.layout.provider_home_display_window2, null);
         LinkBean link = null;
         int moveCount = 2;
+        boolean isScroll = true;
         if (listBean != null && listBean.size() > 0) {
             CardView cardView = v.findViewById(R.id.cardView);
             if (radiusStyle == 1) {
@@ -422,6 +427,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             View vTab = v.findViewById(R.id.vTab);
             CardView cardTab = v.findViewById(R.id.cardTab);
             MagicCubeDataBean bean = listBean.get(0);
+            isScroll = (bean.getMoveStyle() == 1);
             link = bean.getLink();
             if (bean.getBgStyle() == 1) {
                 int[] colors = new int[]{
@@ -530,7 +536,9 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                     });*/
             BannerItem2Adapter bannerItemAdapter = new BannerItem2Adapter(bannerList, link);
             banner.setAdapter(bannerItemAdapter);
-            this.bannerList.add(banner);
+            if (isScroll){
+                this.bannerList.add(banner);
+            }
         }
         LinkBean finalLink = link;
         v.setOnClickListener(new View.OnClickListener() {
