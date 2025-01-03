@@ -339,6 +339,7 @@ public class ApplySaleListsFragment extends BaseFragment {
     public String extField1Order;//极速达准时达 全程配
     @SuppressLint("CheckResult")
     public void getmyorderdetailOrderCode() {
+        showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getmyorderdetailOrderCode(orderCode, "fdpimcsro")
@@ -347,6 +348,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     try {
+                        hideLoading();
                         String results = result.string();
                         Log.v("--->getNewApiService", results);
                        // FileWriteUtils.writeTxtToFile(results);
@@ -402,6 +404,8 @@ public class ApplySaleListsFragment extends BaseFragment {
                         Log.v("--->Exception", "getMessage=" + e.getMessage());
                     }
                 }, throwable -> {
+                    hideLoading();
+
                     Timber.e(throwable, throwable.getMessage());
 
                 });

@@ -91,9 +91,11 @@ import cn.walmart.app.wemmodel.ShareInfoBean;
 import cn.walmart.app.wemmodel.event.OrderButtonEvent;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
+import cn.walmart.app.wemorder.aftersale.ChooseAfterSalesFragment;
 import cn.walmart.app.wemorder.aftersale.NewAfterSalesFragment;
 import cn.walmart.app.wemorder.allorder.ToEvaluateShopFragment;
 import cn.walmart.app.wemorder.allorder.bean.ExtFieldBean;
+import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
 import cn.walmart.app.wemorder.allorder.bean.SoVerificationCodeBean;
 import cn.walmart.app.wemorder.allorder.fragment.Invoicing.InvoicingNewFragment;
@@ -126,6 +128,7 @@ import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.BigDecimalUtils;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.DialogUtil;
@@ -155,6 +158,7 @@ import cn.walmart.app.wemwidget.popup.TurntablePopup;
 import cn.walmart.app.wemwidget.timber.TimerWidget;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
+import me.yokeyword.fragmentation.SupportFragment;
 import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
 import razerdp.util.SimpleAnimationUtils;
@@ -690,7 +694,38 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                 break;
             case R.id.tv_shenqingshou://申请售后
-                startWithPop(ApplySaleListsFragment.newInstance(orderId));
+                List<OrderListBean.Items> itemsDTOList=new ArrayList<>();
+                List<OrderListBean.Items> salefinshList=new ArrayList<>();
+                 List<OrderListBean.Items> ordersDTOItems = detailInfo.getOrders().get(0).items;
+
+                for(int index=0;index<ordersDTOItems.size();index++){
+                    if(ordersDTOItems.get(index).getSupportedReturnTypes().isEmpty()){
+                        salefinshList.add(ordersDTOItems.get(index));
+                    }else {
+                        List<OrderListBean.supportedReturnType> supportedReturnTypes = ordersDTOItems.get(index).getSupportedReturnTypes();
+                        for(int kkk=0;kkk<supportedReturnTypes.size();kkk++){
+                            if(supportedReturnTypes.get(kkk).getType()==2){
+                                itemsDTOList.add(ordersDTOItems.get(index));
+                                if(BigDecimalUtils.compareBig1(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum()+"","0")){
+                                    salefinshList.add(ordersDTOItems.get(index));
+                                }
+                            }
+                        }
+                    }
+                }
+                if(itemsDTOList.size()==1){
+                    if(BigDecimalUtils.compareBig2(itemsDTOList.get(0).getSupportedReturnTypes().get(0).getAvailableReturnProductItemNum(),"1")==0){
+                        if(salefinshList.size()==0){
+                            start(ChooseAfterSalesFragment.newInstance(orderId, new Gson().toJson(itemsDTOList),storeId+"","1",detailInfo.getOrders().get(0).getExtField1()));
+                        }else {
+                            start(ApplySaleListsFragment.newInstance(orderId));
+                        }
+                    }else {
+                        start(ApplySaleListsFragment.newInstance(orderId));
+                    }
+                }else {
+                    start(ApplySaleListsFragment.newInstance(orderId));
+                }
 
                 break;
             case R.id.tv_shanchudingdan://删除订单
