@@ -322,7 +322,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                         String sss=content2.substring(0,200);
                         et_reason.setText(sss);
                         tv_wordText.setText(Html.fromHtml("<font color='#111314'>" + sss.length() + "</font>"+"/200"));
-                        ToastUtil.alert(getActivity(),"评价字数超出范围");
+                        showToast("评价字数超出范围");
                     }else {
                         tv_wordText.setText(Html.fromHtml("<font color='#111314'>" + content.length() + "</font>"+"/200"));
                     }
@@ -465,11 +465,13 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 }
 
                 if (type.isEmpty()) {
-                    ToastUtils.show("请选择退款方式");
+                    showToast("请选择我要退款（无需退货）或者我要退货退款");
+
                     return;
                 }
                 if (type.equals("3") && goodsReturnType.isEmpty()) {
-                    ToastUtils.show("请选择退货方式");
+                    showToast("请选择退货方式");
+
                     return;
                 }
 

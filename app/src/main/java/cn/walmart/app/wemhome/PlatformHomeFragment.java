@@ -434,7 +434,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
      */
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPositionerSuccess(AddressChangeSuccessEvent event) {
-        Log.d("====", "==首页=" + skeletonScreen);
         hideSkeletonScreen();
         if (!isHomeModel) return;
         switch (event.getType()) {
@@ -1200,9 +1199,13 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                     cleanTopTabsValues();
                     dismissHomeDialog();
                     mCmsHomeAdapter.loadMoreEnd();
+                    hideSkeletonScreen();
+
                 }, throwable -> {
                     Log.v("daasssaa", "==" + throwable.getMessage());
                     dismissHomeDialog();
+                    hideSkeletonScreen();
+
                     mRefreshLy.finishRefresh();
                     Timber.e(throwable, throwable.getMessage());
                 });
