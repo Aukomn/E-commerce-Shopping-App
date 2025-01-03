@@ -54,7 +54,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import butterknife.BindView;
@@ -514,8 +513,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             @Override
                             public void onClick(View v) {
                                 if (mInvalidItemList != null) {
-                                    List<String> itemList = mInvalidItemList.stream()
-                                            .map(NewCartBean.InvalidItemBean::getItemId)
+                                    List<Map<String, String>> itemList = mInvalidItemList.stream()
+                                            .map(invalidItemBean -> {
+                                                Map<String, String> map = new HashMap<>();
+                                                map.put("itemId", invalidItemBean.getItemId());
+                                                return map;
+                                            })
                                             .collect(Collectors.toList());
 
                                     Map<String, Object> options = new HashMap<>();
