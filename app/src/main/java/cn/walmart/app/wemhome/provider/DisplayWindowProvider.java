@@ -247,14 +247,26 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                         return;
                     }
                 } else {
+                    if (goodsSize > 0){
+                        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+                        lp.setMargins(pageML, ScreenUtils.dp2px(8), pageMR, 0);
+                        llProvider.addView(setWindowView1(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
+                    }else {
+                        //移除橱窗
+                        llProvider.removeAllViews();
+                        return;
+                    }
+                }
+            } else {
+                if (goodsSize > 0){
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
                     lp.setMargins(pageML, ScreenUtils.dp2px(8), pageMR, 0);
                     llProvider.addView(setWindowView1(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
+                }else {
+                    //移除橱窗
+                    llProvider.removeAllViews();
+                    return;
                 }
-            } else {
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-                lp.setMargins(pageML, ScreenUtils.dp2px(8), pageMR, 0);
-                llProvider.addView(setWindowView1(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
             }
         }
         for (Banner b : bannerList){
