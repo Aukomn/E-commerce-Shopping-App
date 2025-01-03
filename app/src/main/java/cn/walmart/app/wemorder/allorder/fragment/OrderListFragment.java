@@ -739,71 +739,6 @@ public class OrderListFragment extends BaseFragment {
                     ToastUtil.alertCenter(this.requireContext(), throwable.getMessage());
                 });
     }
-    private void getReturnDetailByOrderCode(OrderListBean.Data item, SupportFragment parentFragment, int position, boolean isApply) {
-        showLoading();
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getReturnDetailByOrderCode(item.getOrderCode())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    hideLoading();
-                    if (result != null && result.getData() != null) {
-                        int returnType = result.getData().getReturnType();
-                        if (returnType == 0) {
-                            if (isApply) {
-                                // 申请退款
-                                parentFragment.start(ApplyRefundFragment.newInstance(item.getOrderCode()));
-                            } else {
-                                // 申请售后
-                                if (item.getOrderType() == 104) {
-                                    if (item.getOrders().get(0).getItems().get(0).getType() == 40) {
-                                        parentFragment.start(ApplyAfterSaleFragment.newInstance(item.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_RETURN, true));
-                                    } else {
-                                        parentFragment.start(ApplyAfterSaleFragment.newInstance(item.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_RETURN));
-                                    }
-                                } else {
-                                    if (item.getProductOperateType().getOperateType() != 0) {
-                                        if (item.getOrderSource() == 17 && "24".equals(item.getOrders().get(0).getOrderDeliveryMethodId())) {
-                                            List<OrderListBean.Items> OrderListItems = item.getOrders().get(0).getItems();
-                                            boolean hasVerifyNum = false;
-                                            if (OrderListItems != null && !OrderListItems.isEmpty()) {
-                                                for (OrderListBean.Items orderListItem : OrderListItems) {
-                                                    if (orderListItem.getVerifyNum() > 0) {
-                                                        hasVerifyNum = true;
-                                                        break;
-                                                    }
-                                                }
-                                            }
-                                            if (hasVerifyNum) {
-                                                showApplyAfterSalesPopup(item.getOrderCode());
-                                            } else {
-                                                parentFragment.start(ApplyAfterSaleFragment.newInstance(item.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_HOME));
-                                            }
-                                        } else {
-                                            showApplyAfterSalesPopup(item.getOrderCode());
-                                        }
-
-                                    } else {
-                                        parentFragment.start(ApplyAfterSaleFragment.newInstance(item.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_HOME));
-                                    }
-                                }
-                            }
-                            TipsClass.position = position;
-                        } else if (returnType == 1 || returnType == 2) {
-                            parentFragment.start(ApplyAfterSaleFragment.newInstance(item.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_ONLY, true, true));
-                            TipsClass.position = position;
-                        } else if (returnType == 3) {
-                            parentFragment.start(ApplyAfterSaleFragment.newInstance(item.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_ONLY, true, false));
-                            TipsClass.position = position;
-                        }
-                    }
-                }, throwable -> {
-                    hideLoading();
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
 
     /**
      * 跳转店铺详情
@@ -884,41 +819,6 @@ public class OrderListFragment extends BaseFragment {
                 });
     }
 
-    /**
-     * 申请售后 - 弹窗 售后服务选择
-     */
-    private void showApplyAfterSalesPopup(String orderCode) {
-        QuickPopupBuilder.with(getContext())
-                .contentView(R.layout.popup_after_sales)
-                .config(new QuickPopupConfig()
-                        .gravity(Gravity.BOTTOM)
-                        .dismissOnOutSideTouch(true)
-                        .withShowAnimation(SimpleAnimationUtils.getTranslateVerticalAnimation(1.0f, 0f, 400))
-                        .withDismissAnimation(SimpleAnimationUtils.getTranslateVerticalAnimation(0f, 1.0f, 400))
-                        .withClick(R.id.iv_close, null, true)
-                        .withClick(R.id.ly_return, v -> {
-                            //处理超市到家底部切换订单列表问题
-                            SupportFragment parentFragment = null;
-                            if (getParentFragment().getParentFragment() != null && getParentFragment().getParentFragment() instanceof CmsFormatFragment) {
-                                parentFragment = (SupportFragment) getParentFragment().getParentFragment();
-                            } else {
-                                parentFragment = (SupportFragment) getParentFragment();
-                            }
-                            parentFragment.start(ApplyAfterSaleFragment.newInstance(orderCode, ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_RETURN));
-                        }, true)
-                        .withClick(R.id.ly_refund, v -> {
-                            //处理超市到家底部切换订单列表问题
-                            SupportFragment parentFragment = null;
-                            if (getParentFragment().getParentFragment() != null && getParentFragment().getParentFragment() instanceof CmsFormatFragment) {
-                                parentFragment = (SupportFragment) getParentFragment().getParentFragment();
-                            } else {
-                                parentFragment = (SupportFragment) getParentFragment();
-                            }
-                            parentFragment.start(ApplyAfterSaleFragment.newInstance(orderCode, ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_ONLY));
-                        }, true)
-                )
-                .show();
-    }
 
     @Override
     public void onResume() {
@@ -1933,21 +1833,12 @@ public class OrderListFragment extends BaseFragment {
                 });
     }
 
-    private SpannableString getPrice(String price) {
-        SpannableString spanColor = new SpannableString(price);
-        if (!StringUtil.isEmpty(price) && price.contains(".")) {
-            spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(14)), price.indexOf("¥") + 1, price.indexOf("."), 0);
-        } else {
-            spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(14)), price.indexOf("¥") + 1, price.length(), 0);
-        }
-        return spanColor;
-    }
+
     String storeId;
     @SuppressLint("CheckResult")
     public void getmyorderdetailOrderCode(String orderdetailCode) {
         List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList=new ArrayList<>();
         List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> salefinshList=new ArrayList<>();
-
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getmyorderdetailOrderCode(orderdetailCode, "fdpimcsro")

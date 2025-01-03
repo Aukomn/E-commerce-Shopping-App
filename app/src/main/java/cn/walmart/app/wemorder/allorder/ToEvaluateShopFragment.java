@@ -468,6 +468,9 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     @Override
                     public void afterTextChanged(Editable s) {
                         String content=s.toString().trim();
+                        if (s.length()>=200){
+                            showToast("评价字数超出范围");
+                        }
                         if(content.length()>0){
                             if(s.length()>200){
                                 String content2=et_pingjia.getText().toString();
@@ -477,7 +480,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                 et_pingjia.setText(sss);
                                 orderlist.get(position).setContentPJ(sss);
                                 tv_wordText.setText(sss.length()+"/200");
-                                ToastUtil.alert(getActivity(),"评价字数超出范围");
 
                                 return;
                             }

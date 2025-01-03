@@ -3,6 +3,7 @@ package cn.walmart.app.wemhome;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -63,13 +64,13 @@ public class MsgCentreFragment extends BaseFragment {
     }
 
     @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
-
-        mViewBinding.backIv.setOnClickListener(v -> pop());
-
+    public void onResume() {
+        super.onResume();
+        setNotifiHintView();
+    }
+    private void setNotifiHintView(){
         NotificationPermissionHelper permissionHelper = new NotificationPermissionHelper(requireContext());
-
+//        Log.d("====Notif==","==11="+needShowHint());
         final long current = System.currentTimeMillis();
         if (permissionHelper.hasNotificationPermission()) {
             mViewBinding.hintOpenNotifyLayout.setVisibility(View.GONE);
@@ -84,6 +85,15 @@ public class MsgCentreFragment extends BaseFragment {
         } else {
             mViewBinding.hintOpenNotifyLayout.setVisibility(View.GONE);
         }
+
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        mViewBinding.backIv.setOnClickListener(v -> pop());
+
 
         mViewBinding.clearBtn.setOnClickListener(v -> mViewModel.clearUnread(MsgCentreFragment.this));
 
