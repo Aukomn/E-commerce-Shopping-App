@@ -263,7 +263,7 @@ public class DeliveryTimeListDialog extends BaseDialog {
                     holder.setTextColor(R.id.tv_time_one, getContext().getResources().getColor(R.color.color_111314));
                 }
             }
-            holder.setGone(R.id.iv_checked, item.getSelected());
+            holder.setVisible(R.id.iv_checked, item.getSelected());
         }
     }
 

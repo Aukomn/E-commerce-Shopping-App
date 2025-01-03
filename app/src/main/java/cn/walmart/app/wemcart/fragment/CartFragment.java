@@ -96,6 +96,7 @@ import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.MoneyTextUtils;
 import cn.walmart.app.wemutil.PriceTextUtil;
+import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.SoftKeyBoardListener;
 import cn.walmart.app.wemwidget.business.BuyWidgetCart;
@@ -1213,7 +1214,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         mEditCB.setVisibility(View.VISIBLE);
                         String priceValue = MoneyTextUtils.formatPriceValue(result.getCartSummary().getTotalAmount() + "", true);
                         totalPrice.setText(PriceTextUtil.changTVsize(priceValue));
-                        discount_money.setText("已减¥" + PriceTextUtil.addPointForZero(MoneyTextUtils.toMoney2(result.getCartSummary().getTotalDiscountAmount())));
+                        discount_money.setText("已减¥" + PriceUtils.zHuan22(result.getCartSummary().getTotalDiscountAmount()));
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
 //                        EventBus.getDefault().post(new CartNumberEvent());
@@ -1399,7 +1400,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             return;
         }
         if (bean.getSubSummaryList() == null || bean.getSubSummaryList().size() == 0) {
-            ToastUtil.alertDefault(getContext(), "请勾选结算商品");
+            ToastUtil.alertCenter(getContext(), "请勾选结算商品");
             return;
         }
         discountDetailsDialog = new DiscountDetailsDialog(getContext(), bean);
@@ -1631,7 +1632,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             TextView goods_des = baseViewHolder.getView(R.id.goods_des);
             TextView status = baseViewHolder.getView(R.id.tv_invalid_status);
 
-            Glide.with(getContext()).load(bean.getPicUrl()).into(pic);
+            Glide.with(getContext()).load(bean.getPicUrl()).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(pic);
             if (!TextUtils.isEmpty(bean.getChineseName())) {
                 goods_des.setText(bean.getChineseName());
             }
