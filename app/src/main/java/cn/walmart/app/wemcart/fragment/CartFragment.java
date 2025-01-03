@@ -8,6 +8,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.MotionEvent;
@@ -1118,47 +1119,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         firstItemAdapter = new FirstItemAdapter(mList);
                         rvListOne.setAdapter(firstItemAdapter);
 
-                        scroll.scrollTo(0, 0);
-
                         int[] positionHeight = new int[4];
+                        move(scroll.getScrollY(),positionHeight);
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                             scroll.setOnScrollChangeListener((View.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
 
-                                View itemView = Objects.requireNonNull(rvListOne.findViewHolderForAdapterPosition(0)).itemView;
-
-                                RecyclerView.LayoutParams layoutParams = (RecyclerView.LayoutParams) itemView.getLayoutParams();
-
-                                if (positionHeight[0] == 0) {
-                                    positionHeight[0] = itemView.getHeight() + layoutParams.topMargin;
-                                    for (int i = 1; i < firstItemAdapter.getItemCount(); i++) {
-                                        itemView = Objects.requireNonNull(rvListOne.findViewHolderForAdapterPosition(i)).itemView;
-                                        layoutParams = (RecyclerView.LayoutParams) itemView.getLayoutParams();
-                                        positionHeight[i] = positionHeight[i - 1] + itemView.getHeight() + layoutParams.topMargin;
-                                    }
-                                }
-
-                                int firstVisiblePosition = 0;
-                                while (scrollY > positionHeight[firstVisiblePosition]) {
-                                    firstVisiblePosition++;
-                                }
-
-                                itemView = rvListOne.findViewHolderForAdapterPosition(firstVisiblePosition).itemView;
-                                View moveView = itemView.findViewById(R.id.rl_store_type);
-                                moveView.bringToFront();
-                                if (firstVisiblePosition > 0) {
-                                    if (scrollY - positionHeight[firstVisiblePosition - 1] < layoutParams.topMargin) {
-                                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1]);
-                                    } else {
-                                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - layoutParams.topMargin);
-                                    }
-                                } else {
-
-                                    if (scrollY < layoutParams.topMargin) {
-                                        moveView.setTranslationY(scrollY);
-                                    } else {
-                                        moveView.setTranslationY(scrollY - layoutParams.topMargin);
-                                    }
-                                }
+                                move(scrollY,positionHeight);
                             });
                         }
 
@@ -1233,7 +1199,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     resetScrollHeight();
                     mCouonDec = "";
                     if (throwable instanceof TimeoutException) {
-                        new Handler().post(new Runnable() {
+                        new Handler(Looper.getMainLooper()).post(new Runnable() {
                             @Override
                             public void run() {
                                 ToastUtil.alertDefault(getContext(), "网络超时");
@@ -1244,14 +1210,53 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 });
     }
 
+    private void move(int scrollY,int[] positionHeight){
+
+        RecyclerView.ViewHolder holder = rvListOne.findViewHolderForAdapterPosition(0);
+        if (holder != null) {
+            View itemView = holder.itemView;
+
+            RecyclerView.LayoutParams layoutParams = (RecyclerView.LayoutParams) itemView.getLayoutParams();
+
+            if (positionHeight[0] == 0) {
+                positionHeight[0] = itemView.getHeight() + layoutParams.topMargin;
+                for (int i = 1; i < firstItemAdapter.getItemCount(); i++) {
+                    itemView = Objects.requireNonNull(rvListOne.findViewHolderForAdapterPosition(i)).itemView;
+                    layoutParams = (RecyclerView.LayoutParams) itemView.getLayoutParams();
+                    positionHeight[i] = positionHeight[i - 1] + itemView.getHeight() + layoutParams.topMargin;
+                }
+            }
+
+            int firstVisiblePosition = 0;
+            while (scrollY > positionHeight[firstVisiblePosition]) {
+                firstVisiblePosition++;
+            }
+
+            itemView = rvListOne.findViewHolderForAdapterPosition(firstVisiblePosition).itemView;
+            View moveView = itemView.findViewById(R.id.rl_store_type);
+            moveView.bringToFront();
+            if (firstVisiblePosition > 0) {
+                if (scrollY - positionHeight[firstVisiblePosition - 1] < layoutParams.topMargin) {
+                    moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1]);
+                } else {
+                    moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - layoutParams.topMargin);
+                }
+            } else {
+
+                if (scrollY < layoutParams.topMargin) {
+                    moveView.setTranslationY(scrollY);
+                } else {
+                    moveView.setTranslationY(scrollY - layoutParams.topMargin);
+                }
+            }
+        }
+    }
+
     private void hideSkeleton() {
         if (skeletonScreen != null && isSkeletonScreenShowing) {
-            new Handler().postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    skeletonScreen.hide();
-                    isSkeletonScreenShowing = false;
-                }
+            new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                skeletonScreen.hide();
+                isSkeletonScreenShowing = false;
             }, 1000);
         }
     }
@@ -1286,7 +1291,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 public void run() {
                     empty_rl.requestLayout();
                     rvListOne.requestLayout();
-    //                bottom_view.requestLayout();
+                    //                bottom_view.requestLayout();
                     scroll.requestLayout();
                     findViewById(R.id.cart_root_rl).requestLayout();
 
