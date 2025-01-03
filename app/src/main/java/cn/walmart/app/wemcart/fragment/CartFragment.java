@@ -241,18 +241,21 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     protected int getLayoutId() {
         return R.layout.fragment_cart;
     }
+
     private SkeletonScreen skeletonScreen;
+    private boolean isSkeletonScreenShowing = false;
+
     //骨架屏
-    private void starShimmerLayout(){
-//        StatusTopBar(true);
+    private void starShimmerLayout() {
         skeletonScreen = Skeleton.bind(ll_cartView)
                 .load(R.layout.layout_cart_layout_skeleton)
                 .angle(0)
                 .duration(1200)
                 .color(R.color.color_F3F5F6)
                 .show();
-
+        isSkeletonScreenShowing = true;
     }
+
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
@@ -1111,7 +1114,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         firstItemAdapter = new FirstItemAdapter(mList);
                         rvListOne.setAdapter(firstItemAdapter);
 
-                        scroll.scrollTo(0,0);
+                        scroll.scrollTo(0, 0);
 
                         int[] positionHeight = new int[4];
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -1119,37 +1122,37 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                                 View itemView = rvListOne.findViewHolderForAdapterPosition(0).itemView;
 
-                                RecyclerView.LayoutParams layoutParams= (RecyclerView.LayoutParams) itemView.getLayoutParams();
+                                RecyclerView.LayoutParams layoutParams = (RecyclerView.LayoutParams) itemView.getLayoutParams();
 
                                 if (positionHeight[0] == 0) {
-                                    positionHeight[0] = itemView.getHeight()+layoutParams.topMargin;
+                                    positionHeight[0] = itemView.getHeight() + layoutParams.topMargin;
                                     for (int i = 1; i < firstItemAdapter.getItemCount(); i++) {
                                         itemView = rvListOne.findViewHolderForAdapterPosition(i).itemView;
-                                        layoutParams= (RecyclerView.LayoutParams) itemView.getLayoutParams();
-                                        positionHeight[i] = positionHeight[i - 1] + itemView.getHeight()+layoutParams.topMargin;
+                                        layoutParams = (RecyclerView.LayoutParams) itemView.getLayoutParams();
+                                        positionHeight[i] = positionHeight[i - 1] + itemView.getHeight() + layoutParams.topMargin;
                                     }
                                 }
 
                                 int firstVisiblePosition = 0;
-                                while (scrollY > positionHeight[firstVisiblePosition]){
+                                while (scrollY > positionHeight[firstVisiblePosition]) {
                                     firstVisiblePosition++;
                                 }
 
                                 itemView = rvListOne.findViewHolderForAdapterPosition(firstVisiblePosition).itemView;
                                 View moveView = itemView.findViewById(R.id.rl_store_type);
                                 moveView.bringToFront();
-                                if (firstVisiblePosition>0){
-                                    if (scrollY-positionHeight[firstVisiblePosition-1]<layoutParams.topMargin){
-                                        moveView.setTranslationY(scrollY-positionHeight[firstVisiblePosition-1]);
-                                    }else {
-                                        moveView.setTranslationY(scrollY-positionHeight[firstVisiblePosition-1]-layoutParams.topMargin);
+                                if (firstVisiblePosition > 0) {
+                                    if (scrollY - positionHeight[firstVisiblePosition - 1] < layoutParams.topMargin) {
+                                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1]);
+                                    } else {
+                                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - layoutParams.topMargin);
                                     }
-                                }else {
+                                } else {
 
-                                    if (scrollY<layoutParams.topMargin){
+                                    if (scrollY < layoutParams.topMargin) {
                                         moveView.setTranslationY(scrollY);
-                                    }else {
-                                        moveView.setTranslationY(scrollY-layoutParams.topMargin);
+                                    } else {
+                                        moveView.setTranslationY(scrollY - layoutParams.topMargin);
                                     }
                                 }
                             });
@@ -1214,29 +1217,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
 //                        EventBus.getDefault().post(new CartNumberEvent());
-
                     }
-                    if(skeletonScreen!=null){
-                        new Handler().postDelayed(new Runnable() {
-                            @Override
-                            public void run() {
-                                skeletonScreen.hide();
-
-                            }
-                        },1000);
-                    }
+                    hideSkeleton();
                     resetScrollHeight();
                 }, throwable -> {
-                    if(skeletonScreen!=null){
-                        new Handler().postDelayed(new Runnable() {
-                            @Override
-                            public void run() {
-                                skeletonScreen.hide();
-
-                            }
-                        },1000);
-                    }
-
+                    hideSkeleton();
                     DialogUtil.dismissYJGLoadingDialog();
                     cartBean = new NewCartBean();
                     mRefreshLy.finishRefresh();
@@ -1251,11 +1236,20 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             }
                         });
                     }
-
                     Timber.e(throwable, throwable.getMessage());
                 });
+    }
 
-
+    private void hideSkeleton() {
+        if (skeletonScreen != null && isSkeletonScreenShowing) {
+            new Handler().postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    skeletonScreen.hide();
+                    isSkeletonScreenShowing = false;
+                }
+            }, 1000);
+        }
     }
 
     void resetScrollHeight() {
