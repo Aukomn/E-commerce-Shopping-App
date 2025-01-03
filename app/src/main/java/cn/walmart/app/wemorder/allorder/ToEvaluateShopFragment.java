@@ -478,6 +478,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                 orderlist.get(position).setContentPJ(sss);
                                 tv_wordText.setText(sss.length()+"/200");
                                 ToastUtil.alert(getActivity(),"评价字数超出范围");
+
                                 return;
                             }
                         }
