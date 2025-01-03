@@ -130,7 +130,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
         ReleasePageBean.ModuleListBean module = item.getModuleListBean();
         TemplateVariableBean templateVariableBean = module.getTemplateVariable();
         pageBgColor = item.getModuleListBean().getPageBgColor();
-        if (TextUtils.isEmpty(pageBgColor) && pageBgColor.startsWith("#")){
+        if (!TextUtils.isEmpty(pageBgColor) && pageBgColor.startsWith("#")){
             helper.getView(R.id.llView).setBackgroundColor(Color.parseColor(pageBgColor));
         }
         isLastWidgets = item.getIsLastWidgets();
