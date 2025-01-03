@@ -72,7 +72,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/dp_10"
             android:ellipsize="end"
-            android:maxLength="10"
+            android:maxLength="15"
             android:singleLine="true"
             android:text="满99元可用"
             android:textColor="#111314"
@@ -87,7 +87,7 @@
             android:ellipsize="end"
             android:maxLength="12"
             android:singleLine="true"
-            android:text="自定义副文案自定义副文案"
+            android:text="自定义副文案"
             android:textColor="#888E91"
             android:textSize="@dimen/sp_11"
              />
