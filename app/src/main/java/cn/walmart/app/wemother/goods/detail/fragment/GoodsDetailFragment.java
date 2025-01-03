@@ -131,6 +131,9 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             binding.moduleReviews.getRoot().setVisibility(!it.getData().isEmpty() ? View.VISIBLE : View.GONE);
             Objects.requireNonNull(binding.tabLayout.getTabAt(1))
                     .view.setVisibility(!it.getData().isEmpty() ? View.VISIBLE : View.INVISIBLE);
+            if(skeletonScreen!=null){
+                skeletonScreen.hide();
+            }
         });
         viewModel.init.observe(this, it -> {
             binding.nestedScrollView.setVisibility(it ? View.VISIBLE : View.INVISIBLE);

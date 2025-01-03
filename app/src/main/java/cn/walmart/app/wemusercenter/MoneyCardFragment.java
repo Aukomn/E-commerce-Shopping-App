@@ -14,6 +14,7 @@ import android.util.Log;
 import android.view.View;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -660,6 +661,10 @@ public class MoneyCardFragment extends BaseFragment {
                 unBackgroundUrl = currentInfo.getUnbuyBackgroundUrl();
             }
             list = currentInfo.getInterests();
+            moneyCardRuleStr = currentInfo.getInformation();
+            if (currentInfo.getDescription() != null && !currentInfo.getDescription().isEmpty()) {
+                desc = currentInfo.getDescription();
+            }
         }
         if (status == 0 || status == 4) {
             Glide.with(requireContext()).load(unBackgroundUrl).into(ivCardBg);
