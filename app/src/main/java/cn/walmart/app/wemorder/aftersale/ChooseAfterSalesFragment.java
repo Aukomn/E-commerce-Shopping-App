@@ -708,7 +708,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     public void onNext(ResponseBody responseBody) {
                         try {
                             String result = responseBody.string();
-
+//                            Log.d("===原因==","=="+result);
                             org.json.JSONObject jsonObject = new org.json.JSONObject(result);
                             List<CancelOrderReason> cancelOrderReasonList = new ArrayList<>();
                             ConcurrentHashMap<String, String> proportionMap = JSONObject.parseObject(jsonObject.getJSONObject("data").getJSONObject("RETURN_REASON_NEW").toString(), ConcurrentHashMap.class);

@@ -35,6 +35,7 @@ import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.alibaba.fastjson.JSON;
 import com.amap.api.maps2d.AMap;
 import com.amap.api.maps2d.CameraUpdateFactory;
 import com.amap.api.maps2d.MapView;
@@ -65,6 +66,7 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -694,38 +696,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                 break;
             case R.id.tv_shenqingshou://申请售后
-                List<OrderListBean.Items> itemsDTOList=new ArrayList<>();
-                List<OrderListBean.Items> salefinshList=new ArrayList<>();
-                 List<OrderListBean.Items> ordersDTOItems = detailInfo.getOrders().get(0).items;
-
-                for(int index=0;index<ordersDTOItems.size();index++){
-                    if(ordersDTOItems.get(index).getSupportedReturnTypes().isEmpty()){
-                        salefinshList.add(ordersDTOItems.get(index));
-                    }else {
-                        List<OrderListBean.supportedReturnType> supportedReturnTypes = ordersDTOItems.get(index).getSupportedReturnTypes();
-                        for(int kkk=0;kkk<supportedReturnTypes.size();kkk++){
-                            if(supportedReturnTypes.get(kkk).getType()==2){
-                                itemsDTOList.add(ordersDTOItems.get(index));
-                                if(BigDecimalUtils.compareBig1(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum()+"","0")){
-                                    salefinshList.add(ordersDTOItems.get(index));
-                                }
-                            }
-                        }
-                    }
-                }
-                if(itemsDTOList.size()==1){
-                    if(BigDecimalUtils.compareBig2(itemsDTOList.get(0).getSupportedReturnTypes().get(0).getAvailableReturnProductItemNum(),"1")==0){
-                        if(salefinshList.size()==0){
-                            start(ChooseAfterSalesFragment.newInstance(orderId, new Gson().toJson(itemsDTOList),storeId+"","1",detailInfo.getOrders().get(0).getExtField1()));
-                        }else {
-                            start(ApplySaleListsFragment.newInstance(orderId));
-                        }
-                    }else {
-                        start(ApplySaleListsFragment.newInstance(orderId));
-                    }
-                }else {
-                    start(ApplySaleListsFragment.newInstance(orderId));
-                }
+                getmyorderdetailOrderCode(orderId);
 
                 break;
             case R.id.tv_shanchudingdan://删除订单
@@ -2124,6 +2095,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         binding.actionBtns.btnImmediatelyPayment.setVisibility(View.GONE);
         binding.actionBtns.btnConfirmOrder.setVisibility(View.GONE);
         binding.actionBtns.btnBuyAgain.setVisibility(View.GONE);
+        if(result.getHiddenLogisticFlag()==1){//是否隐藏物流轨迹  1-是 0-否
+            binding.viewDelivery.rootLayout.setVisibility(View.GONE);
+        }
 
         Log.d("===","=getOrderSource="+result.getOrderSource());
 
@@ -3596,6 +3570,71 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         }
     }
+    public void getmyorderdetailOrderCode(String orderdetailCode) {
+        List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList=new ArrayList<>();
+        List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> salefinshList=new ArrayList<>();
+
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getmyorderdetailOrderCode(orderdetailCode, "fdpimcsro")
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    try {
+                        String results = result.string();
+                        MyorderdetailOrderBean myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
+                        if (myorderdetailOrderBean.getCode().equals("0")) {
+                            String storeId=myorderdetailOrderBean.getData().getStoreId();
+                            List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO>  ordersDTOItems = myorderdetailOrderBean.getData().getOrders().get(0).getItems();
+                            for(int index=0;index<ordersDTOItems.size();index++){
+                                if(ordersDTOItems.get(index).getSupportedReturnTypes().isEmpty()){
+                                    salefinshList.add(ordersDTOItems.get(index));
+                                }else {
+                                    List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO> supportedReturnTypes = ordersDTOItems.get(index).getSupportedReturnTypes();
+                                    for(int kkk=0;kkk<supportedReturnTypes.size();kkk++){
+                                        if(supportedReturnTypes.get(kkk).getType().equals("2")){
+                                            itemsDTOList.add(ordersDTOItems.get(index));
+                                            if(BigDecimalUtils.compareBig1(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum(),"0")){
+                                                ordersDTOItems.get(index).setApplynum(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum());
+                                                salefinshList.add(ordersDTOItems.get(index));
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            for(int index=0;index<itemsDTOList.size();index++){
+                                List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO> supportedReturnTypes = itemsDTOList.get(index).getSupportedReturnTypes();
+                                for(int kkk=0;kkk<supportedReturnTypes.size();kkk++){
+                                    BigDecimal bigDecimal = new BigDecimal(supportedReturnTypes.get(kkk).getAvailableReturnProductItemNum()).setScale(0, RoundingMode.DOWN);
+                                    itemsDTOList.get(index).setApplynum(bigDecimal.toString());
+                                }
+                            }
+                            if(itemsDTOList.size()==1){
+                                if(BigDecimalUtils.compareBig2(itemsDTOList.get(0).getSupportedReturnTypes().get(0).getAvailableReturnProductItemNum(),"1")==0){
+                                    Log.d("====申请售后===","===订单列表=="+myorderdetailOrderBean.getData().getOrders().get(0).getExtField1());
+                                    if(salefinshList.size()==0){
+                                        start(ChooseAfterSalesFragment.newInstance(orderdetailCode, new Gson().toJson(itemsDTOList),storeId,"1",myorderdetailOrderBean.getData().getOrders().get(0).getExtField1()));
+                                    }else {
+                                       start(ApplySaleListsFragment.newInstance(orderdetailCode));
+                                    }
+                                }else {
+                                    start(ApplySaleListsFragment.newInstance(orderdetailCode));
+                                }
+                            }else {
+                                start(ApplySaleListsFragment.newInstance(orderdetailCode));
+                            }
+
+                        }
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                        Log.v("--->Exception","getMessage="+e.getMessage());
+                    }
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+
+                });
+    }
 
     class TipsItemAdapter extends BaseQuickAdapter<ExtFieldBean, BaseViewHolderExt> {
         public TipsItemAdapter(@Nullable List<ExtFieldBean> data) {
@@ -3705,6 +3744,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
+
 
     /**
      * 将后台返回的base64格式的数据转为bitmap格式

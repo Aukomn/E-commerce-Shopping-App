@@ -2380,6 +2380,15 @@ public class OrderListBean {
         private String payNo;
         private String orderRemarkUser;
         private String paymentChannel;
+        private int hiddenLogisticFlag;
+
+        public int getHiddenLogisticFlag() {
+            return hiddenLogisticFlag;
+        }
+
+        public void setHiddenLogisticFlag(int hiddenLogisticFlag) {
+            this.hiddenLogisticFlag = hiddenLogisticFlag;
+        }
 
         public String getPaymentChannel() {
             return paymentChannel;
