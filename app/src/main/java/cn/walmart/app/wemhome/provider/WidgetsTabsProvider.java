@@ -156,6 +156,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     private GoodsListItemAdapter mGoodsListAdapter;
 
     private boolean isGetGoods;
+    //是否是最后一个挂件
+    private boolean isLastWidgets;
 
     public WidgetsTabsProvider(BaseFragment mFragment, CmsHomeAdapter cmsHomeAdapter) {
         this.mFragment = mFragment;
@@ -172,7 +174,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     //用来加载更多
     @RequiresApi(api = Build.VERSION_CODES.O)
     public void load() {
-        if (canLoadMore) {
+        if (isLastWidgets && canLoadMore) {
             long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
             LogUtils.d(TAG, "moduleId==" + moduleId);
             getGoods(mhelper, String.valueOf(moduleId), false);
@@ -192,6 +194,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         tabId = module.getId();
         tabs = module.getTemplateVariable().getTabs();
         templateVariableBean = module.getTemplateVariable();
+        isLastWidgets = item.getIsLastWidgets();
         /*defaultColorBean = templateVariableBean.getDefaultColor();
         //activeColorBean = templateVariableBean.getActiveColor();
         subDefaultColorBean = templateVariableBean.getSubDefaultColor();
@@ -813,7 +816,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             endView.setVisibility(View.GONE);
         } else {
             mGoodsListAdapter.loadMoreEnd(true);
-            endView.setVisibility(View.VISIBLE);
+            if (isLastWidgets){
+                endView.setVisibility(View.VISIBLE);
+            }
         }
 
     }

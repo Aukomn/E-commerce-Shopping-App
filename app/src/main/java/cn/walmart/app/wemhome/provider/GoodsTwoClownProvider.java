@@ -4,6 +4,7 @@ package cn.walmart.app.wemhome.provider;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Build;
 import android.text.Spannable;
 import android.text.SpannableString;
@@ -129,7 +130,9 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
         ReleasePageBean.ModuleListBean module = item.getModuleListBean();
         TemplateVariableBean templateVariableBean = module.getTemplateVariable();
         pageBgColor = item.getModuleListBean().getPageBgColor();
-        pageBgColor = "#F3F5F6";
+        if (TextUtils.isEmpty(pageBgColor) && pageBgColor.startsWith("#")){
+            helper.getView(R.id.llView).setBackgroundColor(Color.parseColor(pageBgColor));
+        }
         isLastWidgets = item.getIsLastWidgets();
         backgroundImg = templateVariableBean.getBackgroundImg();
 
@@ -481,7 +484,9 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
             endView.setVisibility(View.GONE);
         }else {
             mGoodsListAdapter.loadMoreEnd(true);
-            endView.setVisibility(View.VISIBLE);
+            if (isLastWidgets){
+                endView.setVisibility(View.VISIBLE);
+            }
         }
 
     }
