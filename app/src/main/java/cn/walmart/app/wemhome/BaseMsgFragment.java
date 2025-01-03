@@ -23,6 +23,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentCommonMsgBinding;
 import cn.walmart.app.wemother.messagecenter.adapter.CommonMsgAdapter;
 import cn.walmart.app.wemother.messagecenter.model.entity.OrderSectionEntity;
+import cn.walmart.app.wemwidget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
 /**
@@ -97,7 +98,9 @@ public abstract class BaseMsgFragment extends BaseFragment {
         ImageView emptyIconView = emptyView.findViewById(R.id.icon_iv);
         emptyIconView.setImageResource(getEmptyIconRes());
         mAdapter.setEmptyView(emptyView);
-
+        mAdapter.setLoadMoreView(new YJGLoadMoreView());
+        mAdapter.setEnableLoadMore(true);
+        mAdapter.setUpFetchEnable(true);
         mAdapter.bindToRecyclerView(mViewBinding.msgList);
         LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext());
         mViewBinding.msgList.setLayoutManager(layoutManager);
@@ -150,8 +153,8 @@ public abstract class BaseMsgFragment extends BaseFragment {
                 if (mCurrentPageNo < mTotalPage) {
                     mAdapter.loadMoreComplete();
                 } else {
-                    mAdapter.loadMoreEnd(true);
-                    mViewBinding.ivMoreShow.setVisibility(View.VISIBLE);
+                    mAdapter.loadMoreEnd();
+//                    mViewBinding.ivMoreShow.setVisibility(View.VISIBLE);
                 }
 
             } else {
