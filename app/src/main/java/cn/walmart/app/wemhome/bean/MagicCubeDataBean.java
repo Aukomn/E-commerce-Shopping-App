@@ -9,7 +9,7 @@ public class MagicCubeDataBean {
     private String subTitleNameColor;
     private String img;
     private int bgStyle;
-    private int moveStyle;
+    private int moveStyle;//是否开始滚动 1 向上滚动 2 无动效
     private String bgImg;
     private String subTitleName;
     private String titleName;
