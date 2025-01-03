@@ -176,12 +176,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     SmartRefreshLayout mRefreshLy;
     @BindView(R.id.rv_container)
     RecyclerView mContainerRV;
-    @BindView(R.id.iv_active_small_picture)
-    ImageView mActiveSmallIV;
-    @BindView(R.id.iv_hover_Window_small_picture)
-    ImageView iv_hover_Window_small_picture;
-    @BindView(R.id.ly_positioning_instructions)
-    LinearLayout ly_positioning_instructions;
     @BindView(R.id.rl_home_bg)
     RelativeLayout rl_home_bg;
     @BindView(R.id.rl_new_location)
@@ -227,9 +221,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     int lastCmsTypeNum;
     //状态栏颜色
     String statusBarColor;
-    //置顶图片
-    String backTopIcon;
-    ImagePopup imagePopup;
     //当前状态栏style
     int statusBarStyle;
     TemplateVariableBean tabTVB;
@@ -324,7 +315,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                 if (isSuccess){
                     if (isGpsOPen(getContext())) {
                         startLocationByEnable();
-                        ly_positioning_instructions.setVisibility(View.GONE);
                     } else {
                         Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                         startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
@@ -369,14 +359,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         ImmersionBar.with(this).titleBar(R.id.titleBar).init();
         if (isHomeModel) {
             setStatusBarColor();
-            // 首页悬浮活动按钮弹窗查询
-            ShareInfo info = ShareInfo.getInstance();
-            if (!info.isClickCouponPopup & AccountHelper.getInstance().isLogin()) {
-                promotionQueryPromotionPackageInfo();
-            }
-            if (!AccountHelper.getInstance().isLogin() && mActiveSmallIV != null && mActiveSmallIV.getVisibility() == View.VISIBLE) {
-                mActiveSmallIV.setVisibility(View.GONE);
-            }
             if (city_name_style_A != null && !StringUtil.isEmpty(ShareInfo.getInstance().getAddress())) {
                 city_name_style_A.setText(ShareInfo.getInstance().getAddress());
             }
@@ -587,34 +569,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         });
     }
 
-    /**
-     * 添加itemDecoration,测量分栏所在的位置，需要滚动的高度
-     */
-    private void addRVItemDecorationToMeasure() {
-        if (decorationRecy == null && mCmsHomeAdapter != null) {
-            if (mCmsHomeAdapter != null && mCmsHomeAdapter.getData() != null && mCmsHomeAdapter.getData().size() > 0) {
-                List<PlatformPageMultiItem> multiItems = mCmsHomeAdapter.getData();
-                for (int i = 0; i < mCmsHomeAdapter.getData().size(); i++) {
-                    //Log.e("plaframHome", "position--" + i + "--type" + multiItems.get(i).getItemType());
-                    if (multiItems.get(i).getItemType() == CmsHomeAdapter.ITEM_TABS) {
-                        tabsIndex = i;
-                    }
-                }
-            }
-            decorationRecy = new RecyclerViewItemHeightDecoration(new RecyclerViewItemHeightDecoration.OnItemHeightListener() {
-                @Override
-                public void onItemHeight(int position, int height) {
-                    // 使用position和height变量
-                    if (tabsIndex != -1 && tabsIndex > position && !positionList.contains(position)) {
-                        positionList.add(position);
-                        tabsTopHeight += height;
-                    }
-                }
-            });
-            mContainerRV.addItemDecoration(decorationRecy);
-        }
-    }
-
 
     private int dp2px(Context context, Float dpValue) {
         if (context == null) {
@@ -625,34 +579,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             return (int) scale2;
         }
 
-    }
-
-    private YJGLoadingDialog homeLoading;
-
-    private void showLoadingDialog(Context context) {
-        if (homeLoading != null && homeLoading.isShowing())
-            return;
-        homeLoading = new YJGLoadingDialog(context);
-        homeLoading.setCancelable(false);
-        homeLoading.setCanceledOnTouchOutside(false);
-        homeLoading.show();
-    }
-
-    private void dismissHomeDialog() {
-        if (homeLoading != null) {
-            if (homeLoading.isShowing()) {
-                Context context = homeLoading.getContext();
-                Activity activity = ContextUtil.getActivity(context);
-                if (activity != null) {
-                    if (activity.isFinishing())
-                        return;
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1 && activity.isDestroyed())
-                        return;
-                }
-                homeLoading.dismiss();
-            }
-            homeLoading = null;
-        }
     }
 
     private int getScreenWidth(Context context) {
@@ -740,8 +666,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             });
             getView().findViewById(R.id.rlPageTitle).setVisibility(View.VISIBLE);
         }
-
-        imagePopup = new ImagePopup(getContext());
         initRecyclerView();
     }
     //骨架屏
@@ -998,7 +922,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                         if (report.areAllPermissionsGranted()) {
                             if (isGpsOPen(getContext())) {
                                 startLocationByEnable();
-                                ly_positioning_instructions.setVisibility(View.GONE);
                             } else {
                                 Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                                 startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
@@ -1156,7 +1079,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             return;
         }
         mRefreshLy.setEnableLoadMore(true);
-//        showLoadingDialog(getContext());
         RetrofitClient.getInstance().getNewApiService()
                 .getPageWidget("zh_CN", type, cityCode, areaCode, latLng.latitude, latLng.longitude, positioner, id, null, null)
                 .map(new ResultCodeTransformFunction<>())
@@ -1167,6 +1089,10 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                     mRefreshLy.finishRefresh();
                     if (!isHomeModel) {
                         ((TextView) getView().findViewById(R.id.tv_not_home_title)).setText(ReleasePageBeans.getDisplayTitle());
+                        getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);//黑色
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                            getActivity().getWindow().setStatusBarColor(getActivity().getResources().getColor(R.color.white));
+                        }
                     } else {
 
                     }
@@ -1197,15 +1123,11 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                     }
                     //重置页签吸顶相关参数，便于重新计算
                     cleanTopTabsValues();
-                    dismissHomeDialog();
                     mCmsHomeAdapter.loadMoreEnd();
                     hideSkeletonScreen();
-
                 }, throwable -> {
                     Log.v("daasssaa", "==" + throwable.getMessage());
-                    dismissHomeDialog();
                     hideSkeletonScreen();
-
                     mRefreshLy.finishRefresh();
                     Timber.e(throwable, throwable.getMessage());
                 });
@@ -1342,7 +1264,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                     }
                 });
                 statusBarStyle = style;
-                //ImmersionBar.with(this).titleBar(R.id.titleBar).init();
             }
 
             if (backgroundBean != null && !hasBackgroundImg) {
@@ -1356,12 +1277,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                 }
 
             }
-            if (!StringUtil.isEmpty(searchIcon)) {
-                //Glide.with(getContext()).load(urlSwitch(searchIcon)).into(tv_search_icon_style_A);
-            }
-            /*if (!StringUtil.isEmpty(scanIcon)) {
-                Glide.with(getContext()).load(urlSwitch(scanIcon)).into(iv_scan_style_A);
-            }*/
             if (!StringUtil.isEmpty(locationIcon)) {
                 Glide.with(getContext()).load(urlSwitch(locationIcon)).into(iv_location_icon_style_A);
             }
@@ -1374,7 +1289,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             if (!StringUtil.isEmpty(searchTxt)) {
                 search_tips_style_A.setText(searchTxt);
             }
-            //iv_scan_style_A.setVisibility(View.GONE);
         }
     }
 
@@ -1389,10 +1303,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
      * 返回顶部
      */
     public void rollBackTop() {
-        /*if (mContainerRV != null) {
-            //nested_scrollview.fullScroll(View.FOCUS_UP);
-            mContainerRV.smoothScrollToPosition(0);
-        }*/
         if (search_sv_view != null) {
             search_sv_view.smoothScrollTo(0, 0);
         }
@@ -1447,42 +1357,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             mShouldScroll = true;
             mToPostion = postion;
         }
-    }
-
-    private RecyclerView.OnScrollListener getOnScrollChangeListener() {
-        return new RecyclerView.OnScrollListener() {
-            final int screenHeight = ScreenUtil.getDisplayHeight();
-            int totalDy = 0;
-
-            @Override
-            public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
-                super.onScrollStateChanged(recyclerView, newState);
-                if (mShouldScroll && RecyclerView.SCROLL_STATE_IDLE == newState) {
-                    LogUtil.d("PlatformHome", "onScrollStateChanged  SCROLL_STATE_IDLE and ShouldScroll");
-                    mShouldScroll = false;
-                    smoothMoveToPosition(recyclerView, mToPostion);
-                }
-            }
-
-            @RequiresApi(api = Build.VERSION_CODES.O)
-            @Override
-            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                super.onScrolled(recyclerView, dx, dy);
-                if (dy == 0) {
-                    totalDy = 0;
-                } else {
-                    totalDy = Math.max(0, totalDy + dy);
-                }
-                // 搜索栏渐变
-                //float alpha = Math.max(0f, Math.min(1f, (float) totalDy / bannerHeight));
-                Timber.d("Dy: %d - ScrollY：%d", dy, totalDy);
-                // TabBar 回到顶部
-                EventBus.getDefault().post(new TabBarEvent()
-                        .setPageType(TabBarEvent.PAGE_HOME)
-                        .setEventType(TabBarEvent.EVENT_TYPE_HOLDER)
-                        .setHolderStatus(totalDy > screenHeight));
-            }
-        };
     }
 
     public void showTab() {
@@ -1575,12 +1449,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                 helper.setText(R.id.tv_category_title, cate.getTitle())
                         .setText(R.id.tv_category_name, cate.getName())
                         .setChecked(R.id.tv_category_name, cate.getCheck())
-                        /*.setTextColor(R.id.tv_category_name, cate.getCheck() ?
-                                Color.parseColor(subActiveColorBean.getActiveSubFontColor())
-                                : Color.parseColor(subDefaultColorBean.getSubFontColor()))
-                        .setTextColor(R.id.tv_category_title, *//*cate.getCheck() ?
-                                Color.parseColor(activeColorBean.getActiveFontColor())
-                                : *//*Color.parseColor(defaultColorBean.getFontColor()))*/
                         .setOnClickListener(R.id.ly_cate, v -> {
                             refreshThreeColumns(cate);
                             mCmsHomeAdapter.checkItem(cate);  //  通知下面tab 刷新最新选中效果
@@ -1598,25 +1466,12 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                     ivSelectFire.setVisibility(View.VISIBLE);
                     if (tabIcon.getVisibility()==View.VISIBLE){
                         animation(tabIcon);
-                    }                    //helper.setGone(R.id.view_select_indicates, true);
-                    /*if (!StringUtil.isEmpty(subActiveColorBean.getActiveSubBgColor())) {
-                        CornerBorderDrawable.setDrawable(tv_category_name,
-                                SizeUtil.pxFormDip(10, mContext),
-                                Color.parseColor(subActiveColorBean.getActiveSubBgColor()));
-                    }*/
-                    /*if (!StringUtil.isEmpty(activeColorBean.getActiveBgColor())) {
-                        ly_cate.setBackgroundColor(Color.parseColor(activeColorBean.getActiveBgColor()));
-                    }*/
+                    }
                 } else {
                     LogUtils.d(TAG, cate.getTitle() + " is unchecked");
                     ivSelectFire.setVisibility(View.INVISIBLE);
                     tvTitle.setTextSize(14);
                     tvTitle.setTypeface(Typeface.DEFAULT);
-                    //helper.setGone(R.id.view_select_indicates, false);
-                    //CornerBorderDrawable.setDrawable(tv_category_name,
-                    //     SizeUtil.pxFormDip(10, mContext),
-                    //    Color.parseColor(StringUtil.isEmpty(subDefaultColorBean.getSubBgColor()) ? "#00000000" : subDefaultColorBean.getSubBgColor()));//没选中，子标题背景色设置为透明
-//                    ly_cate.setBackgroundColor(Color.parseColor("#00000000"));
                 }
 
             } catch (Exception e) {
@@ -1632,9 +1487,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                     }
                 });
             } else {
-                /*if (!StringUtil.isEmpty(defaultColorBean.getBgColor())) {
-                    rv_category_filter.setBackgroundColor(Color.parseColor(defaultColorBean.getBgColor()));
-                }*/
             }
         }
 
@@ -1875,180 +1727,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         return emptyView;
     }
 
-    /**
-     * 接口请求 - 首页悬浮活动按钮弹窗查询数据
-     */
-    @SuppressLint("CheckResult")
-    private void promotionQueryPromotionPackageInfo() {
-        if (closeApi) {
-            return;
-        }
-
-        Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "3000");
-
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .promotionQueryPromotionPackageInfo(options)
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-
-                    if (result != null
-                            && !TextUtils.isEmpty(result.getSmallImageUrl())
-                            && !TextUtils.isEmpty(result.getBigImageUrl())) {
-
-                        mActiveSmallIV.setVisibility(View.GONE);
-
-
-                        imagePopup.setImg(result.getBigImageUrl(), v -> {
-                            if (v.getId() == R.id.iv_image) {
-
-                                if (!AccountHelper.getInstance().isLogin()) {
-                                    // 未登录则跳转登录
-                                    AccountHelper.getInstance().doLoginIfNeed(PlatformHomeFragment.this, (currentFragment) -> {
-                                        // 首页悬浮活动按钮弹窗 - 点击领券
-                                        PromotionPackageInfoForLogin();
-                                    });
-                                } else {
-                                    promotionReceiveCouponPackage(result.getId());
-                                }
-
-                            } else if (v.getId() == R.id.ll_all) {
-
-                            }
-                        });
-
-                        if (!imagePopup.isShowing()) {
-                            imagePopup.showPopupWindow();
-                        }
-
-                        imagePopup.setOnDismissListener(new BasePopupWindow.OnDismissListener() {
-                            @Override
-                            public void onDismiss() {
-                                if (mActiveSmallIV.getVisibility() != View.VISIBLE) {
-                                    ShareInfo info = ShareInfo.getInstance();
-                                    info.setClickCouponPopup(true);
-                                    mActiveSmallIV.setVisibility(View.VISIBLE);
-                                }
-                            }
-                        });
-
-
-                        Glide.with(getContext()).load(result.getSmallImageUrl()).into(mActiveSmallIV);
-                        mActiveSmallIV.setOnClickListener(new View.OnClickListener() {
-                            @Override
-                            public void onClick(View view) {
-//                                imagePopup = new ImagePopup(getContext())
-//                                        .setImg(result.getBigImageUrl(), v -> {
-//                                            // 未登录则跳转登录
-//                                            if (v.getId() == R.id.iv_image) {
-//                                                if (mActiveSmallIV.getVisibility() != View.VISIBLE) {
-//                                                    mActiveSmallIV.setVisibility(View.VISIBLE);
-//                                                }
-//
-//                                                if (!AccountHelper.getInstance().isLogin()) {
-//                                                    // 未登录则跳转登录
-//                                                    AccountHelper.getInstance().doLoginIfNeed(PlatformHomeFragment.this, (currentFragment) -> {
-//                                                        // 首页悬浮活动按钮弹窗 - 点击领券
-//                                                        PromotionPackageInfoForLogin();
-//                                                    });
-//                                                }else {
-//                                                    promotionReceiveCouponPackage(result.getId());
-//                                                }
-//                                            } else if (v.getId() == R.id.ll_all) {
-//                                                if (mActiveSmallIV.getVisibility() != View.VISIBLE) {
-//                                                    mActiveSmallIV.setVisibility(View.VISIBLE);
-//                                                }
-//                                            }
-//                                        });
-//
-                                mActiveSmallIV.setVisibility(View.GONE);
-                                imagePopup.showPopupWindow();
-
-
-                            }
-                        });
-                    } else {
-                        mActiveSmallIV.setVisibility(View.GONE);
-                    }
-
-                }, throwable -> {
-                    mActiveSmallIV.setVisibility(View.GONE);
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
-
-    /**
-     * 接口请求 - 首页悬浮活动按钮弹窗查询数据
-     */
-    @SuppressLint("CheckResult")
-    private void PromotionPackageInfoForLogin() {
-        if (closeApi) {
-            return;
-        }
-
-        Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "3000");
-
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .promotionQueryPromotionPackageInfo(options)
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-
-                    if (result.getId() != 0) {
-                        promotionReceiveCouponPackage(result.getId());
-                    }
-
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
-
-    /**
-     * 接口请求 - 首页悬浮活动按钮弹窗 - 点击领券
-     */
-    @SuppressLint("CheckResult")
-    private void promotionReceiveCouponPackage(long id) {
-        if (closeApi) {
-            return;
-        }
-
-        Map<String, Object> options = new HashMap<>();
-        options.put("couponPackageId", id);
-
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .promotionReceiveCouponPackage(id)
-//                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-
-                    if (imagePopup != null) {
-                        imagePopup.dismiss();
-                    }
-                    if (result.isSuccessful()) {
-                        ToastUtil.alertCenter(getContext(), "领取成功，请至券包查看");
-                        if (mActiveSmallIV != null) {
-                            mActiveSmallIV.setVisibility(View.GONE);
-                        }
-                    } else {
-                        ToastUtil.alertCenter(getContext(), "领取失败，请稍后重试");
-                    }
-
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
-
     @SuppressLint("CheckResult")
     private void getUnreadMsg() {
         RetrofitClient.getInstance()
@@ -2076,7 +1754,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     public void onPermissionsGranted(int requestCode, @NonNull List<String> perms) {
         if (isGpsOPen(getContext())) {
             startLocationByEnable();
-            ly_positioning_instructions.setVisibility(View.GONE);
         } else {
             Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
             startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
