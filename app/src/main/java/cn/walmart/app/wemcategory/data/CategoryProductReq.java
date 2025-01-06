@@ -288,13 +288,10 @@ public class CategoryProductReq {
                 params.put("sortBy", sortBy);
             }
         }
-        boolean isRecommend=false;
-        if(secondFrontCateIds.isEmpty()){
-
-        }else{
-          isRecommend = "0".equals(secondFrontCateIds.get(0));
+        boolean isRecommend = false;
+        if (secondFrontCateIds != null && secondFrontCateIds.size() > 0) {
+            isRecommend = "0".equals(secondFrontCateIds.get(0));
         }
-
         params.put("searchRequestType", isRecommend ? 4 : 5);
         if (!isRecommend && thirdFrontCateIds.isEmpty()) {
             params.put("navCategoryIds", "");

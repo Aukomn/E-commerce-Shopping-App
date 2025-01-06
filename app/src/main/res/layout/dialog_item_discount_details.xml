@@ -46,6 +46,7 @@
                 android:layout_height="wrap_content"/>
         </RelativeLayout>
         <RelativeLayout
+            android:id="@+id/rl_youhuiquan"
             android:layout_marginHorizontal="@dimen/dp_16"
             android:layout_marginTop="@dimen/dp_14"
             android:layout_width="match_parent"
@@ -68,6 +69,7 @@
                 android:layout_height="wrap_content"/>
         </RelativeLayout>
         <RelativeLayout
+            android:id="@+id/rl_manjian"
             android:layout_marginHorizontal="@dimen/dp_16"
             android:layout_marginTop="@dimen/dp_14"
             android:layout_width="match_parent"

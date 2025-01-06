@@ -97,6 +97,7 @@ import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.MoneyTextUtils;
 import cn.walmart.app.wemutil.PriceTextUtil;
 import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.SoftKeyBoardListener;
 import cn.walmart.app.wemwidget.business.BuyWidgetCart;
@@ -1481,6 +1482,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             TextView tv_deliveryDesc = baseViewHolder.getView(R.id.tv_deliveryDesc);
             TextView tv_deliveryName = baseViewHolder.getView(R.id.tv_deliveryName);
             TextView tv_freightStatus = baseViewHolder.getView(R.id.tv_freightStatus);
+            TextView tv_over_weight = baseViewHolder.getView(R.id.tv_over_weight);
             //运费
             if (cartStoreListBean.getFreight() == 0) {
                 tv_freightStatus.setText("已包邮");
@@ -1499,6 +1501,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                     tv_freightStatus.setVisibility(View.VISIBLE);
                 }
+            }
+            if (StringUtil.isEmpty(cartStoreListBean.getOverWeight())) {
+                tv_over_weight.setVisibility(View.GONE);
+            } else {
+                tv_over_weight.setVisibility(View.VISIBLE);
+                tv_over_weight.setText("总重量" + MoneyTextUtils.toMoney2(cartStoreListBean.getOverWeight()) + "Kg（超出配送重量" + MoneyTextUtils.toMoney2(cartStoreListBean.getOverWeight()) + "Kg）");
             }
             tv_freightStatus.setOnClickListener(new View.OnClickListener() {
                 @Override
