@@ -17,6 +17,8 @@ import com.bumptech.glide.request.RequestOptions;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
+import org.greenrobot.eventbus.EventBus;
+
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
@@ -24,6 +26,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.coupon.bean.MyCouponDetail2Bean;
+import cn.walmart.app.wemother.coupon.event.OnCouponDetailPauseEvent;
 import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.wemutil.DateUtil;
@@ -104,6 +107,16 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         bundle.putString("hermesId", hermesId);//优惠券活动ID
         bundle.putString("couponId", couponId);//优惠券ID
         bundle.putString("type", couponType);//过期券传 -1
+        detailFragment.setArguments(bundle);
+        return detailFragment;
+    }
+    public static MyCouponDetail2Fragment getInstance(String hermesId, String couponId, String couponType,boolean isFromGoodsDetail) {
+        MyCouponDetail2Fragment detailFragment = new MyCouponDetail2Fragment();
+        Bundle bundle = new Bundle();
+        bundle.putString("hermesId", hermesId);//优惠券活动ID
+        bundle.putString("couponId", couponId);//优惠券ID
+        bundle.putString("type", couponType);//过期券传 -1
+        bundle.putBoolean("isFromGoodsDetail",isFromGoodsDetail);
         detailFragment.setArguments(bundle);
         return detailFragment;
     }
@@ -394,6 +407,14 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         }
     }
 
+    @Override
+    public void onPause() {
+        super.onPause();
+        var isFromGoodsDetail = getArguments().getBoolean("isFromGoodsDetail");
+        var event=new OnCouponDetailPauseEvent();
+        event.isFromGoodsDetail=isFromGoodsDetail;
+        EventBus.getDefault().post(event);
+    }
 
     @Override
     public void onClick(View view) {

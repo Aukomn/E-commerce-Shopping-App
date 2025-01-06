@@ -119,7 +119,7 @@
                 android:background="@drawable/bg_line_c9cdcf_r24"
                 android:gravity="center"
                 android:minWidth="168dp"
-                android:text="@string/disagree"
+                android:text="@string/unagree_and_continue"
                 android:textColor="@color/color_111314"
                 android:textSize="18sp" />
 

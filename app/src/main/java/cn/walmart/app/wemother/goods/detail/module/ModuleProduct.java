@@ -112,12 +112,16 @@ public class ModuleProduct {
             bottomSheet.show(fragment.getChildFragmentManager(), "bottom_sheet");
         });
         binding.tvGoodsLook.setOnClickListener(v -> {
-            CouponBottomSheet bottomSheet = new CouponBottomSheet(viewModel);
-            bottomSheet.show(fragment.getChildFragmentManager(), "coupon_sheet");
+            showCouponBottomSheet();
         });
         binding.tvGoodsLimit.setOnClickListener(v -> {
             ShowCallDialog(mRestricDesc);
         });
+    }
+
+    public void showCouponBottomSheet(){
+        CouponBottomSheet bottomSheet = new CouponBottomSheet(viewModel);
+        bottomSheet.show(fragment.getChildFragmentManager(), "coupon_sheet");
     }
 
 
