@@ -258,7 +258,8 @@ public class LoginActivity extends HyperBaseActivity {
                                 runOnUiThread(new Runnable() {
                                     @Override
                                     public void run() {
-                                        if (!StringUtil.isEmpty(result.getData().getMessage())) {
+
+                                        if (!StringUtil.isEmpty((binding.editPhoneInviteCode.getText()).toString()) && !StringUtil.isEmpty(result.getData().getMessage())) {
                                             Toast.makeText(LoginActivity.this, result.getData().getMessage(), Toast.LENGTH_SHORT).show();
                                         } else {
                                             Toast.makeText(LoginActivity.this, "登录成功", Toast.LENGTH_SHORT).show();
