@@ -252,6 +252,7 @@ public class MoneyCardFragment extends BaseFragment {
                     MoneyCardItemBean bean = mAdapter.getData().get(i);
                     if (bean.getCouponStatus().equals("0")) {
                         mFragment.start(ImproveOrderFragment.newInstancePromotion(bean.getHermesId(), String.valueOf(bean.getHermesType())));
+
                     }
                 }
             }

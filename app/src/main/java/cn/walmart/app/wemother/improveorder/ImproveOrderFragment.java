@@ -30,6 +30,7 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemcart.fragment.CartContainerFragment;
 import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 import cn.walmart.app.wemcategory.data.CategoryProductReq;
 
@@ -47,6 +48,7 @@ import cn.walmart.app.wemother.search.widget.FilterView;
 import cn.walmart.app.wemutil.AddToCartAnimator;
 import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
+import me.yokeyword.fragmentation.SupportFragment;
 
 public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreListener, IGoodsCallback {
 
@@ -393,7 +395,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     }
 
     @OnClick({R.id.btn_back, R.id.retry, R.id.improve_detail_icon, R.id.goto_cart_layout, R.id.filter_deliverType, R.id.sort_saleNum, R.id.filter_price})
-    void onClick(View view) {
+   public void onClick(View view) {
         switch (view.getId()) {
             case R.id.btn_back:
                 pop();
@@ -406,6 +408,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 ShowCallDialog();
                 break;
             case R.id.goto_cart_layout:
+                pop();
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
 //                    start(CartContainerFragment.newInstance());//修改bug--WALMART-1975
                     popTo(MainFragment.class, false);//跳转到一级菜单的购物车
@@ -413,6 +416,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                             .setPageType(TabBarEvent.PAGE_HOME)
                             .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
                             .setIndex(MainFragment.TAB_INDEX_CART));
+
                 });
                 break;
             case R.id.filter_deliverType:

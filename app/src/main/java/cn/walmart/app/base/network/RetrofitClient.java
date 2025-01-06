@@ -7,6 +7,7 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.interceptor.AppendParamsInterceptor;
 import cn.walmart.app.base.network.interceptor.LogInterceptor;
 import cn.walmart.app.base.network.interceptor.RetryDelayInterceptor;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointApiService;
 import cn.walmart.app.wemutil.constant.Constant;
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
@@ -22,7 +23,7 @@ public class RetrofitClient {
 
     private final OkHttpClient mOkHttpClient;
 
-    private final Retrofit mRetrofit;
+    private final Retrofit.Builder mRetrofitBuilder;
 
     private RetrofitClient() {
         final HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor();
@@ -44,15 +45,15 @@ public class RetrofitClient {
                 .retryOnConnectionFailure(true)
                 .build();
 
-        mRetrofit = new Retrofit.Builder()
+        mRetrofitBuilder = new Retrofit.Builder()
                 .baseUrl(Constant.getHost())
                 .addConverterFactory(ScalarsConverterFactory.create())
                 .addConverterFactory(FastJsonConverterFactory.create())
                 .addConverterFactory(GsonConverterFactory.create())
                 .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
                 .client(mOkHttpClient)
-                .validateEagerly(BuildConfig.DEBUG)
-                .build();
+                .validateEagerly(BuildConfig.DEBUG);
+
 
     }
 
@@ -69,23 +70,15 @@ public class RetrofitClient {
     }
 
     public ApiService2 getNewApiService() {
-        final Retrofit retrofit = new Retrofit.Builder()
-                .baseUrl(Constant.getHost2())
-                .addConverterFactory(ScalarsConverterFactory.create())
-                .addConverterFactory(FastJsonConverterFactory.create())
-                .addConverterFactory(GsonConverterFactory.create())//新加的一行，不加解析错误
-                .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
-                .client(mOkHttpClient)
-                .validateEagerly(BuildConfig.DEBUG)
-                .build();
-
-        return retrofit.create(ApiService2.class);
+        return mRetrofitBuilder.baseUrl(Constant.getHost2())
+                .build().create(ApiService2.class);
     }
 
 
-
-    public <T> T getApiService(Class<T> classes) {
-        return mRetrofit.create(classes);
+    public BuriedPointApiService getBuriedPointApiService() {
+        return mRetrofitBuilder.baseUrl("http://10.233.59.223:8092/")
+                .build().create(BuriedPointApiService.class);
     }
+
 
 }

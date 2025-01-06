@@ -184,7 +184,7 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
             TextView childAt = (TextView) binding.flex.getChildAt(i);
             if (i == tag.getPosition()) {
                 childAt.setTextColor(0xff0787F3);
-                childAt.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.shape_reviews_tag_bg));
+                childAt.setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.shape_reviews_tag_bg));
             } else {
                 childAt.setTextColor(0xff323638);
                 childAt.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.shape_reviews_tag_normal_bg));
@@ -277,6 +277,7 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
             EventBus.getDefault().post(new AddCartEvent());
         });
         binding.viewCartIcon.setOnClickListener(v -> {
+            pop();
             popTo(MainFragment.class, false);
             EventBus.getDefault().post(new TabBarEvent()
                     .setPageType(TabBarEvent.PAGE_HOME)
