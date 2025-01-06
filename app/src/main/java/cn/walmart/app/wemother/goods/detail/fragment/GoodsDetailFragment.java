@@ -278,6 +278,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         });
         binding.viewCartIcon.setOnClickListener(v -> {
             if (AccountHelper.getInstance().isLogin()) {
+                pop();
                 popTo(MainFragment.class, false);
                 EventBus.getDefault().post(new TabBarEvent()
                         .setPageType(TabBarEvent.PAGE_HOME)
