@@ -7,37 +7,13 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.gyf.immersionbar.ImmersionBar;
-import cn.walmart.app.R;
-import cn.walmart.app.base.network.HttpObserver;
-import cn.walmart.app.base.network.HttpSchedulers;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.wemmodel.event.OrderCouponSelectEvent;
-import cn.walmart.app.wemother.checkout.fragment.CheckoutBaseFragment;
-import cn.walmart.app.wemorder.order.layout.BottomSubmitLayout;
-import cn.walmart.app.wemother.checkout.view.CouponLayout;
-import cn.walmart.app.wemother.checkout.view.GoodsTotalLayout;
-import cn.walmart.app.wemother.checkout.view.NewComersLayout;
-import cn.walmart.app.wemother.checkout.view.PromotionLayout;
-import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
-import cn.walmart.app.wemmodel.ServiceBean;
-import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemutil.TagHelper;
-import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemwidget.business.BuyWidget;
-import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.gyf.immersionbar.ImmersionBar;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -46,8 +22,32 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.network.HttpObserver;
+import cn.walmart.app.base.network.HttpSchedulers;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemmodel.ServiceBean;
+import cn.walmart.app.wemmodel.event.OrderCouponSelectEvent;
+import cn.walmart.app.wemorder.order.layout.BottomSubmitLayout;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
+import cn.walmart.app.wemother.checkout.fragment.CheckoutBaseFragment;
+import cn.walmart.app.wemother.checkout.view.CouponLayout;
+import cn.walmart.app.wemother.checkout.view.GoodsTotalLayout;
+import cn.walmart.app.wemother.checkout.view.NewComersLayout;
+import cn.walmart.app.wemother.checkout.view.PromotionLayout;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.TagHelper;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.business.BuyWidget;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.internal.functions.Functions;
 import io.reactivex.plugins.RxJavaPlugins;

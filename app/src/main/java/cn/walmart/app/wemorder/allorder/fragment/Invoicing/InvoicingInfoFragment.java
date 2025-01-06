@@ -8,14 +8,13 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 
 import com.gyf.immersionbar.ImmersionBar;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemusercenter.usercenter.bean.InvoicingListBean;
 import cn.walmart.app.wemutil.DateUtil;
-
-
-import butterknife.BindView;
-import butterknife.OnClick;
 
 /**
  * @description : 发票详情

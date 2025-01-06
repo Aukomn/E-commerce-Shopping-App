@@ -12,20 +12,14 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
-
-import cn.walmart.app.R;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.wemmodel.event.InvoiceEvent;
-import cn.walmart.app.wemorder.order.platform.bean.InvoiceVO;
-import cn.walmart.app.wemusercenter.usercenter.bean.CompanyListBean;
-import cn.walmart.app.wemutil.DialogUtil;
-import cn.walmart.app.wemwidget.SeaEditText;
-import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -34,12 +28,17 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
+import cn.walmart.app.R;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.wemmodel.event.InvoiceEvent;
+import cn.walmart.app.wemorder.order.platform.bean.InvoiceVO;
+import cn.walmart.app.wemusercenter.usercenter.bean.CompanyListBean;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.SeaEditText;
+import cn.walmart.app.wemwidget.YJGEmptyView;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

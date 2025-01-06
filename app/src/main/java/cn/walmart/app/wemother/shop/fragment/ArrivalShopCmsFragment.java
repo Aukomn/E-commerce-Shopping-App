@@ -1,5 +1,7 @@
 package cn.walmart.app.wemother.shop.fragment;
 
+import static cn.walmart.app.wemhome.bean.ReleasePageBean.TYPE_CHOICE;
+
 import android.annotation.SuppressLint;
 import android.os.Build;
 import android.os.Bundle;
@@ -26,36 +28,6 @@ import com.google.android.material.appbar.AppBarLayout;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
-import cn.walmart.app.R;
-import cn.walmart.app.wemother.address.model.AddressListItem;
-import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
-import cn.walmart.app.base.App;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemmodel.location.LocationAddressInfo;
-import cn.walmart.app.wemother.LocationManager;
-import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.wemother.shop.shopdetails.bean.HomeShopCouponsTagsBean;
-import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopBaseFragment;
-
-import cn.walmart.app.wemmodel.event.RefreshCartInfo;
-import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
-import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
-import cn.walmart.app.wemhome.bean.ReleasePageBean;
-import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
-import cn.walmart.app.wemother.search.bean.ShopBean;
-import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
-import cn.walmart.app.wemwidget.popup.ArrivalShopNavPopup;
-import cn.walmart.app.wemother.shop.shopdetails.bean.ShopDetailBean;
-import cn.walmart.app.wemutil.CacheUtil;
-import cn.walmart.app.wemutil.DialogUtil;
-import cn.walmart.app.wemutil.ScreenUtil;
-import cn.walmart.app.wemutil.SizeUtil;
-import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemutil.TimerHelper;
-
-
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
@@ -66,8 +38,35 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.App;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemcart.fragment.CartFragment;
+import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
+import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.event.RefreshCartInfo;
+import cn.walmart.app.wemmodel.location.LocationAddressInfo;
+import cn.walmart.app.wemother.LocationManager;
+import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
+import cn.walmart.app.wemother.address.model.AddressListItem;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
+import cn.walmart.app.wemother.search.bean.ShopBean;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.wemother.shop.shopdetails.bean.HomeShopCouponsTagsBean;
+import cn.walmart.app.wemother.shop.shopdetails.bean.ShopDetailBean;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopBaseFragment;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.SizeUtil;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.TimerHelper;
 import cn.walmart.app.wemwidget.YJGEmptyView;
+import cn.walmart.app.wemwidget.popup.ArrivalShopNavPopup;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import razerdp.basepopup.QuickPopupBuilder;
@@ -75,8 +74,6 @@ import razerdp.basepopup.QuickPopupConfig;
 import razerdp.util.SimpleAnimationUtils;
 import razerdp.widget.QuickPopup;
 import timber.log.Timber;
-
-import static cn.walmart.app.wemhome.bean.ReleasePageBean.TYPE_CHOICE;
 
 /**
  * 进店模式cms首页

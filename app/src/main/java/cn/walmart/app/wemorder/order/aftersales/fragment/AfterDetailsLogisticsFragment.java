@@ -22,7 +22,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-
 import com.amap.api.maps2d.AMap;
 import com.amap.api.maps2d.CameraUpdateFactory;
 import com.amap.api.maps2d.MapView;
@@ -48,14 +47,14 @@ import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
-import cn.walmart.app.wemwidget.adapter.holder.BaseViewHolder;
 import cn.walmart.app.wemorder.order.aftersales.bean.OrderlogisticsBean;
 import cn.walmart.app.wemorder.orderbean.DeliveryPSListtBean;
 import cn.walmart.app.wemorder.orderbean.LogisticInfoDataBean;
 import cn.walmart.app.wemorder.orderbean.TransportDataBean;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.GlideUtils;
+import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
+import cn.walmart.app.wemwidget.adapter.holder.BaseViewHolder;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 

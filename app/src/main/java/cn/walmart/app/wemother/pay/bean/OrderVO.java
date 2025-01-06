@@ -9,10 +9,10 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.wemorder.order.platform.bean.DeliveryVO;
 import cn.walmart.app.wemcart.bean.PromiseVO;
-import cn.walmart.app.wemother.shop.bean.ShopType;
 import cn.walmart.app.wemhome.bean.PreSaleVO;
+import cn.walmart.app.wemorder.order.platform.bean.DeliveryVO;
+import cn.walmart.app.wemother.shop.bean.ShopType;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.TimerHelper;

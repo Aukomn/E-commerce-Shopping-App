@@ -4,11 +4,10 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
-import cn.walmart.app.base.App;
-import cn.walmart.app.wemmodel.event.AppEvent;
-
 import org.greenrobot.eventbus.EventBus;
 
+import cn.walmart.app.base.App;
+import cn.walmart.app.wemmodel.event.AppEvent;
 import timber.log.Timber;
 
 /**

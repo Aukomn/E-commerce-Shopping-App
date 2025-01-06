@@ -8,8 +8,8 @@ import android.widget.LinearLayout;
 import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
-import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemorder.order.platform.dialog.CouponUseExplainDialog;
+import cn.walmart.app.wemutil.constant.SysGlobal;
 
 /**
  * ClassName: FreightFeeTotalLayout

@@ -6,12 +6,12 @@ import android.content.pm.ApplicationInfo;
 import android.os.Debug;
 import android.widget.Toast;
 
-import cn.walmart.app.BuildConfig;
-
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.util.Locale;
+
+import cn.walmart.app.BuildConfig;
 
 public class DebuggerUtils {
     /**

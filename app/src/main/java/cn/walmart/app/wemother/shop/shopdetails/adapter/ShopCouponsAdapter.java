@@ -4,12 +4,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import cn.walmart.app.R;
-import cn.walmart.app.wemother.shop.shopdetails.bean.HomeShopCouponsTagsBean;
-import cn.walmart.app.wemother.search.widget.CouponView;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
+
+import cn.walmart.app.R;
+import cn.walmart.app.wemother.search.widget.CouponView;
+import cn.walmart.app.wemother.shop.shopdetails.bean.HomeShopCouponsTagsBean;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * 作者：张海清

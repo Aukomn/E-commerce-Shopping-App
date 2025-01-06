@@ -2,14 +2,14 @@ package cn.walmart.app.wemmodel;
 
 import android.text.TextUtils;
 
-import cn.walmart.app.wemcart.bean.PromiseVO;
-import cn.walmart.app.wemhome.bean.BatchpriceVO;
-import cn.walmart.app.wemhome.bean.PreSaleVO;
-
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+
+import cn.walmart.app.wemcart.bean.PromiseVO;
+import cn.walmart.app.wemhome.bean.BatchpriceVO;
+import cn.walmart.app.wemhome.bean.PreSaleVO;
 
 public class GoodsDetail {
 

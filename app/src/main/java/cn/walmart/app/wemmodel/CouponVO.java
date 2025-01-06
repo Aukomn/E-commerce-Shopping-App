@@ -2,10 +2,10 @@ package cn.walmart.app.wemmodel;
 
 import android.text.TextUtils;
 
+import java.util.List;
+
 import cn.walmart.app.wemmodel.interfaces.ICoupon;
 import cn.walmart.app.wemutil.DateUtil;
-
-import java.util.List;
 
 public class CouponVO implements ICoupon {
 

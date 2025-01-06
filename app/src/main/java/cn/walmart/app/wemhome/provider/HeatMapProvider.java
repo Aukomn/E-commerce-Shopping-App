@@ -18,24 +18,24 @@ import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
 
-import cn.walmart.app.wemutil.LinkDataUtil;
+import java.util.ArrayList;
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemhome.WidgetsSkipHelper;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.HeatMapCoordinate;
 import cn.walmart.app.wemhome.bean.HeatMapDataBean;
-import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
-import cn.walmart.app.wemutil.ScreenUtils;
+import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemhome.WidgetsSkipHelper;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-
-import java.util.ArrayList;
-import java.util.List;
+import cn.walmart.app.wemwidget.LinkBean;
 
 /**
  * 首页热图组件

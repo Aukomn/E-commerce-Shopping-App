@@ -1,8 +1,8 @@
 package cn.walmart.app.wemother.shop.shopdetails.bean;
 
-import cn.walmart.app.wemmodel.CouponVO;
-
 import java.util.List;
+
+import cn.walmart.app.wemmodel.CouponVO;
 
 public class PaybillCouponsVO {
 

@@ -7,9 +7,9 @@ import android.graphics.Bitmap;
 import android.util.DisplayMetrics;
 import android.view.View;
 
-import cn.walmart.app.base.App;
-
 import java.lang.reflect.Field;
+
+import cn.walmart.app.base.App;
 
 /**
  * Description： Android 屏幕相关工具类：

@@ -4,12 +4,12 @@ import android.view.View;
 import android.widget.ImageView;
 
 import com.gyf.immersionbar.ImmersionBar;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * 查看大图

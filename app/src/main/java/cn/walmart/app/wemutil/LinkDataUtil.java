@@ -16,28 +16,26 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemcategory.CategoryBackFragment;
-
-
-import cn.walmart.app.wemmodel.event.TabBarEvent;
-import cn.walmart.app.wemwidget.dialog.PrivacyBigRoundDialog;
-import cn.walmart.app.wemmodel.viewmodel.PrivacyViewModel;
+import cn.walmart.app.wemhome.HomeContainerFragment;
+import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.wemhome.MsgCentreFragment;
 import cn.walmart.app.wemmodel.EntryTerm;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.SignEntry;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
+import cn.walmart.app.wemmodel.viewmodel.PrivacyViewModel;
+import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
+import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
-import cn.walmart.app.wemhome.MsgCentreFragment;
-import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
-import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.wemhome.HomeContainerFragment;
-import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemother.search.fragment.SearchAllFragment;
-import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemusercenter.MoneyCardFragment;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.RefBean;
+import cn.walmart.app.wemwidget.dialog.PrivacyBigRoundDialog;
 
 /**
  * link跳转动作处理(全局通用)

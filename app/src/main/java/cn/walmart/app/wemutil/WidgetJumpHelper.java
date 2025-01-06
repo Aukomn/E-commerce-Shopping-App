@@ -9,18 +9,18 @@ import java.nio.charset.StandardCharsets;
 
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemcart.fragment.PlatformClassificationContainerFragment;
+import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemother.CmsFormatFragment;
 import cn.walmart.app.wemother.coupon.fragment.GetCouponFragment;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
-import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemother.group.GroupFragment;
 import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsSearchFragment;
-import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.wemcart.fragment.PlatformClassificationContainerFragment;
 import cn.walmart.app.wemother.search.fragment.NewPlatformSearchResultFragment;
 import cn.walmart.app.wemother.seckill.fragment.SeckillFragment;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsSearchFragment;
 import timber.log.Timber;
 
 public class WidgetJumpHelper {

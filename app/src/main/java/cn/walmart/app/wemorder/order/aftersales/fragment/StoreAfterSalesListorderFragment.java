@@ -14,12 +14,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
-
 import cn.walmart.app.databinding.FragmentStoreAftersaleslistorderBinding;
-import cn.walmart.app.wemorder.orderbean.AfterOrderBean;
 import cn.walmart.app.wemorder.aftersale.adapter.StoreAfterSalesListorderAdapter;
+import cn.walmart.app.wemorder.orderbean.AfterOrderBean;
+import cn.walmart.app.wemutil.constant.Constant;
 
 //门店订单
 public class StoreAfterSalesListorderFragment extends BaseFragment {

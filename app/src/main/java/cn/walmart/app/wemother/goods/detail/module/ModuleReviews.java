@@ -17,10 +17,10 @@ import java.util.Objects;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.ModuleReviewsBinding;
-import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsReviewsFragment;
 import cn.walmart.app.wemother.goods.detail.model.ReviewsData;
 import cn.walmart.app.wemother.goods.detail.utils.ReviewsUtil;
+import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsDetailViewModel;
 
 public class ModuleReviews {
 

@@ -3,17 +3,17 @@ package cn.walmart.app.wemutil;
 import android.content.Context;
 import android.graphics.Bitmap;
 
-
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 import com.tencent.mm.opensdk.modelmsg.WXImageObject;
 import com.tencent.mm.opensdk.modelmsg.WXMediaMessage;
 import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
+
+import java.io.ByteArrayOutputStream;
+
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.popup.ShareNavPopup;
-
-import java.io.ByteArrayOutputStream;
 
 //微信分享工具
 public class ShareWXHelper {

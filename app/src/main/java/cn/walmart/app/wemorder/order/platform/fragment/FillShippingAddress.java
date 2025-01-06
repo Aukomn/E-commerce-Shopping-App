@@ -21,16 +21,16 @@ import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
-import cn.walmart.app.R;
-import cn.walmart.app.wemother.address.fragment.MapFragment;
-import cn.walmart.app.wemother.address.model.PoiInfo;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemwidget.StateButton;
 
 import butterknife.BindView;
 import butterknife.OnClick;
 import butterknife.OnTextChanged;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemother.address.fragment.MapFragment;
+import cn.walmart.app.wemother.address.model.PoiInfo;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemwidget.StateButton;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class FillShippingAddress extends BaseFragment {

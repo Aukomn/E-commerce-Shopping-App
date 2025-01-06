@@ -1,8 +1,8 @@
 package cn.walmart.app.wemother.shop.shopdetails.bean;
 
-import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
-
 import java.util.ArrayList;
+
+import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 
 /**
  * 作者：张海清

@@ -4,7 +4,9 @@ package cn.walmart.app.wemhome.provider;
 import android.graphics.Color;
 import android.webkit.WebView;
 import android.widget.LinearLayout;
+
 import com.chad.library.adapter.base.provider.BaseItemProvider;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;

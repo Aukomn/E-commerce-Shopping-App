@@ -1,6 +1,7 @@
 package cn.walmart.app.wemhome.bean;
 
 import com.google.gson.annotations.SerializedName;
+
 import java.util.List;
 
 import cn.walmart.app.wemwidget.LinkBean;

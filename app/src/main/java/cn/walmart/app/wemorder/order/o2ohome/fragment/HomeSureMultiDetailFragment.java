@@ -14,16 +14,16 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
-import cn.walmart.app.wemutil.PriceUtils;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.List;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
+import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * ClassName: HomeSureMutilDetailFragment

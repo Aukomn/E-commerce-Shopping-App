@@ -13,12 +13,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.blankj.utilcode.util.ScreenUtils;
 
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.DialogCancelOrderReasonBinding;
 import cn.walmart.app.wemorder.order.platform.adapter.CancelOrderReasonAdapter;
 import cn.walmart.app.wemorder.order.platform.bean.CancelOrderReason;
-
-import java.util.List;
 
 public class CancelOrderReasonDialog extends Dialog {
     private final DialogCancelOrderReasonBinding binding = DialogCancelOrderReasonBinding.inflate(LayoutInflater.from(getContext()));

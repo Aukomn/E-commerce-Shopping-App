@@ -14,16 +14,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
-import cn.walmart.app.R;
-import cn.walmart.app.wemother.floor.adapter.FloorSearchAdapter;
-import cn.walmart.app.wemother.floor.bean.FloorStoreListBean;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.wemother.globalshop.GlobalShopFragment;
-import cn.walmart.app.wemother.group.GroupFragment;
-import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.wemutil.AppUtil;
-import cn.walmart.app.wemutil.StringUtil;
 
 import java.util.HashMap;
 import java.util.List;
@@ -31,6 +21,16 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemother.floor.adapter.FloorSearchAdapter;
+import cn.walmart.app.wemother.floor.bean.FloorStoreListBean;
+import cn.walmart.app.wemother.globalshop.GlobalShopFragment;
+import cn.walmart.app.wemother.group.GroupFragment;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.StringUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 

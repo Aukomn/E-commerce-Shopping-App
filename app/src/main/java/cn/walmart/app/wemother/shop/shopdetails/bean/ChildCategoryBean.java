@@ -1,10 +1,11 @@
 package cn.walmart.app.wemother.shop.shopdetails.bean;
 
 import com.chad.library.adapter.base.entity.MultiItemEntity;
-import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 
 /**
  * @author : 张海清

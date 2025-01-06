@@ -5,14 +5,14 @@ import android.annotation.SuppressLint;
 import androidx.lifecycle.MutableLiveData;
 
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import java.util.List;
+
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemorder.allorder.bean.OrderListEntity;
 import cn.walmart.app.wemorder.allorder.bean.OrderReq;
-
-import java.util.List;
-
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 

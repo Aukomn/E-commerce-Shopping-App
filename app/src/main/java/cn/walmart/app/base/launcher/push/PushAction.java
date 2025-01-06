@@ -20,11 +20,11 @@ import org.greenrobot.eventbus.EventBus;
 import cn.walmart.app.MainActivity;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.wemother.MyCouponFragment;
-import cn.walmart.app.wemmodel.event.TabBarEvent;
-import cn.walmart.app.wemother.messagecenter.model.entity.MsgItem;
-import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
+import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
+import cn.walmart.app.wemother.MyCouponFragment;
+import cn.walmart.app.wemother.messagecenter.model.entity.MsgItem;
 import cn.walmart.app.wemutil.ToastUtil;
 import me.yokeyword.fragmentation.SupportFragment;
 

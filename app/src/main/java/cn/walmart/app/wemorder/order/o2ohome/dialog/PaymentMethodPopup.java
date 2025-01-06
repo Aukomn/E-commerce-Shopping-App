@@ -20,9 +20,6 @@ import com.alibaba.fastjson.JSONObject;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chinapay.mobilepayment.activity.MainActivity;
 import com.chinapay.mobilepayment.utils.Utils;
-
-
-
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -37,6 +34,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.wemmodel.PaymentChannelVO;
 import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemorder.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
@@ -44,14 +42,13 @@ import cn.walmart.app.wemother.pay.PaymentHelper;
 import cn.walmart.app.wemother.pay.dialog.PayPassDialog;
 import cn.walmart.app.wemother.pay.dialog.PayPassView;
 import cn.walmart.app.wemother.pay.model.PayGatewayInfo;
-import cn.walmart.app.wemmodel.PaymentChannelVO;
-import cn.walmart.app.wemwidget.popup.PaymentTipsPopup;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.RSAEncryption;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.popup.PaymentTipsPopup;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import razerdp.basepopup.BasePopupWindow;

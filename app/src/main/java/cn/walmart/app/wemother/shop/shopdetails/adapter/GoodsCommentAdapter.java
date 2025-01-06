@@ -16,6 +16,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.CircleCrop;
 import com.willy.ratingbar.ScaleRatingBar;
+
+import java.util.Date;
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.wemother.shop.shopdetails.bean.ShopCommentBean;
@@ -23,9 +27,6 @@ import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.ImageLoaderUtil;
 import cn.walmart.app.wemutil.StTextUtils;
-
-import java.util.Date;
-import java.util.List;
 
 /**
  * 作者：张海清

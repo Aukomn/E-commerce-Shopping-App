@@ -1,8 +1,8 @@
 package cn.walmart.app.wemmodel;
 
-import cn.walmart.app.wemhome.bean.Link;
-
 import java.util.List;
+
+import cn.walmart.app.wemhome.bean.Link;
 
 public class ADInfoPhp {
     private String bgColor;

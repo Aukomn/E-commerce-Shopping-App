@@ -11,13 +11,6 @@ import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
-import cn.walmart.app.R;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
-import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemwidget.keyboad.KeyboardVisibleEvent;
-
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
@@ -25,6 +18,12 @@ import org.greenrobot.eventbus.ThreadMode;
 import java.util.HashMap;
 import java.util.Map;
 
+import cn.walmart.app.R;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.keyboad.KeyboardVisibleEvent;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

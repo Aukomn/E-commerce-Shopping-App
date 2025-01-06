@@ -1,9 +1,9 @@
 package cn.walmart.app.wemother.shop.shopdetails.bean;
 
-import cn.walmart.app.wemother.shop.bean.PromotionBean;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import cn.walmart.app.wemother.shop.bean.PromotionBean;
 
 /**
  * 作者：张海清

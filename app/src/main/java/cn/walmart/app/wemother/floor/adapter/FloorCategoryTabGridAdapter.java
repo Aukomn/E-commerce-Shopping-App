@@ -5,11 +5,12 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
+
+import java.util.ArrayList;
+
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.floor.bean.FloorStoreListBean;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-
-import java.util.ArrayList;
 
 /**
  * Description: 楼层分类店铺表格展示

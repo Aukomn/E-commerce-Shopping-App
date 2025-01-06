@@ -8,10 +8,10 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 
+import androidx.annotation.Nullable;
+
 import cn.walmart.app.R;
 import cn.walmart.app.wemutil.SizeUtil;
-
-import androidx.annotation.Nullable;
 
 //商品添加评价评分
 public class GoodsCommentAddScoreView extends LinearLayout {

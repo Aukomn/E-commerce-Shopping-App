@@ -2,23 +2,18 @@ package cn.walmart.app.wemutil;
 
 import android.Manifest;
 import android.app.Dialog;
-import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
-import java.util.List;
 import java.util.Objects;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
-import cn.walmart.app.wemother.LocationManager;
 import pub.devrel.easypermissions.EasyPermissions;
-import pub.devrel.easypermissions.PermissionRequest;
 
 public class PermissionsUtils {
     private static String descCameraPermission = "您使用扫码购功能识别商品、评价商品或申请售后拍照时，我们需获取您的设备相机权限。若您拒绝，您将无法体验前述功能。";

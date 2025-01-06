@@ -8,16 +8,17 @@ import android.widget.EditText;
 import androidx.annotation.NonNull;
 
 import com.chad.library.adapter.base.BaseSectionQuickAdapter;
-import cn.walmart.app.R;
-import cn.walmart.app.wemother.search.bean.FilterBean;
-import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import cn.walmart.app.R;
+import cn.walmart.app.wemother.search.bean.FilterBean;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
 
 public class HomeSearchFilterAdapter extends BaseSectionQuickAdapter<SectionEntityImpl<FilterBean>, BaseViewHolderExt> {
 

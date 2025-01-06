@@ -34,14 +34,14 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentReviewsBinding;
 import cn.walmart.app.databinding.LayoutReviewsItemBinding;
+import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.wemmodel.event.AddCartEvent;
+import cn.walmart.app.wemmodel.event.AddCartSuccessEvent;
+import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemother.goods.detail.model.EvaluateTag;
 import cn.walmart.app.wemother.goods.detail.model.ReviewsData;
 import cn.walmart.app.wemother.goods.detail.utils.ReviewsUtil;
 import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsReviewsViewModel;
-import cn.walmart.app.wemmodel.event.AddCartEvent;
-import cn.walmart.app.wemmodel.event.AddCartSuccessEvent;
-import cn.walmart.app.wemmodel.event.TabBarEvent;
-import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import me.yokeyword.fragmentation.SupportFragment;
 
