@@ -9,6 +9,7 @@ import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.Base64;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -368,7 +369,8 @@ public class PaymentResultFragment extends BaseFragment {
                 btn_restart_pay.setText("查看订单");
                 ll_pay_info.setVisibility(View.GONE);
                 tv_pay_fail.setVisibility(View.VISIBLE);
-                tv_pay_fail.setText("支付结果处理中,  如您已完成支付，请耐心等待支付结果的获取");
+                tv_pay_fail.setGravity(Gravity.CENTER);
+                tv_pay_fail.setText("支付结果处理中,  如您已完成支付，\n请耐心等待支付结果的获取");
                 mPaymentDescTV.setText("支付中");
                 mPayAmountMoneyTV2.setVisibility(View.VISIBLE);
                 mPayAmountMoneyTV2.setText(getPrice("¥" + PriceUtils.zHuan22(Double.valueOf(orderAmount)),24));
