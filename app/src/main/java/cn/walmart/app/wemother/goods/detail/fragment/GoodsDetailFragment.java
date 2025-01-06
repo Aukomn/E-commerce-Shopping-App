@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -32,7 +33,9 @@ import cn.walmart.app.shimmerlayout.SkeletonScreen;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.event.AddCartEvent;
 import cn.walmart.app.wemmodel.event.AddCartSuccessEvent;
+import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
+import cn.walmart.app.wemother.coupon.event.OnCouponDetailPauseEvent;
 import cn.walmart.app.wemother.goods.detail.module.ModuleFeature;
 import cn.walmart.app.wemother.goods.detail.module.ModuleProduct;
 import cn.walmart.app.wemother.goods.detail.module.ModuleReviews;
@@ -159,13 +162,23 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         viewModel.fetchProductInfo(getGoodsId());
     }
 
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onEvent(OnCouponDetailPauseEvent event) {
+        if(event.isFromGoodsDetail){
+            if(product!=null){
+                product.showCouponBottomSheet();
+            }
+        }
+    }
+
+    private ModuleProduct product;
     private void initView() {
 
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("商品"));
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("评价"));
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("详情"));
 
-        new ModuleProduct(this, viewModel, binding.moduleProduct);
+        product=new ModuleProduct(this, viewModel, binding.moduleProduct);
         new ModuleReviews(this, viewModel, binding.moduleReviews);
         new ModuleFeature(this, viewModel, binding.moduleFeature);
 

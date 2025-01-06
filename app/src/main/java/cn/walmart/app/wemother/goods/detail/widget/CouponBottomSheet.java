@@ -228,7 +228,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                     dismiss();
                     CouponTag couponTag = viewModel.couponTag.getValue().get(0).getCouponTagList().get(i);
                     ((SupportFragment) getParentFragment())
-                            .start(MyCouponDetail2Fragment.getInstance(String.valueOf(couponTag.getId()), "", "0"));
+                            .start(MyCouponDetail2Fragment.getInstance(String.valueOf(couponTag.getId()), "", "0",true));
                 }
             }
             if (v.getId() == R.id.tv_coupon_button) {
