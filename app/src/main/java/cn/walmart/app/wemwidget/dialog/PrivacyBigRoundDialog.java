@@ -29,6 +29,7 @@ import java.util.Map;
 import java.util.Objects;
 
 import cn.walmart.app.R;
+import cn.walmart.app.databinding.FragmentDialogBigRoundBinding;
 import cn.walmart.app.databinding.FragmentDialogPrivacyPolicyBinding;
 import cn.walmart.app.base.launcher.ProtocolDetailActivity;
 import cn.walmart.app.wemmodel.EntryTerm;
@@ -43,7 +44,7 @@ public class PrivacyBigRoundDialog extends DialogFragment {
     public static final String KEY_PRIVACY_POLICY = "privatePolicy";
     private static final String KEY_TITLE = "title";
     private static final String KEY_CONTENT = "privacy_content";
-    private FragmentDialogPrivacyPolicyBinding mBinding;
+    private FragmentDialogBigRoundBinding mBinding;
 
     private OnConfirmListener mOnConfirmListener;
 
@@ -118,7 +119,7 @@ public class PrivacyBigRoundDialog extends DialogFragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        mBinding = FragmentDialogPrivacyPolicyBinding.inflate(inflater);
+        mBinding = FragmentDialogBigRoundBinding.inflate(inflater);
 
         mBinding.titleTv.setText(mTitle);
 
