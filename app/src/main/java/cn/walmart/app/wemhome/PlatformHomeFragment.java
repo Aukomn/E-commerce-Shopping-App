@@ -678,8 +678,9 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             new Handler().postDelayed(new Runnable() {
                 @Override
                 public void run() {
-                    ly_search_bar_style_A.setVisibility(View.VISIBLE);
-
+                    if (ly_search_bar_style_A != null) {
+                        ly_search_bar_style_A.setVisibility(View.VISIBLE);
+                    }
                 }
             }, 1000);
         }
