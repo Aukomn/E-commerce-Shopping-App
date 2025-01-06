@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
 import android.content.IntentFilter;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.text.TextUtils;
 import android.util.Log;
@@ -29,6 +31,7 @@ import cn.walmart.app.base.receiver.ForegroundChangedReceiver;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.keyboad.KeyboardVisibilityObserver;
 import cn.walmart.app.wemwidget.refresh.HomeRefreshHeader;
@@ -115,7 +118,7 @@ public class App extends Application {
 
         random16();
 
-
+        initBuriedPointUtil();
     }
 
     //生成16位随机数 //未登录时传sessionId，登录传ut
@@ -183,6 +186,20 @@ public class App extends Application {
     private void initUtil() {
         ToastUtils.init(this);
         ScreenUtils.init(this);
+    }
+
+    private void initBuriedPointUtil(){
+
+        try {
+            PackageManager packageManager = getPackageManager();
+            ApplicationInfo applicationInfo = packageManager.getApplicationInfo(getPackageName(), 0);
+            if ((applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) == 0 &&
+                    (applicationInfo.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0) {
+                BuriedPointUtil.getInstance().init();
+            }
+        } catch (PackageManager.NameNotFoundException e) {
+            BuriedPointUtil.getInstance().init();
+        }
     }
 
 }
