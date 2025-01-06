@@ -280,12 +280,14 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 search(true);
                 break;
             case R.id.goto_cart_layout:
+                pop();
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
                     popTo(MainFragment.class, false);
                     EventBus.getDefault().post(new TabBarEvent()
                             .setPageType(TabBarEvent.PAGE_HOME)
                             .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
                             .setIndex(MainFragment.TAB_INDEX_CART));
+
                 });
                 break;
             case R.id.filter_deliverType:

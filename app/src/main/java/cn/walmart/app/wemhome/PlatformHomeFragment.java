@@ -662,7 +662,8 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         StatusTopBar(true);
         skeletonScreen = Skeleton.bind(rl_home_bg)
                 .load(R.layout.layout_home_layout_skeleton)
-                .angle(0)
+                .shimmer(true)
+                .angle(1)
                 .duration(1200)
                 .color(R.color.color_F3F5F6)
                 .show();

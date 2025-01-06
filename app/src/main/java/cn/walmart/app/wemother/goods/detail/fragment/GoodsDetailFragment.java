@@ -93,7 +93,8 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 //        StatusTopBar(true);
         skeletonScreen = Skeleton.bind(binding.nestedScrollView)
                 .load(R.layout.layout_goodsdetail_layout_skeleton)
-                .angle(0)
+                .angle(1)
+                .shimmer(true)
                 .duration(1200)
                 .color(R.color.color_F3F5F6)
                 .show();
