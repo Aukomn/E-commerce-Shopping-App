@@ -67,6 +67,8 @@ import cn.walmart.app.wemother.goods.detail.widget.StandardBottomSheet;
 import cn.walmart.app.wemother.goods.detail.widget.VideoNumIndicator;
 import cn.walmart.app.wemother.shop.bean.MerchantProductBean;
 import cn.walmart.app.wemutil.AmountUtil;
+import cn.walmart.app.wemutil.MoneyTextUtils;
+import cn.walmart.app.wemutil.PriceTextUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ThreadUtil;
 import cn.walmart.app.wemutil.ToastUtil;
@@ -310,7 +312,7 @@ public class ModuleProduct {
             binding.tvGoodsLinePrice.setVisibility(View.GONE);
             if (it.strikeThroughPrice != null && it.strikeThroughPrice > 0) {
                 binding.tvGoodsLinePrice.setVisibility(View.VISIBLE);
-                binding.tvGoodsLinePrice.setText(String.format(Locale.getDefault(), "¥%.2f", it.strikeThroughPrice));
+                binding.tvGoodsLinePrice.setText(PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(it.strikeThroughPrice), true));
                 binding.tvGoodsLinePrice.setPaintFlags(binding.tvGoodsLinePrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
             }
 

@@ -6,6 +6,7 @@ import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.text.TextUtils;
 import android.view.View;
@@ -35,10 +36,13 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
+import cn.walmart.app.wemutil.MoneyTextUtils;
+import cn.walmart.app.wemutil.PriceTextUtil;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
@@ -508,14 +512,13 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                     .setFontSize(ConvertUtils.sp2px(10))
                     .setForegroundColor(TEXT_GRAY);
         }
-
         if (item.strikeThroughPrice != null) {
             spanUtils.appendSpace(ConvertUtils.dp2px(2))
                     .append(mContext.getString(R.string.price_unit))
                     .setFontSize(ConvertUtils.sp2px(12))
                     .setForegroundColor(TEXT_GRAY)
                     .setStrikethrough()
-                    .append(String.valueOf(item.strikeThroughPrice))
+                    .append(PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(item.strikeThroughPrice), true))
                     .setFontSize(ConvertUtils.sp2px(12))
                     .setForegroundColor(TEXT_GRAY)
                     .setStrikethrough();

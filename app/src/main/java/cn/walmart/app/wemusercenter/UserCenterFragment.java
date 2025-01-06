@@ -57,6 +57,7 @@ import butterknife.OnClick;
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
+import cn.walmart.app.wemmodel.event.UserInfoSavedEvent;
 import cn.walmart.app.wemusercenter.about.fragment.AboutFragment;
 import cn.walmart.app.wemusercenter.dialog.CallServiceTipsPopup;
 import cn.walmart.app.wemusercenter.dialog.MoneyCardDialogCard;
@@ -1329,6 +1330,21 @@ public class UserCenterFragment extends BaseFragment {
         if (mCatList != null && !mCatList.isEmpty()) {
             isOnlyRefreshGoodsCount = false;
             getGoodsCount(mCatList);
+        }
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onUserInfoSaved(UserInfoSavedEvent event) {
+        if (AccountHelper.getInstance().isLogin()) {
+            try {
+                UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
+                String mobile = userInfoBean.getMobile();
+                String phoneNumber = mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+                mLoginWithRegisterTV.setText(phoneNumber);
+                Glide.with(getActivity()).load(userInfoBean.getHeadPicUrl()).placeholder(R.mipmap.picture1).error(R.mipmap.picture1).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
+            } catch (NullPointerException e) {
+                e.printStackTrace();
+            }
         }
     }
 

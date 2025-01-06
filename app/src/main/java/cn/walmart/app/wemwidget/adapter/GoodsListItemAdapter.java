@@ -176,7 +176,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             setText(holder.getView(R.id.tvGoodsUnit), "");
         }
         if (0 < item.getStrikePrice()) {
-            setText(tvStickPrice, PriceUtils.zHuan2(item.getStrikePrice()));
+            setText(tvStickPrice, "￥"+PriceUtils.zHuan2(item.getStrikePrice()));
         } else {
             setText(tvStickPrice, "");
         }
