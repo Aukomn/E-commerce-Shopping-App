@@ -753,6 +753,10 @@ public class PlatformSummaryHermesBean implements Serializable {
         private double packageFee;
         private String warehouseCode;
         private String deliveryName;
+
+        private String totalWeight;
+        private String overWeight;
+
         private List<CartStoreHermesListBean> cartStoreHermesList;
 
         public String getCartStoreId() {
@@ -785,6 +789,22 @@ public class PlatformSummaryHermesBean implements Serializable {
 
         public void setChannelCode(String channelCode) {
             this.channelCode = channelCode;
+        }
+
+        public String getTotalWeight() {
+            return totalWeight;
+        }
+
+        public void setTotalWeight(String totalWeight) {
+            this.totalWeight = totalWeight;
+        }
+
+        public String getOverWeight() {
+            return overWeight;
+        }
+
+        public void setOverWeight(String overWeight) {
+            this.overWeight = overWeight;
         }
 
         public Object getDistributionStatus() {

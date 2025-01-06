@@ -42,6 +42,8 @@ import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
+import com.tencent.mm.opensdk.openapi.IWXAPI;
+import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -72,6 +74,7 @@ import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.pay.PaymentHelper;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.MyWebView;
 import cn.walmart.app.wemwidget.dialog.AskDialog;
 import cn.walmart.app.wemwidget.popup.PermissionExplainPopup;
@@ -480,6 +483,11 @@ public class H5WebFragment extends BaseFragment {
     }
 
     private void sharePic(String picData, String type) {
+        IWXAPI api = WXAPIFactory.createWXAPI(getContext(), Constant.sdk.tencent.WE_CHAT_APP_ID);
+        if (!api.isWXAppInstalled()) {
+            showToast("请先安装微信客户端");
+            return;
+        }
         if (!StringUtil.isEmpty(picData) && picData.startsWith("http")) {
             setSharedImageURL(picData, type);
             return;

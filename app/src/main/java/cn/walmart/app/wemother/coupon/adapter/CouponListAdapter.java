@@ -92,7 +92,7 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
             helper.setTextColorRes(R.id.tv_coupons_use, R.color.color_afb4b6);
             helper.setTextColorRes(R.id.tv_coupons_title, R.color.color_afb4b6);
             helper.setTextColorRes(R.id.tvCouponName1, R.color.color_afb4b6);
-            helper.setGone(R.id.tv_shiyong, false);
+            helper.setVisible(R.id.tv_shiyong, false);
             helper.setGone(R.id.lila_guize, false);
             if (item.getCouponUsageStatus() == 20) {
                 helper.setGone(R.id.iv_stat, true);
@@ -108,7 +108,7 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
             helper.setText(R.id.tv_coupons_time, DateUtil.formatData(item.getStartTime(), item.getEndTime()));
             helper.setGone(R.id.lila_guize, true);
 
-            helper.setGone(R.id.tv_shiyong, true);
+            helper.setVisible(R.id.tv_shiyong, true);
             helper.setGone(R.id.lila_guize, true);
             helper.setGone(R.id.iv_stat, false);
 

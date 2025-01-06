@@ -1,83 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@drawable/shape_12dp_solid_white"
     android:layout_marginHorizontal="8dp"
-    android:orientation="vertical"
-    android:layout_marginTop="@dimen/dp_8">
+    android:layout_marginTop="@dimen/dp_8"
+    android:background="@drawable/shape_12dp_solid_white"
+    android:orientation="vertical">
+
     <RelativeLayout
-        android:paddingTop="@dimen/dp_13"
-        android:layout_width="match_parent"
-        android:layout_marginLeft="@dimen/dp_9"
         android:id="@+id/rl_store_type"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/dp_9"
         android:background="@color/white"
-        android:layout_height="wrap_content">
+        android:paddingTop="@dimen/dp_13">
 
         <CheckBox
             android:id="@+id/cb_item_choice_fir"
             android:layout_width="@dimen/dp_24"
             android:layout_height="37dp"
-            android:paddingTop="@dimen/dp_13"
             android:layout_centerVertical="true"
             android:layout_gravity="center_vertical"
             android:layout_marginRight="@dimen/dp_1"
-            android:button="@drawable/tick_selector_cart" />
+            android:button="@drawable/tick_selector_cart"
+            android:paddingTop="@dimen/dp_13" />
+
         <TextView
             android:id="@+id/tv_deliveryName"
-            android:layout_toRightOf="@+id/cb_item_choice_fir"
-            android:layout_centerVertical="true"
-            android:textSize="16sp"
-            android:textColor="#8E360D"
-            android:layout_alignTop="@id/cb_item_choice_fir"
-            android:gravity="center"
-            android:layout_alignBottom="@id/cb_item_choice_fir"
-            android:textStyle="bold"
-            android:layout_marginLeft="3dp"
-            android:text="极速达"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:layout_alignTop="@id/cb_item_choice_fir"
+            android:layout_alignBottom="@id/cb_item_choice_fir"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="3dp"
+            android:layout_toRightOf="@+id/cb_item_choice_fir"
+            android:gravity="center"
+            android:text="极速达"
+            android:textColor="#8E360D"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
         <TextView
-            android:layout_toRightOf="@+id/tv_deliveryName"
-            android:textColor="#FF5C6163"
+            android:id="@+id/tv_deliveryDesc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignTop="@id/cb_item_choice_fir"
+            android:layout_alignBottom="@id/cb_item_choice_fir"
             android:layout_centerVertical="true"
             android:layout_marginLeft="@dimen/dp_6"
-            android:layout_alignTop="@id/cb_item_choice_fir"
+            android:layout_toRightOf="@+id/tv_deliveryName"
             android:gravity="center"
-            android:layout_alignBottom="@id/cb_item_choice_fir"
-            android:id="@+id/tv_deliveryDesc"
             android:text="最快30分钟送达"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:textColor="#FF5C6163" />
 
         <TextView
             android:id="@+id/tv_freightStatus"
             android:layout_width="wrap_content"
-
-            android:layout_toRightOf="@id/tv_deliveryDesc"
             android:layout_height="wrap_content"
-            android:layout_alignParentRight="true"
             android:layout_alignTop="@id/cb_item_choice_fir"
             android:layout_alignBottom="@id/cb_item_choice_fir"
-            android:layout_marginLeft="6dp"
-            android:gravity="center|right"
+            android:layout_alignParentRight="true"
             android:layout_centerVertical="true"
+            android:layout_marginLeft="6dp"
             android:layout_marginRight="@dimen/dp_8"
+            android:layout_toRightOf="@id/tv_deliveryDesc"
+            android:gravity="center|right"
             android:text="已包邮"
             android:textColor="#FF5C6163"
             android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tv_over_weight"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tv_deliveryName"
+            android:layout_marginLeft="@dimen/dp_3"
+            android:layout_toRightOf="@+id/cb_item_choice_fir"
+            android:paddingBottom="@dimen/dp_8"
+            android:text="总重52.08kg（超出配送重量7.08kg）"
+            android:textColor="#FF888E91"
+            android:textSize="12sp"
+            android:visibility="gone"  />
     </RelativeLayout>
-    <TextView
-        android:visibility="gone"
-        android:id="@+id/over_weight"
-        android:textColor="#FF888E91"
-        android:layout_marginTop="@dimen/dp_2"
-        android:textSize="12sp"
-        android:layout_marginLeft="@dimen/dp_32"
-        android:text="总重52.08kg（超出配送重量7.08kg）"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+
 
     <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
         android:id="@+id/rv_list_one"
