@@ -33,10 +33,13 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
+            android:maxEms="30"
+            android:ellipsize="end"
+            android:maxLines="1"
             android:id="@+id/tv_standard"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
+            android:layout_marginHorizontal="4dp"
             android:textColor="#111314"
             android:textSize="14sp"
             android:textStyle="bold"
