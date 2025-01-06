@@ -154,7 +154,6 @@ public abstract class BaseMsgFragment extends BaseFragment {
                     mAdapter.loadMoreComplete();
                 } else {
                     mAdapter.loadMoreEnd();
-//                    mViewBinding.ivMoreShow.setVisibility(View.VISIBLE);
                 }
 
             } else {

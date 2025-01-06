@@ -90,44 +90,4 @@
 
     </ScrollView>
 
-
-    <RelativeLayout
-        android:id="@+id/layout_all_kinds"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bg_all_kind"
-        android:visibility="gone">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="18dp"
-            android:layout_marginTop="11dp"
-            android:text="全部频道"
-            android:textColor="#ff111314"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <ImageView
-            android:id="@+id/iv_close"
-            android:layout_width="19dp"
-            android:layout_height="14dp"
-            android:layout_alignParentRight="true"
-            android:layout_marginTop="11dp"
-            android:layout_marginRight="16dp"
-            android:padding="4dp"
-            android:rotation="180"
-            android:src="@mipmap/arrow_down_black" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_all_tabs"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/iv_close"
-            android:layout_marginTop="18dp"
-            android:paddingLeft="@dimen/dp_12"
-            android:paddingRight="@dimen/dp_12" />
-
-    </RelativeLayout>
-
 </FrameLayout>
