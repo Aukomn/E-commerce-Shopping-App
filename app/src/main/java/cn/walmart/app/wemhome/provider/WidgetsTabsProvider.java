@@ -132,8 +132,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     long tabId;
     //背景色
     String pageBgColor;
-    private RecyclerView rvAllKindsTab;  //  tab列表recyclerView
-    private AllKindsTabAdapter mAllKindsAdapter;
     private final String TAG = this.getClass().getSimpleName();
     private RecyclerView mGoodsRV;
     private final List<GoodModuleDataBean.ListObj> mCatList = new ArrayList<>(); //  商品列表
@@ -243,31 +241,11 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         }
         //  右边箭头点击 展开tab事件处理
         ImageView ivTabRow = helper.getView(R.id.iv_tab_arrow);
-        RelativeLayout rlAllKindsTab = helper.getView(R.id.layout_all_kinds);
-        ImageView ivTabClose = helper.getView(R.id.iv_close);
-        rvAllKindsTab = helper.getView(R.id.rv_all_tabs);
-        rvAllKindsTab.setLayoutManager(new GridLayoutManager(mContext, 3));
         ivTabRow.setOnClickListener(v -> {
                     EventBus.getDefault().post(new TabSelectEvent(this, TabSelectEvent.EVENT_SHOW_TAB_WINDOW, allCate));
                 }
 
         );
-        ivTabClose.setOnClickListener(v -> rlAllKindsTab.setVisibility(View.GONE));
-        mAllKindsAdapter = new AllKindsTabAdapter(allCate);
-        rvAllKindsTab.setAdapter(mAllKindsAdapter);
-        mAllKindsAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
-            LogUtils.d(TAG, "pos==" + i);
-            if (curTabPos == i) {
-                return;
-            }
-            switchTab(i);
-            ThreeColumnsTitle threeColumnsTitle = allCate.get(i);
-            refreshThreeColumns(threeColumnsTitle);
-            mAllKindsAdapter.notifyDataSetChanged();
-            long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
-            LogUtils.d(TAG, "moduleId==" + moduleId);
-            getGoods(helper, String.valueOf(moduleId), true);
-        });
 
         long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
         LogUtils.d(TAG, "moduleId==" + moduleId);
@@ -348,24 +326,12 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         .setText(R.id.tv_category_name, cate.getName())
                         .setChecked(R.id.tv_category_name, cate.getCheck())
                         .addOnClickListener(R.id.ly_cate)
-                        /*.setTextColor(R.id.tv_category_name, cate.getCheck() ?
-                                Color.parseColor(subActiveColorBean.getActiveSubFontColor())
-                                : Color.parseColor(subDefaultColorBean.getSubFontColor()))
-                        .setTextColor(R.id.tv_category_title, *//*cate.getCheck() ?
-                                Color.parseColor(activeColorBean.getActiveFontColor())
-                                : *//*Color.parseColor(defaultColorBean.getFontColor()))*/
                         .setOnClickListener(R.id.ly_cate, v -> {
                             refreshThreeColumns(cate);
-                            if (mAllKindsAdapter != null) {
-                                mAllKindsAdapter.notifyDataSetChanged();
-
-                            }
                         });
 
-                RelativeLayout ly_cate = helper.getView(R.id.ly_cate);
                 ImageView ivSelectFire = helper.getView(R.id.iv_select_fire);
                 if (cate.getCheck()) {
-                    LogUtils.d(TAG, cate.getTitle() + " is checked");
                     tvTitle.setTextSize(16);
                     tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
                     ivSelectFire.setVisibility(View.VISIBLE);
@@ -373,12 +339,13 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         animation(tabIcon);
                     }
                 } else {
-                    LogUtils.d(TAG, cate.getTitle() + " is unchecked");
                     ivSelectFire.setVisibility(View.INVISIBLE);
                     tvTitle.setTextSize(14);
                     tvTitle.setTypeface(Typeface.DEFAULT);
+                    if (tabIcon.getVisibility()==View.VISIBLE){
+                        animationE(tabIcon);
+                    }
                 }
-                ly_cate.setGravity(Gravity.CENTER_VERTICAL);
 
             } catch (Exception e) {
                 e.printStackTrace();
@@ -407,6 +374,14 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             animatorSet.setDuration(300);
             animatorSet.start();
         }
+        private void animationE(View view){
+            ObjectAnimator scaleUpX = ObjectAnimator.ofFloat(view, "scaleX", 1.0f);
+            ObjectAnimator scaleUpY = ObjectAnimator.ofFloat(view, "scaleY", 1.0f);
+            AnimatorSet animatorSet = new AnimatorSet();
+            animatorSet.playTogether(scaleUpX, scaleUpY);
+            animatorSet.setDuration(300);
+            animatorSet.start();
+        }
     }
 
     /**
@@ -422,9 +397,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 if (cate.getTitle().equals(title)) {
                     cmsHomeAdapter.setDefaultTab(i);
                     cateInfo.setCheck(true);
-                    if (mAllKindsAdapter != null) {
-                        mAllKindsAdapter.notifyDataSetChanged();
-                    }
                     if (i == curTabPos) {
                         return;
                     }
@@ -800,9 +772,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             mGoodsListAdapter.setNewData(goodsList);
             mCatList.clear();
         } else {
-            int start = mGoodsListAdapter.getData().size();
-            mGoodsListAdapter.addData(goodsList);
-            mGoodsListAdapter.notifyItemRangeInserted(start, listObj.size());
+            mGoodsListAdapter.getData().addAll(goodsList);
+            mGoodsListAdapter.notifyDataSetChanged();
+
         }
         View endView = helper.getView(R.id.load_more_load_end_view);
         mCatList.addAll(listObj);

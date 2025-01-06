@@ -1839,6 +1839,7 @@ public class OrderListFragment extends BaseFragment {
     public void getmyorderdetailOrderCode(String orderdetailCode) {
         List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList=new ArrayList<>();
         List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> salefinshList=new ArrayList<>();
+
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getmyorderdetailOrderCode(orderdetailCode, "fdpimcsro")

@@ -1454,13 +1454,8 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                             mCmsHomeAdapter.checkItem(cate);  //  通知下面tab 刷新最新选中效果
                         });
 
-
-                RelativeLayout ly_cate = helper.getView(R.id.ly_cate);
-//                ly_cate.setBackgroundColor(getResources().getColor(R.color.white));
-                ly_cate.setGravity(Gravity.CENTER_VERTICAL);
                 ImageView ivSelectFire = helper.getView(R.id.iv_select_fire);
                 if (cate.getCheck()) {
-                    LogUtils.d(TAG, cate.getTitle() + " is checked");
                     tvTitle.setTextSize(16);
                     tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
                     ivSelectFire.setVisibility(View.VISIBLE);
@@ -1468,10 +1463,12 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                         animation(tabIcon);
                     }
                 } else {
-                    LogUtils.d(TAG, cate.getTitle() + " is unchecked");
                     ivSelectFire.setVisibility(View.INVISIBLE);
                     tvTitle.setTextSize(14);
                     tvTitle.setTypeface(Typeface.DEFAULT);
+                    if (tabIcon.getVisibility()==View.VISIBLE){
+                        animationE(tabIcon);
+                    }
                 }
 
             } catch (Exception e) {
@@ -1493,6 +1490,14 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         private void animation(View view){
             ObjectAnimator scaleUpX = ObjectAnimator.ofFloat(view, "scaleX", 1.1f);
             ObjectAnimator scaleUpY = ObjectAnimator.ofFloat(view, "scaleY", 1.1f);
+            AnimatorSet animatorSet = new AnimatorSet();
+            animatorSet.playTogether(scaleUpX, scaleUpY);
+            animatorSet.setDuration(300);
+            animatorSet.start();
+        }
+        private void animationE(View view){
+            ObjectAnimator scaleUpX = ObjectAnimator.ofFloat(view, "scaleX", 1.0f);
+            ObjectAnimator scaleUpY = ObjectAnimator.ofFloat(view, "scaleY", 1.0f);
             AnimatorSet animatorSet = new AnimatorSet();
             animatorSet.playTogether(scaleUpX, scaleUpY);
             animatorSet.setDuration(300);

@@ -232,7 +232,12 @@ public class PaymentResultFragment extends BaseFragment {
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
-                pop();
+                if(PayEvent.PAY_CANCEL_MESSAGE.equals(failMessage)){
+                    EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_CART));
+                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false), MainFragment.class, false);
+                }else{
+                    pop();
+                }
                 break;
 
             case R.id.btn_go_home:
@@ -258,7 +263,7 @@ public class PaymentResultFragment extends BaseFragment {
                 break;
             case R.id.btn_restart_pay:
                 if(PayEvent.PAY_CANCEL_MESSAGE.equals(failMessage)){
-                    EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_MINE));
+                    EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_CART));
                     startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false), MainFragment.class, false);
                 }else{
                     showPaymentPopup();
