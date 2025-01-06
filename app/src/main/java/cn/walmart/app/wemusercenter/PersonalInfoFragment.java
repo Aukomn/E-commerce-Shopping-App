@@ -132,7 +132,7 @@ public class PersonalInfoFragment extends BaseFragment {
                         AccountHelper.getInstance().doLoginIfNeed(PersonalInfoFragment.this, (currentFragment) -> {
                             AccountHelper.getInstance().emptyLoginData();
                             EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGOUT));
-                            Toast.makeText(_mActivity, "已退出登录", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(_mActivity, "退出登录成功", Toast.LENGTH_SHORT).show();
                             logoutDialog.dismiss();
                             pop();
                         });
