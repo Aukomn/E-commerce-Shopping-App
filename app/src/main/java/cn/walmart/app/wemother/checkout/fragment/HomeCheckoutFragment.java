@@ -629,6 +629,17 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         });
     }
 
+    private void  scrollToBottom(){
+        // 获取NestedScrollView中第一个子视图的总高度
+        int totalHeight = ns_view.getChildAt(0).getMeasuredHeight();
+       // 获取NestedScrollView自身的高度
+        int scrollViewHeight = ns_view.getHeight();
+       // 计算需要滚动的距离
+        int scrollY = totalHeight - scrollViewHeight;
+       // 使用smoothScrollTo方法平滑滚动到底部
+        ns_view.smoothScrollTo(0, scrollY);
+    }
+
     /// 最后的点击时间
     private long mLastTouchTime = 0;
 
@@ -750,7 +761,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 }
                 if (ll_exchange_goods_describe.getVisibility() == View.VISIBLE && !cb_checkbox_exchange_goods.isChecked()) {
                     hideSelectPayModePopup();
-                    ns_view.smoothScrollTo(0, ns_view.getBottom());
+                   // ns_view.smoothScrollTo(0, ns_view.getBottom());
+                    scrollToBottom();
                     // 延时300毫秒后显示弹窗
                     new Handler().postDelayed(new Runnable() {
                         @Override
