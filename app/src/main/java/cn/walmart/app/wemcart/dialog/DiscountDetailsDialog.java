@@ -165,6 +165,18 @@ public class DiscountDetailsDialog extends NewBaseDialog {
 //            if (!TextUtils.isEmpty(hermesBean.getDeliveryName())) {
                 holder.setText(R.id.subHermesDiscountAmount, "- ¥" +MoneyTextUtils.to00( hermesBean.getSubHermesDiscountAmount()));
 //            }
+                if(hermesBean.getSubCouponDiscountAmount()>0){
+                    holder.getView(R.id.rl_youhuiquan).setVisibility(View.VISIBLE);
+                }else {
+                    holder.getView(R.id.rl_youhuiquan).setVisibility(View.GONE);
+
+                }
+                if(hermesBean.getSubHermesDiscountAmount()>0){
+                    holder.getView(R.id.rl_manjian).setVisibility(View.VISIBLE);
+                }else {
+                    holder.getView(R.id.rl_manjian).setVisibility(View.GONE);
+
+                }
 
                 holder.setText(R.id.subFreight, "+ ¥" +MoneyTextUtils.to00( hermesBean.getSubFreight()));
                 holder.setText(R.id.subPackageFee, "+ ¥" + MoneyTextUtils.to00(hermesBean.getSubPackageFee()));

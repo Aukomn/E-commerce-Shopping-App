@@ -643,6 +643,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 tv_returnremark.setText(orderdetailreturnBean.getData().getReturnReason());
                                 if(orderdetailreturnBean.getData().getReturnReason().equals("3009")){
                                     tv_returnremark.setText("拒收");
+                                    ctl_address.setVisibility(View.GONE);
                                 }else if(orderdetailreturnBean.getData().getReturnReason().equals("1009")){
                                     tv_returnremark.setText("缺货");
                                 }else  if(orderdetailreturnBean.getData().getReturnReason().equals("2007")){

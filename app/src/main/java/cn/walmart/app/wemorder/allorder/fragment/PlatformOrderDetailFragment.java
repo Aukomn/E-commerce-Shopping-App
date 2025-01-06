@@ -2099,7 +2099,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             binding.viewDelivery.rootLayout.setVisibility(View.GONE);
         }
 
-        Log.d("===","=getOrderSource="+result.getOrderSource());
+//        Log.d("===","=getOrderSource="+result.getOrderSource());
 
         if(result.operations.canPay.display){//去支付
             binding.actionBtns.btnImmediatelyPayment.setVisibility(View.VISIBLE);
@@ -3573,7 +3573,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     public void getmyorderdetailOrderCode(String orderdetailCode) {
         List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList=new ArrayList<>();
         List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> salefinshList=new ArrayList<>();
-
+        showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getmyorderdetailOrderCode(orderdetailCode, "fdpimcsro")
@@ -3582,7 +3582,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     try {
+                        hideLoading();
                         String results = result.string();
+
                         MyorderdetailOrderBean myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
                         if (myorderdetailOrderBean.getCode().equals("0")) {
                             String storeId=myorderdetailOrderBean.getData().getStoreId();
@@ -3631,6 +3633,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         Log.v("--->Exception","getMessage="+e.getMessage());
                     }
                 }, throwable -> {
+                    hideLoading();
                     Timber.e(throwable, throwable.getMessage());
 
                 });
