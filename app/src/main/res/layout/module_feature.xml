@@ -9,6 +9,7 @@
         android:layout_width="88dp"
         android:layout_height="1dp"
         android:layout_marginEnd="12dp"
+        android:visibility="gone"
         android:background="@drawable/shape_goods_detail_line_0"
         app:layout_constraintBottom_toBottomOf="@id/tv_goods_detail_tips"
         app:layout_constraintEnd_toStartOf="@id/tv_goods_detail_tips"
@@ -21,6 +22,7 @@
         android:layout_marginTop="12dp"
         android:text="商品详情"
         android:textColor="#111314"
+        android:visibility="gone"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
@@ -32,6 +34,7 @@
         android:layout_width="88dp"
         android:layout_height="1dp"
         android:layout_marginStart="12dp"
+        android:visibility="gone"
         android:background="@drawable/shape_goods_detail_line_180"
         app:layout_constraintBottom_toBottomOf="@id/tv_goods_detail_tips"
         app:layout_constraintStart_toEndOf="@id/tv_goods_detail_tips"
@@ -116,6 +119,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:visibility="gone"
-        app:constraint_referenced_ids="web_feature_layout,tv_goods_detail_tips,view_detail_tips_line_1,view_detail_tips_line_2" />
+        app:constraint_referenced_ids="web_feature_layout" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
