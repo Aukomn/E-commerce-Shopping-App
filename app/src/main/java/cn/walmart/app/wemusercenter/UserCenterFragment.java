@@ -574,8 +574,8 @@ public class UserCenterFragment extends BaseFragment {
      */
     private void startOrdersIfLogin(int type, boolean isGroup) {
         AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-//            ((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));
-            ((SupportFragment) getParentFragment()).start(OrderContainerFragment.newInstance(type, isGroup, false));
+            ((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));
+//            ((SupportFragment) getParentFragment()).start(OrderContainerFragment.newInstance(type, isGroup, false));
         });
         /*((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));*/
     }
