@@ -681,6 +681,12 @@ public class MoneyCardFragment extends BaseFragment {
             // 禁止缩放
             webSettings.setSupportZoom(false);
             webSettings.setBuiltInZoomControls(false);
+            if (desc.contains("<p>")){
+                desc = desc.replace("<p","<p style=\"text-align: center;\" ");
+            }
+            if (desc.contains("<img") && !desc.contains("width")){
+                desc = desc.replace("<img","<img width=\"1125\" ");
+            }
             webDesc.loadData(desc, "text/html", "UTF-8");
         }
         initAdapter(list);

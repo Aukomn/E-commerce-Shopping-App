@@ -54,6 +54,7 @@ public class OrderFragment extends BaseFragment {
     public static final String EXTRA_TYPE = "orderTradeType";
     public static final String EXTRA_IS_TAB = "isTabFragment";
     public static final String EXTRA_IS_GROUP = "isGroup";
+    public static final String EXTRA_IS_PAY_CANCEL = "isPayCancel";
     public static final int TYPE_ALL = 0;//全部订单
     public static final int TYPE_WAITE_PAY = 1;//待付款
     public static final int TYPE_WAITE_SHIP = 2;//待收货
@@ -85,6 +86,17 @@ public class OrderFragment extends BaseFragment {
         bundle.putInt(EXTRA_TYPE, orderType);
         bundle.putBoolean(EXTRA_IS_TAB, isTabFragment);
         bundle.putBoolean(EXTRA_IS_GROUP, isGroup);
+        OrderFragment fragment = new OrderFragment();
+        fragment.setArguments(bundle);
+
+        return fragment;
+    }
+    public static OrderFragment newInstance(@OrderType int orderType, boolean isGroup, boolean isTabFragment,boolean isPayCancel) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(EXTRA_TYPE, orderType);
+        bundle.putBoolean(EXTRA_IS_TAB, isTabFragment);
+        bundle.putBoolean(EXTRA_IS_GROUP, isGroup);
+        bundle.putBoolean(EXTRA_IS_PAY_CANCEL, isPayCancel);
         OrderFragment fragment = new OrderFragment();
         fragment.setArguments(bundle);
 
@@ -224,11 +236,14 @@ public class OrderFragment extends BaseFragment {
             popTo(CmsFormatFragment.class, false);
         } else {
             popTo(MainFragment.class, false);
-
+            boolean isPayCancel=false;
+            if(getArguments()!=null){
+                isPayCancel=getArguments().getBoolean(EXTRA_IS_PAY_CANCEL);
+            }
             EventBus.getDefault().post(new TabBarEvent()
                     .setPageType(TabBarEvent.PAGE_HOME)
                     .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
-                    .setIndex(MainFragment.TAB_INDEX_MINE)
+                    .setIndex(isPayCancel?MainFragment.TAB_INDEX_CART:MainFragment.TAB_INDEX_MINE)
             );
         }
     }
