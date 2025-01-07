@@ -91,8 +91,8 @@ public class BuriedPointUtil {
 
     public void addPoint(String eventType, String eventName) {
         BuriedPoint buriedPoint = new BuriedPoint();
-        buriedPoint.event_type = eventType;
-        buriedPoint.event_name = eventName;
+        buriedPoint.eventType = eventType;
+        buriedPoint.eventName = eventName;
         addPoint(buriedPoint);
     }
 
