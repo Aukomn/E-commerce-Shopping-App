@@ -28,6 +28,7 @@ import cn.walmart.app.wemother.login.bean.UserInfoBean;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.GlideUtils;
+import cn.walmart.app.wemutil.ToastUtil;
 
 /**
  * 个人中心页面
@@ -132,7 +133,8 @@ public class PersonalInfoFragment extends BaseFragment {
                         AccountHelper.getInstance().doLoginIfNeed(PersonalInfoFragment.this, (currentFragment) -> {
                             AccountHelper.getInstance().emptyLoginData();
                             EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGOUT));
-                            Toast.makeText(_mActivity, "退出登录成功", Toast.LENGTH_SHORT).show();
+                            ToastUtil.alertCenter(_mActivity,"退出登录成功");
+                            //Toast.makeText(_mActivity, "退出登录成功", Toast.LENGTH_SHORT).show();
                             logoutDialog.dismiss();
                             pop();
                         });
