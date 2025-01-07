@@ -245,13 +245,16 @@
 
         <TextView
             android:id="@+id/tv_goods_standard"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:textColor="#111314"
             android:textSize="13sp"
+            android:maxLines="1"
+            android:ellipsize="end"
             app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_standard_tips"
             app:layout_constraintStart_toEndOf="@id/tv_goods_standard_tips"
+            app:layout_constraintEnd_toStartOf="@id/tv_goods_standard_select"
             app:layout_goneMarginStart="8dp" />
 
         <TextView
