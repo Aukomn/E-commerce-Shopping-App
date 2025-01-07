@@ -107,14 +107,14 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     private void setSubTitle(BaseViewHolder holder, CategoryProductEntity item) {
         View deliverySalesLayout = holder.getView(R.id.llTags);
         LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) deliverySalesLayout.getLayoutParams();
-        TextView tv_title = holder.getView(R.id.tv_title);
+//        TextView tv_title = holder.getView(R.id.tv_title);//根据产品要求，bug 3368 要求无论是否有副标题，主标题最多显示2行。
         if (!TextUtils.isEmpty(item.subtitle)) {
             holder.setGone(R.id.tv_dec, true);
             holder.setText(R.id.tv_dec, item.subtitle);
             layoutParams.topMargin = mContext.getResources().getDimensionPixelSize(R.dimen.dp_4);
-            tv_title.setMaxLines(1);
+//            tv_title.setMaxLines(1);
         } else {
-            tv_title.setMaxLines(2);
+//            tv_title.setMaxLines(2);
             holder.setGone(R.id.tv_dec, false);
             layoutParams.topMargin = mContext.getResources().getDimensionPixelSize(R.dimen.dp_16);
         }
@@ -166,12 +166,12 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     private void setDeliveryAndCouponLayout(BaseViewHolder holder, CategoryProductEntity item) {
         int screenWidth = ScreenUtils.getScreenWidthNew();
-        int itemWidth = (screenWidth - ScreenUtils.dp2px(type == 1 ? 194 : 126));
+        int itemWidth = (screenWidth - ScreenUtils.dp2px(type == 1 ? 198 : 126));
         int deW = 0;
         ImageView ivSendType = holder.getView(R.id.ivSendType);
         if (item.deliveryTags != null && item.deliveryTags.size() > 0) {
             AppCommonValueUtils.setDeliveryLabel(ivSendType, item.deliveryTags.get(0));
-            deW = ScreenUtils.dp2px(40);
+            deW = ScreenUtils.dp2px(42);
             ivSendType.setVisibility(View.VISIBLE);
         } else {
             ivSendType.setVisibility(View.GONE);
