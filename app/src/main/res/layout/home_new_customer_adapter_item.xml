@@ -5,7 +5,6 @@
     android:id="@+id/ll_new_customer_item"
     android:layout_width="@dimen/dp_104"
     android:layout_height="wrap_content"
-    android:layout_marginTop="@dimen/dp_4"
     android:background="@drawable/bg_home_new_customer_adapter_view"
     android:orientation="vertical">
 
@@ -35,7 +34,6 @@
                 android:id="@+id/ivIconLT"
                 android:layout_width="30dp"
                 android:layout_height="18dp"
-                android:layout_alignParentEnd="true"
                 android:layout_margin="@dimen/dp_4"
                 android:scaleType="fitXY"
                 android:visibility="gone" />
@@ -44,6 +42,7 @@
                 android:id="@+id/ivIconRT"
                 android:layout_width="29dp"
                 android:layout_height="29dp"
+                android:layout_alignParentEnd="true"
                 android:scaleType="fitXY"
                 android:visibility="gone" />
 

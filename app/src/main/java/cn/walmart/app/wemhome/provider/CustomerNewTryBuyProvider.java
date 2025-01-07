@@ -24,6 +24,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.blankj.utilcode.util.ObjectUtils;
@@ -122,6 +123,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         pageBgColor = item.getModuleListBean().getPageBgColor();
         //获取样式
         ReleasePageBean.ModuleListBean moduleListBean = item.getModuleListBean();
+        TemplateVariableBean temp = item.getModuleListBean().getTemplateVariable();
         TemplateVariableBean templateVariableBean = moduleListBean.getTemplateVariable();
         showCorner = templateVariableBean.isShowCorner();
         showHermesLabel = templateVariableBean.isShowHermesLabel();
@@ -147,7 +149,10 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     }
     public void setMultiItem(BaseViewHolderExt helper, int row,List<GoodModuleDataBean.ListObj> listObj) {
         RecyclerView mRecyclerView = helper.getView(R.id.rvList);
-        mRecyclerView.setLayoutManager(new NoScrollLayoutManager(mContext));
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(mContext,row,RecyclerView.HORIZONTAL,false);
+        mRecyclerView.setLayoutManager(gridLayoutManager);
+        mRecyclerView.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(12f), ScreenUtil.dp2px(4f),row));
+        /*mRecyclerView.setLayoutManager(new NoScrollLayoutManager(mContext));
         List<List<GoodModuleDataBean.ListObj>> goodListList = new ArrayList<>();
         if (row > 1){
             int clown = ((listObj.size() - 1) / row) + 1;
@@ -164,10 +169,9 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             }
         }else {
             goodListList.add(listObj);
-        }
-        CustomerNewListAdapter mAdapter = new CustomerNewListAdapter(goodListList);
+        }*/
+        CustomerNewTryBuyViewAdapter mAdapter = new CustomerNewTryBuyViewAdapter(listObj);
         mRecyclerView.setAdapter(mAdapter);
-        /*getGoodsPrice(mRecyclerView,mAdapter,listObj);*/
     }
 
     /**
@@ -175,6 +179,15 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
      */
     private void setProviderTitle(BaseViewHolderExt helper, TemplateVariableBean templateVariableBean) {
         if (helper == null || templateVariableBean == null) return;
+        LinearLayout ll_shop_list_bg = helper.getView(R.id.ll_shop_list_bg);
+        try {
+            int bgMarginTop = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getMarginTop()))? "0":templateVariableBean.getMarginTop());
+            int bgMarginBottom = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getMarginBottom()))? "0":templateVariableBean.getMarginBottom());
+            int bgMarginHor = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getPageMargin()))? "0":templateVariableBean.getPageMargin());//左右边距
+            ll_shop_list_bg.setPadding(0,ScreenUtil.dp2px(bgMarginTop),0,ScreenUtil.dp2px(bgMarginBottom));
+        }catch (Exception e){
+            e.printStackTrace();
+        }
         boolean isShowTitle = templateVariableBean.getShowTitle();//是否显示标题
         ConstraintLayout clTitle = helper.getView(R.id.clTitle);
         if (isShowTitle) {
