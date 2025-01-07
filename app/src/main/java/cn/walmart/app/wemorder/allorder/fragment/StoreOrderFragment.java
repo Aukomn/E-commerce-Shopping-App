@@ -28,7 +28,7 @@ public class StoreOrderFragment extends FlutterFragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Utils.setPackageName(Objects.requireNonNull(getContext()).getPackageName());
+        Utils.setPackageName(requireContext().getPackageName());
     }
 
     @Override
@@ -78,7 +78,7 @@ public class StoreOrderFragment extends FlutterFragment {
             startActivity(new FlutterActivity.NewEngineIntentBuilder(StoreOrderFlutterActivity.class)
                     .dartEntrypointArgs(Collections.singletonList(entryPoint))
                     .initialRoute(fullRoute)
-                    .build(Objects.requireNonNull(getActivity())));
+                    .build(requireActivity()));
 
             result.success("");
         });

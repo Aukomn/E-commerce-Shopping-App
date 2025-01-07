@@ -13,7 +13,6 @@ import com.amap.api.maps2d.model.LatLng;
 import com.gyf.immersionbar.ImmersionBar;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import cn.walmart.app.R;
@@ -22,6 +21,7 @@ import cn.walmart.app.databinding.FragmentOrderContainerBinding;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.location.LocationAddressInfo;
 import cn.walmart.app.wemorder.allorder.OrderPageAdapter;
+import cn.walmart.app.wemother.flutter.FlutterConfig;
 import cn.walmart.app.wemother.login.AccountHelper;
 import io.flutter.embedding.android.FlutterFragment;
 
@@ -93,7 +93,7 @@ public class OrderContainerFragment extends HyperBaseFragment {
         fragmentBuilder.initialRoute("/sgo/order?uid=" + uid + "&token=" + token
                 + "&latitude=" + latLng.latitude
                 + "&longitude=" + latLng.longitude);
-        fragmentBuilder.dartEntrypointArgs(Collections.singletonList("orderList"));
+        fragmentBuilder.dartEntrypointArgs(FlutterConfig.getEntryArgs("orderList"));
         fragmentBuilder.shouldAttachEngineToActivity(true);
 
         return fragmentBuilder.build();
