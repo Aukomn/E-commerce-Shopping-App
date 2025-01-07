@@ -277,7 +277,6 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
             EventBus.getDefault().post(new AddCartEvent());
         });
         binding.viewCartIcon.setOnClickListener(v -> {
-            pop();
             popTo(MainFragment.class, false);
             EventBus.getDefault().post(new TabBarEvent()
                     .setPageType(TabBarEvent.PAGE_HOME)

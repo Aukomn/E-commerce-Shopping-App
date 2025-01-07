@@ -30,6 +30,7 @@ import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentGoodsDetailBinding;
 import cn.walmart.app.shimmerlayout.Skeleton;
 import cn.walmart.app.shimmerlayout.SkeletonScreen;
+import cn.walmart.app.wemcart.fragment.CartContainerFragment;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.event.AddCartEvent;
 import cn.walmart.app.wemmodel.event.AddCartSuccessEvent;
@@ -278,12 +279,13 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         });
         binding.viewCartIcon.setOnClickListener(v -> {
             if (AccountHelper.getInstance().isLogin()) {
-                pop();
-                popTo(MainFragment.class, false);
+               popTo(MainFragment.class, false);
                 EventBus.getDefault().post(new TabBarEvent()
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
                         .setIndex(MainFragment.TAB_INDEX_CART));
+//                start(CartContainerFragment.newInstance());
+
             }else{
                 startActivity(new Intent(getContext(), LoginActivity.class));
             }
