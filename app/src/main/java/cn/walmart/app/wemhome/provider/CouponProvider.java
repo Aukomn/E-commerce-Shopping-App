@@ -11,6 +11,7 @@ import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.RelativeSizeSpan;
 import android.view.View;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -47,6 +48,7 @@ import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
@@ -64,7 +66,6 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
     private final String TAG = this.getClass().getSimpleName();
     private BaseViewHolderExt mHelper;
     private String mModuleId;
-    private int mBgStyle;
     private CmsHomeAdapter mCmsHomeAdapter;
     private int position;
 
@@ -94,43 +95,47 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
         final TemplateVariableBean templateVariableBean = module.getTemplateVariable();
         this.mModuleId = String.valueOf(module.getId());
         int rowCouponNum = 1;  //  默认显示一列
-        if(module.getTemplateVariable() != null){
+        if(templateVariableBean != null){
             rowCouponNum = module.getTemplateVariable().getRowCouponNum();
             // 1是颜色 2是图片
-            mBgStyle = module.getTemplateVariable().getBgStyle();
-        }
-        //  设置控件背景颜色或图片
-        try{
-            if(mBgStyle == 1 &&!StringUtil.isEmpty(templateVariableBean.getBgColor())){
-                if (templateVariableBean.getBgColor().contains("linear-gradient")) {
-                    Drawable drw = ColorUtil.parseLinearGradient(templateVariableBean.getBgColor());
-                    helper.getView(R.id.ly_item).setBackground(drw);
-                }else {
-                    helper.getView(R.id.ly_item).setBackgroundColor(Color.parseColor(templateVariableBean.getBgColor()));
+            int mBgStyle = module.getTemplateVariable().getBgStyle();
+            //  设置控件背景颜色或图片
+            try{
+                RelativeLayout llView = helper.getView(R.id.ly_item);
+                if(mBgStyle == 1 &&!StringUtil.isEmpty(templateVariableBean.getBgColor())){
+                    if (templateVariableBean.getBgColor().contains("linear-gradient")) {
+                        Drawable drw = ColorUtil.parseLinearGradient(templateVariableBean.getBgColor());
+                        helper.getView(R.id.ly_item).setBackground(drw);
+                    }else {
+                        helper.getView(R.id.ly_item).setBackgroundColor(Color.parseColor(templateVariableBean.getBgColor()));
+                    }
+                }else if(mBgStyle == 2 &&!TextUtils.isEmpty(templateVariableBean.getBgImg())){
+                    Glide.with(mContext)
+                            .asBitmap()
+                            .load(templateVariableBean.getBgImg())
+                            .into(new SimpleTarget<Bitmap>() {
+                                @Override
+                                public void onResourceReady(@NonNull Bitmap resource,@Nullable Transition<? super Bitmap> transition) {
+                                    int width = resource.getWidth();
+                                    int height = resource.getHeight();
+                                    LogUtils.d(TAG,"resource size="+width+","+height);
+                                    int parentWidth = helper.getView(R.id.ly_item).getWidth();
+                                    int parentHeight = helper.getView(R.id.ly_item).getHeight();
+                                    LogUtils.d(TAG,"parent first size="+parentWidth+","+parentHeight);
+                                    resource = BitmapUtils.zoomImg(resource, parentWidth,parentHeight);
+                                    helper.getView(R.id.ly_item).setBackground(new BitmapDrawable(mContext.getResources(),resource));
+                                }
+                            });
                 }
 
-            }else if(mBgStyle == 2 &&!TextUtils.isEmpty(templateVariableBean.getBgImg())){
-                Glide.with(mContext)
-                        .asBitmap()
-                        .load(templateVariableBean.getBgImg())
-                        .into(new SimpleTarget<Bitmap>() {
-                            @Override
-                            public void onResourceReady(@NonNull Bitmap resource,@Nullable Transition<? super Bitmap> transition) {
-                                int width = resource.getWidth();
-                                int height = resource.getHeight();
-                                LogUtils.d(TAG,"resource size="+width+","+height);
-                                int parentWidth = helper.getView(R.id.ly_item).getWidth();
-                                int parentHeight = helper.getView(R.id.ly_item).getHeight();
-                                LogUtils.d(TAG,"parent first size="+parentWidth+","+parentHeight);
-                                resource = BitmapUtils.zoomImg(resource, parentWidth,parentHeight);
-                                helper.getView(R.id.ly_item).setBackground(new BitmapDrawable(mContext.getResources(),resource));
-                            }
-                        });
+                int bgMarginTop = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getMarginTop()))? "0":templateVariableBean.getMarginTop());
+                int bgMarginBottom = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getMarginBottom()))? "0":templateVariableBean.getMarginBottom());
+                int bgMarginHor = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getPageMargin()))? "0":templateVariableBean.getPageMargin());//左右边距
+                llView.setPadding(0, ScreenUtil.dp2px(bgMarginTop),0,ScreenUtil.dp2px(bgMarginBottom));
+            } catch (Exception e) {
+                throw new RuntimeException(e);
             }
-        } catch (Exception e) {
-            throw new RuntimeException(e);
         }
-
 
         helper.setText(R.id.tv_section_name, templateVariableBean.getCustomName())
                 .setOnClickListener(R.id.tv_section_more, v -> {

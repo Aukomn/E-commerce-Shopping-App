@@ -228,9 +228,19 @@ public class GoodModuleDataBean {
         private String addButtonColor;
         private boolean textIsBold;//文本样式 是否加粗
         private int textSize;//文字大小
+        private int Spuflag;//是否有多款可选
         private boolean showHermesLabel;//是否展示营销标签 控制 ：满促、优惠券 标签
         private boolean showCorner;//商品角标；（仅控制： 右上角、左上角位置标签）
         private boolean showLinePrice;//是否显示划线价
+
+        public int getSpuflag() {
+            return Spuflag;
+        }
+
+        public void setSpuflag(int spuflag) {
+            Spuflag = spuflag;
+        }
+
         private List<String> deliveryTags;
 
         public List<String> getDeliveryTags() {
