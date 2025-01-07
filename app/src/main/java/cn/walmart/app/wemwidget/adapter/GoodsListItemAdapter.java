@@ -129,7 +129,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         setImage(ivIconTR, item.getIconTR());//右上角标
         tvIconBL.setVisibility(item.isMoreStyle() ? View.VISIBLE : View.GONE);//左下，多款可选
         setGoodsTitle(tvTitle, item);//名称
-        setText(tvSecondTitle, item.getSecondName());//描述
+        setText(tvSecondTitle, item.getSellingPoints());//描述
         int resId = AppCommonValueUtils.getResID(item.getDeliveryType());
         int deW = 0;
         if (resId != -1) {
