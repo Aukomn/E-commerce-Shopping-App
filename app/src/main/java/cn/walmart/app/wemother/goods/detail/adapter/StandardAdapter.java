@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
+import cn.walmart.app.databinding.LayoutStandardAttrItem2Binding;
 import cn.walmart.app.databinding.LayoutStandardAttrItemBinding;
 import cn.walmart.app.databinding.LayoutStandardItemBinding;
 import cn.walmart.app.databinding.LayoutStandardStepItemBinding;
@@ -59,44 +60,44 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
                 LayoutStandardItemBinding itemBinding = LayoutStandardItemBinding.bind(baseViewHolder.itemView);
                 itemBinding.tvStandardTitle.setText(view.getTitle());
                 itemBinding.recyclerStandard.setLayoutManager(new FlexboxLayoutManager(itemBinding.getRoot().getContext(), FlexDirection.ROW, FlexWrap.WRAP));
-                BaseQuickAdapter<Standard, BaseViewHolder> adapter = new BaseQuickAdapter<>(R.layout.layout_standard_attr_item, view.getList().stream().filter(Standard::isEnable).collect(Collectors.toList())) {
+                BaseQuickAdapter<Standard, BaseViewHolder> adapter = new BaseQuickAdapter<>(R.layout.layout_standard_attr_item2, view.getList().stream().filter(Standard::isEnable).collect(Collectors.toList())) {
                     @Override
                     protected void convert(@NonNull BaseViewHolder baseAttrViewHolder, Standard item) {
-                        LayoutStandardAttrItemBinding attrItemBinding = LayoutStandardAttrItemBinding.bind(baseAttrViewHolder.itemView);
-                        attrItemBinding.clMainLayout.setMaxWidth(ScreenUtils.getScreenWidth()-DisplayUtil.dip2px(mContext,32));
+                        LayoutStandardAttrItem2Binding attrItemBinding = LayoutStandardAttrItem2Binding.bind(baseAttrViewHolder.itemView);
+                        //attrItemBinding.rlItem.setMaxWidth(ScreenUtils.getScreenWidth()-DisplayUtil.dip2px(mContext,32));
                         attrItemBinding.ivStandard.setVisibility(TextUtils.isEmpty(item.getImage()) ? View.GONE : View.VISIBLE);
                         if (!TextUtils.isEmpty(item.getImage())) {
                             Glide.with(attrItemBinding.ivStandard)
                                     .load(item.getImage())
                                     .circleCrop()
                                     .into(attrItemBinding.ivStandard);
-                            attrItemBinding.clMainLayout.setPadding(
-                                    attrItemBinding.clMainLayout.getResources().getDimensionPixelSize(R.dimen.dp_4),
-                                    attrItemBinding.clMainLayout.getResources().getDimensionPixelSize(R.dimen.dp_4),
-                                    attrItemBinding.clMainLayout.getResources().getDimensionPixelSize(R.dimen.dp_8),
-                                    attrItemBinding.clMainLayout.getResources().getDimensionPixelSize(R.dimen.dp_4)
+                            attrItemBinding.rlItem.setPadding(
+                                    attrItemBinding.rlItem.getResources().getDimensionPixelSize(R.dimen.dp_4),
+                                    attrItemBinding.rlItem.getResources().getDimensionPixelSize(R.dimen.dp_4),
+                                    attrItemBinding.rlItem.getResources().getDimensionPixelSize(R.dimen.dp_8),
+                                    attrItemBinding.rlItem.getResources().getDimensionPixelSize(R.dimen.dp_4)
                             );
                         } else {
-                            attrItemBinding.clMainLayout.setPadding(
-                                    attrItemBinding.clMainLayout.getResources().getDimensionPixelSize(R.dimen.dp_4),
-                                    attrItemBinding.clMainLayout.getResources().getDimensionPixelSize(R.dimen.dp_4),
-                                    attrItemBinding.clMainLayout.getResources().getDimensionPixelSize(R.dimen.dp_4),
-                                    attrItemBinding.clMainLayout.getResources().getDimensionPixelSize(R.dimen.dp_4)
+                            attrItemBinding.rlItem.setPadding(
+                                    attrItemBinding.rlItem.getResources().getDimensionPixelSize(R.dimen.dp_4),
+                                    attrItemBinding.rlItem.getResources().getDimensionPixelSize(R.dimen.dp_4),
+                                    attrItemBinding.rlItem.getResources().getDimensionPixelSize(R.dimen.dp_4),
+                                    attrItemBinding.rlItem.getResources().getDimensionPixelSize(R.dimen.dp_4)
                             );
                         }
                         attrItemBinding.ivZero.setVisibility(item.isStockZero() ? View.VISIBLE : View.INVISIBLE);
                         attrItemBinding.tvStandard.setText(item.getAttrValueName());
                         if (item.isStockZero() || !item.isEnable()) {
                             attrItemBinding.tvStandard.setTextColor(0xff888e91);
-                            attrItemBinding.clMainLayout.setBackground(ContextCompat.getDrawable(attrItemBinding.getRoot().getContext(), R.drawable.shape_goods_detail_gray_99dp));
+                            attrItemBinding.rlItem.setBackground(ContextCompat.getDrawable(attrItemBinding.getRoot().getContext(), R.drawable.shape_goods_detail_gray_99dp));
                         }
                         if (item.isCheck()) {
                             attrItemBinding.tvStandard.setTextColor(0xff0787f3);
-                            attrItemBinding.clMainLayout.setBackground(ContextCompat.getDrawable(attrItemBinding.getRoot().getContext(), R.drawable.shape_goods_detail_check_select));
+                            attrItemBinding.rlItem.setBackground(ContextCompat.getDrawable(attrItemBinding.getRoot().getContext(), R.drawable.shape_goods_detail_check_select));
                         }
                         if (!item.isCheck() && !item.isStockZero() && item.isEnable()) {
                             attrItemBinding.tvStandard.setTextColor(0xff111314);
-                            attrItemBinding.clMainLayout.setBackground(ContextCompat.getDrawable(attrItemBinding.getRoot().getContext(), R.drawable.shape_goods_detail_gray_99dp));
+                            attrItemBinding.rlItem.setBackground(ContextCompat.getDrawable(attrItemBinding.getRoot().getContext(), R.drawable.shape_goods_detail_gray_99dp));
                         }
                     }
                 };

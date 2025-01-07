@@ -76,7 +76,7 @@ public class RetrofitClient {
 
 
     public BuriedPointApiService getBuriedPointApiService() {
-        return mRetrofitBuilder.baseUrl("http://10.233.59.223:8092/")
+        return mRetrofitBuilder.baseUrl("https://aloha-qa.walmartmobile.cn/")
                 .build().create(BuriedPointApiService.class);
     }
 
