@@ -157,6 +157,7 @@ public class OrderListBean {
         private int refundedNum;
         private String returnPolicy;
         private int newPriceFlag;
+        private String leakGoodsStr;
         private int minPurchaserTurn;//起订量开关：0-关，1-开
         private int multiple;//是否倍量：0-否，1-是
         private int minPurchaseQty;//起订量
@@ -180,6 +181,14 @@ public class OrderListBean {
 
         public void setEvaluateTagNamesDTOList(List<ShopBiaoQianDataBean.evaluateTagNamesDTO> evaluateTagNamesDTOList) {
             this.evaluateTagNamesDTOList = evaluateTagNamesDTOList;
+        }
+
+        public String getLeakGoodsStr() {
+            return leakGoodsStr;
+        }
+
+        public void setLeakGoodsStr(String leakGoodsStr) {
+            this.leakGoodsStr = leakGoodsStr;
         }
 
         public int getNewPriceFlag() {

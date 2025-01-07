@@ -2,6 +2,7 @@ package cn.walmart.app.wemusercenter;
 
 import static cn.walmart.app.wemutil.StringUtil.floatToString;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
@@ -32,6 +33,9 @@ import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
+import com.karumi.dexter.Dexter;
+import com.karumi.dexter.MultiplePermissionsReport;
+import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
@@ -249,6 +253,7 @@ public class UserCenterFragment extends BaseFragment {
 
                 break;
             case R.id.my_orderbt:
+
                 // 查看全部订单 (我的订单)
                 startOrdersIfLogin(OrderFragment.TYPE_ALL, false);
                 break;

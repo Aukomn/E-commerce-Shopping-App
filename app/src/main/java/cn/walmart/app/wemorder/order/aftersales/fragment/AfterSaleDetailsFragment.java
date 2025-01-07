@@ -649,7 +649,12 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 }else  if(orderdetailreturnBean.getData().getReturnReason().equals("2007")){
                                     tv_returnremark.setText("其他");
                                 }
-                                tv_returnreason.setText(orderdetailreturnBean.getData().getReturnRemark());
+                                if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getReturnRemark())){
+                                    tv_returnreason.setText(orderdetailreturnBean.getData().getReturnRemark());
+                                }else {
+                                    tv_returnreason.setText("无");
+
+                                }
 
                                 if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getGoodReceiverName())) {
                                     tv_name_phone.setText(orderdetailreturnBean.getData().getGoodReceiverName() + "  " + orderdetailreturnBean.getData().getGoodReceiverMobile());
