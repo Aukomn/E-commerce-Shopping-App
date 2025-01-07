@@ -88,38 +88,21 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         int bgMarginTop = Integer.parseInt((TextUtils.isEmpty(temp.getMarginTop()))? "0":temp.getMarginTop());
         int bgMarginBottom = Integer.parseInt((TextUtils.isEmpty(temp.getMarginBottom()))? "0":temp.getMarginBottom());
         int bgMarginHor = Integer.parseInt((TextUtils.isEmpty(temp.getPageMargin()))? "0":temp.getPageMargin());//左右边距
-        ViewGroup.MarginLayoutParams bgLayoutParams = (ViewGroup.MarginLayoutParams) llView.getLayoutParams();
-        if (bgMarginHor > 0){
-            bgLayoutParams.leftMargin = ScreenUtil.dp2px(bgMarginHor);
-            bgLayoutParams.rightMargin = ScreenUtil.dp2px(bgMarginHor);
-        }
-        if (bgMarginTop > 0){
-            bgLayoutParams.topMargin = ScreenUtil.dp2px(bgMarginTop);
-        }
-        /*if (bgMarginBottom > 0){
-            bgLayoutParams.bottomMargin = ScreenUtil.dp2px(bgMarginBottom);
-        }*/
-
-
+        llView.setPadding(0,ScreenUtil.dp2px(bgMarginTop),0,ScreenUtil.dp2px(bgMarginBottom));
         int screenWidth = ScreenUtils.getScreenWidth();
-        int itemWidth = screenWidth - ScreenUtils.dp2px(bgMarginHor*2);
+//        int itemWidth = screenWidth - ScreenUtils.dp2px(bgMarginHor*2);
+        int itemWidth = screenWidth - ScreenUtils.dp2px(16);
         Glide.with(mFragment).asBitmap().load(bgimgUrl+"?eo-img.resize=w/"+itemWidth).into(new SimpleTarget<Bitmap>() {
             @Override
             public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                 int width = resource.getWidth();
                 int height = resource.getHeight();
-                LinearLayout linearLayout = helper.getView(R.id.ly_nav);
-                if (linearLayout != null) {
-                   ViewGroup.LayoutParams params =  linearLayout.getLayoutParams();
-                    params.width = LinearLayout.LayoutParams.MATCH_PARENT;
-                    params.height = itemWidth * height / width;
-                    linearLayout.setLayoutParams(params);
-                    ViewGroup.LayoutParams params2 =  imageView.getLayoutParams();
-                    params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
-                    params2.height = itemWidth * height / width;
-                    imageView.setLayoutParams(params2);
-                    Glide.with(mFragment).load(bgimgUrl).centerCrop().into(imageView);
-                }
+                ViewGroup.LayoutParams params2 =  imageView.getLayoutParams();
+                params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
+                params2.height = itemWidth * height / width;
+                imageView.setLayoutParams(params2);
+                Glide.with(mFragment).load(bgimgUrl).centerCrop().into(imageView);
+
             }
         });
 
@@ -198,7 +181,8 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         List<HeatMapCoordinate> heatMapCoordinatesList = getCoordinateList(iv,heatMapDataList);
         LinkBean link = null;
         for(HeatMapCoordinate heatMapCoordinate : heatMapCoordinatesList){
-            if(heatMapCoordinate.isOpen() && (heatMapCoordinate.getX2() >= dstX && dstX >= heatMapCoordinate.getX1())&&(heatMapCoordinate.getY2() >= dstY && dstY >= heatMapCoordinate.getY1())) {
+//            if(heatMapCoordinate.isOpen() && (heatMapCoordinate.getX2() >= dstX && dstX >= heatMapCoordinate.getX1())&&(heatMapCoordinate.getY2() >= dstY && dstY >= heatMapCoordinate.getY1())) {
+            if((heatMapCoordinate.getX2() >= dstX && dstX >= heatMapCoordinate.getX1())&&(heatMapCoordinate.getY2() >= dstY && dstY >= heatMapCoordinate.getY1())) {
                 WidgetsSkipHelper widgetsSkipHelper = new WidgetsSkipHelper(mFragment);
                 link = heatMapCoordinate.getLink();
                 /*link.setShowChoice(showChoice);
