@@ -3,6 +3,7 @@ package cn.walmart.app.wemwidget.adapter;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.SpannableString;
@@ -44,11 +45,24 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, BaseViewHolder> {
 
     private int itemWidth;
+    private boolean isShowConner = true;
+    private boolean isShowHer = true;
+    private boolean isShowLinePrice = true;
+    private String btnColor;
 
     public GoodsListItemAdapter() {
         super(R.layout.wem_item_goods_list_item_view);
         int screenWidth = ScreenUtils.getScreenWidthNew();
         itemWidth = (screenWidth - DisplayUtil.dip2px(App.getInstance(), 24)) / 2;
+    }
+    public GoodsListItemAdapter(boolean isShowConner,boolean isShowHer,boolean isShowLinePrice,String btnColor) {
+        super(R.layout.wem_item_goods_list_item_view);
+        int screenWidth = ScreenUtils.getScreenWidthNew();
+        itemWidth = (screenWidth - DisplayUtil.dip2px(App.getInstance(), 24)) / 2;
+        this.isShowConner = isShowConner;
+        this.isShowHer = isShowHer;
+        this.isShowLinePrice = isShowLinePrice;
+        this.btnColor = btnColor;
     }
 
     @Override
@@ -66,9 +80,6 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         LinearLayout llCoupon2 = holder.getView(R.id.llCoupon2);
         TextView tvCouponHead2 = holder.getView(R.id.tvCouponHead2);
         TextView tvCouponName2 = holder.getView(R.id.tvCouponName2);
-        LinearLayout llCoupon3 = holder.getView(R.id.llCoupon3);
-        TextView tvCouponHead3 = holder.getView(R.id.tvCouponHead3);
-        TextView tvCouponName3 = holder.getView(R.id.tvCouponName3);
         ImageView ivPriceTag = holder.getView(R.id.ivPriceTag);
         TextView tvPrice = holder.getView(R.id.tvPrice);
         TextView tvStickPrice = holder.getView(R.id.tvStickPrice);
@@ -114,11 +125,11 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
 //        } else {
 //            Glide.with(mContext).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
 //        }
-        setImage(ivIconTL, item.getIconTL());
-        setImage(ivIconTR, item.getIconTR());
-        tvIconBL.setVisibility(item.isMoreStyle() ? View.VISIBLE : View.GONE);
-        setGoodsTitle(tvTitle, item);
-        setText(tvSecondTitle, item.getSecondName());
+        setImage(ivIconTL, item.getIconTL());//左上角标
+        setImage(ivIconTR, item.getIconTR());//右上角标
+        tvIconBL.setVisibility(item.isMoreStyle() ? View.VISIBLE : View.GONE);//左下，多款可选
+        setGoodsTitle(tvTitle, item);//名称
+        setText(tvSecondTitle, item.getSellingPoints());//描述
         int resId = AppCommonValueUtils.getResID(item.getDeliveryType());
         int deW = 0;
         if (resId != -1) {
@@ -128,7 +139,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         } else {
             ivSendType.setVisibility(View.GONE);
         }
-        if (item.getGoodsCoupons() != null) {
+        if (isShowHer && item.getGoodsCoupons() != null) {
             float w1 = 0;
             if (item.getGoodsCoupons().size() > 0) {
                 GoodsListItemBean.GoodsCouponItemBean coupon = item.getGoodsCoupons().get(0);
@@ -156,7 +167,6 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         } else {
             llCoupon1.setVisibility(View.GONE);
             llCoupon2.setVisibility(View.GONE);
-            llCoupon3.setVisibility(View.GONE);
         }
         if (item.getPriceTags() != null && item.getPriceTags().size() > 0) {
             setImage(ivPriceTag, item.getPriceTags().get(0));
@@ -189,6 +199,14 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             ivAddBtn.setAlpha(0.4f);
             holder.setGone(R.id.tvNoStock, true);
             holder.setGone(R.id.noStockView, true);
+        }
+        if (!TextUtils.isEmpty(btnColor)) {
+            ivAddBtn.setImageResource(R.drawable.wem_bg_text_good_count);
+            ivAddBtn.setColorFilter(Color.parseColor(btnColor), PorterDuff.Mode.SRC_IN);
+            holder.setGone(R.id.ivAddCart, true);
+        }else {
+            ivAddBtn.setImageResource(R.mipmap.wem_add_cart);
+            holder.setGone(R.id.ivAddCart, false);
         }
         setText(holder.getView(R.id.tvAddCount), item.getAddNum() > 0 ? String.valueOf(item.getAddNum()) : "");
         holder.addOnClickListener(R.id.ivPicture, R.id.ivAddBtn);

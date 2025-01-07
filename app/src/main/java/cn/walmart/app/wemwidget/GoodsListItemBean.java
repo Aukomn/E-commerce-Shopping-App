@@ -27,6 +27,15 @@ public class GoodsListItemBean {
     private boolean isAddAction;//是否是购物车数量变化，防止大的刷新，闪动
 
     private int addNum;//加购数量
+    private String sellingPoints;
+
+    public String getSellingPoints() {
+        return sellingPoints;
+    }
+
+    public void setSellingPoints(String sellingPoints) {
+        this.sellingPoints = sellingPoints;
+    }
 
     public long getId() {
         return id;

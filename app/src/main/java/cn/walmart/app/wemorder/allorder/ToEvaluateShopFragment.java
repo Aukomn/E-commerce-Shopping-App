@@ -1,11 +1,14 @@
 package cn.walmart.app.wemorder.allorder;
 
+import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CAMERA;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -13,6 +16,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -30,12 +34,15 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.azhon.appupdate.utils.LogUtil;
 import com.bumptech.glide.Glide;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -68,7 +75,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
-
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
@@ -110,6 +119,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.functions.Function;
 import io.reactivex.schedulers.Schedulers;
+import pub.devrel.easypermissions.EasyPermissions;
 import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
 import razerdp.util.SimpleAnimationUtils;
@@ -123,7 +133,7 @@ import timber.log.Timber;
 /**
  * 评价
  */
-public class ToEvaluateShopFragment extends BaseFragment {
+public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissions.PermissionCallbacks {
 
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
@@ -403,6 +413,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
     }
     private BaseRVAdapter  baseRVAdapterImage;
+    private int Phootoposition;
     private void setRecyCommotView(){
         baseRVAdapterAll= new BaseRVAdapter(getActivity(),orderlist) {
             private final Map<Integer,String> etDataMap = new HashMap<>();
@@ -602,36 +613,79 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                 imageSelPosinson=position3;
                                 if(position3<6){
 //                                    addImage();
-                                    Dexter.withActivity(getActivity())
-                                            .withPermissions(
-                                                    Manifest.permission.CAMERA,
-                                                    Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                                                    Manifest.permission.READ_EXTERNAL_STORAGE)
-                                            .withListener(new BaseMultiplePermissionsListener() {
-                                                @Override
-                                                public void onPermissionsChecked(MultiplePermissionsReport report) {
-                                                    super.onPermissionsChecked(report);
-                                                    if (report.areAllPermissionsGranted()) {
-                                                        Matisse.from(getActivity())
-                                                                .choose(MimeType.ofImage(), false)
-                                                                .countable(true)
-                                                                .capture(true)//相机是否使用
-                                                                .theme(R.style.Matisse_Dracula)
-                                                                .captureStrategy(new CaptureStrategy(true, "cn.walmart.app.fileprovider", "test"))
-                                                                .maxSelectable(7- orderlist.get(position).getSelectList().size())
-                                                                .restrictOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
-                                                                .thumbnailScale(0.85f)
-                                                                .imageEngine(new NewGlideEngine())
-                                                                .showSingleMediaType(true)
-                                                                .originalEnable(true)
-                                                                .maxOriginalSize(1)
-                                                                .autoHideToolbarOnSingleTap(true)
-                                                                .forResult(Constant.CHOOSE_REQUEST);
+                                    Phootoposition=position;
 
-                                                    }
+//                                    if (ActivityCompat.checkSelfPermission(getActivity(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED ||
+//                                            ActivityCompat.checkSelfPermission(getActivity(), Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+//                                       Log.d("===权限==","==");
+//                                        return;
+//                                    }
+                                    if (checkStoragePermission(getContext())) {
+                                        Matisse.from(getActivity())
+                                                .choose(MimeType.ofImage(), false)
+                                                .countable(true)
+                                                .capture(true)//相机是否使用
+                                                .theme(R.style.Matisse_Dracula)
+                                                .captureStrategy(new CaptureStrategy(true, "cn.walmart.app.fileprovider", "test"))
+                                                .maxSelectable(7- orderlist.get(position).getSelectList().size())
+                                                .restrictOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
+                                                .thumbnailScale(0.85f)
+                                                .imageEngine(new NewGlideEngine())
+                                                .showSingleMediaType(true)
+                                                .originalEnable(true)
+                                                .maxOriginalSize(1)
+                                                .autoHideToolbarOnSingleTap(true)
+                                                .forResult(Constant.CHOOSE_REQUEST);
+                                    }else {
+                                        PermissionsUtils.getInstance(ToEvaluateShopFragment.this, new PermissionsUtils.OnPermissionListener() {
+                                            @Override
+                                            public void isResult(boolean isSuccess) {
+                                                Log.d("===权限==","=="+isSuccess);
+                                                if (isSuccess){
+                                                    Dexter.withActivity(getActivity())
+                                                            .withPermissions(
+                                                                    Manifest.permission.CAMERA,
+                                                                    Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                                                                    Manifest.permission.READ_MEDIA_IMAGES,
+                                                                    Manifest.permission.READ_EXTERNAL_STORAGE)
+                                                            .withListener(new BaseMultiplePermissionsListener() {
+                                                                @Override
+                                                                public void onPermissionsChecked(MultiplePermissionsReport report) {
+                                                                    super.onPermissionsChecked(report);
+                                                                    Log.d("===report=1=","report=="+report.areAllPermissionsGranted());
+//                                                    if (report.areAllPermissionsGranted()) {
+                                                                    Matisse.from(getActivity())
+                                                                            .choose(MimeType.ofImage(), false)
+                                                                            .countable(true)
+                                                                            .capture(true)//相机是否使用
+                                                                            .theme(R.style.Matisse_Dracula)
+                                                                            .captureStrategy(new CaptureStrategy(true, "cn.walmart.app.fileprovider", "test"))
+                                                                            .maxSelectable(7- orderlist.get(Phootoposition).getSelectList().size())
+                                                                            .restrictOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
+                                                                            .thumbnailScale(0.85f)
+                                                                            .imageEngine(new NewGlideEngine())
+                                                                            .showSingleMediaType(true)
+                                                                            .originalEnable(true)
+                                                                            .maxOriginalSize(1)
+                                                                            .autoHideToolbarOnSingleTap(true)
+                                                                            .forResult(Constant.CHOOSE_REQUEST);
+
+//                                                    }
+                                                                }
+                                                            })
+                                                            .check();
+                                                }else {
+//                                                    Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+//                                                    Uri uri = Uri.fromParts("package",getActivity().getApplicationContext().getPackageName(), null);
+//                                                    intent.setData(uri);
+//                                                    startActivity(intent);
                                                 }
-                                            })
-                                            .check();
+                                            }
+                                        }).showPermissionDialog(PERMISSION_CAMERA);
+
+                                    }
+
+
                                 }else {
                                     showToast("最多选择6张图片");
                                 }
@@ -706,7 +760,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
                 }
             }
-        }).showPermissionDialog(PermissionsUtils.PERMISSION_CAMERA);
+        }).showPermissionDialog(PERMISSION_CAMERA);
     }
 
     private final List<OrderListBean.Items> orderlist=new ArrayList<>();
@@ -1469,4 +1523,101 @@ public class ToEvaluateShopFragment extends BaseFragment {
         startActivityForResult(intent, REQUEST_CODE_CHOICE_PHOTO);
     }
 
+    public static boolean checkStoragePermission(Context context) {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                != PackageManager.PERMISSION_GRANTED) {
+            return false;
+        }
+        return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    @Override
+    public void onPermissionsGranted(int requestCode, List<String> perms) {
+        Log.d("===perms=1=","=="+perms.toString());
+
+        if (checkStoragePermission(getContext())) {
+            Matisse.from(getActivity())
+                    .choose(MimeType.ofImage(), false)
+                    .countable(true)
+                    .capture(true)//相机是否使用
+                    .theme(R.style.Matisse_Dracula)
+                    .captureStrategy(new CaptureStrategy(true, "cn.walmart.app.fileprovider", "test"))
+                    .maxSelectable(7- orderlist.get(Phootoposition).getSelectList().size())
+                    .restrictOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
+                    .thumbnailScale(0.85f)
+                    .imageEngine(new NewGlideEngine())
+                    .showSingleMediaType(true)
+                    .originalEnable(true)
+                    .maxOriginalSize(1)
+                    .autoHideToolbarOnSingleTap(true)
+                    .forResult(Constant.CHOOSE_REQUEST);
+        } else {
+//            Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+//            startActivityForResult(intent, PERMISSION_CAMERA);
+            Dexter.withActivity(getActivity())
+                    .withPermissions(
+                            Manifest.permission.CAMERA,
+                            Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                            Manifest.permission.READ_EXTERNAL_STORAGE)
+                    .withListener(new BaseMultiplePermissionsListener() {
+                        @Override
+                        public void onPermissionsChecked(MultiplePermissionsReport report) {
+                            super.onPermissionsChecked(report);
+                            Log.d("===report=1=","report=="+report.areAllPermissionsGranted());
+//                            if (report.areAllPermissionsGranted()) {
+                                Matisse.from(getActivity())
+                                        .choose(MimeType.ofImage(), false)
+                                        .countable(true)
+                                        .capture(true)//相机是否使用
+                                        .theme(R.style.Matisse_Dracula)
+                                        .captureStrategy(new CaptureStrategy(true, "cn.walmart.app.fileprovider", "test"))
+                                        .maxSelectable(7- orderlist.get(Phootoposition).getSelectList().size())
+                                        .restrictOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
+                                        .thumbnailScale(0.85f)
+                                        .imageEngine(new NewGlideEngine())
+                                        .showSingleMediaType(true)
+                                        .originalEnable(true)
+                                        .maxOriginalSize(1)
+                                        .autoHideToolbarOnSingleTap(true)
+                                        .forResult(Constant.CHOOSE_REQUEST);
+
+//                            }
+                        }
+                    })
+                    .check();
+
+        }
+    }
+
+    @Override
+    public void onPermissionsDenied(int requestCode, List<String> perms) {
+        Log.d("===perms==","=="+perms.toString());
+        if (checkStoragePermission(getContext())) {
+            Dexter.withActivity(getActivity())
+                    .withPermissions(
+                            Manifest.permission.CAMERA,
+                            Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                            Manifest.permission.READ_EXTERNAL_STORAGE)
+                    .withListener(new BaseMultiplePermissionsListener() {
+                        @Override
+                        public void onPermissionsChecked(MultiplePermissionsReport report) {
+                            super.onPermissionsChecked(report);
+                            Log.d("===report=2=","report=="+report.areAllPermissionsGranted());
+                            if (report.areAllPermissionsGranted()) {
+
+
+                            }
+                        }
+                    })
+                    .check();
+        } else {
+//            Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+//            intent.setData(Uri.parse("package:" + getContext().getPackageName()));
+//            startActivity(intent);
+        }
+    }
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        EasyPermissions.onRequestPermissionsResult(requestCode,permissions,grantResults,this);
+    }
 }

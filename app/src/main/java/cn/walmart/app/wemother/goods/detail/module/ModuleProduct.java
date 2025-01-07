@@ -7,6 +7,7 @@ import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.ImageSpan;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
@@ -139,8 +140,10 @@ public class ModuleProduct {
             }
         }
         View inflateCard = View.inflate(fragment.getActivity(), R.layout.show_bottom_limit_desc, null);
-        inflateCard.setMinimumHeight(ScreenUtil.getDisplayHeight()/3);
+//        inflateCard.setMinimumHeight(ScreenUtil.getDisplayHeight()/3);
         popupWindowCall = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        Log.d("===ScreenUtil==","=="+ScreenUtil.getDisplayHeight());
+        popupWindowCall.setHeight(ScreenUtil.getDisplayHeight()/3);
         popupWindowCall.setFocusable(true);
         popupWindowCall.setOutsideTouchable(true);
         popupWindowCall.setAnimationStyle(R.style.anim_menu_bottombar);

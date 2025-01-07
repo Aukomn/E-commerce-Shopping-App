@@ -408,7 +408,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 ShowCallDialog();
                 break;
             case R.id.goto_cart_layout:
-                pop();
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
 //                    start(CartContainerFragment.newInstance());//修改bug--WALMART-1975
                     popTo(MainFragment.class, false);//跳转到一级菜单的购物车

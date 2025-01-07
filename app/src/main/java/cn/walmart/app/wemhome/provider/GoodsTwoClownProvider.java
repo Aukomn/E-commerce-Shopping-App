@@ -103,7 +103,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
     @RequiresApi(api = Build.VERSION_CODES.O)
     public void load() {
         if (isLastWidgets && canLoadMore) {
-            getGoods(mhelper, String.valueOf(moduleId));
+            getGoods(mhelper, String.valueOf(moduleId),null);
         }
     }
 
@@ -139,7 +139,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
         moduleId = module.getId();
         LogUtils.d(TAG, "moduleId==" + moduleId);
         if (CmsHomeAdapter.isHttp) {//避免removeItem的时候，接口重复请求
-            getGoods(helper, String.valueOf(moduleId));
+            getGoods(helper, String.valueOf(moduleId),templateVariableBean);
         }
     }
 
@@ -157,7 +157,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
     //获取商品
     @SuppressLint("CheckResult")
     @RequiresApi(api = Build.VERSION_CODES.O)
-    private void getGoods(BaseViewHolderExt helper, String moduleId) {
+    private void getGoods(BaseViewHolderExt helper, String moduleId,TemplateVariableBean temp) {
         String positioner = ShareInfo.getInstance().getPositioner();
         Map<String, Object> params = new ArrayMap<>();
         params.put("moduleId", moduleId);
@@ -189,11 +189,8 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                         }
                         sequenceId = result.getSequenceId();
                         canLoadMore = result.isHasMore();
-//                        Log.d("===canLoadMore==", result.getListObj().size()+"=="+canLoadMore);
-//                        Log.d("===canLoadMore==","=="+new Gson().toJson(result));
-
                         //获取价格再一起显示
-                        getPriceStockList(helper, result.getListObj());
+                        getPriceStockList(helper, result.getListObj(),temp);
                     }, throwable -> {
                         if (mPageNum == 1 && mGoodsListAdapter != null) {
                             mGoodsListAdapter.setNewData(null);
@@ -210,7 +207,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
     //获取价格
     @SuppressLint("CheckResult")
     @RequiresApi(api = Build.VERSION_CODES.O)
-    public void getPriceStockList(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj) {
+    public void getPriceStockList(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj,TemplateVariableBean temp) {
         ArrayList<String> goodsIdList = new ArrayList<>();
         for (GoodModuleDataBean.ListObj obj : listObj) {
             goodsIdList.add(obj.getMpId());
@@ -235,7 +232,6 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                                     obj.setPrice(String.valueOf(price));
                                     obj.setOptionTagList(entity.optionTagList);
                                     obj.setCouponTagList(entity.couponTagList);
-                                    obj.setScripts(entity.getScripts());
                                     obj.setStockNum("" + entity.stockNum);
                                     obj.setUnit(entity.unit);
                                     if (entity.strikeThroughPrice != null) {
@@ -245,14 +241,11 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                                 }
                             }
                         }
-//                        Log.d("====listObj==","=1111="+listObj.size());
-                        GoodsTwoClownProvider.this.setMultiItem2(helper, listObj);
+                        GoodsTwoClownProvider.this.setMultiItem2(helper, listObj,temp);
                         GoodsTwoClownProvider.this.getGoodsCount(listObj);
 
                     }, throwable -> {
-//                        Log.d("====listObj==","=222="+listObj.size());
-
-                        GoodsTwoClownProvider.this.setMultiItem2(helper, listObj);
+                        GoodsTwoClownProvider.this.setMultiItem2(helper, listObj,temp);
                         LogUtils.d(TAG, !StringUtil.isEmpty(throwable.getMessage()) ? throwable.getMessage() : "get getPriceStockList fail");
                     });
         } catch (Exception e) {
@@ -316,7 +309,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
 
     }
 
-    private void setMultiItem2(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj){
+    private void setMultiItem2(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj,TemplateVariableBean temp){
         ArrayList<GoodsListItemBean> goodsList = new ArrayList();
         if (listObj != null){
             for (int i = 0; i< listObj.size(); i++){
@@ -327,6 +320,9 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                 }
                 bean.setFirstName(data.getMpName());
                 bean.setSecondName(data.getSubtitle());
+                if (data.getSellingPoints() != null && data.getSellingPoints().size()>0){
+                    bean.setSellingPoints(data.getSellingPoints().get(0));
+                }
                 bean.setDeliveryType(data.getDeliveryType());
                 bean.setPictureUrl(data.getPicUrl());
                 if (!TextUtils.isEmpty(data.getPrice())){
@@ -339,7 +335,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                     bean.setStockNum((int)Double.parseDouble(data.getStockNum()));
                 }
 
-                bean.setMoreStyle(false);
+                bean.setMoreStyle(data.getSpuflag() == 1);
                 bean.setShowNewCustomer("1400".equals(data.getHermesType()));
                 bean.setGoodsUnit(data.getUnit());
                 ArrayList<String> nameTags = new ArrayList<>();
@@ -415,7 +411,11 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
 
         if (mGoodsListAdapter == null){
             mCatList.clear();
-            mGoodsListAdapter = new GoodsListItemAdapter();
+            if (temp != null){
+                mGoodsListAdapter = new GoodsListItemAdapter(temp.isShowCorner(),temp.isShowHermesLabel(),temp.isShowLinePrice(),temp.getBuyButtonColor());
+            }else {
+                mGoodsListAdapter = new GoodsListItemAdapter();
+            }
             mGoodsListAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
                 @Override
                 public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
@@ -443,8 +443,6 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                     }
                 }
             });
-
-
         }
         if (recommendGoodsRV == null) {
             recommendGoodsRV = helper.getView(R.id.rvGoodsList);

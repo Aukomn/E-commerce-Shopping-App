@@ -83,18 +83,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     String pageBgColor;
     private final String TAG = "CustomerNewTryBuyProvider";
     private CmsHomeAdapter mCmsHomeAdapter;
-    private CustomerNewListAdapter mAdapter;
-    private CustomerNewTryBuyViewAdapter mAdapterOne;
-    private RecyclerView mRecyclerView;
     private int mPageNum = 1;
-    private int itemRadius;
-    private int picRadius;
-    private String addButtonColor;
-    private boolean textIsBold;//文本样式 是否加粗
-    private int textSize;//文字大小
-    private boolean showHermesLabel;//是否展示营销标签 控制 ：满促、优惠券 标签
-    private boolean showCorner;//商品角标；（仅控制： 右上角、左上角位置标签）
-    private boolean showLinePrice;//是否显示划线价
 
     public CustomerNewTryBuyProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;
@@ -121,19 +110,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             EventBus.getDefault().register(this);
         }
         pageBgColor = item.getModuleListBean().getPageBgColor();
-        //获取样式
-        ReleasePageBean.ModuleListBean moduleListBean = item.getModuleListBean();
-        TemplateVariableBean temp = item.getModuleListBean().getTemplateVariable();
-        TemplateVariableBean templateVariableBean = moduleListBean.getTemplateVariable();
-        showCorner = templateVariableBean.isShowCorner();
-        showHermesLabel = templateVariableBean.isShowHermesLabel();
-        showLinePrice = templateVariableBean.isShowLinePrice();
         mPageNum = 1;
-        textIsBold = templateVariableBean.getTextStyle() != 1;
-        itemRadius = templateVariableBean.getGoodsBorderRadius();
-        picRadius = templateVariableBean.getImgBorderRadius();
-        addButtonColor = templateVariableBean.getBuyButtonColor();
-        textSize = templateVariableBean.getTextSize();
         bindGoodsList(helper,item);
     }
     private final List<Long> moduleIds = new ArrayList<>();
@@ -264,7 +241,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                         }
                     } else {
                         //获取价格再一起显示
-                        getGoodsPrice(helper,result.getListObj(), multiItem.getModuleListBean().getTemplateVariable().getRowNum(),multiItem.getModuleListBean().getId());
+                        getGoodsPrice(helper,result.getListObj(), multiItem.getModuleListBean().getTemplateVariable(),multiItem.getModuleListBean().getId());
                     }
                 }, throwable -> {
                     if (mPageNum == 1) {
@@ -284,7 +261,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
      * @param list
      */
     @SuppressLint("CheckResult")
-    private void getGoodsPrice(BaseViewHolderExt helper,List<GoodModuleDataBean.ListObj> list, int row,long moduleId) {
+    private void getGoodsPrice(BaseViewHolderExt helper,List<GoodModuleDataBean.ListObj> list, TemplateVariableBean temp,long moduleId) {
         StringBuffer sb = new StringBuffer();
         for (int i = 0; i < list.size(); i++) {
             if (i == list.size() - 1) {
@@ -314,18 +291,17 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                                         obj.setPrice(String.valueOf(price));
                                         obj.setOptionTagList(entity.optionTagList);
                                         obj.setCouponTagList(entity.couponTagList);
-                                        obj.setScripts(entity.getScripts());
                                         obj.setStockNum("" + entity.stockNum);
                                         obj.setUnit(entity.unit);
                                         //商品item的相关样式
-                                        obj.setItemRadius(itemRadius);
-                                        obj.setPicRadius(picRadius);
-                                        obj.setAddButtonColor(addButtonColor);
-                                        obj.setTextIsBold(textIsBold);
-                                        obj.setTextSize(textSize);
-                                        obj.setShowHermesLabel(showHermesLabel);
-                                        obj.setShowCorner(showCorner);
-                                        obj.setShowLinePrice(showLinePrice);
+                                        obj.setItemRadius(temp.getGoodsBorderRadius());
+                                        obj.setPicRadius(temp.getImgBorderRadius());
+                                        obj.setAddButtonColor(temp.getBuyButtonColor());
+                                        obj.setTextIsBold(temp.getTextStyle() != 1);//文本样式 是否加粗
+                                        obj.setTextSize(temp.getTextSize());//文字大小
+                                        obj.setShowHermesLabel(temp.isShowHermesLabel());//是否展示营销标签 控制 ：满促、优惠券 标签
+                                        obj.setShowCorner(temp.isShowCorner());//商品角标；（仅控制： 右上角、左上角位置标签）
+                                        obj.setShowLinePrice(temp.isShowLinePrice());//是否显示划线价
                                         if (entity.strikeThroughPrice != null) {
                                             obj.setStrikeThroughPrice(String.valueOf(entity.strikeThroughPrice));
                                         }
@@ -334,10 +310,10 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                                 }
 
                             }
-                            CustomerNewTryBuyProvider.this.setMultiItem(helper,row,list);
+                            CustomerNewTryBuyProvider.this.setMultiItem(helper, temp.getRowNum(),list);
                         }
                     }, throwable -> {
-                        CustomerNewTryBuyProvider.this.setMultiItem(helper,row,list);
+                        CustomerNewTryBuyProvider.this.setMultiItem(helper,temp.getRowNum(),list);
                         Timber.e(throwable, throwable.getMessage());
                     });
         }
@@ -380,7 +356,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
 
         @Override
         protected void convert(@NonNull BaseViewHolderExt holder, GoodModuleDataBean.ListObj item) {
-            ImageView imageView = holder.getView(R.id.iv_home_new_customer_shopping);
+            ImageView imageView = holder.getView(R.id.ivPicture);
 
            int width= DisplayUtil.dip2px(mContext,104);
             if (null != item.getPicUrl() && !"null".equals(item.getPicUrl())) {
@@ -413,12 +389,12 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             if (TextUtils.isEmpty(item.getStockNum()) || Double.parseDouble(item.getStockNum()) <= 0) {
                 holder.getView(R.id.rlAdd).setEnabled(false);
                 holder.getView(R.id.rlAdd).setAlpha(0.4f);
-                holder.getView(R.id.iv_home_new_customer_shopping).setAlpha(0.6f);
+                holder.getView(R.id.noStockView).setVisibility(View.VISIBLE);
                 holder.getView(R.id.tv_new_customer_failure_state).setVisibility(View.VISIBLE);
             } else {
                 holder.getView(R.id.rlAdd).setEnabled(true);
                 holder.getView(R.id.rlAdd).setAlpha(1f);
-                holder.getView(R.id.iv_home_new_customer_shopping).setAlpha(1f);
+                holder.getView(R.id.noStockView).setVisibility(View.GONE);
                 holder.getView(R.id.tv_new_customer_failure_state).setVisibility(View.GONE);
             }
 
@@ -429,8 +405,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             }
             //角标
             String nameHeadTag = "";
-            ImageView ivLeftTop = holder.getView(R.id.ivIconLT);
-            ImageView ivRightTop = holder.getView(R.id.ivIconRT);
+            ImageView ivLeftTop = holder.getView(R.id.ivIconTL);
+            ImageView ivRightTop = holder.getView(R.id.ivIconTR);
             ImageView priceTag = holder.getView(R.id.iv_icon_price);
             List<GoodModuleDataBean.ListObj.ScriptBean> scriptBeans = item.getScripts();
             if (scriptBeans != null && !scriptBeans.isEmpty()) {
@@ -480,8 +456,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                                 @Override
                                 public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
                                     BitmapDrawable drawable = new BitmapDrawable(mContext.getResources(), resource);
-                                    int flagWidth = tvName.getResources().getDimensionPixelSize(R.dimen.dp_28);
-                                    int flagHeight = tvName.getResources().getDimensionPixelSize(R.dimen.dp_16);
+                                    int flagWidth = tvName.getResources().getDimensionPixelSize(R.dimen.dp_26);
+                                    int flagHeight = tvName.getResources().getDimensionPixelSize(R.dimen.dp_14);
                                     drawable.setBounds(0, 0, flagWidth, flagHeight);
                                     //imageSpan使用drawable
                                     ImageSpan imageSpan2 = new ImageSpan(drawable, ImageSpan.ALIGN_BASELINE);
@@ -509,8 +485,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                                 public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
                                     BitmapDrawable drawable = new BitmapDrawable(mContext.getResources(), resource);
                                     //drawable.setBounds(0, 0, ScreenUtil.dp2px(drawable.getMinimumWidth()), ScreenUtil.dp2px(15f));
-                                    int flagWidth = tvName.getResources().getDimensionPixelSize(R.dimen.dp_28);
-                                    int flagHeight = tvName.getResources().getDimensionPixelSize(R.dimen.dp_16);
+                                    int flagWidth = tvName.getResources().getDimensionPixelSize(R.dimen.dp_26);
+                                    int flagHeight = tvName.getResources().getDimensionPixelSize(R.dimen.dp_14);
                                     drawable.setBounds(0, 0, flagWidth, flagHeight);
                                     SpannableString sb = new SpannableString("  " + item.getMpName());
                                     //imageSpan使用drawable
@@ -630,10 +606,10 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             GoodsListItemBean.GoodsCouponItemBean coupon = couponList.get(1);
             w2 = setCouponView(coupon, holder.getView(R.id.llCoupon2), holder.getView(R.id.tvCouponHead2), holder.getView(R.id.tvCouponName2));
         }
-        if ( w1 + w2 > itemWidth) {
+        if ( w1 + w2 > itemWidth- ScreenUtils.dp2px(10)) {
             holder.getView(R.id.llCoupon2).setVisibility(View.GONE);
         }
-        if ( w1 > itemWidth) {
+        if ( w1 > itemWidth- ScreenUtils.dp2px(10)) {
             holder.getView(R.id.llCoupon1).setVisibility(View.GONE);
         }
 

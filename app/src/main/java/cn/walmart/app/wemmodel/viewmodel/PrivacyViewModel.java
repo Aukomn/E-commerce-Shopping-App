@@ -2,6 +2,7 @@ package cn.walmart.app.wemmodel.viewmodel;
 
 import android.annotation.SuppressLint;
 import android.util.Log;
+import android.util.Pair;
 
 import androidx.lifecycle.MutableLiveData;
 
@@ -29,7 +30,7 @@ import timber.log.Timber;
 @SuppressLint("CheckResult")
 public class PrivacyViewModel extends BaseViewModel {
     public final MutableLiveData<List<EntryTerm>> termsLiveData = new MutableLiveData<>();
-    public final MutableLiveData<List<EntryTerm>> bigRoundLiveData = new MutableLiveData<>();
+    public final MutableLiveData<Pair<String,List<EntryTerm>>> bigRoundLiveData = new MutableLiveData<>();
 
     public void getPrivacy(BaseFragment context) {
         showLoading(context.requireContext());
@@ -56,7 +57,7 @@ public class PrivacyViewModel extends BaseViewModel {
                 );
     }
 
-    public void getBigRoundPrivacy(BaseFragment context) {
+    public void getBigRoundPrivacy(BaseFragment context,String data) {
         showLoading(context.requireContext());
 
         RetrofitClient.getInstance().getNewApiService()
@@ -69,13 +70,13 @@ public class PrivacyViewModel extends BaseViewModel {
                 .subscribe(entryTerms -> {
                             hideLoading();
                             CacheUtil.savePrefs(App.getInstance(), "big_round_entry_protocol", new Gson().toJson(entryTerms));
-                            bigRoundLiveData.setValue(entryTerms);
+                            bigRoundLiveData.setValue(new Pair<>(data,entryTerms));
                         },
                         throwable -> {
                             Timber.tag("privacy").e(throwable);
 //                            ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                             hideLoading();
-                            bigRoundLiveData.setValue(null);
+                            bigRoundLiveData.setValue(new Pair<>(data,null));
                         },
                         () -> Timber.tag("privacy").d("get content of privacy policy finished")
                 );

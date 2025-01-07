@@ -280,7 +280,6 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 search(true);
                 break;
             case R.id.goto_cart_layout:
-                pop();
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
                     popTo(MainFragment.class, false);
                     EventBus.getDefault().post(new TabBarEvent()
