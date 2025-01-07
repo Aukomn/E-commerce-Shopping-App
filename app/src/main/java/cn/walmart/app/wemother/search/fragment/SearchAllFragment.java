@@ -541,6 +541,9 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             @Override
             public void onScrolled(@NonNull @NotNull RecyclerView recyclerView, int dx, int dy) {
                 super.onScrolled(recyclerView, dx, dy);
+                if (searchResultCount == 0) {
+                    return;
+                }
                 try {
                     RecyclerView.LayoutManager layoutManager = recyclerView.getLayoutManager();
                     if (layoutManager instanceof LinearLayoutManager) {

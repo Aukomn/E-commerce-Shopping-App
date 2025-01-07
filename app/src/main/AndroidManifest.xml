@@ -273,10 +273,6 @@
             android:taskAffinity="cn.walmart.app"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" /> <!-- 高德service -->
         <activity
-            android:name=".category.CategoryActivity"
-            android:exported="false"
-            android:theme="@style/splashTheme_start" />
-        <activity
             android:name=".wemwidget.popup.LogisticsFillPopup"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <activity android:name=".wemother.qrcode.QRCodeScanActivity" />
