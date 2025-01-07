@@ -17,19 +17,15 @@ import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.RelativeSizeSpan;
 import android.util.ArrayMap;
-import android.util.Log;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
@@ -75,7 +71,6 @@ import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
-import cn.walmart.app.wemother.shop.shopdetails.adapter.AllKindsTabAdapter;
 import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
@@ -107,15 +102,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     }
 
     List<TabsBean> tabs;
-    TemplateVariableBean templateVariableBean;
-    //主标题默认  背景颜色，字体颜色
-    /*DefaultColorBean defaultColorBean;
-    //主标题选中  背景颜色，字体颜色
-    ActiveColorBean activeColorBean;
-    //副标题默认  背景颜色，字体颜色
-    SubDefaultColorBean subDefaultColorBean;
-    //副标题选中  背景颜色，自提颜色
-    SubActiveColorBean subActiveColorBean;*/
     //背景图
     String backgroundImg;
     List<ThreeColumnsTitle> allCate = new ArrayList<>();  //  用于渲染UI的页签数据list
@@ -133,23 +119,17 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     //背景色
     String pageBgColor;
     private final String TAG = this.getClass().getSimpleName();
-    private RecyclerView mGoodsRV;
     private final List<GoodModuleDataBean.ListObj> mCatList = new ArrayList<>(); //  商品列表
 
     //  商品列表adapter
-    private BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> mGoodsAdapter;
     private RecyclerView recommendGoodsRV;
-
-    private StaggeredGridLayoutManager layoutManager;
 
     static final int PAGE_SIZE = 10;
     private int mPageNum = 1;
     //  是否可以加载下一页商品数据
     private boolean canLoadMore;
     private int curTabPos;  //  当前选中tab位置
-    private final boolean showHermesLabel = true;//是否展示营销标签 控制 ：满促、优惠券 标签
-    private final boolean showCorner = true;//商品角标；（仅控制： 右上角、左上角位置标签）
-    private final boolean showLinePrice = true;//是否显示划线价
+
 
     private GoodsListItemAdapter mGoodsListAdapter;
 
@@ -187,11 +167,12 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         mPageNum = 1;
         canLoadMore = false;
         ReleasePageBean.ModuleListBean module = item.getModuleListBean();
+        TemplateVariableBean templateVariableBean = module.getTemplateVariable();
         pageBgColor = item.getModuleListBean().getPageBgColor();
         pageBgColor = "#F3F5F6";
         tabId = module.getId();
-        tabs = module.getTemplateVariable().getTabs();
-        templateVariableBean = module.getTemplateVariable();
+        tabs = templateVariableBean.getTabs();
+
         isLastWidgets = item.getIsLastWidgets();
         /*defaultColorBean = templateVariableBean.getDefaultColor();
         //activeColorBean = templateVariableBean.getActiveColor();
@@ -238,6 +219,12 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 mAdapter = new TabAdapterStyle2(allCate);
                 mCategoryFilterRV.setAdapter(mAdapter);
             }
+            long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
+            LogUtils.d(TAG, "moduleId==" + moduleId);
+            if (CmsHomeAdapter.isHttp) {//避免removeItem的时候，接口重复请求
+                isGetGoods = true;
+                getGoods(helper, String.valueOf(moduleId), true,tabs.get(0).getModules().get(0).getTemplateVariable());
+            }
         }
         //  右边箭头点击 展开tab事件处理
         ImageView ivTabRow = helper.getView(R.id.iv_tab_arrow);
@@ -246,13 +233,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 }
 
         );
-
-        long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
-        LogUtils.d(TAG, "moduleId==" + moduleId);
-        if (CmsHomeAdapter.isHttp) {//避免removeItem的时候，接口重复请求
-            isGetGoods = true;
-            getGoods(helper, String.valueOf(moduleId), true,templateVariableBean);
-        }
     }
 
     @SuppressLint("NewApi")
@@ -758,7 +738,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         if (recommendGoodsRV == null) {
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
             recommendGoodsRV.setHasFixedSize(true);
-            layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
+            StaggeredGridLayoutManager layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
             //layoutManager.setGapStrategy(StaggeredGridLayoutManager.GAP_HANDLING_NONE);
             recommendGoodsRV.setLayoutManager(layoutManager);
             if (recommendGoodsRV.getItemDecorationCount() == 0) {

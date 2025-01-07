@@ -54,8 +54,8 @@ public class LinkDataUtil {
                     //                String data = "https://h5-qa-happ.walmartmobile.cn/index.html#/pages/activity/lucky-turntable?hermesId=2412080000062741&storeIds=2410170000000004&positioner=2410170000000004-1-0";
                     if (data.contains("/pages/activity/lucky-turntable")) { //大转盘，特殊处理
                         if (AccountHelper.getInstance().isLogin()) {
-                            data += "&ut=" + AccountHelper.getInstance().getToken() + "&positioner=" + ShareInfo.getInstance().getPositioner();
-                            showBigRound(data, mFragment);
+                            String url = data+"&ut=" + AccountHelper.getInstance().getToken() + "&positioner=" + ShareInfo.getInstance().getPositioner();
+                            showBigRound(url, mFragment);
                         } else {
                             goToLogin();
                         }
@@ -214,9 +214,11 @@ public class LinkDataUtil {
     private static void showBigRound(String data, BaseFragment fragment) {
         if (viewModel == null) {
             viewModel = new ViewModelProvider(fragment).get(PrivacyViewModel.class);
-            viewModel.bigRoundLiveData.observe(fragment.getViewLifecycleOwner(), entryTerms -> {
+            viewModel.bigRoundLiveData.observe(fragment.getViewLifecycleOwner(), pair -> {
+                String url = pair.first;
+                List<EntryTerm> entryTerms = pair.second;
                 if (entryTerms == null || entryTerms.size() == 0) {
-                    fragment.start(H5WebFragment.getInstance(data));
+                    fragment.start(H5WebFragment.getInstance(url));
                 } else {
                     requireUpdate = false;
                     for (EntryTerm entryTerm : entryTerms) {
@@ -226,7 +228,7 @@ public class LinkDataUtil {
                         }
                     }
                     if (!requireUpdate) {
-                        fragment.start(H5WebFragment.getInstance(data));
+                        fragment.start(H5WebFragment.getInstance(url));
                     } else {
                         PrivacyBigRoundDialog dialog = PrivacyBigRoundDialog.instance(fragment.getContext().getString(R.string.choujiang_xieyi), entryTerms);
                         dialog.setOnConfirmListener(agree -> {
@@ -237,7 +239,7 @@ public class LinkDataUtil {
                                 if (entries != null) {
                                     viewModel.signEntry(fragment, entries);
                                 }
-                                fragment.start(H5WebFragment.getInstance(data));
+                                fragment.start(H5WebFragment.getInstance(url));
                             }
                             dialog.dismiss();
                         });
@@ -248,7 +250,7 @@ public class LinkDataUtil {
                 }
             });
         }
-        viewModel.getBigRoundPrivacy(fragment);
+        viewModel.getBigRoundPrivacy(fragment,data);
 
     }
 

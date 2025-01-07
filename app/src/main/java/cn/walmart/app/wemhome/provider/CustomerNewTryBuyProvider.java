@@ -456,8 +456,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                                 @Override
                                 public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
                                     BitmapDrawable drawable = new BitmapDrawable(mContext.getResources(), resource);
-                                    int flagWidth = tvName.getResources().getDimensionPixelSize(R.dimen.dp_28);
-                                    int flagHeight = tvName.getResources().getDimensionPixelSize(R.dimen.dp_16);
+                                    int flagWidth = tvName.getResources().getDimensionPixelSize(R.dimen.dp_26);
+                                    int flagHeight = tvName.getResources().getDimensionPixelSize(R.dimen.dp_14);
                                     drawable.setBounds(0, 0, flagWidth, flagHeight);
                                     //imageSpan使用drawable
                                     ImageSpan imageSpan2 = new ImageSpan(drawable, ImageSpan.ALIGN_BASELINE);
@@ -485,8 +485,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                                 public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
                                     BitmapDrawable drawable = new BitmapDrawable(mContext.getResources(), resource);
                                     //drawable.setBounds(0, 0, ScreenUtil.dp2px(drawable.getMinimumWidth()), ScreenUtil.dp2px(15f));
-                                    int flagWidth = tvName.getResources().getDimensionPixelSize(R.dimen.dp_28);
-                                    int flagHeight = tvName.getResources().getDimensionPixelSize(R.dimen.dp_16);
+                                    int flagWidth = tvName.getResources().getDimensionPixelSize(R.dimen.dp_26);
+                                    int flagHeight = tvName.getResources().getDimensionPixelSize(R.dimen.dp_14);
                                     drawable.setBounds(0, 0, flagWidth, flagHeight);
                                     SpannableString sb = new SpannableString("  " + item.getMpName());
                                     //imageSpan使用drawable

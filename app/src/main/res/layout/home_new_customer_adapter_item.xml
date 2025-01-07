@@ -22,7 +22,7 @@
             <ImageView
                 android:id="@+id/ivPicture"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/dp_104"
                 android:scaleType="fitXY"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:src="@drawable/wem_image_product_placeholder" />
