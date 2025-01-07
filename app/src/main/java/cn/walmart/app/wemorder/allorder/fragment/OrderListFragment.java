@@ -240,11 +240,13 @@ public class OrderListFragment extends BaseFragment {
         yjgEmptyView.setEmptyActionStrokeSe(Color.parseColor("#ffc9cdcf"));
         yjgEmptyView.setEmptyActionTextColorSe(Color.parseColor("#111314"));
         yjgEmptyView.setEmptyActionListener(view -> {
+            ((SupportFragment) getParentFragment()). pop();
             EventBus.getDefault().post(new TabBarEvent()
                     .setPageType(TabBarEvent.PAGE_HOME)
                     .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
                     .setIndex(MainFragment.TAB_INDEX_HOME));
-            ((SupportFragment) getParentFragment()).popTo(MainFragment.class, false);
+            ((SupportFragment) getParentFragment()). popTo(MainFragment.class, false);//跳转到一级菜单的购物车
+
         });
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             // TODO 进入订单详情

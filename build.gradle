@@ -30,7 +30,7 @@ allprojects {
         maven {
             url '../../hyper-app-repo1.2'
             //本地有扫码购代码使用下面的url, 注意扫码购根目录要和本工程根目录平级
-//            url '../../../hyper-app-scango/build/host/outputs/repo'
+//            url '../../hyper-app-scango/build/host/outputs/repo'
         }
         google()
         maven { url 'https://maven.aliyun.com/repository/public/' }

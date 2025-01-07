@@ -8,22 +8,22 @@ public interface Constant {
 
     static String getHost2() {
 //        return environment.online.ODY;    // 正式环境地址
-        return !Env.QA.equals(BuildConfig.FLAVOR) ? environment.develop.ODY : environment.online.ODY;
+        return Env.QA.equals(BuildConfig.FLAVOR) ? environment.develop.ODY : environment.online.ODY;
     }
 
     static String getWapHost() {
 //        return environment.online.WAP_HOST;
-        return !Env.QA.equals(BuildConfig.FLAVOR) ? environment.develop.WAP_HOST : environment.online.WAP_HOST;
+        return Env.QA.equals(BuildConfig.FLAVOR) ? environment.develop.WAP_HOST : environment.online.WAP_HOST;
     }
 
     static String getHost() {
 //        return environment.online.HOST;
-        return !Env.QA.equals(BuildConfig.FLAVOR) ? environment.develop.HOST : environment.online.HOST;
+        return Env.QA.equals(BuildConfig.FLAVOR) ? environment.develop.HOST : environment.online.HOST;
     }
 
     static String getDomain() {
 //        return environment.online.DOMAIN;
-        return !Env.QA.equals(BuildConfig.FLAVOR) ? environment.develop.DOMAIN : environment.online.DOMAIN;
+        return Env.QA.equals(BuildConfig.FLAVOR) ? environment.develop.DOMAIN : environment.online.DOMAIN;
     }
 
     interface service {

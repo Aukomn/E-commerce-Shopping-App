@@ -70,28 +70,18 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
             //helper.setBackgroundColor(R.id.ly_func_bg, Color.parseColor(pageBgColor));
         }
         LinearLayout llView = helper.getView(R.id.llMainNav);
-        RelativeLayout rlHeadView = helper.getView(R.id.rlHeadView);
+        ImageView rlHeadView = helper.getView(R.id.rlHeadView);
         RelativeLayout ly_nav = helper.getView(R.id.ly_nav);
         ImageView ivBg = helper.getView(R.id.iv_navigation_bg);
         RecyclerView rvBig = helper.getView(R.id.rv_big_function);
         RecyclerView rvSmall = helper.getView(R.id.rv_small_function);
         TemplateVariableBean data = item.getModuleListBean().getTemplateVariable();
         //获取整体主题样式
-        int bgMarginTop = Integer.parseInt(data.getMarginTop());
-        int bgMarginBottom = Integer.parseInt(data.getMarginBottom());
         int bgMarginHor = Integer.parseInt(data.getPageMargin());//左右边距
+        int bgMarginTop = Integer.parseInt((TextUtils.isEmpty(data.getMarginTop()))? "0":data.getMarginTop());
+        int bgMarginBottom = Integer.parseInt((TextUtils.isEmpty(data.getMarginBottom()))? "0":data.getMarginBottom());
+        llView.setPadding(0,ScreenUtil.dp2px(bgMarginTop),0,ScreenUtil.dp2px(bgMarginBottom));
         int bgStyle = data.getBgStyle();
-        ViewGroup.MarginLayoutParams bgLayoutParams = (ViewGroup.MarginLayoutParams) llView.getLayoutParams();
-        if (bgMarginHor > 0) {
-            bgLayoutParams.leftMargin = ScreenUtil.dp2px(bgMarginHor);
-            bgLayoutParams.rightMargin = ScreenUtil.dp2px(bgMarginHor);
-        }
-        if (bgMarginTop > 0) {
-            bgLayoutParams.topMargin = ScreenUtil.dp2px(bgMarginTop);
-        }
-        if (bgMarginBottom > 0) {
-            bgLayoutParams.bottomMargin = ScreenUtil.dp2px(bgMarginBottom);
-        }
         if (bgStyle == 2) {
             String bgImg = data.getBgImg();
             Glide.with(mContext).load(bgImg).into(ivBg);

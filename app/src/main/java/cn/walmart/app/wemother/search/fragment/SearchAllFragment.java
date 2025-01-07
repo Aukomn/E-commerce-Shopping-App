@@ -280,7 +280,6 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 search(true);
                 break;
             case R.id.goto_cart_layout:
-                pop();
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
                     popTo(MainFragment.class, false);
                     EventBus.getDefault().post(new TabBarEvent()
@@ -541,6 +540,9 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             @Override
             public void onScrolled(@NonNull @NotNull RecyclerView recyclerView, int dx, int dy) {
                 super.onScrolled(recyclerView, dx, dy);
+                if (searchResultCount == 0) {
+                    return;
+                }
                 try {
                     RecyclerView.LayoutManager layoutManager = recyclerView.getLayoutManager();
                     if (layoutManager instanceof LinearLayoutManager) {

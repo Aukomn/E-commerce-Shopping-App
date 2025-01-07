@@ -13,9 +13,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="@dimen/dp_20"
         android:layout_marginLeft="@dimen/dp_12"
-        android:layout_marginRight="@dimen/dp_12">
+        android:layout_marginRight="@dimen/dp_12"
+        android:layout_marginBottom="@dimen/dp_8">
         <LinearLayout
             android:id="@+id/llTitleName"
             android:layout_width="wrap_content"
@@ -67,21 +67,14 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <HorizontalScrollView
-        android:layout_width="match_parent"
+    <LinearLayout
+        android:id="@+id/llScrollChild"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/dp_8"
-        android:scrollbars="none">
-        <!--<LinearLayout
-            android:id="@+id/llScrollChild"
+        android:orientation="vertical">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvList"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_8"
-            android:orientation="vertical">-->
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvList"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-       <!-- </LinearLayout>-->
-    </HorizontalScrollView>
+            android:layout_height="wrap_content" />
+    </LinearLayout>
 </LinearLayout>

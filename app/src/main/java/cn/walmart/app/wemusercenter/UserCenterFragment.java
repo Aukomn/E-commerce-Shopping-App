@@ -58,7 +58,10 @@ import cn.walmart.app.BuildConfig;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemmodel.event.UserInfoSavedEvent;
+import cn.walmart.app.wemorder.allorder.fragment.OrderContainerFragment;
+
 import cn.walmart.app.wemusercenter.about.fragment.AboutFragment;
+
 import cn.walmart.app.wemusercenter.dialog.CallServiceTipsPopup;
 import cn.walmart.app.wemusercenter.dialog.MoneyCardDialogCard;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
@@ -85,7 +88,9 @@ import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemother.login.bean.UserInfoBean;
 import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
 import cn.walmart.app.wemhome.MsgCentreFragment;
+
 import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSalesListFragment;
+
 import cn.walmart.app.wemorder.aftersale.NewAfterSalesFragment;
 import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
@@ -570,6 +575,7 @@ public class UserCenterFragment extends BaseFragment {
     private void startOrdersIfLogin(int type, boolean isGroup) {
         AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
             ((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));
+//            ((SupportFragment) getParentFragment()).start(OrderContainerFragment.newInstance(type, isGroup, false));
         });
         /*((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));*/
     }
@@ -1125,7 +1131,7 @@ public class UserCenterFragment extends BaseFragment {
 //        if (positioner.isEmpty()) return;
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getMoneySaveCardList(positioner, 0)
+                .getMoneySaveCardList(positioner, 1)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -1485,6 +1491,9 @@ public class UserCenterFragment extends BaseFragment {
                 }
                 bean.setFirstName(data.getMpName());
                 bean.setSecondName(data.getSubtitle());
+                if (data.getSellingPoints() != null && data.getSellingPoints().size()>0){
+                    bean.setSellingPoints(data.getSellingPoints().get(0));
+                }
                 bean.setDeliveryType(data.getDeliveryType());
                 bean.setPictureUrl(data.getPicUrl());
                 if (!TextUtils.isEmpty(data.getPrice())) {

@@ -96,6 +96,16 @@ android {
     buildFeatures {
         viewBinding true
     }
+
+    //日期： 2024年12月31日 GMT+8 15:16:23 曾删除导致大面积崩溃，层级超过4层跳转到购物车都有问题 bug 3636 、3652
+    //这里不能删除，删除结果：从我的省钱卡凑-凑单-购物车崩溃
+    configurations.all {
+        resolutionStrategy {
+            force 'androidx.core:core:1.8.0'
+            force 'androidx.fragment:fragment:1.1.0'
+            force 'androidx.appcompat:appcompat:1.2.0'
+        }
+    }
 }
 
 // 修复 butterknife 与 jdk 17 版本冲突
@@ -151,7 +161,7 @@ dependencies {
     implementation 'com.blankj:utilcodex:1.31.1'
 
     // Fragment 管理
-    implementation 'me.xuexuan:fragmentationx:1.0.5'
+    implementation 'me.xuexuan:fragmentationx:1.0.6'
 
     // 任务调度
     implementation 'io.reactivex.rxjava2:rxandroid:2.1.1'

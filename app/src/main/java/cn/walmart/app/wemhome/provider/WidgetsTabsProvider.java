@@ -175,7 +175,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         if (isLastWidgets && canLoadMore) {
             long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
             LogUtils.d(TAG, "moduleId==" + moduleId);
-            getGoods(mhelper, String.valueOf(moduleId), false);
+            getGoods(mhelper, String.valueOf(moduleId), false,null);
         }
     }
 
@@ -251,7 +251,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         LogUtils.d(TAG, "moduleId==" + moduleId);
         if (CmsHomeAdapter.isHttp) {//避免removeItem的时候，接口重复请求
             isGetGoods = true;
-            getGoods(helper, String.valueOf(moduleId), true);
+            getGoods(helper, String.valueOf(moduleId), true,templateVariableBean);
         }
     }
 
@@ -403,7 +403,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     switchTab(i);
                     long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
                     LogUtils.d(TAG, "moduleId==" + moduleId);
-                    getGoods(mhelper, String.valueOf(moduleId), true);
+                    getGoods(mhelper, String.valueOf(moduleId), true,null);
                     EventBus.getDefault().post(new TabSelectEvent(this, TabSelectEvent.EVENT_TYPE_CHANGED, curTabPos));
                     switch (tabStyle) {
                         case 0:
@@ -449,7 +449,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     //获取商品
     @SuppressLint("CheckResult")
     @RequiresApi(api = Build.VERSION_CODES.O)
-    private void getGoods(BaseViewHolderExt helper, String moduleId, boolean refreshCate) {
+    private void getGoods(BaseViewHolderExt helper, String moduleId, boolean refreshCate,TemplateVariableBean temp) {
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String positioner = ShareInfo.getInstance().getPositioner();
         Map<String, Object> params = new ArrayMap<>();
@@ -485,7 +485,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         canLoadMore = result.isHasMore();
                         isGetGoods = false;
                         //获取价格再一起显示
-                        getPriceStockList(helper, result.getListObj());
+                        getPriceStockList(helper, result.getListObj(),temp);
                     }, throwable -> {
                         isGetGoods = false;
                         if (mPageNum == 1 && mGoodsListAdapter != null) {
@@ -505,7 +505,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     //获取价格
     @SuppressLint("CheckResult")
     @RequiresApi(api = Build.VERSION_CODES.O)
-    public void getPriceStockList(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj) {
+    public void getPriceStockList(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj,TemplateVariableBean temp) {
         ArrayList<String> goodsIdList = new ArrayList<>();
         for (GoodModuleDataBean.ListObj obj : listObj) {
             goodsIdList.add(obj.getMpId());
@@ -533,7 +533,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                     obj.setPrice(String.valueOf(price));
                                     obj.setOptionTagList(entity.optionTagList);
                                     obj.setCouponTagList(entity.couponTagList);
-                                    //obj.setScripts(entity.getScripts());
                                     obj.setStockNum("" + entity.stockNum);
                                     obj.setUnit(entity.unit);
                                     if (entity.strikeThroughPrice != null) {
@@ -543,11 +542,11 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                 }
                             }
                         }
-                        WidgetsTabsProvider.this.setMultiItem2(helper, listObj);
+                        WidgetsTabsProvider.this.setMultiItem2(helper, listObj,temp);
                         WidgetsTabsProvider.this.getGoodsCount(listObj);
 
                     }, throwable -> {
-                        WidgetsTabsProvider.this.setMultiItem2(helper, listObj);
+                        WidgetsTabsProvider.this.setMultiItem2(helper, listObj,temp);
                         LogUtils.d(TAG, !StringUtil.isEmpty(throwable.getMessage()) ? throwable.getMessage() : "get getPriceStockList fail");
                     });
         } catch (Exception e) {
@@ -608,7 +607,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         }
     }
 
-    private void setMultiItem2(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj) {
+    private void setMultiItem2(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj,TemplateVariableBean temp) {
         if (isGetGoods) {
             return;
         }
@@ -622,6 +621,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 }
                 bean.setFirstName(data.getMpName());
                 bean.setSecondName(data.getSubtitle());
+                if (data.getSellingPoints() != null && data.getSellingPoints().size()>0){
+                    bean.setSellingPoints(data.getSellingPoints().get(0));
+                }
                 bean.setDeliveryType(data.getDeliveryType());
                 bean.setPictureUrl(data.getPicUrl());
                 if (!TextUtils.isEmpty(data.getPrice())) {
@@ -634,8 +636,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     bean.setStockNum((int) Double.parseDouble(data.getStockNum()));
                 }
 
-                bean.setMoreStyle(false);
-                //bean.setShowNewCustomer("1400".equals(data.getHermesType()));
+                bean.setMoreStyle(data.getSpuflag() == 1);
+                bean.setShowNewCustomer("1400".equals(data.getHermesType()));
                 bean.setGoodsUnit(data.getUnit());
                 ArrayList<String> nameTags = new ArrayList<>();
                 ArrayList<String> priceTags = new ArrayList<>();
@@ -718,7 +720,11 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
         if (mGoodsListAdapter == null) {
             mCatList.clear();
-            mGoodsListAdapter = new GoodsListItemAdapter();
+            if (temp != null){
+                mGoodsListAdapter = new GoodsListItemAdapter(temp.isShowCorner(),temp.isShowHermesLabel(),temp.isShowLinePrice(),temp.getBuyButtonColor());
+            }else {
+                mGoodsListAdapter = new GoodsListItemAdapter();
+            }
             mGoodsListAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
                 @Override
                 public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {

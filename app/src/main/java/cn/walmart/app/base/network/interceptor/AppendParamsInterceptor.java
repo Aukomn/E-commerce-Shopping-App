@@ -40,7 +40,7 @@ public class AppendParamsInterceptor implements Interceptor {
         if (request.method().equalsIgnoreCase("GET")) {
             builder.addQueryParameter("sids", ShareInfo.getInstance().getSids());
         }
-
+        builder.addQueryParameter("positioner", StringUtil.isEmpty(ShareInfo.getInstance().getPositioner()) ? "" : ShareInfo.getInstance().getPositioner());
         if (AccountHelper.getInstance().isLogin()) {
 //            final String token = AccountHelper.getInstance().getToken();
 //            builder.addQueryParameter("ut", "11ae1b5c7c7354878a4f788e2e3d5401e");

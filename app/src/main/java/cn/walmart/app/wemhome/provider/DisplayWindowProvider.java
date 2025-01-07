@@ -53,6 +53,7 @@ import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.MySpannableString;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
@@ -180,7 +181,13 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         int radiusStyle = templateVariableBean.getRadiusStyle();
         float radius = templateVariableBean.getRadius();
         String pageMargin = templateVariableBean.getPageMargin();
-        int bgMarginHor = Integer.parseInt((TextUtils.isEmpty(pageMargin))? "0":pageMargin);//左右边距
+        String marginTop = templateVariableBean.getMarginTop();
+        String marginBottom = templateVariableBean.getMarginBottom();
+        int bgMarginTop = Integer.parseInt((TextUtils.isEmpty(marginTop))? "0":marginTop);
+        int bgMarginBottom = Integer.parseInt((TextUtils.isEmpty(marginBottom))? "0":marginBottom);
+        llProvider.setPadding(0, ScreenUtil.dp2px(bgMarginTop),0,ScreenUtil.dp2px(bgMarginBottom));
+//        int bgMarginHor = Integer.parseInt((TextUtils.isEmpty(pageMargin))? "0":pageMargin);//左右边距
+        int bgMarginHor = 16;//左右边距
         //处理数据，分成相应类型的数量
         List<MagicCubesBean> magicCubes = templateVariableBean.getMagicCubes();
         HashMap<Integer, List<GoodModuleDataBean.ListObj>> map = new HashMap<>();
@@ -195,6 +202,21 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 map.put(i, listData);
             }
             index = i;
+        }
+        if (moduleType == 1 && map.size() < 2) {
+            //移除橱窗
+            llProvider.removeAllViews();
+            return;
+        }
+        if (moduleType == 2 && map.size() < 3) {
+            //移除橱窗
+            llProvider.removeAllViews();
+            return;
+        }
+        if (moduleType == 3 && map.size() < 4) {
+            //移除橱窗
+            llProvider.removeAllViews();
+            return;
         }
         ArrayList<Integer> mapKeys = new ArrayList<Integer>(map.keySet());
         llProvider.removeAllViews();
@@ -220,7 +242,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             if (moduleType == 1) {//商品数量必须是双的
                 if (goodsSize >= 2){
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
-                    lp.setMargins(pageML, ScreenUtils.dp2px(8), pageMR, 0);
+                    lp.setMargins(pageML, 0, pageMR, 0);
                     if (goodsSize % 2 == 0){
                         llProvider.addView(setWindowView2(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
                     }else {//单数,移除最后一个
@@ -235,7 +257,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 if (i == 0 && key == 0) {
                     if (goodsSize >= 2){
                         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
-                        lp.setMargins(pageML, ScreenUtils.dp2px(8), pageMR, 0);
+                        lp.setMargins(pageML, 0, pageMR, 0);
                         if (goodsSize % 2 == 0){
                             llProvider.addView(setWindowView2(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
                         }else {//单数,移除最后一个
@@ -249,7 +271,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 } else {
                     if (goodsSize > 0){
                         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-                        lp.setMargins(pageML, ScreenUtils.dp2px(8), pageMR, 0);
+                        lp.setMargins(pageML, 0, pageMR, 0);
                         llProvider.addView(setWindowView1(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
                     }else {
                         //移除橱窗
@@ -260,7 +282,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             } else {
                 if (goodsSize > 0){
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-                    lp.setMargins(pageML, ScreenUtils.dp2px(8), pageMR, 0);
+                    lp.setMargins(pageML, 0, pageMR, 0);
                     llProvider.addView(setWindowView1(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
                 }else {
                     //移除橱窗
