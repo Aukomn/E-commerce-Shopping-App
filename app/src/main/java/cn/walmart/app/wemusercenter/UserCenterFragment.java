@@ -1125,7 +1125,7 @@ public class UserCenterFragment extends BaseFragment {
 //        if (positioner.isEmpty()) return;
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getMoneySaveCardList(positioner, 0)
+                .getMoneySaveCardList(positioner, 1)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
