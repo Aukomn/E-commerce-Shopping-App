@@ -113,7 +113,9 @@ public class WidgetsGoodsCommonsHelper {
                 .subscribe(result -> {
                     //mFragment.hideLoading();
                     if (result.isSuccess()) {
-                        //mFragment.showToast("加入购物车成功");
+                        if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
+                            mFragment.showToast("成功加入购物车");
+                        }
                         CartNumberEvent event = new CartNumberEvent();
                         event.setStartLocation(rlAddLocation);
                         EventBus.getDefault().post(event);
