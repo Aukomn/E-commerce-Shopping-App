@@ -4,14 +4,13 @@
     android:id="@+id/ly_nav"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/red">
+    android:background="@color/transparent">
 
     <ImageView
         android:id="@+id/iv_bg"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:scaleType="fitCenter"
-        android:layout_marginHorizontal="@dimen/dp_8"
-        android:background="@color/blue"/>
+        android:layout_marginHorizontal="@dimen/dp_8"/>
 
 </LinearLayout>
