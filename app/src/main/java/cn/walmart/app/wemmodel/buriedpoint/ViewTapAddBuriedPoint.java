@@ -22,27 +22,28 @@ public class ViewTapAddBuriedPoint {
     private String cat_id_3;
     private String cat_name_3;
 
-    public ViewTapAddBuriedPoint(ViewTapAddBuriedPoint data) {
-        this.component_id = data.component_id;
-        this.component_name = data.component_name;
-        this.from = data.from;
-        this.upc = data.upc;
-        this.upc_name = data.upc_name;
-        this.upc_index = data.upc_index;
-        this.upc_type = data.upc_type;
-        this.upc_biztype = data.upc_biztype;
-        this.spu_id = data.spu_id;
-        this.spu_name = data.spu_name;
-        this.original_price = data.original_price;
-        this.current_price = data.current_price;
-        this.sort_method = data.sort_method;
-        this.recommend_service = data.recommend_service;
-        this.cat_id_1 = data.cat_id_1;
-        this.cat_name_1 = data.cat_name_1;
-        this.cat_id_2 = data.cat_id_2;
-        this.cat_name_2 = data.cat_name_2;
-        this.cat_id_3 = data.cat_id_3;
-        this.cat_name_3 = data.cat_name_3;
+
+    public ViewTapAddBuriedPoint(String component_id, String component_name, String from, String upc, String upc_name, String upc_index, String upc_type, String upc_biztype, String spu_id, String spu_name, String original_price, String current_price, String sort_method, String recommend_service, String cat_id_1, String cat_name_1, String cat_id_2, String cat_name_2, String cat_id_3, String cat_name_3) {
+        this.component_id = component_id;
+        this.component_name = component_name;
+        this.from = from;
+        this.upc = upc;
+        this.upc_name = upc_name;
+        this.upc_index = upc_index;
+        this.upc_type = upc_type;
+        this.upc_biztype = upc_biztype;
+        this.spu_id = spu_id;
+        this.spu_name = spu_name;
+        this.original_price = original_price;
+        this.current_price = current_price;
+        this.sort_method = sort_method;
+        this.recommend_service = recommend_service;
+        this.cat_id_1 = cat_id_1;
+        this.cat_name_1 = cat_name_1;
+        this.cat_id_2 = cat_id_2;
+        this.cat_name_2 = cat_name_2;
+        this.cat_id_3 = cat_id_3;
+        this.cat_name_3 = cat_name_3;
     }
 
     public String getComponent_id() {
