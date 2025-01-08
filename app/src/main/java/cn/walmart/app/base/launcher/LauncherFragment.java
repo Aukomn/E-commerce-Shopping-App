@@ -388,12 +388,15 @@ public class LauncherFragment extends BaseFragment {
     }
 
     public static void savePrivacyVersion(Context context, List<EntryTerm> serverTerms) {
-        for (EntryTerm entryTerm : serverTerms) {
-            if (entryTerm != null) {
-                String versionKey = "privacy_" + entryTerm.getEntryTermsId();
-                PreferenceUtil.putInt(context, versionKey, entryTerm.getVersionNo());
+        if(serverTerms!=null){
+            for (EntryTerm entryTerm : serverTerms) {
+                if (entryTerm != null) {
+                    String versionKey = "privacy_" + entryTerm.getEntryTermsId();
+                    PreferenceUtil.putInt(context, versionKey, entryTerm.getVersionNo());
+                }
             }
         }
+
     }
 
 

@@ -24,22 +24,36 @@
             android:visibility="gone"
             tools:src="@mipmap/ic_del_shopping_cart_goods" />
 
-        <TextView
-            android:id="@+id/tv_title"
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:divider="@drawable/shape_separator_horizontal"
-            android:gravity="center"
-            android:paddingStart="@dimen/dp_14"
-            android:paddingTop="@dimen/dp_16"
-            android:paddingEnd="@dimen/dp_14"
-            android:paddingBottom="@dimen/dp_5"
-            android:textColor="@color/color_111314"
-            android:textSize="@dimen/sp_16"
-            android:textStyle="bold"
-            android:visibility="gone"
-            tools:text="优惠券使用说明"
-            tools:visibility="visible" />
+            android:layout_height="wrap_content">
+            <TextView
+                android:id="@+id/tv_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@drawable/shape_separator_horizontal"
+                android:gravity="center"
+                android:paddingStart="@dimen/dp_14"
+                android:paddingTop="@dimen/dp_16"
+                android:paddingEnd="@dimen/dp_14"
+                android:paddingBottom="@dimen/dp_5"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_16"
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:text="优惠券使用说明"
+                tools:visibility="visible" />
+
+            <ImageView
+                android:id="@+id/btn_close_add"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:padding="@dimen/dp_10"
+                android:visibility="gone"
+                android:src="@mipmap/close_x_black" />
+
+        </RelativeLayout>
 
         <TextView
             android:layout_marginHorizontal="@dimen/dp_16"

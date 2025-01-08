@@ -2071,24 +2071,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //        shopPhone.addAll(result.getTelPhones());
         shopKfId = result.getCsTekGroupId();
 
-
-
-//        if (result.getProductOperateType().getIconText().equals("到家") || result.getProductOperateType().getIconText().equals("外卖")) {
-//            helper.setGone(R.id.ll_sd_time, true);
-//
-//            // 送达时间
-//            if (!TextUtils.isEmpty(result.getExpectArrivalStartTime())) {
-//                long zitiTime = DateUtil.timestampFromTime(result.getExpectArrivalStartTime(), DateUtil.DateFormatYMdHms);
-//                helper.setText(R.id.tv_sd_time, result.getExpectArrivalStartTime());
-//            }
-//
-//            helper.setGone(R.id.ll_peisong, !TextUtils.isEmpty(ordersBean.getOrderDeliveryFee()) && !ordersBean.getOrderDeliveryFee().equals("0.00") && !ordersBean.getOrderDeliveryFee().equals("0.0")
-//                    && !ordersBean.getOrderDeliveryFee().equals("0"));
-//
-//        } else {
-//            helper.setGone(R.id.ll_sd_time, false);
-//            helper.setGone(R.id.ll_peisong, true);
-//        }
         Log.d("==留言==","=="+ordersBean.getOrderRemarkUser());
         if (!TextUtils.isEmpty(result.getOrderRemarkUser())) {
             ly_remarkNew.setVisibility(View.VISIBLE);
@@ -2376,7 +2358,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //                                    return map_layout_view;
 //                                }
 //                            });
-
                             Marker marker1 = aMap.addMarker(new MarkerOptions()
                                     .anchor(0.5f, 0.5f)
 

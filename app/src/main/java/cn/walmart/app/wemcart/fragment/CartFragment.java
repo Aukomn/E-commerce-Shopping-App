@@ -450,7 +450,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 }
                 // 编辑 - 底部删除
                 new PromptNewPopup(getContext())
-                        .setContent("删除已勾选的商品")
+                        .setTitle("删除已勾选的商品")
                         .setLeftText("取消")
                         .setRightText("删除")
                         .withRightClick(new View.OnClickListener() {
@@ -1023,6 +1023,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     }
                     assert getParentFragment() != null;
                     ((SupportFragment) getParentFragment()).start(AddressEditFragment.newInstance(null));
+                })
+                .withCloseClick(view -> {
+                    if (notLocationDialog != null) {
+                        notLocationDialog.dismiss();
+                    }
                 })
                 .setNewDismiss(false);
         notLocationDialog.showPopupWindow();
