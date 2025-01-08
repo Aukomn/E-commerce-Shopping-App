@@ -77,6 +77,7 @@ import java.io.InputStream;
 import java.lang.reflect.Type;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -630,14 +631,27 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
 //                                            .with(getView(), "权限被拒绝，请授权后使用")
 //                                            .withOpenSettingsButton(R.string.str_opening)
 //                                            .build();
-
 //                                    Dexter.withActivity(getActivity())
 //                                            .withPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
 //                                            .withListener(new CompositePermissionListener(new BasePermissionListener() {
 //                                                @Override
 //                                                public void onPermissionGranted(PermissionGrantedResponse response) {
 //                                                    super.onPermissionGranted(response);
-//
+//                                                    Matisse.from(getActivity())
+//                                                            .choose(MimeType.ofImage(), false)
+//                                                            .countable(true)
+//                                                            .capture(true)//相机是否使用
+//                                                            .theme(R.style.Matisse_Dracula)
+//                                                            .captureStrategy(new CaptureStrategy(true, "cn.walmart.app.fileprovider", "test"))
+//                                                            .maxSelectable(7- orderlist.get(position).getSelectList().size())
+//                                                            .restrictOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
+//                                                            .thumbnailScale(0.85f)
+//                                                            .imageEngine(new NewGlideEngine())
+//                                                            .showSingleMediaType(true)
+//                                                            .originalEnable(true)
+//                                                            .maxOriginalSize(1)
+//                                                            .autoHideToolbarOnSingleTap(true)
+//                                                            .forResult(Constant.CHOOSE_REQUEST);
 //
 //                                                }
 //                                            }, snackbarOnDeniedPermissionListener))
@@ -700,7 +714,6 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                                             }
                                         }).showPermissionDialog(PERMISSION_CAMERA);
                                     }
-
 
 
                                 }else {

@@ -344,7 +344,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     private String extField1;//配送方式 1-极速达 2-准时达 3-全城配
     private long storeId;//店铺id
 
-    private int getType;
 
     private boolean isGroup;
 
@@ -438,34 +437,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             }
         });
         binding.actionBtns.btnDeleteOrder.setOnClickListener(v -> doDeleteOrder(detailInfo.getOrderCode()));
-    }
-
-    /**
-     * 跳转店铺详情
-     */
-    private void goToShopDetail(int operateType, OrderListBean.Data detailInfo) {
-        long storeId = detailInfo.getStoreId();
-        boolean isInStore = detailInfo.getInStoreFlag() == 1;
-        switch (operateType) {
-            case 0: // 到家商家
-                if (isInStore) {
-                    if (detailInfo.getOrders() != null && !detailInfo.getOrders().isEmpty()) {
-                        start(ArrivalShopCmsFragment.getInstance(detailInfo.getOrders().get(0).getMerchantId(), storeId));
-                    }
-                } else {
-                    start(HomeShopDetailsFragment.getInstance(String.valueOf(storeId)));
-                }
-                break;
-
-            case 1: // 实物类商家
-            case 2: // 跨境购商家
-            case 4: // 全平台
-                start(GlobalShopFragment.newInstance(String.valueOf(storeId)));
-                break;
-            case 5: // 联盛团
-                start(new GroupFragment());
-                break;
-        }
     }
 
     @OnClick({R.id.tv_dh, R.id.btn_nav_tz, R.id.iv_goback, R.id.tv_shop, R.id.btn_immediately_payment, R.id.btn_contract_service
@@ -593,33 +564,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     goodsId = detailInfo.getOrders().get(0).getSoCommunityGroupon().getId();
                 }
 
-                break;
-
-
-            case R.id.order_detail_phone_linear: //拨打商家电话
-                //联系商家
-                if (TextUtils.isEmpty(shopKfId) && shopPhone.size() == 1) {
-                    doContractService(shopPhone.get(0));
-                    break;
-                }
-
-                if (!TextUtils.isEmpty(shopKfId)) {
-                    ContactPopup contactPopup = new ContactPopup(getContext(), this, shopKfId, shopPhone);
-                    contactPopup.showPopupWindow();
-                    break;
-                }
-
-
-                if (shopPhone.size() > 1) {
-                    ContactPopup contactPopup = new ContactPopup(getContext(), this, shopKfId, shopPhone);
-                    contactPopup.showPopupWindow();
-                    break;
-                }
-
-                break;
-            case R.id.order_detail_wecht_linear:  //添加客服微信
-                Bitmap bitmap = Rfile2Bitmap();
-                showPlaybillPopup(bitmap);
                 break;
 
 
@@ -1455,24 +1399,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         });
 
-        mLogisticsStateAdapter = new LogisticsStateAdapter(null);
-        mPackageStateAdapter = new PackageStateAdapter(null);
-        mPackageStateAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
-            @Override
-            public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-                PackageInfoBean packageInfoBean = mPackageStateAdapter.getItem(i);
-                String packageCode = packageInfoBean.getPackageCode();
-                switch (view.getId()) {
-                    case R.id.ly_express_delivery_tab_item:
-                        mPackageStateAdapter.setSelectPos(i);
-                        getLogisticsTrackInfo(packageCode);
-                        break;
-                }
-            }
-        });
-
-        rv_logistics_track_item.setAdapter(mLogisticsStateAdapter);
-        rv_logistics_track_tab.setAdapter(mPackageStateAdapter);
         NoScrollLayoutManager layoutManager2 = new NoScrollLayoutManager(getActivity());
         layoutManager2.setOrientation(LinearLayoutManager.VERTICAL);
         recy_StoreView.setLayoutManager(layoutManager2);
@@ -2297,7 +2223,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         extField1=result.getExtField1();
 //        operateType = result.getProductOperateType().getOperateType();
         storeId = result.getStoreId();
-        orderArrivalTime();
+//        orderArrivalTime();
 
         tv_shop.setText(result.getStoreName());
 
@@ -2393,24 +2319,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //        shopPhone.addAll(result.getTelPhones());
         shopKfId = result.getCsTekGroupId();
 
-
-
-//        if (result.getProductOperateType().getIconText().equals("到家") || result.getProductOperateType().getIconText().equals("外卖")) {
-//            helper.setGone(R.id.ll_sd_time, true);
-//
-//            // 送达时间
-//            if (!TextUtils.isEmpty(result.getExpectArrivalStartTime())) {
-//                long zitiTime = DateUtil.timestampFromTime(result.getExpectArrivalStartTime(), DateUtil.DateFormatYMdHms);
-//                helper.setText(R.id.tv_sd_time, result.getExpectArrivalStartTime());
-//            }
-//
-//            helper.setGone(R.id.ll_peisong, !TextUtils.isEmpty(ordersBean.getOrderDeliveryFee()) && !ordersBean.getOrderDeliveryFee().equals("0.00") && !ordersBean.getOrderDeliveryFee().equals("0.0")
-//                    && !ordersBean.getOrderDeliveryFee().equals("0"));
-//
-//        } else {
-//            helper.setGone(R.id.ll_sd_time, false);
-//            helper.setGone(R.id.ll_peisong, true);
-//        }
         Log.d("==留言==","=="+ordersBean.getOrderRemarkUser());
         if (!TextUtils.isEmpty(result.getOrderRemarkUser())) {
             ly_remarkNew.setVisibility(View.VISIBLE);
@@ -2510,20 +2418,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             helper.getView(R.id.ll_duct).setVisibility(View.GONE);
         }
 
-
-
-        if ("5".equals(extField4)) {
-            helper.setGone(R.id.tv_label_pickup, true);
-            if ("24".equals(ordersBean.getOrderDeliveryMethodId())) {
-                helper.setText(R.id.tv_label_pickup, "自提团");
-            } else {
-                helper.setText(R.id.tv_label_pickup, "快递团");
-            }
-        } else {
-            helper.setGone(R.id.tv_label_pickup, false);
-        }
-
-
         if (result.getOrderSource() == 6) {
             shop_type_points.setVisibility(View.VISIBLE);
             shop_type_points.setBackgroundResource(R.mipmap.integrate_label_icon);
@@ -2533,178 +2427,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         helper.setGone(R.id.iv_next_icon, result.getOrderSource() != 6);
 
-
-
-        //自提
-        if ("24".equals(ordersBean.getOrderDeliveryMethodId())) {
-            helper.setGone(R.id.ll_peisong, false);
-            if (ordersBean.getSoVerificationCodeList() == null) {
-
-                if (result.getOrderStatusStr().contains("待付款")) {
-                    helper.setGone(R.id.ll_yes_code_tips, false);
-                    helper.setGone(R.id.ll_yes_code_tips_tiao, false);
-                    helper.setGone(R.id.ly_express, false);
-                    helper.setGone(R.id.ll_ziti_time, false);
-                    helper.setGone(R.id.ll_no_code_tips, false);
-                } else if (result.getOrderStatusStr().contains("已取消")) {
-                    helper.setGone(R.id.ll_yes_code_tips, false);
-                    helper.setGone(R.id.ll_yes_code_tips_tiao, false);
-                    helper.setGone(R.id.ly_express, false);
-                    helper.setGone(R.id.ll_ziti_time, false);
-                    helper.setGone(R.id.ll_no_code_tips, false);
-                } else {
-                    helper.setGone(R.id.ll_yes_code_tips, false);
-                    helper.setGone(R.id.ll_yes_code_tips_tiao, false);
-                    helper.setGone(R.id.ly_express, false);
-                    helper.setGone(R.id.ll_ziti_time, false);
-                    helper.setGone(R.id.ll_no_code_tips, true);
-                }
-
-//                helper.setText(R.id.tv_express_title, result.getFullGoodReceiverAddress())
-//                        .setText(R.id.tv_username, result.getGoodReceiverName())
-//                        .setText(R.id.tv_phone, result.getGoodReceiverMobile());
-                if (ordersBean.getSoCommunityGroupon() != null) {
-                    if (ordersBean.getSoCommunityGroupon().getSelfPositionName() != null) {
-                        helper.setText(R.id.tv_shop_name, ordersBean.getSoCommunityGroupon().getSelfPositionName());
-                    }
-                    helper.setText(R.id.tv_shop_address, ordersBean.getSoCommunityGroupon().getDetailAddress());
-//                    helper.setGone(R.id.ll_tz, !TextUtils.isEmpty(ordersBean.getSoCommunityGroupon().getCaptainName()));
-//                    helper.setGone(R.id.ll_tz, true);
-                    helper.setText(R.id.tv_tz_name, ordersBean.getSoCommunityGroupon().getCaptainName());
-                    if (ordersBean.getSoCommunityGroupon().getEndDeliverGoodTime() != null && ordersBean.getSoCommunityGroupon().getStartDeliverGoodTime() != null) {
-                        helper.setGone(R.id.ll_thsj, true);
-                        String endTime = DateUtil.formatTime(ordersBean.getSoCommunityGroupon().getEndDeliverGoodTime(), DateUtil.DateFormatMdHm);
-                        String startTime = DateUtil.formatTime(ordersBean.getSoCommunityGroupon().getStartDeliverGoodTime(), DateUtil.DateFormatMdHm);
-                        helper.setText(R.id.tv_thsj, startTime + " 至 " + endTime);
-                    } else {
-                        helper.setGone(R.id.ll_thsj, false);
-                    }
-
-                } else {
-//                    helper.setGone(R.id.ll_tz, true);
-                    helper.setGone(R.id.ll_shop, false);
-                    helper.setGone(R.id.ll_thsj, false);
-                }
-            } else {
-                SoVerificationCodeBean soVerificationCodeBean = ordersBean.getSoVerificationCodeList().get(0);
-                if (result.getOrderStatusStr().contains("已签收")) {
-                    //3129
-                    helper.setGone(R.id.ll_yes_code_tips, false);
-                    helper.setGone(R.id.ll_yes_code_tips_tiao, false);
-                    helper.setGone(R.id.ll_ziti_time, result.getExpectArrivalStartTime() != null);
-
-                } else if (result.getOrderStatusStr().contains("已取消")) {
-                    helper.setGone(R.id.ll_yes_code_tips, false);
-                    helper.setGone(R.id.ll_yes_code_tips_tiao, false);
-                    helper.setGone(R.id.ly_express, false);
-                    helper.setGone(R.id.ll_ziti_time, result.getExpectArrivalStartTime() != null);
-                    helper.setGone(R.id.ll_no_code_tips, false);
-                } else {
-//                    helper.setGone(R.id.ll_yes_code_tips, true);
-                    //自提团订单
-                    //if (detailInfo.getOrderSource() == 17) {
-                    helper.setGone(R.id.ll_yes_code_tips_tiao, false);
-                    helper.setGone(R.id.ll_yes_code_tips, true);
-                    TextView marketsCodeLy = helper.getView(R.id.tv_code_number);
-                    marketsCodeLy.setText(soVerificationCodeBean.getVerificationCode());
-                    helper.setImageBitmap(R.id.im_oneCD_code, GetBitmapUtil.createQrCode(soVerificationCodeBean.getVerificationCode(), ScreenUtil.dp2px(140), ScreenUtil.dp2px(140)));
-                    helper.setText(R.id.im_oneCD_code_bar_message, "提货时向店员出示此码");
-                    /*if (detailInfo.getOrderSource() == 17) {
-
-                    }else {
-                        helper.getView(R.id.ll_top).setBackgroundResource(R.drawable.bg_ff2942_top_r12);
-                        ((ImageView)helper.getView(R.id.ic_icon)).setImageResource(R.mipmap.home_detail_icon);
-                        helper.setTextColor(R.id.im_oneCD_code_bar_message, Color.parseColor("#FFFFFF"));
-                    }*/
-//                    if ("0".equals(extField4)) {
-//                        helper.getView(R.id.ll_top).setBackgroundResource(R.drawable.bg_ff2942_top_r12);
-//                        ((ImageView) helper.getView(R.id.ic_icon)).setImageResource(R.mipmap.home_detail_icon);
-//                        helper.setTextColor(R.id.im_oneCD_code_bar_message, Color.parseColor("#FFFFFF"));
-//                    } else if ("5".equals(extField4)) {
-//                        helper.getView(R.id.ll_top).setBackgroundResource(R.drawable.bg_ffdd66_top_r12);
-//                        ((ImageView) helper.getView(R.id.ic_icon)).setImageResource(R.mipmap.group_detail_icon);
-//                        helper.setTextColor(R.id.im_oneCD_code_bar_message, Color.parseColor("#222222"));
-//                    } else if (result.getOrderSource() == 6) {
-//                        helper.getView(R.id.ll_top).setBackgroundResource(R.drawable.bg_ff9b2e_top_r12);
-//                        ((ImageView) helper.getView(R.id.ic_icon)).setImageResource(R.mipmap.points_detail_icon);
-//                        helper.setTextColor(R.id.im_oneCD_code_bar_message, Color.parseColor("#FFFFFF"));
-//                    }
-                    /*} else {
-                        helper.setGone(R.id.ll_yes_code_tips_tiao, true);
-                        helper.setGone(R.id.ll_yes_code_tips, false);
-                        WrapTextView marketsCodeLyTiao = helper.getView(R.id.tv_code_number_tiao);
-                        marketsCodeLyTiao.setText(soVerificationCodeBean.getVerificationCode());
-                        helper.setImageBitmap(R.id.im_oneCD_code_tiao, GetBitmapUtil.CreateOneDCode(soVerificationCodeBean.getVerificationCode()));
-                        helper.setText(R.id.im_oneCD_code_bar_message_tiao, "提货时，请向店员出示此码");
-                    }*/
-//                    if (result.getProductOperateType().getOperateType() == 1) {//  2936
-//                        helper.setGone(R.id.ll_ziti_time, false);
-//                    } else {
-//                        helper.setGone(R.id.ll_ziti_time, result.getExpectArrivalStartTime() != null);
-//                    }
-
-                }
-
-                helper.setGone(R.id.ll_no_code_tips, false);
-                helper.setGone(R.id.ly_express, false);
-                helper.setGone(R.id.ly_pickup, true);
-
-                if (ordersBean.getSoCommunityGroupon() != null) {
-                    if (ordersBean.getSoCommunityGroupon().getSelfPositionName() != null) {
-                        helper.setText(R.id.tv_shop_name, ordersBean.getSoCommunityGroupon().getSelfPositionName());
-                    }
-                    helper.setText(R.id.tv_shop_address, ordersBean.getSoCommunityGroupon().getDetailAddress());
-//                    helper.setGone(R.id.ll_tz, !TextUtils.isEmpty(ordersBean.getSoCommunityGroupon().getCaptainName()));
-
-//                    helper.setGone(R.id.ll_tz, true);
-                    helper.setText(R.id.tv_tz_name, ordersBean.getSoCommunityGroupon().getCaptainName());
-
-                    if (ordersBean.getSoCommunityGroupon().getEndDeliverGoodTime() != null && ordersBean.getSoCommunityGroupon().getStartDeliverGoodTime() != null) {
-                        helper.setGone(R.id.ll_thsj, true);
-                        String endTime = DateUtil.formatTime(ordersBean.getSoCommunityGroupon().getEndDeliverGoodTime(), DateUtil.DateFormatMdHm);
-                        String startTime = DateUtil.formatTime(ordersBean.getSoCommunityGroupon().getStartDeliverGoodTime(), DateUtil.DateFormatMdHm);
-                        helper.setText(R.id.tv_thsj, startTime + " 至 " + endTime);
-                    } else {
-                        helper.setGone(R.id.ll_thsj, false);
-                    }
-                } else {
-//                    helper.setGone(R.id.ll_tz, true);
-                    helper.setGone(R.id.ll_shop, false);
-                    helper.setGone(R.id.ll_thsj, false);
-                }
-
-
-                if (ordersBean.getSoCommunityGroupon() != null) {
-                    if (ordersBean.getSoCommunityGroupon().getCaptainMobile() != null) {
-                        captainMobile = ordersBean.getSoCommunityGroupon().getCaptainMobile();
-                    }
-                }
-
-            }
-
-            helper.setText(R.id.tv_ziti_time, result.getExpectArrivalStartTime());
-
-        } else {
-
-            helper.setGone(R.id.ly_home_info, operateType == 0);
-            helper.setGone(R.id.ly_ordinary_info, operateType != 0);
-            if (operateType == 0) {
-                TextView express_title = helper.getView(R.id.tv_express_title);
-                express_title.setTextSize(12);
-                express_title.setTextColor(Color.parseColor("#222222"));
-            }
-            String mobile = result.getGoodReceiverMobile();
-            helper.setGone(R.id.ly_pickup, false);
-            helper.setText(R.id.tv_express_title, result.getFullGoodReceiverAddress())
-                    .setText(R.id.tv_username, result.getGoodReceiverName())
-                    .setText(R.id.tv_username_home, result.getGoodReceiverName());
-
-
-            if (!TextUtils.isEmpty(mobile) && mobile.length() == 11) {
-                helper.setText(R.id.tv_phone, mobile.substring(0, 3) + "****" + mobile.substring(7, 11));
-                helper.setText(R.id.tv_phone_home, mobile.substring(0, 3) + "****" + mobile.substring(7, 11));
-            }
-        }
         if (result.getOrderStatus() == 1010) {
             TimerWidget mPaymentTimeoutLy = helper.getView(R.id.tw_active_timer);
 //            String endTime = result.getCountDownEndTimeStr();
@@ -2779,50 +2501,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         }
 
-        //按钮
-//        helper
-////                .setGone(R.id.btn_cancel_order, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_CANCEL))
-//                .setGone(R.id.btn_sun_order, detailInfo.getOrders().get(0).getSoCommunityGroupon() != null && detailInfo.getOrders().get(0).getSoCommunityGroupon().getHermesId() != null)
-////                .setGone(R.id.btn_immediately_payment, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_PAY))
-////                .setGone(R.id.btn_delete_order, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_DELETE))
-//                .setGone(R.id.btn_contract_service, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_CONTRACT_SERVICE))
-//                .setGone(R.id.btn_apply_refund, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_APPLY_REFUND))
-//                .setGone(R.id.btn_apply_after_sales, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_APPLY_AFTER_SALES))
-//                .setGone(R.id.btn_refund_detail, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_AFTER_SALES_DETAIL))
-//                .setGone(R.id.btn_immediately_rate, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_COMMENT))
-//                .setGone(R.id.btn_add_rate, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_ADDITIONAL_COMMENT))
-//                .setGone(R.id.btn_delivery_check, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_DELIVERY_QUERY))
-//                //.setGone(R.id.btn_logistics_track, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_LOGISTICS))
-//                .setGone(R.id.btn_confirm_order, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_CONFIRM));
-
-        //券商品不显示查询物流，隐藏收货人信息和配送费
-        if (ordersBean.getItems() != null && !ordersBean.getItems().isEmpty()) {
-            getType = ordersBean.getItems().get(0).getType();
-            helper.setGone(R.id.btn_logistics_track, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_LOGISTICS) && !(ordersBean.getItems().get(0).getType() == 40));
-            if (ordersBean.getItems().get(0).getType() == 40) {
-                helper.setGone(R.id.ly_express, false);
-                helper.setGone(R.id.ll_peisong, false);
-            }
-        }
-
         StateButton btn_apply_refund = helper.getView(R.id.btn_apply_refund);
         if (isJdStore) {
             btn_apply_refund.setText("申请售后");
         }
 
-        StateButton btn_logistics_track = helper.getView(R.id.btn_logistics_track);
-        helper.setGone(R.id.ly_express_delivery_tab, btn_logistics_track.getVisibility() == View.VISIBLE && codeList.size() > 1);
-        LinearLayout ly_express_delivery_tab = helper.getView(R.id.ly_express_delivery_tab);
-        if (btn_logistics_track.getVisibility() == View.VISIBLE) {
-            helper.setGone(R.id.ly_express_delivery, true);
-            getLogisticsTrackInfo(codeList.get(0));
-        }
-        if (ly_express_delivery_tab.getVisibility() == View.VISIBLE) {
-            List<PackageInfoBean> trackList = new ArrayList<>();
-            for (String str : codeList) {
-                getLogisticsTrackInfo(str, trackList, codeList.size());
-            }
-        }
         if(result.getOrderStatus()==1060){
             rl_buttomView.setVisibility(View.GONE);
         }else {
@@ -3049,51 +2732,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 }, throwable -> {
                     hideLoading();
                     Log.d("====物流信息=getMessage=", throwable.getMessage());
-                });
-    }
-
-    private void getLogisticsTrackInfo(String codePackage) {
-        DialogUtil.showLoadingDialog(getContext());
-
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .queryLastOrderInfo(orderCode, codePackage)
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    DialogUtil.dismissLoadingDialog();
-                    bindDeliveryInfo(result);
-                }, throwable -> {
-                    DialogUtil.dismissLoadingDialog();
-
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
-
-    private void getLogisticsTrackInfo(String codePackage, List<PackageInfoBean> trackList, int size) {
-        DialogUtil.showLoadingDialog(getContext());
-
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .queryLastOrderInfo(orderCode, codePackage)
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    DialogUtil.dismissLoadingDialog();
-                    String orderStatusStr = result.getData().getOrderStatusStr();
-                    PackageInfoBean packageInfoBean = new PackageInfoBean();
-                    packageInfoBean.setPackageCode(codePackage);
-                    packageInfoBean.setStatus(orderStatusStr);
-                    trackList.add(packageInfoBean);
-                    if (size == trackList.size()) {
-                        mPackageStateAdapter.setNewData(trackList);
-                    }
-                }, throwable -> {
-                    DialogUtil.dismissLoadingDialog();
-
-                    Timber.e(throwable, throwable.getMessage());
                 });
     }
 
@@ -3448,9 +3086,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
             helper.setText(R.id.tv_sale_price, "￥" + PriceUtils.zHuan2(item.getProductPriceSale()));
 
-            RecyclerView rv_consume_promise_list = helper.getView(R.id.rv_consume_promise_list);
             helper.setVisible(R.id.tv_standards_desc, item.getStandard() != null);
-
 
             if (TextUtils.isEmpty(item.getCheckProductAttr())) {
                 helper.setText(R.id.tv_standards_desc, item.getStandard());
@@ -3547,39 +3183,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 }
             });
 
-//            if (item.getRefundingNum() > 0) {
-//                helper.setText(R.id.tv_refunding, "售后中：" + item.getRefundingNum())
-//                        .setGone(R.id.tv_refunding, true);
-//            } else {
-//                helper.setGone(R.id.tv_refunding, false);
-//            }
-//            if (item.getRefundedNum() > 0) {
-//                helper.setText(R.id.tv_refunded, "已售后：" + item.getRefundedNum())
-//                        .setGone(R.id.tv_refunded, true);
-//            } else {
-//                helper.setGone(R.id.tv_refunded, false);
-//
-//            }
-
-            if (getType == 40) {
-                if (!TextUtils.isEmpty(item.getExtField2())) {
-                    try {
-                        tipsList = new Gson().fromJson(item.getExtField2(), new TypeToken<List<ExtFieldBean>>() {
-                        }.getType());
-                        rv_consume_promise_list.setVisibility(View.VISIBLE);
-                    } catch (Exception e) {
-                        tipsList = new ArrayList<>();
-                        rv_consume_promise_list.setVisibility(View.GONE);
-                    }
-
-                    rv_consume_promise_list.setVisibility(View.VISIBLE);
-                    rv_consume_promise_list.setAdapter(new TipsItemAdapter(tipsList));
-                } else {
-                    rv_consume_promise_list.setVisibility(View.GONE);
-                }
-            } else {
-                rv_consume_promise_list.setVisibility(View.GONE);
-            }
 
             if (item.getOrderSource() == 6) {
                 helper.setGone(R.id.tv_count, false);
@@ -3672,194 +3275,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }
     }
 
-
-    /**
-     * 获取分享数据--shareCode
-     * 分联盛团和非联盛团两种
-     */
-    private void getShareImg(OrderListBean.Data result) {
-//        Log.e("ssss", "shareBitmap:" + shareBitmap);
-        final String userId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.id", "");
-        Map<String, Object> options = new HashMap<>();
-        options.put("type", "52");
-        options.put("platformId", "3");
-        options.put("companyId", "3000");
-        options.put("guid", userId);
-        options.put("bizValue", result.getOrders().get(0).getSoCommunityGroupon().getHermesId());
-        if (!TextUtils.isEmpty(result.getOrders().get(0).getSoCommunityGroupon().getCaptainId())) {
-            options.put("paramId", result.getOrders().get(0).getSoCommunityGroupon().getCaptainId());
-        }
-        RetrofitClient.getInstance().getNewApiService()
-                .getShareDataNew(options)
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(new HttpObserver<ShareInfoBean>(_mActivity) {
-                    @Override
-                    public void onSuccess(ShareInfoBean shareInfoBean) {
-                        mShareCode = shareInfoBean != null ? shareInfoBean.shareCode : "";
-                        shareData.title = "我刚在联盛团下单啦\n超实惠！快到团里来";
-                        shareData.content = shareInfoBean.content;
-                        shareData.sharePicUrl = shareInfoBean.sharePicUrl;
-                        shareData.linkUrl = shareInfoBean.linkUrl;
-
-
-                        getShareImgReal(shareInfoBean, result);
-                        getShareImgCardReal(shareInfoBean, result);
-
-                    }
-                });
-
-        if (shareBitmap != null) {
-        }
-
-    }
-
-
-    //联盛团分享图片
-    private void getShareImgReal(ShareInfoBean shareInfoBean, OrderListBean.Data result) {
-        if (TextUtils.isEmpty(activityText)) return;
-        UserInfoBean.UserInfo userinfo = null;
-        try {
-            userinfo = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        if (userinfo == null) {
-            return;
-        }
-        String mMobile = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
-        Map<String, Object> options = new HashMap<>();
-        String scene = "";
-        if (!TextUtils.isEmpty(shareInfoBean.shareCode)) {
-            scene = shareInfoBean.shareCode + "," + result.getOrders().get(0).getSoCommunityGroupon().getId();
-        } else {
-            scene = result.getOrders().get(0).getSoCommunityGroupon().getId();
-        }
-        options.put("scene", shareInfoBean.shareCode);//mpid=123456&code=xxxxxx
-        options.put("name", userinfo.getNickname());
-        options.put("path", Constant.web.URL_GROUP_INDEX_PAGE);
-        options.put("userHead", userinfo.getHeadPicUrl());
-        options.put("activityTimeStart", startTime);
-        options.put("activityTimeEnd", endTime);
-        options.put("savePrice", zHuan2(String.valueOf(result.getOrderPromotionDiscount() + result.getOrderPaidByCoupon())));
-        options.put("itemNum", result.getOrders().get(0).getTotalProductNum());
-        ArrayList<ShareRequestItem> items = new ArrayList<>();
-        for (int i = 0; i < orderDetailItemAdapter.getData().size(); i++) {
-            ShareRequestItem shareRequestItem = new ShareRequestItem();
-            shareRequestItem.setTitle(orderDetailItemAdapter.getData().get(i).getProductCname());
-            shareRequestItem.setImageUrl(orderDetailItemAdapter.getData().get(i).getProductPicPath());
-            shareRequestItem.setPrice(PriceUtils.zHuan2(orderDetailItemAdapter.getData().get(i).getProductPriceSale()));
-            shareRequestItem.setOldPrice(PriceUtils.zHuan2(orderDetailItemAdapter.getData().get(i).getProductPriceOriginal()));
-            shareRequestItem.setTop(0);
-            items.add(shareRequestItem);
-        }
-        options.put("items", items);
-        RetrofitClient.getInstance().getNewApiService()
-                .getOrderPosterShare(options)
-//                .map(new ResultCodeTransformFunction<>())
-//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(share -> {
-                    getPicUrl(share.getData());
-                    showShare();
-                }, throwable -> {
-                    hideLoading();
-                    Log.e("szfdzf", "share ：" + throwable.getMessage());
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
-
-
-    /**
-     * 将后台返回的base64格式的数据转为bitmap格式
-     */
-    public void getCardPicUrl(String url) {
-        shareCardUrl = url;
-    }
-
-
-    //联盛团分享卡片
-    private void getShareImgCardReal(ShareInfoBean shareInfoBean, OrderListBean.Data result) {
-
-        if (TextUtils.isEmpty(activityText)) return;
-        UserInfoBean.UserInfo userinfo = null;
-        try {
-            userinfo = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        if (userinfo == null) {
-            return;
-        }
-        Map<String, Object> options = new HashMap<>();
-        String scene = "";
-//        if (!TextUtils.isEmpty(shareInfoBean.shareCode)) {
-//            scene = shareInfoBean.shareCode + "," + goodsId;
-//        } else {
-//            scene = goodsId;
-//        }
-        options.put("scene", shareInfoBean.shareCode);//mpid=123456&code=xxxxxx
-        options.put("name", userinfo.getNickname());
-        options.put("userHead", userinfo.getHeadPicUrl());
-        options.put("activityTimeStart", startTime);
-        options.put("activityTimeEnd", endTime);
-        options.put("path", Constant.web.URL_GROUP_INDEX_PAGE);
-        options.put("savePrice", zHuan2(String.valueOf(result.getOrderPromotionDiscount() + result.getOrderPaidByCoupon())));
-        options.put("itemNum", result.getOrders().get(0).getTotalProductNum());
-
-        ArrayList<ShareRequestItem> items = new ArrayList<>();
-        for (int i = 0; i < orderDetailItemAdapter.getData().size(); i++) {
-            ShareRequestItem shareRequestItem = new ShareRequestItem();
-            shareRequestItem.setTitle(orderDetailItemAdapter.getData().get(i).getProductCname());
-            shareRequestItem.setImageUrl(orderDetailItemAdapter.getData().get(i).getProductPicPath());
-            shareRequestItem.setPrice(PriceUtils.zHuan2(orderDetailItemAdapter.getData().get(i).getProductPriceSale()));
-            shareRequestItem.setOldPrice(PriceUtils.zHuan2(orderDetailItemAdapter.getData().get(i).getProductPriceOriginal()));
-            shareRequestItem.setTop(0);
-            items.add(shareRequestItem);
-        }
-        options.put("items", items);
-
-        RetrofitClient.getInstance().getNewApiService()
-                .getOrderCardShare(options)
-//                .map(new ResultCodeTransformFunction<>())
-//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(share -> {
-                    getCardPicUrl(share.getData());
-                    showShare();
-                }, throwable -> {
-                    hideLoading();
-                    Log.e("szfdzf", "share ：" + throwable.getMessage());
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
-
-
-    /**
-     * 分享弹窗
-     */
-    private void showShare() {
-        hideLoading();
-        if (shareBitmap == null) return;
-        if (shareData != null) {
-            if (shareNavPopup == null) {
-                shareNavPopup = new ShareNavPopup(getContext());
-            }
-            shareNavPopup.setShareType(ShareNavPopup.TYPE_ORDER);
-            shareNavPopup.setGoodId(goodsId);
-            shareNavPopup.setPlaybillBitmap(shareBitmap);
-            shareNavPopup.setSharedTitle(shareData.title);
-            shareNavPopup.setSharedContent(shareData.content);
-            shareNavPopup.setSharedImageURL(shareCardUrl);
-//            shareNavPopup.setSharedCardImage(shareCardBitmap);
-            shareNavPopup.setSharedURL(String.format(Constant.web.URL_GROUP_ACTIVE, detailInfo.getOrders().get(0).getSoCommunityGroupon().getHermesId(), mShareCode));
-            shareNavPopup.setShareCode(mShareCode);
-            shareNavPopup.showPopupWindow();
-        }
-    }
-
-
     /**
      * 将后台返回的base64格式的数据转为bitmap格式
      *
@@ -3937,96 +3352,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         });
     }
 
-    LogisticsStateAdapter mLogisticsStateAdapter;
-    PackageStateAdapter mPackageStateAdapter;
-
-    private void bindDeliveryInfo(ExpressDeliveryInfoBean logisticsTrackVO) {
-
-        String orderStatusStr = logisticsTrackVO.getData().getOrderStatusStr();
-        String createTime = logisticsTrackVO.getData().getCreateTime();
-        String goodReceiverAddress = logisticsTrackVO.getData().getGoodReceiverAddress();
-        String goodReceiverMobile = logisticsTrackVO.getData().getGoodReceiverMobile();
-        String goodReceiverUserName = logisticsTrackVO.getData().getGoodReceiverUserName();
-
-        List<ExpressDeliveryInfoBean.ExpressDeliveryList> trackList = new ArrayList<>();
-        ExpressDeliveryInfoBean.ExpressDeliveryList orderMessageList1 = new ExpressDeliveryInfoBean.ExpressDeliveryList();
-        String statusTime = orderStatusStr + (StringUtil.isEmpty(createTime) ? " " : createTime);
-        orderMessageList1.setCreateTime(statusTime);
-        orderMessageList1.setMessage(logisticsTrackVO.getData().getMessage());
-        trackList.add(orderMessageList1);
-        ExpressDeliveryInfoBean.ExpressDeliveryList orderMessageList2 = new ExpressDeliveryInfoBean.ExpressDeliveryList();
-        orderMessageList2.setCreateTime("送至" + "  " + goodReceiverAddress);
-        orderMessageList2.setMessage(goodReceiverUserName + "   " + goodReceiverMobile);
-        trackList.add(orderMessageList2);
-        if (trackList != null && trackList.size() > 0) {
-            mLogisticsStateAdapter.setNewData(trackList);
-        }
-    }
-
-    class LogisticsStateAdapter extends BaseQuickAdapter<ExpressDeliveryInfoBean.ExpressDeliveryList, BaseViewHolderExt> {
-
-        public LogisticsStateAdapter(@Nullable List<ExpressDeliveryInfoBean.ExpressDeliveryList> data) {
-            super(R.layout.popup_logistics_track_list_item_detail, data);
-        }
-
-        @Override
-        protected void convert(@NonNull BaseViewHolderExt helper, ExpressDeliveryInfoBean.ExpressDeliveryList item) {
-            final int layoutPosition = helper.getLayoutPosition();
-            final boolean isFirsItem = layoutPosition == 0;
-            final boolean isLastItem = layoutPosition == getItemCount() - 1;
-            final int textColorResId = isFirsItem ? R.color.color_ff101b : R.color.black;
-            final int textColor = getContext().getResources().getColor(textColorResId);
-            final int stateResId = isFirsItem ? R.drawable.bg_ff2942_r8 : R.drawable.bg_ff2942_r8_round;
-
-            helper.setImageResource(R.id.iv_state, stateResId)
-                    .setText(R.id.tv_delivery_status, item.getCreateTime())
-                    .setTextColor(R.id.tv_delivery_status, textColor)
-                    .setText(R.id.tv_state_desc, StringUtil.isEmpty(item.getMessage()) ? " " : item.getMessage())
-                    .setVisible(R.id.ly_top_line, !isFirsItem)
-                    .setVisible(R.id.ly_bottom_line, !isLastItem);
-        }
-    }
-
-    class PackageStateAdapter extends BaseQuickAdapter<PackageInfoBean, BaseViewHolderExt> {
-        private int mKeyWorkPos = 0;
-
-        public PackageStateAdapter(@Nullable List<PackageInfoBean> data) {
-            super(R.layout.detail_order_express_delivery_tab_item, data);
-        }
-
-        @Override
-        protected void convert(@NonNull BaseViewHolderExt helper, PackageInfoBean item) {
-            final boolean isSelect = (mKeyWorkPos == helper.getAdapterPosition());
-            int src = R.mipmap.express_delivery_icon_1;
-            final int textColorResId = isSelect ? R.color.white : R.color.black;
-            final int textColor = getContext().getResources().getColor(textColorResId);
-            String status = item.getStatus();
-            if ("待收货".equals(status) || "已发货".equals(status)) {
-                src = isSelect ? R.mipmap.express_delivery_icon_1 : R.mipmap.express_delivery_icon_2;
-            } else if ("运输中".equals(status)) {
-                src = isSelect ? R.mipmap.express_delivery_icon_3 : R.mipmap.express_delivery_icon_4;
-            } else if ("已签收".equals(status)) {
-                src = isSelect ? R.mipmap.express_delivery_icon_5 : R.mipmap.express_delivery_icon_6;
-            }
-
-            if (mKeyWorkPos == helper.getAdapterPosition()) {
-
-            }
-
-            helper.setImageResource(R.id.iv_express_delivery, src)
-                    .setText(R.id.tv_package_state, item.getStatus())
-                    .setText(R.id.tv_package, "包裹" + getNum(helper.getLayoutPosition()))
-                    .setTextColor(R.id.tv_package_state, textColor)
-                    .setTextColor(R.id.tv_package, textColor)
-                    .addOnClickListener(R.id.ly_express_delivery_tab_item)
-                    .setBackgroundRes(R.id.ly_express_delivery_tab_item, isSelect ? R.drawable.bg_ff2942_r12 : R.drawable.wem_bg_ffffff_r12);
-        }
-
-        public void setSelectPos(int pos) {
-            this.mKeyWorkPos = pos;
-            notifyDataSetChanged();
-        }
-    }
 
     public String getNum(int num) {
         if (num == 0) {
