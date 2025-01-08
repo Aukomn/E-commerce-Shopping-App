@@ -1,6 +1,8 @@
 package cn.walmart.app.wemorder.allorder;
 
+import static cn.walmart.app.wemutil.PermissionsUtils.CarmPermissions;
 import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CAMERA;
+import static cn.walmart.app.wemutil.PermissionsUtils.necessaryPermissions;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -13,6 +15,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
@@ -81,6 +84,7 @@ import androidx.annotation.RequiresApi;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
+import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.launcher.ProtocolDetailActivity;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -91,6 +95,7 @@ import cn.walmart.app.wemmodel.event.OrderButtonEvent;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
 import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
+import cn.walmart.app.wemorder.order.PermissionChecker;
 import cn.walmart.app.wemorder.order.comment.widget.GoodsCommentAddScoreView;
 import cn.walmart.app.wemorder.orderbean.LocalMedia;
 import cn.walmart.app.wemorder.orderbean.SATISFACTIONDataBean;
@@ -615,12 +620,9 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
 //                                    addImage();
                                     Phootoposition=position;
 
-//                                    if (ActivityCompat.checkSelfPermission(getActivity(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED ||
-//                                            ActivityCompat.checkSelfPermission(getActivity(), Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-//                                       Log.d("===权限==","==");
-//                                        return;
-//                                    }
-                                    if (checkStoragePermission(getContext())) {
+                                    Log.d("===report=1=","report=="+checkStoragePermission());
+
+                                    if ( checkStoragePermission(getActivity())) {
                                         Matisse.from(getActivity())
                                                 .choose(MimeType.ofImage(), false)
                                                 .countable(true)
@@ -669,21 +671,16 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                                                                             .maxOriginalSize(1)
                                                                             .autoHideToolbarOnSingleTap(true)
                                                                             .forResult(Constant.CHOOSE_REQUEST);
-
+//
 //                                                    }
                                                                 }
                                                             })
                                                             .check();
-                                                }else {
-//                                                    Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-//                                                    Uri uri = Uri.fromParts("package",getActivity().getApplicationContext().getPackageName(), null);
-//                                                    intent.setData(uri);
-//                                                    startActivity(intent);
                                                 }
                                             }
                                         }).showPermissionDialog(PERMISSION_CAMERA);
-
                                     }
+
 
 
                                 }else {
@@ -752,16 +749,61 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         recyclerEvaluate.setAdapter(baseRVAdapterAll);
 
     }
-    private void locationDialog(){
-        PermissionsUtils.getInstance(this, new PermissionsUtils.OnPermissionListener() {
-            @Override
-            public void isResult(boolean isSuccess) {
-                if (isSuccess){
+    /**
+     * 动态权限申请
+     */
+    public void getPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (PermissionChecker.checkSelfPermission(getActivity(), Manifest.permission.CAPTURE_AUDIO_OUTPUT) &&
+//                    PermissionChecker.checkSelfPermission(getActivity(), Manifest.permission.CAMERA) &&
+                    PermissionChecker.checkSelfPermission(getActivity(), Manifest.permission.READ_PHONE_STATE) &&
+                    PermissionChecker.checkSelfPermission(getActivity(), Manifest.permission.READ_MEDIA_AUDIO) &&
+                    PermissionChecker.checkSelfPermission(getActivity(), Manifest.permission.READ_MEDIA_IMAGES) &&
+                    PermissionChecker.checkSelfPermission(getActivity(), Manifest.permission.READ_MEDIA_VIDEO) &&
+                    PermissionChecker.checkSelfPermission(getActivity(), Manifest.permission.WRITE_CALENDAR) &&
+                    PermissionChecker.checkSelfPermission(getActivity(), Manifest.permission.SYSTEM_ALERT_WINDOW)
 
-                }
+            ) {
+            } else {
+                PermissionChecker.requestPermissions(getActivity(), new String[]{
+                        Manifest.permission.CAPTURE_AUDIO_OUTPUT,
+//                        Manifest.permission.CAMERA,
+                        Manifest.permission.READ_PHONE_STATE,
+                        Manifest.permission.READ_MEDIA_AUDIO,
+                        Manifest.permission.READ_MEDIA_IMAGES,
+                        Manifest.permission.READ_MEDIA_VIDEO,
+                        Manifest.permission.WRITE_CALENDAR,
+                        Manifest.permission.SYSTEM_ALERT_WINDOW}, 1);
+
             }
-        }).showPermissionDialog(PERMISSION_CAMERA);
+        } else {
+            if (PermissionChecker.checkSelfPermission(getActivity(), Manifest.permission.CAPTURE_AUDIO_OUTPUT) &&
+//                    PermissionChecker.checkSelfPermission(getActivity(), Manifest.permission.CAMERA) &&
+                    PermissionChecker.checkSelfPermission(getActivity(), Manifest.permission.READ_PHONE_STATE) &&
+                    PermissionChecker.checkSelfPermission(getActivity(), Manifest.permission.WRITE_EXTERNAL_STORAGE) &&
+                    PermissionChecker.checkSelfPermission(getActivity(), Manifest.permission.READ_EXTERNAL_STORAGE) &&
+                    PermissionChecker.checkSelfPermission(getActivity(), Manifest.permission.WRITE_CALENDAR) &&
+                    PermissionChecker.checkSelfPermission(getActivity(), Manifest.permission.SYSTEM_ALERT_WINDOW)
+
+            ) {
+            } else {
+                PermissionChecker.requestPermissions(getActivity(), new String[]{
+                        Manifest.permission.CAPTURE_AUDIO_OUTPUT,
+//                        Manifest.permission.CAMERA,
+                        Manifest.permission.READ_PHONE_STATE,
+                        Manifest.permission.WRITE_CALENDAR,
+                        Manifest.permission.READ_EXTERNAL_STORAGE,
+                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                        Manifest.permission.SYSTEM_ALERT_WINDOW}, 1);
+
+            }
+        }
+
     }
+    public boolean locationEnable() {
+        return EasyPermissions.hasPermissions(getContext(), CarmPermissions());
+    }
+
 
     private final List<OrderListBean.Items> orderlist=new ArrayList<>();
     private OrderListBean.Data detailInfo;
@@ -1323,23 +1365,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
     }
     private final List<String> mCurrentSelectedPath = new ArrayList<>();//图片集合
 
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (resultCode == Activity.RESULT_OK) {
-            Log.d("====回掉==","==111=="+mCurrentSelectedPath.size());
 
-//            switch (requestCode) {
-//                case REQUEST_CODE_TAKE_PHOTO:
-//                case REQUEST_CODE_CHOICE_PHOTO:
-//                    if (data != null) {
-//                        photoUri = data.getData();
-//                    }
-////                    doUploadPhoto(photoUri);
-//                    break;
-//            }
-        }
-    }
     @SuppressLint("CheckResult")
     private void doUploadPhoto(Uri photoUri,int imgposinon) {
         DialogUtil.showLoadingDialog(getContext());
@@ -1397,126 +1423,10 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
-    public static String fileBase64String(String path){
-        String base64 = null;
-        InputStream in = null;
-        try {
-            in = new FileInputStream(path);
-            byte[] bytes = new byte[in.available()];
-            int length = in.read(bytes);
-            base64 = Base64.encodeToString(bytes, 0, length, Base64.NO_WRAP);
-        } catch (FileNotFoundException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        } catch (IOException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        } finally {
-            try {
-                if (in != null) {
-                    in.close();
-                }
-            } catch (IOException e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
-            }
-        }
-        return base64;
-    }
 
-    //添加图片
-    private void addImage() {
-        QuickPopupBuilder.with(getContext())
-                .contentView(R.layout.popup_choice_picture_source)
-                .config(new QuickPopupConfig()
-                        .gravity(Gravity.BOTTOM)
-                        .withShowAnimation(SimpleAnimationUtils.getTranslateVerticalAnimation(1f, 0f, 400))
-                        .withDismissAnimation(SimpleAnimationUtils.getTranslateVerticalAnimation(0, 1f, 400))
-                        .withClick(R.id.btn_cancel, null, true)
-                        .withClick(R.id.tv_take_photo, v -> {
-                            doTakePhotoWithVerifyPermissions();
-                        }, true)
-                        .withClick(R.id.tv_choice_photo, v -> {
-                            doChoicePhotoWithVerifyPermissions();
-                        }, true)
-                )
-                .show();
-    }
 
-    private void doTakePhotoWithVerifyPermissions() {
-        Dexter.withActivity(getActivity())
-                .withPermissions(
-                        Manifest.permission.CAMERA,
-                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                        Manifest.permission.READ_EXTERNAL_STORAGE)
-                .withListener(new BaseMultiplePermissionsListener() {
-                    @Override
-                    public void onPermissionsChecked(MultiplePermissionsReport report) {
-                        super.onPermissionsChecked(report);
-                        if (report.areAllPermissionsGranted()) {
-                            doTakePhoto();
-                        }
-                    }
-                })
-                .check();
-    }
 
-    private void doTakePhoto() {
-        Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-        // Ensure that there's a camera activity to handle the intent
-        if (takePictureIntent.resolveActivity(getContext().getPackageManager()) != null) {
-            // Create the File where the photo should go
-            File photoFile = null;
-            try {
-                photoFile = createImageFile();
-            } catch (IOException ex) {
-                // Error occurred while creating the File
-            }
-            // Continue only if the File was successfully created
-            if (photoFile != null) {
-                final String packageName = getContext().getPackageName();
-                photoUri = FileProvider.getUriForFile(getContext(),
-                        packageName + ".fileprovider",
-                        photoFile);
-                takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoUri);
-                startActivityForResult(takePictureIntent, REQUEST_CODE_TAKE_PHOTO);
-            }
-        }
-    }
 
-    private File createImageFile() throws IOException {
-        // Create an image file name
-        String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
-        String imageFileName = "JPEG_" + timeStamp + "_";
-        File storageDir = getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
-        File image = File.createTempFile(
-                imageFileName,  /* prefix */
-                ".jpg",         /* suffix */
-                storageDir      /* directory */
-        );
-
-        Timber.e("File: %s", image.getAbsolutePath());
-
-        return image;
-    }
-
-    private void doChoicePhotoWithVerifyPermissions() {
-        Dexter.withActivity(getActivity())
-                .withPermissions(
-                        Manifest.permission.CAMERA,
-                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                        Manifest.permission.READ_EXTERNAL_STORAGE)
-                .withListener(new BaseMultiplePermissionsListener() {
-                    @Override
-                    public void onPermissionsChecked(MultiplePermissionsReport report) {
-                        super.onPermissionsChecked(report);
-                        if (report.areAllPermissionsGranted()) {
-                            doChoicePhoto();
-                        }
-                    }
-                })
-                .check();
-    }
 
     private void doChoicePhoto() {
         final Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
@@ -1530,13 +1440,14 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         }
         return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
     }
-
+    private boolean checkStoragePermission() {
+        return ContextCompat.checkSelfPermission(getActivity(), Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
+    }
     @Override
     public void onPermissionsGranted(int requestCode, List<String> perms) {
-        Log.d("===perms=1=","=="+perms.toString());
-
-        if (checkStoragePermission(getContext())) {
-            Matisse.from(getActivity())
+        Log.d("===perms=1=",checkStoragePermission(getContext())+"=qq="+perms.toString());
+        if(perms.toString().contains("android.permission.READ_MEDIA_IMAGES")||perms.toString().contains("android.permission.CAMERA")){
+            Matisse.from(this)
                     .choose(MimeType.ofImage(), false)
                     .countable(true)
                     .capture(true)//相机是否使用
@@ -1551,69 +1462,46 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                     .maxOriginalSize(1)
                     .autoHideToolbarOnSingleTap(true)
                     .forResult(Constant.CHOOSE_REQUEST);
-        } else {
-//            Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
-//            startActivityForResult(intent, PERMISSION_CAMERA);
-            Dexter.withActivity(getActivity())
-                    .withPermissions(
-                            Manifest.permission.CAMERA,
-                            Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                            Manifest.permission.READ_EXTERNAL_STORAGE)
-                    .withListener(new BaseMultiplePermissionsListener() {
-                        @Override
-                        public void onPermissionsChecked(MultiplePermissionsReport report) {
-                            super.onPermissionsChecked(report);
-                            Log.d("===report=1=","report=="+report.areAllPermissionsGranted());
-//                            if (report.areAllPermissionsGranted()) {
-                                Matisse.from(getActivity())
-                                        .choose(MimeType.ofImage(), false)
-                                        .countable(true)
-                                        .capture(true)//相机是否使用
-                                        .theme(R.style.Matisse_Dracula)
-                                        .captureStrategy(new CaptureStrategy(true, "cn.walmart.app.fileprovider", "test"))
-                                        .maxSelectable(7- orderlist.get(Phootoposition).getSelectList().size())
-                                        .restrictOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
-                                        .thumbnailScale(0.85f)
-                                        .imageEngine(new NewGlideEngine())
-                                        .showSingleMediaType(true)
-                                        .originalEnable(true)
-                                        .maxOriginalSize(1)
-                                        .autoHideToolbarOnSingleTap(true)
-                                        .forResult(Constant.CHOOSE_REQUEST);
+        }
+        if (checkStoragePermission(getActivity())) {
+            Log.d("===perms=2=","=qq="+perms.toString());
 
-//                            }
-                        }
-                    })
-                    .check();
+
+        } else {
+            Log.d("===perms=3=","=qq="+perms.toString());
+
+//            Dexter.withActivity(getActivity())
+//                    .withPermissions(
+//                            Manifest.permission.CAMERA,
+//                            Manifest.permission.WRITE_EXTERNAL_STORAGE,
+//                            Manifest.permission.READ_MEDIA_IMAGES,
+//                            Manifest.permission.READ_EXTERNAL_STORAGE)
+//                    .withListener(new BaseMultiplePermissionsListener() {
+//                        @Override
+//                        public void onPermissionsChecked(MultiplePermissionsReport report) {
+//                            super.onPermissionsChecked(report);
+//                            Log.d("===report=1=","report=="+report.areAllPermissionsGranted());
+////                            if (report.areAllPermissionsGranted()) {
+//
+//
+////                            }
+//                        }
+//                    })
+//                    .check();
 
         }
     }
 
     @Override
     public void onPermissionsDenied(int requestCode, List<String> perms) {
-        Log.d("===perms==","=="+perms.toString());
+        Log.d("===perms=22=",checkStoragePermission(App.getInstance())+"==000"+perms.toString());
         if (checkStoragePermission(getContext())) {
-            Dexter.withActivity(getActivity())
-                    .withPermissions(
-                            Manifest.permission.CAMERA,
-                            Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                            Manifest.permission.READ_EXTERNAL_STORAGE)
-                    .withListener(new BaseMultiplePermissionsListener() {
-                        @Override
-                        public void onPermissionsChecked(MultiplePermissionsReport report) {
-                            super.onPermissionsChecked(report);
-                            Log.d("===report=2=","report=="+report.areAllPermissionsGranted());
-                            if (report.areAllPermissionsGranted()) {
+            Log.d("===perms=22=","==xx"+perms.toString());
 
-
-                            }
-                        }
-                    })
-                    .check();
         } else {
-//            Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-//            intent.setData(Uri.parse("package:" + getContext().getPackageName()));
-//            startActivity(intent);
+            Log.d("===perms=22=","==vv=="+perms.toString());
+
+
         }
     }
     @Override

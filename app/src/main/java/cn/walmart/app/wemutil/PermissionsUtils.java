@@ -35,9 +35,9 @@ public class PermissionsUtils {
     private static PermissionsUtils permissionsUtils;
 
     public static PermissionsUtils getInstance(Fragment fragment,OnPermissionListener listener) {
-        if (permissionsUtils == null){
+//        if (permissionsUtils == null){
             permissionsUtils = new PermissionsUtils(fragment, listener);
-        }
+//        }
         return permissionsUtils;
     }
 
@@ -50,6 +50,12 @@ public class PermissionsUtils {
     public static String[] necessaryPermissions() {
         return new String[]{Manifest.permission.ACCESS_COARSE_LOCATION,
                 Manifest.permission.ACCESS_FINE_LOCATION};
+    }
+    public static String[] CarmPermissions() {
+        return new String[]{Manifest.permission.CAMERA,
+                Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                Manifest.permission.READ_MEDIA_IMAGES,
+                Manifest.permission.READ_EXTERNAL_STORAGE};
     }
 
     public void showPermissionDialog(int type) {
@@ -97,7 +103,7 @@ public class PermissionsUtils {
         }
     }
 
-    private boolean isHasPermission(int type) {
+    public static boolean isHasPermission(int type) {
         String[] per = getPermission(type);
         if (per != null){
             return EasyPermissions.hasPermissions(App.getInstance(),per);
@@ -106,7 +112,7 @@ public class PermissionsUtils {
         }
     }
 
-    private String[] getPermission(int type){
+    private static String[] getPermission(int type){
         String[] permissionPerm;
         switch (type) {
             case PERMISSION_CALL_PHONE:
@@ -117,7 +123,9 @@ public class PermissionsUtils {
                                 Manifest.permission.ACCESS_FINE_LOCATION};
                 break;
             case PERMISSION_CAMERA:
-                permissionPerm = new String[]{Manifest.permission.CAMERA, Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                permissionPerm = new String[]{Manifest.permission.CAMERA,
+                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                        Manifest.permission.READ_MEDIA_IMAGES,
                                 Manifest.permission.READ_EXTERNAL_STORAGE};
                 break;
             case PERMISSION_READ_WRITE:

@@ -174,7 +174,7 @@
                     android:paddingLeft="2dp"
                     android:paddingRight="2dp"
                     android:textColor="#ff888e91"
-                    android:textSize="11sp"
+                    android:textSize="11dp"
                     android:visibility="gone" />
 
                 <LinearLayout
