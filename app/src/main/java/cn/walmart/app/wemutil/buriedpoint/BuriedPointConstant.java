@@ -43,5 +43,6 @@ public class BuriedPointConstant {
     // 分类页商品加购 name
     public static final String name_add_to_cart = "add_to_cart";
 
+    // 曝光
     public static final String type_view = "view";
 }

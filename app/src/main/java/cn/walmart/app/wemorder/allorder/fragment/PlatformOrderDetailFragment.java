@@ -3246,7 +3246,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                                     Log.d("====","==取消=="+result.getMessage()+"=="+result.getData());
                                     hideLoading();
                                     if(!isCheckedAdd){
-                                        showToast(result.getMessage());
+//                                        showToast(result.getMessage());
+                                        showToast("订单已取消");
+
                                     }
                                     getGoodList();
                                 }, throwable -> {

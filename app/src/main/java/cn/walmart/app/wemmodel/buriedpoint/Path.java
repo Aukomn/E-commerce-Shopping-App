@@ -11,6 +11,9 @@ public class Path {
     public String referPageName; // 前向页面名称
     public String referPageId; // 前向页面ID
 
+    public Path() {
+    }
+
     public Path(String pageUrl, String path, String pageName, String pageId) {
         this.pageUrl = pageUrl;
         this.path = path;
