@@ -40,6 +40,7 @@ import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
+import com.google.gson.Gson;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -65,19 +66,28 @@ import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.ParamGoodsExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.event.TabSelectEvent;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
+import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.CenterSmoothScroller;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
+import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemwidget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
@@ -136,6 +146,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     private boolean isGetGoods;
     //是否是最后一个挂件
     private boolean isLastWidgets;
+    private int mPosition;
+    private String componentName = "商品推荐";
 
     public WidgetsTabsProvider(BaseFragment mFragment, CmsHomeAdapter cmsHomeAdapter) {
         this.mFragment = mFragment;
@@ -155,6 +167,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         if (isLastWidgets && canLoadMore) {
             long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
             LogUtils.d(TAG, "moduleId==" + moduleId);
+            componentName = tabs.get(curTabPos).getModules().get(0).getTemplateVariable().getCustomName();
             getGoods(mhelper, String.valueOf(moduleId), false,null);
         }
     }
@@ -172,7 +185,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         pageBgColor = "#F3F5F6";
         tabId = module.getId();
         tabs = templateVariableBean.getTabs();
-
+        mPosition = position;
         isLastWidgets = item.getIsLastWidgets();
         /*defaultColorBean = templateVariableBean.getDefaultColor();
         //activeColorBean = templateVariableBean.getActiveColor();
@@ -223,6 +236,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             LogUtils.d(TAG, "moduleId==" + moduleId);
             if (CmsHomeAdapter.isHttp) {//避免removeItem的时候，接口重复请求
                 isGetGoods = true;
+                componentName = tabs.get(0).getModules().get(0).getTemplateVariable().getCustomName();
                 getGoods(helper, String.valueOf(moduleId), true,tabs.get(0).getModules().get(0).getTemplateVariable());
             }
         }
@@ -383,6 +397,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     switchTab(i);
                     long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
                     LogUtils.d(TAG, "moduleId==" + moduleId);
+                    componentName = tabs.get(curTabPos).getModules().get(0).getTemplateVariable().getCustomName();
                     getGoods(mhelper, String.valueOf(moduleId), true,null);
                     EventBus.getDefault().post(new TabSelectEvent(this, TabSelectEvent.EVENT_TYPE_CHANGED, curTabPos));
                     switch (tabStyle) {
@@ -710,10 +725,12 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                     GoodsListItemBean bean = mGoodsListAdapter.getData().get(i);
                     if (view.getId() == R.id.ivPicture) {
+                        addPoint("tap",i,bean);
                         WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                         widgetsGoodsCommonsHelper.clickItem(String.valueOf(bean.getId()));
                     } else if (view.getId() == R.id.ivAddBtn) {
                         if (bean.getStockNum() > 0) {
+                            addPoint("add",i,bean);
                             if (AccountHelper.getInstance().isLogin()) {
                                 WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                                 int[] rlAddLocation = new int[2];
@@ -779,6 +796,48 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             }
         }
 
+    }
+    /**
+     * 添加埋点--点击--推荐商品
+     */
+    private void addPoint(String type, int index, GoodsListItemBean bean){
+        ParamGoodsExt paramExt = new ParamGoodsExt();
+        paramExt.setComponent_id(BuriedHomeComponent.module_recommend_goods);
+        paramExt.setComponent_name(BuriedHomeComponent.module_name_recommend_goods);
+        paramExt.setComponent_index(mPosition+2);
+        paramExt.setComponent_title(componentName);
+        paramExt.setTab_1(tabs.get(curTabPos).getTitle());
+        paramExt.setTab_1_index(curTabPos+1);
+        paramExt.setUpc(bean.getId()+"");
+        paramExt.setUpc_name(bean.getFirstName());
+        paramExt.setUpc_index((index+1)+"");
+        paramExt.setUpc_type(0);
+        paramExt.setUpc_biztype(bean.getDeliveryType()+"");
+        paramExt.setSpu_id("");
+        paramExt.setSpu_name("");
+        paramExt.setOriginal_price(bean.getStrikePrice());
+        paramExt.setCurrent_price(bean.getPrice());
+        /*RecommendService rs = new RecommendService();
+        rs.setRequest_id("");
+        rs.setTrace_id("");
+        rs.setAlg_id("");
+        paramExt.setRecommend_service(rs);*/
+        Gson gson = new Gson();
+        String param = gson.toJson(paramExt);
+        String eventType = "";
+        String eventName = "";
+        if ("tap".equals(type)){
+            eventType = "trigger_sku_component";
+            eventName = "tap_sku_card";
+        }else if ("add".equals(type)){
+            eventType = "add_to_cart";
+            eventName = "add_to_cart";
+        }else {
+            eventType = "expose_sku_component";
+            eventName = "view_sku_card";
+        }
+        BuriedPointUtil.getInstance().addPoint(eventType, eventName,
+                param,new Path("", BuriedPointConstantPath.homePage,"",""));
     }
 
     private SpannableString getPrice(String price) {
