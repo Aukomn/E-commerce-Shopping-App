@@ -7,7 +7,8 @@ public class BuriedPointConstant {
     // app退出后启动时
     public static final String app_launch = "app_launch";
     // app退到后台或者失去焦点
-    public static final String exit_wxapp = "exit_wxapp";
+    public static final String exit_app = "exit_wxapp";
+
 
 
     // 用户进入浏览页时
@@ -45,4 +46,10 @@ public class BuriedPointConstant {
 
     // 曝光
     public static final String type_view = "view";
+
+    public static final String desktop="desktop";
+    public static final String deeplink="deeplink";
+    public static final String other="other";
+
+
 }
