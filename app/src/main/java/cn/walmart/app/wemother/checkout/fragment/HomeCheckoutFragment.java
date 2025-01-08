@@ -21,6 +21,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.CheckBox;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -407,6 +408,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     //传过来的备注信息
     String reMake;
+    private EditText reMakeEditText;
     //最佳优惠
     List<String> bestCouponList = new ArrayList<>();
     boolean isBestCoupon;
@@ -558,9 +560,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             }
 
             @Override
-            public void onItemRemark(WalmartCheckoutBean item, String remark) {
+            public void onItemRemark(WalmartCheckoutBean item, String remark, EditText editText) {
                 orderId = item.getOrderId();
                 reMake = remark;
+                reMakeEditText=editText;
             }
         });
 
@@ -2646,6 +2649,14 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             if (!StringUtil.isEmpty(reMake)) {
                 remarkUpdate();
             } else {
+                if(reMakeEditText!=null&&reMakeEditText.getText()!=null){
+                    var text=reMakeEditText.getText().toString();
+                    if(!TextUtils.isEmpty(text)) {
+                        reMake=text;
+                        remarkUpdate();
+                        return;
+                    }
+                }
                 reMake = "";
                 remarkUpdate();
             }

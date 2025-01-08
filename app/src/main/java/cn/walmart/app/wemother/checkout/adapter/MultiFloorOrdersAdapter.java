@@ -7,6 +7,7 @@ import android.text.TextWatcher;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
@@ -186,7 +187,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             public void afterTextChanged(Editable s) {
                 if (!isTextChangedProgrammatically) {
                     String reMake = etRemark.getText().toString();
-                    callBackListener.onItemRemark(item, reMake);
+                    callBackListener.onItemRemark(item, reMake,etRemark);
                     Log.d("mike_","item.getOrderId:"+item.getOrderId() +" remake:"+reMake);
                     setReMake(reMake,item);
                 }
@@ -353,7 +354,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         //item点击
         void onItemClick(WalmartCheckoutBean.EstimateTimeList data, WalmartCheckoutBean item);
         void onItemPosition(WalmartCheckoutBean item);
-        void onItemRemark(WalmartCheckoutBean item, String remark);
+        void onItemRemark(WalmartCheckoutBean item, String remark, EditText editText);
     }
 
     public class OrderGoodsItemAdapter extends BaseQuickAdapter<WalmartCheckoutBean.SplitOrderInformation, BaseViewHolderExt> {
