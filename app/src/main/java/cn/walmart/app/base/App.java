@@ -118,7 +118,7 @@ public class App extends Application {
 
         random16();
 
-//        initBuriedPointUtil();
+        initBuriedPointUtil();
     }
 
     //生成16位随机数 //未登录时传sessionId，登录传ut
