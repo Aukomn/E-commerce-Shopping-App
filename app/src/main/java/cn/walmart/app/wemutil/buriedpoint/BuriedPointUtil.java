@@ -32,6 +32,7 @@ import java.util.concurrent.Executors;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.buriedpoint.BuriedPoint;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 
@@ -81,8 +82,8 @@ public class BuriedPointUtil {
      * @param eventType 事件类型
      * @param eventName 事件名称
      */
-    public void addPoint(String eventType, String eventName) {
-        addPoint(eventType, eventName, "");
+    public void addPoint(String eventType, String eventName, Path path) {
+        addPoint(eventType, eventName, "",path);
     }
 
     /**
@@ -91,21 +92,21 @@ public class BuriedPointUtil {
      * @param eventName 事件名称
      * @param paramExt 扩展字段，必须是json格式
      */
-    public void addPoint(String eventType, String eventName, String paramExt) {
+    public void addPoint(String eventType, String eventName, String paramExt, Path path) {
         BuriedPoint buriedPoint = new BuriedPoint();
         buriedPoint.eventType = eventType;
         buriedPoint.eventName = eventName;
         if (!TextUtils.isEmpty(paramExt) && isJson(paramExt)) {
             buriedPoint.paramExt = paramExt;
         }
-        addPoint(buriedPoint);
+        addPoint(buriedPoint,path);
     }
 
     /**
      *  上报埋点
      * @param buriedPoint 事件对象
      */
-    public void addPoint(BuriedPoint buriedPoint) {
+    private void addPoint(BuriedPoint buriedPoint,Path path) {
         pointList.add(buriedPoint);
         saveToFile(buriedPoint);
         if (!isSending && pointList.size() >= count) {
