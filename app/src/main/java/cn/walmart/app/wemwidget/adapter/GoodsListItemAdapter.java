@@ -89,7 +89,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         //Glide.with(mContext).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
 //            ivPic.setImageResource(R.drawable.image_product_placeholder);
 
-        Glide.with(mContext).load(item.getPictureUrl() + "?eo-img.resize=w/200")
+        Glide.with(mContext).load(item.getPictureUrl() + "?eo-img.format=webp&eo-img.resize=w/200")
                 .placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder)
                 .addListener(new RequestListener<Drawable>() {
                     @Override
