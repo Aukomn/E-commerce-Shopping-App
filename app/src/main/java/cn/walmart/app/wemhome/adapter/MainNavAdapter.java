@@ -33,8 +33,14 @@ import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
  */
 public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseViewHolder> {
 
-    public MainNavAdapter(int layoutResId) {
+    private int bigSize = 0;
+    private int mPosition;
+    private String componentName = "图文导航";
+    public MainNavAdapter(int layoutResId,int bigSize,int mPosition,String componentName) {
         super(layoutResId);
+        this.bigSize = bigSize;
+        this.mPosition = mPosition;
+        this.componentName = componentName;
     }
 
     @Override
@@ -81,10 +87,10 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
         ParamExt paramExt = new ParamExt();
         paramExt.setComponent_id(BuriedHomeComponent.module_nav);
         paramExt.setComponent_name(BuriedHomeComponent.module_name_nav);
-        paramExt.setComponent_index(1);
-        paramExt.setComponent_title("");
+        paramExt.setComponent_index(mPosition+1);
+        paramExt.setComponent_title(componentName);
         //小金刚需要加上大金刚的总数量？
-        paramExt.setElement_index(holder.getLayoutPosition());
+        paramExt.setElement_index(bigSize+holder.getLayoutPosition()+1);
         paramExt.setElement_name(item.getName());
         if (item.getLink()!= null){
             paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(item.getLink()));

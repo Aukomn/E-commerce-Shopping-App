@@ -28,11 +28,15 @@ import cn.walmart.app.wemwidget.NoScrollLayoutManager;
 public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdapterBean>, BaseViewHolder> {
     private final MainNavOnClick clickListener;
     private final int clown;
+    private int mPosition;
+    private String componentName = "图文导航";
 
-    public MainNavigationListAdapter(int clown, MainNavOnClick listener) {
+    public MainNavigationListAdapter(int clown, MainNavOnClick listener,int mPosition,String componentName) {
         super(R.layout.wem_item_main_nav_list);
         this.clown = clown;
         clickListener = listener;
+        this.mPosition = mPosition;
+        this.componentName = componentName;
     }
 
     @Override
@@ -64,9 +68,9 @@ public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdap
 
             MainNavAdapter mAdapter = null;
             if (clown > 4) {
-                mAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav2);
+                mAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav2,0,mPosition,componentName);
             } else {
-                mAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav);
+                mAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav,0,mPosition,componentName);
             }
             childList.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(12f), space));
             mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
@@ -75,8 +79,8 @@ public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdap
                 ParamExt paramExt = new ParamExt();
                 paramExt.setComponent_id(BuriedHomeComponent.module_nav);
                 paramExt.setComponent_name(BuriedHomeComponent.module_name_nav);
-                paramExt.setComponent_index(1);
-                paramExt.setComponent_title("");
+                paramExt.setComponent_index(mPosition+1);
+                paramExt.setComponent_title(componentName);
                 paramExt.setElement_index(i);
                 paramExt.setElement_name(bean.getName());
                 if (bean.getLink()!= null){

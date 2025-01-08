@@ -56,6 +56,8 @@ import cn.walmart.app.wemwidget.RefBean;
  */
 public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
     private final BaseFragment mFragment;
+    private int mPosition;
+    private String componentName = "图文导航";
 
     public MainNavigationProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;
@@ -83,6 +85,8 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
         RecyclerView rvBig = helper.getView(R.id.rv_big_function);
         RecyclerView rvSmall = helper.getView(R.id.rv_small_function);
         TemplateVariableBean data = item.getModuleListBean().getTemplateVariable();
+        mPosition = position;
+        componentName = data.getCustomName();
         //获取整体主题样式
         int bgMarginHor = Integer.parseInt(data.getPageMargin());//左右边距
         int bgMarginTop = Integer.parseInt((TextUtils.isEmpty(data.getMarginTop()))? "0":data.getMarginTop());
@@ -165,7 +169,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                     public void onClick(MainNavAdapterBean bean) {
                         LinkDataUtil.setLinkClick(mFragment, bean.getLink());
                     }
-                });
+                },mPosition,componentName);
                 rvBig.setLayoutManager(new NoScrollLayoutManager(mContext));
                 rvBig.setAdapter(listAdapter);
                 //根据行数，将list拆分为多个list
@@ -195,7 +199,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                 if (smallList.size() > 5){
                     LinearLayoutManager lm = new LinearLayoutManager(mContext,RecyclerView.HORIZONTAL,false);
                     rvSmall.setLayoutManager(lm);
-                    smallAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav_small2);
+                    smallAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav_small2,bigList.size(),mPosition,componentName);
                 }else{
                     GridLayoutManager lm = new GridLayoutManager(mContext,smallList.size(), RecyclerView.VERTICAL,false);
                     rvSmall.setLayoutManager(lm);
@@ -203,7 +207,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                         GridItemDecoration itemDecoration = new GridItemDecoration(getHorizontalSpace(smallList.size()),0);
                         rvSmall.addItemDecoration(itemDecoration);
                     }
-                    smallAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav_small);
+                    smallAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav_small,bigList.size(),mPosition,componentName);
                 }
                 smallAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
                     MainNavAdapterBean bean = smallAdapter.getData().get(i);
