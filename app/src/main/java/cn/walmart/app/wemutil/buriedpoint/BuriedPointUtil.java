@@ -18,7 +18,6 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.security.SecureRandom;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -70,27 +69,24 @@ public class BuriedPointUtil {
 
     private ExecutorService executor;
 
-
-    private final char[] DIGITS = "0123456789".toCharArray();
-    private final char[] UPPERCASE_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".toCharArray();
-    private final char[] LOWERCASE_LETTERS = "abcdefghijklmnopqrstuvwxyz".toCharArray();
-
-
-
     /**
      * 上报埋点
+     *
      * @param eventType 事件类型
      * @param eventName 事件名称
+     * @param path 页面信息
      */
     public void addPoint(String eventType, String eventName, Path path) {
-        addPoint(eventType, eventName, "",path);
+        addPoint(eventType, eventName, "", path);
     }
 
     /**
      * 上报埋点
+     *
      * @param eventType 事件类型
      * @param eventName 事件名称
-     * @param paramExt 扩展字段，必须是json格式
+     * @param paramExt  扩展字段，必须是json格式
+     * @param path 页面信息
      */
     public void addPoint(String eventType, String eventName, String paramExt, Path path) {
         BuriedPoint buriedPoint = new BuriedPoint();
@@ -99,22 +95,32 @@ public class BuriedPointUtil {
         if (!TextUtils.isEmpty(paramExt) && isJson(paramExt)) {
             buriedPoint.paramExt = paramExt;
         }
-        addPoint(buriedPoint,path);
+        addPoint(buriedPoint, path);
     }
 
     /**
-     *  上报埋点
+     * 上报埋点
+     *
      * @param buriedPoint 事件对象
+     * @param path 页面信息
      */
-    private void addPoint(BuriedPoint buriedPoint,Path path) {
+    private void addPoint(BuriedPoint buriedPoint, Path path) {
         buriedPoint.setPath(path);
+        addPoint(buriedPoint);
+    }
+
+    /**
+     * 上报埋点
+     *
+     * @param buriedPoint 事件对象
+     *
+     */
+    private void addPoint(BuriedPoint buriedPoint) {
         saveToFile(buriedPoint);
         if (!isSending && pointList.size() >= count) {
             listSend();
         }
     }
-
-
 
 
     /**
@@ -265,26 +271,6 @@ public class BuriedPointUtil {
         Date currentDate = new Date();
         return sdf.format(currentDate);
     }
-
-    public String generate16BitRandomNumber() {
-        long timestamp = System.currentTimeMillis();
-        SecureRandom random = new SecureRandom();
-        random.setSeed(timestamp);
-
-        StringBuilder sb = new StringBuilder(16);
-        for (int i = 0; i < 16; i++) {
-            int randomValue = random.nextInt(62);  // 总共有10个数字 + 26个大写字母 + 26个小写字母 = 62种可能
-            if (randomValue < 10) {
-                sb.append(DIGITS[randomValue]);
-            } else if (randomValue < 36) {
-                sb.append(UPPERCASE_LETTERS[randomValue - 10]);
-            } else {
-                sb.append(LOWERCASE_LETTERS[randomValue - 36]);
-            }
-        }
-        return sb.toString();
-    }
-
 
     public boolean isJson(String jsonString) {
         Gson gson = new Gson();
