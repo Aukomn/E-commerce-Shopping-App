@@ -1054,7 +1054,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .cartWalmart("1", "1", "", ShareInfo.getInstance().getProvinceCode() == null ? "310000" : ShareInfo.getInstance().getProvinceCode(), ShareInfo.getInstance().getCityCode() != null ? ShareInfo.getInstance().getCityCode() : "310000",
-                        ShareInfo.getInstance().getAreaCode(), latLng != null ? "" + latLng.longitude : "114.012133", latLng != null ? "" + latLng.latitude : "22.544656", ShareInfo.getInstance().getAddressId())
+                        ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner(), latLng != null ? "" + latLng.longitude : "114.012133", latLng != null ? "" + latLng.latitude : "22.544656", ShareInfo.getInstance().getAddressId())
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
