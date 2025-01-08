@@ -645,7 +645,7 @@ public class CategoryFragment extends BaseFragment {
         productAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             isPositionerSuccess = true;
 
-            CategoryProductEntity item = (CategoryProductEntity)baseQuickAdapter.getItem(position);
+            CategoryProductEntity item = (CategoryProductEntity) baseQuickAdapter.getItem(position);
             CategoryEntity.CategoryList primaryBean = primaryCategoryAdapter.getData().get(firstIndex);
             SecondaryCategoryEntity secondaryBean = secondaryCategoryAdapter.getData().get(secondIndex);
             SecondaryCategoryEntity threeBean = threeCategoryAdapter.getData().get(threeIndex);
@@ -835,6 +835,35 @@ public class CategoryFragment extends BaseFragment {
             @Override
             public void onRefresh(@NonNull RefreshLayout refreshLayout) {
                 refresh(refreshLayout);
+            }
+        });
+
+        binding.rvProduct.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
+                super.onScrollStateChanged(recyclerView, newState);
+                if (newState == RecyclerView.SCROLL_STATE_IDLE) {
+                    LinearLayoutManager layoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
+                    int firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition();
+                    int lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition();
+                    Log.e("addOnScrollListener", "firstVisibleItemPosition=" + firstVisibleItemPosition + " &lastVisibleItemPosition=" + lastVisibleItemPosition);
+                    if (firstVisibleItemPosition < lastVisibleItemPosition && lastVisibleItemPosition < productAdapter.getItemCount()) {
+                        for (int position = firstVisibleItemPosition; position < lastVisibleItemPosition; position++) {
+                            CategoryProductEntity item = productAdapter.getItem(position);
+                            CategoryEntity.CategoryList primaryBean = primaryCategoryAdapter.getData().get(firstIndex);
+                            SecondaryCategoryEntity secondaryBean = secondaryCategoryAdapter.getData().get(secondIndex);
+                            SecondaryCategoryEntity threeBean = threeCategoryAdapter.getData().get(threeIndex);
+                            ViewTapAddBuriedPoint data = new ViewTapAddBuriedPoint("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", "", item.strikeThroughPrice == null ? "" : String.valueOf(item.strikeThroughPrice), (item.hermesPrice != null && item.hermesPrice > 0) ? String.valueOf(item.hermesPrice) : String.valueOf(item.salePriceWithTax), String.valueOf(params.getSortBy()), "", String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
+                            Path path;
+                            if (showBack) {
+                                path = new Path("", BuriedPointConstantPath.classification, "", "");
+                            } else {
+                                path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
+                            }
+                            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_trigger_sku_component, BuriedPointConstant.name_tap_sku_card, GsonUtils.toJson(data), path);
+                        }
+                    }
+                }
             }
         });
     }
