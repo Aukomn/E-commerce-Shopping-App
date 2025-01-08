@@ -13,9 +13,17 @@ import androidx.annotation.NonNull;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+import com.google.gson.Gson;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemhome.bean.MainNavAdapterBean;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemutil.LinkDataUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 
 /**
  * 首页金刚区Item
@@ -66,5 +74,17 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
         }else {
             Glide.with(mContext).load(item.getIcon()).into(iv);
         }
+        //曝光埋点
+        ParamExt paramExt = new ParamExt();
+        paramExt.setComponent_id("navigationTabModule");
+        paramExt.setComponent_name("图文导航");
+        paramExt.setElement_index(holder.getLayoutPosition());
+        if (item.getLink()!= null){
+            paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(item.getLink()));
+            paramExt.setTarget_page_id(item.getLink().getData());
+        }
+        Gson gson = new Gson();
+        String param = gson.toJson(paramExt);
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_view, BuriedHomeComponent.module_nav,param,new Path("", BuriedPointConstantPath.homePage,"",""));
     }
 }

@@ -40,4 +40,6 @@ public class BuriedPointConstant {
     public static final String name_view_sku_card = "view_sku_card";
     // 分类页商品加购 name
     public static final String name_tap_sku_card = "tap_sku_card";
+
+    public static final String type_view = "view";
 }
