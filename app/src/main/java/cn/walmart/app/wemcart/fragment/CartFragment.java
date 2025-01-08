@@ -450,7 +450,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 }
                 // 编辑 - 底部删除
                 new PromptNewPopup(getContext())
-                        .setContent("删除已勾选的商品")
+                        .setTitle("删除已勾选的商品")
                         .setLeftText("取消")
                         .setRightText("删除")
                         .withRightClick(new View.OnClickListener() {
@@ -1024,6 +1024,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     assert getParentFragment() != null;
                     ((SupportFragment) getParentFragment()).start(AddressEditFragment.newInstance(null));
                 })
+                .withCloseClick(view -> {
+                    if (notLocationDialog != null) {
+                        notLocationDialog.dismiss();
+                    }
+                })
                 .setNewDismiss(false);
         notLocationDialog.showPopupWindow();
     }
@@ -1049,7 +1054,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .cartWalmart("1", "1", "", ShareInfo.getInstance().getProvinceCode() == null ? "310000" : ShareInfo.getInstance().getProvinceCode(), ShareInfo.getInstance().getCityCode() != null ? ShareInfo.getInstance().getCityCode() : "310000",
-                        ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner(), latLng != null ? "" + latLng.longitude : "114.012133", latLng != null ? "" + latLng.latitude : "22.544656", ShareInfo.getInstance().getAddressId())
+                        ShareInfo.getInstance().getAreaCode(), latLng != null ? "" + latLng.longitude : "114.012133", latLng != null ? "" + latLng.latitude : "22.544656", ShareInfo.getInstance().getAddressId())
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -1120,14 +1125,14 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         firstItemAdapter = new FirstItemAdapter(mList);
                         rvListOne.setAdapter(firstItemAdapter);
 
-                        int[] positionHeight = new int[4];
-                        move(scroll.getScrollY(),positionHeight);
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                            scroll.setOnScrollChangeListener((View.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
-
-                                move(scrollY,positionHeight);
-                            });
-                        }
+//                        int[] positionHeight = new int[4];
+//                        move(scroll.getScrollY(),positionHeight);
+//                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+//                            scroll.setOnScrollChangeListener((View.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
+//
+//                                move(scrollY,positionHeight);
+//                            });
+//                        }
 
 
                         state = new boolean[mList.size()];
@@ -1176,6 +1181,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         mEditCB.setVisibility(View.INVISIBLE);
 
                         discount_money.setText("已减¥" + "0.00");
+                        discount_money.setVisibility(View.GONE);
                         Log.e("购物车", "firstItemAdapter==null");
                         firstItemAdapter.replaceData(mList);
 //                        bindEmptyView();
@@ -1184,6 +1190,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         mEditCB.setVisibility(View.VISIBLE);
                         String priceValue = MoneyTextUtils.formatPriceValue(result.getCartSummary().getTotalAmount() + "", true);
                         totalPrice.setText(PriceTextUtil.changTVsize(priceValue));
+                        if(result.getCartSummary().getTotalDiscountAmount()==0){
+                            discount_money.setVisibility(View.GONE);
+                        }
                         discount_money.setText("已减¥" + PriceUtils.zHuan22(result.getCartSummary().getTotalDiscountAmount()));
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");

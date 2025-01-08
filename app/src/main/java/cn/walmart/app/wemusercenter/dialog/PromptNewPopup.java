@@ -138,7 +138,24 @@ public class PromptNewPopup extends BasePopupWindow {
         withRightClick(listener, true);
         return this;
     }
+    public PromptNewPopup withCloseClick(View.OnClickListener listener) {
+        withCloselick(listener, true);
+        return this;
+    }
 
+    public PromptNewPopup withCloselick(View.OnClickListener listener, boolean dismissWhenClick) {
+        findViewById(R.id.btn_close_add).setVisibility(View.VISIBLE);
+        findViewById(R.id.btn_close_add).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                listener.onClick(v);
+                if (dismissWhenClick) {
+                    dismiss();
+                }
+            }
+        });
+        return this;
+    }
     public PromptNewPopup withRightClick(View.OnClickListener listener, boolean dismissWhenClick) {
         findViewById(R.id.tv_right).setOnClickListener(new View.OnClickListener() {
             @Override
