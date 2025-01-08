@@ -1030,7 +1030,7 @@ public interface ApiService2 {
             @Query("provinceCode") String provinceCode,
             @Query("cityCode") String cityCode,
             @Query("regionCode") String regionCode,
-            @Query("positioner") String positioner,
+//            @Query("positioner") String positioner,
             @Query("longitude") String longitude,
             @Query("latitude") String latitude,
             @Query("userAddressId") String userAddressId
