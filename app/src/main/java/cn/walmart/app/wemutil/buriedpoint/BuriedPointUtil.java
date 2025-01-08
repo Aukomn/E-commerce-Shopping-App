@@ -107,7 +107,7 @@ public class BuriedPointUtil {
      * @param buriedPoint 事件对象
      */
     private void addPoint(BuriedPoint buriedPoint,Path path) {
-        pointList.add(buriedPoint);
+        buriedPoint.setPath(path);
         saveToFile(buriedPoint);
         if (!isSending && pointList.size() >= count) {
             listSend();

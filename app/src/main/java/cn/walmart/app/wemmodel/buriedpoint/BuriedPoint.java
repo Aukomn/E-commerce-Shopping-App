@@ -145,6 +145,17 @@ public class BuriedPoint {
         }
     }
 
+    public void setPath(Path path) {
+        pageUrl = path.pageUrl;
+        this.path = path.path;
+        pageName = path.pageName;
+        pageId = path.pageId;
+        referPageUrl = path.referPageUrl;
+        referPath = path.referPath;
+        referPageName = path.referPageName;
+        referPageId = path.referPageId;
+    }
+
 
     public String getEventType() {
         return eventType;
