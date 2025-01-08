@@ -1125,14 +1125,14 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         firstItemAdapter = new FirstItemAdapter(mList);
                         rvListOne.setAdapter(firstItemAdapter);
 
-                        int[] positionHeight = new int[4];
-                        move(scroll.getScrollY(),positionHeight);
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                            scroll.setOnScrollChangeListener((View.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
-
-                                move(scrollY,positionHeight);
-                            });
-                        }
+//                        int[] positionHeight = new int[4];
+//                        move(scroll.getScrollY(),positionHeight);
+//                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+//                            scroll.setOnScrollChangeListener((View.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
+//
+//                                move(scrollY,positionHeight);
+//                            });
+//                        }
 
 
                         state = new boolean[mList.size()];
