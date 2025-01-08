@@ -140,7 +140,6 @@ public abstract class BaseFragment extends SupportFragment implements LifecycleP
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         mRootView = inflater.inflate(getLayoutId(), container, false);
-
         mUnbinder = ButterKnife.bind(this, mRootView);
 
         return mRootView;

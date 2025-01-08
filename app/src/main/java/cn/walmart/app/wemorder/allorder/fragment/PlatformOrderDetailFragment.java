@@ -7,11 +7,15 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Handler;
 import android.text.Html;
 import android.text.SpannableString;
+import android.text.Spanned;
 import android.text.TextUtils;
+import android.text.style.AbsoluteSizeSpan;
+import android.text.style.StyleSpan;
 import android.util.ArrayMap;
 import android.util.Base64;
 import android.util.Log;
@@ -31,6 +35,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.text.HtmlCompat;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -1578,22 +1583,22 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     // 这里可以添加你的逻辑代码
                     // 例如，检查scrollY值来判断NestedScrollView是否滑动到顶部或底部
                     if (scrollY <=60) {
-                        StatusTopBar(true);
                         if(ly_title_bar!=null){
+                            StatusTopBar(true);
                             ly_title_bar.setBackgroundColor(Color.parseColor("#00000000"));
                         }
                         // NestedScrollView滑动到了顶部
                     }else {
-                        StatusTopBar(false);
                         if(ly_title_bar!=null){
+                            StatusTopBar(false);
                             ly_title_bar.setBackgroundColor(Color.parseColor("#F3F5F6"));
                         }
 
                     }
 
                 }else {
-                    StatusTopBar(false);
                     if(ly_title_bar!=null){
+                        StatusTopBar(false);
                         ly_title_bar.setBackgroundColor(Color.parseColor("#F3F5F6"));
                     }
                 }
@@ -2095,9 +2100,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         binding.actionBtns.btnImmediatelyPayment.setVisibility(View.GONE);
         binding.actionBtns.btnConfirmOrder.setVisibility(View.GONE);
         binding.actionBtns.btnBuyAgain.setVisibility(View.GONE);
-        if(result.getHiddenLogisticFlag()==1){//是否隐藏物流轨迹  1-是 0-否
-            binding.viewDelivery.rootLayout.setVisibility(View.GONE);
-        }
+
 
 //        Log.d("===","=getOrderSource="+result.getOrderSource());
 
@@ -2191,7 +2194,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //            marker.setTitle("商家已接单");
 //            marker.showInfoWindow();
 //        }
-        Log.d("====getPaymentChannel==","=="+result.getPaymentChannel());
+//        Log.d("====getPaymentChannel==","=="+result.getPaymentChannel());
         if(!TextUtils.isEmpty(result.getPaymentChannel())&&result.getPaymentChannel().equals("201")){
             ly_invoice.setVisibility(View.GONE);
         }else {
@@ -2491,9 +2494,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     }
 
                 }
+
             }
         }
-
+        Log.d("====LogisticFlag==","=="+result.getHiddenLogisticFlag());
+        if(result.getHiddenLogisticFlag()==1){//是否隐藏物流轨迹  1-是 0-否
+            binding.viewDelivery.rootLayout.setVisibility(View.GONE);
+        }
 //        helper.setGone(R.id.ll_duct, !TextUtils.isEmpty(result.getDeductType()));
         if (!TextUtils.isEmpty(result.getDeductType())) {
             helper.setText(R.id.tv_duct_type, result.getDeductType());
@@ -3407,6 +3414,18 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             }else {
                 tv_qiqtianwuliyou.setVisibility(View.GONE);
             }
+            TextView tv_quehuoMS=helper.getView(R.id.tv_quehuoMS);
+            Log.d("==getLeakGoodsStr=","=="+item.getLeakGoodsStr());
+            if(!TextUtils.isEmpty(item.getLeakGoodsStr())){
+                tv_quehuoMS.setVisibility(View.VISIBLE);
+                String textcon[]=item.getLeakGoodsStr().split("￥");
+                SpannableString spannableString = new SpannableString(item.getLeakGoodsStr());
+                spannableString.setSpan(new AbsoluteSizeSpan(14,true),  textcon[0].length(),  item.getLeakGoodsStr().length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                spannableString.setSpan(new StyleSpan(Typeface.BOLD),  textcon[0].length(),  item.getLeakGoodsStr().length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                tv_quehuoMS.setText( spannableString);
+            }else {
+                tv_quehuoMS.setVisibility(View.GONE);
+            }
             if(detailInfo.getOrderSource()==19){
                 iv_picture.setImageResource(R.mipmap.shengqianka_image);
                 helper.setText(R.id.tv_count,"x"+item.getProductItemNum());
@@ -3447,7 +3466,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             }
             String tmvalue = "";
 
-            Log.d("==333=",item.getReturnIngItemNum()+"=="+item.getReturnSuccessItemNum());
+//            Log.d("==333=",item.getReturnIngItemNum()+"=="+item.getReturnSuccessItemNum());
             if(item.getReturnOrderNum()>1){
                 if(item.getReturnSuccessItemNum()>0){
                     if(item.getReturnSuccessItemNum()==item.getProductItemNum()){

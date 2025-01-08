@@ -114,7 +114,6 @@ import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.PreferenceUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.AllkindTabsPopuWinsow;
 import cn.walmart.app.wemwidget.AnimationNestedScrollView;
 import cn.walmart.app.wemwidget.BadgeValueTextView;
@@ -864,8 +863,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
      */
     public boolean isGpsOPen(Context context) {
         try {
-            android.location.LocationManager locationManager
-                    = (android.location.LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
+            android.location.LocationManager locationManager = (android.location.LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
             return locationManager.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER);
         } catch (Exception e) {
             LogUtil.e("isGpsOPen", e.toString());

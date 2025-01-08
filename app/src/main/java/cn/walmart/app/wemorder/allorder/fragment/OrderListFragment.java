@@ -174,7 +174,6 @@ public class OrderListFragment extends BaseFragment {
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.color_white)
                 .init();
-        Log.i("OrderViewModel", "onSupportVisible");
 
     }
 
