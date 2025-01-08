@@ -23,6 +23,7 @@ import com.amap.api.maps2d.AMapException;
 import com.amap.api.maps2d.model.LatLng;
 import com.amap.api.maps2d.model.LatLngBounds;
 import com.bumptech.glide.Glide;
+import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.single.BasePermissionListener;
@@ -107,7 +108,15 @@ public class DistributionFragment extends BaseFragment {
         southwestLatLng = new LatLng(bottomLat, bottomLng);
         return new LatLngBounds(southwestLatLng, northeastLatLng);
     }
-
+    @Override
+    public void onSupportVisible() {
+        super.onSupportVisible();
+        ImmersionBar.with(this)
+                .titleBarMarginTop(R.id.ly_title_bar)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.color_f7f7f7)
+                .init();
+    }
     @OnClick({R.id.iv_goback,R.id.tv_order_code_copy})
     void onClick(View view) {
         switch (view.getId()) {

@@ -1807,7 +1807,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     e.printStackTrace();
                 }
             } else {
-                change_trans.setVisibility(View.INVISIBLE);
+                if(max_price.getVisibility()==View.GONE){
+                    change_trans.setVisibility(View.INVISIBLE);
+                }else {
+                    change_trans.setVisibility(View.GONE);
+                }
 
             }
 

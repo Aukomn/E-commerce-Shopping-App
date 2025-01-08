@@ -3173,7 +3173,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     }
                 }, throwable -> {
                     hideLoading();
-                    showToast("系统异常");
+//                    showToast("系统异常");
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
