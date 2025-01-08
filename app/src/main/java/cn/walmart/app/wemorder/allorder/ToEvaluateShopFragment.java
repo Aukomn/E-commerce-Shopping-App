@@ -52,7 +52,11 @@ import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
+import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
+import com.karumi.dexter.listener.single.BasePermissionListener;
+import com.karumi.dexter.listener.single.CompositePermissionListener;
+import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.wanglu.photoviewerlibrary.PhotoViewer;
 import com.zhihu.matisse.Matisse;
@@ -73,6 +77,7 @@ import java.io.InputStream;
 import java.lang.reflect.Type;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -105,6 +110,7 @@ import cn.walmart.app.wemusercenter.usercenter.bean.CommentNewAddBean;
 import cn.walmart.app.wemusercenter.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.wemusercenter.usercenter.bean.ShopBiaoQianDataBean;
 import cn.walmart.app.wemusercenter.usercenter.layoutmanage.FlowLayoutNewManager;
+import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.FileUtil;
 import cn.walmart.app.wemutil.GlideUtils;
@@ -620,8 +626,36 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
 //                                    addImage();
                                     Phootoposition=position;
 
-                                    Log.d("===report=1=","report=="+checkStoragePermission());
-
+                                    Log.d("===report=1=","report=="+checkStoragePermission(getActivity()));
+//                                    final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
+//                                            .with(getView(), "权限被拒绝，请授权后使用")
+//                                            .withOpenSettingsButton(R.string.str_opening)
+//                                            .build();
+//                                    Dexter.withActivity(getActivity())
+//                                            .withPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+//                                            .withListener(new CompositePermissionListener(new BasePermissionListener() {
+//                                                @Override
+//                                                public void onPermissionGranted(PermissionGrantedResponse response) {
+//                                                    super.onPermissionGranted(response);
+//                                                    Matisse.from(getActivity())
+//                                                            .choose(MimeType.ofImage(), false)
+//                                                            .countable(true)
+//                                                            .capture(true)//相机是否使用
+//                                                            .theme(R.style.Matisse_Dracula)
+//                                                            .captureStrategy(new CaptureStrategy(true, "cn.walmart.app.fileprovider", "test"))
+//                                                            .maxSelectable(7- orderlist.get(position).getSelectList().size())
+//                                                            .restrictOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
+//                                                            .thumbnailScale(0.85f)
+//                                                            .imageEngine(new NewGlideEngine())
+//                                                            .showSingleMediaType(true)
+//                                                            .originalEnable(true)
+//                                                            .maxOriginalSize(1)
+//                                                            .autoHideToolbarOnSingleTap(true)
+//                                                            .forResult(Constant.CHOOSE_REQUEST);
+//
+//                                                }
+//                                            }, snackbarOnDeniedPermissionListener))
+//                                            .check();
                                     if ( checkStoragePermission(getActivity())) {
                                         Matisse.from(getActivity())
                                                 .choose(MimeType.ofImage(), false)
@@ -680,7 +714,6 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                                             }
                                         }).showPermissionDialog(PERMISSION_CAMERA);
                                     }
-
 
 
                                 }else {
@@ -1440,9 +1473,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         }
         return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
     }
-    private boolean checkStoragePermission() {
-        return ContextCompat.checkSelfPermission(getActivity(), Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
-    }
+
     @Override
     public void onPermissionsGranted(int requestCode, List<String> perms) {
         Log.d("===perms=1=",checkStoragePermission(getContext())+"=qq="+perms.toString());

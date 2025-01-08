@@ -114,8 +114,10 @@ public class BuriedPoint {
         sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
 
         if (AccountHelper.getInstance().isLogin()) {
-            userId = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
-            hid = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
+            if( AccountHelper.getInstance().getUserInfo().getData().getUserInfo()!=null){
+                userId = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
+                hid = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
+            }
         }
 
 //        oaid = "";
