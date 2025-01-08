@@ -787,33 +787,20 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
                 if(checkStoragePermission(getContext())){
                     AppUtil.makeSafePhoneCall(getContext(), phoneCall);
                 }else {
-//                    PermissionsUtils.getInstance(PlatformOrderDetailFragment.this, new PermissionsUtils.OnPermissionListener() {
-//                        @Override
-//                        public void isResult(boolean isSuccess) {
-//                            Log.d("===isSuccess=","=="+isSuccess);
-//                            if(isSuccess){
-//                                AppUtil.makeSafePhoneCall(getContext(), phoneCall);
-//
-//                            }else {
-                                final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
-                                        .with(getView(), "权限被拒绝，请授权后使用")
-                                        .withOpenSettingsButton(R.string.str_opening)
-                                        .build();
+                    PermissionsUtils.getInstance(PlatformOrderDetailFragment.this, new PermissionsUtils.OnPermissionListener() {
+                        @Override
+                        public void isResult(boolean isSuccess) {
+                            Log.d("===isSuccess=","=="+isSuccess);
 
-                                Dexter.withActivity(getActivity())
-                                        .withPermission(Manifest.permission.CALL_PHONE)
-                                        .withListener(new CompositePermissionListener(new BasePermissionListener() {
-                                            @Override
-                                            public void onPermissionGranted(PermissionGrantedResponse response) {
-                                                super.onPermissionGranted(response);
-
-                                                AppUtil.makeSafePhoneCall(getContext(), phone);
-                                            }
-                                        }, snackbarOnDeniedPermissionListener))
-                                        .check();
-//                            }
-//                        }
-//                    }).showPermissionDialog(PERMISSION_CALL_PHONE);
+                            if(isSuccess){
+                                AppUtil.makeSafePhoneCall(getContext(), phoneCall);
+                            }else {
+                                if(popupWindowCall!=null){
+                                    popupWindowCall.dismiss();
+                                }
+                            }
+                        }
+                    }).showPermissionDialog(PERMISSION_CALL_PHONE);
                 }
 
             }
@@ -827,13 +814,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         popupWindowCall.showAtLocation(getActivity().findViewById(R.id.all_linyout),
                 Gravity.BOTTOM, 0, 0);
     }
-    public static boolean checkStoragePermission(Context context) {
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.CALL_PHONE)
-                != PackageManager.PERMISSION_GRANTED) {
-            return false;
-        }
-        return ContextCompat.checkSelfPermission(context, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED;
-    }
+
     private PopupWindow popupWindowCard;
     private int isxuanzheShop;
     //再次购买
@@ -2804,11 +2785,13 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
 
     @Override
     public void onPermissionsDenied(int requestCode, List<String> perms) {
-          final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
+        if(popupWindowCall!=null&&popupWindowCall.isShowing()){
+            popupWindowCall.dismiss();
+        }
+        final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
                                         .with(getView(), "权限被拒绝，请授权后使用")
                                         .withOpenSettingsButton(R.string.str_opening)
                                         .build();
-
              Dexter.withActivity(getActivity())
                      .withPermission(Manifest.permission.CALL_PHONE)
                      .withListener(new CompositePermissionListener(new BasePermissionListener() {

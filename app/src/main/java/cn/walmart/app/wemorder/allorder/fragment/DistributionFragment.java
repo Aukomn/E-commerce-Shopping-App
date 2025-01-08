@@ -1,5 +1,7 @@
 package cn.walmart.app.wemorder.allorder.fragment;
 
+import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CALL_PHONE;
+
 import android.Manifest;
 import android.content.ClipData;
 import android.content.Context;
@@ -30,7 +32,8 @@ import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -45,14 +48,17 @@ import cn.walmart.app.wemorder.orderbean.LogisticInfoDataBean;
 import cn.walmart.app.wemorder.orderbean.TransportDataBean;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.GlideUtils;
+import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
 import cn.walmart.app.wemwidget.adapter.holder.BaseViewHolder;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
+import pub.devrel.easypermissions.EasyPermissions;
+
 /**
  * 配送详情
  */
-public class DistributionFragment extends BaseFragment {
+public class DistributionFragment extends BaseFragment implements EasyPermissions.PermissionCallbacks {
 
     @BindView(R.id.rv_logistics_track)
     RecyclerView rv_logistics_track;
@@ -386,6 +392,7 @@ public class DistributionFragment extends BaseFragment {
     }
 
     private PopupWindow popupWindowCall;
+    private String phoneCall;
     private void ShowCallDialog(String phone){
         if(popupWindowCall!=null){
             if(popupWindowCall.isShowing()){
@@ -407,6 +414,8 @@ public class DistributionFragment extends BaseFragment {
         tv_titlevalue.setVisibility(View.GONE);
         tv_lianxititle.setVisibility(View.GONE);
         tv_callPhone.setText("呼叫 "+phone);
+        phoneCall=phone;
+
         popupWindowCall.setOnDismissListener(new PopupWindow.OnDismissListener() {
             @Override
             public void onDismiss() {
@@ -418,22 +427,25 @@ public class DistributionFragment extends BaseFragment {
         inflateCard.findViewById(R.id.tv_callPhone).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
-                        .with(getView(), "权限被拒绝，请授权后使用")
-                        .withOpenSettingsButton(R.string.str_opening)
-                        .build();
+                if(checkStoragePermission(getContext())){
+                    AppUtil.makeSafePhoneCall(getContext(), phoneCall);
+                }else {
+                    PermissionsUtils.getInstance(DistributionFragment.this, new PermissionsUtils.OnPermissionListener() {
+                        @Override
+                        public void isResult(boolean isSuccess) {
+                            Log.d("===isSuccess=","=="+isSuccess);
 
-                Dexter.withActivity(getActivity())
-                        .withPermission(Manifest.permission.CALL_PHONE)
-                        .withListener(new CompositePermissionListener(new BasePermissionListener() {
-                            @Override
-                            public void onPermissionGranted(PermissionGrantedResponse response) {
-                                super.onPermissionGranted(response);
-
-                                AppUtil.makeSafePhoneCall(getContext(), phone);
+                            if(isSuccess){
+                                AppUtil.makeSafePhoneCall(getContext(), phoneCall);
+                            }else {
+                                if(popupWindowCall!=null){
+                                    popupWindowCall.dismiss();
+                                }
                             }
-                        }, snackbarOnDeniedPermissionListener))
-                        .check();
+                        }
+                    }).showPermissionDialog(PERMISSION_CALL_PHONE);
+                }
+
             }
         });
         inflateCard.findViewById(R.id.tv_cancleBtn).setOnClickListener(new View.OnClickListener() {
@@ -446,8 +458,38 @@ public class DistributionFragment extends BaseFragment {
                 Gravity.BOTTOM, 0, 0);
     }
 
+    @Override
+    public void onPermissionsGranted(int requestCode, List<String> perms) {
+        Log.d("===perms=1=",checkStoragePermission(getContext())+"=qq="+perms.toString());
+        if(perms.toString().contains("android.permission.CALL_PHONE")){
+            AppUtil.makeSafePhoneCall(getContext(), phoneCall);
+        }
+    }
 
+    @Override
+    public void onPermissionsDenied(int requestCode, List<String> perms) {
+        if(popupWindowCall!=null&&popupWindowCall.isShowing()){
+            popupWindowCall.dismiss();
+        }
+        final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
+                .with(getView(), "权限被拒绝，请授权后使用")
+                .withOpenSettingsButton(R.string.str_opening)
+                .build();
+        Dexter.withActivity(getActivity())
+                .withPermission(Manifest.permission.CALL_PHONE)
+                .withListener(new CompositePermissionListener(new BasePermissionListener() {
+                    @Override
+                    public void onPermissionGranted(PermissionGrantedResponse response) {
+                        super.onPermissionGranted(response);
+                        AppUtil.makeSafePhoneCall(getContext(), phoneCall);
+                    }
+                }, snackbarOnDeniedPermissionListener))
+                .check();
+    }
 
-
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        EasyPermissions.onRequestPermissionsResult(requestCode,permissions,grantResults,this);
+    }
 
 }

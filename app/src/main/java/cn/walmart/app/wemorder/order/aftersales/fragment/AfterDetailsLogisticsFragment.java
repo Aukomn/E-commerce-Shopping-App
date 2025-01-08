@@ -1,5 +1,8 @@
 package cn.walmart.app.wemorder.order.aftersales.fragment;
 
+import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CALL_PHONE;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.Manifest;
 import android.content.ClipData;
 import android.content.Context;
@@ -47,19 +50,22 @@ import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.wemorder.order.aftersales.bean.OrderlogisticsBean;
 import cn.walmart.app.wemorder.orderbean.DeliveryPSListtBean;
 import cn.walmart.app.wemorder.orderbean.LogisticInfoDataBean;
 import cn.walmart.app.wemorder.orderbean.TransportDataBean;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.GlideUtils;
+import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
 import cn.walmart.app.wemwidget.adapter.holder.BaseViewHolder;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
+import pub.devrel.easypermissions.EasyPermissions;
 
 //head_afterdetailslogistics
-public class AfterDetailsLogisticsFragment extends BaseFragment {
+public class AfterDetailsLogisticsFragment extends BaseFragment implements EasyPermissions.PermissionCallbacks {
     @BindView(R.id.recyclerview)
     RecyclerView recyclerview;
 
@@ -497,6 +503,8 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
         }
     }
     private PopupWindow popupWindowCall;
+    private String phoneCall;
+
     private void ShowCallDialog(String phone){
         if(popupWindowCall!=null){
             if(popupWindowCall.isShowing()){
@@ -518,6 +526,8 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
         tv_titlevalue.setVisibility(View.GONE);
         tv_lianxititle.setVisibility(View.GONE);
         tv_callPhone.setText("呼叫 "+phone);
+        phoneCall=phone;
+
         popupWindowCall.setOnDismissListener(new PopupWindow.OnDismissListener() {
             @Override
             public void onDismiss() {
@@ -529,22 +539,24 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
         inflateCard.findViewById(R.id.tv_callPhone).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
-                        .with(getView(), "权限被拒绝，请授权后使用")
-                        .withOpenSettingsButton(R.string.str_opening)
-                        .build();
+                if(checkStoragePermission(getContext())){
+                    AppUtil.makeSafePhoneCall(getContext(), phoneCall);
+                }else {
+                    PermissionsUtils.getInstance(AfterDetailsLogisticsFragment.this, new PermissionsUtils.OnPermissionListener() {
+                        @Override
+                        public void isResult(boolean isSuccess) {
+                            Log.d("===isSuccess=","=="+isSuccess);
 
-                Dexter.withActivity(getActivity())
-                        .withPermission(Manifest.permission.CALL_PHONE)
-                        .withListener(new CompositePermissionListener(new BasePermissionListener() {
-                            @Override
-                            public void onPermissionGranted(PermissionGrantedResponse response) {
-                                super.onPermissionGranted(response);
-
-                                AppUtil.makeSafePhoneCall(getContext(), phone);
+                            if(isSuccess){
+                                AppUtil.makeSafePhoneCall(getContext(), phoneCall);
+                            }else {
+                                if(popupWindowCall!=null){
+                                    popupWindowCall.dismiss();
+                                }
                             }
-                        }, snackbarOnDeniedPermissionListener))
-                        .check();
+                        }
+                    }).showPermissionDialog(PERMISSION_CALL_PHONE);
+                }
             }
         });
         inflateCard.findViewById(R.id.tv_cancleBtn).setOnClickListener(new View.OnClickListener() {
@@ -555,5 +567,38 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
         });
         popupWindowCall.showAtLocation(getActivity().findViewById(R.id.all_linyout),
                 Gravity.BOTTOM, 0, 0);
+    }
+    @Override
+    public void onPermissionsGranted(int requestCode, List<String> perms) {
+        Log.d("===perms=1=",checkStoragePermission(getContext())+"=qq="+perms.toString());
+        if(perms.toString().contains("android.permission.CALL_PHONE")){
+            AppUtil.makeSafePhoneCall(getContext(), phoneCall);
+        }
+    }
+
+    @Override
+    public void onPermissionsDenied(int requestCode, List<String> perms) {
+        if(popupWindowCall!=null&&popupWindowCall.isShowing()){
+            popupWindowCall.dismiss();
+        }
+        final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
+                .with(getView(), "权限被拒绝，请授权后使用")
+                .withOpenSettingsButton(R.string.str_opening)
+                .build();
+        Dexter.withActivity(getActivity())
+                .withPermission(Manifest.permission.CALL_PHONE)
+                .withListener(new CompositePermissionListener(new BasePermissionListener() {
+                    @Override
+                    public void onPermissionGranted(PermissionGrantedResponse response) {
+                        super.onPermissionGranted(response);
+                        AppUtil.makeSafePhoneCall(getContext(), phoneCall);
+                    }
+                }, snackbarOnDeniedPermissionListener))
+                .check();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        EasyPermissions.onRequestPermissionsResult(requestCode,permissions,grantResults,this);
     }
 }
