@@ -55,6 +55,7 @@ import cn.walmart.app.wemorder.order.o2ohome.dialog.DeliveryTimeListDialog;
 import cn.walmart.app.wemorder.order.platform.bean.ShopMessageDataBean;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.wemutil.BigDecimalUtils;
+import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.dialog.SelectTimeDialog;
@@ -850,7 +851,8 @@ public class AfterSaleDetailsFragment extends BaseFragment {
     }
 
     public void getMyorderdetailreturncancel() {
-        showLoading();
+        DialogUtil.showYJGLoadingDialog(this.getContext());
+
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getMyorderdetailreturncancel(EXTRA_CODEID)
@@ -858,14 +860,14 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    hideLoading();
+                    DialogUtil.dismissYJGLoadingDialog();
                     try {
-                        Log.d("====取消==","=="+result.code);
-                        if (result != null && result.isSuccessful()) {
+                        Log.d("====取消==","=="+result.getMessage());
+                        if (result.isSuccess()){
                             pop();
+                        }else {
+                            showToast(result.getMessage());
                         }
-                        showToast(result.getMsg());
-
 
 
                     } catch (Exception e) {
@@ -873,7 +875,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                     }
                 }, throwable -> {
-                    hideLoading();
+                    DialogUtil.dismissYJGLoadingDialog();
                     Timber.e(throwable, throwable.getMessage());
                 });
 

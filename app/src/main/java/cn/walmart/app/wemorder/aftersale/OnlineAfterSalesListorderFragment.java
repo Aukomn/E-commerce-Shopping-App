@@ -52,6 +52,7 @@ import cn.walmart.app.wemorder.order.aftersales.fragment.ApplySaleListsFragment;
 import cn.walmart.app.wemorder.orderbean.AfterOrderBean;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemutil.BigDecimalUtils;
+import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
 import cn.walmart.app.wemwidget.adapter.holder.BaseViewHolder;
@@ -570,9 +571,8 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
     }
     public void getMyorderdetailreturncancel(String id) {
 
-        showLoading();
         String token = AccountHelper.getInstance().getToken();
-
+        DialogUtil.showYJGLoadingDialog(this.getContext());
 //        Log.d("===点击取消==",token+"=22="+id);
 
         RetrofitClient.getInstance()
@@ -582,22 +582,27 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    hideLoading();
+                    DialogUtil.dismissLoadingDialog();
                     try {
-                        Log.d("====取消==","=="+result.code);
-                        if (result != null && result.isSuccessful()) {
+                        Log.d("====取消==","=="+"");
+                        if (result.isSuccess()){
                             page=1;
                             dataDTOList.clear();
                             myreverseordercenterquerylist();
+                        }else {
+                            showToast(result.getMessage());
                         }
-                        showToast(result.getMsg());
+
 
                     } catch (Exception e) {
                         e.printStackTrace();
 
                     }
                 }, throwable -> {
-                    hideLoading();
+                    page=1;
+                    dataDTOList.clear();
+                    myreverseordercenterquerylist();
+                    DialogUtil.dismissLoadingDialog();
                     Timber.e(throwable, throwable.getMessage());
                 });
 

@@ -2847,7 +2847,7 @@ public interface ApiService2 {
 
     //取消售后申请
     @GET("/oms-api/frontapi/myreverseorderdetail/return/cancel/update")
-    Observable<ResultCode> getMyorderdetailreturncancel(@Query("id") String id);
+    Observable<BaseReq<String>> getMyorderdetailreturncancel(@Query("id") String id);
 
     @GET("/social-web/frontapi/social/vl/device/bundleAlias?appType=1")
     Observable<BaseReq<String>> bindPushId(@Query("deviceNo") String cid);
