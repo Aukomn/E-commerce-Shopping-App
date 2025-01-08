@@ -8,8 +8,13 @@ import android.os.Bundle;
 import androidx.annotation.Nullable;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.util.LinkedList;
 
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import timber.log.Timber;
 
 /**
@@ -42,6 +47,12 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
     private Activity currActivity;
 
     private final LinkedList<Activity> activityStack = new LinkedList<>();
+
+
+    private long startTime;
+
+    public static String from=BuriedPointConstant.desktop;
+
 
     /**
      * @return 应用前后台状态
@@ -99,6 +110,18 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
 
         Timber.d("PreActivity:" + preActivity);
         Timber.d("CurrActivity:" + currActivity);
+
+
+        try {
+            JSONObject jsonObject = new JSONObject();
+            jsonObject.put("launch_type", from);
+
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_launch, BuriedPointConstant.app_launch, jsonObject.toString(), null);
+        } catch (JSONException e) {
+
+        }
+        startTime=System.currentTimeMillis();
+
     }
 
     @Override
@@ -130,6 +153,14 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
             } else {
                 preActivity = null;
             }
+        }
+
+        try {
+            JSONObject jsonObject = new JSONObject();
+            jsonObject.put("stay_time", System.currentTimeMillis()-startTime);
+
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.exit_app, BuriedPointConstant.exit_app, jsonObject.toString(), null);
+        } catch (JSONException e) {
         }
     }
 

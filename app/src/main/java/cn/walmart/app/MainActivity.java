@@ -26,23 +26,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.base.App;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
-import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.activity.BaseActivity;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.wemmodel.event.PayEvent;
-import cn.walmart.app.wemmodel.event.PushEvent;
 import cn.walmart.app.base.launcher.LauncherFragment;
 import cn.walmart.app.base.launcher.PrivacyEmptyFragment;
-import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
-import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
-import cn.walmart.app.wemorder.orderbean.LocalMedia;
 import cn.walmart.app.base.launcher.push.PushAction;
+import cn.walmart.app.base.receiver.ApplicationLifecycleListener;
+import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemmodel.event.PayEvent;
+import cn.walmart.app.wemmodel.event.PushEvent;
+import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
+import cn.walmart.app.wemorder.orderbean.LocalMedia;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.ClipboardManagerUtil;
 import cn.walmart.app.wemutil.JiGuangJumpHelper;
 import cn.walmart.app.wemutil.KeyboardUtils;
 import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
+import cn.walmart.app.wemutil.constant.Constant;
 import me.yokeyword.fragmentation.ISupportFragment;
 
 /**
@@ -261,10 +262,10 @@ public class MainActivity extends BaseActivity {
         if (intent != null && intent.getAction() != null && "android.intent.action.VIEW".equals(intent.getAction()) &&
                 intent.getData() != null && intent.getData().getScheme() != null && intent.getData().getScheme().startsWith("http")) {
             // 应用是被浏览器拉起的
-            App.from= BuriedPointConstant.deeplink;
+            ApplicationLifecycleListener.from= BuriedPointConstant.deeplink;
         } else {
             // 可能是从桌面等其他方式启动的
-            App.from= BuriedPointConstant.desktop;
+            ApplicationLifecycleListener.from= BuriedPointConstant.desktop;
 
         }
     }
