@@ -15,11 +15,8 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.gson.Gson;
 
-import java.util.ArrayList;
-
 import cn.walmart.app.R;
 import cn.walmart.app.wemhome.bean.MainNavAdapterBean;
-import cn.walmart.app.wemmodel.buriedpoint.ActivityInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemutil.LinkDataUtil;
@@ -85,16 +82,16 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
         }
         //曝光埋点
         ParamExt paramExt = new ParamExt();
-        paramExt.setComponent_id(BuriedHomeComponent.module_nav);
-        paramExt.setComponent_name(BuriedHomeComponent.module_name_nav);
-        paramExt.setComponent_index(mPosition+1);
-        paramExt.setComponent_title(componentName);
+        paramExt.setComponentId(BuriedHomeComponent.module_nav);
+        paramExt.setComponentName(BuriedHomeComponent.module_name_nav);
+        paramExt.setComponentIndex(mPosition+1);
+        paramExt.setComponentTitle(componentName);
         //小金刚需要加上大金刚的总数量？
-        paramExt.setElement_index(bigSize+holder.getLayoutPosition()+1);
-        paramExt.setElement_name(item.getName());
+        paramExt.setElementIndex(bigSize+holder.getLayoutPosition()+1);
+        paramExt.setElementName(item.getName());
         if (item.getLink()!= null){
-            paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(item.getLink()));
-            paramExt.setTarget_page_id(item.getLink().getData());
+            paramExt.setTargetPath(LinkDataUtil.getLinkPagePath(item.getLink()));
+            paramExt.setTargetPageId(item.getLink().getData());
         }
         /*if ("有活动".equals(item.getMarkTitle())){
             ArrayList<ActivityInfo> activityInfos = new ArrayList<>();

@@ -114,7 +114,7 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
 
         try {
             JSONObject jsonObject = new JSONObject();
-            jsonObject.put("launch_type", from);
+            jsonObject.put("launchType", from);
 
             BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_launch, BuriedPointConstant.app_launch, jsonObject.toString(), null);
         } catch (JSONException e) {
@@ -157,7 +157,7 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
 
         try {
             JSONObject jsonObject = new JSONObject();
-            jsonObject.put("stay_time", System.currentTimeMillis()-startTime);
+            jsonObject.put("stayTime", System.currentTimeMillis()-startTime);
 
             BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.exit_app, BuriedPointConstant.exit_app, jsonObject.toString(), null);
         } catch (JSONException e) {

@@ -77,15 +77,15 @@ public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdap
                 MainNavAdapterBean bean = (MainNavAdapterBean) baseQuickAdapter.getData().get(i);
                 //点击埋点
                 ParamExt paramExt = new ParamExt();
-                paramExt.setComponent_id(BuriedHomeComponent.module_nav);
-                paramExt.setComponent_name(BuriedHomeComponent.module_name_nav);
-                paramExt.setComponent_index(mPosition+1);
-                paramExt.setComponent_title(componentName);
-                paramExt.setElement_index(i);
-                paramExt.setElement_name(bean.getName());
+                paramExt.setComponentId(BuriedHomeComponent.module_nav);
+                paramExt.setComponentName(BuriedHomeComponent.module_name_nav);
+                paramExt.setComponentIndex(mPosition+1);
+                paramExt.setComponentTitle(componentName);
+                paramExt.setElementIndex(i);
+                paramExt.setElementName(bean.getName());
                 if (bean.getLink()!= null){
-                    paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(bean.getLink()));
-                    paramExt.setTarget_page_id(bean.getLink().getData());
+                    paramExt.setTargetPath(LinkDataUtil.getLinkPagePath(bean.getLink()));
+                    paramExt.setTargetPageId(bean.getLink().getData());
                 }
                 /*if ("有活动".equals(item.getMarkTitle())){
                     ArrayList<ActivityInfo> activityInfos = new ArrayList<>();

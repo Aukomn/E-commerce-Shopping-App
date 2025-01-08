@@ -1,65 +1,65 @@
 package cn.walmart.app.wemmodel.buriedpoint;
 
 public class ViewTapAddBuriedPoint {
-    private String component_id;
-    private String component_name;
+    private String componentId;
+    private String componentName;
     private String from;
     private String upc;
-    private String upc_name;
-    private String upc_index;
-    private String upc_type;
-    private String upc_biztype;
-    private String spu_id;
-    private String spu_name;
-    private String original_price;
-    private String current_price;
-    private String sort_method;
-    private String recommend_service;
-    private String cat_id_1;
-    private String cat_name_1;
-    private String cat_id_2;
-    private String cat_name_2;
-    private String cat_id_3;
-    private String cat_name_3;
+    private String upcName;
+    private String upcIndex;
+    private String upcType;
+    private String upcBiztype;
+    private String spuId;
+    private String spuName;
+    private String originalPrice;
+    private String currentPrice;
+    private String sortMethod;
+    private String recommendService;
+    private String catId1;
+    private String catName1;
+    private String catId2;
+    private String catName2;
+    private String catId3;
+    private String catName3;
 
 
-    public ViewTapAddBuriedPoint(String component_id, String component_name, String from, String upc, String upc_name, String upc_index, String upc_type, String upc_biztype, String spu_id, String spu_name, String original_price, String current_price, String sort_method, String recommend_service, String cat_id_1, String cat_name_1, String cat_id_2, String cat_name_2, String cat_id_3, String cat_name_3) {
-        this.component_id = component_id;
-        this.component_name = component_name;
+    public ViewTapAddBuriedPoint(String componentId, String componentName, String from, String upc, String upcName, String upcIndex, String upcType, String upcBiztype, String spuId, String spuName, String originalPrice, String currentPrice, String sortMethod, String recommendService, String catId1, String catName1, String catId2, String catName2, String catId3, String catName3) {
+        this.componentId = componentId;
+        this.componentName = componentName;
         this.from = from;
         this.upc = upc;
-        this.upc_name = upc_name;
-        this.upc_index = upc_index;
-        this.upc_type = upc_type;
-        this.upc_biztype = upc_biztype;
-        this.spu_id = spu_id;
-        this.spu_name = spu_name;
-        this.original_price = original_price;
-        this.current_price = current_price;
-        this.sort_method = sort_method;
-        this.recommend_service = recommend_service;
-        this.cat_id_1 = cat_id_1;
-        this.cat_name_1 = cat_name_1;
-        this.cat_id_2 = cat_id_2;
-        this.cat_name_2 = cat_name_2;
-        this.cat_id_3 = cat_id_3;
-        this.cat_name_3 = cat_name_3;
+        this.upcName = upcName;
+        this.upcIndex = upcIndex;
+        this.upcType = upcType;
+        this.upcBiztype = upcBiztype;
+        this.spuId = spuId;
+        this.spuName = spuName;
+        this.originalPrice = originalPrice;
+        this.currentPrice = currentPrice;
+        this.sortMethod = sortMethod;
+        this.recommendService = recommendService;
+        this.catId1 = catId1;
+        this.catName1 = catName1;
+        this.catId2 = catId2;
+        this.catName2 = catName2;
+        this.catId3 = catId3;
+        this.catName3 = catName3;
     }
 
-    public String getComponent_id() {
-        return component_id;
+    public String getComponentId() {
+        return componentId;
     }
 
-    public void setComponent_id(String component_id) {
-        this.component_id = component_id;
+    public void setComponentId(String componentId) {
+        this.componentId = componentId;
     }
 
-    public String getComponent_name() {
-        return component_name;
+    public String getComponentName() {
+        return componentName;
     }
 
-    public void setComponent_name(String component_name) {
-        this.component_name = component_name;
+    public void setComponentName(String componentName) {
+        this.componentName = componentName;
     }
 
     public String getFrom() {
@@ -78,131 +78,131 @@ public class ViewTapAddBuriedPoint {
         this.upc = upc;
     }
 
-    public String getUpc_name() {
-        return upc_name;
+    public String getUpcName() {
+        return upcName;
     }
 
-    public void setUpc_name(String upc_name) {
-        this.upc_name = upc_name;
+    public void setUpcName(String upcName) {
+        this.upcName = upcName;
     }
 
-    public String getUpc_index() {
-        return upc_index;
+    public String getUpcIndex() {
+        return upcIndex;
     }
 
-    public void setUpc_index(String upc_index) {
-        this.upc_index = upc_index;
+    public void setUpcIndex(String upcIndex) {
+        this.upcIndex = upcIndex;
     }
 
-    public String getUpc_type() {
-        return upc_type;
+    public String getUpcType() {
+        return upcType;
     }
 
-    public void setUpc_type(String upc_type) {
-        this.upc_type = upc_type;
+    public void setUpcType(String upcType) {
+        this.upcType = upcType;
     }
 
-    public String getUpc_biztype() {
-        return upc_biztype;
+    public String getUpcBiztype() {
+        return upcBiztype;
     }
 
-    public void setUpc_biztype(String upc_biztype) {
-        this.upc_biztype = upc_biztype;
+    public void setUpcBiztype(String upcBiztype) {
+        this.upcBiztype = upcBiztype;
     }
 
-    public String getSpu_id() {
-        return spu_id;
+    public String getSpuId() {
+        return spuId;
     }
 
-    public void setSpu_id(String spu_id) {
-        this.spu_id = spu_id;
+    public void setSpuId(String spuId) {
+        this.spuId = spuId;
     }
 
-    public String getSpu_name() {
-        return spu_name;
+    public String getSpuName() {
+        return spuName;
     }
 
-    public void setSpu_name(String spu_name) {
-        this.spu_name = spu_name;
+    public void setSpuName(String spuName) {
+        this.spuName = spuName;
     }
 
-    public String getOriginal_price() {
-        return original_price;
+    public String getOriginalPrice() {
+        return originalPrice;
     }
 
-    public void setOriginal_price(String original_price) {
-        this.original_price = original_price;
+    public void setOriginalPrice(String originalPrice) {
+        this.originalPrice = originalPrice;
     }
 
-    public String getCurrent_price() {
-        return current_price;
+    public String getCurrentPrice() {
+        return currentPrice;
     }
 
-    public void setCurrent_price(String current_price) {
-        this.current_price = current_price;
+    public void setCurrentPrice(String currentPrice) {
+        this.currentPrice = currentPrice;
     }
 
-    public String getSort_method() {
-        return sort_method;
+    public String getSortMethod() {
+        return sortMethod;
     }
 
-    public void setSort_method(String sort_method) {
-        this.sort_method = sort_method;
+    public void setSortMethod(String sortMethod) {
+        this.sortMethod = sortMethod;
     }
 
-    public String getRecommend_service() {
-        return recommend_service;
+    public String getRecommendService() {
+        return recommendService;
     }
 
-    public void setRecommend_service(String recommend_service) {
-        this.recommend_service = recommend_service;
+    public void setRecommendService(String recommendService) {
+        this.recommendService = recommendService;
     }
 
-    public String getCat_id_1() {
-        return cat_id_1;
+    public String getCatId1() {
+        return catId1;
     }
 
-    public void setCat_id_1(String cat_id_1) {
-        this.cat_id_1 = cat_id_1;
+    public void setCatId1(String catId1) {
+        this.catId1 = catId1;
     }
 
-    public String getCat_name_1() {
-        return cat_name_1;
+    public String getCatName1() {
+        return catName1;
     }
 
-    public void setCat_name_1(String cat_name_1) {
-        this.cat_name_1 = cat_name_1;
+    public void setCatName1(String catName1) {
+        this.catName1 = catName1;
     }
 
-    public String getCat_id_2() {
-        return cat_id_2;
+    public String getCatId2() {
+        return catId2;
     }
 
-    public void setCat_id_2(String cat_id_2) {
-        this.cat_id_2 = cat_id_2;
+    public void setCatId2(String catId2) {
+        this.catId2 = catId2;
     }
 
-    public String getCat_name_2() {
-        return cat_name_2;
+    public String getCatName2() {
+        return catName2;
     }
 
-    public void setCat_name_2(String cat_name_2) {
-        this.cat_name_2 = cat_name_2;
+    public void setCatName2(String catName2) {
+        this.catName2 = catName2;
     }
 
-    public String getCat_id_3() {
-        return cat_id_3;
+    public String getCatId3() {
+        return catId3;
     }
 
-    public void setCat_id_3(String cat_id_3) {
-        this.cat_id_3 = cat_id_3;
+    public void setCatId3(String catId3) {
+        this.catId3 = catId3;
     }
 
-    public String getCat_name_3() {
-        return cat_name_3;
+    public String getCatName3() {
+        return catName3;
     }
 
-    public void setCat_name_3(String cat_name_3) {
-        this.cat_name_3 = cat_name_3;
+    public void setCatName3(String catName3) {
+        this.catName3 = catName3;
     }
 }
