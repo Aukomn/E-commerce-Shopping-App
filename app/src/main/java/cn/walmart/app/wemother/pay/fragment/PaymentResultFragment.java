@@ -10,7 +10,9 @@ import android.text.style.AbsoluteSizeSpan;
 import android.util.Base64;
 import android.util.Log;
 import android.view.Gravity;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -353,9 +355,15 @@ public class PaymentResultFragment extends BaseFragment {
         return "";
     }
 
+    @Nullable
     @Override
-    public void onLazyInitView(@Nullable Bundle savedInstanceState) {
-        super.onLazyInitView(savedInstanceState);
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        return super.onCreateView(inflater, container, savedInstanceState);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
 
         if (getArguments() != null) {
             orderCode = getArguments().getString(EXTRA_ORDER_CODE);
@@ -423,6 +431,12 @@ public class PaymentResultFragment extends BaseFragment {
             }
         }
         getDetailInfo();
+        getRootView().setVisibility(View.VISIBLE);
+    }
+
+    @Override
+    public void onLazyInitView(@Nullable Bundle savedInstanceState) {
+        super.onLazyInitView(savedInstanceState);
     }
 
 
