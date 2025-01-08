@@ -1,5 +1,8 @@
 package cn.walmart.app.base.network;
 
+import com.google.gson.Gson;
+
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 import cn.walmart.app.BuildConfig;
@@ -7,9 +10,12 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.interceptor.AppendParamsInterceptor;
 import cn.walmart.app.base.network.interceptor.LogInterceptor;
 import cn.walmart.app.base.network.interceptor.RetryDelayInterceptor;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointApiService;
 import cn.walmart.app.wemutil.constant.Constant;
+import okhttp3.Callback;
+import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
@@ -75,10 +81,15 @@ public class RetrofitClient {
     }
 
 
-    public BuriedPointApiService getBuriedPointApiService() {
-        return mRetrofitBuilder.baseUrl("https://aloha-qa.walmartmobile.cn/")
-                .build().create(BuriedPointApiService.class);
+
+    public void sendBuriedPoint(Map<String, Object> options,Callback responseCallback){
+        MediaType mediaType = MediaType.get("application/json; charset=utf-8");
+        String json = new Gson().toJson(options);
+        RequestBody body = RequestBody.create(mediaType, json);
+        Request request = new Request.Builder()
+                .url("https://aloha-qa.walmartmobile.cn/monitor-service/buriedPoint/v3/saveBuriedPointList")
+                .post(body)
+                .build();
+        mOkHttpClient.newCall(request).enqueue(responseCallback);
     }
-
-
 }

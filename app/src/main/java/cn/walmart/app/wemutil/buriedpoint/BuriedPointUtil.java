@@ -12,6 +12,8 @@ import android.util.Log;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.google.gson.JsonSyntaxException;
 
 import java.io.BufferedReader;
@@ -33,8 +35,9 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.buriedpoint.BuriedPoint;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
+import okhttp3.Call;
+import okhttp3.Callback;
+import okhttp3.Response;
 
 /**
  * 处理埋点相关的逻辑的单例
@@ -75,7 +78,7 @@ public class BuriedPointUtil {
      *
      * @param eventType 事件类型
      * @param eventName 事件名称
-     * @param path 页面信息
+     * @param path      页面信息
      */
     public void addPoint(String eventType, String eventName, Path path) {
         addPoint(eventType, eventName, "", path);
@@ -87,7 +90,7 @@ public class BuriedPointUtil {
      * @param eventType 事件类型
      * @param eventName 事件名称
      * @param paramExt  扩展字段，必须是json格式
-     * @param path 页面信息
+     * @param path      页面信息
      */
     public void addPoint(String eventType, String eventName, String paramExt, Path path) {
         BuriedPoint buriedPoint = new BuriedPoint();
@@ -103,7 +106,7 @@ public class BuriedPointUtil {
      * 上报埋点
      *
      * @param buriedPoint 事件对象
-     * @param path 页面信息
+     * @param path        页面信息
      */
     private void addPoint(BuriedPoint buriedPoint, Path path) {
         buriedPoint.setPath(path);
@@ -114,7 +117,6 @@ public class BuriedPointUtil {
      * 上报埋点
      *
      * @param buriedPoint 事件对象
-     *
      */
     private void addPoint(BuriedPoint buriedPoint) {
         Log.i("aa----", "buriedPoint=" + new Gson().toJson(buriedPoint));
@@ -229,14 +231,22 @@ public class BuriedPointUtil {
 
         Log.i("aa----", "发起请求");
 
-        RetrofitClient.getInstance()
-                .getBuriedPointApiService()
-                .saveBuriedPointList(options)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result2 -> {
+        RetrofitClient.getInstance().sendBuriedPoint(options, new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+                isSending = false;
+                Log.i("aa----", "接口失败了");
+            }
 
-                    if (result2.getCode() == 0) {
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+
+                if (response.code() == 200) {
+                    String json = response.body().string();
+                    Log.i("aa----", "json==" + json);
+                    JsonObject jsonObject = (JsonObject) JsonParser.parseString(json);
+                    Log.i("aa----", "jsonObject==" + jsonObject);
+                    if (jsonObject.get("code").getAsInt() == 0) {
                         // 把本次已经请求过的给移除了
                         remove(copiedList.size());
                         refreshFile();
@@ -244,12 +254,14 @@ public class BuriedPointUtil {
                     } else {
                         Log.i("aa----", "接口异常了");
                     }
-                    isSending = false;
-                }, throwable -> {
-                    isSending = false;
-                    Log.i("aa----", "接口失败了");
+                } else {
+                    Log.i("aa----", "请求异常了");
 
-                });
+                }
+                isSending = false;
+            }
+        });
+
     }
 
     private void remove(int removeSize) {

@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.base.App;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.activity.BaseActivity;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -56,6 +57,7 @@ public class MainActivity extends BaseActivity {
         setTheme(R.style.splashTheme_content);
         super.onCreate(savedInstanceState);
         handleIntent(false);
+        initLaunchType();
     }
 
     @Override
@@ -239,7 +241,7 @@ public class MainActivity extends BaseActivity {
                 EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_SUCCESS));
             } else if ("9802".equals(respCode)) {
                 EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_CANCEL));//取消支付，中途退出
-            }else {
+            } else {
                 EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_FAIL));
             }
         }
@@ -250,6 +252,21 @@ public class MainActivity extends BaseActivity {
     public boolean dispatchTouchEvent(MotionEvent ev) {
         KeyboardUtils.dispatchTouchHideKeyboard(this, ev);
         return super.dispatchTouchEvent(ev);
+    }
+
+
+    private void initLaunchType() {
+
+        Intent intent = getIntent();
+        if (intent != null && intent.getAction() != null && "android.intent.action.VIEW".equals(intent.getAction()) &&
+                intent.getData() != null && intent.getData().getScheme() != null && intent.getData().getScheme().startsWith("http")) {
+            // 应用是被浏览器拉起的
+            App.from= BuriedPointConstant.deeplink;
+        } else {
+            // 可能是从桌面等其他方式启动的
+            App.from= BuriedPointConstant.desktop;
+
+        }
     }
 
 }

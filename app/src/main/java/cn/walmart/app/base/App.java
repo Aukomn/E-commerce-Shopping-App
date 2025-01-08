@@ -59,6 +59,8 @@ public class App extends Application {
 
     private long startTime;
 
+    public static String from=BuriedPointConstant.desktop;
+
     public static App getInstance() {
         return sApp;
     }
@@ -132,11 +134,11 @@ public class App extends Application {
 
                 try {
                     JSONObject jsonObject = new JSONObject();
-                    jsonObject.put("launch_type", BuriedPointConstant.desktop);
+                    jsonObject.put("launch_type", from);
 
                     BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_launch, BuriedPointConstant.app_launch, jsonObject.toString(), null);
                 } catch (JSONException e) {
-                    throw new RuntimeException(e);
+
                 }
                 startTime=System.currentTimeMillis();
 
@@ -151,7 +153,6 @@ public class App extends Application {
 
                     BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.exit_app, BuriedPointConstant.exit_app, jsonObject.toString(), null);
                 } catch (JSONException e) {
-                    throw new RuntimeException(e);
                 }
             }
         });
