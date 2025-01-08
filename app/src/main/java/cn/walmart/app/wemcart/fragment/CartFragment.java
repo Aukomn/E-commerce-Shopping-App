@@ -1180,7 +1180,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         bottom_view.setVisibility(View.GONE);
                         mEditCB.setVisibility(View.INVISIBLE);
 
-                        discount_money.setText("已减¥" + "0.00");
+                        discount_money.setText("");
                         discount_money.setVisibility(View.GONE);
                         Log.e("购物车", "firstItemAdapter==null");
                         firstItemAdapter.replaceData(mList);
@@ -1190,9 +1190,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         mEditCB.setVisibility(View.VISIBLE);
                         String priceValue = MoneyTextUtils.formatPriceValue(result.getCartSummary().getTotalAmount() + "", true);
                         totalPrice.setText(PriceTextUtil.changTVsize(priceValue));
-                        if(result.getCartSummary().getTotalDiscountAmount()==0){
+                        if (result.getCartSummary().getTotalDiscountAmount() == 0) {
                             discount_money.setVisibility(View.GONE);
+                        } else {
+                            discount_money.setVisibility(View.VISIBLE);
                         }
+
                         discount_money.setText("已减¥" + PriceUtils.zHuan22(result.getCartSummary().getTotalDiscountAmount()));
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
