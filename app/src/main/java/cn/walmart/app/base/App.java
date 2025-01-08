@@ -24,6 +24,9 @@ import com.scwang.smartrefresh.layout.api.RefreshHeader;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.footer.ClassicsFooter;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
 import cn.walmart.app.base.receiver.ApplicationLifecycleListener;
@@ -31,6 +34,7 @@ import cn.walmart.app.base.receiver.ForegroundChangedReceiver;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.keyboad.KeyboardVisibilityObserver;
@@ -52,6 +56,8 @@ public class App extends Application {
 
     private static App sApp;
     private ApplicationLifecycleListener mListener;
+
+    private long startTime;
 
     public static App getInstance() {
         return sApp;
@@ -119,6 +125,36 @@ public class App extends Application {
         random16();
 
         initBuriedPointUtil();
+        registerActivityLifecycleCallbacks(new ApplicationLifecycleListener() {
+            @Override
+            public void onActivityResumed(Activity activity) {
+                super.onActivityResumed(activity);
+
+                try {
+                    JSONObject jsonObject = new JSONObject();
+                    jsonObject.put("launch_type", BuriedPointConstant.desktop);
+
+                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_launch, BuriedPointConstant.app_launch, jsonObject.toString(), null);
+                } catch (JSONException e) {
+                    throw new RuntimeException(e);
+                }
+                startTime=System.currentTimeMillis();
+
+            }
+
+            @Override
+            public void onActivityStopped(Activity activity) {
+                super.onActivityStopped(activity);
+                try {
+                    JSONObject jsonObject = new JSONObject();
+                    jsonObject.put("stay_time", System.currentTimeMillis()-startTime);
+
+                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.exit_app, BuriedPointConstant.exit_app, jsonObject.toString(), null);
+                } catch (JSONException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        });
     }
 
     //生成16位随机数 //未登录时传sessionId，登录传ut
@@ -188,7 +224,7 @@ public class App extends Application {
         ScreenUtils.init(this);
     }
 
-    private void initBuriedPointUtil(){
+    private void initBuriedPointUtil() {
 
         try {
             PackageManager packageManager = getPackageManager();
