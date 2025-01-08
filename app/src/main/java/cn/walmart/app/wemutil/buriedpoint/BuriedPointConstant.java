@@ -31,6 +31,8 @@ public class BuriedPointConstant {
     public static final String type_add_to_cart = "add_to_cart";
 
 
+
+
     // 商品一级分类点击 name
     public static final String name_tap_category1 = "tap_category1";
     // 商品二级分类点击 name
@@ -43,6 +45,17 @@ public class BuriedPointConstant {
     public static final String name_tap_sku_card = "tap_sku_card";
     // 分类页商品加购 name
     public static final String name_add_to_cart = "add_to_cart";
+
+    // 手动点击搜索 name
+    public static final String name_tap__manual_word_search = "tap__manual_word_search";
+    // 联想词曝光 name
+    public static final String name_view_sugword_search = "view_sugword_search";
+    // 联想词点击 name
+    public static final String name_tap_sugword_search = "tap_sugword_search";
+    // 最近搜索曝光 name
+    public static final String name_view_latest_search = "view_latest_search";
+    // 最近搜索点击 name
+    public static final String name_tap_latest_search = "tap_latest_search";
 
     // 曝光
     public static final String type_view = "view";

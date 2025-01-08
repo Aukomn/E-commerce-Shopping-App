@@ -23,6 +23,10 @@ import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -49,6 +53,7 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 import org.jetbrains.annotations.NotNull;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -266,6 +271,17 @@ public class PlatformSearchFragment extends BaseFragment {
                     break;
                 case R.id.tv_keyword:
                     doSearch(mKeywordItemAdapter.getItem(position).t);
+
+                    JSONObject jsonObject = new JSONObject();
+                    try {
+                        jsonObject.put("component_id", "latest_search");
+                        jsonObject.put("component_name", "最近搜索");
+                        jsonObject.put("keyword", mKeywordItemAdapter.getItem(position).t);
+                    } catch (Exception e) {
+                    }
+
+                    Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
+                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_latest_search, jsonObject.toString(), path);
                     break;
                 case R.id.iv_keyword_fold:
                     foldSearchKeywordList = false;
@@ -377,6 +393,7 @@ public class PlatformSearchFragment extends BaseFragment {
                     fuzzySearchAdapter.setKey(keyword);
                     viewModel.fuzzySearch(PlatformSearchFragment.this, keyword);
 
+
 //                    getSearchGoodsByKeyword(keyword);
                 }
             }
@@ -395,6 +412,19 @@ public class PlatformSearchFragment extends BaseFragment {
                 } else {
                     doSearch(key);
                     KeyboardUtils.hideSoftInput(mKeywordET);
+
+                    JSONObject jsonObject = new JSONObject();
+                    try {
+                        jsonObject.put("component_id", "sugword_search");
+                        jsonObject.put("component_name", "联想词搜索");
+                        jsonObject.put("keyword", key);
+                        jsonObject.put("element_index", i);
+                        jsonObject.put("recommend_service", "");
+                    } catch (Exception e) {
+                    }
+
+                    Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
+                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_sugword_search, jsonObject.toString(), path);
                 }
             }
         });
@@ -408,6 +438,18 @@ public class PlatformSearchFragment extends BaseFragment {
             mKeywordRecordRV.setVisibility(View.GONE);
             mKeywordVagueRV.setVisibility(View.VISIBLE);
             fuzzySearchAdapter.setNewData(data);
+
+            JSONObject jsonObject = new JSONObject();
+            try {
+                jsonObject.put("component_id", "sugword_search");
+                jsonObject.put("component_name", "联想词搜索");
+                jsonObject.put("keyword", mKeywordET.getText().toString());
+                jsonObject.put("recommend_service", "");
+            } catch (Exception e) {
+            }
+
+            Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_view, BuriedPointConstant.name_view_sugword_search, jsonObject.toString(), path);
         });
 
 //        mGoodsItemAdapter = new GoodsItemAdapter(null);
@@ -438,6 +480,16 @@ public class PlatformSearchFragment extends BaseFragment {
                 break;
             case R.id.tv_search:
                 doSearch(mKeywordET.getText().toString().trim());
+                JSONObject jsonObject = new JSONObject();
+                try {
+                    jsonObject.put("component_id", "manual_word_search");
+                    jsonObject.put("component_name", "手动搜索");
+                    jsonObject.put("keyword", mKeywordET.getText().toString().trim());
+                } catch (Exception e) {
+                }
+
+                Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap__manual_word_search, jsonObject.toString(), path);
                 break;
         }
     }
@@ -567,6 +619,8 @@ public class PlatformSearchFragment extends BaseFragment {
 
         ISupportFragment preFragment = getPreFragment();
         startForResult(SearchAllFragment.newInstance(keyword), REQUEST_CODE);
+
+
 //        start(GoodsDetailFragment.newInstance("2411130000008703"));
 
         // 跳转搜索结果页
@@ -819,6 +873,16 @@ public class PlatformSearchFragment extends BaseFragment {
                 mKeywordRecordRV.setVisibility(View.INVISIBLE);
             }
             mKeywordItemAdapter.setNewData(keywordList);
+
+            JSONObject jsonObject = new JSONObject();
+            try {
+                jsonObject.put("component_id", "latest_search");
+                jsonObject.put("component_name", "最近搜索");
+            } catch (Exception e) {
+            }
+
+            Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_view, BuriedPointConstant.name_view_latest_search, jsonObject.toString(), path);
         }
     }
 
