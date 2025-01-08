@@ -75,6 +75,7 @@ import cn.walmart.app.wemutil.KeyboardUtils;
 import cn.walmart.app.wemutil.NetworkUtils;
 import cn.walmart.app.wemutil.RSAEncryption;
 import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.listener.OnSimpleTextWatcher;
 import io.reactivex.Observable;
@@ -258,11 +259,10 @@ public class LoginActivity extends HyperBaseActivity {
                                 runOnUiThread(new Runnable() {
                                     @Override
                                     public void run() {
-
                                         if (!StringUtil.isEmpty((binding.editPhoneInviteCode.getText()).toString()) && !StringUtil.isEmpty(result.getData().getMessage())) {
-                                            Toast.makeText(LoginActivity.this, result.getData().getMessage(), Toast.LENGTH_SHORT).show();
+                                            ToastUtil.alertCenter(LoginActivity.this, result.getData().getMessage());
                                         } else {
-                                            Toast.makeText(LoginActivity.this, "登录成功", Toast.LENGTH_SHORT).show();
+                                            ToastUtil.alertCenter(LoginActivity.this, "登录成功");
                                         }
                                     }
                                 });
