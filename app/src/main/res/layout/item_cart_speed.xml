@@ -67,6 +67,8 @@
             android:layout_marginRight="@dimen/dp_8"
             android:layout_toRightOf="@id/tv_deliveryDesc"
             android:gravity="center|right"
+            android:maxLines="1"
+            android:ellipsize="end"
             android:text="已包邮"
             android:textColor="#FF5C6163"
             android:textSize="12sp" />

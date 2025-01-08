@@ -121,8 +121,6 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
                 pop();
                 break;
             case R.id.tv_open_positioning:
-                doApplyPermissions(getActivity());
-                break;
             case R.id.tv_load_location:
                 if (!locationAndGpsEnable()) {
                     new AskDialog(getActivity())

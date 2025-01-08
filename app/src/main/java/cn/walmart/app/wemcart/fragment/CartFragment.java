@@ -1506,7 +1506,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 tv_over_weight.setVisibility(View.GONE);
             } else {
                 tv_over_weight.setVisibility(View.VISIBLE);
-                tv_over_weight.setText("总重量" + MoneyTextUtils.toMoney2(cartStoreListBean.getOverWeight()) + "Kg（超出配送重量" + MoneyTextUtils.toMoney2(cartStoreListBean.getOverWeight()) + "Kg）");
+                tv_over_weight.setText("总重量" + MoneyTextUtils.toMoney2(cartStoreListBean.getTotalWeight()) + "Kg（超出配送重量" + MoneyTextUtils.toMoney2(cartStoreListBean.getOverWeight()) + "Kg）");
             }
             tv_freightStatus.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -1807,7 +1807,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     e.printStackTrace();
                 }
             } else {
-                change_trans.setVisibility(View.INVISIBLE);
+                if(max_price.getVisibility()==View.GONE){
+                    change_trans.setVisibility(View.INVISIBLE);
+                }else {
+                    change_trans.setVisibility(View.GONE);
+                }
 
             }
 

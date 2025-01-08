@@ -143,7 +143,7 @@ public class ModuleProduct {
 //        inflateCard.setMinimumHeight(ScreenUtil.getDisplayHeight()/3);
         popupWindowCall = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
         Log.d("===ScreenUtil==","=="+ScreenUtil.getDisplayHeight());
-        popupWindowCall.setHeight(ScreenUtil.getDisplayHeight()/3);
+        popupWindowCall.setHeight(ScreenUtil.getDisplayHeight()/2);
         popupWindowCall.setFocusable(true);
         popupWindowCall.setOutsideTouchable(true);
         popupWindowCall.setAnimationStyle(R.style.anim_menu_bottombar);

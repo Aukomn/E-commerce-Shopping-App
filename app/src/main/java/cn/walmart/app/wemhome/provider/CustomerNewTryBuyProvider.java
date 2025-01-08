@@ -362,9 +362,9 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             if (null != item.getPicUrl() && !"null".equals(item.getPicUrl())) {
                 if (item.getPicRadius() > 0) {
                     RequestOptions options = new RequestOptions().transform(new RoundedCorners(item.getPicRadius()));
-                    Glide.with(mContext).applyDefaultRequestOptions(options).load(item.getPicUrl()+"?eo-img.resize=w/"+width).override(width,width).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
+                    Glide.with(mContext).applyDefaultRequestOptions(options).load(item.getPicUrl()+"?eo-img.format=webp&eo-img.resize=w/"+width).override(width,width).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
                 } else {
-                    Glide.with(mContext).load(item.getPicUrl()+"?eo-img.resize=w/"+width).override(width,width).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
+                    Glide.with(mContext).load(item.getPicUrl()+"?eo-img.format=webp&eo-img.resize=w/"+width).override(width,width).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
                 }
             }
             ImageView ivAddCart = holder.getView(R.id.ivAddBack);

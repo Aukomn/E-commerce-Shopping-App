@@ -65,12 +65,18 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public void fetchProductInfo(String productId) {
         Disposable subscribe = Observable
                 .zip(
-                        getProductDetails(productId),
-                        getCommonList(productId, 1),
-                        getEvaluateTagList(productId),
-                        getProductsTagList(Long.parseLong(productId)),
-                        getCartCount(),
-                        getCartItem(productId),
+                        getProductDetails(productId).doOnNext(it -> init.setValue(true)).doOnNext(it -> {
+                            bannerList.setValue(mappingBanner(it.getData()));
+                            productInfoVO.setValue(it.getData().productInfoVO);
+                            superscriptVO.setValue(it.getData().superscriptVO);
+                            mpRestrictVO.setValue(it.getData().mpRestrictVO);
+                            goodsFeature.setValue(mappingFeature(it.getData()));
+                        }),
+                        getCommonList(productId, 1).doOnNext(reviewsList::setValue),
+                        getEvaluateTagList(productId).doOnNext(it -> init.setValue(true)).doOnNext(it -> evaluateList.setValue(it.getData())),
+                        getProductsTagList(Long.parseLong(productId)).doOnNext(it -> init.setValue(true)).doOnNext(it -> couponTag.setValue(it.getData())),
+                        getCartCount().doOnNext(cartCount::setValue),
+                        getCartItem(productId).doOnNext(cartItemCount::setValue),
                         getProductsPrice(productId),
                         (item1, item2, item3, item4, item5, item6, item7)
                                 -> new Tuple9<MerchantProductBean, BaseReq<ArrayList<ReviewsData>>, ArrayList<EvaluateTag>, List<RespCouponTag>, Integer, Integer, GoodsDelivery, StandardUI, List<CategoryProductsPriceEntity>>
@@ -89,36 +95,19 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             it.getFirst().productVO.strikeThroughPrice = priceEntity.strikeThroughPrice;
                         }
                     }
+                    productVO.setValue(it.getFirst().productVO);
                     return Observable.just(it);
-                })
-                .flatMap(result -> {
-
-                    bannerList.setValue(mappingBanner(result.getFirst()));
-                    productInfoVO.setValue(result.getFirst().productInfoVO);
-                    productVO.setValue(result.getFirst().productVO);
-                    couponTag.setValue(result.getFourth());
-                    superscriptVO.setValue(result.getFirst().superscriptVO);
-                    reviewsList.setValue(result.getSecond());
-                    evaluateList.setValue(result.getThird());
-                    mpRestrictVO.setValue(result.getFirst().mpRestrictVO);
-                    goodsFeature.setValue(mappingFeature(result.getFirst()));
-
-                    cartCount.setValue(result.getFifth());
-                    cartItemCount.setValue(result.getSixth());
-                    init.setValue(true);
-
-                    return Observable.just(result);
                 })
                 .flatMap(it ->
                         getDeliveryTime(String.valueOf(it.getFirst().productVO.storeId))
-                        .flatMap(result -> {
-                            if (result.isSuccess()) {
-                                it.setSeventh(result.getData());
-                                return Observable.just(it);
-                            } else {
-                                return Observable.error(new RuntimeException(result.getMessage()));
-                            }
-                        })
+                                .flatMap(result -> {
+                                    if (result.isSuccess()) {
+                                        it.setSeventh(result.getData());
+                                        return Observable.just(it);
+                                    } else {
+                                        return Observable.error(new RuntimeException(result.getMessage()));
+                                    }
+                                })
                 ).flatMap(it -> {
                     if (it.getFirst().serialList == null || it.getFirst().serialList.isEmpty() || standardUI.getValue() != null) {
                         return Observable.just(it);
@@ -165,7 +154,9 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                         }, throwable -> {
                             Timber.e(throwable);
                             showToast(throwable.getMessage());
-                            init.setValue(false);
+                            if (init.getValue() != null && !init.getValue()) {
+                                init.setValue(false);
+                            }
                         }
                 );
     }

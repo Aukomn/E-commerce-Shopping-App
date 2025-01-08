@@ -1,6 +1,7 @@
 package cn.walmart.app.wemhome.selectcity.activities;
 
 import android.Manifest;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
@@ -53,6 +54,7 @@ import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.KeyboardUtils;
 import cn.walmart.app.wemwidget.SeaEditText;
+import cn.walmart.app.wemwidget.dialog.AskDialog;
 import cn.walmart.app.wemwidget.listener.OnSimpleTextWatcher;
 
 /**
@@ -380,8 +382,23 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                         @Override
                         public void onClick(View v) {
                             //获取定位
-                            if (!LocationManager.getInstance().locationAndGpsEnable()) {
+                            /*if (!LocationManager.getInstance().locationAndGpsEnable()) {
                                 doApplyPermissions();
+                            }*/
+                            if (!LocationManager.getInstance().locationAndGpsEnable()) {
+                                new AskDialog(SelectCityActivity.this)
+                                        .setDialogTitle("提示")
+                                        .setContent("获取当前地理位置失败，请确定您已打开定位服务")
+                                        .setLeftText("取消")
+                                        .setRightText("设置")
+                                        .withRightClick(new AskDialog.ClickListener() {
+                                            @Override
+                                            public void onClick(Dialog dialog) {
+                                                dialog.dismiss();
+                                                doApplyPermissions();
+                                            }
+                                        })
+                                        .show();
                             }
                         }
                     });
