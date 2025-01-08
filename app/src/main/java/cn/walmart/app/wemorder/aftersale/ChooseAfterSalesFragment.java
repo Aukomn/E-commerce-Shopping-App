@@ -622,6 +622,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
                 } else {
                     myreverseordercenterRequest.setReturnRemark(et_reason.getText().toString());
                 }
+
                 if (TextUtils.isEmpty(returnReason)) {
                     showToast("请选择退款原因");
 
@@ -630,6 +631,11 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
                     myreverseordercenterRequest.setReturnReason(returnReasonId);
                     myreverseordercenterRequest.setReturnReasonId(returnReason);
                 }
+                if(type.equals("3")&&returnPicList.size()<=1){
+                    showToast("请上传凭证");
+                    return;
+                }
+
                 myreverseordercenterRequest.setItemList(itemListDTOList);
                 myreverseordercenterRequest.setType(type);
                 myreverseordercenterRequest.setOrderCode(getArguments().getString(EXTRA_ORDER_CODE));
@@ -638,6 +644,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
                         returnPicList.remove(index);
                     }
                 }
+
                 myreverseordercenterRequest.setReturnPicList(returnPicList);
                 Log.v("--->goodsReturnType", "goodsReturnType=" + goodsReturnType + ",type=" + type);
                 myreverseordercenterRequest.setGoodsReturnType(goodsReturnType);
