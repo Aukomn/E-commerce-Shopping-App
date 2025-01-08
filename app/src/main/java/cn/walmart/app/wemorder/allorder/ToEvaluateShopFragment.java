@@ -52,7 +52,11 @@ import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
+import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
+import com.karumi.dexter.listener.single.BasePermissionListener;
+import com.karumi.dexter.listener.single.CompositePermissionListener;
+import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.wanglu.photoviewerlibrary.PhotoViewer;
 import com.zhihu.matisse.Matisse;
@@ -105,6 +109,7 @@ import cn.walmart.app.wemusercenter.usercenter.bean.CommentNewAddBean;
 import cn.walmart.app.wemusercenter.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.wemusercenter.usercenter.bean.ShopBiaoQianDataBean;
 import cn.walmart.app.wemusercenter.usercenter.layoutmanage.FlowLayoutNewManager;
+import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.FileUtil;
 import cn.walmart.app.wemutil.GlideUtils;
@@ -620,8 +625,23 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
 //                                    addImage();
                                     Phootoposition=position;
 
-                                    Log.d("===report=1=","report=="+checkStoragePermission());
+                                    Log.d("===report=1=","report=="+checkStoragePermission(getActivity()));
+//                                    final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
+//                                            .with(getView(), "权限被拒绝，请授权后使用")
+//                                            .withOpenSettingsButton(R.string.str_opening)
+//                                            .build();
 
+//                                    Dexter.withActivity(getActivity())
+//                                            .withPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+//                                            .withListener(new CompositePermissionListener(new BasePermissionListener() {
+//                                                @Override
+//                                                public void onPermissionGranted(PermissionGrantedResponse response) {
+//                                                    super.onPermissionGranted(response);
+//
+//
+//                                                }
+//                                            }, snackbarOnDeniedPermissionListener))
+//                                            .check();
                                     if ( checkStoragePermission(getActivity())) {
                                         Matisse.from(getActivity())
                                                 .choose(MimeType.ofImage(), false)
@@ -1440,9 +1460,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         }
         return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
     }
-    private boolean checkStoragePermission() {
-        return ContextCompat.checkSelfPermission(getActivity(), Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
-    }
+
     @Override
     public void onPermissionsGranted(int requestCode, List<String> perms) {
         Log.d("===perms=1=",checkStoragePermission(getContext())+"=qq="+perms.toString());
