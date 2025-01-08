@@ -21,13 +21,13 @@ public class BuriedPointConstant {
     // 点击 type
     public static final String type_tap = "tap";
     // 分类页商品卡曝光 type
-    public static final String type_expose_sku_component = "expose_sku_component"  ;
+    public static final String type_expose_sku_component = "expose_sku_component";
 
     // 分类页商品卡点击 type
-    public static final String type_trigger_sku_component = "trigger_sku_component" ;
+    public static final String type_trigger_sku_component = "trigger_sku_component";
 
     // 分类页商品加购 type
-    public static final String type_add_to_cart = "add_to_cart" ;
+    public static final String type_add_to_cart = "add_to_cart";
 
 
     // 商品一级分类点击 name
@@ -38,8 +38,10 @@ public class BuriedPointConstant {
     public static final String name_tap_category3 = "tap_category3";
     // 分类页商品卡曝光 name
     public static final String name_view_sku_card = "view_sku_card";
-    // 分类页商品加购 name
+    // 分类页商品卡点击 name
     public static final String name_tap_sku_card = "tap_sku_card";
+    // 分类页商品加购 name
+    public static final String name_add_to_cart = "add_to_cart";
 
     public static final String type_view = "view";
 }
