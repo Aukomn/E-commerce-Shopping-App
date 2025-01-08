@@ -114,7 +114,6 @@ import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.PreferenceUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.AllkindTabsPopuWinsow;
 import cn.walmart.app.wemwidget.AnimationNestedScrollView;
 import cn.walmart.app.wemwidget.BadgeValueTextView;
