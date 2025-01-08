@@ -22,6 +22,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
+import com.google.gson.Gson;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,9 +36,15 @@ import cn.walmart.app.wemhome.bean.ListBean;
 import cn.walmart.app.wemhome.bean.MainNavAdapterBean;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.GridItemDecoration;
 import cn.walmart.app.wemwidget.LinkBean;
@@ -200,6 +207,34 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                 }
                 smallAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
                     MainNavAdapterBean bean = smallAdapter.getData().get(i);
+                    //点击埋点
+                    ParamExt paramExt = new ParamExt();
+                    paramExt.setComponent_id(BuriedHomeComponent.module_nav);
+                    paramExt.setComponent_name(BuriedHomeComponent.module_name_nav);
+                    paramExt.setComponent_index(1);
+                    paramExt.setComponent_title("");
+                    //小金刚需要加上大金刚的总数量？
+                    paramExt.setElement_index(i);
+                    paramExt.setElement_name(bean.getName());
+                    if (bean.getLink()!= null){
+                        paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(bean.getLink()));
+                        paramExt.setTarget_page_id(bean.getLink().getData());
+                    }
+                    /*if ("有活动".equals(item.getMarkTitle())){
+                        ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
+                        ActivityInfo info = new ActivityInfo();
+                        info.setActivity_id("");
+                        info.setActivity_name("大转盘");
+                        info.setActivity_type("1");
+                        activityInfos.add(info);
+                        paramExt.setActivity_info(activityInfos);
+                    }*/
+                    Gson gson = new Gson();
+                    String param = gson.toJson(paramExt);
+                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap,
+                            BuriedPointConstant.type_tap+"_"+BuriedHomeComponent.module_nav,
+                            param,new Path("", BuriedPointConstantPath.homePage,"",""));
+                    //点击跳转
                     LinkDataUtil.setLinkClick(mFragment,bean.getLink());
                 });
                 rvSmall.setAdapter(smallAdapter);
