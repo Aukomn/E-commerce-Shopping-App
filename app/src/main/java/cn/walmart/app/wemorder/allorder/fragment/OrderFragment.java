@@ -1,6 +1,7 @@
 package cn.walmart.app.wemorder.allorder.fragment;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.RadioButton;
 
@@ -8,13 +9,17 @@ import androidx.annotation.IntDef;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import com.amap.api.maps2d.model.LatLng;
+import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -28,6 +33,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentOrderBinding;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemmodel.event.RealBackEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
@@ -39,6 +45,8 @@ import cn.walmart.app.wemother.flutter.HyperFlutterActivity;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemusercenter.usercenter.fragment.CancellationAccountFragment;
 import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 import io.flutter.embedding.android.FlutterActivity;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -299,6 +307,38 @@ public class OrderFragment extends BaseFragment {
     })
     @Retention(RetentionPolicy.SOURCE)
     @interface OrderType {
+    }
+    @Override
+    public void onStop() {
+        super.onStop();
+        Log.d("===上报传参==","==离开=="+"==");
+        upEndEventPoint();
+    }
+
+    /**
+     * 订单列表离开上报
+     */
+    private long starTime=System.currentTimeMillis();
+    private void upEndEventPoint(){
+        JSONObject jsonObject=new JSONObject();
+        try {
+            long endTime=System.currentTimeMillis();
+            long staytime=endTime-starTime;
+            jsonObject.put("stay_time",staytime);
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+        Path path=new Path();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.orderList; // 页面主路径
+        path.pageName="订单列表"; // 页面名称
+        path.pageId=""; // 页面ID
+        path.referPageUrl=""; // 前向页面路径
+        path.referPath=""; // 前向页面主路径
+        path.referPageName=""; // 前向页面名称
+        path.referPageId=""; // 前向页面ID
+//        Log.d("===上报传参==",jsonObject.toString()+"=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPoint("leave_wxapp_page","leave_wxapp_page",jsonObject.toString(),path);
     }
 
 }
