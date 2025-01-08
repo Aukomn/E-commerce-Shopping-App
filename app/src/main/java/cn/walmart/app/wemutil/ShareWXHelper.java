@@ -2,6 +2,7 @@ package cn.walmart.app.wemutil;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 import com.tencent.mm.opensdk.modelmsg.WXImageObject;
@@ -12,6 +13,7 @@ import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import java.io.ByteArrayOutputStream;
 
 import cn.walmart.app.BuildConfig;
+import cn.walmart.app.R;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.popup.ShareNavPopup;
 
@@ -208,8 +210,13 @@ public class ShareWXHelper {
      * @param resource    图片Bitmap
      */
     public void shareImage(Context mContext, int targetScene, Bitmap resource) {
+//        Bitmap bmp = BitmapFactory.decodeResource(mContext.getResources(), R.mipmap.add_black);
         // 初始化 WXImageObject 和 WXMediaMessage 对象
-        WXImageObject imgObj = new WXImageObject(resource);
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        // 第二个参数是压缩质量，100表示不压缩，值越小压缩率越高，但图像质量越低
+        resource.compress(Bitmap.CompressFormat.JPEG, 50, baos);
+        byte[] compressedBitmap = baos.toByteArray();
+        WXImageObject imgObj = new WXImageObject(compressedBitmap);
         WXMediaMessage msg = new WXMediaMessage();
         msg.mediaObject = imgObj;
 
