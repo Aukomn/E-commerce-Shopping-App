@@ -238,7 +238,10 @@ public class OrderFragment extends BaseFragment {
             popTo(MainFragment.class, false);
             int tabIndex=MainFragment.TAB_INDEX_MINE;
             if(getArguments()!=null){
-                tabIndex=getArguments().getInt(EXTRA_TAB_INDEX);
+                var index=getArguments().getInt(EXTRA_TAB_INDEX,-1);
+                if(index>=0){
+                    tabIndex=index;
+                }
             }
             EventBus.getDefault().post(new TabBarEvent()
                     .setPageType(TabBarEvent.PAGE_HOME)
