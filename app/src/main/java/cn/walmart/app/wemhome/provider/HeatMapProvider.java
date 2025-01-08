@@ -181,13 +181,12 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         List<HeatMapCoordinate> heatMapCoordinatesList = getCoordinateList(iv,heatMapDataList);
         LinkBean link = null;
         for(HeatMapCoordinate heatMapCoordinate : heatMapCoordinatesList){
-//            if(heatMapCoordinate.isOpen() && (heatMapCoordinate.getX2() >= dstX && dstX >= heatMapCoordinate.getX1())&&(heatMapCoordinate.getY2() >= dstY && dstY >= heatMapCoordinate.getY1())) {
             if((heatMapCoordinate.getX2() >= dstX && dstX >= heatMapCoordinate.getX1())&&(heatMapCoordinate.getY2() >= dstY && dstY >= heatMapCoordinate.getY1())) {
-                WidgetsSkipHelper widgetsSkipHelper = new WidgetsSkipHelper(mFragment);
-                link = heatMapCoordinate.getLink();
-                /*link.setShowChoice(showChoice);
-                link.setShowYun(showYun);
-                widgetsSkipHelper.skipFragment(link);*/
+                if (heatMapCoordinate.isOpen()){
+                    link = heatMapCoordinate.getLink();
+                }else {
+                   mFragment.showToast("商品已抢光");
+                }
             }
         }
         if (link != null){
