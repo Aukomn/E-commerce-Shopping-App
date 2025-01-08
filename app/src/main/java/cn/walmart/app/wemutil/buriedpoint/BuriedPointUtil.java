@@ -8,6 +8,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.SystemClock;
 import android.text.TextUtils;
+import android.util.Log;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -116,6 +117,8 @@ public class BuriedPointUtil {
      *
      */
     private void addPoint(BuriedPoint buriedPoint) {
+        Log.i("aa----", "buriedPoint=" + new Gson().toJson(buriedPoint));
+        pointList.add(buriedPoint);
         saveToFile(buriedPoint);
         if (!isSending && pointList.size() >= count) {
             listSend();
@@ -190,11 +193,13 @@ public class BuriedPointUtil {
                 Gson gson = new Gson();
                 BuriedPoint buriedPoint;
                 while ((line = reader.readLine()) != null) {
+                    Log.i("aa----", "文件:" + line);
                     buriedPoint = gson.fromJson(line, BuriedPoint.class);
                     pointList.add(buriedPoint);
                 }
                 reader.close();
             } catch (IOException e) {
+                Log.e("aa----", "读取日志文件出错: " + e.getMessage());
             }
         });
     }
@@ -222,6 +227,8 @@ public class BuriedPointUtil {
         options.put("param", copiedList);
         options.put("appName", "WMApp");
 
+        Log.i("aa----", "发起请求");
+
         RetrofitClient.getInstance()
                 .getBuriedPointApiService()
                 .saveBuriedPointList(options)
@@ -233,10 +240,15 @@ public class BuriedPointUtil {
                         // 把本次已经请求过的给移除了
                         remove(copiedList.size());
                         refreshFile();
+                        Log.i("aa----", "接口成功啦");
+                    } else {
+                        Log.i("aa----", "接口异常了");
                     }
                     isSending = false;
                 }, throwable -> {
                     isSending = false;
+                    Log.i("aa----", "接口失败了");
+
                 });
     }
 
