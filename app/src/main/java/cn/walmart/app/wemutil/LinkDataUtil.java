@@ -33,6 +33,7 @@ import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
 import cn.walmart.app.wemother.search.fragment.SearchAllFragment;
 import cn.walmart.app.wemusercenter.MoneyCardFragment;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.RefBean;
 import cn.walmart.app.wemwidget.dialog.PrivacyBigRoundDialog;
@@ -252,6 +253,56 @@ public class LinkDataUtil {
         }
         viewModel.getBigRoundPrivacy(fragment,data);
 
+    }
+
+    public static String getLinkPagePath(LinkBean bean){
+        String path = "";
+        switch (bean.getType()){
+            case "1":
+                path = "h5";
+                break;
+            case "2":
+                path = BuriedPointConstantPath.goodsDetail;
+                break;
+            case "3":
+                path = BuriedPointConstantPath.searchResult;
+                break;
+            case "4":
+                switch (bean.getData()){
+                    case "首页":
+                        path = BuriedPointConstantPath.homePage;
+                        break;
+                    case "分类":
+                        path = BuriedPointConstantPath.classification;
+                        break;
+                    case "购物车":
+                        path = BuriedPointConstantPath.cart;
+                        break;
+                    case "个人中心":
+                        path = BuriedPointConstantPath.userCenter;
+                        break;
+                    case "消息":
+                        path = BuriedPointConstantPath.messageCenter;
+                        break;
+                    case "登录":
+                        path = BuriedPointConstantPath.app_launch;
+                        break;
+                    case "我的订单":
+                        path = BuriedPointConstantPath.orderList;
+                        break;
+                    case "我的钱包":
+                        path = BuriedPointConstantPath.moneySavingCard;
+                        break;
+                }
+                break;
+            case "5":
+                path = BuriedPointConstantPath.classification;
+                break;
+            case "6":
+                path = BuriedPointConstantPath.decorate;
+                break;
+        }
+        return path;
     }
 
 }
