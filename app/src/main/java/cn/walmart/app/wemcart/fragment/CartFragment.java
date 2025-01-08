@@ -1216,7 +1216,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 });
     }
 
-    private void move(int scrollY,int[] positionHeight){
+    private void move(int scrollY, int[] positionHeight) {
 
         RecyclerView.ViewHolder holder = rvListOne.findViewHolderForAdapterPosition(0);
         if (holder != null) {
@@ -1511,7 +1511,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 tv_over_weight.setVisibility(View.GONE);
             } else {
                 tv_over_weight.setVisibility(View.VISIBLE);
-                tv_over_weight.setText("总重量" + MoneyTextUtils.toMoney2(cartStoreListBean.getTotalWeight()) + "Kg（超出配送重量" + MoneyTextUtils.toMoney2(cartStoreListBean.getOverWeight()) + "Kg）");
+                tv_over_weight.setText("总重量" + PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(cartStoreListBean.getTotalWeight()), true) + "kg（超出配送重量" + PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(cartStoreListBean.getOverWeight()), true) + "kg）");
             }
             tv_freightStatus.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -1812,9 +1812,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     e.printStackTrace();
                 }
             } else {
-                if(max_price.getVisibility()==View.GONE){
+                if (max_price.getVisibility() == View.GONE) {
                     change_trans.setVisibility(View.INVISIBLE);
-                }else {
+                } else {
                     change_trans.setVisibility(View.GONE);
                 }
 
