@@ -522,6 +522,8 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
                 type = "2";
                 cb_refund.setChecked(true);
                 cb_refund_return.setChecked(false);
+                selectPicAdapter.setRefree(2);
+
             }
         });
 
@@ -530,6 +532,8 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
             public void onClick(View view) {
                 ly_bottom.setVisibility(View.VISIBLE);
                 type = "3";
+                selectPicAdapter.setRefree(3);
+
                 cb_refund.setChecked(false);
                 cb_refund_return.setChecked(true);
                 if(!TextUtils.isEmpty(extField1Order)&&extField1Order.equals("1")){//仅极速达订单可选前往门店

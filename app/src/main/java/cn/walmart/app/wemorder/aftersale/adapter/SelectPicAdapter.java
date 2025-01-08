@@ -22,8 +22,13 @@ import cn.walmart.app.wemutil.GlideUtils;
 
 public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.SelectPicHolder> {
     ArrayList<String> localMedialist =new ArrayList<String>();
+    private int typeSH;
     public void setList(ArrayList<String> localMedialist){
         this.localMedialist=localMedialist;
+        notifyDataSetChanged();
+    }
+    public void setRefree(int type){
+        typeSH=type;
         notifyDataSetChanged();
     }
     @NonNull
@@ -63,7 +68,12 @@ public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.Sele
               });
 
               if(position==0){
-                  holder.tv_num_xinghao.setVisibility(View.GONE);
+                  if(typeSH==3){
+                      holder.tv_num_xinghao.setVisibility(View.VISIBLE);
+                  }else {
+                      holder.tv_num_xinghao.setVisibility(View.GONE);
+
+                  }
                   holder.tv_num.setText("上传凭证");
               }else {
                   holder.tv_num.setText((position)+"/6");
