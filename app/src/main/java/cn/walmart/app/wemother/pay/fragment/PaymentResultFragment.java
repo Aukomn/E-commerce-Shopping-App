@@ -86,11 +86,15 @@ public class PaymentResultFragment extends BaseFragment {
     public static final String EXTRA_ORDER_CODE = "orderCode";
     public static final String EXTRA_ORDER_MERCHANTLIST_INFO = "merchantList";
     public static final String EXTRA_ORDER_ORDERAMOUNT_INFO = "orderAmount";
+
     public static final String EXTRA_PAY_SUCCESS = "paySuccess";
     public static final String EXTRA_DELIVERY_DESC = "deliveryDesc";
     public static final String EXTRA_CHECKOUT_BEAN = "checkout_bean";
     public static final String EXTRA_PAYMENT_CHECKED = "paymentChecked";
     public static final String EXTRA_FAIL_MESSAGE = "failMessage";
+
+    public static final String EXTRA_TAB_INDEX = "tab_index";
+
     String orderCode;
     String orderAmount;
     //单店铺的店铺信息，支付成功页面用
@@ -140,6 +144,19 @@ public class PaymentResultFragment extends BaseFragment {
 
         return fragment;
     }
+    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount, boolean success, String deliveryDesc,int tabIndex) {
+        final PaymentResultFragment fragment = new PaymentResultFragment();
+
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_ORDER_CODE, orderCode);
+        bundle.putParcelable(EXTRA_ORDER_MERCHANTLIST_INFO, merchantList);
+        bundle.putString(EXTRA_ORDER_ORDERAMOUNT_INFO, orderAmount);
+        bundle.putBoolean(EXTRA_PAY_SUCCESS, success);
+        bundle.putInt(EXTRA_TAB_INDEX, tabIndex);
+        fragment.setArguments(bundle);
+
+        return fragment;
+    }
 
     public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount, boolean success, String deliveryDesc, WalmartCheckoutBean checkoutBean) {
         final PaymentResultFragment fragment = new PaymentResultFragment();
@@ -156,7 +173,7 @@ public class PaymentResultFragment extends BaseFragment {
         return fragment;
     }
 
-    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount, boolean success, String deliveryDesc, WalmartCheckoutBean checkoutBean, String paymentChecked, String failMessage) {
+    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount, boolean success, String deliveryDesc, WalmartCheckoutBean checkoutBean, String paymentChecked, String failMessage,int tabIndex) {
         final PaymentResultFragment fragment = new PaymentResultFragment();
 
         Bundle bundle = new Bundle();
@@ -168,6 +185,7 @@ public class PaymentResultFragment extends BaseFragment {
         bundle.putParcelable(EXTRA_CHECKOUT_BEAN, checkoutBean);
         bundle.putString(EXTRA_PAYMENT_CHECKED, paymentChecked);
         bundle.putString(EXTRA_FAIL_MESSAGE, failMessage);
+        bundle.putInt(EXTRA_TAB_INDEX, tabIndex);
         fragment.setArguments(bundle);
 
         return fragment;
@@ -235,7 +253,8 @@ public class PaymentResultFragment extends BaseFragment {
             case R.id.iv_goback:
                 if(PayEvent.PAY_CANCEL_MESSAGE.equals(failMessage)){
                     //EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_CART));
-                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false,false,true), MainFragment.class, false);
+                    var tabIndex=getArguments().getInt(EXTRA_TAB_INDEX);
+                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false,false,tabIndex), MainFragment.class, false);
                 }else{
                     pop();
                 }
@@ -254,7 +273,9 @@ public class PaymentResultFragment extends BaseFragment {
                 if (mMerchantList != null) {
                     gotoOrderDetail(mMerchantList);
                 } else {
-                    startWithPop(new OrderFragment());
+                    //startWithPop(new OrderFragment());
+                    var tabIndex=getArguments().getInt(EXTRA_TAB_INDEX);
+                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false,false,tabIndex), MainFragment.class, false);
                 }
                 break;
 
@@ -265,7 +286,8 @@ public class PaymentResultFragment extends BaseFragment {
             case R.id.btn_restart_pay:
                 if(PayEvent.PAY_CANCEL_MESSAGE.equals(failMessage)){
                     //EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_CART));
-                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false,false,true), MainFragment.class, false);
+                    var tabIndex=getArguments().getInt(EXTRA_TAB_INDEX);
+                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false,false,tabIndex), MainFragment.class, false);
                 }else{
                     showPaymentPopup();
                 }

@@ -54,7 +54,7 @@ public class OrderFragment extends BaseFragment {
     public static final String EXTRA_TYPE = "orderTradeType";
     public static final String EXTRA_IS_TAB = "isTabFragment";
     public static final String EXTRA_IS_GROUP = "isGroup";
-    public static final String EXTRA_IS_PAY_CANCEL = "isPayCancel";
+    public static final String EXTRA_TAB_INDEX = "tab_index";
     public static final int TYPE_ALL = 0;//全部订单
     public static final int TYPE_WAITE_PAY = 1;//待付款
     public static final int TYPE_WAITE_SHIP = 2;//待收货
@@ -91,12 +91,12 @@ public class OrderFragment extends BaseFragment {
 
         return fragment;
     }
-    public static OrderFragment newInstance(@OrderType int orderType, boolean isGroup, boolean isTabFragment,boolean isPayCancel) {
+    public static OrderFragment newInstance(@OrderType int orderType, boolean isGroup, boolean isTabFragment,int tabIndex) {
         Bundle bundle = new Bundle();
         bundle.putInt(EXTRA_TYPE, orderType);
         bundle.putBoolean(EXTRA_IS_TAB, isTabFragment);
         bundle.putBoolean(EXTRA_IS_GROUP, isGroup);
-        bundle.putBoolean(EXTRA_IS_PAY_CANCEL, isPayCancel);
+        bundle.putInt(EXTRA_TAB_INDEX, tabIndex);
         OrderFragment fragment = new OrderFragment();
         fragment.setArguments(bundle);
 
@@ -236,14 +236,14 @@ public class OrderFragment extends BaseFragment {
             popTo(CmsFormatFragment.class, false);
         } else {
             popTo(MainFragment.class, false);
-            boolean isPayCancel=false;
+            int tabIndex=MainFragment.TAB_INDEX_MINE;
             if(getArguments()!=null){
-                isPayCancel=getArguments().getBoolean(EXTRA_IS_PAY_CANCEL);
+                tabIndex=getArguments().getInt(EXTRA_TAB_INDEX);
             }
             EventBus.getDefault().post(new TabBarEvent()
                     .setPageType(TabBarEvent.PAGE_HOME)
                     .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
-                    .setIndex(isPayCancel?MainFragment.TAB_INDEX_CART:MainFragment.TAB_INDEX_MINE)
+                    .setIndex(tabIndex)
             );
         }
     }
