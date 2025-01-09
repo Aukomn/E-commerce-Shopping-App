@@ -67,6 +67,7 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
@@ -96,6 +97,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.EntryTerm;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.OrderButtonEvent;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
@@ -119,6 +121,8 @@ import cn.walmart.app.wemutil.NewGlideEngine;
 import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.SharedPreferencesUtils;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
 import cn.walmart.app.wemwidget.Round8ImageView;
@@ -394,6 +398,62 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         getShopFWBiaoQian(1);
         getShopFWBiaoQian(2);
 //        getSaveData();
+        upStarEventPoint();
+    }
+    /**
+     * 进入页面上报
+     */
+    private void upStarEventPoint(){
+        org.json.JSONObject jsonObject=new org.json.JSONObject();
+        try {
+            jsonObject.put("order_id",mParam1);
+
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+        Path path=new Path();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.commentCreate; // 页面主路径
+        path.pageName="发表评价"; // 页面名称
+        path.pageId=""+mParam1; // 页面ID
+        path.referPageUrl=""; // 前向页面路径
+        path.referPath=""; // 前向页面主路径
+        path.referPageName=""; // 前向页面名称
+        path.referPageId=""; // 前向页面ID
+        Log.d("===进入上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPoint("browse_wxapp_page","browse_wxapp_page",jsonObject.toString(),path);
+    }
+    @Override
+    public void onStop() {
+        super.onStop();
+        upEndEventPoint();
+    }
+    /**
+     * 页面离开上报
+     */
+    private long starTime=System.currentTimeMillis();
+    private void upEndEventPoint(){
+        org.json.JSONObject jsonObject=new org.json.JSONObject();
+        try {
+            long endTime=System.currentTimeMillis();
+            long staytime=endTime-starTime;
+            jsonObject.put("stayTime",staytime);
+            jsonObject.put("order_id",mParam1);
+
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+        Path path=new Path();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.commentCreate; // 页面主路径
+        path.pageName="发表评价"; // 页面名称
+        path.pageId=mParam1; // 页面ID
+        path.referPageUrl=""; // 前向页面路径
+        path.referPath=""; // 前向页面主路径
+        path.referPageName=""; // 前向页面名称
+        path.referPageId=""; // 前向页面ID
+        Log.d("===离开上报传参==",jsonObject.toString()+"=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPoint("leave_wxapp_page","leave_wxapp_page",jsonObject.toString(),path);
     }
     protected void hideParentSoftKeyborad(){
         //点空白处隐藏软键盘

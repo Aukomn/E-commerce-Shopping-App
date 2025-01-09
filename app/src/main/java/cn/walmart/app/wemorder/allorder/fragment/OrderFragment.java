@@ -309,7 +309,6 @@ public class OrderFragment extends BaseFragment {
     @Override
     public void onStop() {
         super.onStop();
-        Log.d("===上报传参==","==离开=="+"==");
         upEndEventPoint();
     }
 

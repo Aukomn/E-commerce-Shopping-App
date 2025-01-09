@@ -1793,7 +1793,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         path.referPath=""; // 前向页面主路径
         path.referPageName=""; // 前向页面名称
         path.referPageId=""; // 前向页面ID
-        Log.d("===上报传参==","=="+new Gson().toJson(path));
+        Log.d("===进入上报传参==","=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPoint("browse_wxapp_page","browse_wxapp_page",jsonObject.toString(),path);
     }
 
@@ -1827,7 +1827,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         path.referPath=""; // 前向页面主路径
         path.referPageName=""; // 前向页面名称
         path.referPageId=""; // 前向页面ID
-//        Log.d("===上报传参==",jsonObject.toString()+"=="+new Gson().toJson(path));
+        Log.d("===离开上报传参==",jsonObject.toString()+"=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPoint("leave_wxapp_page","leave_wxapp_page",jsonObject.toString(),path);
     }
     /**
@@ -2143,8 +2143,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
 //        shopPhone.addAll(result.getTelPhones());
         shopKfId = result.getCsTekGroupId();
-
-        Log.d("==留言==","=="+ordersBean.getOrderRemarkUser());
+        //留言
         if (!TextUtils.isEmpty(result.getOrderRemarkUser())) {
             ly_remarkNew.setVisibility(View.VISIBLE);
             tv_remarkNew.setText(result.getOrderRemarkUser());
@@ -2230,7 +2229,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
             }
         }
-        Log.d("====LogisticFlag==","=="+result.getHiddenLogisticFlag());
         if(result.getHiddenLogisticFlag()==1){//是否隐藏物流轨迹  1-是 0-否
             binding.viewDelivery.rootLayout.setVisibility(View.GONE);
         }
@@ -2514,7 +2512,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    Log.d("====物流信息=2=",""+result);
+                    Log.d("====物流信息=2=",""+new Gson().toJson(result));
                     if (result != null && result.code.equals("0")) {
                         tv_peisongren_desc.setText("快递公司："+result.data.orderInfoDelivery.deliverySheetCompanyName);
                         if(result.data.logisticsStatusLogs.size()>0){
@@ -2556,7 +2554,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                 }, throwable -> {
                     hideLoading();
-                    Log.d("====物流信息=getMessage=", throwable.getMessage());
                 });
     }
 
@@ -2880,8 +2877,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 tv_qiqtianwuliyou.setVisibility(View.GONE);
             }
             TextView tv_quehuoMS=helper.getView(R.id.tv_quehuoMS);
-            Log.d("==getLeakGoodsStr=","=="+item.getLeakGoodsStr());
-            if(!TextUtils.isEmpty(item.getLeakGoodsStr())){
+            if(!TextUtils.isEmpty(item.getLeakGoodsStr())){//商品缺货描述
                 tv_quehuoMS.setVisibility(View.VISIBLE);
                 String textcon[]=item.getLeakGoodsStr().split("￥");
                 SpannableString spannableString = new SpannableString(item.getLeakGoodsStr());
