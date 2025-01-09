@@ -28,6 +28,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -73,6 +74,9 @@ public class BuriedPointUtil {
 
     private ExecutorService executor;
 
+    private final HashMap<String, Set<String>> history = new HashMap<>();
+
+
     /**
      * 上报埋点
      *
@@ -113,6 +117,10 @@ public class BuriedPointUtil {
         addPoint(buriedPoint);
     }
 
+    public void cleanByPath(String path){
+        history.put(path,null);
+    }
+
     /**
      * 上报埋点
      *
@@ -120,6 +128,13 @@ public class BuriedPointUtil {
      */
     private void addPoint(BuriedPoint buriedPoint) {
         Log.i("aa----", "buriedPoint=" + new Gson().toJson(buriedPoint));
+
+        if (hasPoint(buriedPoint)) {
+            Log.i("aa----", "被去重的：buriedPoint=" + new Gson().toJson(buriedPoint));
+
+            return;
+        }
+
         pointList.add(buriedPoint);
         saveToFile(buriedPoint);
         if (!isSending && pointList.size() >= count) {
@@ -204,6 +219,30 @@ public class BuriedPointUtil {
                 Log.e("aa----", "读取日志文件出错: " + e.getMessage());
             }
         });
+    }
+
+
+    private boolean hasPoint(BuriedPoint buriedPoint) {
+
+        if (buriedPoint.path == null|| TextUtils.isEmpty(buriedPoint.paramExt)) {
+            return false;
+        }
+
+        Set<String> set = history.get(buriedPoint.path);
+        if (set == null) {
+            return false;
+        }
+        String shortString = getShort(buriedPoint);
+        if (set.contains(shortString)) {
+            return true;
+        }
+        set.add(shortString);
+        return false;
+
+    }
+
+    private String getShort(BuriedPoint buriedPoint) {
+        return buriedPoint.paramExt;
     }
 
 
