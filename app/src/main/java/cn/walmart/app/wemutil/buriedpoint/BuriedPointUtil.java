@@ -79,6 +79,9 @@ public class BuriedPointUtil {
     private final HashMap<String, HashSet<String>> history = new HashMap<>();
 
     private long pageViewTime = 0;//浏览页面开始时间毫秒数
+
+    private final Gson gson = new Gson();
+
     /**
      * 上报埋点
      *
@@ -176,10 +179,10 @@ public class BuriedPointUtil {
      * @param buriedPoint 事件对象
      */
     private void addPoint(BuriedPoint buriedPoint) {
-        Log.i("aa----", "buriedPoint=" + new Gson().toJson(buriedPoint));
+        Log.i("aa----", "buriedPoint=" + gson.toJson(buriedPoint));
 
         if (hasPoint(buriedPoint)) {
-            Log.i("aa----", "被去重的：buriedPoint=" + new Gson().toJson(buriedPoint));
+            Log.i("aa----", "被去重的：buriedPoint=" + gson.toJson(buriedPoint));
 
             return;
         }
@@ -242,7 +245,7 @@ public class BuriedPointUtil {
         executor.submit(() -> {
             try {
                 FileWriter writer = new FileWriter(logFile, true); // 设置为追加模式，每次写入新行而不覆盖原有内容
-                writer.write(new Gson().toJson(buriedPoint) + "\n");
+                writer.write(gson.toJson(buriedPoint) + "\n");
                 writer.close();
             } catch (IOException e) {
 
@@ -256,7 +259,6 @@ public class BuriedPointUtil {
             try {
                 BufferedReader reader = new BufferedReader(new FileReader(logFile));
                 String line;
-                Gson gson = new Gson();
                 BuriedPoint buriedPoint;
                 while ((line = reader.readLine()) != null) {
                     Log.i("aa----", "文件:" + line);
@@ -370,7 +372,7 @@ public class BuriedPointUtil {
                 List<BuriedPoint> copiedList = new ArrayList<>(pointList);
                 FileWriter writer = new FileWriter(logFile); // 设置为追加模式，每次写入新行而不覆盖原有内容
                 for (BuriedPoint buriedPoint : copiedList) {
-                    writer.write(new Gson().toJson(buriedPoint) + "\n");
+                    writer.write(gson.toJson(buriedPoint) + "\n");
                 }
                 writer.close();
             } catch (IOException e) {
@@ -387,7 +389,6 @@ public class BuriedPointUtil {
     }
 
     public boolean isJson(String jsonString) {
-        Gson gson = new Gson();
         try {
             JsonElement jsonElement = gson.fromJson(jsonString, JsonElement.class);
             return jsonElement != null;
