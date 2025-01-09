@@ -379,7 +379,10 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
 
     private void setStatusBarColor() {
         if (clPlatformHomeTop.getVisibility() == View.VISIBLE) {
-            ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#ffffff").init();
+            getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);//黑色
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                getActivity().getWindow().setStatusBarColor(getActivity().getResources().getColor(R.color.white));
+            }
         } else {
             if (!StringUtil.isEmpty(statusBarColor)) {
                 ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(statusBarColor).init();

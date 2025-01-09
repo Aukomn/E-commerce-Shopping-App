@@ -139,8 +139,8 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
      * @param item
      */
     public void removeItem(PlatformPageMultiItem item){
-        getData().remove(item);
         isHttp = false;
+        getData().remove(item);
         notifyDataSetChanged();
         //notifyItemRemoved(item);
     }
