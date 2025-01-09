@@ -8,6 +8,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -70,6 +71,7 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
+import cn.walmart.app.wemmodel.event.BuriedPointEvent;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.event.TabSelectEvent;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
@@ -552,9 +554,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
     @SuppressLint("CheckResult")
     private void getGoodsCount(List<GoodModuleDataBean.ListObj> listObj) {
-        if (!AccountHelper.getInstance().isLogin()) {//没有登录不需要请求加购数量
-            return;
-        }
         StringBuilder ids = new StringBuilder();
         for (int i = 0, len = listObj.size(); i < len; i++) {
             GoodModuleDataBean.ListObj entity = listObj.get(i);
@@ -809,14 +808,16 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
     }
     @Subscribe(threadMode = ThreadMode.MAIN)
-    public void getWindowView(){
-        if (recommendGoodsRV != null && mGoodsListAdapter != null){
-            int first =((LinearLayoutManager) recommendGoodsRV.getLayoutManager()).findFirstVisibleItemPosition();
-            int last = ((LinearLayoutManager) recommendGoodsRV.getLayoutManager()).findLastVisibleItemPosition();
-            for (int i = first; i <= last; i++) {
-                if (mGoodsListAdapter.getData().size() > i){
-                    Log.e(TAG, "aa---: "+first+"--"+last );
-                    addPoint("view",i,mGoodsListAdapter.getData().get(i));
+    public void getWindowView(BuriedPointEvent event){
+        if (event.pointType == 0){
+            if (recommendGoodsRV != null && mGoodsListAdapter != null){
+                for (int i = 0; i<mGoodsListAdapter.getItemCount();i++){
+                   View v = recommendGoodsRV.getLayoutManager().getChildAt(i);
+                   Rect r = new Rect();
+                   v.getLocalVisibleRect(r);
+                   if (!r.isEmpty()){
+                       addPoint("view",i,mGoodsListAdapter.getData().get(i));
+                   }
                 }
             }
         }

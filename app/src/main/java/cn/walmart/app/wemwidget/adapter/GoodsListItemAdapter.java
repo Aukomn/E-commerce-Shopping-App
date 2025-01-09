@@ -4,6 +4,7 @@ import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
+import android.graphics.Rect;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.SpannableString;
@@ -227,7 +228,12 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         }
         setText(holder.getView(R.id.tvAddCount), item.getAddNum() > 0 ? String.valueOf(item.getAddNum()) : "");
         holder.addOnClickListener(R.id.ivPicture, R.id.ivAddBtn);
-        //addPoint(holder.getLayoutPosition(),item);
+        //曝光埋点
+        Rect r = new Rect();
+        holder.itemView.getLocalVisibleRect(r);
+        if (!r.isEmpty()){
+            addPoint(holder.getLayoutPosition(),item);
+        }
     }
 
     private void setGoodsTitle(TextView tvTitle, GoodsListItemBean item) {

@@ -1,5 +1,7 @@
 package cn.walmart.app.wemhome;
 
+import static androidx.recyclerview.widget.RecyclerView.SCROLL_STATE_IDLE;
+import static androidx.recyclerview.widget.RecyclerView.SCROLL_STATE_SETTLING;
 import static cn.walmart.app.wemutil.PermissionsUtils.necessaryPermissions;
 
 import android.Manifest;
@@ -21,6 +23,7 @@ import android.os.Handler;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -95,6 +98,7 @@ import cn.walmart.app.wemhome.widget.RecyclerViewItemHeightDecoration;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
+import cn.walmart.app.wemmodel.event.BuriedPointEvent;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.event.HomeContainerEvent;
 import cn.walmart.app.wemmodel.event.TabSelectEvent;
@@ -715,6 +719,16 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         mCmsHomeAdapter.setEnableLoadMore(false);
 //        mCmsHomeAdapter.setHeaderFooterEmpty(false, false);
         mContainerRV.setAdapter(mCmsHomeAdapter);
+        mContainerRV.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
+                super.onScrollStateChanged(recyclerView, newState);
+//                Log.e("aa----", "onScrollStateChanged: "+newState );
+                if (newState == SCROLL_STATE_IDLE){
+                    EventBus.getDefault().post(new BuriedPointEvent(0));
+                }
+            }
+        });
 
 //        mCmsHomeAdapter.setLoadMoreView(new YJGLoadMoreView());
 //        mCmsHomeAdapter.setEnableLoadMore(true);
@@ -728,7 +742,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             public void onRefresh(@NonNull RefreshLayout refreshLayout) {
                 super.onRefresh(refreshLayout);
                 //上拉刷新，获取首页组件
-                BuriedPointUtil.getInstance().cleanByPath("path");
                 getWidgetsInfo(true, type, id);
                 if (mRefreshLy != null){
                     mRefreshLy.finishRefresh(1500);
@@ -1070,6 +1083,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
      */
     @SuppressLint("CheckResult")
     private void getWidgetsInfo(boolean loading, String type, String id) {
+        BuriedPointUtil.getInstance().cleanByPath("path");
         String cityCode = ShareInfo.getInstance().getCityCode();
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
