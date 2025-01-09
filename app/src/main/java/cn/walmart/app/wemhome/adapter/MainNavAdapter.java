@@ -15,18 +15,15 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.gson.Gson;
 
-import java.util.ArrayList;
-
 import cn.walmart.app.R;
 import cn.walmart.app.wemhome.bean.MainNavAdapterBean;
-import cn.walmart.app.wemmodel.buriedpoint.ActivityInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemutil.LinkDataUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
-import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 
 /**
  * 首页金刚区Item

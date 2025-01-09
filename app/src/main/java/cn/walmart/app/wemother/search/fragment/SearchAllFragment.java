@@ -44,47 +44,44 @@ import java.util.Objects;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.wemcategory.model.CategoryEntity;
-import cn.walmart.app.wemcategory.model.SecondaryCategoryEntity;
-import cn.walmart.app.wemmodel.buriedpoint.CategoryBuriedPoint;
-import cn.walmart.app.wemmodel.buriedpoint.Path;
-import cn.walmart.app.wemmodel.buriedpoint.SearchResultBuriedPoint;
-import cn.walmart.app.wemother.shop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 import cn.walmart.app.wemcategory.data.CategoryProductReq;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
-import cn.walmart.app.wemutil.constant.SysGlobal;
-import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemcategory.model.CategoryProductEntity;
+import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.wemhome.bean.GoodsDistanceBean;
+import cn.walmart.app.wemmodel.AddCartReq;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.ShareMoneyBean;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
+import cn.walmart.app.wemmodel.viewmodel.GoodsDetailsViewModel;
 import cn.walmart.app.wemother.globalshop.GlobalShopFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemother.group.GroupFragment;
 import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.wemother.shop.bean.DetailPriceNewBean;
-import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.wemother.search.model.CartListBean;
-import cn.walmart.app.wemmodel.AddCartReq;
-import cn.walmart.app.wemmodel.ShareMoneyBean;
-import cn.walmart.app.wemmodel.viewmodel.GoodsDetailsViewModel;
-import cn.walmart.app.wemhome.bean.GoodsDistanceBean;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.event.RefreshSearchResultEvent;
 import cn.walmart.app.wemother.search.helper.IGoodsCallback;
+import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.wemother.search.widget.CustomDrawerPopupView;
 import cn.walmart.app.wemother.search.widget.FilterView;
 import cn.walmart.app.wemother.search.widget.SortPop;
+import cn.walmart.app.wemother.shop.bean.DetailPriceNewBean;
+import cn.walmart.app.wemother.shop.fragment.ArrivalShopCmsFragment;
+import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.wemutil.AddToCartAnimator;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemwidget.BadgeValueTextView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -546,7 +543,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 return;
             }
             GoodsDetailFragment.startFragment(this, String.valueOf(item.mpId));
-            SearchResultBuriedPoint data = new SearchResultBuriedPoint("search_goods_result", "商品搜索结果", mKeyword, "search_type", String.valueOf(item.mpId), item.mpName, String.valueOf(position), "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", "", "", item.strikeThroughPrice == null ? "" : String.valueOf(item.strikeThroughPrice), (item.hermesPrice != null && item.hermesPrice > 0) ? String.valueOf(item.hermesPrice) : String.valueOf(item.salePriceWithTax));
+            ParamExt data = new ParamExt("search_goods_result", "商品搜索结果", mKeyword, "search_type", String.valueOf(item.mpId), item.mpName, position, "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax,null,null,null,null,null,null,null,null);
             Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
             BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_trigger_sku_component, BuriedPointConstant.name_tap_sku_card, GsonUtils.toJson(data), path);
         });
@@ -568,8 +565,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                         () -> detailsViewModel.addCart(SearchAllFragment.this, params),
                         AddToCartAnimator.TYPE_SEARCH
                 );
-
-                SearchResultBuriedPoint data = new SearchResultBuriedPoint("search_goods_result", "商品搜索结果", mKeyword, "search_type", String.valueOf(item.mpId), item.mpName, String.valueOf(position), "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", "", "", item.strikeThroughPrice == null ? "" : String.valueOf(item.strikeThroughPrice), (item.hermesPrice != null && item.hermesPrice > 0) ? String.valueOf(item.hermesPrice) : String.valueOf(item.salePriceWithTax));
+                ParamExt data = new ParamExt("search_goods_result", "商品搜索结果", mKeyword, "search_type", String.valueOf(item.mpId), item.mpName, position, "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax,null,null,null,null,null,null,null,null);
                 Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
                 BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_add_to_cart, BuriedPointConstant.name_add_to_cart, GsonUtils.toJson(data), path);
             });
@@ -755,7 +751,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         if (firstVisibleItemPosition > -1 && firstVisibleItemPosition < lastVisibleItemPosition && lastVisibleItemPosition < mAdapter.getItemCount()) {
             for (int position = firstVisibleItemPosition; position < lastVisibleItemPosition; position++) {
                 CategoryProductEntity item = mAdapter.getItem(position);
-                SearchResultBuriedPoint data = new SearchResultBuriedPoint("search_goods_result", "商品搜索结果", mKeyword, "search_type", String.valueOf(item.mpId), item.mpName, String.valueOf(position), "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", "", "", item.strikeThroughPrice == null ? "" : String.valueOf(item.strikeThroughPrice), (item.hermesPrice != null && item.hermesPrice > 0) ? String.valueOf(item.hermesPrice) : String.valueOf(item.salePriceWithTax));
+                ParamExt data = new ParamExt("search_goods_result", "商品搜索结果", mKeyword, "search_type", String.valueOf(item.mpId), item.mpName, position, "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax,null,null,null,null,null,null,null,null);
                 Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
                 BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, GsonUtils.toJson(data), path);
             }

@@ -11,7 +11,6 @@ import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.RelativeSizeSpan;
 import android.util.ArrayMap;
-import android.util.Log;
 import android.view.View;
 
 import androidx.annotation.RequiresApi;
@@ -43,7 +42,7 @@ import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemmodel.buriedpoint.ParamGoodsExt;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
@@ -510,7 +509,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
      * 添加埋点--点击--推荐商品
      */
     private void addPoint(String type, int index, GoodsListItemBean bean){
-        ParamGoodsExt paramExt = new ParamGoodsExt();
+        ParamExt paramExt = new ParamExt();
         paramExt.setComponent_id(BuriedHomeComponent.module_recommend_goods);
         paramExt.setComponent_name(BuriedHomeComponent.module_name_recommend_goods);
         paramExt.setComponent_index(mPosition+1);
