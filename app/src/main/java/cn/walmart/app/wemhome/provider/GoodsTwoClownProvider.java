@@ -43,6 +43,9 @@ import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.ParamGoodsExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemother.login.AccountHelper;
@@ -51,6 +54,9 @@ import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
 import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
@@ -85,6 +91,8 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
     //  是否可以加载下一页商品数据
     private boolean canLoadMore;
     private long moduleId;
+    private int mPosition;
+    private String componentName = "商品推荐";
 
 
     public GoodsTwoClownProvider(BaseFragment mFragment, CmsHomeAdapter cmsHomeAdapter) {
@@ -129,6 +137,8 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
         canLoadMore = false;
         ReleasePageBean.ModuleListBean module = item.getModuleListBean();
         TemplateVariableBean templateVariableBean = module.getTemplateVariable();
+        mPosition = position;
+        componentName = templateVariableBean.getCustomName();
         pageBgColor = item.getModuleListBean().getPageBgColor();
         if (!TextUtils.isEmpty(pageBgColor) && pageBgColor.startsWith("#")){
             helper.getView(R.id.llView).setBackgroundColor(Color.parseColor(pageBgColor));
@@ -256,6 +266,9 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
 
     @SuppressLint("CheckResult")
     private void getGoodsCount(List<GoodModuleDataBean.ListObj> listObj) {
+        if (!AccountHelper.getInstance().isLogin()) {//没有登录不需要请求加购数量
+            return;
+        }
         StringBuilder ids = new StringBuilder();
         for (int i = 0, len = listObj.size(); i < len; i++) {
             GoodModuleDataBean.ListObj entity = listObj.get(i);
@@ -416,15 +429,19 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
             }else {
                 mGoodsListAdapter = new GoodsListItemAdapter();
             }
+            mGoodsListAdapter.setBuriedPointData(mPosition,componentName,-1,"",
+                    new Path("", BuriedPointConstantPath.homePage,"",""));
             mGoodsListAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
                 @Override
                 public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                     GoodsListItemBean bean = mGoodsListAdapter.getData().get(i);
                     if (view.getId() == R.id.ivPicture){
+                        addPoint("tap",i,bean);
                         WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                         widgetsGoodsCommonsHelper.clickItem(String.valueOf(bean.getId()));
                     }else if (view.getId() == R.id.ivAddBtn){
                         if (AccountHelper.getInstance().isLogin()) {
+                            addPoint("add",i,bean);
                             WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                             int[] rlAddLocation = new int[2];
                             view.getLocationOnScreen(rlAddLocation);
@@ -487,6 +504,50 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
             }
         }
 
+    }
+
+    /**
+     * 添加埋点--点击--推荐商品
+     */
+    private void addPoint(String type, int index, GoodsListItemBean bean){
+        ParamGoodsExt paramExt = new ParamGoodsExt();
+        paramExt.setComponent_id(BuriedHomeComponent.module_recommend_goods);
+        paramExt.setComponent_name(BuriedHomeComponent.module_name_recommend_goods);
+        paramExt.setComponent_index(mPosition+1);
+        paramExt.setComponent_title(componentName);
+        paramExt.setUpc(bean.getId()+"");
+        paramExt.setUpc_name(bean.getFirstName());
+        paramExt.setUpc_index((index+1)+"");
+        paramExt.setUpc_type(0);
+        paramExt.setUpc_biztype(bean.getDeliveryType()+"");
+        paramExt.setSpu_id(bean.getSpuId());
+        paramExt.setSpu_name(bean.getSpuName());
+        paramExt.setOriginal_price(bean.getStrikePrice());
+        paramExt.setCurrent_price(bean.getPrice());
+        if (bean.getRecommendService() != null){
+            RecommendService rs = new RecommendService();
+            rs.setRequest_id(bean.getRecommendService().getRequestId());
+            rs.setTrace_id(bean.getRecommendService().getTraceId());
+            rs.setAlg_id(bean.getRecommendService().getAlgId());
+            paramExt.setRecommend_service(rs);
+        }
+
+        Gson gson = new Gson();
+        String param = gson.toJson(paramExt);
+        String eventType = "";
+        String eventName = "";
+        if ("tap".equals(type)){
+            eventType = "trigger_sku_component";
+            eventName = "tap_sku_card";
+        }else if ("add".equals(type)){
+            eventType = "add_to_cart";
+            eventName = "add_to_cart";
+        }else {
+            eventType = "expose_sku_component";
+            eventName = "view_sku_card";
+        }
+        BuriedPointUtil.getInstance().addPoint(eventType, eventName,
+                param,new Path("", BuriedPointConstantPath.homePage,"",""));
     }
 
     private SpannableString getPrice(String price) {

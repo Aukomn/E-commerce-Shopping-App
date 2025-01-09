@@ -29,17 +29,24 @@ import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+import com.google.gson.Gson;
 
 import java.util.Objects;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
+import cn.walmart.app.wemmodel.buriedpoint.ParamGoodsExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.MySpannableString;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 
 public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, BaseViewHolder> {
@@ -49,6 +56,11 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
     private boolean isShowHer = true;
     private boolean isShowLinePrice = true;
     private String btnColor;
+     int layoutIndex;
+     String layoutName;
+     int  tabIndex;
+     String tabTitle;
+     Path mPath;
 
     public GoodsListItemAdapter() {
         super(R.layout.wem_item_goods_list_item_view);
@@ -63,6 +75,13 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         this.isShowHer = isShowHer;
         this.isShowLinePrice = isShowLinePrice;
         this.btnColor = btnColor;
+    }
+    public void setBuriedPointData(int layoutIndex, String layoutName, int  tabIndex, String tabTitle, Path mPath){
+        this.layoutIndex = layoutIndex;
+        this.layoutName = layoutName;
+        this.tabIndex = tabIndex;
+        this.tabTitle = tabTitle;
+        this.mPath = mPath;
     }
 
     @Override
@@ -210,6 +229,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         }
         setText(holder.getView(R.id.tvAddCount), item.getAddNum() > 0 ? String.valueOf(item.getAddNum()) : "");
         holder.addOnClickListener(R.id.ivPicture, R.id.ivAddBtn);
+        addPoint(holder.getLayoutPosition(),item);
     }
 
     private void setGoodsTitle(TextView tvTitle, GoodsListItemBean item) {
@@ -332,5 +352,44 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             tv.setText(str);
             tv.setVisibility(View.VISIBLE);
         }
+    }
+    /**
+     * 添加埋点--曝光--推荐商品
+     */
+    private void addPoint(int index, GoodsListItemBean bean){
+        ParamGoodsExt paramExt = new ParamGoodsExt();
+        paramExt.setComponent_id(BuriedHomeComponent.module_recommend_goods);
+        paramExt.setComponent_name(BuriedHomeComponent.module_name_recommend_goods);
+        paramExt.setComponent_title(layoutName);
+        if (tabIndex != -1){//分栏下的推荐商品组件
+            paramExt.setTab_1_index(tabIndex+1);
+            paramExt.setComponent_index(layoutIndex+2);
+        }else {
+            paramExt.setComponent_index(layoutIndex+1);
+        }
+        if (!TextUtils.isEmpty(tabTitle)){
+            paramExt.setTab_1(tabTitle);
+        }
+        paramExt.setUpc(bean.getId()+"");
+        paramExt.setUpc_name(bean.getFirstName());
+        paramExt.setUpc_index((index+1)+"");
+        paramExt.setUpc_type(bean.getStockNum());
+        paramExt.setUpc_biztype(bean.getDeliveryType()+"");
+        paramExt.setSpu_id(bean.getSpuId());
+        paramExt.setSpu_name(bean.getSpuName());
+        paramExt.setOriginal_price(bean.getStrikePrice());
+        paramExt.setCurrent_price(bean.getPrice());
+        if (bean.getRecommendService() != null){
+            RecommendService rs = new RecommendService();
+            rs.setRequest_id(bean.getRecommendService().getRequestId());
+            rs.setTrace_id(bean.getRecommendService().getTraceId());
+            rs.setAlg_id(bean.getRecommendService().getAlgId());
+            paramExt.setRecommend_service(rs);
+        }
+
+        Gson gson = new Gson();
+        String param = gson.toJson(paramExt);
+        BuriedPointUtil.getInstance().addPoint("expose_sku_component", "view_sku_card",
+                param,mPath);
     }
 }
