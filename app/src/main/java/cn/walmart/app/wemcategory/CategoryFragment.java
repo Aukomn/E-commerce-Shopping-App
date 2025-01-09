@@ -421,6 +421,7 @@ public class CategoryFragment extends BaseFragment {
             threeCategoryAdapter.setNewData(null);
             mViewModel.getNextLevelCateList(CategoryFragment.this, id);
 
+            BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
             JSONObject jsonObject = new JSONObject();
             try {
                 jsonObject.put("componentId", "category1");
@@ -482,6 +483,7 @@ public class CategoryFragment extends BaseFragment {
                 }
                 getProducts();
 
+                BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
                 JSONObject jsonObject = new JSONObject();
                 try {
                     jsonObject.put("componentId", "category2");
@@ -503,7 +505,7 @@ public class CategoryFragment extends BaseFragment {
             }
 
             setThreeCategoryData(children);
-
+            BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
             JSONObject jsonObject = new JSONObject();
             try {
                 jsonObject.put("componentId", "category2");
@@ -550,6 +552,7 @@ public class CategoryFragment extends BaseFragment {
             params.setThirdFrontCateIds(String.valueOf(id));
             getProducts();
 
+            BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
             JSONObject jsonObject = new JSONObject();
             try {
                 jsonObject.put("componentId", "category3");
@@ -689,6 +692,7 @@ public class CategoryFragment extends BaseFragment {
                     getProducts();
                     return;
                 }
+                BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
                 binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
                 params.setSequenceId("");
                 params.firstPage();
@@ -838,29 +842,33 @@ public class CategoryFragment extends BaseFragment {
             public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
                 super.onScrollStateChanged(recyclerView, newState);
                 if (newState == RecyclerView.SCROLL_STATE_IDLE) {
-                    LinearLayoutManager layoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
-                    int firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition();
-                    int lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition();
-                    Log.e("addOnScrollListener", "firstVisibleItemPosition=" + firstVisibleItemPosition + " &lastVisibleItemPosition=" + lastVisibleItemPosition);
-                    if (firstVisibleItemPosition < lastVisibleItemPosition && lastVisibleItemPosition < productAdapter.getItemCount()) {
-                        for (int position = firstVisibleItemPosition; position < lastVisibleItemPosition; position++) {
-                            CategoryProductEntity item = productAdapter.getItem(position);
-                            CategoryEntity.CategoryList primaryBean = primaryCategoryAdapter.getData().get(firstIndex);
-                            SecondaryCategoryEntity secondaryBean = secondaryCategoryAdapter.getData().get(secondIndex);
-                            SecondaryCategoryEntity threeBean = threeCategoryAdapter.getData().get(threeIndex);
-                            ViewTapAddBuriedPoint data = new ViewTapAddBuriedPoint("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", "", item.strikeThroughPrice == null ? "" : String.valueOf(item.strikeThroughPrice), (item.hermesPrice != null && item.hermesPrice > 0) ? String.valueOf(item.hermesPrice) : String.valueOf(item.salePriceWithTax), String.valueOf(params.getSortBy()), "", String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
-                            Path path;
-                            if (showBack) {
-                                path = new Path("", BuriedPointConstantPath.classification, "", "");
-                            } else {
-                                path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
-                            }
-                            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, GsonUtils.toJson(data), path);
-                        }
-                    }
+                    getVisiblePosition();
                 }
             }
         });
+    }
+
+    private void getVisiblePosition() {
+        LinearLayoutManager layoutManager = (LinearLayoutManager) binding.rvProduct.getLayoutManager();
+        int firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition();
+        int lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition();
+        Log.e("addOnScrollListener", "firstVisibleItemPosition=" + firstVisibleItemPosition + " &lastVisibleItemPosition=" + lastVisibleItemPosition);
+        if (firstVisibleItemPosition > -1 && firstVisibleItemPosition < lastVisibleItemPosition && lastVisibleItemPosition < productAdapter.getItemCount()) {
+            for (int position = firstVisibleItemPosition; position < lastVisibleItemPosition; position++) {
+                CategoryProductEntity item = productAdapter.getItem(position);
+                CategoryEntity.CategoryList primaryBean = primaryCategoryAdapter.getData().get(firstIndex);
+                SecondaryCategoryEntity secondaryBean = secondaryCategoryAdapter.getData().get(secondIndex);
+                SecondaryCategoryEntity threeBean = threeCategoryAdapter.getData().get(threeIndex);
+                ViewTapAddBuriedPoint data = new ViewTapAddBuriedPoint("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", "", item.strikeThroughPrice == null ? "" : String.valueOf(item.strikeThroughPrice), (item.hermesPrice != null && item.hermesPrice > 0) ? String.valueOf(item.hermesPrice) : String.valueOf(item.salePriceWithTax), String.valueOf(params.getSortBy()), "", String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
+                Path path;
+                if (showBack) {
+                    path = new Path("", BuriedPointConstantPath.classification, "", "");
+                } else {
+                    path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
+                }
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, GsonUtils.toJson(data), path);
+            }
+        }
     }
 
     private void refresh(@NonNull RefreshLayout refreshLayout) {
@@ -871,6 +879,7 @@ public class CategoryFragment extends BaseFragment {
         //如果二级分类加载完就加载一级分类前一个分类的数据
         mViewModel.sequenceId = "";
         params.setSequenceId("");
+        BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
         if (!threeCategoryAdapter.getData().isEmpty()) {  //第三级有数据的情况
             if (threeIndex > 0) {
                 refreshThird();
@@ -1249,6 +1258,7 @@ public class CategoryFragment extends BaseFragment {
                 productAdapter.setNewData(data);
                 binding.llDefault.setVisibility(View.GONE);
             }
+            getVisiblePosition();
         });
 
         mViewModel.refreshOrLoadMore.observe(getViewLifecycleOwner(), aBoolean -> {
