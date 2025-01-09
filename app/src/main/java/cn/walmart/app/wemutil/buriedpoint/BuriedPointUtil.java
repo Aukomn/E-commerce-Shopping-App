@@ -25,10 +25,10 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -74,7 +74,7 @@ public class BuriedPointUtil {
 
     private ExecutorService executor;
 
-    private final HashMap<String, Set<String>> history = new HashMap<>();
+    private final HashMap<String, HashSet<String>> history = new HashMap<>();
 
 
     /**
@@ -117,8 +117,8 @@ public class BuriedPointUtil {
         addPoint(buriedPoint);
     }
 
-    public void cleanByPath(String path){
-        history.put(path,null);
+    public void cleanByPath(String path) {
+        history.put(path, null);
     }
 
     /**
@@ -223,20 +223,22 @@ public class BuriedPointUtil {
 
 
     private boolean hasPoint(BuriedPoint buriedPoint) {
-
-        if (buriedPoint.path == null|| TextUtils.isEmpty(buriedPoint.paramExt)) {
-            return false;
-        }
-
-        Set<String> set = history.get(buriedPoint.path);
-        if (set == null) {
-            return false;
-        }
         String shortString = getShort(buriedPoint);
-        if (set.contains(shortString)) {
-            return true;
+
+        if (buriedPoint.path == null || TextUtils.isEmpty(buriedPoint.paramExt)) {
+            return false;
+        }
+
+        HashSet<String> set = history.get(buriedPoint.path);
+        if (set != null) {
+            if (set.contains(shortString)) {
+                return true;
+            }
+        }else {
+            set=new HashSet<>();
         }
         set.add(shortString);
+
         return false;
 
     }
