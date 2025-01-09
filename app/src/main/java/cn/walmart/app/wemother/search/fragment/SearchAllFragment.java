@@ -21,7 +21,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.amap.api.maps2d.model.LatLng;
-import com.blankj.utilcode.util.GsonUtils;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
@@ -33,7 +32,6 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.jetbrains.annotations.NotNull;
-import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -235,13 +233,11 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         params.setKeyword(mKeyword);
 
         startTime = System.currentTimeMillis();
-        JSONObject jsonObject = new JSONObject();
-        try {
-            jsonObject.put("is_newly_open", true);
-        } catch (Exception e) {
-        }
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setIs_newly_open("true");
         Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, jsonObject.toString(), path);
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, paramExt, path);
 
     }
 
@@ -466,14 +462,13 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         }
 
         startTime = System.currentTimeMillis();
-        JSONObject jsonObject = new JSONObject();
-        try {
-            jsonObject.put("is_newly_open", false);
-        } catch (Exception e) {
-        }
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setIs_newly_open("false");
+
         Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
 
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, jsonObject.toString(), path);
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, paramExt, path);
 
     }
 
@@ -481,13 +476,11 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     public void onSupportInvisible() {
         super.onSupportInvisible();
         startTime = System.currentTimeMillis();
-        JSONObject jsonObject = new JSONObject();
-        try {
-            jsonObject.put("stay_time", System.currentTimeMillis() - startTime);
-        } catch (Exception e) {
-        }
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setStay_time(System.currentTimeMillis() - startTime);
         Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.leave_wxapp_page, BuriedPointConstant.leave_wxapp_page, jsonObject.toString(), path);
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.leave_wxapp_page, BuriedPointConstant.leave_wxapp_page, paramExt, path);
     }
 
     /**
@@ -545,7 +538,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             GoodsDetailFragment.startFragment(this, String.valueOf(item.mpId));
             ParamExt data = new ParamExt("search_goods_result", "商品搜索结果", mKeyword, "search_type", String.valueOf(item.mpId), item.mpName, position, "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax,null,null,null,null,null,null,null,null);
             Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_trigger_sku_component, BuriedPointConstant.name_tap_sku_card, GsonUtils.toJson(data), path);
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_trigger_sku_component, BuriedPointConstant.name_tap_sku_card, data, path);
         });
         mAdapter.setOnAddShoppingListener((item, position) -> {
             AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
@@ -567,7 +560,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 );
                 ParamExt data = new ParamExt("search_goods_result", "商品搜索结果", mKeyword, "search_type", String.valueOf(item.mpId), item.mpName, position, "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax,null,null,null,null,null,null,null,null);
                 Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_add_to_cart, BuriedPointConstant.name_add_to_cart, GsonUtils.toJson(data), path);
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_add_to_cart, BuriedPointConstant.name_add_to_cart, data, path);
             });
         });
 
@@ -753,7 +746,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 CategoryProductEntity item = mAdapter.getItem(position);
                 ParamExt data = new ParamExt("search_goods_result", "商品搜索结果", mKeyword, "search_type", String.valueOf(item.mpId), item.mpName, position, "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax,null,null,null,null,null,null,null,null);
                 Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, GsonUtils.toJson(data), path);
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, data, path);
             }
         }
 

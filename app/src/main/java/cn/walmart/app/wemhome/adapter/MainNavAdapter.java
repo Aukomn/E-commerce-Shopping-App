@@ -104,10 +104,8 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
             activityInfos.add(info);
             paramExt.setActivity_info(activityInfos);
         }*/
-        Gson gson = new Gson();
-        String param = gson.toJson(paramExt);
         BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_view,
                 BuriedPointConstant.type_view+"_"+BuriedHomeComponent.module_nav,
-                param,path);
+                paramExt,path);
     }
 }

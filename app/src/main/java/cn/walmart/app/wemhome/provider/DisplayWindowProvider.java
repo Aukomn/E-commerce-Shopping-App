@@ -348,8 +348,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                         activityInfos.add(info);
                         paramExt.setActivity_info(activityInfos);
                     }*/
-        Gson gson = new Gson();
-        String param = gson.toJson(paramExt);
+
         Path path = new Path();
         if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
             path.path = BuriedPointConstantPath.decorate;
@@ -359,7 +358,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         }
         BuriedPointUtil.getInstance().addPoint(type,
                 type+"_"+BuriedHomeComponent.module_kitchen,
-                param,path);
+                paramExt,path);
     }
 
     /**

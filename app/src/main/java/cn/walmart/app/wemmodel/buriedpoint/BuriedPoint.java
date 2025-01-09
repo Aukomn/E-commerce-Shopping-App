@@ -78,8 +78,7 @@ public class BuriedPoint {
 
 
     public String traceId; // 请求ID
-    public String paramExt; // 扩展字段，json
-
+    public ParamExt paramExt; // 扩展字段，json
 
     public BuriedPoint() {
         String packageName = App.getInstance().getPackageName();
@@ -457,11 +456,19 @@ public class BuriedPoint {
         this.traceId = traceId;
     }
 
-    public String getParamExt() {
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
+    }
+
+    public ParamExt getParamExt() {
         return paramExt;
     }
 
-    public void setParamExt(String paramExt) {
+    public void setParamExt(ParamExt paramExt) {
         this.paramExt = paramExt;
     }
 }

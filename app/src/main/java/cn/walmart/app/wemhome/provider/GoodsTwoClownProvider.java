@@ -19,7 +19,6 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
-import com.google.gson.Gson;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -539,8 +538,6 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
             paramExt.setRecommend_service(rs);
         }
 
-        Gson gson = new Gson();
-        String param = gson.toJson(paramExt);
         String eventType = "";
         String eventName = "";
         if ("tap".equals(type)){
@@ -561,7 +558,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
             path.path = BuriedPointConstantPath.homePage;
         }
         BuriedPointUtil.getInstance().addPoint(eventType, eventName,
-                param,path);
+                paramExt,path);
     }
 
     private SpannableString getPrice(String price) {

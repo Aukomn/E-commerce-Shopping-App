@@ -33,7 +33,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.widget.AppCompatImageView;
 import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
@@ -116,7 +115,6 @@ import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.PreferenceUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.AllkindTabsPopuWinsow;
@@ -348,9 +346,9 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         super.onSupportInvisible();
         ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#ffffff").init();
         if (isHomeModel) {
-            BuriedPointUtil.getInstance().addPageLeavePoint(new Path("", BuriedPointConstantPath.homePage,"",""),"");
+            BuriedPointUtil.getInstance().addPageLeavePoint(new Path("", BuriedPointConstantPath.homePage,"",""),null);
         }else {
-            BuriedPointUtil.getInstance().addPageLeavePoint(new Path("", BuriedPointConstantPath.decorate,"",""),"");
+            BuriedPointUtil.getInstance().addPageLeavePoint(new Path("", BuriedPointConstantPath.decorate,"",""),null);
         }
     }
 
@@ -360,7 +358,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         ImmersionBar.with(this).titleBar(R.id.titleBar).init();
         if (isHomeModel) {
             BuriedPointUtil.getInstance().addPageViewPoint(isFirst,
-                    new Path("", BuriedPointConstantPath.homePage,"",""),"");
+                    new Path("", BuriedPointConstantPath.homePage,"",""),null);
             setStatusBarColor();
             if (city_name_style_A != null && !StringUtil.isEmpty(ShareInfo.getInstance().getAddress())) {
                 city_name_style_A.setText(ShareInfo.getInstance().getAddress());
@@ -373,7 +371,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             setRlNewLocationVisible();
         }else {
             BuriedPointUtil.getInstance().addPageViewPoint(isFirst,
-                    new Path("", BuriedPointConstantPath.decorate,"",""),"");
+                    new Path("", BuriedPointConstantPath.decorate,"",""),null);
             getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);//黑色
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                 getActivity().getWindow().setStatusBarColor(getActivity().getResources().getColor(R.color.white));

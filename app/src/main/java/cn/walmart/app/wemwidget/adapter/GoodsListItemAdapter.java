@@ -29,7 +29,6 @@ import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
-import com.google.gson.Gson;
 
 import java.util.Objects;
 
@@ -39,11 +38,11 @@ import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
-import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.MySpannableString;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
@@ -386,9 +385,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             paramExt.setRecommend_service(rs);
         }
 
-        Gson gson = new Gson();
-        String param = gson.toJson(paramExt);
         BuriedPointUtil.getInstance().addPoint("expose_sku_component", "view_sku_card",
-                param,mPath);
+                paramExt,mPath);
     }
 }

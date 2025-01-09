@@ -41,6 +41,18 @@ public class ParamExt {
     private String keyword;
     private String search_type;
 
+    private String is_newly_open;
+
+    private String install_type;
+
+    private String launch_type;
+
+    private long stay_time;
+
+    private String order_id;
+
+    private String order_status;
+
     public ParamExt() {
     }
 
@@ -316,5 +328,53 @@ public class ParamExt {
 
     public void setSearch_type(String search_type) {
         this.search_type = search_type;
+    }
+
+    public String getIs_newly_open() {
+        return is_newly_open;
+    }
+
+    public void setIs_newly_open(String is_newly_open) {
+        this.is_newly_open = is_newly_open;
+    }
+
+    public String getInstall_type() {
+        return install_type;
+    }
+
+    public void setInstall_type(String install_type) {
+        this.install_type = install_type;
+    }
+
+    public String getLaunch_type() {
+        return launch_type;
+    }
+
+    public void setLaunch_type(String launch_type) {
+        this.launch_type = launch_type;
+    }
+
+    public long getStay_time() {
+        return stay_time;
+    }
+
+    public void setStay_time(long stay_time) {
+        this.stay_time = stay_time;
+    }
+
+    public String getOrder_id() {
+        return order_id;
+    }
+
+    public void setOrder_id(String order_id) {
+        this.order_id = order_id;
+    }
+
+    public String getOrder_status() {
+        return order_status;
+    }
+
+    public void setOrder_status(String order_status) {
+        this.order_status = order_status;
     }
 }

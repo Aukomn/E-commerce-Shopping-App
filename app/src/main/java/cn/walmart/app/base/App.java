@@ -24,14 +24,12 @@ import com.scwang.smartrefresh.layout.api.RefreshHeader;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.footer.ClassicsFooter;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
 import cn.walmart.app.base.receiver.ApplicationLifecycleListener;
 import cn.walmart.app.base.receiver.ForegroundChangedReceiver;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
@@ -212,25 +210,19 @@ public class App extends Application {
     private void installPoint() {
         String version = CacheUtil.loadPrefsString(this, Constant.prefs.KEY_APP_VERSION, "");
         if (TextUtils.isEmpty(version)) {
-            try {
-                JSONObject jsonObject = new JSONObject();
-                jsonObject.put("install_type", "first");
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_install
-                        , BuriedPointConstant.app_install
-                        , jsonObject.toString(), null);
-            } catch (JSONException e) {
+            ParamExt paramExt=new ParamExt();
+            paramExt.setInstall_type("first");
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_install
+                    , BuriedPointConstant.app_install
+                    , paramExt, null);
 
-            }
         } else if (!AppUtil.getAppVersionName(this).equals(version)) {
-            try {
-                JSONObject jsonObject = new JSONObject();
-                jsonObject.put("install_type", "update");
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_install
-                        , BuriedPointConstant.app_install
-                        , jsonObject.toString(), null);
-            } catch (JSONException e) {
+            ParamExt paramExt=new ParamExt();
+            paramExt.setInstall_type("update");
 
-            }
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_install
+                    , BuriedPointConstant.app_install
+                    , paramExt, null);
         }
     }
 
