@@ -48,7 +48,7 @@
 
         </RelativeLayout>
 
-        <cn.walmart.app.widget.SeaEditText
+        <cn.walmart.app.wemwidget.SeaEditText
             android:id="@+id/edt_order_num"
             android:layout_width="match_parent"
             android:layout_height="39dp"
@@ -70,7 +70,7 @@
             android:textSize="14sp"
             app:clear_icon="@mipmap/clear_btn" />
 
-        <cn.walmart.app.widget.SeaEditText
+        <cn.walmart.app.wemwidget.SeaEditText
             android:id="@+id/edt_phone_num"
             android:layout_width="match_parent"
             android:layout_height="40dp"

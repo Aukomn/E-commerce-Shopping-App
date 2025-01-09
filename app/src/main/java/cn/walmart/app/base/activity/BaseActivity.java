@@ -1,11 +1,9 @@
 package cn.walmart.app.base.activity;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Bundle;
-import android.view.KeyEvent;
 import android.view.View;
 
 import androidx.annotation.CheckResult;
@@ -13,16 +11,11 @@ import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.alex.libs.logcat.logcatDialog.LogFilter;
-import com.alex.libs.logcat.logcatDialog.LogcatDialog;
 import com.trello.rxlifecycle3.LifecycleProvider;
 import com.trello.rxlifecycle3.LifecycleTransformer;
 import com.trello.rxlifecycle3.RxLifecycle;
 import com.trello.rxlifecycle3.android.ActivityEvent;
 import com.trello.rxlifecycle3.android.RxLifecycleAndroid;
-
-import java.util.ArrayList;
-import java.util.List;
 
 import butterknife.ButterKnife;
 import butterknife.Unbinder;
@@ -36,6 +29,11 @@ public abstract class BaseActivity extends SupportActivity implements LifecycleP
     private final BehaviorSubject<ActivityEvent> lifecycleSubject = BehaviorSubject.create();
 
     private View mRootView;
+
+    public View getmRootView() {
+        return mRootView;
+    }
+
     private Unbinder mUnbinder;
 
     @LayoutRes
@@ -125,23 +123,7 @@ public abstract class BaseActivity extends SupportActivity implements LifecycleP
         }
     }
 
-    @Override
-    public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
-            showLogDialog(this);
-        }
-        return super.onKeyDown(keyCode, event);
-    }
 
-    public static void showLogDialog(Activity activity) {
-        List<LogFilter> logFilters = new ArrayList<>();
-        logFilters.add(new LogFilter("网络", "OkHttp", 'a'));
-        logFilters.add(new LogFilter("网络2", "httpLog", 'a'));
-        List<LogFilter> filterLog = new ArrayList<>();
-        filterLog.add(new LogFilter("过滤", "Geetest_OneLogin", 'a'));
-        filterLog.add(new LogFilter("过滤", "chatty", 'a'));
-        new LogcatDialog(activity, logFilters, filterLog).show();
-    }
 
     @Override
     public Resources getResources() {

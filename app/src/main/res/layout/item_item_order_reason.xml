@@ -31,7 +31,7 @@
             <RelativeLayout
                 android:layout_width="76dp"
                 android:layout_height="wrap_content">
-                <cn.walmart.app.widget.RatioImageView
+                <cn.walmart.app.wemwidget.RatioImageView
                     android:id="@+id/iv_picture_shop"
                     android:layout_width="76dp"
                     android:layout_height="76dp"

@@ -8,7 +8,7 @@
     android:layout_marginTop="12dp"
     android:layout_marginRight="@dimen/dp_12"
     android:layout_marginBottom="25dp"
-    android:background="@drawable/bg_ffffff_r12"
+    android:background="@drawable/wem_bg_ffffff_r12"
     android:orientation="vertical">
 
     <LinearLayout
@@ -41,7 +41,7 @@
             android:layout_height="wrap_content"
             android:descendantFocusability="blocksDescendants">
 
-            <cn.walmart.app.widget.recyclerView.NoRecyclerView
+            <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                 android:id="@+id/rv_team_leader_tools"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

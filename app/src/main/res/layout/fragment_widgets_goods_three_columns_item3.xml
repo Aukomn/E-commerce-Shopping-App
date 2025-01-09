@@ -85,7 +85,7 @@
                     android:visibility="gone"
                     tools:visibility="visible" />
 
-                <cn.walmart.app.widget.CircularCoverView
+                <cn.walmart.app.wemwidget.CircularCoverView
                     android:id="@+id/tv_failure_state_bg"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -215,7 +215,7 @@
                     android:id="@+id/add"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@mipmap/add_cart" />
+                    android:src="@mipmap/wem_add_cart" />
             </LinearLayout>
             <include layout="@layout/share_amount_view" />
 

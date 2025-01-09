@@ -45,8 +45,7 @@
         android:layout_marginBottom="@dimen/dp_8"
         android:text=""
         android:textColor="@color/color_5c6163"
-        android:textSize="14dp"
-        android:textStyle="bold" />
+        android:textSize="14dp" />
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerview"
         android:layout_width="match_parent"

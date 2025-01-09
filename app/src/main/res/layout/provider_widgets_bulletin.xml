@@ -11,7 +11,7 @@
         android:id="@+id/bulletin_bg"
         android:layout_width="match_parent"
         android:layout_height="33dp"
-        android:background="@drawable/bg_ffffff_r12">
+        android:background="@drawable/wem_bg_ffffff_r12">
 
         <LinearLayout
             android:layout_width="match_parent"

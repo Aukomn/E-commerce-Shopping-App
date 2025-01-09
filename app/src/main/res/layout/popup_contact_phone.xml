@@ -9,7 +9,7 @@
     android:showDividers="middle"
     tools:layout_gravity="bottom">
 
-    <cn.walmart.app.widget.recyclerView.NoRecyclerView
+    <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
         android:id="@+id/phone_recy"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

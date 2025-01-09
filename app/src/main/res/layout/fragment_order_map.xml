@@ -7,9 +7,6 @@
     android:id="@+id/all_linyout"
     android:layout_height="match_parent">
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/dp_24" />
 
     <RelativeLayout
         android:id="@+id/ly_title_bar"

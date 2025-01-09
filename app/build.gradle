@@ -8,7 +8,7 @@ android {
     defaultConfig {
         applicationId "cn.walmart.app"
         minSdkVersion 21
-        targetSdkVersion 30
+        targetSdkVersion 33
         versionCode 100
         versionName "1.0.0"
 
@@ -18,7 +18,7 @@ android {
 
         ndk {
             //设置支持的SO库架构（开发者可以根据需要，选择一个或多个平台的so）
-            abiFilters 'armeabi-v7a', 'arm64-v8a'//, "x86", "x86_64"
+            abiFilters 'armeabi-v7a', 'arm64-v8a'//,'armeabi-v7a', "x86", "x86_64"
         }
 
         manifestPlaceholders = [
@@ -37,8 +37,8 @@ android {
                 VIVO_APP_KEY   : "2e93579bfdaa8a78ebc8f31c0c8d3654",
 
                 // 小米相关应用参数
-//                XIAOMI_APP_ID  : "",
-//                XIAOMI_APP_KEY : "",
+                // XIAOMI_APP_ID  : "",
+                // XIAOMI_APP_KEY : "",
         ]
 
         productFlavors {
@@ -97,6 +97,8 @@ android {
         viewBinding true
     }
 
+    //日期： 2024年12月31日 GMT+8 15:16:23 曾删除导致大面积崩溃，层级超过4层跳转到购物车都有问题 bug 3636 、3652
+    //这里不能删除，删除结果：从我的省钱卡凑-凑单-购物车崩溃
     configurations.all {
         resolutionStrategy {
             force 'androidx.core:core:1.8.0'
@@ -104,9 +106,9 @@ android {
             force 'androidx.appcompat:appcompat:1.2.0'
         }
     }
-
 }
-//修复 butterknife 与 jdk 17 版本冲突
+
+// 修复 butterknife 与 jdk 17 版本冲突
 tasks.withType(JavaCompile).configureEach {
     options.fork = true
     options.forkOptions.jvmArgs += [
@@ -114,39 +116,30 @@ tasks.withType(JavaCompile).configureEach {
             '--add-exports=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED',
             '--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED']
 }
+
 dependencies {
     implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"])
 
     coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.1.3"
 
-    implementation 'androidx.appcompat:appcompat:1.2.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.0.0'
+    implementation 'androidx.core:core-ktx:1.13.0'
 
-//    implementation 'androidx.core:core:1.12.0'
-    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
-//    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.6.1'
-//    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.1'
     implementation 'androidx.lifecycle:lifecycle-viewmodel:2.6.1'
     implementation 'androidx.lifecycle:lifecycle-livedata:2.6.1'
     implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
-    implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.0"))
 
-    api 'com.alipay.sdk:alipaysdk-android:+@aar'
+    implementation 'androidx.appcompat:appcompat:1.2.0'
+    implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.0.0'
 
-    //基础工具
-    implementation 'com.blankj:utilcodex:1.31.1'
-
-    implementation project(path: ':appupdateX')
-
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation 'androidx.recyclerview:recyclerview:1.1.0'
 
-    // Fragment 管理
-    implementation 'me.xuexuan:fragmentationx:1.0.5'
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
 
-    // 任务调度
-    implementation 'io.reactivex.rxjava2:rxandroid:2.1.1'
-    implementation 'io.reactivex.rxjava2:rxjava:2.2.17'
+    implementation 'androidx.annotation:annotation:1.3.0'
+    implementation 'com.google.android.material:material:1.4.+'
+
+    implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.0"))
 
     // 生命周期绑定
     implementation 'com.trello.rxlifecycle3:rxlifecycle:3.1.0'
@@ -157,18 +150,25 @@ dependencies {
 
     // 依赖注入
     implementation 'com.jakewharton:butterknife:10.2.1'
-    implementation 'com.google.android.material:material:1.4.+'
     annotationProcessor 'com.jakewharton:butterknife-compiler:10.2.1'
-
-    // 状态栏
-    implementation 'com.gyf.immersionbar:immersionbar:3.0.0'
 
     // 6.0 权限处理
     implementation 'pub.devrel:easypermissions:1.3.0'
-    //运行时请求权限
+    // 运行时请求权限
     implementation 'com.karumi:dexter:6.0.2'
 
+    // 基础工具
+    implementation 'com.blankj:utilcodex:1.31.1'
+
+    // Fragment 管理
+    implementation 'me.xuexuan:fragmentationx:1.0.6'
+
+    // 任务调度
+    implementation 'io.reactivex.rxjava2:rxandroid:2.1.1'
+    implementation 'io.reactivex.rxjava2:rxjava:2.2.17'
+
     // 网络请求
+    api 'com.lzy.net:okgo:3.0.4'
     implementation 'com.squareup.okhttp3:okhttp:3.12.2'
     implementation 'com.squareup.okhttp3:logging-interceptor:3.12.2'
     implementation 'com.squareup.retrofit2:retrofit:2.6.0'
@@ -176,133 +176,92 @@ dependencies {
     implementation 'com.squareup.retrofit2:converter-gson:2.6.0'
     implementation 'com.squareup.retrofit2:converter-scalars:2.6.0'
     implementation 'org.ligboy.retrofit2:converter-fastjson:2.1.0'
+    api 'com.google.code.gson:gson:2.8.0'
+    // Json 解析
+    implementation 'com.alibaba:fastjson:1.2.62'
 
+    // 骨架屏
+    implementation 'io.supercharge:shimmerlayout:2.1.0'
+
+    // 状态栏
+    implementation 'com.gyf.immersionbar:immersionbar:3.0.0'
     // 加载更多 下拉刷新
     implementation 'com.scwang.smartrefresh:SmartRefreshLayout:1.1.0'
     // recyclerview 适配器
     implementation 'com.github.CymChad:BaseRecyclerViewAdapterHelper:2.9.50'
     implementation 'com.github.ome450901:SimpleRatingBar:1.5.0'
 
-    // 日志记录
-    implementation 'com.jakewharton.timber:timber:4.7.1'
-
-    //banner
+    // banner
     implementation 'com.youth.banner:banner:2.0.9'
+
+    // tablayout
+    implementation 'com.flyco.tablayout:FlycoTabLayout_Lib:2.1.2@aar'
+
+    // popup 弹窗
+    implementation 'com.github.razerdp:BasePopup:2.2.3'
+    // xpopup
+    implementation 'com.lxj:xpopup:2.1.3'
+
+    // FlexboxLayoutManager
+    implementation 'com.google.android:flexbox:2.0.1'
+
+    // EasyTextView
+    implementation 'com.github.DrownCoder:EasyTextView:v1.15'
+
+    // 建造者模式,用于组装完整spanBuild 为textview使用
+    implementation 'com.github.yinlingchaoliu:spanLite:0.0.1'
+
+    // 自定义验证码输入框
+    implementation 'com.jyn.verificationcodeview:verificationcodeview:1.0.1'
+
+    // 侧滑删除
+    implementation 'com.github.mcxtzhang:SwipeDelMenuLayout:V1.2.1'
+
+    // 时间选择器
+    implementation 'com.contrarywind:Android-PickerView:4.1.9'
+
+    // viewpager指示器
+    implementation 'com.github.hackware1993:MagicIndicator:1.5.0'
+    // 日期选择器
+    implementation 'com.haibin:calendarview:3.6.8'
+    // seekbar
+    implementation 'com.github.zyl409214686:CustomRangeSeekBar:v1.0.3'
+
+    // 相机二维码
+    implementation 'com.google.zxing:core:3.3.0'
 
     // 图片加载
     implementation 'com.github.bumptech.glide:glide:4.13.0'
     annotationProcessor 'com.github.bumptech.glide:compiler:4.13.0'
     implementation "com.github.bumptech.glide:okhttp3-integration:4.13.0"
+    api 'com.squareup.picasso:picasso:2.5.2'
+    // 图片选择器，占位图
+    implementation 'io.github.lucksiege:pictureselector:v3.11.2'
+    // 圆角图片组件
+    implementation 'com.makeramen:roundedimageview:2.3.0'
 
+    implementation("io.github.lucksiege:ucrop:v3.11.2")
+    implementation("io.github.lucksiege:compress:v3.11.2")
+    implementation("io.github.lucksiege:camerax:v3.11.2")
 
-    //相机二维码
-    implementation 'com.google.zxing:core:3.3.0'
-
-    //tablayout
-    implementation 'com.flyco.tablayout:FlycoTabLayout_Lib:2.1.2@aar'
-
-
-    // popup 弹窗
-    implementation 'com.github.razerdp:BasePopup:2.2.3'
-    //xpopup
-    implementation 'com.lxj:xpopup:2.1.3'
-
-    //视频播放
+    // 视频播放
     implementation 'com.kk.taurus.playerbase:playerbase:3.3.6'
+    implementation 'com.github.CarGuo.GSYVideoPlayer:gsyvideoplayer-java:v10.0.0'
+    implementation 'com.github.CarGuo.GSYVideoPlayer:gsyvideoplayer-arm64:v10.0.0'
+    implementation 'com.github.CarGuo.GSYVideoPlayer:gsyvideoplayer-armv7a:v10.0.0'
 
-    //FlexboxLayoutManager
-    implementation 'com.google.android:flexbox:2.0.1'
+    implementation 'com.zhihu.android:matisse:0.5.3-beta3'
+    implementation 'com.github.wanglu1209:PhotoViewer:0.50'
+    implementation 'com.otaliastudios:zoomlayout:1.9.0'
 
-    //EasyTextView
-    implementation 'com.github.DrownCoder:EasyTextView:v1.15'
-
-    //自定义验证码输入框
-    implementation 'com.jyn.verificationcodeview:verificationcodeview:1.0.1'
-
-    // 微信
-
-    // 招行
-
-    // 工行
-    implementation project(path: ':icbcPaySDK')
-
-//    // 极光推送
-//    implementation 'cn.jiguang.sdk:jpush:5.0.3'  // 此处以JPush 4.3.0 版本为例。
-    //华为推送
-    implementation 'com.huawei.hms:push:6.7.0.300'
-//    //引入极光-华为插件，如果采用此配置，无需拷贝jpush-android-plugin-huawei-v4.x.x.jar文件，也无需配置cn.jpush.android.service.PluginHuaweiPlatformsService组件
-//    implementation 'cn.jiguang.sdk.plugin:huawei:5.0.3'
-//    //xiaomi
-//    implementation 'cn.jiguang.sdk.plugin:xiaomi:5.0.3'//版本号和对应的JPush版本号相同
-//    //oppo
-//    implementation 'cn.jiguang.sdk.plugin:oppo:5.0.3'
-//    //vivo
-//    implementation 'cn.jiguang.sdk.plugin:vivo:5.0.3'
-
-    // 侧滑删除
-    implementation 'com.github.mcxtzhang:SwipeDelMenuLayout:V1.2.1'
+    //implementation 'com.tencent.mm.opensdk:wechat-sdk-android-without-mta:6.6.4'
+    api 'com.tencent.mm.opensdk:wechat-sdk-android:+'
+    api 'com.alipay.sdk:alipaysdk-android:+@aar'
 
     // 高德地图
     implementation 'com.amap.api:map2d:6.0.0'
     implementation 'com.amap.api:search:7.1.0'
     implementation 'com.amap.api:location:4.8.0'
-    //图片选择器，占位图
-    implementation 'io.github.lucksiege:pictureselector:v3.11.2'
-
-    implementation("io.github.lucksiege:ucrop:v3.11.2")
-    implementation("io.github.lucksiege:compress:v3.11.2")
-    implementation("io.github.lucksiege:camerax:v3.11.2")
-    //建造者模式,用于组装完整spanBuild 为textview使用
-    implementation 'com.github.yinlingchaoliu:spanLite:0.0.1'
-
-    // Json 解析
-    implementation 'com.alibaba:fastjson:1.2.62'
-
-    //时间选择器
-    implementation 'com.contrarywind:Android-PickerView:4.1.9'
-
-    //一键登录
-    implementation 'com.geetest.android:onelogin:2.9.2'
-
-    //viewpager指示器
-    implementation 'com.github.hackware1993:MagicIndicator:1.5.0'
-    //日期选择器
-    implementation 'com.haibin:calendarview:3.6.8'
-    //seekbar
-    implementation 'com.github.zyl409214686:CustomRangeSeekBar:v1.0.3'
-
-    // 圆角图片组件
-    implementation 'com.makeramen:roundedimageview:2.3.0'
-
-    // 智齿 电商版 androidX：
-//    implementation  'com.sobot.chat:sobotsdk-mall-x:2.9.9'
-    implementation project(':sobotsdk-mall-x')
-    //在使用4.9.0（包含4.9.0）以上版本的glide时，需额外添加依赖，之前的版本不需要
-    implementation 'com.sobot.chat:sobotsupport-glidev4:2.1'
-
-    // 腾讯Bugly - https://bugly.qq.com/v2/index
-    // 其中latest.release指代最新Bugly SDK版本号，也可以指定明确的版本号，例如2.1.9
-    api 'com.tencent.bugly:nativecrashreport:latest.release'
-    // 其中latest.release指代最新Bugly NDK版本号，也可以指定明确的版本号，例如3.0
-    api 'com.tencent.bugly:crashreport:latest.release'
-
-    //implementation 'com.tencent.mm.opensdk:wechat-sdk-android-without-mta:6.6.4'
-    api 'com.tencent.mm.opensdk:wechat-sdk-android:+'
-
-    implementation 'androidx.core:core-ktx:1.13.0'
-    api 'com.lzy.net:okgo:3.0.4'
-    api 'com.google.code.gson:gson:2.8.0'
-    api 'com.squareup.picasso:picasso:2.5.2'
-
-    implementation 'com.baidu.mobstat:mtj-sdk-circle:latest.integration'
-
-    implementation 'com.github.CarGuo.GSYVideoPlayer:gsyvideoplayer-java:v10.0.0'
-    implementation 'com.github.CarGuo.GSYVideoPlayer:gsyvideoplayer-arm64:v10.0.0'
-    implementation 'com.github.CarGuo.GSYVideoPlayer:gsyvideoplayer-armv7a:v10.0.0'
-
-    debugImplementation 'cn.walmart.app:flutter_debug:1.0'
-    releaseImplementation 'cn.walmart.app:flutter_release:1.0'
-//    implementation(project(":flutter"))
 
     // ### 推送 start ###
     // 推送-个推sdk
@@ -313,16 +272,24 @@ dependencies {
     implementation 'com.getui.opt:honor:3.6.0' // 荣耀
     implementation 'com.assist-v3:oppo:3.4.0'  // oppo
     implementation 'com.assist-v3:vivo:3.1.2'  // vivo
-//    implementation 'com.getui.opt:xmp:3.3.1'   // 小米
+    // implementation 'com.getui.opt:xmp:3.3.1'   // 小米
     // 推送-厂商离线接入
     implementation 'com.huawei.hms:push:6.12.0.300' // 华为
     implementation 'com.hihonor.mcs:push:7.0.61.303' // 荣耀
     implementation 'commons-codec:commons-codec:1.6'// oppo
     implementation 'com.android.support:support-annotations:28.0.0'// oppo
     // ### 推送 end ###
-    implementation 'com.zhihu.android:matisse:0.5.3-beta3'
-    implementation 'com.github.wanglu1209:PhotoViewer:0.50'
-    implementation("com.otaliastudios:zoomlayout:1.9.0")
 
+    implementation project(path: ':appupdateX')
+    debugImplementation 'cn.walmart.app:flutter_debug:1.0'
+    releaseImplementation 'cn.walmart.app:flutter_release:1.0'
+    // implementation(project(":flutter"))
+
+    // 日志记录
+    implementation 'com.jakewharton.timber:timber:4.7.1'
+    // 其中latest.release指代最新Bugly SDK版本号，也可以指定明确的版本号，例如2.1.9
+    api 'com.tencent.bugly:nativecrashreport:latest.release'
+    // 其中latest.release指代最新Bugly NDK版本号，也可以指定明确的版本号，例如3.0
+    api 'com.tencent.bugly:crashreport:latest.release'
     debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.14'
 }

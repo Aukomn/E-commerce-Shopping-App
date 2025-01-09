@@ -36,7 +36,7 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <cn.walmart.app.widget.SeaEditText
+                <cn.walmart.app.wemwidget.SeaEditText
                     android:id="@+id/search_editText"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
@@ -89,7 +89,7 @@
                 android:layout_height="wrap_content"
                 android:src="@mipmap/ic_cart_blank" />
 
-            <cn.walmart.app.widget.BadgeValueTextView
+            <cn.walmart.app.wemwidget.BadgeValueTextView
                 android:id="@+id/cart_item_count"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

@@ -25,37 +25,37 @@
             android:showDividers="middle">
 
             <!--商品总额-->
-            <cn.walmart.app.order.layout.GoodsTotalLayout
+            <cn.walmart.app.wemother.checkout.view.GoodsTotalLayout
                 android:id="@+id/gtl_goods_total"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
             <!--运费总计-->
-            <cn.walmart.app.order.layout.FreightFeeTotalLayout
+            <cn.walmart.app.wemorder.order.layout.FreightFeeTotalLayout
                 android:id="@+id/fftl_freight"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
 
             <!--优惠券-->
-            <cn.walmart.app.order.layout.CouponLayout
+            <cn.walmart.app.wemother.checkout.view.CouponLayout
                 android:id="@+id/cl_coupon"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
             <!--促销优惠-->
-            <cn.walmart.app.order.layout.PromotionLayout
+            <cn.walmart.app.wemother.checkout.view.PromotionLayout
                 android:id="@+id/pl_promotion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
             <!--新人立减-->
-            <cn.walmart.app.order.layout.NewComersLayout
+            <cn.walmart.app.wemother.checkout.view.NewComersLayout
                 android:id="@+id/ncl_new_comers"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
 
             <!--发票信息-->
-            <cn.walmart.app.order.layout.InvoiceLayout
+            <cn.walmart.app.wemother.checkout.view.InvoiceLayout
                 android:id="@+id/il_invoice"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:background="@drawable/shape_bg_white_co_12"
     android:layout_height="wrap_content">
@@ -10,9 +9,17 @@
         android:id="@+id/ll_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/dp_20"
-        android:layout_marginTop="@dimen/dp_12"
         android:orientation="horizontal">
+        <ImageView
+            android:visibility="invisible"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="6dp"
+            android:padding="10dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_alignParentRight="true"
+            android:gravity="center"
+            android:src="@mipmap/close_x_black" />
 
         <TextView
             android:id="@+id/title"
@@ -23,38 +30,57 @@
             android:gravity="center"
             android:text="验证手机号"
             android:textColor="#ff111314"
-
             android:textSize="16sp"
             android:textStyle="bold" />
 
         <ImageView
+            android:layout_marginEnd="6dp"
+            android:layout_marginTop="6dp"
+            android:padding="10dp"
             android:id="@+id/iv_close"
-            android:layout_width="14dp"
-            android:layout_height="14dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
             android:layout_alignParentRight="true"
-            android:layout_gravity="center"
             android:gravity="center"
             android:src="@mipmap/close_x_black" />
     </LinearLayout>
 
-
-    <TextView
-        android:id="@+id/dialog_phone"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/ll_title"
+    <LinearLayout
+        android:id="@+id/ll_phone"
         android:layout_centerHorizontal="true"
-        android:gravity="center"
-        android:text="发送短信验证码到手机\n
-157****6932"
-        android:textColor="#ff5c6163"
-        android:textSize="13sp" />
+        android:layout_below="@id/ll_title"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/ll_title"
+            android:layout_centerHorizontal="true"
+            android:gravity="center"
+            android:text="发送短信验证码到手机"
+            android:textColor="#5c6163"
+            android:textSize="13sp" />
+        <TextView
+            android:layout_marginTop="2dp"
+            android:id="@+id/dialog_phone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/ll_title"
+            android:layout_centerHorizontal="true"
+            android:gravity="center"
+            android:text="157****6932"
+            android:textColor="#111314"
+            android:textSize="16sp" />
+    </LinearLayout>
+
 
     <LinearLayout
         android:id="@+id/ll"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/dialog_phone"
+        android:layout_below="@id/ll_phone"
         android:layout_marginHorizontal="@dimen/dp_16"
         android:layout_marginTop="@dimen/dp_8"
         android:background="@drawable/shape_bg_f3f5f6"
@@ -63,12 +89,12 @@
         android:paddingRight="@dimen/dp_16"
         android:paddingBottom="@dimen/dp_14">
 
-        <cn.walmart.app.widget.SeaEditText
+        <cn.walmart.app.wemwidget.SeaEditText
             android:id="@+id/ed_annul"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginRight="10dp"
+            android:layout_weight="1"
             android:background="@null"
             android:hint="请输入短信验证码"
             android:inputType="number"
@@ -80,30 +106,30 @@
             android:textSize="16sp"
             app:clear_icon="@mipmap/clear_btn" />
 
-        <cn.walmart.app.login.fragment.CountDownTimerButton
+        <cn.walmart.app.wemother.login.fragment.CountDownTimerButton
             android:id="@+id/count_down_text"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:text="获取验证码"
-            android:textColor="#ff0787f3"
+            android:textColor="#0787f3"
             android:textSize="16sp" />
 
     </LinearLayout>
 
     <TextView
+        android:visibility="gone"
+        android:layout_marginHorizontal="@dimen/dp_16"
         android:id="@+id/tv_code_error"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@id/ll"
-        android:layout_marginLeft="50dp"
         android:layout_marginTop="4dp"
         android:text="验证码错误，请重新输入"
         android:textColor="#ED220B"
         android:textSize="12sp"
-        android:visibility="invisible"
-        tools:visibility="visible" />
+         />
 
-    <cn.walmart.app.widget.StateButton
+    <cn.walmart.app.wemwidget.StateButton
         android:id="@+id/bt_annul"
         android:layout_width="match_parent"
         android:layout_height="49dp"

@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:id="@+id/all_linyout">
-    <cn.walmart.app.activities.view.JudgeNestedScrollView
+    <cn.walmart.app.wemwidget.JudgeNestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">
         <LinearLayout
@@ -96,7 +96,7 @@
             </LinearLayout>
 
         </LinearLayout>
-    </cn.walmart.app.activities.view.JudgeNestedScrollView>
+    </cn.walmart.app.wemwidget.JudgeNestedScrollView>
 
     <ImageView
         android:layout_width="wrap_content"

@@ -5,7 +5,7 @@
     android:id="@+id/ly_item"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_ffffff_r12"
+    android:background="@drawable/wem_bg_ffffff_r12"
     android:divider="@drawable/shape_separator_horizontal"
     android:gravity="center"
     android:orientation="vertical"
@@ -145,7 +145,7 @@
                     android:visibility="gone"
                     tools:visibility="visible" />
 
-                <cn.walmart.app.widget.CircularCoverView
+                <cn.walmart.app.wemwidget.CircularCoverView
                     android:id="@+id/tv_failure_state_bg"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -260,7 +260,7 @@
                     android:id="@+id/add"
                     android:layout_width="22dp"
                     android:layout_height="22dp"
-                    android:src="@mipmap/add_cart" />
+                    android:src="@mipmap/wem_add_cart" />
             </LinearLayout>
 
             <include layout="@layout/share_amount_view" />

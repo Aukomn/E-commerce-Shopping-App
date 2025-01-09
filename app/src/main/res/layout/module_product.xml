@@ -2,7 +2,8 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <com.youth.banner.Banner
         android:id="@+id/banner"
@@ -21,7 +22,7 @@
         android:layout_marginStart="8dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="8dp"
-        android:background="@drawable/bg_ffffff_r12"
+        android:background="@drawable/wem_bg_ffffff_r12"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/banner">
@@ -58,6 +59,7 @@
             app:layout_constraintTop_toTopOf="@id/tv_goods_price" />
 
         <androidx.constraintlayout.widget.Group
+            tools:visibility="visible"
             android:id="@+id/group_new_price"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -77,6 +79,7 @@
             app:layout_constraintTop_toTopOf="@id/tv_goods_price" />
 
         <TextView
+            tools:text="0.00"
             android:id="@+id/tv_goods_price"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -132,12 +135,12 @@
             app:layout_constraintStart_toEndOf="@id/tv_goods_limit"
             app:layout_constraintTop_toTopOf="@id/tv_goods_limit" />
 
-        <cn.walmart.app.detail.widget.LimitedFlexboxLayout
+        <cn.walmart.app.wemother.goods.detail.widget.LimitedFlexboxLayout
             android:id="@+id/fl_coupon_layout"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="18dp"
             android:layout_marginEnd="12dp"
             app:alignItems="stretch"
             app:flexWrap="nowrap"
@@ -162,6 +165,7 @@
             app:layout_constraintTop_toTopOf="@id/fl_coupon_layout" />
 
         <TextView
+            tools:text="好东西xx"
             android:id="@+id/tv_goods_name"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -181,6 +185,7 @@
             app:layout_goneMarginTop="48dp" />
 
         <TextView
+            tools:text="好东西"
             android:id="@+id/tv_goods_desc"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -209,7 +214,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:visibility="gone"
-            app:constraint_referenced_ids="fl_coupon_layout,tv_goods_look,iv_goods_look" />
+            app:constraint_referenced_ids="fl_coupon_layout,tv_goods_look" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -220,7 +225,7 @@
         android:layout_marginStart="8dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="8dp"
-        android:background="@drawable/bg_ffffff_r12"
+        android:background="@drawable/wem_bg_ffffff_r12"
         android:paddingBottom="12dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -240,13 +245,16 @@
 
         <TextView
             android:id="@+id/tv_goods_standard"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:textColor="#111314"
             android:textSize="13sp"
+            android:maxLines="1"
+            android:ellipsize="end"
             app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_standard_tips"
             app:layout_constraintStart_toEndOf="@id/tv_goods_standard_tips"
+            app:layout_constraintEnd_toStartOf="@id/tv_goods_standard_select"
             app:layout_goneMarginStart="8dp" />
 
         <TextView

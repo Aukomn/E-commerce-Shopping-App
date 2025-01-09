@@ -2,11 +2,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_ffffff_r12">
+    android:background="@drawable/wem_bg_ffffff_r12">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/dp_8"
         android:clipChildren="false"
         android:orientation="horizontal"
         android:weightSum="5">
@@ -24,7 +23,7 @@
                 android:layout_width="30dp"
                 android:layout_height="30dp"
                 android:layout_centerHorizontal="true"
-                android:layout_marginTop="@dimen/dp_16"
+                android:layout_marginTop="@dimen/dp_14"
                 android:scaleType="center"
                 android:src="@mipmap/ic_ticket" />
 
@@ -35,7 +34,7 @@
                 android:layout_centerHorizontal="true"
                 android:lines="1"
                 android:paddingTop="@dimen/dp_10"
-                android:paddingBottom="@dimen/dp_16"
+                android:paddingBottom="@dimen/dp_14"
                 android:text="优惠券"
                 android:textColor="@color/color_323638"
                 android:textSize="@dimen/sp_12" />
@@ -57,7 +56,7 @@
                 android:layout_width="30dp"
                 android:layout_height="30dp"
                 android:layout_centerHorizontal="true"
-                android:layout_marginTop="@dimen/dp_16"
+                android:layout_marginTop="@dimen/dp_14"
                 android:src="@mipmap/ic_service" />
 
             <TextView
@@ -67,7 +66,7 @@
                 android:layout_centerHorizontal="true"
                 android:lines="1"
                 android:paddingTop="@dimen/dp_10"
-                android:paddingBottom="@dimen/dp_16"
+                android:paddingBottom="@dimen/dp_14"
                 android:text="联系客服"
                 android:textColor="@color/color_323638"
                 android:textSize="@dimen/sp_12" />
@@ -86,10 +85,10 @@
 
             <ImageView
                 android:id="@+id/iv_3"
-                android:layout_width="34dp"
-                android:layout_height="34dp"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
                 android:layout_centerHorizontal="true"
-                android:layout_marginTop="@dimen/dp_16"
+                android:layout_marginTop="@dimen/dp_14"
                 android:src="@mipmap/ic_card" />
 
             <TextView
@@ -99,7 +98,7 @@
                 android:layout_centerHorizontal="true"
                 android:lines="1"
                 android:paddingTop="@dimen/dp_10"
-                android:paddingBottom="@dimen/dp_16"
+                android:paddingBottom="@dimen/dp_14"
                 android:text="购物卡"
                 android:textColor="@color/color_323638"
                 android:textSize="@dimen/sp_12" />
@@ -118,10 +117,10 @@
 
             <ImageView
                 android:id="@+id/iv_4"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
                 android:layout_centerHorizontal="true"
-                android:layout_marginTop="@dimen/dp_16"
+                android:layout_marginTop="@dimen/dp_14"
                 android:src="@mipmap/receive_address" />
 
             <TextView
@@ -131,7 +130,7 @@
                 android:layout_centerHorizontal="true"
                 android:lines="1"
                 android:paddingTop="@dimen/dp_10"
-                android:paddingBottom="@dimen/dp_16"
+                android:paddingBottom="@dimen/dp_14"
                 android:text="收货地址"
                 android:textColor="@color/color_323638"
                 android:textSize="@dimen/sp_12" />
@@ -150,10 +149,10 @@
 
             <ImageView
                 android:id="@+id/iv_5"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
                 android:layout_centerHorizontal="true"
-                android:layout_marginTop="@dimen/dp_16"
+                android:layout_marginTop="@dimen/dp_14"
                 android:src="@mipmap/ic_about" />
 
             <TextView
@@ -163,7 +162,7 @@
                 android:layout_centerHorizontal="true"
                 android:lines="1"
                 android:paddingTop="@dimen/dp_10"
-                android:paddingBottom="@dimen/dp_16"
+                android:paddingBottom="@dimen/dp_14"
                 android:text="关于"
                 android:textColor="@color/color_323638"
                 android:textSize="@dimen/sp_12" />

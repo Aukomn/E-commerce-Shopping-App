@@ -6,14 +6,13 @@
     android:layout_height="wrap_content">
 
     <androidx.cardview.widget.CardView
+        app:cardCornerRadius="12dp"
         android:id="@+id/cv_user_center_ad"
         android:layout_width="match_parent"
         android:layout_height="110dp"
         android:background="@drawable/bg_user_center_ad_notice"
         app:cardElevation="0dp"
-        android:visibility="gone"
-        android:layout_marginHorizontal="@dimen/dp_8"
-        android:layout_marginTop="@dimen/dp_8">
+        android:visibility="gone">
 
         <com.youth.banner.Banner
             android:id="@+id/ly_user_center_ad"
@@ -23,10 +22,11 @@
             android:background="@color/color_white"
             app:delay_time="3000"
             app:indicator_gravity="center"
-            app:indicator_normal_color="#ffffff"
-            app:indicator_normal_width="4dp"
-            app:indicator_selected_color="#FF4050"
-            app:indicator_selected_width="4dp"
+            app:indicator_normal_color="#99ffffff"
+            app:indicator_normal_width="5dp"
+            app:indicator_selected_color="#0787F3"
+            app:indicator_selected_width="12dp"
+            app:indicator_height="5dp"
             app:indicator_space="5dp"
             app:is_auto_loop="true" />
 

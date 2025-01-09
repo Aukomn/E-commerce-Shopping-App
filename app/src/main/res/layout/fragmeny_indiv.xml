@@ -57,7 +57,7 @@
             android:textColor="@color/color_323638"
             android:textSize="14sp" />
 
-        <cn.walmart.app.platform.about.view.Switch
+        <cn.walmart.app.wemusercenter.about.view.Switch
             android:layout_centerVertical="true"
             android:id="@+id/switch_indiv"
             android:layout_marginRight="@dimen/dp_12"

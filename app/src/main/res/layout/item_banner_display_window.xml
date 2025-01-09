@@ -4,7 +4,7 @@
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
-    <cn.walmart.app.widget.RatioImageView
+    <cn.walmart.app.wemwidget.RatioImageView
         android:id="@+id/ivImage"
         android:layout_width="78dp"
         android:layout_height="78dp"

@@ -81,7 +81,7 @@
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <cn.walmart.app.widget.timber.TimerWidget
+            <cn.walmart.app.wemwidget.timber.TimerWidget
                 android:id="@+id/ly_active_timer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -122,7 +122,7 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/rl_count_down"
             android:layout_marginTop="-16dp"
-            android:background="@drawable/bg_ffffff_r12"
+            android:background="@drawable/wem_bg_ffffff_r12"
             android:orientation="vertical">
 
         <RelativeLayout
@@ -179,7 +179,7 @@
                     android:textColor="@color/color_ff4050"
                     android:textSize="12sp" />
 
-                <cn.walmart.app.widget.recyclerView.NoRecyclerView
+                <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                     android:id="@+id/rv_promotion"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

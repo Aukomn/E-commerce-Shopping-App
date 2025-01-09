@@ -1,0 +1,503 @@
+package cn.walmart.app.wemorder.allorder;
+
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.text.method.LinkMovementMethod;
+import android.text.style.AbsoluteSizeSpan;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.blankj.utilcode.util.SizeUtils;
+import com.bumptech.glide.Glide;
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
+
+import org.greenrobot.eventbus.EventBus;
+
+import cn.walmart.app.R;
+import cn.walmart.app.wemmodel.event.OrderEvent;
+import cn.walmart.app.wemorder.allorder.bean.OrderListEntity;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemutil.GlideUtils;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
+import cn.walmart.app.wemwidget.timber.TimerWidget;
+
+public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHolder> {
+    boolean isshowMore=false;
+
+    public OrderAdapter() {
+        super(R.layout.item_order);
+    }
+
+    @Override
+    protected void convert(@NonNull BaseViewHolder holder, OrderListEntity item) {
+        ImageView deliveryLabel = holder.getView(R.id.iv_delivery_type);
+        LinearLayout ll_btLayout=holder.getView(R.id.ll_btLayout);
+        setDeliveryLabel(deliveryLabel, item.extField1);
+        setOrderState(holder.getView(R.id.tv_order_state), item.orderStatus);
+        TextView tv_order_state=holder.getView(R.id.tv_order_state);
+        tv_order_state.setText(item.orderStatusStr);
+        TimerWidget tw_active_timer=holder.getView(R.id.tw_active_timer);
+        TextView tv_peisongText=holder.getView(R.id.tv_peisongText);
+        View view_line1=holder.getView(R.id.view_line1);
+
+        tv_peisongText.setVisibility(View.GONE);
+        if(!TextUtils.isEmpty(item.parentOrderCode)&&!item.parentOrderCode.equals("0")){
+            if(item.orders.size()>0&&!TextUtils.isEmpty(item.orders.get(0).extField2)){
+                tv_peisongText.setVisibility(View.VISIBLE);
+                tv_peisongText.setText("配送单"+item.orders.get(0).extField2);
+            }else {
+                tv_peisongText.setVisibility(View.GONE);
+            }
+        }else {
+            tv_peisongText.setVisibility(View.GONE);
+        }
+        if(item.orderStatus==1010){
+                String endTime = item.countDownEndTimeStr;
+            if (!TextUtils.isEmpty(endTime)) {
+                long longEndTime = DateUtil.timestampFromTime(endTime, DateUtil.DateFormatYMdHms);
+                if(longEndTime - System.currentTimeMillis()<=0){
+                    tw_active_timer.setVisibility(View.GONE);
+                }else {
+                    tw_active_timer.setVisibility(View.VISIBLE);
+                }
+                tw_active_timer.start(longEndTime - System.currentTimeMillis());
+                tw_active_timer.setOnCountdownEndListener(new TimerWidget.OnCountdownEndListener() {
+                    @Override
+                    public void onEnd(TimerWidget cv) {
+
+                        tw_active_timer.setVisibility(View.GONE);
+                        Log.d("====EndTimeStr=","=22="+longEndTime);
+//                        onActionListener.onCancel(item,holder.getLayoutPosition());
+                        EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, item.orderCode));
+                    }
+                });
+
+            }
+        }else {
+            tw_active_timer.setVisibility(View.GONE);
+        }
+        RecyclerView recyclerView = holder.getView(R.id.rv_picture);
+//        OrderImageAdapter imageAdapter = new OrderImageAdapter();
+        LinearLayoutManager layoutManager = new LinearLayoutManager(mContext);
+        layoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
+        recyclerView.setLayoutManager(layoutManager);
+//        NoScrollLayoutManager layoutManager = new NoScrollLayoutManager(mContext);
+//        layoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
+//        recyclerView.setLayoutManager(layoutManager);
+//        recyclerView.setNestedScrollingEnabled(false);
+//        recyclerView.setAdapter(imageAdapter);
+//        imageAdapter.setNewData(item.allItems);
+        if(item.orderStatus==1060){
+            ll_btLayout.setVisibility(View.GONE);
+        }else {
+            ll_btLayout.setVisibility(View.VISIBLE);
+        }
+        TextView tv_yujiTime=holder.getView(R.id.tv_yujiTime);
+
+        TextView tv_ShopNameText=holder.getView(R.id.tv_ShopNameText);
+        LinearLayout ll_itemisOneNum=holder.getView(R.id.ll_itemisOneNum);
+        ImageView iv_newpeopleicon=holder.getView(R.id.iv_newpeopleicon);
+        if(item.allItems.size()==1){
+            tv_ShopNameText.setText(item.allItems.get(0).productCname);
+            if(item.allItems.get(0).newPriceFlag==1){
+                iv_newpeopleicon.setVisibility(View.VISIBLE);
+            }else {
+                iv_newpeopleicon.setVisibility(View.GONE);
+
+            }
+            ll_itemisOneNum.setVisibility(View.VISIBLE);
+        }else {
+            ll_itemisOneNum.setVisibility(View.GONE);
+
+        }
+        LinearLayout ll_recyImage=holder.getView(R.id.ll_recyImage);
+        if(item.allItems.size()>=3){
+            int width = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 216, mContext.getResources().getDisplayMetrics());
+            ll_recyImage.setLayoutParams(new LinearLayout.LayoutParams(width, LinearLayout.LayoutParams.WRAP_CONTENT));
+        }else {
+            ll_recyImage.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        }
+        recyclerView.setAdapter(new BaseRVAdapter(mContext,item.allItems) {
+            @Override
+            public int getLayoutId(int viewType) {
+                return R.layout.item_order_image;
+            }
+
+            @Override
+            public void onBind(cn.walmart.app.wemwidget.adapter.holder.BaseViewHolder holder2, int position) {
+                ImageView imageView = holder2.getView(R.id.imageView);
+
+                if(item.orderSource==19){
+                    imageView.setImageResource(R.mipmap.shengqianka_image);
+                }else {
+                    Glide.with(mContext)
+                            .load(item.allItems.get(position).productPicPath)
+                            .placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder)
+                            .apply(GlideUtils.circleCrop(8))
+                            .into(imageView);
+                }
+                imageView.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        onActionListener.onImageClick(holder.getLayoutPosition());
+                    }
+                });
+            }
+        });
+        holder.setText(R.id.tv_count, String.format("共%s件", item.getItemsTotalCount()));
+        holder.setText(R.id.tv_freight, "");
+
+        TextView tvPrice = holder.getView(R.id.tv_price);
+        SpannableStringBuilder stringBuilder = new SpannableStringBuilder("￥");
+        stringBuilder.append(StringUtil.getPrice(item.paymentAmount));
+        stringBuilder.setSpan(new AbsoluteSizeSpan(SizeUtils.dp2px(16)), 1, stringBuilder.toString().indexOf("."), Spanned.SPAN_EXCLUSIVE_INCLUSIVE);
+        tvPrice.setText(stringBuilder);
+        tvPrice.setMovementMethod(LinkMovementMethod.getInstance());
+
+        holder.setText(R.id.tv_order_time, "下单时间：" +item.orderCreateTimeStr);
+
+        //查看发票
+        holder.getView(R.id.btn_lookInvoice).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onLookInvoiceClick(item);
+            }
+        });
+        //删除订单
+        holder.getView(R.id.btn_remove_order).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onRemoveOrder(item,holder.getLayoutPosition());
+            }
+        });
+        //再次购买
+        holder.getView(R.id.btn_buy_again).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.buyAgain(item,holder.getLayoutPosition());
+            }
+        });
+
+        //开发票
+        holder.getView(R.id.btn_make_invoice).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(!item.operations.canRequireInvoice.display){//开发票
+                    //判断是否再次开发票
+                    onActionListener.goMakeInvoice(item,holder.getLayoutPosition(), item.operations.canReorderInvoice.display);
+                }else {
+                    onActionListener.goMakeInvoice(item,holder.getLayoutPosition(),false);
+                }
+
+            }
+        });
+        //去评价
+        holder.getView(R.id.btn_evaluate).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onCommon(item,holder.getLayoutPosition());
+            }
+        });
+        //取消订单
+        holder.getView(R.id.btn_cancel).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onCancel(item,holder.getLayoutPosition());
+            }
+        });
+        //去支付
+        holder.getView(R.id.btn_go_pay).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.goPay(item,holder.getLayoutPosition());
+
+            }
+        });
+        LinearLayout cardview_more=holder.getView(R.id.cardview_more);
+        if(item.isSelectMore()){
+            cardview_more.setVisibility(View.VISIBLE);
+        }else {
+            cardview_more.setVisibility(View.GONE);
+
+        }
+        holder.getView(R.id.btn_more).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onMoreIsShowDialog(holder.getLayoutPosition());
+            }
+        });
+
+        //删除订单
+        holder.getView(R.id.tv_shanchudingdan).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onRemoveOrder(item,holder.getLayoutPosition());
+            }
+        });
+        //申请售后
+        holder.getView(R.id.tv_shenqingshou).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onSHOrder(item,holder.getLayoutPosition());
+
+            }
+        });
+        holder.getView(R.id.btn_ShenQSH).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onSHOrder(item,holder.getLayoutPosition());
+
+            }
+        });
+        //再次开票
+        holder.getView(R.id.tv_ZaiCiOpen).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onOpenInvoiceClick(item);
+            }
+        });
+
+
+        if(item.operations.canPay.display){
+            holder.getView(R.id.btn_go_pay).setVisibility(View.VISIBLE);
+        }else {
+            holder.getView(R.id.btn_go_pay).setVisibility(View.GONE);
+        }
+//        Log.d("====canPay=","=="+item.operations.canPay.display);
+        if(item.operations.canCancel.display){
+            holder.getView(R.id.btn_cancel).setVisibility(View.VISIBLE);
+        }else {
+            holder.getView(R.id.btn_cancel).setVisibility(View.GONE);
+        }
+        if(item.operations.canDelete.display){//删除订单
+            holder.getView(R.id.btn_remove_order).setVisibility(View.VISIBLE);
+        }else {
+            holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+        }
+        if(item.operations.canRecart.display){
+            holder.getView(R.id.btn_buy_again).setVisibility(View.VISIBLE);
+        }else {
+            holder.getView(R.id.btn_buy_again).setVisibility(View.GONE);
+        }
+        if(item.operations.canShowInvoice.display){//查看发票
+
+            holder.getView(R.id.btn_lookInvoice).setVisibility(View.VISIBLE);
+        }else {
+            holder.getView(R.id.btn_lookInvoice).setVisibility(View.GONE);
+        }
+
+        if(item.operations.canImmediatelyEvaluate.display){//评价
+            holder.getView(R.id.btn_evaluate).setVisibility(View.VISIBLE);
+        }else {
+            holder.getView(R.id.btn_evaluate).setVisibility(View.GONE);
+        }
+        if(item.operations.canRequireInvoice.display){//申请开票
+            holder.getView(R.id.btn_make_invoice).setVisibility(View.VISIBLE);
+        }else {
+            holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
+        }
+        if(item.operations.canAfterSale.display){//申请售后
+            holder.getView(R.id.btn_ShenQSH).setVisibility(View.VISIBLE);
+        }else {
+            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+        }
+        //orderStatus: 1010待支付  1050待发货  1060已发货  1070待评价 1999已完成 9000已取消
+        if(!TextUtils.isEmpty(item.expectArrivalTimeStr)){
+            tv_yujiTime.setText(item.expectArrivalTimeStr);
+            if(item.orderStatus==1050||item.orderStatus==1060){
+                tv_yujiTime.setVisibility(View.VISIBLE);
+            }else {
+                tv_yujiTime.setVisibility(View.GONE);
+            }
+        }else {
+            tv_yujiTime.setVisibility(View.GONE);
+        }
+
+        if(item.orderSource==19){
+            deliveryLabel.setVisibility(View.INVISIBLE);
+//            holder.getView(R.id.tv_order_time).setVisibility(View.GONE);
+            if(item.orderStatus==1010){
+                holder.getView(R.id.btn_go_pay).setVisibility(View.VISIBLE);
+            }
+        }else {
+            deliveryLabel.setVisibility(View.VISIBLE);
+//            holder.getView(R.id.tv_order_time).setVisibility(View.VISIBLE);
+
+        }
+        if(item.operations.canReorderInvoice.display){//再次开票
+            holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.VISIBLE);
+        }else {
+            holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.GONE);
+        }
+        if(item.operations.canAfterSale.display){//申请售后
+            holder.getView(R.id.tv_shenqingshou).setVisibility(View.VISIBLE);
+            view_line1.setVisibility(View.VISIBLE);
+            if(holder.getView(R.id.tv_shanchudingdan).getVisibility()==View.GONE){
+                view_line1.setVisibility(View.GONE);
+            }
+            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+        }else {
+            holder.getView(R.id.tv_shenqingshou).setVisibility(View.GONE);
+            view_line1.setVisibility(View.GONE);
+        }
+        if(item.orderStatus==1999){
+            holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
+            holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+
+            if(item.operations.canShowInvoice.display){//查看发票
+                holder.getView(R.id.btn_lookInvoice).setVisibility(View.VISIBLE);
+            }else {
+                holder.getView(R.id.btn_lookInvoice).setVisibility(View.GONE);
+            }
+            //已完成订单如果已经评价过 则去评价按钮隐藏 隐藏更多按钮  处理追加评价按钮（暂无该需求）【这里暂时隐藏更多按钮 打开与再次购买同级删除订单按钮】
+            if(holder.getView(R.id.btn_evaluate).getVisibility()==View.GONE){
+                holder.getView(R.id.tv_shanchudingdan).setVisibility(View.VISIBLE);
+//                holder.getView(R.id.btn_remove_order).setVisibility(View.VISIBLE);
+            }else{
+                holder.getView(R.id.tv_shanchudingdan).setVisibility(View.GONE);
+//                holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+            }
+
+            if(item.orderSource==19){
+                holder.getView(R.id.btn_more).setVisibility(View.GONE);
+                if(!item.operations.canRequireInvoice.display){//开发票
+                    if(item.operations.canReorderInvoice.display){//判断是否再次开发票
+                        holder.getView(R.id.btn_make_invoice).setVisibility(View.VISIBLE);
+                    }else {
+                        holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
+                    }
+                }
+                if(item.operations.canAfterSale.display){//申请售后
+                    holder.getView(R.id.btn_ShenQSH).setVisibility(View.VISIBLE);
+                }else {
+                    holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+                }
+
+            }
+            if(item.operations.canDelete.display){//删除订单
+                holder.getView(R.id.tv_shanchudingdan).setVisibility(View.VISIBLE);
+                holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+            }else {
+                holder.getView(R.id.tv_shanchudingdan).setVisibility(View.GONE);
+
+            }
+            if(holder.getView(R.id.tv_shenqingshou).getVisibility()==View.GONE&&holder.getView(R.id.tv_shanchudingdan).getVisibility()==View.GONE){
+                holder.getView(R.id.btn_more).setVisibility(View.GONE);
+            }else {
+                holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
+            }
+
+        }else if(item.orderStatus==1050){
+            holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
+            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+//            holder.getView(R.id.btn_buy_again).setVisibility(View.VISIBLE);
+            holder.getView(R.id.btn_more).setVisibility(View.GONE);
+            if(holder.getView(R.id.btn_cancel).getVisibility()==View.GONE){
+                holder.getView(R.id.ll_btLayout).setVisibility(View.GONE);
+            }
+        }else if(item.orderStatus==1060){
+            holder.getView(R.id.btn_more).setVisibility(View.GONE);
+            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+
+        }else {
+            holder.getView(R.id.btn_more).setVisibility(View.GONE);
+        }
+    }
+
+    private void setDeliveryLabel(ImageView imageView, String type) {
+
+        switch (type) {//1-极速达 2-准时达 3-全城配
+            case "1":
+                imageView.setImageResource(R.drawable.ic_order_fast_access);
+                break;
+            case "2":
+                imageView.setImageResource(R.mipmap.mine_half_day_delivery);
+                break;
+            case "3":
+                imageView.setImageResource(R.drawable.ic_citywide_delivery);
+                break;
+            default:
+                imageView.setImageResource(R.drawable.ic_order_fast_access);
+                break;
+        }
+    }
+
+    private void setOrderState(TextView textView, int state) {
+        switch (state) {
+            case 1010: // 待支付
+//                textView.setText("待付款");
+                textView.setTextColor(ContextCompat.getColor(mContext, R.color.color_ed220b));
+                break;
+            case 1050://待发货
+//                textView.setText("待配货");
+                textView.setTextColor(ContextCompat.getColor(mContext, R.color.color_0787f3));
+
+                break;
+            case 1060: //待收货
+//                textView.setText("待收货");
+                textView.setTextColor(ContextCompat.getColor(mContext, R.color.color_0787f3));
+                break;
+            case 1999://已完成
+//                textView.setText("已完成");
+                textView.setTextColor(ContextCompat.getColor(mContext, R.color.color_111314));
+                break;
+            case 9000:
+//                textView.setText("已取消");
+                textView.setTextColor(ContextCompat.getColor(mContext, R.color.color_111314));
+                break;
+            default:
+                break;
+        }
+    }
+
+    private OnActionListener onActionListener;
+
+    public void setOnActionListener(OnActionListener onActionListener){
+        this.onActionListener = onActionListener;
+    }
+
+    public interface OnActionListener {
+        /**
+         * 去支付
+         */
+        void goPay(OrderListEntity item, int position);
+
+        /**
+         * 开票或查看发票
+         */
+        void goMakeInvoice(OrderListEntity item, int position,boolean iszaiciOpeng);
+
+        /**
+         * 再次购买
+         */
+        void buyAgain(OrderListEntity item, int position);
+
+        /**
+         * 去评价
+         */
+        void onCommon(OrderListEntity item, int position);
+
+        /**
+         * 取消
+         */
+        void onCancel(OrderListEntity item, int position);
+        void onRemoveOrder(OrderListEntity item, int position);
+        void onSHOrder(OrderListEntity item, int position);
+        void onImageClick(int itempos);
+        void onLookInvoiceClick(OrderListEntity item);
+        void onOpenInvoiceClick(OrderListEntity item);
+        void onMoreIsShowDialog( int position);
+    }
+}

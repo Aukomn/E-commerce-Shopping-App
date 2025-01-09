@@ -19,7 +19,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <cn.walmart.app.widget.StateButton
+            <cn.walmart.app.wemwidget.StateButton
                 android:id="@+id/shop_type"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -100,7 +100,7 @@
             android:orientation="horizontal"
             android:paddingRight="@dimen/dp_5">
 
-            <cn.walmart.app.widget.timber.TimerWidget
+            <cn.walmart.app.wemwidget.timber.TimerWidget
                 android:id="@+id/ly_payment_timeout"
                 android:layout_width="wrap_content"
                 android:layout_height="16dp"
@@ -204,7 +204,7 @@
                 android:layout_weight="1"
                 android:orientation="horizontal">
 
-                <cn.walmart.app.widget.recyclerView.NoRecyclerView
+                <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                     android:id="@+id/rv_goods_list"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -291,7 +291,7 @@
                         tools:text="雅戈尔男士man年轻帅气的北欧风格西装服饰" />
 
 
-                    <cn.walmart.app.widget.recyclerView.NoRecyclerView
+                    <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
                         android:id="@+id/rv_consume_promise_list"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"

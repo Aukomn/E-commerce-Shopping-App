@@ -20,7 +20,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="0.38"
-            android:background="@drawable/bg_new_user_single_coupon_fix_item_money"
+            android:background="@drawable/wem_bg_new_user_single_coupon_fix_item_money"
             android:orientation="vertical">
 
             <TextView
@@ -28,7 +28,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:alpha="1"
-                android:background="@drawable/bg_new_user_single_coupon_item_notice"
+                android:background="@drawable/wem_bg_new_user_single_coupon_item_notice"
                 android:ellipsize="end"
                 android:maxLength="6"
                 android:paddingBottom="@dimen/dp_1"
@@ -80,15 +80,16 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_marginLeft="@dimen/dp_8"
+            android:paddingEnd="@dimen/dp_8"
             android:layout_weight="0.56">
 
             <TextView
                 android:id="@+id/tv_coupon_limit"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
                 android:ellipsize="end"
-                android:maxLength="6"
+                android:maxLines="1"
                 android:singleLine="true"
                 android:text="满99元可用"
                 android:textColor="#111314"
@@ -97,7 +98,7 @@
 
             <TextView
                 android:id="@+id/tv_sub_title"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLength="8"
@@ -113,7 +114,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dp_4"
                 android:layout_marginBottom="@dimen/dp_9"
-                android:background="@drawable/bg_new_user_single_coupon_item_get"
+                android:background="@drawable/wem_bg_new_user_single_coupon_item_get"
                 android:gravity="center"
                 android:paddingLeft="@dimen/dp_8"
                 android:paddingTop="@dimen/dp_3"

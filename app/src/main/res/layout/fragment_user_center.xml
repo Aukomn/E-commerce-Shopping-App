@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -33,7 +34,7 @@
 
                 <View
                     android:layout_width="match_parent"
-                    android:layout_height="257dp"
+                    android:layout_height="242dp"
                     android:background="@mipmap/bg_user_center_top" />
 
                 <LinearLayout
@@ -48,9 +49,7 @@
                         android:layout_marginLeft="@dimen/dp_12"
                         android:layout_marginTop="@dimen/dp_28"
                         android:layout_marginRight="@dimen/dp_12"
-                        android:orientation="vertical"
-                        android:paddingLeft="@dimen/dp_10"
-                        android:paddingBottom="@dimen/dp_8">
+                        android:orientation="vertical">
 
                         <RelativeLayout
                             android:layout_width="match_parent"
@@ -79,7 +78,7 @@
                                     app:layout_constraintStart_toStartOf="parent"
                                     app:layout_constraintTop_toTopOf="parent" />
 
-                                <cn.walmart.app.widget.BadgeValueTextView
+                                <cn.walmart.app.wemwidget.BadgeValueTextView
                                     android:id="@+id/badge_view"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
@@ -139,7 +138,6 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_centerVertical="true"
-                                android:layout_marginLeft="@dimen/dp_12"
                                 android:layout_toRightOf="@+id/card"
                                 android:orientation="horizontal"
                                 android:padding="@dimen/dp_10">
@@ -174,7 +172,6 @@
                         android:id="@+id/clCardView"
                         android:layout_width="match_parent"
                         android:layout_height="130dp"
-                        android:layout_marginTop="@dimen/dp_2"
                         android:background="@mipmap/bg_user_center_money_card"
                         android:paddingBottom="@dimen/dp_15"
                         android:visibility="visible">
@@ -204,21 +201,25 @@
 
                         <LinearLayout
                             android:id="@+id/llDescRight"
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
                             android:layout_marginEnd="@dimen/dp_25"
-                            android:gravity="center_vertical"
+                            android:gravity="center_vertical|end"
                             android:orientation="horizontal"
                             app:layout_constraintBottom_toBottomOf="@id/v1"
                             app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toEndOf="@id/tvCardStatus"
                             app:layout_constraintTop_toTopOf="@id/v1">
 
                             <TextView
                                 android:id="@+id/money_saving_card_login"
                                 android:layout_width="wrap_content"
+                                android:singleLine="true"
                                 android:layout_height="wrap_content"
+                                android:ellipsize="end"
                                 android:gravity="center"
-                                android:text="注册即送超值省钱卡 每月可用12张券"
+                                android:text="注册即送超值省钱卡"
                                 android:textColor="@color/white"
                                 android:textSize="12sp" />
 
@@ -361,8 +362,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/dp_20"
-                                android:layout_marginBottom="@dimen/dp_8"
+                                android:layout_marginTop="@dimen/dp_8"
                                 android:drawableLeft="@mipmap/icon_user_center_goods_shopping"
                                 android:drawableRight="@mipmap/icon_user_center_goods_shopping"
                                 android:drawablePadding="@dimen/dp_3"

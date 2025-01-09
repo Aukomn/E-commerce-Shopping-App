@@ -152,7 +152,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"/>
 
-                <cn.walmart.app.widget.business.BuyWidget3
+                <cn.walmart.app.wemwidget.business.BuyWidget3
                     android:id="@+id/ly_buy_widget"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/dp_24"

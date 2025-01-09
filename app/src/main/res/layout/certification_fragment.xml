@@ -120,7 +120,7 @@
                         android:textColor="@color/color_333333"
                         android:textSize="@dimen/sp_13" />
 
-                    <cn.walmart.app.widget.SeaEditText
+                    <cn.walmart.app.wemwidget.SeaEditText
                         android:id="@+id/tv_name"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -151,7 +151,7 @@
                         android:textColor="@color/color_333333"
                         android:textSize="@dimen/sp_13" />
 
-                    <cn.walmart.app.widget.SeaEditText
+                    <cn.walmart.app.wemwidget.SeaEditText
                         android:id="@+id/tv_identification_no"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -384,7 +384,7 @@
             android:paddingRight="@dimen/dp_12"
             android:paddingBottom="@dimen/dp_24">
 
-            <cn.walmart.app.widget.StateButton
+            <cn.walmart.app.wemwidget.StateButton
                 android:id="@+id/btn_commit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

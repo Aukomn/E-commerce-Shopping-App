@@ -8,84 +8,41 @@
     <string name="app_name">沃尔玛</string>
 
     <!-- launcher -->
-    <string name="str_confirm">确认</string>
     <string name="str_cancel">取消</string>
 
     <!-- 首页 -->
-    <string name="str_invalid_token">登录状态已失效，请重新登录</string>
     <string name="str_immediate_experience">立即开启</string>
-    <string name="str_jump">跳过 %d</string>
-    <string name="str_scan">扫一扫</string>
     <string name="str_search_for_products_on_the_platform">搜索平台内商品</string>
     <string name="str_search_for_products_on_the_platform_shop">搜索店铺内商品</string>
-    <string name="str_message">消息</string>
     <string name="str_supermarket_home">超市到家</string>
-    <string name="str_shopping_center">购物中心</string>
-    <string name="str_global_purchasing">全球购</string>
-    <string name="str_LianSheng_sop">联盛店团</string>
-    <string name="str_coupons">优惠券</string>
-    <string name="str_happy_city">快乐城</string>
-    <string name="str_JiuLong_square">九龙广场</string>
 
-    <string name="str_outlet">奥特莱斯</string>
-    <string name="str_ShiLi_street">十里老街</string>
-
-    <string name="str_parking_payment">停车缴费</string>
     <string name="str_exclusive_recommendation_for_new_members">新人专属推荐</string>
     <string name="str_more">更多</string>
-    <string name="str_immediately_into">立即进入</string>
-    <string name="str_start_of">距开始</string>
-    <string name="str_end_of">距结束</string>
-    <string name="str_stay_tuned_for">敬请期待</string>
-    <string name="str_start_of_pre_sale">距离预售开始</string>
-    <string name="str_end_of_pre_sale">距离预售结束</string>
-    <string name="str_take_delivery_time">提货时间：</string>
-    <string name="str_pre_sale_time">预售时间：</string>
-    <string name="str_purchase_limitation">限购%s件</string>
-    <string name="str_sold_out">已售罄</string>
-    <string name="str_sold">已售 %s</string>
-
-    <string name="str_surplus">剩余%s件</string>
 
     <!-- 个人中心 -->
     <string name="str_discount">%s折</string>
     <string name="str_rush_to_purchase">立即抢购</string>
-    <string name="str_already_end">已经到底了！</string>
     <string name="str_login_register">登录/注册 ></string>
     <string name="str_vip">贵宾会员</string>
     <string name="str_rebate_vouchers">返利券</string>
     <string name="str_gift_card">电子购物卡</string>
 
     <string name="str_recharge">点击可充值</string>
-    <string name="str_integral">积分</string>
-    <string name="str_deposit_card">通用储值卡</string>
     <string name="str_myself_order">我的订单</string>
-    <string name="str_all_orders">查看全部订单</string>
     <string name="str_pre_payment">待付款</string>
     <string name="str_ready_pay">待支付</string>
     <string name="str_ready_send">待发货</string>
 
-    <string name="str_distribution">配送中</string>
-    <string name="str_custom_order">消费订单</string>
     <string name="str_refund_after_sales">退款/售后</string>
     <string name="str_myself_service">我的服务</string>
-    <string name="str_coupon_redemption">领券中心</string>
-    <string name="str_address_manage">地址管理</string>
-    <string name="str_join_plus_member">加入Plus会员</string>
-    <string name="str_shopping_rebate_immediately">立享购物返利</string>
-    <string name="str_cooperation_purchase">合作购</string>
 
     <!-- 首页 -->
-    <string name="str_change_password">修改密码</string>
 
     <!-- 超市到家 -->
-    <string name="str_contact_service">联系客服</string>
 
     <!-- 医药到家 -->
-    <string name="str_help_center">帮助中心</string>
 
     <!-- 餐饮到家 -->
-    <string name="str_markets_cart_bag">到家·购物袋</string>
 
     <!-- 精选好货 -->
     <string name="str_locating">定位中...</string>
@@ -94,76 +51,28 @@
     <string name="str_locate_fail">定位失败</string>
 
     <!-- 联盛团 -->
-    <string name="str_search_goods">搜索店铺内商品</string>
 
-    <string name="str_synthetic">综合</string>
-    <string name="str_sales">销量</string>
-    <string name="str_prices">价格</string>
     <string name="str_choice_mall">选择商场</string>
 
     <string name="str_opening_location_tips">打开定位服务允许沃尔玛确定您的位置</string>
     <string name="str_opening">去开启</string>
-    <string name="str_distances">距离%s</string>
 
     <!-- 购物中心 -->
-    <string name="str_navigation">导航</string>
-    <string name="str_project_build_tips">项目建设中</string>
-    <string name="str_ls_mall">联盛购物广场</string>
-    <string name="str_mall_number">商户编号</string>
-    <string name="str_mall_number_en">Shop No</string>
-    <string name="str_mall_name">商户名称</string>
-    <string name="str_mall_name_en">Shop Name</string>
-    <string name="str_preview_tips">点击可放大</string>
 
     <string name="str_wechat_friend">微信好友</string>
     <string name="str_wechat_moments">朋友圈</string>
-    <string name="str_copy_link">复制链接</string>
-    <string name="str_generator_playbill">生成海报</string>
 
     <string name="str_save_playbill">保存海报</string>
 
     <!-- 全球购 -->
-    <string name="str_recognition_qrcode">长按图片识别购买</string>
-
-    <string name="str_buy_time">购买时间：</string>
 
     <!-- 分享 -->
-    <string name="str_use_time">使用时间：</string>
-    <string name="str_business_time">营业时间：</string>
-    <string name="str_address_from">地址：%s</string>
-    <string name="str_rush_price">抢购价</string>
-    <string name="message_center">消息中心</string>
-
-    <string name="message_center_setting">消息设置</string>
-    <string name="msg_setting_top">如果你需要关闭或开启新消息通知，请在手机“设置”—“通知”功能中，找到应用程序“沃尔玛”更改</string>
-    <string name="msg_notify_setting">新消息通知</string>
-    <string name="msg_notify_open">已开启</string>
-    <string name="msg_notify_go_open">去开启</string>
-    <string name="msg_setting_mid">当沃尔玛在运行是，你可以设置是否需要声音或震动。</string>
 
     <!-- 消息中心设置 -->
-    <string name="msg_setting_notice">通知推送开关</string>
-    <string name="msg_notify_noice">声音</string>
-    <string name="msg_notify_shock">震动</string>
-    <string name="msg_special_offer">优惠活动</string>
-    <string name="msg_notify">通知消息</string>
-    <string name="cls_msg">清空全部消息</string>
-    <string name="yj_helper">易佳客服</string>
-    <string name="yj_hint">每个订单都将根据付款时间安排发货的。</string>
-    <string name="no_new_msg">暂时没有新的消息</string>
-    <string name="str_card_number">会员卡号</string>
-    <string name="str_identity_card">身份证</string>
-    <string name="str_binding_tips">尊敬的客户，系统校验到您使用的手机号码对应有一张联盛实体会员卡，为了维护您权益的一致性和会员资产安全性，请输入会员实体卡号后6位或办理实体卡登记的姓名，身份证号码授权绑定</string>
-    <string name="str_input_card_number_hint">请输入实体会员卡号（后6位）进行校验</string>
-    <string name="str_card_description_example_tips">以上会员卡及卡号为样例、请输入会员卡号后6位进行校验</string>
-    <string name="str_card_description_belong_tips">* 该实体会员卡如非本人或亲属持有，请立即联系客服处理。</string>
-    <string name="str_commit_valid">提交验证</string>
 
     <!-- 会员绑定 -->
     <string name="common_page_loading_text">正在载入...</string>
-    <string name="common_loading_text">加载中...</string>
     <string name="navigation_bar_back_title">返回</string>
-    <string name="Search_locate_content">输入城市名或拼音查询</string>
 
     <string name="dialog_new">新版本升级</string>
     <string-array name="tabs_home">
@@ -179,12 +88,6 @@
         <item>购物车</item>
         <item>订单</item>
     </string-array>
-    <string-array name="tabs_drug_home">
-        <item>医药到家</item>
-        <item>分类</item>
-        <item>购物袋</item>
-        <item>订单</item>
-    </string-array>
     <string-array name="tabs_global_home">
         <item>店铺首页</item>
         <item>全部商品</item>
@@ -197,18 +100,6 @@
     </string-array>
 
     <!--loading-->
-    <string-array name="tabs_food_home">
-        <item>外卖到家</item>
-        <item>分类</item>
-        <item>购物袋</item>
-        <item>订单</item>
-    </string-array>
-    <string-array name="tabs_choice_home">
-        <item>精选好货</item>
-        <item>分类</item>
-        <item>购物袋</item>
-        <item>订单</item>
-    </string-array>
 
     <!--ImageLoader-->
     <string-array name="tabs_global_shop_home">
@@ -220,29 +111,10 @@
         <item>购物车</item>
         <item>我的订单</item>
     </string-array>
-    <string-array name="tabs_shopping_mall">
-        <item>购物中心</item>
-        <item>楼层</item>
-        <item>购物车</item>
-        <item>我的</item>
-    </string-array>
 
     <!--导航栏返回按钮-->
-    <string-array name="tabs_global_shop">
-        <item>全球购</item>
-        <item>分类</item>
-        <item>购物车</item>
-        <item>订单</item>
-    </string-array>
 
-    <string-array name="tabs_special">
-        <item>精选好货</item>
-        <item>分类</item>
-        <item>购物车</item>
-        <item>订单</item>
-    </string-array>
     <string name="all">全\n部</string>
-    <string name="category_search_hint">搜索店铺内商品</string>
     <string name="very_fast_access">极速达</string>
     <string name="sales_volume">销量</string>
     <string name="price">价格</string>
@@ -251,7 +123,6 @@
     <string name="refresh_tips">别着急，试试刷新页面</string>
     <string name="reload">重新加载</string>
     <string name="price_unit">￥</string>
-    <string name="price_unit2">￥s%</string>
     <string name="pack_up">收起</string>
     <string name="all_category">全部分类</string>
     <string name="custom_price">自定义价格</string>
@@ -262,9 +133,7 @@
     <string name="default_sort">默认排序</string>
     <string name="done">完成</string>
     <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="unnul_phone">将 %1$s所绑定的账号注销</string>
-    <string name="unnul_dialog_phone">已发送短信验证码到手机\n %1$s</string>
     <string name="coupon_title">满%1$d元可用</string>
     <string name="network_errormsg">没有连接到网络</string>
     <string name="immediate_order">返回订单</string>
@@ -274,6 +143,6 @@
         以二者较高者为准。如所展示的划线价为多个商品构成的组合，则该划线价为组合内所有单个商品按照前述定义的
         被比较价格的累计金额总和。由于您则购物时所在位置、商品展示时间的差异，该等被比较价格可能发生变化化，
         仅供参考。具体成交价格可能因商品参加活动、优惠券等发生变化，最终成交价格以订单结算页为准。</string>
-    <string name="already_best_coupon_group">已使用最佳优惠组合</string>
-    <string name="already_best_coupon">已使用最佳优惠</string>
+    <string name="already_best_coupon_group">已选最佳优惠组合</string>
+    <string name="already_best_coupon">已选最佳优惠</string>
 </resources>

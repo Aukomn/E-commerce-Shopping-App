@@ -14,10 +14,23 @@
             android:id="@+id/rl_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerview"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"/>
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"/>
+                <ImageView
+                    android:id="@+id/iv_showMoreView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/dp_48"
+                    android:visibility="gone"
+                    android:src="@drawable/bottom_no_more_data" />
+            </LinearLayout>
+
             <include layout="@layout/include_list_quguanggaung_error" />
 
             <include layout="@layout/include_list_network_error" />

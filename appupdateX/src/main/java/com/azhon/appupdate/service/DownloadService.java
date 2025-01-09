@@ -196,7 +196,7 @@ public final class DownloadService extends Service implements OnDownloadListener
     }
 
     @SuppressLint("HandlerLeak")
-    private Handler handler = new Handler() {
+    private final Handler handler = new Handler() {
         @Override
         public void handleMessage(Message msg) {
             switch (msg.what) {

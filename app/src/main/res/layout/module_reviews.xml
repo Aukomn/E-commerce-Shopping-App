@@ -10,7 +10,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
-        android:background="@drawable/bg_ffffff_r12"
+        android:background="@drawable/wem_bg_ffffff_r12"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -53,7 +53,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/tv_reviews_title" />
 
-        <cn.walmart.app.detail.widget.LimitedFlexboxLayout
+        <cn.walmart.app.wemother.goods.detail.widget.LimitedFlexboxLayout
             android:id="@+id/fl_reviews_layout"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

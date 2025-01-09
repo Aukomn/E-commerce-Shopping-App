@@ -8,11 +8,10 @@
 
     <LinearLayout
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
         android:orientation="vertical"
         android:gravity="center_horizontal"
         >
@@ -26,18 +25,23 @@
             android:layout_marginTop="@dimen/dp_16"
             android:textStyle="bold"
             android:textSize="16dp"/>
-        <TextView
-            android:id="@+id/tv_titlevalue"
+        <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:layout_marginBottom="36dp"
-            android:gravity="start"
-            tools:text="限购说明限购说明限购说"
-            android:textColor="#323638"
-            android:textSize="14dp"/>
+            android:layout_height="match_parent">
+            <TextView
+                android:id="@+id/tv_titlevalue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="36dp"
+                android:gravity="start"
+                tools:text="限购说明限购说明限购说"
+                android:textColor="#323638"
+                android:textSize="14dp"/>
+        </ScrollView>
+
 
     </LinearLayout>
 

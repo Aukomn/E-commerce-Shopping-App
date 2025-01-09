@@ -4,10 +4,11 @@ import java.util.concurrent.TimeUnit;
 
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.network.interceptor.AppendParamsInterceptor;
 import cn.walmart.app.base.network.interceptor.LogInterceptor;
 import cn.walmart.app.base.network.interceptor.RetryDelayInterceptor;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointApiService;
+import cn.walmart.app.wemutil.constant.Constant;
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
@@ -20,9 +21,9 @@ public class RetrofitClient {
 
     private static RetrofitClient sInstance;
 
-    private OkHttpClient mOkHttpClient;
+    private final OkHttpClient mOkHttpClient;
 
-    private Retrofit mRetrofit;
+    private final Retrofit.Builder mRetrofitBuilder;
 
     private RetrofitClient() {
         final HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor();
@@ -44,15 +45,15 @@ public class RetrofitClient {
                 .retryOnConnectionFailure(true)
                 .build();
 
-        mRetrofit = new Retrofit.Builder()
+        mRetrofitBuilder = new Retrofit.Builder()
                 .baseUrl(Constant.getHost())
                 .addConverterFactory(ScalarsConverterFactory.create())
                 .addConverterFactory(FastJsonConverterFactory.create())
                 .addConverterFactory(GsonConverterFactory.create())
                 .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
                 .client(mOkHttpClient)
-                .validateEagerly(BuildConfig.DEBUG)
-                .build();
+                .validateEagerly(BuildConfig.DEBUG);
+
 
     }
 
@@ -69,23 +70,15 @@ public class RetrofitClient {
     }
 
     public ApiService2 getNewApiService() {
-        final Retrofit retrofit = new Retrofit.Builder()
-                .baseUrl(Constant.getHost2())
-                .addConverterFactory(ScalarsConverterFactory.create())
-                .addConverterFactory(FastJsonConverterFactory.create())
-                .addConverterFactory(GsonConverterFactory.create())//新加的一行，不加解析错误
-                .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
-                .client(mOkHttpClient)
-                .validateEagerly(BuildConfig.DEBUG)
-                .build();
-
-        return retrofit.create(ApiService2.class);
+        return mRetrofitBuilder.baseUrl(Constant.getHost2())
+                .build().create(ApiService2.class);
     }
 
 
-
-    public <T> T getApiService(Class<T> classes) {
-        return mRetrofit.create(classes);
+    public BuriedPointApiService getBuriedPointApiService() {
+        return mRetrofitBuilder.baseUrl("https://aloha-qa.walmartmobile.cn/")
+                .build().create(BuriedPointApiService.class);
     }
+
 
 }

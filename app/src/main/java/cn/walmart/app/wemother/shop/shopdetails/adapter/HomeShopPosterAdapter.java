@@ -1,0 +1,49 @@
+package cn.walmart.app.wemother.shop.shopdetails.adapter;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+
+import androidx.fragment.app.Fragment;
+
+import com.youth.banner.adapter.BannerAdapter;
+
+import java.util.List;
+
+import cn.walmart.app.R;
+import cn.walmart.app.wemother.shop.shopdetails.bean.PosterListBean;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
+
+/**
+ * @author : 张海清
+ * @version : 1.0
+ * @date : 2021/7/9 9:25
+ * @description : 店铺海报页
+ */
+public class HomeShopPosterAdapter extends BannerAdapter<PosterListBean.DataBean.PostersBean, BaseViewHolderExt> {
+
+    private final Fragment fragment;
+    private final View.OnClickListener onClickListener;
+
+    public HomeShopPosterAdapter(Fragment fragment, List<PosterListBean.DataBean.PostersBean> datas, View.OnClickListener onClickListener) {
+        super(datas);
+        this.fragment = fragment;
+        this.onClickListener = onClickListener;
+    }
+
+    @Override
+    public BaseViewHolderExt onCreateHolder(ViewGroup parent, int viewType) {
+        return new BaseViewHolderExt(LayoutInflater.from(parent.getContext()).inflate(R.layout.fragment_mine_ad_item,parent,false));
+    }
+
+    @Override
+    public void onBindView(BaseViewHolderExt holder, PosterListBean.DataBean.PostersBean data, int position, int size) {
+        ImageView imageView = holder.getView(R.id.iv_iamge);
+        holder.loadImage(R.id.iv_iamge, fragment.getContext(), data.getPosterUrl());
+        if (onClickListener != null) {
+            imageView.setTag(data);
+            imageView.setOnClickListener(onClickListener);
+        }
+    }
+}

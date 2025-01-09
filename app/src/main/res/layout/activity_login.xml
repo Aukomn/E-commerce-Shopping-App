@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
+    android:fillViewport="true"
     android:layout_height="match_parent">
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
 
     <ImageView
         android:layout_width="match_parent"
@@ -26,10 +32,10 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="190dp"
+        app:layout_constraintHeight="match_parent"
         android:background="@drawable/bg_ffffff_top_r16"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -57,7 +63,7 @@
             android:textSize="16sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tv_register_title_tips"
-            app:layout_goneMarginTop="48dp" />
+            app:layout_goneMarginTop="42dp" />
 
         <View
             android:layout_width="1dp"
@@ -68,7 +74,7 @@
             app:layout_constraintStart_toEndOf="@id/tv_login_phone_code_tips"
             app:layout_constraintTop_toTopOf="@id/tv_login_phone_code_tips" />
 
-        <cn.walmart.app.widget.SeaEditText
+        <cn.walmart.app.wemwidget.SeaEditText
             android:id="@+id/edit_phone_number"
             android:layout_width="0dp"
             android:layout_height="24dp"
@@ -112,7 +118,7 @@
             app:layout_constraintStart_toStartOf="@id/edit_phone_number"
             app:layout_constraintTop_toBottomOf="@id/view_mobile_line" />
 
-        <cn.walmart.app.widget.SeaEditText
+        <cn.walmart.app.wemwidget.SeaEditText
             android:id="@+id/edit_phone_sms_code"
             android:layout_width="0dp"
             android:layout_height="24dp"
@@ -169,7 +175,7 @@
             app:layout_constraintStart_toStartOf="@id/edit_phone_sms_code"
             app:layout_constraintTop_toBottomOf="@id/view_sms_code_line" />
 
-        <cn.walmart.app.widget.SeaEditText
+        <cn.walmart.app.wemwidget.SeaEditText
             android:id="@+id/edit_phone_invite_code"
             android:layout_width="0dp"
             android:layout_height="24dp"
@@ -181,7 +187,7 @@
             android:hint="邀请码（非必填）"
             android:inputType="textVisiblePassword"
             android:lines="1"
-            android:maxLength="20"
+            android:maxLength="12"
             android:singleLine="true"
             android:textColor="#111314"
             android:textColorHint="#888E91"
@@ -249,7 +255,7 @@
             app:layout_constraintStart_toEndOf="@id/box_privacy"
             app:layout_constraintTop_toBottomOf="@id/edit_phone_invite_code" />
 
-        <cn.walmart.app.widget.StateButton
+        <cn.walmart.app.wemwidget.StateButton
             android:id="@+id/btn_login"
             android:layout_width="match_parent"
             android:layout_height="49dp"
@@ -300,13 +306,16 @@
             android:id="@+id/tv_register_bottom_tips"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="80dp"
             android:layout_marginBottom="60dp"
             android:text="未注册手机号自动创建沃尔玛账号"
             android:textColor="#888E91"
             android:textSize="12sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_login"
+            app:layout_constraintVertical_bias="1" />
 
         <androidx.constraintlayout.widget.Group
             android:id="@+id/group_register"
@@ -324,3 +333,5 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.core.widget.NestedScrollView>

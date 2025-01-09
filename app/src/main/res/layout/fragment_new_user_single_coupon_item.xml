@@ -11,14 +11,14 @@
     android:layout_width="match_parent"
     android:layout_height="86dp"
     android:padding="@dimen/dp_3"
-    android:background="@mipmap/bg_new_user_single_coupon_item_view"
+    android:background="@mipmap/wem_bg_new_user_single_coupon_item_view"
     android:orientation="horizontal">
 
     <LinearLayout
         android:layout_width="@dimen/dp_0"
         android:layout_height="match_parent"
         android:layout_weight="0.27"
-        android:background="@drawable/bg_new_user_single_coupon_fix_item_money"
+        android:background="@drawable/wem_bg_new_user_single_coupon_fix_item_money"
         android:gravity="center"
         android:orientation="horizontal">
 
@@ -57,7 +57,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
             android:alpha="1"
-            android:background="@drawable/bg_new_user_single_coupon_item_notice"
+            android:background="@drawable/wem_bg_new_user_single_coupon_item_notice"
             android:maxLength="6"
             android:paddingLeft="@dimen/dp_5"
             android:paddingRight="@dimen/dp_5"
@@ -72,7 +72,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/dp_10"
             android:ellipsize="end"
-            android:maxLength="10"
+            android:maxLength="15"
             android:singleLine="true"
             android:text="满99元可用"
             android:textColor="#111314"
@@ -87,7 +87,7 @@
             android:ellipsize="end"
             android:maxLength="12"
             android:singleLine="true"
-            android:text="自定义副文案自定义副文案"
+            android:text="自定义副文案"
             android:textColor="#888E91"
             android:textSize="@dimen/sp_11"
              />
@@ -109,7 +109,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
             android:layout_centerVertical="true"
-            android:background="@drawable/bg_new_user_single_coupon_item_get"
+            android:background="@drawable/wem_bg_new_user_single_coupon_item_get"
             android:paddingLeft="@dimen/dp_12"
             android:paddingTop="@dimen/dp_6"
             android:paddingRight="@dimen/dp_12"

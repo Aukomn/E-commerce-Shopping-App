@@ -126,7 +126,7 @@
                 </RelativeLayout>
 
 
-                <cn.walmart.app.widget.view.MaxHeightRecyclerView
+                <cn.walmart.app.wemwidget.view.MaxHeightRecyclerView
                     android:id="@+id/recyclerView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -194,7 +194,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1" />
 
-                    <cn.walmart.app.widget.business.BuyWidget2
+                    <cn.walmart.app.wemwidget.business.BuyWidget2
                         android:id="@+id/ly_buy_widget"
                         android:layout_width="wrap_content"
                         android:layout_height="@dimen/dp_24"
