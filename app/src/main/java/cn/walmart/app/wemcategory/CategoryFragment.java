@@ -25,12 +25,15 @@ import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import butterknife.BindView;
@@ -44,6 +47,7 @@ import cn.walmart.app.wemcategory.adapter.PrimaryCategoryAdapter;
 import cn.walmart.app.wemcategory.adapter.SecondaryCategoryAdapter;
 import cn.walmart.app.wemcategory.adapter.ThreeCategoryAdapter;
 import cn.walmart.app.wemcategory.data.CategoryProductReq;
+import cn.walmart.app.wemcategory.data.SortType;
 import cn.walmart.app.wemcategory.model.CategoryEntity;
 import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 import cn.walmart.app.wemcategory.model.SecondaryCategoryEntity;
@@ -67,6 +71,7 @@ import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.wemother.search.fragment.SearchViewModel;
 import cn.walmart.app.wemother.search.widget.FilterView;
 import cn.walmart.app.wemutil.AddToCartAnimator;
+import cn.walmart.app.wemutil.JsonUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
@@ -423,10 +428,10 @@ public class CategoryFragment extends BaseFragment {
 
             JSONObject jsonObject = new JSONObject();
             try {
-                jsonObject.put("componentId", "category1");
-                jsonObject.put("componentName", "一级分类");
-                jsonObject.put("catId1", id);
-                jsonObject.put("catName1", primaryCategoryAdapter.getItem(position).getName());
+                jsonObject.put("component_id", "category1");
+                jsonObject.put("component_name", "一级分类");
+                jsonObject.put("cat_id_1", id);
+                jsonObject.put("cat_name_1", primaryCategoryAdapter.getItem(position).getName());
             } catch (Exception e) {
             }
             Path path;
@@ -484,12 +489,12 @@ public class CategoryFragment extends BaseFragment {
 
                 JSONObject jsonObject = new JSONObject();
                 try {
-                    jsonObject.put("componentId", "category2");
-                    jsonObject.put("componentName", "二级分类");
-                    jsonObject.put("catId1", primaryCategoryAdapter.getItem(position).getId());
-                    jsonObject.put("catName1", primaryCategoryAdapter.getItem(position).getName());
-                    jsonObject.put("catId2", id);
-                    jsonObject.put("catName2", secondaryCategoryAdapter.getItem(position).getName());
+                    jsonObject.put("component_id", "category2");
+                    jsonObject.put("component_name", "二级分类");
+                    jsonObject.put("cat_id_1", primaryCategoryAdapter.getItem(position).getId());
+                    jsonObject.put("cat_name_1", primaryCategoryAdapter.getItem(position).getName());
+                    jsonObject.put("cat_id_2", id);
+                    jsonObject.put("cat_name_2", secondaryCategoryAdapter.getItem(position).getName());
                 } catch (Exception e) {
                 }
                 Path path;
@@ -506,12 +511,12 @@ public class CategoryFragment extends BaseFragment {
 
             JSONObject jsonObject = new JSONObject();
             try {
-                jsonObject.put("componentId", "category2");
-                jsonObject.put("componentName", "二级分类");
-                jsonObject.put("catId1", primaryCategoryAdapter.getItem(position).getId());
-                jsonObject.put("catName1", primaryCategoryAdapter.getItem(position).getName());
-                jsonObject.put("catId2", secondaryCategoryAdapter.getItem(position).getId());
-                jsonObject.put("catName2", secondaryCategoryAdapter.getItem(position).getName());
+                jsonObject.put("component_id", "category2");
+                jsonObject.put("component_name", "二级分类");
+                jsonObject.put("cat_id_1", primaryCategoryAdapter.getItem(position).getId());
+                jsonObject.put("cat_name_1", primaryCategoryAdapter.getItem(position).getName());
+                jsonObject.put("cat_id_2", secondaryCategoryAdapter.getItem(position).getId());
+                jsonObject.put("cat_name_2", secondaryCategoryAdapter.getItem(position).getName());
             } catch (Exception e) {
             }
             Path path;
@@ -552,14 +557,14 @@ public class CategoryFragment extends BaseFragment {
 
             JSONObject jsonObject = new JSONObject();
             try {
-                jsonObject.put("componentId", "category3");
-                jsonObject.put("componentName", "三级分类");
-                jsonObject.put("catId1", primaryCategoryAdapter.getItem(position).getId());
-                jsonObject.put("catName1", primaryCategoryAdapter.getItem(position).getName());
-                jsonObject.put("catId2", secondaryCategoryAdapter.getItem(position).getId());
-                jsonObject.put("catName2", secondaryCategoryAdapter.getItem(position).getName());
-                jsonObject.put("catId3", id);
-                jsonObject.put("catName3", threeCategoryAdapter.getItem(position).getName());
+                jsonObject.put("component_id", "category3");
+                jsonObject.put("component_name", "三级分类");
+                jsonObject.put("cat_id_1", primaryCategoryAdapter.getItem(position).getId());
+                jsonObject.put("cat_name_1", primaryCategoryAdapter.getItem(position).getName());
+                jsonObject.put("cat_id_2", secondaryCategoryAdapter.getItem(position).getId());
+                jsonObject.put("cat_name_2", secondaryCategoryAdapter.getItem(position).getName());
+                jsonObject.put("cat_id_3", id);
+                jsonObject.put("cat_name_3", threeCategoryAdapter.getItem(position).getName());
             } catch (Exception e) {
             }
             Path path;

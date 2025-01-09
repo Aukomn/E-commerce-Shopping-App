@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.text.SpannableString;
 import android.text.TextUtils;
+import android.text.style.AbsoluteSizeSpan;
 import android.util.ArrayMap;
 import android.util.Log;
 import android.util.TypedValue;
@@ -80,6 +81,8 @@ import cn.walmart.app.wemorder.allorder.bean.OrderReq;
 import cn.walmart.app.wemorder.allorder.fragment.Invoicing.InvoicingNewFragment;
 import cn.walmart.app.wemorder.allorder.fragment.Invoicing.LookInvoiceFragment;
 import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSalesDetailFragment;
+import cn.walmart.app.wemorder.order.aftersales.fragment.ApplyAfterSaleFragment;
+import cn.walmart.app.wemorder.order.aftersales.fragment.ApplyRefundFragment;
 import cn.walmart.app.wemorder.order.aftersales.fragment.ApplySaleListsFragment;
 import cn.walmart.app.wemorder.order.aftersales.fragment.OrderRelationAfterSalesListFragment;
 import cn.walmart.app.wemorder.order.aftersales.fragment.RefundDetailFragment;
@@ -94,6 +97,7 @@ import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.GlideUtils;
 import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
@@ -112,6 +116,9 @@ import cn.walmart.app.wemwidget.timber.TimerWidget;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
+import razerdp.basepopup.QuickPopupBuilder;
+import razerdp.basepopup.QuickPopupConfig;
+import razerdp.util.SimpleAnimationUtils;
 import timber.log.Timber;
 
 /**
@@ -387,7 +394,7 @@ public class OrderListFragment extends BaseFragment {
     private void upStarEventPoint(){
         JSONObject jsonObject=new JSONObject();
         try {
-            jsonObject.put("isNewlyOpen",true);
+            jsonObject.put("is_newly_open",true);
         } catch (JSONException e) {
             throw new RuntimeException(e);
         }
