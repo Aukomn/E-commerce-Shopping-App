@@ -68,6 +68,7 @@ import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamGoodsExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.event.TabSelectEvent;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
@@ -807,17 +808,19 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         paramExt.setUpc(bean.getId()+"");
         paramExt.setUpcName(bean.getFirstName());
         paramExt.setUpcIndex((index+1)+"");
-        paramExt.setUpcType(0);
+        paramExt.setUpcType(bean.getUpcType());
         paramExt.setUpcBiztype(bean.getDeliveryType()+"");
-        paramExt.setSpuId("");
-        paramExt.setSpuName("");
+        paramExt.setSpuId(bean.getSpuId());
+        paramExt.setSpuName(bean.getSpuName());
         paramExt.setOriginalPrice(bean.getStrikePrice());
         paramExt.setCurrentPrice(bean.getPrice());
-        /*RecommendService rs = new RecommendService();
-        rs.setRequest_id("");
-        rs.setTrace_id("");
-        rs.setAlg_id("");
-        paramExt.setRecommend_service(rs);*/
+        if (bean.getRecommendService() != null){
+            RecommendService rs = new RecommendService();
+            rs.setRequest_id(bean.getRecommendService().getRequestId());
+            rs.setTrace_id(bean.getRecommendService().getTraceId());
+            rs.setAlg_id(bean.getRecommendService().getAlgId());
+            paramExt.setRecommendService(rs);
+        }
         Gson gson = new Gson();
         String param = gson.toJson(paramExt);
         String eventType = "";
