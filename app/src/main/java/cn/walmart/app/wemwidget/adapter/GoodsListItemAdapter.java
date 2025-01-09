@@ -89,7 +89,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         //Glide.with(mContext).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
 //            ivPic.setImageResource(R.drawable.image_product_placeholder);
 
-        Glide.with(mContext).load(item.getPictureUrl() + "?eo-img.format=webp&eo-img.resize=w/200")
+        /*Glide.with(mContext).load(item.getPictureUrl() + "?eo-img.format=webp&eo-img.resize=w/200")
                 .placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder)
                 .addListener(new RequestListener<Drawable>() {
                     @Override
@@ -120,7 +120,11 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
                         });
                         return false;
                     }
-                }).into(ivPic);
+                }).into(ivPic);*/
+        Glide.with(mContext).load(item.getPictureUrl()+ "?eo-img.format=webp&eo-img.resize=w/"+itemWidth)
+                .override(itemWidth, itemWidth)
+                .placeholder(R.drawable.wem_image_product_placeholder)
+                .error(R.drawable.wem_image_product_placeholder).into(ivPic);
 //            ivPic.setLayoutParams(params);
 //        } else {
 //            Glide.with(mContext).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
