@@ -1404,6 +1404,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
             //省钱卡信息
             round = 0;
             getUserCenterAdInfo();
+            refreshCarInfo();
             if (mCatList != null && !mCatList.isEmpty()) {
                 if (isOnlyRefreshGoodsCount) {
                     getGoodsCount(mCatList);
