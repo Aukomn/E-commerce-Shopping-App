@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <RelativeLayout
+        android:id="@+id/ticket_rlNew"
+        android:layout_width="match_parent"
+        android:layout_height="33dp"
+        android:layout_marginHorizontal="@dimen/dp_8"
+        android:layout_marginBottom="@dimen/dp_8"
+        android:background="@drawable/bg_8dp_all_white"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/ticket_typeNew"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="8dp"
+            android:paddingVertical="2dp"
+            android:text="通用券"
+            android:background="@drawable/shape_3dp_manjian"
+            android:gravity="bottom"
+            android:paddingHorizontal="@dimen/dp_4"
+
+            android:textColor="#FFED220B"
+            android:textSize="11sp"/>
+
+        <TextView
+            android:id="@+id/tv_cart_coupon_titleNew"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="@dimen/dp_4"
+            android:layout_toRightOf="@+id/ticket_typeNew"
+            android:text=""
+
+
+            android:textColor="@color/main_tv_color"
+            android:textSize="12sp" />
+
+        <ImageView
+            android:id="@+id/couon_decNew"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginHorizontal="@dimen/dp_4"
+            android:layout_toRightOf="@id/tv_cart_coupon_titleNew"
+            android:src="@mipmap/icon_cart_tip" />
+
+        <TextView
+            android:id="@+id/buy_coupon_cartNew"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/dp_45"
+            android:layout_alignParentRight="true"
+            android:layout_marginRight="8dp"
+
+            android:drawablePadding="2dp"
+            android:gravity="center"
+            android:text="去凑单"
+            android:drawableRight="@mipmap/cart_arrow"
+
+            android:textColor="#FF5C6163"
+            android:textSize="@dimen/sp_12" />
+    </RelativeLayout>
+
+</RelativeLayout>
