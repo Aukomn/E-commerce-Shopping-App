@@ -7,6 +7,7 @@ import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.util.DisplayMetrics;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -212,16 +213,16 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                     MainNavAdapterBean bean = smallAdapter.getData().get(i);
                     //点击埋点
                     ParamExt paramExt = new ParamExt();
-                    paramExt.setComponentId(BuriedHomeComponent.module_nav);
-                    paramExt.setComponentName(BuriedHomeComponent.module_name_nav);
-                    paramExt.setComponentIndex(1);
-                    paramExt.setComponentTitle("");
+                    paramExt.setComponent_id(BuriedHomeComponent.module_nav);
+                    paramExt.setComponent_name(BuriedHomeComponent.module_name_nav);
+                    paramExt.setComponent_index(1);
+                    paramExt.setComponent_title("");
                     //小金刚需要加上大金刚的总数量？
-                    paramExt.setElementIndex(i);
-                    paramExt.setElementName(bean.getName());
+                    paramExt.setElement_index(i);
+                    paramExt.setElement_name(bean.getName());
                     if (bean.getLink()!= null){
-                        paramExt.setTargetPath(LinkDataUtil.getLinkPagePath(bean.getLink()));
-                        paramExt.setTargetPageId(bean.getLink().getData());
+                        paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(bean.getLink()));
+                        paramExt.setTarget_page_id(bean.getLink().getData());
                     }
                     /*if ("有活动".equals(item.getMarkTitle())){
                         ArrayList<ActivityInfo> activityInfos = new ArrayList<>();

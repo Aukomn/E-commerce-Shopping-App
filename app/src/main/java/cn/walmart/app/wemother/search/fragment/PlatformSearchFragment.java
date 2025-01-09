@@ -1,6 +1,7 @@
 package cn.walmart.app.wemother.search.fragment;
 
 import android.annotation.SuppressLint;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextUtils;
@@ -13,12 +14,6 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseSectionQuickAdapter;
 import com.google.android.flexbox.FlexDirection;
@@ -26,6 +21,33 @@ import com.google.android.flexbox.FlexLine;
 import com.google.android.flexbox.FlexWrap;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import cn.walmart.app.R;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemutil.constant.Constant;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
+import cn.walmart.app.wemhome.bean.TemplateVariableBean;
+import cn.walmart.app.wemother.search.bean.HotwordSearchBean;
+import cn.walmart.app.wemother.search.bean.SearchHistoryEntity;
+import cn.walmart.app.wemother.search.bean.ValuWordSearchBean;
+import cn.walmart.app.wemother.search.event.SaveSearchHistoryEvent;
+import cn.walmart.app.wemother.search.widget.MaxLineFlexboxLayoutManager;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.DeviceUtil;
+import cn.walmart.app.wemutil.KeyboardUtils;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -36,34 +58,14 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
 import butterknife.BindView;
 import butterknife.OnClick;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.wemhome.bean.ReleasePageBean;
-import cn.walmart.app.wemhome.bean.TemplateVariableBean;
-import cn.walmart.app.wemmodel.buriedpoint.Path;
-import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.wemother.search.bean.HotwordSearchBean;
-import cn.walmart.app.wemother.search.bean.SearchHistoryEntity;
-import cn.walmart.app.wemother.search.bean.ValuWordSearchBean;
-import cn.walmart.app.wemother.search.event.SaveSearchHistoryEvent;
-import cn.walmart.app.wemother.search.widget.MaxLineFlexboxLayoutManager;
-import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
-import cn.walmart.app.wemutil.CacheUtil;
-import cn.walmart.app.wemutil.DeviceUtil;
-import cn.walmart.app.wemutil.KeyboardUtils;
-import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
-import cn.walmart.app.wemutil.constant.Constant;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
-import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -272,8 +274,8 @@ public class PlatformSearchFragment extends BaseFragment {
 
                     JSONObject jsonObject = new JSONObject();
                     try {
-                        jsonObject.put("componentId", "latest_search");
-                        jsonObject.put("componentName", "最近搜索");
+                        jsonObject.put("component_id", "latest_search");
+                        jsonObject.put("component_name", "最近搜索");
                         jsonObject.put("keyword", mKeywordItemAdapter.getItem(position).t);
                     } catch (Exception e) {
                     }
@@ -413,11 +415,11 @@ public class PlatformSearchFragment extends BaseFragment {
 
                     JSONObject jsonObject = new JSONObject();
                     try {
-                        jsonObject.put("componentId", "sugword_search");
-                        jsonObject.put("componentName", "联想词搜索");
+                        jsonObject.put("component_id", "sugword_search");
+                        jsonObject.put("component_name", "联想词搜索");
                         jsonObject.put("keyword", key);
-                        jsonObject.put("elementIndex", i);
-                        jsonObject.put("recommendService", "");
+                        jsonObject.put("element_index", i);
+                        jsonObject.put("recommend_service", "");
                     } catch (Exception e) {
                     }
 
@@ -439,10 +441,10 @@ public class PlatformSearchFragment extends BaseFragment {
 
             JSONObject jsonObject = new JSONObject();
             try {
-                jsonObject.put("componentId", "sugword_search");
-                jsonObject.put("componentName", "联想词搜索");
+                jsonObject.put("component_id", "sugword_search");
+                jsonObject.put("component_name", "联想词搜索");
                 jsonObject.put("keyword", mKeywordET.getText().toString());
-                jsonObject.put("recommendService", "");
+                jsonObject.put("recommend_service", "");
             } catch (Exception e) {
             }
 
@@ -480,8 +482,8 @@ public class PlatformSearchFragment extends BaseFragment {
                 doSearch(mKeywordET.getText().toString().trim());
                 JSONObject jsonObject = new JSONObject();
                 try {
-                    jsonObject.put("componentId", "manual_word_search");
-                    jsonObject.put("componentName", "手动搜索");
+                    jsonObject.put("component_id", "manual_word_search");
+                    jsonObject.put("component_name", "手动搜索");
                     jsonObject.put("keyword", mKeywordET.getText().toString().trim());
                 } catch (Exception e) {
                 }
@@ -874,8 +876,8 @@ public class PlatformSearchFragment extends BaseFragment {
 
             JSONObject jsonObject = new JSONObject();
             try {
-                jsonObject.put("componentId", "latest_search");
-                jsonObject.put("componentName", "最近搜索");
+                jsonObject.put("component_id", "latest_search");
+                jsonObject.put("component_name", "最近搜索");
             } catch (Exception e) {
             }
 

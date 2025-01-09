@@ -328,16 +328,16 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
      */
     private void addPoint(String type,int index,String title,LinkBean linkBean){
         ParamExt paramExt = new ParamExt();
-        paramExt.setComponentId(BuriedHomeComponent.module_kitchen);
-        paramExt.setComponentName(BuriedHomeComponent.module_name_kitchen);
-        paramExt.setComponentIndex(mPosition+1);
-        paramExt.setComponentTitle(componentName);
+        paramExt.setComponent_id(BuriedHomeComponent.module_kitchen);
+        paramExt.setComponent_name(BuriedHomeComponent.module_name_kitchen);
+        paramExt.setComponent_index(mPosition+1);
+        paramExt.setComponent_title(componentName);
         //小金刚需要加上大金刚的总数量？
-        paramExt.setElementIndex(index+1);
-        paramExt.setElementName(title);
+        paramExt.setElement_index(index+1);
+        paramExt.setElement_name(title);
         if (linkBean!= null){
-            paramExt.setTargetPath(LinkDataUtil.getLinkPagePath(linkBean));
-            paramExt.setTargetPageId(linkBean.getData());
+            paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(linkBean));
+            paramExt.setTarget_page_id(linkBean.getData());
         }
                     /*if ("有活动".equals(item.getMarkTitle())){
                         ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
