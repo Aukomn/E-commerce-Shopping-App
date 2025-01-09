@@ -68,9 +68,9 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     public CategoryProductAdapter(List<CategoryProductEntity> data, int type) {
         super(data);
         addItemType(0, R.layout.item_category_product2);
-        if(type == 1){// 分类页面
+        if (type == 1) {// 分类页面
             addItemType(1, R.layout.item_category_product);
-        }else {// 搜索/凑单页面
+        } else {// 搜索/凑单页面
             addItemType(1, R.layout.item_category_product_big);// big 指的是图片大一点
         }
         this.type = type;
@@ -360,8 +360,8 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 //            );
         }
 
-        int width=imageView.getWidth()>0?imageView.getWidth():ScreenUtils.dp2px(80);
-        Glide.with(mContext).load(item.picUrl+"?eo-img.format=webp&eo-img.resize=w/"+width)
+        int width = imageView.getWidth() > 0 ? imageView.getWidth() : type == 1 ? ScreenUtils.dp2px(80) : ScreenUtils.dp2px(96);
+        Glide.with(mContext).load(item.picUrl + "?eo-img.format=webp&eo-img.resize=w/" + width)
                 .apply(new RequestOptions()
                         .transform(transformation)
                         .placeholder(R.drawable.wem_image_product_placeholder))
@@ -387,8 +387,8 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         ImageView imageView = holder.getView(imageViewId);
         if (leftTag != null && leftTag.scriptIconUrl != null) {
             imageView.setVisibility(View.VISIBLE);
-            int width=imageView.getWidth()>0?imageView.getWidth():ScreenUtils.dp2px(36);
-            Glide.with(mContext).load(leftTag.scriptIconUrl+"?eo-img.format=webp&eo-img.resize=w/"+width).centerInside().into(imageView);
+            int width = imageView.getWidth() > 0 ? imageView.getWidth() : ScreenUtils.dp2px(36);
+            Glide.with(mContext).load(leftTag.scriptIconUrl + "?eo-img.format=webp&eo-img.resize=w/" + width).centerInside().into(imageView);
         } else {
             imageView.setVisibility(View.GONE);
         }
@@ -447,8 +447,8 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
         CategoryProductEntity.ScriptsDTO tag = findTag(item.scripts, 4);
         if (tag != null && tag.scriptIconUrl != null) {
-            int width=imageView.getWidth()>0?imageView.getWidth():ScreenUtils.dp2px(36);
-            Glide.with(mContext).load(tag.scriptIconUrl+"?eo-img.format=webp&eo-img.resize=w/"+width).centerInside().into(imageView);
+            int width = imageView.getWidth() > 0 ? imageView.getWidth() : ScreenUtils.dp2px(36);
+            Glide.with(mContext).load(tag.scriptIconUrl + "?eo-img.format=webp&eo-img.resize=w/" + width).centerInside().into(imageView);
             imageView.setVisibility(View.VISIBLE);
             return;
         }
