@@ -817,11 +817,14 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         paramExt.setSpu_name("");
         paramExt.setOriginal_price(bean.getStrikePrice());
         paramExt.setCurrent_price(bean.getPrice());
-        /*RecommendService rs = new RecommendService();
-        rs.setRequest_id("");
-        rs.setTrace_id("");
-        rs.setAlg_id("");
-        paramExt.setRecommend_service(rs);*/
+        if (bean.getRecommendService() != null){
+            RecommendService rs = new RecommendService();
+            rs.setRequest_id(bean.getRecommendService().getRequestId());
+            rs.setTrace_id(bean.getRecommendService().getTraceId());
+            rs.setAlg_id(bean.getRecommendService().getAlgId());
+            paramExt.setRecommend_service(rs);
+        }
+
         Gson gson = new Gson();
         String param = gson.toJson(paramExt);
         String eventType = "";

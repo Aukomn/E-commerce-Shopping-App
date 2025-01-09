@@ -6,6 +6,8 @@ import androidx.annotation.Nullable;
 
 import java.util.List;
 
+import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
+
 public class GoodsListItemBean {
     private long id;
     private String firstName;
@@ -28,6 +30,42 @@ public class GoodsListItemBean {
 
     private int addNum;//加购数量
     private String sellingPoints;
+    private int upcType;
+    private String spuId;
+    private String spuName;
+    private RecommendService recommendService;
+
+    public int getUpcType() {
+        return upcType;
+    }
+
+    public void setUpcType(int upcType) {
+        this.upcType = upcType;
+    }
+
+    public String getSpuId() {
+        return spuId;
+    }
+
+    public void setSpuId(String spuId) {
+        this.spuId = spuId;
+    }
+
+    public String getSpuName() {
+        return spuName;
+    }
+
+    public void setSpuName(String spuName) {
+        this.spuName = spuName;
+    }
+
+    public RecommendService getRecommendService() {
+        return recommendService;
+    }
+
+    public void setRecommendService(RecommendService recommendService) {
+        this.recommendService = recommendService;
+    }
 
     public String getSellingPoints() {
         return sellingPoints;
@@ -234,6 +272,35 @@ public class GoodsListItemBean {
 
         public void setUrl(String url) {
             this.url = url;
+        }
+    }
+    public class RecommendService {
+        private String requestId;
+        private String traceId;
+        private String algId;
+
+        public String getRequestId() {
+            return requestId;
+        }
+
+        public void setRequestId(String requestId) {
+            this.requestId = requestId;
+        }
+
+        public String getTraceId() {
+            return traceId;
+        }
+
+        public void setTraceId(String traceId) {
+            this.traceId = traceId;
+        }
+
+        public String getAlgId() {
+            return algId;
+        }
+
+        public void setAlgId(String algId) {
+            this.algId = algId;
         }
     }
 
