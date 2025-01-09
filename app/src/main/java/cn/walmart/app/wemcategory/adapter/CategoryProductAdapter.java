@@ -6,7 +6,6 @@ import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.graphics.Bitmap;
 import android.graphics.Color;
-import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.text.TextUtils;
 import android.view.View;
@@ -36,18 +35,17 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
+import cn.walmart.app.wemcategory.model.CategoryProductEntity;
+import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.MoneyTextUtils;
 import cn.walmart.app.wemutil.PriceTextUtil;
-import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemutil.ScreenUtils;
-import cn.walmart.app.wemutil.AppCommonValueUtils;
-import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
-import cn.walmart.app.wemcategory.model.CategoryProductEntity;
+import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemwidget.view.textview.FixedImageTextHelper;
 
 
@@ -362,7 +360,8 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 //            );
         }
 
-        Glide.with(mContext).load(item.picUrl)
+        int width=imageView.getWidth()>0?imageView.getWidth():ScreenUtils.dp2px(80);
+        Glide.with(mContext).load(item.picUrl+"?eo-img.format=webp&eo-img.resize=w/"+width)
                 .apply(new RequestOptions()
                         .transform(transformation)
                         .placeholder(R.drawable.wem_image_product_placeholder))
@@ -388,8 +387,8 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         ImageView imageView = holder.getView(imageViewId);
         if (leftTag != null && leftTag.scriptIconUrl != null) {
             imageView.setVisibility(View.VISIBLE);
-
-            Glide.with(mContext).load(leftTag.scriptIconUrl).centerInside().into(imageView);
+            int width=imageView.getWidth()>0?imageView.getWidth():ScreenUtils.dp2px(36);
+            Glide.with(mContext).load(leftTag.scriptIconUrl+"?eo-img.format=webp&eo-img.resize=w/"+width).centerInside().into(imageView);
         } else {
             imageView.setVisibility(View.GONE);
         }
@@ -448,7 +447,8 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
         CategoryProductEntity.ScriptsDTO tag = findTag(item.scripts, 4);
         if (tag != null && tag.scriptIconUrl != null) {
-            Glide.with(mContext).load(tag.scriptIconUrl).centerInside().into(imageView);
+            int width=imageView.getWidth()>0?imageView.getWidth():ScreenUtils.dp2px(36);
+            Glide.with(mContext).load(tag.scriptIconUrl+"?eo-img.format=webp&eo-img.resize=w/"+width).centerInside().into(imageView);
             imageView.setVisibility(View.VISIBLE);
             return;
         }
