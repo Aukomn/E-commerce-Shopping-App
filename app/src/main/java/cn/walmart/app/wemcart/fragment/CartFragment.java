@@ -36,6 +36,7 @@ import com.blankj.utilcode.util.ConvertUtils;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.mcxtzhang.swipemenulib.SwipeMenuLayout;
 import com.nostra13.universalimageloader.utils.L;
@@ -45,6 +46,7 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
+import org.json.JSONException;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -78,6 +80,7 @@ import cn.walmart.app.wemcart.model.ItemList;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.ItemNumList;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.event.MainTabSelectEvent;
@@ -99,6 +102,8 @@ import cn.walmart.app.wemutil.PriceTextUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.SoftKeyBoardListener;
 import cn.walmart.app.wemwidget.business.BuyWidgetCart;
 import cn.walmart.app.wemwidget.popup.PromptCartWeightPopup;
@@ -365,8 +370,58 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 }
             }
         });
+        upStarEventPoint();
+    }
+    /**
+     * 进入页面上报
+     */
+    private void upStarEventPoint(){
+        org.json.JSONObject jsonObject=new org.json.JSONObject();
+
+        Path path=new Path();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.cart; // 页面主路径
+        path.pageName="购物车"; // 页面名称
+        path.pageId=""; // 页面ID
+        path.referPageUrl=""; // 前向页面路径
+        path.referPath=""; // 前向页面主路径
+        path.referPageName=""; // 前向页面名称
+        path.referPageId=""; // 前向页面ID
+        Log.d("===进入上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPoint("browse_wxapp_page","browse_wxapp_page",jsonObject.toString(),path);
     }
 
+    @Override
+    public void onStop() {
+        super.onStop();
+        upEndEventPoint();
+    }
+    /**
+     * 页面离开上报
+     */
+    private long starTime=System.currentTimeMillis();
+    private void upEndEventPoint(){
+        org.json.JSONObject jsonObject=new org.json.JSONObject();
+        try {
+            long endTime=System.currentTimeMillis();
+            long staytime=endTime-starTime;
+            jsonObject.put("stayTime",staytime);
+
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+        Path path=new Path();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.cart; // 页面主路径
+        path.pageName="购物车"; // 页面名称
+        path.pageId=""; // 页面ID
+        path.referPageUrl=""; // 前向页面路径
+        path.referPath=""; // 前向页面主路径
+        path.referPageName=""; // 前向页面名称
+        path.referPageId=""; // 前向页面ID
+        Log.d("===离开上报传参==",jsonObject.toString()+"=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPoint("leave_wxapp_page","leave_wxapp_page",jsonObject.toString(),path);
+    }
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();

@@ -28,6 +28,8 @@ public class BuriedPointConstantPath {
     public static final String myCoupon = "supermarket/myCoupon";
     public static final String moneySavingCard = "supermarket/moneySavingCard";
     public static final String bigwheel = "supermarket/bigwheel";
+    public static final String privacyPolicy = "supermarket/PrivacyPolicy";
+    public static final String servicePolicy = "supermarket/ServicePolicy";
 
 
 }
