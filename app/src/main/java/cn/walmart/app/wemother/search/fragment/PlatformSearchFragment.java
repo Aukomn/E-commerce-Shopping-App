@@ -122,6 +122,8 @@ public class PlatformSearchFragment extends BaseFragment {
 
     private boolean layoutByClearHistory = false;
 
+    private long startTime = 0;
+
     public static SupportFragment newInstance() {
         PlatformSearchFragment fragment = new PlatformSearchFragment();
         return fragment;
@@ -200,6 +202,19 @@ public class PlatformSearchFragment extends BaseFragment {
     private SearchViewModel viewModel;
 
     @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        startTime = System.currentTimeMillis();
+        JSONObject jsonObject = new JSONObject();
+        try {
+            jsonObject.put("is_newly_open", true);
+        } catch (Exception e) {
+        }
+        Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, jsonObject.toString(), path);
+    }
+
+    @Override
     protected int getLayoutId() {
         return R.layout.platform_search;
     }
@@ -215,6 +230,30 @@ public class PlatformSearchFragment extends BaseFragment {
                 .statusBarColor(R.color.color_F3F5F6)
                 .init();
         _getSearchHistoryListFromLocalAndRefreshUI();
+
+        startTime = System.currentTimeMillis();
+        JSONObject jsonObject = new JSONObject();
+        try {
+            jsonObject.put("is_newly_open", false);
+        } catch (Exception e) {
+        }
+        Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
+
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, jsonObject.toString(), path);
+
+    }
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        startTime = System.currentTimeMillis();
+        JSONObject jsonObject = new JSONObject();
+        try {
+            jsonObject.put("stay_time", System.currentTimeMillis() - startTime);
+        } catch (Exception e) {
+        }
+        Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.leave_wxapp_page, BuriedPointConstant.leave_wxapp_page, jsonObject.toString(), path);
     }
 
     @Override
