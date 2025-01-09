@@ -1086,6 +1086,9 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
 
     @SuppressLint("CheckResult")
     private void getGoodsCount(List<GoodModuleDataBean.ListObj> listObj) {
+        if (!AccountHelper.getInstance().isLogin()){
+            return;
+        }
         StringBuilder ids = new StringBuilder();
         for (int i = 0, len = listObj.size(); i < len; i++) {
             GoodModuleDataBean.ListObj entity = listObj.get(i);
