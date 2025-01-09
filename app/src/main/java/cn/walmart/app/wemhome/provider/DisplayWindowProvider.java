@@ -337,7 +337,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         paramExt.setElement_name(title);
         if (linkBean!= null){
             paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(linkBean));
-            paramExt.setTarget_page_id(linkBean.getData());
+            paramExt.setTarget_page_id(LinkDataUtil.getLinkPageId(linkBean));
         }
                     /*if ("有活动".equals(item.getMarkTitle())){
                         ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
@@ -350,9 +350,16 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                     }*/
         Gson gson = new Gson();
         String param = gson.toJson(paramExt);
+        Path path = new Path();
+        if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
+            path.path = BuriedPointConstantPath.decorate;
+            path.referPath = BuriedPointConstantPath.homePage;
+        }else {
+            path.path = BuriedPointConstantPath.homePage;
+        }
         BuriedPointUtil.getInstance().addPoint(type,
                 type+"_"+BuriedHomeComponent.module_kitchen,
-                param,new Path("", BuriedPointConstantPath.homePage,"",""));
+                param,path);
     }
 
     /**

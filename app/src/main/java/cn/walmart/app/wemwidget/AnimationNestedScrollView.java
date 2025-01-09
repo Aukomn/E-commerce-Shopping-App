@@ -2,7 +2,9 @@ package cn.walmart.app.wemwidget;
 
 import android.content.Context;
 import android.util.AttributeSet;
+import android.view.View;
 
+import androidx.annotation.NonNull;
 import androidx.core.widget.NestedScrollView;
 
 public class AnimationNestedScrollView extends NestedScrollView {

@@ -33,6 +33,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.widget.AppCompatImageView;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
@@ -349,7 +350,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         if (isHomeModel) {
             BuriedPointUtil.getInstance().addPageLeavePoint(new Path("", BuriedPointConstantPath.homePage,"",""),"");
         }else {
-            BuriedPointUtil.getInstance().addPageLeavePoint(new Path("", BuriedPointConstantPath.campaignMessage,"",""),"");
+            BuriedPointUtil.getInstance().addPageLeavePoint(new Path("", BuriedPointConstantPath.decorate,"",""),"");
         }
     }
 
@@ -372,7 +373,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             setRlNewLocationVisible();
         }else {
             BuriedPointUtil.getInstance().addPageViewPoint(isFirst,
-                    new Path("", BuriedPointConstantPath.campaignMessage,"",""),"");
+                    new Path("", BuriedPointConstantPath.decorate,"",""),"");
             getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);//黑色
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                 getActivity().getWindow().setStatusBarColor(getActivity().getResources().getColor(R.color.white));

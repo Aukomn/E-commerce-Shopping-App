@@ -228,7 +228,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         }
         setText(holder.getView(R.id.tvAddCount), item.getAddNum() > 0 ? String.valueOf(item.getAddNum()) : "");
         holder.addOnClickListener(R.id.ivPicture, R.id.ivAddBtn);
-        addPoint(holder.getLayoutPosition(),item);
+        //addPoint(holder.getLayoutPosition(),item);
     }
 
     private void setGoodsTitle(TextView tvTitle, GoodsListItemBean item) {
