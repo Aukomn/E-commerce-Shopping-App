@@ -63,6 +63,7 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
+import cn.walmart.app.base.activity.BaseActivity;
 import cn.walmart.app.wemother.address.model.AddressInfo;
 import cn.walmart.app.wemorder.order.o2ohome.fragment.AgreementInfoFragment;
 import cn.walmart.app.wemorder.order.o2ohome.fragment.HomeSureMultiDetailFragment;
@@ -73,6 +74,7 @@ import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemutil.KeyboardListener;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 import cn.walmart.app.wemmodel.event.MainTabSelectEvent;
@@ -415,6 +417,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     //是否拆单
     boolean isSplitOrder;
 
+    private KeyboardListener keyboardListener;
+
     public static HomeCheckoutFragment newInstance(ArrayList<MpListBean> mpListInfo, String userAddressId) {
         Bundle bundle = new Bundle();
         bundle.putParcelableArrayList(EXTRA_STORE_MP_NUM, mpListInfo);
@@ -477,6 +481,48 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         _mActivity.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
+        if(_mActivity instanceof BaseActivity){
+             keyboardListener=new KeyboardListener(((BaseActivity)_mActivity).getmRootView());
+             keyboardListener.setOnKeyboardListener(new KeyboardListener.OnKeyboardListener() {
+                @Override
+                public void onKeyboardShown() {
+
+                }
+
+                @Override
+                public void onKeyboardHidden() {
+                    Log.v("dsaaaaa", "reMake==xxx onKeyboardShown");
+                    try {
+                        Log.v("dsaaaaa", "reMake==");
+                        if (!StringUtil.isEmpty(reMake)) {
+                            remarkUpdate();
+                        } else {
+                            if(reMakeEditText!=null&&reMakeEditText.getText()!=null){
+                                var text=reMakeEditText.getText().toString();
+                                if(!TextUtils.isEmpty(text)) {
+                                    reMake=text;
+                                    remarkUpdate();
+                                    return;
+                                }
+                            }
+                            reMake = "";
+                            remarkUpdate();
+                        }
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
+            });
+        }
+
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        if(keyboardListener!=null){
+            keyboardListener.release();
+        }
     }
 
     @Override
@@ -2640,29 +2686,29 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onEventMainThread(KeyboardVisibleEvent event) {
         //Toast.makeText(getContext(), event.isVisible ? "键盘弹起" : "键盘收起", Toast.LENGTH_SHORT).show();
-        Log.v("dsaaaaa", "reMake==xxx" + event.isVisible);
-        if (event.isVisible) {
-            return;
-        }
-        try {
-            Log.v("dsaaaaa", "reMake==");
-            if (!StringUtil.isEmpty(reMake)) {
-                remarkUpdate();
-            } else {
-                if(reMakeEditText!=null&&reMakeEditText.getText()!=null){
-                    var text=reMakeEditText.getText().toString();
-                    if(!TextUtils.isEmpty(text)) {
-                        reMake=text;
-                        remarkUpdate();
-                        return;
-                    }
-                }
-                reMake = "";
-                remarkUpdate();
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+//        Log.v("dsaaaaa", "reMake==xxx" + event.isVisible);
+//        if (event.isVisible) {
+//            return;
+//        }
+//        try {
+//            Log.v("dsaaaaa", "reMake==");
+//            if (!StringUtil.isEmpty(reMake)) {
+//                remarkUpdate();
+//            } else {
+//                if(reMakeEditText!=null&&reMakeEditText.getText()!=null){
+//                    var text=reMakeEditText.getText().toString();
+//                    if(!TextUtils.isEmpty(text)) {
+//                        reMake=text;
+//                        remarkUpdate();
+//                        return;
+//                    }
+//                }
+//                reMake = "";
+//                remarkUpdate();
+//            }
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
     }
 
     private void remarkUpdate() {

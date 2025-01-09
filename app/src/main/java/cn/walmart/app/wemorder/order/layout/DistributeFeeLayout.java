@@ -64,7 +64,7 @@ public class DistributeFeeLayout extends LinearLayout {
         Log.v("dsddsdd","=="+freightAmount);
 
         if (freightAmount <= 0) {
-            tvDistributeFee.setText("免配送费");
+            tvDistributeFee.setText("+￥0.00");
         } else {
             tvDistributeFee.setText("￥" + PriceUtils.zHuan22(freightAmount));
         }
