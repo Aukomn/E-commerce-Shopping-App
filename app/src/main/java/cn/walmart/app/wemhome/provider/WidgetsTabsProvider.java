@@ -67,7 +67,6 @@ import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
-import cn.walmart.app.wemmodel.buriedpoint.ParamGoodsExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
@@ -76,7 +75,6 @@ import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
-import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
@@ -87,7 +85,6 @@ import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.CenterSmoothScroller;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
-import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemwidget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
@@ -806,7 +803,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
      * 添加埋点--点击--推荐商品
      */
     private void addPoint(String type, int index, GoodsListItemBean bean){
-        ParamGoodsExt paramExt = new ParamGoodsExt();
+        ParamExt paramExt = new ParamExt();
         paramExt.setComponent_id(BuriedHomeComponent.module_recommend_goods);
         paramExt.setComponent_name(BuriedHomeComponent.module_name_recommend_goods);
         paramExt.setComponent_index(mPosition+2);

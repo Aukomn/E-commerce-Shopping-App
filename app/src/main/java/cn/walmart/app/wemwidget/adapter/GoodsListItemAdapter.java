@@ -36,7 +36,7 @@ import java.util.Objects;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
-import cn.walmart.app.wemmodel.buriedpoint.ParamGoodsExt;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
 import cn.walmart.app.wemutil.ScreenUtils;
@@ -45,7 +45,6 @@ import cn.walmart.app.wemutil.MySpannableString;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 
@@ -357,7 +356,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
      * 添加埋点--曝光--推荐商品
      */
     private void addPoint(int index, GoodsListItemBean bean){
-        ParamGoodsExt paramExt = new ParamGoodsExt();
+        ParamExt paramExt = new ParamExt();
         paramExt.setComponent_id(BuriedHomeComponent.module_recommend_goods);
         paramExt.setComponent_name(BuriedHomeComponent.module_name_recommend_goods);
         paramExt.setComponent_title(layoutName);
