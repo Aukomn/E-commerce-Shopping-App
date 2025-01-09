@@ -21,7 +21,6 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
-import com.google.gson.Gson;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -239,11 +238,10 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                         activityInfos.add(info);
                         paramExt.setActivity_info(activityInfos);
                     }*/
-                    Gson gson = new Gson();
-                    String param = gson.toJson(paramExt);
+
                     BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap,
                             BuriedPointConstant.type_tap+"_"+BuriedHomeComponent.module_nav,
-                            param,path);
+                            paramExt,path);
                     //点击跳转
                     LinkDataUtil.setLinkClick(mFragment,bean.getLink());
                 });

@@ -16,7 +16,6 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.blankj.utilcode.util.GsonUtils;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
@@ -25,7 +24,6 @@ import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
-import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -51,8 +49,8 @@ import cn.walmart.app.wemcategory.view.CategoryPopup;
 import cn.walmart.app.wemcategory.viewmodel.CategoryViewModel;
 import cn.walmart.app.wemmodel.AddCartReq;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.event.CategoryEvent;
@@ -153,18 +151,16 @@ public class CategoryFragment extends BaseFragment {
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         startTime = System.currentTimeMillis();
-        JSONObject jsonObject = new JSONObject();
-        try {
-            jsonObject.put("is_newly_open", true);
-        } catch (Exception e) {
-        }
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setIs_newly_open("true");
         Path path;
         if (showBack) {
             path = new Path("", BuriedPointConstantPath.classification, "", "");
         } else {
             path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
         }
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, jsonObject.toString(), path);
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, paramExt, path);
     }
 
     @Override
@@ -402,21 +398,21 @@ public class CategoryFragment extends BaseFragment {
                 mViewModel.getNextLevelCateList(CategoryFragment.this, id);
 
                 BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
-                JSONObject jsonObject = new JSONObject();
-                try {
-                    jsonObject.put("component_id", "category1");
-                    jsonObject.put("component_name", "一级分类");
-                    jsonObject.put("cat_id_1", id);
-                    jsonObject.put("cat_name_1", primaryCategoryAdapter.getItem(position).getName());
-                } catch (Exception e) {
-                }
+
+                ParamExt paramExt=new ParamExt();
+                paramExt.setComponent_id("category1");
+                paramExt.setComponent_name("一级分类");
+                paramExt.setCat_id_1(String.valueOf(id));
+                paramExt.setCat_name_1(primaryCategoryAdapter.getItem(position).getName());
+
+
                 Path path;
                 if (showBack) {
                     path = new Path("", BuriedPointConstantPath.classification, "", "");
                 } else {
                     path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
                 }
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category1, jsonObject.toString(), path);
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category1, paramExt, path);
             });
         });
 
@@ -458,21 +454,21 @@ public class CategoryFragment extends BaseFragment {
             threeCategoryAdapter.setNewData(null);
             mViewModel.getNextLevelCateList(CategoryFragment.this, id);
 
-            JSONObject jsonObject = new JSONObject();
-            try {
-                jsonObject.put("component_id", "category1");
-                jsonObject.put("component_name", "一级分类");
-                jsonObject.put("cat_id_1", id);
-                jsonObject.put("cat_name_1", primaryCategoryAdapter.getItem(position).getName());
-            } catch (Exception e) {
-            }
+
+            ParamExt paramExt=new ParamExt();
+            paramExt.setComponent_id("category1");
+            paramExt.setComponent_name("一级分类");
+            paramExt.setCat_id_1(String.valueOf(id));
+            paramExt.setCat_name_1(primaryCategoryAdapter.getItem(position).getName());
+
+
             Path path;
             if (showBack) {
                 path = new Path("", BuriedPointConstantPath.classification, "", "");
             } else {
                 path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
             }
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category1, jsonObject.toString(), path);
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category1, paramExt, path);
         });
     }
 
@@ -520,45 +516,46 @@ public class CategoryFragment extends BaseFragment {
                 getProducts();
 
                 BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
-                JSONObject jsonObject = new JSONObject();
-                try {
-                    jsonObject.put("component_id", "category2");
-                    jsonObject.put("component_name", "二级分类");
-                    jsonObject.put("cat_id_1", primaryCategoryAdapter.getItem(position).getId());
-                    jsonObject.put("cat_name_1", primaryCategoryAdapter.getItem(position).getName());
-                    jsonObject.put("cat_id_2", id);
-                    jsonObject.put("cat_name_2", secondaryCategoryAdapter.getItem(position).getName());
-                } catch (Exception e) {
-                }
+
+
+                ParamExt paramExt=new ParamExt();
+                paramExt.setComponent_id("category2");
+                paramExt.setComponent_name("二级分类");
+                paramExt.setCat_id_1(String.valueOf(primaryCategoryAdapter.getItem(position).getId()));
+                paramExt.setCat_name_1(primaryCategoryAdapter.getItem(position).getName());
+                paramExt.setCat_id_2(String.valueOf(id));
+                paramExt.setCat_name_2(secondaryCategoryAdapter.getItem(position).getName());
+
+
                 Path path;
                 if (showBack) {
                     path = new Path("", BuriedPointConstantPath.classification, "", "");
                 } else {
                     path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
                 }
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category2, jsonObject.toString(), path);
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category2, paramExt, path);
                 return;
             }
 
             setThreeCategoryData(children);
             BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
-            JSONObject jsonObject = new JSONObject();
-            try {
-                jsonObject.put("component_id", "category2");
-                jsonObject.put("component_name", "二级分类");
-                jsonObject.put("cat_id_1", primaryCategoryAdapter.getItem(position).getId());
-                jsonObject.put("cat_name_1", primaryCategoryAdapter.getItem(position).getName());
-                jsonObject.put("cat_id_2", secondaryCategoryAdapter.getItem(position).getId());
-                jsonObject.put("cat_name_2", secondaryCategoryAdapter.getItem(position).getName());
-            } catch (Exception e) {
-            }
+
+
+            ParamExt paramExt=new ParamExt();
+            paramExt.setComponent_id("category2");
+            paramExt.setComponent_name("二级分类");
+            paramExt.setCat_id_1(String.valueOf(primaryCategoryAdapter.getItem(position).getId()));
+            paramExt.setCat_name_1(primaryCategoryAdapter.getItem(position).getName());
+            paramExt.setCat_id_2(String.valueOf(secondaryCategoryAdapter.getItem(position).getId()));
+            paramExt.setCat_name_2(secondaryCategoryAdapter.getItem(position).getName());
+
             Path path;
             if (showBack) {
                 path = new Path("", BuriedPointConstantPath.classification, "", "");
             } else {
                 path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
             }
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category2, jsonObject.toString(), path);
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category2, paramExt, path);
         });
     }
 
@@ -589,25 +586,26 @@ public class CategoryFragment extends BaseFragment {
             getProducts();
 
             BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
-            JSONObject jsonObject = new JSONObject();
-            try {
-                jsonObject.put("component_id", "category3");
-                jsonObject.put("component_name", "三级分类");
-                jsonObject.put("cat_id_1", primaryCategoryAdapter.getItem(position).getId());
-                jsonObject.put("cat_name_1", primaryCategoryAdapter.getItem(position).getName());
-                jsonObject.put("cat_id_2", secondaryCategoryAdapter.getItem(position).getId());
-                jsonObject.put("cat_name_2", secondaryCategoryAdapter.getItem(position).getName());
-                jsonObject.put("cat_id_3", id);
-                jsonObject.put("cat_name_3", threeCategoryAdapter.getItem(position).getName());
-            } catch (Exception e) {
-            }
+
+
+            ParamExt paramExt=new ParamExt();
+            paramExt.setComponent_id("category3");
+            paramExt.setComponent_name("三级分类");
+            paramExt.setCat_id_1(String.valueOf(primaryCategoryAdapter.getItem(position).getId()));
+            paramExt.setCat_name_1(primaryCategoryAdapter.getItem(position).getName());
+            paramExt.setCat_id_2(String.valueOf(secondaryCategoryAdapter.getItem(position).getId()));
+            paramExt.setCat_name_2(secondaryCategoryAdapter.getItem(position).getName());
+            paramExt.setCat_id_2(String.valueOf(id));
+            paramExt.setCat_name_3(threeCategoryAdapter.getItem(position).getName());
+
+
             Path path;
             if (showBack) {
                 path = new Path("", BuriedPointConstantPath.classification, "", "");
             } else {
                 path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
             }
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category3, jsonObject.toString(), path);
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category3, paramExt, path);
         });
     }
 
@@ -678,7 +676,7 @@ public class CategoryFragment extends BaseFragment {
             } else {
                 path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
             }
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_add_to_cart, BuriedPointConstant.name_add_to_cart, GsonUtils.toJson(data), path);
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_add_to_cart, BuriedPointConstant.name_add_to_cart, data, path);
 
         }));
 
@@ -701,7 +699,7 @@ public class CategoryFragment extends BaseFragment {
             } else {
                 path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
             }
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_trigger_sku_component, BuriedPointConstant.name_tap_sku_card, GsonUtils.toJson(data), path);
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_trigger_sku_component, BuriedPointConstant.name_tap_sku_card, data, path);
 
             // 进入商品详情
             ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(item.mpId)));
@@ -928,7 +926,7 @@ public class CategoryFragment extends BaseFragment {
                 } else {
                     path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
                 }
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, GsonUtils.toJson(data), path);
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, data, path);
             }
         }
     }
@@ -1127,35 +1125,31 @@ public class CategoryFragment extends BaseFragment {
             }
         }
 
-        JSONObject jsonObject = new JSONObject();
-        try {
-            jsonObject.put("is_newly_open", false);
-        } catch (Exception e) {
-        }
+        ParamExt paramExt=new ParamExt();
+        paramExt.setIs_newly_open("true");
+
         Path path;
         if (showBack) {
             path = new Path("", BuriedPointConstantPath.classification, "", "");
         } else {
             path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
         }
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, jsonObject.toString(), path);
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, paramExt, path);
     }
 
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
-        JSONObject jsonObject = new JSONObject();
-        try {
-            jsonObject.put("stay_time", System.currentTimeMillis() - startTime);
-        } catch (Exception e) {
-        }
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setStay_time(System.currentTimeMillis() - startTime);
         Path path;
         if (showBack) {
             path = new Path("", BuriedPointConstantPath.classification, "", "");
         } else {
             path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
         }
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.leave_wxapp_page, BuriedPointConstant.leave_wxapp_page, jsonObject.toString(), path);
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.leave_wxapp_page, BuriedPointConstant.leave_wxapp_page, paramExt, path);
     }
 
     private void getProducts() {

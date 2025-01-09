@@ -9,17 +9,13 @@ import androidx.annotation.IntDef;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
 
 import com.amap.api.maps2d.model.LatLng;
-import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
-import org.json.JSONException;
-import org.json.JSONObject;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -33,6 +29,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentOrderBinding;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemmodel.event.RealBackEvent;
@@ -320,14 +317,10 @@ public class OrderFragment extends BaseFragment {
      */
     private long starTime=System.currentTimeMillis();
     private void upEndEventPoint(){
-        JSONObject jsonObject=new JSONObject();
-        try {
-            long endTime=System.currentTimeMillis();
-            long staytime=endTime-starTime;
-            jsonObject.put("stay_time",staytime);
-        } catch (JSONException e) {
-            throw new RuntimeException(e);
-        }
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setStay_time(System.currentTimeMillis()-starTime);
+
         Path path=new Path();
         path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.orderList; // 页面主路径
@@ -338,7 +331,7 @@ public class OrderFragment extends BaseFragment {
         path.referPageName=""; // 前向页面名称
         path.referPageId=""; // 前向页面ID
 //        Log.d("===上报传参==",jsonObject.toString()+"=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPoint("leave_wxapp_page","leave_wxapp_page",jsonObject.toString(),path);
+        BuriedPointUtil.getInstance().addPoint("leave_wxapp_page","leave_wxapp_page",paramExt,path);
     }
 
 }

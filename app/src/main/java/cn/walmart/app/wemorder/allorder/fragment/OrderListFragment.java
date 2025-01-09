@@ -7,7 +7,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.text.SpannableString;
 import android.text.TextUtils;
-import android.text.style.AbsoluteSizeSpan;
 import android.util.ArrayMap;
 import android.util.Log;
 import android.util.TypedValue;
@@ -47,8 +46,6 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
-import org.json.JSONException;
-import org.json.JSONObject;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -65,6 +62,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.AddCartReq;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
@@ -81,8 +79,6 @@ import cn.walmart.app.wemorder.allorder.bean.OrderReq;
 import cn.walmart.app.wemorder.allorder.fragment.Invoicing.InvoicingNewFragment;
 import cn.walmart.app.wemorder.allorder.fragment.Invoicing.LookInvoiceFragment;
 import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSalesDetailFragment;
-import cn.walmart.app.wemorder.order.aftersales.fragment.ApplyAfterSaleFragment;
-import cn.walmart.app.wemorder.order.aftersales.fragment.ApplyRefundFragment;
 import cn.walmart.app.wemorder.order.aftersales.fragment.ApplySaleListsFragment;
 import cn.walmart.app.wemorder.order.aftersales.fragment.OrderRelationAfterSalesListFragment;
 import cn.walmart.app.wemorder.order.aftersales.fragment.RefundDetailFragment;
@@ -97,7 +93,6 @@ import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.GlideUtils;
 import cn.walmart.app.wemutil.PriceUtils;
-import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
@@ -116,9 +111,6 @@ import cn.walmart.app.wemwidget.timber.TimerWidget;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
-import razerdp.basepopup.QuickPopupBuilder;
-import razerdp.basepopup.QuickPopupConfig;
-import razerdp.util.SimpleAnimationUtils;
 import timber.log.Timber;
 
 /**
@@ -392,12 +384,10 @@ public class OrderListFragment extends BaseFragment {
      * 进入页面上报
      */
     private void upStarEventPoint(){
-        JSONObject jsonObject=new JSONObject();
-        try {
-            jsonObject.put("is_newly_open",true);
-        } catch (JSONException e) {
-            throw new RuntimeException(e);
-        }
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setIs_newly_open("true");
+
         Path path=new Path();
         path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.orderList; // 页面主路径
@@ -408,7 +398,7 @@ public class OrderListFragment extends BaseFragment {
         path.referPageName=""; // 前向页面名称
         path.referPageId=""; // 前向页面ID
         Log.d("===上报传参==","=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPoint("browse_wxapp_page","browse_wxapp_page",jsonObject.toString(),path);
+        BuriedPointUtil.getInstance().addPoint("browse_wxapp_page","browse_wxapp_page",paramExt,path);
     }
 
 

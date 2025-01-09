@@ -1,7 +1,6 @@
 package cn.walmart.app.wemother.search.fragment;
 
 import android.annotation.SuppressLint;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextUtils;
@@ -14,6 +13,12 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseSectionQuickAdapter;
 import com.google.android.flexbox.FlexDirection;
@@ -22,50 +27,43 @@ import com.google.android.flexbox.FlexWrap;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.wemmodel.buriedpoint.Path;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
-import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.search.bean.HotwordSearchBean;
 import cn.walmart.app.wemother.search.bean.SearchHistoryEntity;
 import cn.walmart.app.wemother.search.bean.ValuWordSearchBean;
 import cn.walmart.app.wemother.search.event.SaveSearchHistoryEvent;
 import cn.walmart.app.wemother.search.widget.MaxLineFlexboxLayoutManager;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.DeviceUtil;
 import cn.walmart.app.wemutil.KeyboardUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-
-import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-import org.greenrobot.eventbus.ThreadMode;
-import org.jetbrains.annotations.NotNull;
-import org.json.JSONObject;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
-import butterknife.BindView;
-import butterknife.OnClick;
+import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -205,13 +203,12 @@ public class PlatformSearchFragment extends BaseFragment {
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         startTime = System.currentTimeMillis();
-        JSONObject jsonObject = new JSONObject();
-        try {
-            jsonObject.put("is_newly_open", true);
-        } catch (Exception e) {
-        }
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setIs_newly_open("true");
+
         Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, jsonObject.toString(), path);
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, paramExt, path);
     }
 
     @Override
@@ -232,14 +229,13 @@ public class PlatformSearchFragment extends BaseFragment {
         _getSearchHistoryListFromLocalAndRefreshUI();
 
         startTime = System.currentTimeMillis();
-        JSONObject jsonObject = new JSONObject();
-        try {
-            jsonObject.put("is_newly_open", false);
-        } catch (Exception e) {
-        }
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setIs_newly_open("false");
+
         Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
 
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, jsonObject.toString(), path);
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, paramExt, path);
 
     }
 
@@ -247,13 +243,12 @@ public class PlatformSearchFragment extends BaseFragment {
     public void onSupportInvisible() {
         super.onSupportInvisible();
         startTime = System.currentTimeMillis();
-        JSONObject jsonObject = new JSONObject();
-        try {
-            jsonObject.put("stay_time", System.currentTimeMillis() - startTime);
-        } catch (Exception e) {
-        }
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setStay_time(System.currentTimeMillis() - startTime);
+
         Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.leave_wxapp_page, BuriedPointConstant.leave_wxapp_page, jsonObject.toString(), path);
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.leave_wxapp_page, BuriedPointConstant.leave_wxapp_page, paramExt, path);
     }
 
     @Override
@@ -311,16 +306,13 @@ public class PlatformSearchFragment extends BaseFragment {
                 case R.id.tv_keyword:
                     doSearch(mKeywordItemAdapter.getItem(position).t);
 
-                    JSONObject jsonObject = new JSONObject();
-                    try {
-                        jsonObject.put("component_id", "latest_search");
-                        jsonObject.put("component_name", "最近搜索");
-                        jsonObject.put("keyword", mKeywordItemAdapter.getItem(position).t);
-                    } catch (Exception e) {
-                    }
+                    ParamExt paramExt=new ParamExt();
+                    paramExt.setComponent_id("latest_search");
+                    paramExt.setComponent_name("最近搜索");
+                    paramExt.setKeyword(mKeywordItemAdapter.getItem(position).t);
 
                     Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_latest_search, jsonObject.toString(), path);
+                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_latest_search, paramExt, path);
                     break;
                 case R.id.iv_keyword_fold:
                     foldSearchKeywordList = false;
@@ -452,18 +444,16 @@ public class PlatformSearchFragment extends BaseFragment {
                     doSearch(key);
                     KeyboardUtils.hideSoftInput(mKeywordET);
 
-                    JSONObject jsonObject = new JSONObject();
-                    try {
-                        jsonObject.put("component_id", "sugword_search");
-                        jsonObject.put("component_name", "联想词搜索");
-                        jsonObject.put("keyword", key);
-                        jsonObject.put("element_index", i);
-                        jsonObject.put("recommend_service", "");
-                    } catch (Exception e) {
-                    }
+
+                    ParamExt paramExt=new ParamExt();
+                    paramExt.setComponent_id("latest_search");
+                    paramExt.setComponent_name("最近搜索");
+                    paramExt.setKeyword(key);
+                    paramExt.setElement_index(i);
+
 
                     Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_sugword_search, jsonObject.toString(), path);
+                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_sugword_search, paramExt, path);
                 }
             }
         });
@@ -478,17 +468,14 @@ public class PlatformSearchFragment extends BaseFragment {
             mKeywordVagueRV.setVisibility(View.VISIBLE);
             fuzzySearchAdapter.setNewData(data);
 
-            JSONObject jsonObject = new JSONObject();
-            try {
-                jsonObject.put("component_id", "sugword_search");
-                jsonObject.put("component_name", "联想词搜索");
-                jsonObject.put("keyword", mKeywordET.getText().toString());
-                jsonObject.put("recommend_service", "");
-            } catch (Exception e) {
-            }
+
+            ParamExt paramExt=new ParamExt();
+            paramExt.setComponent_id("latest_search");
+            paramExt.setComponent_name("最近搜索");
+            paramExt.setKeyword(mKeywordET.getText().toString());
 
             Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_view, BuriedPointConstant.name_view_sugword_search, jsonObject.toString(), path);
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_view, BuriedPointConstant.name_view_sugword_search, paramExt, path);
         });
 
 //        mGoodsItemAdapter = new GoodsItemAdapter(null);
@@ -519,16 +506,15 @@ public class PlatformSearchFragment extends BaseFragment {
                 break;
             case R.id.tv_search:
                 doSearch(mKeywordET.getText().toString().trim());
-                JSONObject jsonObject = new JSONObject();
-                try {
-                    jsonObject.put("component_id", "manual_word_search");
-                    jsonObject.put("component_name", "手动搜索");
-                    jsonObject.put("keyword", mKeywordET.getText().toString().trim());
-                } catch (Exception e) {
-                }
+
+
+                ParamExt paramExt=new ParamExt();
+                paramExt.setComponent_id("latest_search");
+                paramExt.setComponent_name("最近搜索");
+                paramExt.setKeyword(mKeywordET.getText().toString().trim());
 
                 Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap__manual_word_search, jsonObject.toString(), path);
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap__manual_word_search, paramExt, path);
                 break;
         }
     }
@@ -913,15 +899,14 @@ public class PlatformSearchFragment extends BaseFragment {
             }
             mKeywordItemAdapter.setNewData(keywordList);
 
-            JSONObject jsonObject = new JSONObject();
-            try {
-                jsonObject.put("component_id", "latest_search");
-                jsonObject.put("component_name", "最近搜索");
-            } catch (Exception e) {
-            }
+
+            ParamExt paramExt=new ParamExt();
+            paramExt.setComponent_id("latest_search");
+            paramExt.setComponent_name("最近搜索");
+
 
             Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_view, BuriedPointConstant.name_view_latest_search, jsonObject.toString(), path);
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_view, BuriedPointConstant.name_view_latest_search, paramExt, path);
         }
     }
 

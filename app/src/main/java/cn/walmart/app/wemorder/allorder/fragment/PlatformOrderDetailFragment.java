@@ -97,6 +97,7 @@ import cn.walmart.app.wemmodel.CartAdSourceBean;
 import cn.walmart.app.wemmodel.ShareData;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.ShareInfoBean;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.OrderButtonEvent;
 import cn.walmart.app.wemmodel.event.OrderEvent;
@@ -1496,14 +1497,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
      * 进入页面上报
      */
     private void upStarEventPoint(){
-        JSONObject jsonObject=new JSONObject();
-        try {
-            jsonObject.put("order_id",orderCode);
-            jsonObject.put("order_status",orderCode);
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(orderCode);
+        paramExt.setOrder_status(orderCode);
 
-        } catch (JSONException e) {
-            throw new RuntimeException(e);
-        }
+
         Path path=new Path();
         path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.orderList; // 页面主路径
@@ -1514,7 +1512,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         path.referPageName=""; // 前向页面名称
         path.referPageId=""; // 前向页面ID
         Log.d("===上报传参==","=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPoint("browse_wxapp_page","browse_wxapp_page",jsonObject.toString(),path);
+        BuriedPointUtil.getInstance().addPoint("browse_wxapp_page","browse_wxapp_page",paramExt,path);
     }
     private UiSettings uiSettings;
     private void initMapView(){

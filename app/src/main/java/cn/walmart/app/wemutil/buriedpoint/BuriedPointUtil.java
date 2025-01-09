@@ -7,7 +7,6 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.os.SystemClock;
-import android.text.TextUtils;
 import android.util.Log;
 
 import com.google.gson.Gson;
@@ -15,8 +14,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonSyntaxException;
-
-import org.json.JSONObject;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -37,6 +34,7 @@ import java.util.concurrent.Executors;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.buriedpoint.BuriedPoint;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -90,7 +88,7 @@ public class BuriedPointUtil {
      * @param path      页面信息
      */
     public void addPoint(String eventType, String eventName, Path path) {
-        addPoint(eventType, eventName, "", path);
+        addPoint(eventType, eventName, null, path);
     }
 
     /**
@@ -101,13 +99,12 @@ public class BuriedPointUtil {
      * @param paramExt  扩展字段，必须是json格式
      * @param path      页面信息
      */
-    public void addPoint(String eventType, String eventName, String paramExt, Path path) {
+    public void addPoint(String eventType, String eventName, ParamExt paramExt, Path path) {
         BuriedPoint buriedPoint = new BuriedPoint();
         buriedPoint.eventType = eventType;
         buriedPoint.eventName = eventName;
-        if (!TextUtils.isEmpty(paramExt) && isJson(paramExt)) {
-            buriedPoint.paramExt = paramExt;
-        }
+        buriedPoint.paramExt = paramExt;
+
         addPoint(buriedPoint, path);
     }
 
@@ -125,47 +122,34 @@ public class BuriedPointUtil {
     /**
      * 上报页面浏览埋点
      */
-    public void addPageViewPoint(boolean isFirst, Path path,String paramExt) {
+    public void addPageViewPoint(boolean isFirst, Path path, ParamExt paramExt) {
         BuriedPoint buriedPoint = new BuriedPoint();
         buriedPoint.eventType = BuriedPointConstant.browse_wxapp_page;
         buriedPoint.eventName = BuriedPointConstant.browse_wxapp_page;
-        try {
-            JSONObject json;
-            if (!TextUtils.isEmpty(paramExt) && isJson(paramExt)) {
-                json = new JSONObject(paramExt);
-                json.put("is_newly_open",isFirst?"true":"false");
-            }else {
-                json = new JSONObject();
-                json.put("is_newly_open",isFirst?"true":"false");
-            }
-            buriedPoint.paramExt = json.toString();
-        }catch (Exception e){
-            e.printStackTrace();
+
+        if (paramExt == null) {
+            paramExt = new ParamExt();
         }
+        paramExt.setIs_newly_open(isFirst ? "true" : "false");
+
+
         pageViewTime = System.currentTimeMillis();
         addPoint(buriedPoint, path);
     }
+
     /**
      * 上报页面离开埋点
      */
-    public void addPageLeavePoint(Path path,String paramExt) {
+    public void addPageLeavePoint(Path path, ParamExt paramExt) {
         BuriedPoint buriedPoint = new BuriedPoint();
         buriedPoint.eventType = BuriedPointConstant.leave_wxapp_page;
         buriedPoint.eventName = BuriedPointConstant.leave_wxapp_page;
         long time = System.currentTimeMillis() - pageViewTime;
-        try {
-            JSONObject json;
-            if (!TextUtils.isEmpty(paramExt) && isJson(paramExt)) {
-                json = new JSONObject(paramExt);
-                json.put("stay_time",time);
-            }else {
-                json = new JSONObject();
-                json.put("stay_time",time);
-            }
-            buriedPoint.paramExt = json.toString();
-        }catch (Exception e){
-            e.printStackTrace();
+        if (paramExt == null) {
+            paramExt = new ParamExt();
         }
+        paramExt.setStay_time(time);
+
         addPoint(buriedPoint, path);
     }
 
@@ -276,7 +260,7 @@ public class BuriedPointUtil {
     private boolean hasPoint(BuriedPoint buriedPoint) {
         String shortString = getShort(buriedPoint);
 
-        if (buriedPoint.path == null || TextUtils.isEmpty(buriedPoint.paramExt)) {
+        if (buriedPoint.path == null || buriedPoint.paramExt ==null) {
             return false;
         }
 
@@ -285,8 +269,8 @@ public class BuriedPointUtil {
             if (set.contains(shortString)) {
                 return true;
             }
-        }else {
-            set=new HashSet<>();
+        } else {
+            set = new HashSet<>();
         }
         set.add(shortString);
 
@@ -295,7 +279,7 @@ public class BuriedPointUtil {
     }
 
     private String getShort(BuriedPoint buriedPoint) {
-        return buriedPoint.paramExt;
+        return gson.toJson(buriedPoint.paramExt);
     }
 
 
