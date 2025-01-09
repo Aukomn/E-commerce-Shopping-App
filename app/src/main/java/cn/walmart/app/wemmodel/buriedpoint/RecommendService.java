@@ -16,4 +16,16 @@ public class RecommendService {
     public void setAlg_id(String alg_id) {
         this.alg_id = alg_id;
     }
+
+    public String getRequest_id() {
+        return request_id;
+    }
+
+    public String getTrace_id() {
+        return trace_id;
+    }
+
+    public String getAlg_id() {
+        return alg_id;
+    }
 }

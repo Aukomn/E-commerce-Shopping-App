@@ -5,6 +5,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.os.Build;
 import android.text.Spannable;
 import android.text.SpannableString;
@@ -44,6 +45,7 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
+import cn.walmart.app.wemmodel.event.BuriedPointEvent;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemother.login.AccountHelper;
@@ -266,9 +268,6 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
 
     @SuppressLint("CheckResult")
     private void getGoodsCount(List<GoodModuleDataBean.ListObj> listObj) {
-        if (!AccountHelper.getInstance().isLogin()) {//没有登录不需要请求加购数量
-            return;
-        }
         StringBuilder ids = new StringBuilder();
         for (int i = 0, len = listObj.size(); i < len; i++) {
             GoodModuleDataBean.ListObj entity = listObj.get(i);
@@ -510,6 +509,21 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
             }
         }
 
+    }
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void getWindowView(BuriedPointEvent event){
+        if (event.pointType == 0){
+            if (recommendGoodsRV != null && mGoodsListAdapter != null){
+                for (int i = 0; i<mGoodsListAdapter.getItemCount();i++){
+                    View v = recommendGoodsRV.getLayoutManager().getChildAt(i);
+                    Rect r = new Rect();
+                    v.getLocalVisibleRect(r);
+                    if (!r.isEmpty()){
+                        addPoint("view",i,mGoodsListAdapter.getData().get(i));
+                    }
+                }
+            }
+        }
     }
 
     /**

@@ -131,7 +131,7 @@ public class BuriedPointUtil {
             paramExt = new ParamExt();
         }
         paramExt.setIs_newly_open(isFirst ? "true" : "false");
-
+        buriedPoint.paramExt = paramExt;
 
         pageViewTime = System.currentTimeMillis();
         addPoint(buriedPoint, path);
@@ -149,7 +149,7 @@ public class BuriedPointUtil {
             paramExt = new ParamExt();
         }
         paramExt.setStay_time(time);
-
+        buriedPoint.paramExt = paramExt;
         addPoint(buriedPoint, path);
     }
 

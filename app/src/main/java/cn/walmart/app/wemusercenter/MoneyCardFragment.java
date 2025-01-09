@@ -58,6 +58,10 @@ import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.dialog.AskDialog;
 import cn.walmart.app.wemmodel.event.MoneyCardEvent;
 import cn.walmart.app.base.launcher.ProtocolDetailActivity;
@@ -162,6 +166,7 @@ public class MoneyCardFragment extends BaseFragment {
     private int round = 0;//轮询次数
     private MoneyCardDialogCard dialog;
     private BaseFragment mFragment;
+    private boolean isFirst;
 
     @Override
     protected int getLayoutId() {
@@ -171,6 +176,10 @@ public class MoneyCardFragment extends BaseFragment {
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
+        ParamExt paramExt = new ParamExt();
+        paramExt.setType(String.valueOf(status));
+        BuriedPointUtil.getInstance().addPageLeavePoint(
+                new Path("", BuriedPointConstantPath.moneySavingCard,"",""),paramExt);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.M)
@@ -178,6 +187,7 @@ public class MoneyCardFragment extends BaseFragment {
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
         mFragment = this;
+        isFirst = true;
         ImmersionBar.with(requireActivity())
                 .statusBarColor(R.color.transparent)
                 .statusBarDarkFont(false)
@@ -221,7 +231,7 @@ public class MoneyCardFragment extends BaseFragment {
     @Override
     public void onResume() {
         super.onResume();
-        getMoneySaveCardInfo();
+        getMoneySaveCardInfo(true);
     }
 
     private void initAdapter(List<MoneyCardItemBean> list) {
@@ -305,7 +315,7 @@ public class MoneyCardFragment extends BaseFragment {
      * 获取省钱卡信息
      */
     @SuppressLint("CheckResult")
-    private void getMoneySaveCardInfo() {
+    private void getMoneySaveCardInfo(Boolean isPoint) {
         showLoading();
         String positioner = ShareInfo.getInstance().getPositioner();
         if (positioner == null) {
@@ -332,7 +342,7 @@ public class MoneyCardFragment extends BaseFragment {
                                 mHandler.postDelayed(new Runnable() {
                                     @Override
                                     public void run() {
-                                        getMoneySaveCardInfo();
+                                        getMoneySaveCardInfo(false);
                                         round++;
                                     }
                                 }, 2000);
@@ -345,6 +355,11 @@ public class MoneyCardFragment extends BaseFragment {
                         setPageView(result);
                         hideLoading();
                     }
+                    ParamExt paramExt = new ParamExt();
+                    paramExt.setType(String.valueOf(status));
+                    BuriedPointUtil.getInstance().addPageViewPoint(isFirst,
+                            new Path("", BuriedPointConstantPath.moneySavingCard,"",""),paramExt);
+                    if (isFirst) isFirst = false;
                 }, throwable -> {
                     Log.v("dsfdsdss", "==" + throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
@@ -812,7 +827,7 @@ public class MoneyCardFragment extends BaseFragment {
         isRegister = true;
         round = 0;
         //loopCardInfo();
-        getMoneySaveCardInfo();
+        getMoneySaveCardInfo(false);
     }
 
     /**
@@ -823,7 +838,7 @@ public class MoneyCardFragment extends BaseFragment {
         service.scheduleAtFixedRate(() -> {
             if (round < 3 && isRegister) {
                 round++;
-                getMoneySaveCardInfo();
+                getMoneySaveCardInfo(false);
             } else {
                 service.shutdownNow();
             }

@@ -1079,9 +1079,6 @@ public class UserCenterFragment extends BaseFragment {
 
     @SuppressLint("CheckResult")
     private void getGoodsCount(List<GoodModuleDataBean.ListObj> listObj) {
-        if (!AccountHelper.getInstance().isLogin()) {//没有登录不需要请求加购数量
-            return;
-        }
         StringBuilder ids = new StringBuilder();
         for (int i = 0, len = listObj.size(); i < len; i++) {
             GoodModuleDataBean.ListObj entity = listObj.get(i);

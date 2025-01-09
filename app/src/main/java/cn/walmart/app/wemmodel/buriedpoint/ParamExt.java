@@ -52,6 +52,7 @@ public class ParamExt {
     private String order_id;
 
     private String order_status;
+    private String type;
 
     public ParamExt() {
     }
@@ -376,5 +377,13 @@ public class ParamExt {
 
     public void setOrder_status(String order_status) {
         this.order_status = order_status;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getType() {
+        return type;
     }
 }

@@ -16,4 +16,16 @@ public class ActivityInfo {
     public void setActivity_type(String activity_type) {
         this.activity_type = activity_type;
     }
+
+    public String getActivity_id() {
+        return activity_id;
+    }
+
+    public String getActivity_name() {
+        return activity_name;
+    }
+
+    public String getActivity_type() {
+        return activity_type;
+    }
 }
