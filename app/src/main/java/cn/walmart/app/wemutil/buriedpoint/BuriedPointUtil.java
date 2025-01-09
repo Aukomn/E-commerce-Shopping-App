@@ -143,7 +143,7 @@ public class BuriedPointUtil {
         addPoint(buriedPoint, path);
     }
     /**
-     * 上报页面浏览埋点
+     * 上报页面离开埋点
      */
     public void addPageLeavePoint(Path path,String paramExt) {
         BuriedPoint buriedPoint = new BuriedPoint();
