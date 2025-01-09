@@ -52,6 +52,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
     private boolean isTextChangedProgrammatically;//备注是否是赋值
 
     private final HashMap<String,String> reMakeMap=new HashMap<>();
+    private final HashMap<String,Boolean> sureClick=new HashMap<>();
 
     private void setReMake(String reMake,WalmartCheckoutBean item) {
        reMakeMap.put(item.getDeliveryType()+"",reMake);
@@ -74,9 +75,10 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
     @NonNull
     @Override
     public BaseViewHolderExt onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return super.onCreateViewHolder(parent, viewType);
+        var holder= super.onCreateViewHolder(parent, viewType);
+        holder.setIsRecyclable(false);
+        return holder;
     }
-     private boolean isSureClick=false;
      private String oldSpJson;
     @Override
     protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean item) {
@@ -151,8 +153,9 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             } else {
                 tv.setHint("请选择");
                 tv.setText("");
+                boolean isSureClick= Boolean.TRUE.equals(sureClick.get(item.getDeliveryType() + ""));
                 if(isSureClick){
-                    isSureClick=false;
+                    sureClick.put(item.getDeliveryType() + "",false);
                     ToastUtil.alertCenter(mContext,"已关闭设置，下单后请保持手机畅通");
                 }
             }
@@ -200,6 +203,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         helper.setText(R.id.tv_shop_name, item.getStoreName())
                 .setOnClickListener(R.id.tv_location_index, v -> {
                     WalmartCheckoutBean.SpecifyLocation sp=specifyLocation;
+                    boolean isSureClick= Boolean.TRUE.equals(sureClick.get(item.getDeliveryType() + ""));
                     if(isSureClick){
                     }else{
                         sp=gson.fromJson(oldSpJson,WalmartCheckoutBean.SpecifyLocation.class);
@@ -209,7 +213,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                     temporaryStoragePopup.mCallBack = new TemporaryStoragePopup.CallBack() {
                         @Override
                         public void callBack() {
-                            isSureClick=true;
+                            sureClick.put(item.getDeliveryType()+"",true);
                             item.setSpecifyLocation(finalSp);
                             callBackListener.onItemPosition(item);
                         }

@@ -29,6 +29,11 @@ public abstract class BaseActivity extends SupportActivity implements LifecycleP
     private final BehaviorSubject<ActivityEvent> lifecycleSubject = BehaviorSubject.create();
 
     private View mRootView;
+
+    public View getmRootView() {
+        return mRootView;
+    }
+
     private Unbinder mUnbinder;
 
     @LayoutRes
