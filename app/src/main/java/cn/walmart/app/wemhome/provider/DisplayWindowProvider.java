@@ -1,6 +1,7 @@
 package cn.walmart.app.wemhome.provider;
 
 import android.annotation.SuppressLint;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -21,7 +22,11 @@ import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.blankj.utilcode.util.ObjectUtils;
+import com.blankj.utilcode.util.SizeUtils;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.Transformation;
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
+import com.bumptech.glide.request.RequestOptions;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
@@ -362,9 +367,16 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             }
             //标题图片和文案同时存在，图片优先
             if (bean.getImg() != null && !bean.getImg().isEmpty()) {
+                Transformation<Bitmap> transformation = new RoundedCorners(SizeUtils.dp2px(8));
                 ivName.setVisibility(View.VISIBLE);
                 tvTitle.setText("");
-                Glide.with(ivName).load(bean.getImg()).into(ivName);
+//                Glide.with(ivName).load(bean.getImg()).into(ivName);
+                int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.dp2px((float) ScreenUtils.getScreenWidth() / 4);
+                Glide.with(mContext).load(bean.getImg() + "?eo-img.format=webp&eo-img.resize=w/" + width)
+                        .apply(new RequestOptions()
+                                .transform(transformation)
+                                .placeholder(R.drawable.wem_image_product_placeholder))
+                        .into(ivName);
             }else {
                 ivName.setVisibility(View.GONE);
                 tvTitle.setText(bean.getTitleName());
@@ -615,7 +627,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         public void onBindView(BaseViewHolderExt holder, GoodModuleDataBean.ListObj data, int position, int size) {
             setTextPrice(holder.getView(R.id.tvValue),data.getPrice());
             RatioImageView imageView = holder.getView(R.id.ivImage);
-            Glide.with(mContext).load(data.getPicUrl()+"?eo-img.format=webp&eo-img.resize=w/200").placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView);
+            Glide.with(mContext).load(data.getPicUrl()+"?eo-img.format=webp&eo-img.resize=w/"+ScreenUtil.dp2px(78)).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView);
             imageView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -668,8 +680,8 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             RatioImageView imageView2 = holder.getView(R.id.ivImage2);
             setTextPrice(holder.getView(R.id.tvValue1),data.getPrice1());
             setTextPrice(holder.getView(R.id.tvValue2),data.getPrice2());
-            Glide.with(mContext).load(data.getPicUrl1()+"?eo-img.format=webp&eo-img.resize=w/200").placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView1);
-            Glide.with(mContext).load(data.getPicUrl2()+"?eo-img.format=webp&eo-img.resize=w/200").placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView2);
+            Glide.with(mContext).load(data.getPicUrl1()+"?eo-img.format=webp&eo-img.resize=w/"+ScreenUtil.dp2px(78)).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView1);
+            Glide.with(mContext).load(data.getPicUrl2()+"?eo-img.format=webp&eo-img.resize=w/"+ScreenUtil.dp2px(78)).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView2);
             clItem.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {

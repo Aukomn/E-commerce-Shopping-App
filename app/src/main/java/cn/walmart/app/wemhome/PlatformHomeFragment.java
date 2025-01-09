@@ -192,6 +192,8 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     AnimationNestedScrollView search_sv_view;
     @BindView(R.id.rl_addresstop)
     RelativeLayout rl_addresstop;
+    @BindView(R.id.load_more_load_end_view)
+    View load_more_load_end_view;
 
     public static final int REQUEST_CODE_SELECT_CITY = 1;
     private static final int REQUEST_CODE_OPEN_GPS = 2;
@@ -1198,9 +1200,11 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             }
             if (lastCmsTypeNum == CmsHomeAdapter.GOODS_TWO_CLOWN || lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS) {
                 mRefreshLy.setEnableLoadMore(true);
+                load_more_load_end_view.setVisibility(View.GONE);
             } else {
                 //当不是这些分页在最后一页，显示没有更多了。。
                 mCmsHomeAdapter.setLoadMoreView(new YJGLoadMoreView());
+                load_more_load_end_view.setVisibility(View.VISIBLE);
                 mRefreshLy.setEnableLoadMore(false);
             }
         }
