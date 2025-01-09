@@ -25,15 +25,12 @@ import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
-import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 
 import butterknife.BindView;
@@ -47,7 +44,6 @@ import cn.walmart.app.wemcategory.adapter.PrimaryCategoryAdapter;
 import cn.walmart.app.wemcategory.adapter.SecondaryCategoryAdapter;
 import cn.walmart.app.wemcategory.adapter.ThreeCategoryAdapter;
 import cn.walmart.app.wemcategory.data.CategoryProductReq;
-import cn.walmart.app.wemcategory.data.SortType;
 import cn.walmart.app.wemcategory.model.CategoryEntity;
 import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 import cn.walmart.app.wemcategory.model.SecondaryCategoryEntity;
@@ -56,7 +52,7 @@ import cn.walmart.app.wemcategory.viewmodel.CategoryViewModel;
 import cn.walmart.app.wemmodel.AddCartReq;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
-import cn.walmart.app.wemmodel.buriedpoint.ViewTapAddBuriedPoint;
+import cn.walmart.app.wemmodel.buriedpoint.CategoryBuriedPoint;
 import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.event.CategoryEvent;
@@ -71,7 +67,6 @@ import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.wemother.search.fragment.SearchViewModel;
 import cn.walmart.app.wemother.search.widget.FilterView;
 import cn.walmart.app.wemutil.AddToCartAnimator;
-import cn.walmart.app.wemutil.JsonUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
@@ -155,6 +150,24 @@ public class CategoryFragment extends BaseFragment {
     }
 
     @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        startTime = System.currentTimeMillis();
+        JSONObject jsonObject = new JSONObject();
+        try {
+            jsonObject.put("is_newly_open", true);
+        } catch (Exception e) {
+        }
+        Path path;
+        if (showBack) {
+            path = new Path("", BuriedPointConstantPath.classification, "", "");
+        } else {
+            path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
+        }
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, jsonObject.toString(), path);
+    }
+
+    @Override
     public void onLazyInitView(Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
         if (showBack) {
@@ -166,7 +179,6 @@ public class CategoryFragment extends BaseFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        startTime = System.currentTimeMillis();
         if (!EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().register(this);
         }
@@ -658,7 +670,7 @@ public class CategoryFragment extends BaseFragment {
             } else {
                 threeBean = new SecondaryCategoryEntity();
             }
-            ViewTapAddBuriedPoint data = new ViewTapAddBuriedPoint("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", "", item.strikeThroughPrice == null ? "" : String.valueOf(item.strikeThroughPrice), (item.hermesPrice != null && item.hermesPrice > 0) ? String.valueOf(item.hermesPrice) : String.valueOf(item.salePriceWithTax), String.valueOf(params.getSortBy()), "", String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
+            CategoryBuriedPoint data = new CategoryBuriedPoint("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", "", item.strikeThroughPrice == null ? "" : String.valueOf(item.strikeThroughPrice), (item.hermesPrice != null && item.hermesPrice > 0) ? String.valueOf(item.hermesPrice) : String.valueOf(item.salePriceWithTax), String.valueOf(params.getSortBy()), "", String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
             Path path;
             if (showBack) {
                 path = new Path("", BuriedPointConstantPath.classification, "", "");
@@ -681,7 +693,7 @@ public class CategoryFragment extends BaseFragment {
             } else {
                 threeBean = new SecondaryCategoryEntity();
             }
-            ViewTapAddBuriedPoint data = new ViewTapAddBuriedPoint("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", "", item.strikeThroughPrice == null ? "" : String.valueOf(item.strikeThroughPrice), (item.hermesPrice != null && item.hermesPrice > 0) ? String.valueOf(item.hermesPrice) : String.valueOf(item.salePriceWithTax), String.valueOf(params.getSortBy()), "", String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
+            CategoryBuriedPoint data = new CategoryBuriedPoint("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", "", item.strikeThroughPrice == null ? "" : String.valueOf(item.strikeThroughPrice), (item.hermesPrice != null && item.hermesPrice > 0) ? String.valueOf(item.hermesPrice) : String.valueOf(item.salePriceWithTax), String.valueOf(params.getSortBy()), "", String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
             Path path;
             if (showBack) {
                 path = new Path("", BuriedPointConstantPath.classification, "", "");
@@ -908,7 +920,7 @@ public class CategoryFragment extends BaseFragment {
             }
             for (int position = firstVisibleItemPosition; position < lastVisibleItemPosition; position++) {
                 CategoryProductEntity item = productAdapter.getItem(position);
-                ViewTapAddBuriedPoint data = new ViewTapAddBuriedPoint("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", "", item.strikeThroughPrice == null ? "" : String.valueOf(item.strikeThroughPrice), (item.hermesPrice != null && item.hermesPrice > 0) ? String.valueOf(item.hermesPrice) : String.valueOf(item.salePriceWithTax), String.valueOf(params.getSortBy()), "", String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
+                CategoryBuriedPoint data = new CategoryBuriedPoint("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", "", item.strikeThroughPrice == null ? "" : String.valueOf(item.strikeThroughPrice), (item.hermesPrice != null && item.hermesPrice > 0) ? String.valueOf(item.hermesPrice) : String.valueOf(item.salePriceWithTax), String.valueOf(params.getSortBy()), "", String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
                 Path path;
                 if (showBack) {
                     path = new Path("", BuriedPointConstantPath.classification, "", "");
@@ -1375,18 +1387,6 @@ public class CategoryFragment extends BaseFragment {
         }
         searchViewModel.getFilter(CategoryFragment.this);
 
-        JSONObject jsonObject = new JSONObject();
-        try {
-            jsonObject.put("is_newly_open", true);
-        } catch (Exception e) {
-        }
-        Path path;
-        if (showBack) {
-            path = new Path("", BuriedPointConstantPath.classification, "", "");
-        } else {
-            path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
-        }
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, jsonObject.toString(), path);
     }
 
     private void setThreeCategoryData(List<SecondaryCategoryEntity> data) {

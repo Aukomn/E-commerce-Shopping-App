@@ -1,6 +1,6 @@
 package cn.walmart.app.wemmodel.buriedpoint;
 
-public class ViewTapAddBuriedPoint {
+public class CategoryBuriedPoint {
     private String component_id;
     private String component_name;
     private String from;
@@ -23,7 +23,7 @@ public class ViewTapAddBuriedPoint {
     private String cat_name_3;
 
 
-    public ViewTapAddBuriedPoint(String component_id, String component_name, String from, String upc, String upc_name, String upc_index, String upc_type, String upc_biztype, String spu_id, String spu_name, String original_price, String current_price, String sort_method, String recommend_service, String cat_id_1, String cat_name_1, String cat_id_2, String cat_name_2, String cat_id_3, String cat_name_3) {
+    public CategoryBuriedPoint(String component_id, String component_name, String from, String upc, String upc_name, String upc_index, String upc_type, String upc_biztype, String spu_id, String spu_name, String original_price, String current_price, String sort_method, String recommend_service, String cat_id_1, String cat_name_1, String cat_id_2, String cat_name_2, String cat_id_3, String cat_name_3) {
         this.component_id = component_id;
         this.component_name = component_name;
         this.from = from;
