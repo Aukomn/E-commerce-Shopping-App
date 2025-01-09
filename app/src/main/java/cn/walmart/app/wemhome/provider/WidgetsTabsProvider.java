@@ -552,6 +552,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
     @SuppressLint("CheckResult")
     private void getGoodsCount(List<GoodModuleDataBean.ListObj> listObj) {
+        if (!AccountHelper.getInstance().isLogin()) {//没有登录不需要请求加购数量
+            return;
+        }
         StringBuilder ids = new StringBuilder();
         for (int i = 0, len = listObj.size(); i < len; i++) {
             GoodModuleDataBean.ListObj entity = listObj.get(i);
@@ -720,6 +723,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             }else {
                 mGoodsListAdapter = new GoodsListItemAdapter();
             }
+            mGoodsListAdapter.setBuriedPointData(mPosition,componentName,curTabPos,tabs.get(curTabPos).getTitle(),
+                    new Path("", BuriedPointConstantPath.homePage,"",""));
             mGoodsListAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
                 @Override
                 public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
@@ -730,8 +735,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         widgetsGoodsCommonsHelper.clickItem(String.valueOf(bean.getId()));
                     } else if (view.getId() == R.id.ivAddBtn) {
                         if (bean.getStockNum() > 0) {
-                            addPoint("add",i,bean);
                             if (AccountHelper.getInstance().isLogin()) {
+                                addPoint("add",i,bean);
                                 WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                                 int[] rlAddLocation = new int[2];
                                 view.getLocationOnScreen(rlAddLocation);
@@ -813,8 +818,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         paramExt.setUpc_index((index+1)+"");
         paramExt.setUpc_type(0);
         paramExt.setUpc_biztype(bean.getDeliveryType()+"");
-        paramExt.setSpu_id("");
-        paramExt.setSpu_name("");
+        paramExt.setSpu_id(bean.getSpuId());
+        paramExt.setSpu_name(bean.getSpuName());
         paramExt.setOriginal_price(bean.getStrikePrice());
         paramExt.setCurrent_price(bean.getPrice());
         if (bean.getRecommendService() != null){

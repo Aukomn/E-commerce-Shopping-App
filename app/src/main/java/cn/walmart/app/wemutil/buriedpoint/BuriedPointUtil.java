@@ -16,6 +16,8 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonSyntaxException;
 
+import org.json.JSONObject;
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -76,7 +78,7 @@ public class BuriedPointUtil {
 
     private final HashMap<String, HashSet<String>> history = new HashMap<>();
 
-
+    private long pageViewTime = 0;//浏览页面开始时间毫秒数
     /**
      * 上报埋点
      *
@@ -115,6 +117,53 @@ public class BuriedPointUtil {
     private void addPoint(BuriedPoint buriedPoint, Path path) {
         buriedPoint.setPath(path);
         addPoint(buriedPoint);
+    }
+
+    /**
+     * 上报页面浏览埋点
+     */
+    public void addPageViewPoint(boolean isFirst, Path path,String paramExt) {
+        BuriedPoint buriedPoint = new BuriedPoint();
+        buriedPoint.eventType = BuriedPointConstant.browse_wxapp_page;
+        buriedPoint.eventName = BuriedPointConstant.browse_wxapp_page;
+        try {
+            JSONObject json;
+            if (!TextUtils.isEmpty(paramExt) && isJson(paramExt)) {
+                json = new JSONObject(paramExt);
+                json.put("is_newly_open",isFirst?"true":"false");
+            }else {
+                json = new JSONObject();
+                json.put("is_newly_open",isFirst?"true":"false");
+            }
+            buriedPoint.paramExt = json.toString();
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+        pageViewTime = System.currentTimeMillis();
+        addPoint(buriedPoint, path);
+    }
+    /**
+     * 上报页面浏览埋点
+     */
+    public void addPageLeavePoint(Path path,String paramExt) {
+        BuriedPoint buriedPoint = new BuriedPoint();
+        buriedPoint.eventType = BuriedPointConstant.leave_wxapp_page;
+        buriedPoint.eventName = BuriedPointConstant.leave_wxapp_page;
+        long time = System.currentTimeMillis() - pageViewTime;
+        try {
+            JSONObject json;
+            if (!TextUtils.isEmpty(paramExt) && isJson(paramExt)) {
+                json = new JSONObject(paramExt);
+                json.put("stay_time",time);
+            }else {
+                json = new JSONObject();
+                json.put("stay_time",time);
+            }
+            buriedPoint.paramExt = json.toString();
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+        addPoint(buriedPoint, path);
     }
 
     public void cleanByPath(String path) {
