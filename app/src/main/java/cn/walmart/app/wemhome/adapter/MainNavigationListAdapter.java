@@ -30,13 +30,15 @@ public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdap
     private final int clown;
     private int mPosition;
     private String componentName = "图文导航";
+    private Path path;
 
-    public MainNavigationListAdapter(int clown, MainNavOnClick listener,int mPosition,String componentName) {
+    public MainNavigationListAdapter(int clown, MainNavOnClick listener,int mPosition,String componentName,Path path) {
         super(R.layout.wem_item_main_nav_list);
         this.clown = clown;
         clickListener = listener;
         this.mPosition = mPosition;
         this.componentName = componentName;
+        this.path = path;
     }
 
     @Override
@@ -68,9 +70,9 @@ public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdap
 
             MainNavAdapter mAdapter = null;
             if (clown > 4) {
-                mAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav2,0,mPosition,componentName);
+                mAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav2,0,mPosition,componentName,path);
             } else {
-                mAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav,0,mPosition,componentName);
+                mAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav,0,mPosition,componentName,path);
             }
             childList.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(12f), space));
             mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
@@ -85,7 +87,7 @@ public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdap
                 paramExt.setElement_name(bean.getName());
                 if (bean.getLink()!= null){
                     paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(bean.getLink()));
-                    paramExt.setTarget_page_id(bean.getLink().getData());
+                    paramExt.setTarget_page_id(LinkDataUtil.getLinkPageId(bean.getLink()));
                 }
                 /*if ("有活动".equals(item.getMarkTitle())){
                     ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
@@ -100,7 +102,7 @@ public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdap
                 String param = gson.toJson(paramExt);
                 BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap,
                         BuriedPointConstant.type_tap+"_"+BuriedHomeComponent.module_nav,
-                        param,new Path("", BuriedPointConstantPath.homePage,"",""));
+                        param,path);
                 //点击跳转
                 if (clickListener != null) {
                     clickListener.onClick(bean);

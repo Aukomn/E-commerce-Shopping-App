@@ -17,6 +17,7 @@ import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.RelativeSizeSpan;
 import android.util.ArrayMap;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -26,6 +27,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
@@ -149,7 +151,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     public WidgetsTabsProvider(BaseFragment mFragment, CmsHomeAdapter cmsHomeAdapter) {
         this.mFragment = mFragment;
         this.cmsHomeAdapter = cmsHomeAdapter;
-        EventBus.getDefault().register(this);
+        if (!EventBus.getDefault().isRegistered(this)){
+            EventBus.getDefault().register(this);
+        }
         RxJavaPlugins.setErrorHandler(new Consumer<Throwable>() {
             @Override
             public void accept(Throwable throwable) throws Exception {
@@ -720,8 +724,14 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             }else {
                 mGoodsListAdapter = new GoodsListItemAdapter();
             }
-            mGoodsListAdapter.setBuriedPointData(mPosition,componentName,curTabPos,tabs.get(curTabPos).getTitle(),
-                    new Path("", BuriedPointConstantPath.homePage,"",""));
+            Path path = new Path();
+            if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
+                path.path = BuriedPointConstantPath.decorate;
+                path.referPath = BuriedPointConstantPath.homePage;
+            }else {
+                path.path = BuriedPointConstantPath.homePage;
+            }
+            mGoodsListAdapter.setBuriedPointData(mPosition,componentName,curTabPos,tabs.get(curTabPos).getTitle(), path);
             mGoodsListAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
                 @Override
                 public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
@@ -799,6 +809,19 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         }
 
     }
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void getWindowView(){
+        if (recommendGoodsRV != null && mGoodsListAdapter != null){
+            int first =((LinearLayoutManager) recommendGoodsRV.getLayoutManager()).findFirstVisibleItemPosition();
+            int last = ((LinearLayoutManager) recommendGoodsRV.getLayoutManager()).findLastVisibleItemPosition();
+            for (int i = first; i <= last; i++) {
+                if (mGoodsListAdapter.getData().size() > i){
+                    Log.e(TAG, "aa---: "+first+"--"+last );
+                    addPoint("view",i,mGoodsListAdapter.getData().get(i));
+                }
+            }
+        }
+    }
     /**
      * 添加埋点--点击--推荐商品
      */
@@ -841,8 +864,15 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             eventType = "expose_sku_component";
             eventName = "view_sku_card";
         }
+        Path path = new Path();
+        if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
+            path.path = BuriedPointConstantPath.decorate;
+            path.referPath = BuriedPointConstantPath.homePage;
+        }else {
+            path.path = BuriedPointConstantPath.homePage;
+        }
         BuriedPointUtil.getInstance().addPoint(eventType, eventName,
-                param,new Path("", BuriedPointConstantPath.homePage,"",""));
+                param,path);
     }
 
     private SpannableString getPrice(String price) {

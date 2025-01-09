@@ -97,7 +97,9 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
     public GoodsTwoClownProvider(BaseFragment mFragment, CmsHomeAdapter cmsHomeAdapter) {
         this.mFragment = mFragment;
         this.cmsHomeAdapter = cmsHomeAdapter;
-        EventBus.getDefault().register(this);
+        if (!EventBus.getDefault().isRegistered(this)){
+            EventBus.getDefault().register(this);
+        }
         RxJavaPlugins.setErrorHandler(new Consumer<Throwable>() {
             @Override
             public void accept(Throwable throwable) throws Exception {
@@ -428,8 +430,14 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
             }else {
                 mGoodsListAdapter = new GoodsListItemAdapter();
             }
-            mGoodsListAdapter.setBuriedPointData(mPosition,componentName,-1,"",
-                    new Path("", BuriedPointConstantPath.homePage,"",""));
+            Path path = new Path();
+            if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
+                path.path = BuriedPointConstantPath.decorate;
+                path.referPath = BuriedPointConstantPath.homePage;
+            }else {
+                path.path = BuriedPointConstantPath.homePage;
+            }
+            mGoodsListAdapter.setBuriedPointData(mPosition,componentName,-1,"", path);
             mGoodsListAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
                 @Override
                 public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
@@ -545,8 +553,15 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
             eventType = "expose_sku_component";
             eventName = "view_sku_card";
         }
+        Path path = new Path();
+        if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
+            path.path = BuriedPointConstantPath.decorate;
+            path.referPath = BuriedPointConstantPath.homePage;
+        }else {
+            path.path = BuriedPointConstantPath.homePage;
+        }
         BuriedPointUtil.getInstance().addPoint(eventType, eventName,
-                param,new Path("", BuriedPointConstantPath.homePage,"",""));
+                param,path);
     }
 
     private SpannableString getPrice(String price) {

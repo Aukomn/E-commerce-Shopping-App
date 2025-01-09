@@ -33,11 +33,13 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
     private int bigSize = 0;
     private int mPosition;
     private String componentName = "图文导航";
-    public MainNavAdapter(int layoutResId,int bigSize,int mPosition,String componentName) {
+    private Path path;
+    public MainNavAdapter(int layoutResId,int bigSize,int mPosition,String componentName,Path path) {
         super(layoutResId);
         this.bigSize = bigSize;
         this.mPosition = mPosition;
         this.componentName = componentName;
+        this.path = path;
     }
 
     @Override
@@ -91,7 +93,7 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
         paramExt.setElement_name(item.getName());
         if (item.getLink()!= null){
             paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(item.getLink()));
-            paramExt.setTarget_page_id(item.getLink().getData());
+            paramExt.setTarget_page_id(LinkDataUtil.getLinkPageId(item.getLink()));
         }
         /*if ("有活动".equals(item.getMarkTitle())){
             ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
@@ -106,6 +108,6 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
         String param = gson.toJson(paramExt);
         BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_view,
                 BuriedPointConstant.type_view+"_"+BuriedHomeComponent.module_nav,
-                param,new Path("", BuriedPointConstantPath.homePage,"",""));
+                param,path);
     }
 }

@@ -159,6 +159,13 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                     }
                 }
             }
+            Path path = new Path();
+            if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
+                path.path = BuriedPointConstantPath.decorate;
+                path.referPath = BuriedPointConstantPath.homePage;
+            }else {
+                path.path = BuriedPointConstantPath.homePage;
+            }
             //设置大金刚区数据
             if (row > 0 && bigList.size() > 0) {
                 int clo = ((bigList.size() - 1) / row) + 1;//每行显示的最大数量
@@ -168,7 +175,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                     public void onClick(MainNavAdapterBean bean) {
                         LinkDataUtil.setLinkClick(mFragment, bean.getLink());
                     }
-                },mPosition,componentName);
+                },mPosition,componentName,path);
                 rvBig.setLayoutManager(new NoScrollLayoutManager(mContext));
                 rvBig.setAdapter(listAdapter);
                 //根据行数，将list拆分为多个list
@@ -198,7 +205,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                 if (smallList.size() > 5){
                     LinearLayoutManager lm = new LinearLayoutManager(mContext,RecyclerView.HORIZONTAL,false);
                     rvSmall.setLayoutManager(lm);
-                    smallAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav_small2,bigList.size(),mPosition,componentName);
+                    smallAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav_small2,bigList.size(),mPosition,componentName,path);
                 }else{
                     GridLayoutManager lm = new GridLayoutManager(mContext,smallList.size(), RecyclerView.VERTICAL,false);
                     rvSmall.setLayoutManager(lm);
@@ -206,7 +213,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                         GridItemDecoration itemDecoration = new GridItemDecoration(getHorizontalSpace(smallList.size()),0);
                         rvSmall.addItemDecoration(itemDecoration);
                     }
-                    smallAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav_small,bigList.size(),mPosition,componentName);
+                    smallAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav_small,bigList.size(),mPosition,componentName,path);
                 }
                 smallAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
                     MainNavAdapterBean bean = smallAdapter.getData().get(i);
@@ -214,14 +221,14 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                     ParamExt paramExt = new ParamExt();
                     paramExt.setComponent_id(BuriedHomeComponent.module_nav);
                     paramExt.setComponent_name(BuriedHomeComponent.module_name_nav);
-                    paramExt.setComponent_index(1);
-                    paramExt.setComponent_title("");
+                    paramExt.setComponent_index(mPosition+1);
+                    paramExt.setComponent_title(componentName);
                     //小金刚需要加上大金刚的总数量？
                     paramExt.setElement_index(i);
                     paramExt.setElement_name(bean.getName());
                     if (bean.getLink()!= null){
                         paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(bean.getLink()));
-                        paramExt.setTarget_page_id(bean.getLink().getData());
+                        paramExt.setTarget_page_id(LinkDataUtil.getLinkPageId(bean.getLink()));
                     }
                     /*if ("有活动".equals(item.getMarkTitle())){
                         ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
@@ -236,7 +243,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                     String param = gson.toJson(paramExt);
                     BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap,
                             BuriedPointConstant.type_tap+"_"+BuriedHomeComponent.module_nav,
-                            param,new Path("", BuriedPointConstantPath.homePage,"",""));
+                            param,path);
                     //点击跳转
                     LinkDataUtil.setLinkClick(mFragment,bean.getLink());
                 });

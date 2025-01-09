@@ -259,7 +259,12 @@ public class LinkDataUtil {
         String path = "";
         switch (bean.getType()){
             case "1":
-                path = "h5";
+                String data = bean.getData();
+                if (!TextUtils.isEmpty(data)) {
+                    if (data.contains("/pages/activity/lucky-turntable")) {
+                        path = BuriedPointConstantPath.bigwheel;
+                    }
+                }
                 break;
             case "2":
                 path = BuriedPointConstantPath.goodsDetail;
@@ -303,6 +308,55 @@ public class LinkDataUtil {
                 break;
         }
         return path;
+    }
+    public static String getLinkPageId(LinkBean bean){
+        String id = "";
+        switch (bean.getType()){
+            case "1":
+                String data = bean.getData();
+                if (!TextUtils.isEmpty(data)) {
+                    if (data.contains("/pages/activity/lucky-turntable")) {
+                        int hermesIdIndex = data.indexOf("hermesId=");
+                        if (hermesIdIndex > 0){
+                            String hermesIdStr = data.substring(hermesIdIndex+9);
+                            if (hermesIdStr.contains("&")){
+                                id = hermesIdStr.substring(0,hermesIdStr.indexOf("&"));
+                            }else {
+                                id = hermesIdStr;
+                            }
+                        }
+                    }
+                }
+                break;
+            case "2":
+                List<RefBean> ref = bean.getRef();
+                if (ref != null && ref.size() > 0) {
+                    long mpId = ref.get(0).getMpId();
+                    id = String.valueOf(mpId);
+                }
+                break;
+            case "5":
+                List<RefBean> categoryRef = bean.getRef();
+                if (categoryRef != null && categoryRef.size() > 0) {
+                    String categoryCode = categoryRef.get(0).getCategoryCode();
+                    id = categoryCode;
+                }
+                break;
+            case "6":
+                String pageId = "";
+                if (bean.getRef() != null && !bean.getRef().isEmpty() && !TextUtils.isEmpty(bean.getRef().get(0).getId())) {
+                    pageId = bean.getRef().get(0).getId();
+                }
+                id = pageId;
+                break;
+            case "8":
+                if (bean.getRef() != null && bean.getRef().size() > 0) {
+                    long mpId1 = bean.getRef().get(0).getMpId();
+                    id = String.valueOf(mpId1);
+                }
+                break;
+        }
+        return id;
     }
 
 }
