@@ -69,6 +69,8 @@ import com.wanglu.photoviewerlibrary.PhotoViewer;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -95,6 +97,7 @@ import cn.walmart.app.wemmodel.CartAdSourceBean;
 import cn.walmart.app.wemmodel.ShareData;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.ShareInfoBean;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.OrderButtonEvent;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
@@ -146,6 +149,8 @@ import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ShareWXHelper;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.JudgeNestedScrollView;
@@ -1210,58 +1215,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     int luckNum;
     String topPoster;
 
-    private void lotteryThemeWrite() {
-        Map<String, Object> options = new HashMap<>();
-        String userId = "";
-        if (AccountHelper.getInstance().getUserInfo() != null
-                && AccountHelper.getInstance().getUserInfo().getData() != null
-                && AccountHelper.getInstance().getUserInfo().getData().getUserInfo() != null) {
-            userId = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
-        }
-        options.put("orderCode", orderCode);
-        options.put("userId", userId);
-        RetrofitClient.getInstance().getNewApiService()
-                .lotteryThemeWrite(options)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    luckNum = result.getData().getLuckNum();
-                    if (luckNum > 0) {
-                        fr_lucky.setVisibility(View.VISIBLE);
-                        String pendant = result.getData().getPendant();
-                        if (StringUtil.isEmpty(pendant)) {
-                            Glide.with(getContext()).asGif().load(R.mipmap.lucky_icon).into(iv_lucky);
-                        } else {
-                            Glide.with(getContext()).load(pendant).into(iv_lucky);
-                        }
-                        themeRefId = result.getData().getThemeRefId();
-                        topPoster = result.getData().getTopPoster();
-                        List<LotteryListBean.LotteryAwardsPOList> lotteryAwardsPOList = result.getData().getLotteryAwardsPOList();
-                        String background = result.getData().getBackground();
-                        for (int i = 0; i < lotteryAwardsPOList.size(); i++) {
-                            mStrs[i] = lotteryAwardsPOList.get(i).getAwardsRefName();
-                            mImgs[i] = lotteryAwardsPOList.get(i).getAwardsPicUrl();
-                            prizeId[i] = lotteryAwardsPOList.get(i).getId();
-                            int finalI = i;
-                            Glide.with(getContext()).asBitmap().load(mImgs[i]).into(new SimpleTarget<Bitmap>() {
-                                @Override
-                                public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                                    mImgsBitmap[finalI] = resource;
-                                }
-                            });
-                        }
-                        Glide.with(getContext()).asBitmap().load(background).into(new SimpleTarget<Bitmap>() {
-                            @Override
-                            public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                                bgBitmap = resource;
-                            }
-                        });
-                    }
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                    ToastUtil.alert(getContext(), throwable.getMessage());
-                });
-    }
 
 
     private void copy(String text) {
@@ -1538,9 +1491,30 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         recy_imageView.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.HORIZONTAL,false));
         getGoodList();
-        getShowPopup();
-        lotteryThemeWrite();
-        getAdSource();
+    }
+    /**
+     * 进入页面上报
+     */
+    private void upStarEventPoint(){
+        JSONObject jsonObject=new JSONObject();
+        try {
+            jsonObject.put("order_id",orderCode);
+            jsonObject.put("order_status",orderCode);
+
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+        Path path=new Path();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.orderList; // 页面主路径
+        path.pageName="订单详情"; // 页面名称
+        path.pageId=""+orderCode; // 页面ID
+        path.referPageUrl=""; // 前向页面路径
+        path.referPath=""; // 前向页面主路径
+        path.referPageName=""; // 前向页面名称
+        path.referPageId=""; // 前向页面ID
+        Log.d("===上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPoint("browse_wxapp_page","browse_wxapp_page",jsonObject.toString(),path);
     }
     private UiSettings uiSettings;
     private void initMapView(){
@@ -1562,71 +1536,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
     }
 
-    private void getAdSource() {
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getCartAdSourceCart("SHOPPING_CART_PAGE", "ShiliOldStreetPlus", "3")
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    if (result == null || result.getData() == null) {
-                        return;
-                    }
-                    List<CartAdSourceBean.ShiliOldStreetPlus> ShiliOldStreetPlus = result.getData().getShiliOldStreetPlus();
-                    if (ShiliOldStreetPlus != null && ShiliOldStreetPlus.size() > 0) {
-                        getMemberInfo();
-                        String imageUrl = ShiliOldStreetPlus.get(0).getImageUrl();
-                        Glide.with(getContext()).load(imageUrl).into(iv_plus_icon);
-                        iv_close_vip.setOnClickListener(new View.OnClickListener() {
-                            @Override
-                            public void onClick(View view) {
-                                rl_plus_vip_view.setVisibility(View.GONE);
-                            }
-                        });
-
-                    }
-                }, throwable -> {
-                    Timber.e(throwable.getMessage());
-                });
-    }
-
-    private void getMemberInfo() {
-        Map<String, Object> options = new HashMap<>();
-        String mobile = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
-        options.put("mobile", mobile);
-        options.put("upgradeType", 3);
-        RetrofitClient.getInstance().getNewApiService()
-                .getMemberInfo(options)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    boolean isPlus = false;
-                    if (result != null && result.getData() != null) {
-                        List<PlusVipBean.Tags> tags = result.getData().getTags();
-                        if (tags != null && tags.size() > 0) {
-                            for (PlusVipBean.Tags tagItem : tags) {
-                                List<PlusVipBean.CustTag> custTag = tagItem.getCustTag();
-                                if (custTag != null && custTag.size() > 0) {
-                                    for (PlusVipBean.CustTag custItem : custTag) {
-                                        String key = custItem.getKey();
-                                        if ("SVIP".equals(key)) {
-                                            isPlus = true;
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (!isPlus) {
-                        rl_plus_vip_view.setVisibility(View.VISIBLE);
-                    }
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                });
-
-    }
 
     //准时宝信息
     private void getTimeoutFlag() {
@@ -1950,35 +1859,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         return baseRVAdapter;
     }
 
-    /**
-     * 订单详情接口调用
-     */
-    @SuppressLint("CheckResult")
-    private void getShowPopup() {
-        Map<String, Object> options = new HashMap<>();
-        options.put("activityCode", "202204141654210021");
-        options.put("orderCode", orderCode);
-        showLoading();
-        RetrofitClient.getInstance().getNewApiService()
-                .getShowPopup(options)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    paymentResultPopBean = result;
-                    hideLoading();
-                    if ("0".equals(paymentResultPopBean.getCode()) & "true".equals(paymentResultPopBean.getData().getShowFlag())) {
-                        orderDetailRedPackageFragment.setVisibility(View.VISIBLE);
-                    } else {
-                        orderDetailRedPackageFragment.setVisibility(View.GONE);
-                    }
-                }, throwable -> {
-//                    orderDetailRedPackageFragment.setVisibility(View.GONE);
-                    hideLoading();
-//                    ToastUtil.alert(getContext(), "系统异常！");
-                    Timber.e(throwable, throwable.getMessage());
-                });
-
-    }
 
 
     /* 分享弹窗
