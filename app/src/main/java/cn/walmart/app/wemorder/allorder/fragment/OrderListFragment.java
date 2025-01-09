@@ -1105,40 +1105,6 @@ public class OrderListFragment extends BaseFragment {
     }
 
 
-    /**
-     * 拨打电话
-     *
-     * @param tel 电话号码
-     */
-    private void doContractService(String tel) {
-        if (TextUtils.isEmpty(tel)) {
-            showToast("未发现商家联系方式");
-            return;
-        }
-
-        final PromptPopup promptPopup = new PromptPopup(getContext());
-        promptPopup.setContent("是否拨打 " + tel);
-        promptPopup.setConfirmText("拨打");
-        promptPopup.withConfirmClick(v -> {
-            final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
-                    .with(getView(), "权限被拒绝，请授权后使用")
-                    .withOpenSettingsButton(R.string.str_opening)
-                    .build();
-
-            Dexter.withActivity(getActivity())
-                    .withPermission(Manifest.permission.CALL_PHONE)
-                    .withListener(new CompositePermissionListener(new BasePermissionListener() {
-                        @Override
-                        public void onPermissionGranted(PermissionGrantedResponse response) {
-                            super.onPermissionGranted(response);
-
-                            AppUtil.makeSafePhoneCall(getContext(), tel);
-                        }
-                    }, snackbarOnDeniedPermissionListener))
-                    .check();
-        }, true);
-        promptPopup.showPopupWindow();
-    }
 
     /**
      * 弹窗 删除订单

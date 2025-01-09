@@ -1,9 +1,14 @@
 package cn.walmart.app.wemorder.allorder.fragment;
 
+import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CALL_PHONE;
+import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CAMERA;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ClipData;
 import android.content.Context;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -36,6 +41,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.content.ContextCompat;
 import androidx.core.text.HtmlCompat;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -68,6 +74,9 @@ import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.wanglu.photoviewerlibrary.PhotoViewer;
+import com.zhihu.matisse.Matisse;
+import com.zhihu.matisse.MimeType;
+import com.zhihu.matisse.internal.entity.CaptureStrategy;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -144,6 +153,8 @@ import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.GetBitmapUtil;
 import cn.walmart.app.wemutil.GlideUtils;
+import cn.walmart.app.wemutil.NewGlideEngine;
+import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ShareWXHelper;
@@ -169,6 +180,7 @@ import cn.walmart.app.wemwidget.timber.TimerWidget;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
+import pub.devrel.easypermissions.EasyPermissions;
 import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
 import razerdp.util.SimpleAnimationUtils;
@@ -178,7 +190,7 @@ import timber.log.Timber;
 /**
  * 普通全球购订单详情
  */
-public class PlatformOrderDetailFragment extends BaseFragment {
+public class PlatformOrderDetailFragment extends BaseFragment implements EasyPermissions.PermissionCallbacks {
 
     public static final String EXTRA_ORDER_CODE = "orderCode";
     public static final String EXTRA_PACKAGE_CODE_LIST = "packageCode";
@@ -452,10 +464,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     void onClick(View view) {
         switch (view.getId()) {
 
-            case R.id.btn_nav_tz:
-                //联系团长
-                doContractService(detailInfo.getOrders().get(0).getSoCommunityGroupon().getCaptainMobile());
-                break;
+
             case R.id.tv_dh:
                 //店铺导航
                 if (detailInfo.getOrders().get(0).getSoCommunityGroupon().getLat() != null && detailInfo.getOrders().get(0).getSoCommunityGroupon().getLng() != null) {
@@ -477,11 +486,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 break;
             case R.id.btn_contract_service:
             case R.id.ll_right:
-                //联系商家
-                if (TextUtils.isEmpty(shopKfId) && shopPhone.size() == 1) {
-                    doContractService(shopPhone.get(0));
-                    break;
-                }
 
                 if (!TextUtils.isEmpty(shopKfId)) {
                     ContactPopup contactPopup = new ContactPopup(getContext(), this, shopKfId, shopPhone);
@@ -529,11 +533,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getPaymentAmount(),true);
 //                }
                 break;
-//            case R.id.btn_nav:
-//                if (!TextUtils.isEmpty(captainMobile)) {
-//                    doContractService(captainMobile);
-//                }
-//                break;
+
             case R.id.btn_delivery_check:
                 //查询到家订单，配送详情
                 start(DistributionFragment.newInstance(orderId,extField1));
@@ -743,6 +743,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 Gravity.CENTER, 0, 0);
     }
     private PopupWindow popupWindowCall;
+    private String phoneCall;
     private void ShowCallDialog(String typetitle,String phone){
         if(popupWindowCall!=null){
             if(popupWindowCall.isShowing()){
@@ -771,6 +772,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 break;
         }
         tv_callPhone.setText("呼叫 "+phone);
+        phoneCall=phone;
         popupWindowCall.setOnDismissListener(new PopupWindow.OnDismissListener() {
             @Override
             public void onDismiss() {
@@ -782,22 +784,25 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         inflateCard.findViewById(R.id.tv_callPhone).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
-                        .with(getView(), "权限被拒绝，请授权后使用")
-                        .withOpenSettingsButton(R.string.str_opening)
-                        .build();
+                if(checkStoragePermission(getContext())){
+                    AppUtil.makeSafePhoneCall(getContext(), phoneCall);
+                }else {
+                    PermissionsUtils.getInstance(PlatformOrderDetailFragment.this, new PermissionsUtils.OnPermissionListener() {
+                        @Override
+                        public void isResult(boolean isSuccess) {
+                            Log.d("===isSuccess=","=="+isSuccess);
 
-                Dexter.withActivity(getActivity())
-                        .withPermission(Manifest.permission.CALL_PHONE)
-                        .withListener(new CompositePermissionListener(new BasePermissionListener() {
-                            @Override
-                            public void onPermissionGranted(PermissionGrantedResponse response) {
-                                super.onPermissionGranted(response);
-
-                                AppUtil.makeSafePhoneCall(getContext(), phone);
+                            if(isSuccess){
+                                AppUtil.makeSafePhoneCall(getContext(), phoneCall);
+                            }else {
+                                if(popupWindowCall!=null){
+                                    popupWindowCall.dismiss();
+                                }
                             }
-                        }, snackbarOnDeniedPermissionListener))
-                        .check();
+                        }
+                    }).showPermissionDialog(PERMISSION_CALL_PHONE);
+                }
+
             }
         });
         inflateCard.findViewById(R.id.tv_cancleBtn).setOnClickListener(new View.OnClickListener() {
@@ -809,6 +814,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         popupWindowCall.showAtLocation(getActivity().findViewById(R.id.all_linyout),
                 Gravity.BOTTOM, 0, 0);
     }
+
     private PopupWindow popupWindowCard;
     private int isxuanzheShop;
     //再次购买
@@ -2696,45 +2702,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 }).show();
     }
 
-    /**
-     * 拨打电话
-     *
-     * @param tel 电话号码
-     */
-    private void doContractService(String tel) {
-        if (TextUtils.isEmpty(tel)) {
-            showToast("未发现商家联系方式");
-            return;
-        }
-
-        new PromptNewPopup(getContext())
-                .setContent("是否拨打 " + tel)
-                .setLeftText("取消")
-                .setRightText("拨打")
-                .withRightClick(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
-                                .with(getView(), "权限被拒绝，请授权后使用")
-                                .withOpenSettingsButton(R.string.str_opening)
-                                .build();
-
-                        Dexter.withActivity(getActivity())
-                                .withPermission(Manifest.permission.CALL_PHONE)
-                                .withListener(new CompositePermissionListener(new BasePermissionListener() {
-                                    @Override
-                                    public void onPermissionGranted(PermissionGrantedResponse response) {
-                                        super.onPermissionGranted(response);
-
-                                        AppUtil.makeSafePhoneCall(getContext(), tel);
-                                    }
-                                }, snackbarOnDeniedPermissionListener))
-                                .check();
-                    }
-                })
-                .showPopupWindow();
-    }
-
 
     /**
      * 确认收货
@@ -2808,6 +2775,38 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         return a;
     }
 
+    @Override
+    public void onPermissionsGranted(int requestCode, List<String> perms) {
+        Log.d("===perms=1=",checkStoragePermission(getContext())+"=qq="+perms.toString());
+        if(perms.toString().contains("android.permission.CALL_PHONE")){
+            AppUtil.makeSafePhoneCall(getContext(), phoneCall);
+        }
+    }
+
+    @Override
+    public void onPermissionsDenied(int requestCode, List<String> perms) {
+        if(popupWindowCall!=null&&popupWindowCall.isShowing()){
+            popupWindowCall.dismiss();
+        }
+        final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
+                                        .with(getView(), "权限被拒绝，请授权后使用")
+                                        .withOpenSettingsButton(R.string.str_opening)
+                                        .build();
+             Dexter.withActivity(getActivity())
+                     .withPermission(Manifest.permission.CALL_PHONE)
+                     .withListener(new CompositePermissionListener(new BasePermissionListener() {
+                       @Override
+                       public void onPermissionGranted(PermissionGrantedResponse response) {
+                        super.onPermissionGranted(response);
+                        AppUtil.makeSafePhoneCall(getContext(), phoneCall);
+                     }
+                    }, snackbarOnDeniedPermissionListener))
+                                        .check();
+    }
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        EasyPermissions.onRequestPermissionsResult(requestCode,permissions,grantResults,this);
+    }
     /**
      * 订单详情 商品列表adapter
      */

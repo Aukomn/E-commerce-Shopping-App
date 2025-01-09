@@ -35,7 +35,11 @@ import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
+import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
+import com.karumi.dexter.listener.single.BasePermissionListener;
+import com.karumi.dexter.listener.single.CompositePermissionListener;
+import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
@@ -69,6 +73,7 @@ import cn.walmart.app.wemusercenter.about.fragment.AboutFragment;
 import cn.walmart.app.wemusercenter.dialog.CallServiceTipsPopup;
 import cn.walmart.app.wemusercenter.dialog.MoneyCardDialogCard;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
+import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
@@ -123,6 +128,7 @@ import cn.walmart.app.wemwidget.indicator.MyRectangleIndicator;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
+import pub.devrel.easypermissions.EasyPermissions;
 import timber.log.Timber;
 
 /**
@@ -131,7 +137,7 @@ import timber.log.Timber;
  * @date : 2021/7/9 0:07
  * @description : 主页 - 个人中心
  */
-public class UserCenterFragment extends BaseFragment {
+public class UserCenterFragment extends BaseFragment implements EasyPermissions.PermissionCallbacks {
 
     @BindView(R.id.tv_login_or_register)
     TextView mLoginWithRegisterTV;
@@ -229,6 +235,7 @@ public class UserCenterFragment extends BaseFragment {
     private StaggeredGridLayoutManager layoutManager;
     CmsHomeAdapter cmsHomeAdapter;
     private boolean canLoadMore;
+    private CallServiceTipsPopup placementLocationTipsPopup;
 
     @OnClick({R.id.iv_message,
             R.id.my_orderbt, R.id.ly_pre_payment, R.id.clCardView,
@@ -319,7 +326,7 @@ public class UserCenterFragment extends BaseFragment {
 
                 break;
             case R.id.ly_pre_service:
-                CallServiceTipsPopup placementLocationTipsPopup = new CallServiceTipsPopup((SupportFragment) getParentFragment());
+
                 placementLocationTipsPopup.showPopupWindow();
 //                ServiceDialog serviceDialog = new ServiceDialog(getActivity());
 //                serviceDialog.setBackgroundColor(CornerRound.Top, 12, getResources().getColor(R.color.white));
@@ -343,7 +350,7 @@ public class UserCenterFragment extends BaseFragment {
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
 
-
+        placementLocationTipsPopup = new CallServiceTipsPopup(UserCenterFragment.this);
         smartRefreshLayout.setRefreshFooter(new CategoryRefreshNextFooter(getContext()));
         smartRefreshLayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {
             @Override
@@ -515,26 +522,26 @@ public class UserCenterFragment extends BaseFragment {
         List<PictureListBean> pictureListBeans = new ArrayList<>();
         if (null != platformPageMultiItemList && 0 < platformPageMultiItemList.size()) {
             PlatformPageMultiItem platformPageMultiItem = platformPageMultiItemList.get(0);
-                if (null != platformPageMultiItem) {
-                    if (null != platformPageMultiItem.getModuleListBean()) {
-                        if (null != platformPageMultiItem.getModuleListBean().getTemplateVariable()) {
-                            ReleasePageBean.ModuleListBean moduleListBean = platformPageMultiItem.getModuleListBean();
-                            if (null != moduleListBean) {
-                                List<String> picString = moduleListBean.getTemplateVariable().getList();
-                                Gson gson = new Gson();
-                                for (String pic : picString){
-                                    pictureListBeans.add(gson.fromJson(pic, PictureListBean.class));
-                                }
+            if (null != platformPageMultiItem) {
+                if (null != platformPageMultiItem.getModuleListBean()) {
+                    if (null != platformPageMultiItem.getModuleListBean().getTemplateVariable()) {
+                        ReleasePageBean.ModuleListBean moduleListBean = platformPageMultiItem.getModuleListBean();
+                        if (null != moduleListBean) {
+                            List<String> picString = moduleListBean.getTemplateVariable().getList();
+                            Gson gson = new Gson();
+                            for (String pic : picString) {
+                                pictureListBeans.add(gson.fromJson(pic, PictureListBean.class));
                             }
-                            if (null != pictureListBeans && pictureListBeans.size() > 0) {
-                                //展示ad
-                                cvUserCenterAd.setVisibility(View.VISIBLE);
-                                lyUserCenterAd.start();
-                            }
+                        }
+                        if (null != pictureListBeans && pictureListBeans.size() > 0) {
+                            //展示ad
+                            cvUserCenterAd.setVisibility(View.VISIBLE);
+                            lyUserCenterAd.start();
                         }
                     }
                 }
             }
+        }
 
         UserCenterNoticeAdAdapter mBannerAdapter = new UserCenterNoticeAdAdapter(mFragment, pictureListBeans, new View.OnClickListener() {
             @Override
@@ -545,7 +552,7 @@ public class UserCenterFragment extends BaseFragment {
                 }
             }
         });
-       // lyUserCenterAd.setIndicator(new CircleIndicator(getContext()));
+        // lyUserCenterAd.setIndicator(new CircleIndicator(getContext()));
         lyUserCenterAd.setIndicator(new MyRectangleIndicator(getContext()));
         lyUserCenterAd.setAdapter(mBannerAdapter);
     }
@@ -1397,6 +1404,7 @@ public class UserCenterFragment extends BaseFragment {
             //省钱卡信息
             round = 0;
             getUserCenterAdInfo();
+            refreshCarInfo();
             if (mCatList != null && !mCatList.isEmpty()) {
                 if (isOnlyRefreshGoodsCount) {
                     getGoodsCount(mCatList);
@@ -1496,7 +1504,7 @@ public class UserCenterFragment extends BaseFragment {
                 }
                 bean.setFirstName(data.getMpName());
                 bean.setSecondName(data.getSubtitle());
-                if (data.getSellingPoints() != null && data.getSellingPoints().size()>0){
+                if (data.getSellingPoints() != null && data.getSellingPoints().size() > 0) {
                     bean.setSellingPoints(data.getSellingPoints().get(0));
                 }
                 bean.setDeliveryType(data.getDeliveryType());
@@ -1603,5 +1611,41 @@ public class UserCenterFragment extends BaseFragment {
             smartRefreshLayout.setEnableLoadMore(false);
             ll_cart_no_more.setVisibility(View.VISIBLE);
         }
+    }
+
+    @Override
+    public void onPermissionsGranted(int requestCode, @NonNull List<String> perms) {
+        Log.e("onPermissions", "onPermissionsGranted requestCode=" + requestCode);
+        AppUtil.makeSafePhoneCall(getContext(), "400-079-2999");
+    }
+
+    @Override
+    public void onPermissionsDenied(int requestCode, @NonNull List<String> perms) {
+        if (placementLocationTipsPopup != null && placementLocationTipsPopup.isShowing()) {
+            placementLocationTipsPopup.dismiss();
+        }
+        Log.e("onPermissions", "onPermissionsDenied requestCode=" + requestCode);
+        final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
+                .with(getView(), "权限被拒绝，请授权后使用")
+                .withOpenSettingsButton(R.string.str_opening)
+                .build();
+
+        Dexter.withActivity(getActivity())
+                .withPermission(Manifest.permission.CALL_PHONE)
+                .withListener(new CompositePermissionListener(new BasePermissionListener() {
+                    @Override
+                    public void onPermissionGranted(PermissionGrantedResponse response) {
+                        super.onPermissionGranted(response);
+                        AppUtil.makeSafePhoneCall(getContext(), "400-079-2999");
+                    }
+                }, snackbarOnDeniedPermissionListener))
+                .check();
+
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        EasyPermissions.onRequestPermissionsResult(requestCode, permissions, grantResults, this);
+        Log.e("onPermissions", "onRequestPermissionsResult requestCode=" + requestCode);
     }
 }

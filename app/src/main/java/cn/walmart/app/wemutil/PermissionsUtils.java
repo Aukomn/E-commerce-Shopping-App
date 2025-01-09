@@ -51,6 +51,9 @@ public class PermissionsUtils {
         return new String[]{Manifest.permission.ACCESS_COARSE_LOCATION,
                 Manifest.permission.ACCESS_FINE_LOCATION};
     }
+    public static String[] callPermissions() {
+        return new String[]{Manifest.permission.CALL_PHONE};
+    }
     public static String[] CarmPermissions() {
         return new String[]{Manifest.permission.CAMERA,
                 Manifest.permission.WRITE_EXTERNAL_STORAGE,

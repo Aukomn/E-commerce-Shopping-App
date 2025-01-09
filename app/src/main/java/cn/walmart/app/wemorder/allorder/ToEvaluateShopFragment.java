@@ -29,10 +29,13 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -749,6 +752,8 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         recyclerEvaluate.setAdapter(baseRVAdapterAll);
 
     }
+
+
     /**
      * 动态权限申请
      */

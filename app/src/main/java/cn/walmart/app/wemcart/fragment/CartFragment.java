@@ -1054,7 +1054,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .cartWalmart("1", "1", "", ShareInfo.getInstance().getProvinceCode() == null ? "310000" : ShareInfo.getInstance().getProvinceCode(), ShareInfo.getInstance().getCityCode() != null ? ShareInfo.getInstance().getCityCode() : "310000",
-                        ShareInfo.getInstance().getAreaCode(), latLng != null ? "" + latLng.longitude : "114.012133", latLng != null ? "" + latLng.latitude : "22.544656", ShareInfo.getInstance().getAddressId())
+                        ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner(), latLng != null ? "" + latLng.longitude : "114.012133", latLng != null ? "" + latLng.latitude : "22.544656", ShareInfo.getInstance().getAddressId())
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -1180,7 +1180,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         bottom_view.setVisibility(View.GONE);
                         mEditCB.setVisibility(View.INVISIBLE);
 
-                        discount_money.setText("已减¥" + "0.00");
+                        discount_money.setText("");
                         discount_money.setVisibility(View.GONE);
                         Log.e("购物车", "firstItemAdapter==null");
                         firstItemAdapter.replaceData(mList);
@@ -1190,9 +1190,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         mEditCB.setVisibility(View.VISIBLE);
                         String priceValue = MoneyTextUtils.formatPriceValue(result.getCartSummary().getTotalAmount() + "", true);
                         totalPrice.setText(PriceTextUtil.changTVsize(priceValue));
-                        if(result.getCartSummary().getTotalDiscountAmount()==0){
+                        if (result.getCartSummary().getTotalDiscountAmount() == 0) {
                             discount_money.setVisibility(View.GONE);
+                        } else {
+                            discount_money.setVisibility(View.VISIBLE);
                         }
+
                         discount_money.setText("已减¥" + PriceUtils.zHuan22(result.getCartSummary().getTotalDiscountAmount()));
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
@@ -1220,7 +1223,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 });
     }
 
-    private void move(int scrollY,int[] positionHeight){
+    private void move(int scrollY, int[] positionHeight) {
 
         RecyclerView.ViewHolder holder = rvListOne.findViewHolderForAdapterPosition(0);
         if (holder != null) {
@@ -1515,7 +1518,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 tv_over_weight.setVisibility(View.GONE);
             } else {
                 tv_over_weight.setVisibility(View.VISIBLE);
-                tv_over_weight.setText("总重量" + MoneyTextUtils.toMoney2(cartStoreListBean.getTotalWeight()) + "Kg（超出配送重量" + MoneyTextUtils.toMoney2(cartStoreListBean.getOverWeight()) + "Kg）");
+                tv_over_weight.setText("总重量" + PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(cartStoreListBean.getTotalWeight()), true) + "kg（超出配送重量" + PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(cartStoreListBean.getOverWeight()), true) + "kg）");
             }
             tv_freightStatus.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -1816,9 +1819,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     e.printStackTrace();
                 }
             } else {
-                if(max_price.getVisibility()==View.GONE){
+                if (max_price.getVisibility() == View.GONE) {
                     change_trans.setVisibility(View.INVISIBLE);
-                }else {
+                } else {
                     change_trans.setVisibility(View.GONE);
                 }
 

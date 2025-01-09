@@ -61,6 +61,7 @@ public class CategoryViewModel extends BaseViewModel {
         Map<String, Object> params = new ArrayMap<>();
         params.put("type", 1);
         params.put("pageType", 1);
+        params.put("positioner", StringUtil.isEmpty(ShareInfo.getInstance().getPositioner()) ? "" : ShareInfo.getInstance().getPositioner());
 //        params.put("deliveryType", Arrays.asList(1,2,3,4)); //1: 极速达 2: 准时达 3: 全城配 4: 全球购
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -81,6 +82,7 @@ public class CategoryViewModel extends BaseViewModel {
         Map<String, Object> params = new ArrayMap<>();
         params.put("navCategoryIds", cateId);
         params.put("preview", 1);
+        params.put("positioner", StringUtil.isEmpty(ShareInfo.getInstance().getPositioner()) ? "" : ShareInfo.getInstance().getPositioner());
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getNextLevelCategoryList(params)//二级目录
