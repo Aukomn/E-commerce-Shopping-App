@@ -19,21 +19,41 @@
         android:layout_height="match_parent"
         android:fillViewport="true"
         android:layout_below="@id/ly_search_bar_style_A">
-        <com.scwang.smartrefresh.layout.SmartRefreshLayout
-            android:id="@+id/ly_pull_refresh"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:srlReboundDuration="600">
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv_container"
+            android:orientation="vertical">
+            <com.scwang.smartrefresh.layout.SmartRefreshLayout
+                android:id="@+id/ly_pull_refresh"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:descendantFocusability="blocksDescendants"
-                android:overScrollMode="never"
-                android:scrollbars="none" />
-        </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+                android:layout_height="@dimen/dp_0"
+                android:layout_weight="1"
+                app:srlReboundDuration="600">
 
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:descendantFocusability="blocksDescendants"
+                    android:overScrollMode="never"
+                    android:scrollbars="none" />
+            </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+            <FrameLayout
+                android:id="@+id/load_more_load_end_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                tools:visibility="visible">
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/dp_48"
+                    android:layout_marginLeft="21dp"
+                    android:layout_marginRight="21dp"
+                    android:src="@drawable/bottom_no_more_data" />
+                <!--        <include layout="@layout/common_load_more_no_data" />-->
+
+            </FrameLayout>
+        </LinearLayout>
     </cn.walmart.app.wemwidget.AnimationNestedScrollView>
 
     <View

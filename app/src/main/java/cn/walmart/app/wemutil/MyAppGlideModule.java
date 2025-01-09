@@ -1,6 +1,7 @@
 package cn.walmart.app.wemutil;
 
 import android.content.Context;
+import android.util.Log;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.Registry;
@@ -40,6 +41,7 @@ public class MyAppGlideModule extends AppGlideModule {
         @Override
         public Response intercept(Chain chain) throws IOException {
             Request request = chain.request();
+            Log.d("glide"," url="+request.url());
             return chain.proceed(request);
         }
     }
