@@ -1,6 +1,7 @@
 package cn.walmart.app.wemhome.provider;
 
 import android.annotation.SuppressLint;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -21,7 +22,11 @@ import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.blankj.utilcode.util.ObjectUtils;
+import com.blankj.utilcode.util.SizeUtils;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.Transformation;
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
+import com.bumptech.glide.request.RequestOptions;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
@@ -362,9 +367,16 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             }
             //标题图片和文案同时存在，图片优先
             if (bean.getImg() != null && !bean.getImg().isEmpty()) {
+                Transformation<Bitmap> transformation = new RoundedCorners(SizeUtils.dp2px(8));
                 ivName.setVisibility(View.VISIBLE);
                 tvTitle.setText("");
-                Glide.with(ivName).load(bean.getImg()).into(ivName);
+//                Glide.with(ivName).load(bean.getImg()).into(ivName);
+                int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.dp2px((float) ScreenUtils.getScreenWidth() / 4);
+                Glide.with(mContext).load(bean.getImg() + "?eo-img.format=webp&eo-img.resize=w/" + width)
+                        .apply(new RequestOptions()
+                                .transform(transformation)
+                                .placeholder(R.drawable.wem_image_product_placeholder))
+                        .into(ivName);
             }else {
                 ivName.setVisibility(View.GONE);
                 tvTitle.setText(bean.getTitleName());

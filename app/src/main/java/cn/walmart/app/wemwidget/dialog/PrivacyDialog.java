@@ -294,12 +294,12 @@ public class PrivacyDialog extends DialogFragment {
             setDesc(textView,
                     TextUtils.isEmpty(o1.getTitle())
                             ? defaultTitle1
-                            : getString(R.string.protocol_of, o1.getTitle()),
+                            : getString(R.string.protocol_of, "《" + o1.getTitle() + "》"),
                     () -> viewDetail(o1),
 
                     TextUtils.isEmpty(o2.getTitle())
                             ? defaultTitle2
-                            : getString(R.string.protocol_of, o2.getTitle()),
+                            : getString(R.string.protocol_of, "《" + o2.getTitle() + "》"),
                     () -> viewDetail(o2)
             );
         }
