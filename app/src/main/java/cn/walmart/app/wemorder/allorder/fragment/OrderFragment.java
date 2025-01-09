@@ -336,7 +336,6 @@ public class OrderFragment extends BaseFragment {
         path.referPath=""; // 前向页面主路径
         path.referPageName=""; // 前向页面名称
         path.referPageId=""; // 前向页面ID
-//        Log.d("===上报传参==",jsonObject.toString()+"=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPoint("leave_wxapp_page","leave_wxapp_page",jsonObject.toString(),path);
     }
 
