@@ -480,10 +480,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
 //                }
 //                goToShopDetail(operateType, detailInfo);
                 break;
-            case R.id.btn_confirm_order:
-                // 确认收货
-                doConfirmOrder(detailInfo.getOrderCode());
-                break;
+
             case R.id.btn_contract_service:
             case R.id.ll_right:
 
@@ -499,10 +496,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
                 }
                 break;
 
-            case R.id.btn_refund_detail:
-                //调用接口，跳转退款详情，或者售后列表
-                checkRefundNum(orderCode);
-                break;
+
             case R.id.btn_apply_after_sales:
                 startWithPop(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
                 break;
@@ -538,11 +532,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
                 //查询到家订单，配送详情
                 start(DistributionFragment.newInstance(orderId,extField1));
                 break;
-            case R.id.btn_logistics_track:
-            case R.id.tv_more_details:
-                //查询物流轨迹
-                showLogisticsTrackPopup(detailInfo);
-                break;
+
             case R.id.iv_goback:
                 pop();
                 if(detailInfo!=null){
@@ -1188,41 +1178,6 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
     }
 
 
-    /**
-     * 退款详情 - 请求 售后列表
-     */
-    @SuppressLint("CheckResult")
-    private void checkRefundNum(String orderNo) {
-        Map<String, Object> options = new HashMap<>();
-        Map<String, Object> filters = new HashMap<>();
-        filters.put("orderCode", orderNo);
-        options.put("limit", "99");
-        options.put("page", 1);
-        options.put("filters", filters);
-        options.put("platformId", "3");
-
-        RetrofitClient.getInstance().getNewApiService()
-                .soReturnList(options)
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    hideLoading();
-                    if (result.getData().size() == 1) {
-                        String returnCode = result.getData().get(0).getReturnCode();
-                        AfterSalesBean.Data data = result.getData().get(0);
-                        //start(RefundDetailFragment.newInstance(returnCode));
-                        start(RefundDetailFragment.newInstance(returnCode, data.getCourierNumber(),
-                                data.getLogisticsCompany(), data.getLogisticsCompanyId(), data.getReturnProduct().get(0).getProductPicPath(), data.getSendBackStatusStr()));
-                    } else if (result.getData().size() > 1) {
-                        start(OrderRelationAfterSalesListFragment.newInstance(orderNo));
-                    }
-                }, throwable -> {
-                    hideLoading();
-                    showToast(throwable.getMessage());
-                });
-    }
-
     @Override
     protected int getLayoutId() {//详情layout
         return R.layout.platform_order_detail_fragment;
@@ -1399,8 +1354,8 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
                     }
 
                 }else {
+                    StatusTopBar(false);
                     if(ly_title_bar!=null){
-                        StatusTopBar(false);
                         ly_title_bar.setBackgroundColor(Color.parseColor("#F3F5F6"));
                     }
                 }
@@ -1414,7 +1369,6 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
 
         recy_imageView.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.HORIZONTAL,false));
         getGoodList();
-        getShowPopup();
     }
     private UiSettings uiSettings;
     private void initMapView(){
@@ -1436,29 +1390,6 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
 
     }
 
-    //准时宝信息
-    private void getTimeoutFlag() {
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getTimeoutFlag(storeId + "")
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    if (result != null && result.getData() != null && !result.getData().isEmpty()) {
-                        ll_ji_ji_bao.setVisibility(View.VISIBLE);
-                        String content = "";
-                        for (JiJiBaoBean.Data data : result.getData()) {
-                            content = content + "超时" + PriceUtils.zHuan2String(data.getPeriod()) + "分钟赔" + "<font color=\"#FF2942\">" + PriceUtils.zHuan2String(data.getFaceValue()) + "元优惠券" + "</font>" + "，";
-                        }
-                        tv_ji_ji_bao.setText(Html.fromHtml(content.substring(0, content.length() - 1)));
-                    } else {
-                        ll_ji_ji_bao.setVisibility(View.GONE);
-                    }
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onOrderEvent(OrderButtonEvent event) {
@@ -1734,35 +1665,6 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         return baseRVAdapter;
     }
 
-    /**
-     * 订单详情接口调用
-     */
-    @SuppressLint("CheckResult")
-    private void getShowPopup() {
-        Map<String, Object> options = new HashMap<>();
-        options.put("activityCode", "202204141654210021");
-        options.put("orderCode", orderCode);
-        showLoading();
-        RetrofitClient.getInstance().getNewApiService()
-                .getShowPopup(options)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    paymentResultPopBean = result;
-                    hideLoading();
-                    if ("0".equals(paymentResultPopBean.getCode()) & "true".equals(paymentResultPopBean.getData().getShowFlag())) {
-                        orderDetailRedPackageFragment.setVisibility(View.VISIBLE);
-                    } else {
-                        orderDetailRedPackageFragment.setVisibility(View.GONE);
-                    }
-                }, throwable -> {
-//                    orderDetailRedPackageFragment.setVisibility(View.GONE);
-                    hideLoading();
-//                    ToastUtil.alert(getContext(), "系统异常！");
-                    Timber.e(throwable, throwable.getMessage());
-                });
-
-    }
 
 
     /**
@@ -2703,59 +2605,10 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
     }
 
 
-    /**
-     * 确认收货
-     *
-     * @param orderNo 订单id
-     */
-    @SuppressLint("CheckResult")
-    private void doConfirmOrder(String orderNo) {
-        new PromptNewPopup(getContext())
-                .setImg()
-                .setContent("确定是否已收到货？")
-                .setLeftText("取消")
-                .setRightText("确定")
-                .withRightClick(v -> {
-                    showLoading();
-
-                    RetrofitClient.getInstance()
-                            .getNewApiService()
-                            .confirmReceived(orderNo, "3")
-                            .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                            .observeOn(AndroidSchedulers.mainThread())
-                            .subscribeOn(Schedulers.io())
-                            .subscribe(result -> {
-                                hideLoading();
-                                showToast("确认收货成功");
-                                getGoodList();
-                                EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, orderNo));
-                            }, throwable -> {
-                                hideLoading();
-                                Timber.e(throwable, throwable.getMessage());
-                            });
-
-                }, true)
-                .showPopupWindow();
-    }
-
-
 
 
     String consigneeInformation;
 
-    /**
-     * 查询物流
-     *
-     * @param item
-     */
-    private void showLogisticsTrackPopup(OrderListBean.Data item) {
-        //不知道为啥要有一个orders数组，取第一个吧
-        OrderListBean.Orders ordersBean = item.getOrders().get(0);
-        String orderCode = ordersBean.getOrderCode();
-        consigneeInformation = item.getGoodReceiverName() + "," + item.getGoodReceiverMobile() + "," + item.getGoodReceiverAddress();
-        LogisticsTracePopup logisticsTracePopup = new LogisticsTracePopup(getContext(), this, orderCode, codeList, consigneeInformation);
-        logisticsTracePopup.showPopupWindow();
-    }
 
     public String zHuan(double f) {
         DecimalFormat df = new DecimalFormat("#.00");
@@ -3059,14 +2912,6 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
                 });
     }
 
-
-
-    /**
-     * 将后台返回的base64格式的数据转为bitmap格式
-     */
-    public void getCardPicUrl(String url) {
-        shareCardUrl = url;
-    }
 
 
     /**

@@ -363,8 +363,6 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                             //goodsReturnType 寄回方式 0 前往门店退货 ,1 上门取货
                             //returnStatus  退货状态 4000 待审核；4010 审核通过；4020 审核不通过；4030 待验货；4040 验货通过；4041 验货不通过；4099 已完成；9000 已关闭
                             if (orderdetailreturnBean.getCode().equals("0")) {
-
-
                                 tv_apply.setVisibility(View.GONE);
                                 ctl_apply.setVisibility(View.GONE);
                                 actualReturnExtField1 = orderdetailreturnBean.getData().getActualReturnExtField1();
@@ -372,9 +370,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 orderCode = orderdetailreturnBean.getData().getOrderCode();
                                 returnStatus = orderdetailreturnBean.getData().getReturnStatus();
                                 ShStoreId=orderdetailreturnBean.getData().getStoreId();
-                                if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getReturnStatus())){
-                                    Log.d("====--->Myorderdetail", orderdetailreturnBeandto.getExtField1()+"===getReturnStatus==" + orderdetailreturnBean.getData().getReturnStatus() + ",getType=" + orderdetailreturnBean.getData().getType() + "," + ",getGoodsReturnType=" + orderdetailreturnBean.getData().getGoodsReturnType());
-                                }
+
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("4000")) {
                                     tv_arrivestorestarttime.setVisibility(View.GONE);
                                     tv_apply.setText("取消申请");
@@ -526,6 +522,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                        orderdetailreturnBean.getData().getReturnProduct().get(0).setOrderSource(orderdetailreturnBean.getData().getOrderSource());
                                    }
                                     returnProductList.addAll(orderdetailreturnBean.getData().getReturnProduct());
+                                    returnProductList1.clear();
                                     if (orderdetailreturnBean.getData().getReturnProduct().size() > 3) {
                                         for (int index = 0; index < 3; index++) {
                                             returnProductList1.add(orderdetailreturnBean.getData().getReturnProduct().get(index));
@@ -773,7 +770,6 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 if (commonResultBean.getCode().equals("0")) {
                                     tv_arrivestorestarttime.setText(selectTimeResult);
                                     tv_arrivestorestarttime.setVisibility(View.VISIBLE);
-
                                     getmyorderdetailOrderCode();
 
 
