@@ -58,6 +58,7 @@ import cn.walmart.app.wemmodel.EntryTerm;
 import cn.walmart.app.wemmodel.ResultCode;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.SignEntry;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.AuthEvent;
 import cn.walmart.app.wemmodel.event.LoginSuccessEvent;
@@ -349,26 +350,36 @@ public class LoginActivity extends HyperBaseActivity {
      * 登录上报
      */
     private void upLoginEventPoint(String status,String is_first_time,String invite_user,String error){
-        org.json.JSONObject jsonObject=new org.json.JSONObject();
-        try {
-            jsonObject.put("status",status+"");//成功：success，失败：fail
-            jsonObject.put("is_first_time",is_first_time);//是否首次登录（新注册用户）：yes/no，账号注销后再次登录也算首次。
-            if(!TextUtils.isEmpty(unionLoginId)){
-                jsonObject.put("union_id",unionLoginId);//微信用户id，微信授权登录时上报
-                jsonObject.put("open_id",open_id);//微信open_id，微信授权登录时上报
-                jsonObject.put("type","wechat");//"账号登录：wechat 微信登录：account"
+//        org.json.JSONObject jsonObject=new org.json.JSONObject();
+//        try {
+//            jsonObject.put("status",status+"");//成功：success，失败：fail
+//            jsonObject.put("is_first_time",is_first_time);//是否首次登录（新注册用户）：yes/no，账号注销后再次登录也算首次。
+//            if(!TextUtils.isEmpty(unionLoginId)){
+//                jsonObject.put("union_id",unionLoginId);//微信用户id，微信授权登录时上报
+//                jsonObject.put("open_id",open_id);//微信open_id，微信授权登录时上报
+//                jsonObject.put("type","wechat");//"账号登录：wechat 微信登录：account"
+//
+//            }else {
+//                jsonObject.put("type","account");//"账号登录：wechat 微信登录：account"
+//
+//            }
+//
+//            jsonObject.put("invite_code",Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());//用户注册或登录时填写成功的邀请码
+//            jsonObject.put("invite_user",invite_user);//通过活动裂变带来的新注册用户，上报邀请人的user_id
+//            jsonObject.put("error",error);//登录失败原因：待开发侧补充失败类型枚举
+//
+//        } catch (JSONException e) {
+//            throw new RuntimeException(e);
+//        }
+        ParamExt paramExt=new ParamExt();
+        paramExt.setStatus(status);
+        if(!TextUtils.isEmpty(unionLoginId)){
+            paramExt.setUnion_id(unionLoginId);
+            paramExt.setOpen_id(open_id);
+            paramExt.setType("wechat");
 
-            }else {
-                jsonObject.put("type","account");//"账号登录：wechat 微信登录：account"
-
-            }
-
-            jsonObject.put("invite_code",Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());//用户注册或登录时填写成功的邀请码
-            jsonObject.put("invite_user",invite_user);//通过活动裂变带来的新注册用户，上报邀请人的user_id
-            jsonObject.put("error",error);//登录失败原因：待开发侧补充失败类型枚举
-
-        } catch (JSONException e) {
-            throw new RuntimeException(e);
+        }else {
+            paramExt.setType("account");
         }
         Path path=new Path();
         path.pageUrl=getClass().getName(); // 页面路径
@@ -379,8 +390,8 @@ public class LoginActivity extends HyperBaseActivity {
         path.referPath=""; // 前向页面主路径
         path.referPageName=""; // 前向页面名称
         path.referPageId=""; // 前向页面ID
-        Log.d("===进入上报传参==",jsonObject.toString()+"=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPoint("return_status","return_login_status",jsonObject.toString(),path);
+        Log.d("===进入上报传参==",new Gson().toJson(paramExt)+"=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageViewPoint(true,path,paramExt);
 
 
 
