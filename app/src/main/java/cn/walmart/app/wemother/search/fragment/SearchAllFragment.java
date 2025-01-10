@@ -235,7 +235,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
         startTime = System.currentTimeMillis();
 
-        ParamExt paramExt=new ParamExt();
+        ParamExt paramExt = new ParamExt();
         paramExt.setIs_newly_open("true");
         Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
         BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, paramExt, path);
@@ -464,7 +464,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
         startTime = System.currentTimeMillis();
 
-        ParamExt paramExt=new ParamExt();
+        ParamExt paramExt = new ParamExt();
         paramExt.setIs_newly_open("false");
 
         Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
@@ -478,7 +478,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         super.onSupportInvisible();
         startTime = System.currentTimeMillis();
 
-        ParamExt paramExt=new ParamExt();
+        ParamExt paramExt = new ParamExt();
         paramExt.setStay_time(System.currentTimeMillis() - startTime);
         Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
         BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.leave_wxapp_page, BuriedPointConstant.leave_wxapp_page, paramExt, path);
@@ -537,12 +537,12 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 return;
             }
             GoodsDetailFragment.startFragment(this, String.valueOf(item.mpId));
-
-
             RecommendService recommendService = new RecommendService();
-            recommendService.setAlg_id(item.recommendService.algId);
-            recommendService.setRequest_id(item.recommendService.requestId);
-            recommendService.setTrace_id(item.recommendService.traceId);
+            if (item.recommendService != null) {
+                recommendService.setAlg_id(item.recommendService.algId);
+                recommendService.setRequest_id(item.recommendService.requestId);
+                recommendService.setTrace_id(item.recommendService.traceId);
+            }
             ParamExt data = new ParamExt();
             data.setComponent_id("search_goods_result");
             data.setComponent_name("商品搜索结果");
@@ -557,7 +557,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             data.setSpu_name(item.spuName);
             data.setRecommend_service(recommendService);
             data.setOriginal_price(item.strikeThroughPrice == null ? null : item.strikeThroughPrice);
-            data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax);
+            data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
 //            ParamExt data = new ParamExt(, "商品搜索结果", "", String.valueOf(item.mpId), item.mpName, position, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax,null,recommendService,null,null,null,null,null,null);
 
             Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
@@ -583,9 +583,11 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 );
 
                 RecommendService recommendService = new RecommendService();
-                recommendService.setAlg_id(item.recommendService.algId);
-                recommendService.setRequest_id(item.recommendService.requestId);
-                recommendService.setTrace_id(item.recommendService.traceId);
+                if (item.recommendService != null) {
+                    recommendService.setAlg_id(item.recommendService.algId);
+                    recommendService.setRequest_id(item.recommendService.requestId);
+                    recommendService.setTrace_id(item.recommendService.traceId);
+                }
                 ParamExt data = new ParamExt();
                 data.setComponent_id("search_goods_result");
                 data.setComponent_name("商品搜索结果");
@@ -600,7 +602,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 data.setSpu_name(item.spuName);
                 data.setRecommend_service(recommendService);
                 data.setOriginal_price(item.strikeThroughPrice == null ? null : item.strikeThroughPrice);
-                data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax);
+                data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
 //                ParamExt data = new ParamExt("search_goods_result", "商品搜索结果", mKeyword, "search_type", String.valueOf(item.mpId), item.mpName, position, "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax,null,null,null,null,null,null,null,null);
                 Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
                 BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_add_to_cart, BuriedPointConstant.name_add_to_cart, data, path);
@@ -787,10 +789,13 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         if (firstVisibleItemPosition > -1 && firstVisibleItemPosition < lastVisibleItemPosition && lastVisibleItemPosition < mAdapter.getItemCount()) {
             for (int position = firstVisibleItemPosition; position < lastVisibleItemPosition; position++) {
                 CategoryProductEntity item = mAdapter.getItem(position);
+
                 RecommendService recommendService = new RecommendService();
-                recommendService.setAlg_id(item.recommendService.algId);
-                recommendService.setRequest_id(item.recommendService.requestId);
-                recommendService.setTrace_id(item.recommendService.traceId);
+                if (item.recommendService != null) {
+                    recommendService.setAlg_id(item.recommendService.algId);
+                    recommendService.setRequest_id(item.recommendService.requestId);
+                    recommendService.setTrace_id(item.recommendService.traceId);
+                }
                 ParamExt data = new ParamExt();
                 data.setComponent_id("search_goods_result");
                 data.setComponent_name("商品搜索结果");
@@ -805,7 +810,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 data.setSpu_name(item.spuName);
                 data.setRecommend_service(recommendService);
                 data.setOriginal_price(item.strikeThroughPrice == null ? null : item.strikeThroughPrice);
-                data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax);
+                data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
 //                ParamExt data = new ParamExt("search_goods_result", "商品搜索结果", mKeyword, "search_type", String.valueOf(item.mpId), item.mpName, position, "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax,null,null,null,null,null,null,null,null);
                 Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
                 BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, data, path);

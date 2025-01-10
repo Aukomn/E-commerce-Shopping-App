@@ -699,9 +699,11 @@ public class CategoryFragment extends BaseFragment {
                 threeBean = new SecondaryCategoryEntity();
             }
             RecommendService recommendService = new RecommendService();
-            recommendService.setAlg_id(item.recommendService.algId);
-            recommendService.setRequest_id(item.recommendService.requestId);
-            recommendService.setTrace_id(item.recommendService.traceId);
+            if (item.recommendService != null) {
+                recommendService.setAlg_id(item.recommendService.algId);
+                recommendService.setRequest_id(item.recommendService.requestId);
+                recommendService.setTrace_id(item.recommendService.traceId);
+            }
             ParamExt data = new ParamExt("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), item.deliveryType, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", item.spuId, item.spuName, item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax, String.valueOf(params.getSortBy()), recommendService, String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
             Path path;
             if (showBack) {
@@ -930,9 +932,11 @@ public class CategoryFragment extends BaseFragment {
             for (int position = firstVisibleItemPosition; position < lastVisibleItemPosition; position++) {
                 CategoryProductEntity item = productAdapter.getItem(position);
                 RecommendService recommendService = new RecommendService();
-                recommendService.setAlg_id(item.recommendService.algId);
-                recommendService.setRequest_id(item.recommendService.requestId);
-                recommendService.setTrace_id(item.recommendService.traceId);
+                if (item.recommendService != null) {
+                    recommendService.setAlg_id(item.recommendService.algId);
+                    recommendService.setRequest_id(item.recommendService.requestId);
+                    recommendService.setTrace_id(item.recommendService.traceId);
+                }
                 ParamExt data = new ParamExt("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), item.deliveryType, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", item.spuId, item.spuName, item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax, String.valueOf(params.getSortBy()), recommendService, String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
                 Path path;
                 if (showBack) {
