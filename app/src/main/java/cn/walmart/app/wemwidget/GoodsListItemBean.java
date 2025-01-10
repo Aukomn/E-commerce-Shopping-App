@@ -1,12 +1,7 @@
 package cn.walmart.app.wemwidget;
 
 import androidx.annotation.Nullable;
-
-import androidx.annotation.Nullable;
-
 import java.util.List;
-
-import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
 
 public class GoodsListItemBean {
     private long id;
@@ -30,18 +25,9 @@ public class GoodsListItemBean {
 
     private int addNum;//加购数量
     private String sellingPoints;
-    private int upcType;
     private String spuId;
     private String spuName;
     private RecommendService recommendService;
-
-    public int getUpcType() {
-        return upcType;
-    }
-
-    public void setUpcType(int upcType) {
-        this.upcType = upcType;
-    }
 
     public String getSpuId() {
         return spuId;
