@@ -151,6 +151,9 @@ public interface Constant {
         String KEY_SEARCH_RECORD = "searchHistory";
 
         String KEY_ENVIRONMENT_SWITCHING = "KEY_ENVIRONMENT_SWITCHING";
+
+        String KEY_APP_VERSION = "key_app_version";
+
     }
 
     interface permissionDialog {

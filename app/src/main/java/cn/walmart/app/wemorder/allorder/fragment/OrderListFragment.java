@@ -47,6 +47,8 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -63,6 +65,8 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.AddCartReq;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemorder.TipsClass;
@@ -97,6 +101,8 @@ import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.wemwidget.YJGLoadMoreView;
@@ -380,8 +386,26 @@ public class OrderListFragment extends BaseFragment {
                 networkErrorLayout.setVisibility(View.VISIBLE);
             }
         });
-
+        upStarEventPoint();
     }
+
+    /**
+     * 进入页面上报
+     */
+    private void upStarEventPoint(){
+
+        Path path=new Path();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.orderList; // 页面主路径
+        path.pageName="订单列表"; // 页面名称
+        path.pageId=""+orderTradeType; // 页面ID
+        path.referPageUrl=""; // 前向页面路径
+        path.referPath=""; // 前向页面主路径
+        path.referPageName=""; // 前向页面名称
+        path.referPageId=""; // 前向页面ID
+        BuriedPointUtil.getInstance().addPageViewPoint(true,path,null);
+    }
+
 
     private final List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDts = new ArrayList<>();
 
@@ -1322,7 +1346,9 @@ public class OrderListFragment extends BaseFragment {
                                     hideLoading();
                                     EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, orderNo));
                                     if(!isCheckedAdd){
-                                        showToast(result.getMessage());
+//                                        showToast(result.getMessage());
+                                        showToast("订单已取消");
+
                                     }
 //
                                 }, throwable -> {

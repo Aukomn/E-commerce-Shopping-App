@@ -59,7 +59,11 @@ import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
+import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
+import com.karumi.dexter.listener.single.BasePermissionListener;
+import com.karumi.dexter.listener.single.CompositePermissionListener;
+import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.wanglu.photoviewerlibrary.PhotoViewer;
 import com.zhihu.matisse.Matisse;
@@ -70,6 +74,7 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
@@ -80,6 +85,7 @@ import java.io.InputStream;
 import java.lang.reflect.Type;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -98,6 +104,8 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.EntryTerm;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.OrderButtonEvent;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemmodel.event.PayEvent;
@@ -113,6 +121,7 @@ import cn.walmart.app.wemusercenter.usercenter.bean.CommentNewAddBean;
 import cn.walmart.app.wemusercenter.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.wemusercenter.usercenter.bean.ShopBiaoQianDataBean;
 import cn.walmart.app.wemusercenter.usercenter.layoutmanage.FlowLayoutNewManager;
+import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.FileUtil;
 import cn.walmart.app.wemutil.GlideUtils;
@@ -122,6 +131,8 @@ import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.SharedPreferencesUtils;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
 import cn.walmart.app.wemwidget.Round8ImageView;
@@ -397,6 +408,50 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         getShopFWBiaoQian(1);
         getShopFWBiaoQian(2);
 //        getSaveData();
+        upStarEventPoint();
+    }
+    /**
+     * 进入页面上报
+     */
+    private void upStarEventPoint(){
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(mParam1);
+        Path path=new Path();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.commentCreate; // 页面主路径
+        path.pageName="发表评价"; // 页面名称
+        path.pageId=""+mParam1; // 页面ID
+        path.referPageUrl=""; // 前向页面路径
+        path.referPath=""; // 前向页面主路径
+        path.referPageName=""; // 前向页面名称
+        path.referPageId=""; // 前向页面ID
+        Log.d("===进入上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageViewPoint(true,path,paramExt);
+    }
+    @Override
+    public void onStop() {
+        super.onStop();
+        upEndEventPoint();
+    }
+    /**
+     * 页面离开上报
+     */
+    private long starTime=System.currentTimeMillis();
+    private void upEndEventPoint(){
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(mParam1);
+        Path path=new Path();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.commentCreate; // 页面主路径
+        path.pageName="发表评价"; // 页面名称
+        path.pageId=mParam1; // 页面ID
+        path.referPageUrl=""; // 前向页面路径
+        path.referPath=""; // 前向页面主路径
+        path.referPageName=""; // 前向页面名称
+        path.referPageId=""; // 前向页面ID
+        Log.d("===离开上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageLeavePoint(path,paramExt);
     }
     protected void hideParentSoftKeyborad(){
         //点空白处隐藏软键盘
@@ -632,8 +687,36 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
 //                                    addImage();
                                     Phootoposition=position;
 
-                                    Log.d("===report=1=","report=="+checkStoragePermission());
-
+                                    Log.d("===report=1=","report=="+checkStoragePermission(getActivity()));
+//                                    final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
+//                                            .with(getView(), "权限被拒绝，请授权后使用")
+//                                            .withOpenSettingsButton(R.string.str_opening)
+//                                            .build();
+//                                    Dexter.withActivity(getActivity())
+//                                            .withPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+//                                            .withListener(new CompositePermissionListener(new BasePermissionListener() {
+//                                                @Override
+//                                                public void onPermissionGranted(PermissionGrantedResponse response) {
+//                                                    super.onPermissionGranted(response);
+//                                                    Matisse.from(getActivity())
+//                                                            .choose(MimeType.ofImage(), false)
+//                                                            .countable(true)
+//                                                            .capture(true)//相机是否使用
+//                                                            .theme(R.style.Matisse_Dracula)
+//                                                            .captureStrategy(new CaptureStrategy(true, "cn.walmart.app.fileprovider", "test"))
+//                                                            .maxSelectable(7- orderlist.get(position).getSelectList().size())
+//                                                            .restrictOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
+//                                                            .thumbnailScale(0.85f)
+//                                                            .imageEngine(new NewGlideEngine())
+//                                                            .showSingleMediaType(true)
+//                                                            .originalEnable(true)
+//                                                            .maxOriginalSize(1)
+//                                                            .autoHideToolbarOnSingleTap(true)
+//                                                            .forResult(Constant.CHOOSE_REQUEST);
+//
+//                                                }
+//                                            }, snackbarOnDeniedPermissionListener))
+//                                            .check();
                                     if ( checkStoragePermission(getActivity())) {
                                         Matisse.from(getActivity())
                                                 .choose(MimeType.ofImage(), false)
@@ -692,7 +775,6 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                                             }
                                         }).showPermissionDialog(PERMISSION_CAMERA);
                                     }
-
 
 
                                 }else {
@@ -1484,9 +1566,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         }
         return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
     }
-    private boolean checkStoragePermission() {
-        return ContextCompat.checkSelfPermission(getActivity(), Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
-    }
+
     @Override
     public void onPermissionsGranted(int requestCode, List<String> perms) {
         Log.d("===perms=1=",checkStoragePermission(getContext())+"=qq="+perms.toString());

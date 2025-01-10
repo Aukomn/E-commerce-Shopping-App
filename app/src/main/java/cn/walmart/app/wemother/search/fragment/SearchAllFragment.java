@@ -42,39 +42,44 @@ import java.util.Objects;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.wemother.shop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 import cn.walmart.app.wemcategory.data.CategoryProductReq;
-import cn.walmart.app.wemutil.constant.SysGlobal;
-import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemcategory.model.CategoryProductEntity;
+import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.wemhome.bean.GoodsDistanceBean;
+import cn.walmart.app.wemmodel.AddCartReq;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.ShareMoneyBean;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
+import cn.walmart.app.wemmodel.viewmodel.GoodsDetailsViewModel;
 import cn.walmart.app.wemother.globalshop.GlobalShopFragment;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemother.group.GroupFragment;
 import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.wemother.shop.bean.DetailPriceNewBean;
-import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.wemother.search.model.CartListBean;
-import cn.walmart.app.wemmodel.AddCartReq;
-import cn.walmart.app.wemmodel.ShareMoneyBean;
-import cn.walmart.app.wemmodel.viewmodel.GoodsDetailsViewModel;
-import cn.walmart.app.wemhome.bean.GoodsDistanceBean;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.event.RefreshSearchResultEvent;
 import cn.walmart.app.wemother.search.helper.IGoodsCallback;
+import cn.walmart.app.wemother.search.model.CartListBean;
 import cn.walmart.app.wemother.search.widget.CustomDrawerPopupView;
 import cn.walmart.app.wemother.search.widget.FilterView;
 import cn.walmart.app.wemother.search.widget.SortPop;
+import cn.walmart.app.wemother.shop.bean.DetailPriceNewBean;
+import cn.walmart.app.wemother.shop.fragment.ArrivalShopCmsFragment;
+import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.wemutil.AddToCartAnimator;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemwidget.BadgeValueTextView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -172,6 +177,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     private GoodsDetailsViewModel detailsViewModel;
     private final CategoryProductReq params = new CategoryProductReq();
     private boolean searchMode = true;//搜索模式，见底后转为，推荐模式
+    private long startTime = 0;
 
     public static SearchAllFragment newInstance(String keyword) {
         return newInstance("", keyword);
@@ -225,6 +231,14 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         searchMode = true;
         params.firstPage();
         params.setKeyword(mKeyword);
+
+        startTime = System.currentTimeMillis();
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setIs_newly_open("true");
+        Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, paramExt, path);
+
     }
 
     @Override
@@ -446,6 +460,27 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             detailsViewModel.getCartCount(SearchAllFragment.this);
             viewModel.refreshCartItemsTagCount(this, mAdapter.getData());
         }
+
+        startTime = System.currentTimeMillis();
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setIs_newly_open("false");
+
+        Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
+
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, paramExt, path);
+
+    }
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        startTime = System.currentTimeMillis();
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setStay_time(System.currentTimeMillis() - startTime);
+        Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.leave_wxapp_page, BuriedPointConstant.leave_wxapp_page, paramExt, path);
     }
 
     /**
@@ -495,12 +530,15 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         recyclerView.addItemDecoration(new SearchAdapter.DividerItemDecoration(mAdapter, marginLeft, lineHeight));
         recyclerView.setAdapter(mAdapter);
 
-        mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
-            CategoryProductEntity entity = mAdapter.getItem(i);
-            if (entity == null || entity.mpId == null) {
+        mAdapter.setOnItemClickListener((baseQuickAdapter, view, position) -> {
+            CategoryProductEntity item = mAdapter.getItem(position);
+            if (item == null || item.mpId == null) {
                 return;
             }
-            GoodsDetailFragment.startFragment(this, String.valueOf(entity.mpId));
+            GoodsDetailFragment.startFragment(this, String.valueOf(item.mpId));
+            ParamExt data = new ParamExt("search_goods_result", "商品搜索结果", mKeyword, "search_type", String.valueOf(item.mpId), item.mpName, position, "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax,null,null,null,null,null,null,null,null);
+            Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_trigger_sku_component, BuriedPointConstant.name_tap_sku_card, data, path);
         });
         mAdapter.setOnAddShoppingListener((item, position) -> {
             AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
@@ -520,6 +558,9 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                         () -> detailsViewModel.addCart(SearchAllFragment.this, params),
                         AddToCartAnimator.TYPE_SEARCH
                 );
+                ParamExt data = new ParamExt("search_goods_result", "商品搜索结果", mKeyword, "search_type", String.valueOf(item.mpId), item.mpName, position, "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax,null,null,null,null,null,null,null,null);
+                Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_add_to_cart, BuriedPointConstant.name_add_to_cart, data, path);
             });
         });
 
@@ -535,6 +576,9 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             @Override
             public void onScrollStateChanged(@NonNull @NotNull RecyclerView recyclerView, int newState) {
                 super.onScrollStateChanged(recyclerView, newState);
+                if (newState == RecyclerView.SCROLL_STATE_IDLE) {
+                    getVisiblePosition();
+                }
             }
 
             @Override
@@ -617,6 +661,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 } else {
                     mAdapter.addData(data);
                 }
+                getVisiblePosition();
             }
         });
 
@@ -688,6 +733,23 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             }
             tv_cart_badge.setVisibility(View.INVISIBLE);
         });
+    }
+
+    private void getVisiblePosition() {
+
+        LinearLayoutManager layoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
+        int firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition();
+        int lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition();
+        Log.e("addOnScrollListener", "firstVisibleItemPosition=" + firstVisibleItemPosition + " &lastVisibleItemPosition=" + lastVisibleItemPosition);
+        if (firstVisibleItemPosition > -1 && firstVisibleItemPosition < lastVisibleItemPosition && lastVisibleItemPosition < mAdapter.getItemCount()) {
+            for (int position = firstVisibleItemPosition; position < lastVisibleItemPosition; position++) {
+                CategoryProductEntity item = mAdapter.getItem(position);
+                ParamExt data = new ParamExt("search_goods_result", "商品搜索结果", mKeyword, "search_type", String.valueOf(item.mpId), item.mpName, position, "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax,null,null,null,null,null,null,null,null);
+                Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, data, path);
+            }
+        }
+
     }
 
     private void search(boolean isLoading) {

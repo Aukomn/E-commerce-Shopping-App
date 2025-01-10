@@ -7,10 +7,12 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.os.SystemClock;
-import android.text.TextUtils;
+import android.util.Log;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.google.gson.JsonSyntaxException;
 
 import java.io.BufferedReader;
@@ -18,11 +20,11 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.security.SecureRandom;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -32,8 +34,11 @@ import java.util.concurrent.Executors;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.buriedpoint.BuriedPoint;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
+import okhttp3.Call;
+import okhttp3.Callback;
+import okhttp3.Response;
 
 /**
  * 处理埋点相关的逻辑的单例
@@ -69,51 +74,109 @@ public class BuriedPointUtil {
 
     private ExecutorService executor;
 
+    private final HashMap<String, HashSet<String>> history = new HashMap<>();
 
-    private final char[] DIGITS = "0123456789".toCharArray();
-    private final char[] UPPERCASE_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".toCharArray();
-    private final char[] LOWERCASE_LETTERS = "abcdefghijklmnopqrstuvwxyz".toCharArray();
+    private long pageViewTime = 0;//浏览页面开始时间毫秒数
 
-
+    private final Gson gson = new Gson();
 
     /**
      * 上报埋点
+     *
      * @param eventType 事件类型
      * @param eventName 事件名称
+     * @param path      页面信息
      */
-    public void addPoint(String eventType, String eventName) {
-        addPoint(eventType, eventName, "");
+    public void addPoint(String eventType, String eventName, Path path) {
+        addPoint(eventType, eventName, null, path);
     }
 
     /**
      * 上报埋点
+     *
      * @param eventType 事件类型
      * @param eventName 事件名称
-     * @param paramExt 扩展字段，必须是json格式
+     * @param paramExt  扩展字段，必须是json格式
+     * @param path      页面信息
      */
-    public void addPoint(String eventType, String eventName, String paramExt) {
+    public void addPoint(String eventType, String eventName, ParamExt paramExt, Path path) {
         BuriedPoint buriedPoint = new BuriedPoint();
         buriedPoint.eventType = eventType;
         buriedPoint.eventName = eventName;
-        if (!TextUtils.isEmpty(paramExt) && isJson(paramExt)) {
-            buriedPoint.paramExt = paramExt;
-        }
+        buriedPoint.paramExt = paramExt;
+
+        addPoint(buriedPoint, path);
+    }
+
+    /**
+     * 上报埋点
+     *
+     * @param buriedPoint 事件对象
+     * @param path        页面信息
+     */
+    private void addPoint(BuriedPoint buriedPoint, Path path) {
+        buriedPoint.setPath(path);
         addPoint(buriedPoint);
     }
 
     /**
-     *  上报埋点
+     * 上报页面浏览埋点
+     */
+    public void addPageViewPoint(boolean isFirst, Path path, ParamExt paramExt) {
+        BuriedPoint buriedPoint = new BuriedPoint();
+        buriedPoint.eventType = BuriedPointConstant.browse_wxapp_page;
+        buriedPoint.eventName = BuriedPointConstant.browse_wxapp_page;
+
+        if (paramExt == null) {
+            paramExt = new ParamExt();
+        }
+        paramExt.setIs_newly_open(isFirst ? "true" : "false");
+        buriedPoint.paramExt = paramExt;
+
+        pageViewTime = System.currentTimeMillis();
+        addPoint(buriedPoint, path);
+    }
+
+    /**
+     * 上报页面离开埋点
+     */
+    public void addPageLeavePoint(Path path, ParamExt paramExt) {
+        BuriedPoint buriedPoint = new BuriedPoint();
+        buriedPoint.eventType = BuriedPointConstant.leave_wxapp_page;
+        buriedPoint.eventName = BuriedPointConstant.leave_wxapp_page;
+        long time = System.currentTimeMillis() - pageViewTime;
+        if (paramExt == null) {
+            paramExt = new ParamExt();
+        }
+        paramExt.setStay_time(time);
+        buriedPoint.paramExt = paramExt;
+        addPoint(buriedPoint, path);
+    }
+
+    public void cleanByPath(String path) {
+        history.put(path, null);
+    }
+
+    /**
+     * 上报埋点
+     *
      * @param buriedPoint 事件对象
      */
-    public void addPoint(BuriedPoint buriedPoint) {
+    private void addPoint(BuriedPoint buriedPoint) {
+        Log.i("aa----", "buriedPoint=" + gson.toJson(buriedPoint));
+
+        if (hasPoint(buriedPoint)) {
+            Log.i("aa----", "被去重的：buriedPoint=" + gson.toJson(buriedPoint));
+
+            return;
+        }
+
         pointList.add(buriedPoint);
         saveToFile(buriedPoint);
         if (!isSending && pointList.size() >= count) {
             listSend();
         }
     }
-
-
 
 
     /**
@@ -166,7 +229,7 @@ public class BuriedPointUtil {
         executor.submit(() -> {
             try {
                 FileWriter writer = new FileWriter(logFile, true); // 设置为追加模式，每次写入新行而不覆盖原有内容
-                writer.write(new Gson().toJson(buriedPoint) + "\n");
+                writer.write(gson.toJson(buriedPoint) + "\n");
                 writer.close();
             } catch (IOException e) {
 
@@ -180,16 +243,43 @@ public class BuriedPointUtil {
             try {
                 BufferedReader reader = new BufferedReader(new FileReader(logFile));
                 String line;
-                Gson gson = new Gson();
                 BuriedPoint buriedPoint;
                 while ((line = reader.readLine()) != null) {
+                    Log.i("aa----", "文件:" + line);
                     buriedPoint = gson.fromJson(line, BuriedPoint.class);
                     pointList.add(buriedPoint);
                 }
                 reader.close();
             } catch (IOException e) {
+                Log.e("aa----", "读取日志文件出错: " + e.getMessage());
             }
         });
+    }
+
+
+    private boolean hasPoint(BuriedPoint buriedPoint) {
+        String shortString = getShort(buriedPoint);
+
+        if (buriedPoint.path == null || buriedPoint.paramExt ==null) {
+            return false;
+        }
+
+        HashSet<String> set = history.get(buriedPoint.path);
+        if (set != null) {
+            if (set.contains(shortString)) {
+                return true;
+            }
+        } else {
+            set = new HashSet<>();
+        }
+        set.add(shortString);
+
+        return false;
+
+    }
+
+    private String getShort(BuriedPoint buriedPoint) {
+        return gson.toJson(buriedPoint.paramExt);
     }
 
 
@@ -215,22 +305,39 @@ public class BuriedPointUtil {
         options.put("param", copiedList);
         options.put("appName", "WMApp");
 
-        RetrofitClient.getInstance()
-                .getBuriedPointApiService()
-                .saveBuriedPointList(options)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result2 -> {
+        Log.i("aa----", "发起请求");
 
-                    if (result2.getCode() == 0) {
+        RetrofitClient.getInstance().sendBuriedPoint(options, new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+                isSending = false;
+                Log.i("aa----", "接口失败了");
+            }
+
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+
+                if (response.code() == 200) {
+                    String json = response.body().string();
+                    Log.i("aa----", "json==" + json);
+                    JsonObject jsonObject = (JsonObject) JsonParser.parseString(json);
+                    Log.i("aa----", "jsonObject==" + jsonObject);
+                    if (jsonObject.get("code").getAsInt() == 0) {
                         // 把本次已经请求过的给移除了
                         remove(copiedList.size());
                         refreshFile();
+                        Log.i("aa----", "接口成功啦");
+                    } else {
+                        Log.i("aa----", "接口异常了");
                     }
-                    isSending = false;
-                }, throwable -> {
-                    isSending = false;
-                });
+                } else {
+                    Log.i("aa----", "请求异常了");
+
+                }
+                isSending = false;
+            }
+        });
+
     }
 
     private void remove(int removeSize) {
@@ -249,7 +356,7 @@ public class BuriedPointUtil {
                 List<BuriedPoint> copiedList = new ArrayList<>(pointList);
                 FileWriter writer = new FileWriter(logFile); // 设置为追加模式，每次写入新行而不覆盖原有内容
                 for (BuriedPoint buriedPoint : copiedList) {
-                    writer.write(new Gson().toJson(buriedPoint) + "\n");
+                    writer.write(gson.toJson(buriedPoint) + "\n");
                 }
                 writer.close();
             } catch (IOException e) {
@@ -265,28 +372,7 @@ public class BuriedPointUtil {
         return sdf.format(currentDate);
     }
 
-    public String generate16BitRandomNumber() {
-        long timestamp = System.currentTimeMillis();
-        SecureRandom random = new SecureRandom();
-        random.setSeed(timestamp);
-
-        StringBuilder sb = new StringBuilder(16);
-        for (int i = 0; i < 16; i++) {
-            int randomValue = random.nextInt(62);  // 总共有10个数字 + 26个大写字母 + 26个小写字母 = 62种可能
-            if (randomValue < 10) {
-                sb.append(DIGITS[randomValue]);
-            } else if (randomValue < 36) {
-                sb.append(UPPERCASE_LETTERS[randomValue - 10]);
-            } else {
-                sb.append(LOWERCASE_LETTERS[randomValue - 36]);
-            }
-        }
-        return sb.toString();
-    }
-
-
     public boolean isJson(String jsonString) {
-        Gson gson = new Gson();
         try {
             JsonElement jsonElement = gson.fromJson(jsonString, JsonElement.class);
             return jsonElement != null;
