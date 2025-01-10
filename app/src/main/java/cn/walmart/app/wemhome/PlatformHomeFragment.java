@@ -113,6 +113,7 @@ import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.PreferenceUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.AllkindTabsPopuWinsow;
 import cn.walmart.app.wemwidget.AnimationNestedScrollView;
@@ -213,7 +214,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     //状态栏颜色
     String statusBarColor;
     //当前状态栏style
-    int statusBarStyle;
+    //int statusBarStyle;
     TemplateVariableBean tabTVB;
     TabAdapterStyle2 mTabAdapter;
     //默认选中的tab项
@@ -1097,7 +1098,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                         bgHomeTop.setImageResource(R.color.color_transparent);
                     } else {
                         mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
-                        Glide.with(getContext()).load(bgImg).into(bgHomeTop);
+                        Glide.with(getContext()).load(bgImg+ "?eo-img.format=webp&eo-img.resize=w/" + ScreenUtils.getScreenWidth()).into(bgHomeTop);
                     }
                     setTopViewStyle(false);
                     String bgColor = ReleasePageBeans.getBgColor();
@@ -1246,7 +1247,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             String backgroundImg = templateVariable.getBackgroundImg();
             if (!StringUtil.isEmpty(backgroundImg)) {
                 hasBackgroundImg = true;
-                Glide.with(this).asBitmap().load(backgroundImg).into(new SimpleTarget<Bitmap>() {
+                Glide.with(this).asBitmap().load(backgroundImg+ "?eo-img.format=webp&eo-img.resize=w/" + ScreenUtils.getScreenWidth()).into(new SimpleTarget<Bitmap>() {
                     @Override
                     public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                         int width = resource.getWidth();
@@ -1260,7 +1261,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                         mSearchBarLy_style_A.setBackground(drawable);
                     }
                 });
-                statusBarStyle = style;
             }
 
             if (backgroundBean != null && !hasBackgroundImg) {
@@ -1473,7 +1473,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             }
 
             if (!StringUtil.isEmpty(backgroundImg)) {
-                Glide.with(getContext()).asBitmap().load(backgroundImg).into(new SimpleTarget<Bitmap>() {
+                Glide.with(getContext()).asBitmap().load(backgroundImg+ "?eo-img.format=webp&eo-img.resize=w/" + ScreenUtils.getScreenWidth()).into(new SimpleTarget<Bitmap>() {
                     @Override
                     public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                         Drawable drawable = new BitmapDrawable(resource);

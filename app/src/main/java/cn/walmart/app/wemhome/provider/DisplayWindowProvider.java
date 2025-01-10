@@ -371,11 +371,10 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 ivName.setVisibility(View.VISIBLE);
                 tvTitle.setText("");
 //                Glide.with(ivName).load(bean.getImg()).into(ivName);
-                int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.dp2px((float) ScreenUtils.getScreenWidth() / 4);
+                int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.getScreenWidth() / 4;
                 Glide.with(mContext).load(bean.getImg() + "?eo-img.format=webp&eo-img.resize=w/" + width)
                         .apply(new RequestOptions()
-                                .transform(transformation)
-                                .placeholder(R.drawable.wem_image_product_placeholder))
+                                .transform(transformation))
                         .into(ivName);
             }else {
                 ivName.setVisibility(View.GONE);
@@ -476,9 +475,15 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             //标题图片和文案同时存在，图片优先
             if (bean.getImg() != null && !bean.getImg().isEmpty()) {
                 //setViewBg(tvTitle, "", bean.getImg(), 2);
+                Transformation<Bitmap> transformation = new RoundedCorners(SizeUtils.dp2px(8));
                 ivName.setVisibility(View.VISIBLE);
                 tvTitle.setText("");
-                Glide.with(ivName).load(bean.getImg()).into(ivName);
+                int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.getScreenWidth() / 2;
+                Glide.with(mContext).load(bean.getImg() + "?eo-img.format=webp&eo-img.resize=w/" + width)
+                        .apply(new RequestOptions()
+                                .transform(transformation))
+                        .into(ivName);
+//                Glide.with(ivName).load(bean.getImg()).into(ivName);
             }else {
                 ivName.setVisibility(View.GONE);
                 tvTitle.setText(bean.getTitleName());
