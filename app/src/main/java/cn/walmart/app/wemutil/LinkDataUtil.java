@@ -33,6 +33,7 @@ import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
 import cn.walmart.app.wemother.search.fragment.SearchAllFragment;
 import cn.walmart.app.wemusercenter.MoneyCardFragment;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.RefBean;
 import cn.walmart.app.wemwidget.dialog.PrivacyBigRoundDialog;
@@ -252,6 +253,110 @@ public class LinkDataUtil {
         }
         viewModel.getBigRoundPrivacy(fragment,data);
 
+    }
+
+    public static String getLinkPagePath(LinkBean bean){
+        String path = "";
+        switch (bean.getType()){
+            case "1":
+                String data = bean.getData();
+                if (!TextUtils.isEmpty(data)) {
+                    if (data.contains("/pages/activity/lucky-turntable")) {
+                        path = BuriedPointConstantPath.bigwheel;
+                    }
+                }
+                break;
+            case "2":
+                path = BuriedPointConstantPath.goodsDetail;
+                break;
+            case "3":
+                path = BuriedPointConstantPath.searchResult;
+                break;
+            case "4":
+                switch (bean.getData()){
+                    case "首页":
+                        path = BuriedPointConstantPath.homePage;
+                        break;
+                    case "分类":
+                        path = BuriedPointConstantPath.classification;
+                        break;
+                    case "购物车":
+                        path = BuriedPointConstantPath.cart;
+                        break;
+                    case "个人中心":
+                        path = BuriedPointConstantPath.userCenter;
+                        break;
+                    case "消息":
+                        path = BuriedPointConstantPath.messageCenter;
+                        break;
+                    case "登录":
+                        path = BuriedPointConstantPath.app_launch;
+                        break;
+                    case "我的订单":
+                        path = BuriedPointConstantPath.orderList;
+                        break;
+                    case "我的钱包":
+                        path = BuriedPointConstantPath.moneySavingCard;
+                        break;
+                }
+                break;
+            case "5":
+                path = BuriedPointConstantPath.classification;
+                break;
+            case "6":
+                path = BuriedPointConstantPath.decorate;
+                break;
+        }
+        return path;
+    }
+    public static String getLinkPageId(LinkBean bean){
+        String id = "";
+        switch (bean.getType()){
+            case "1":
+                String data = bean.getData();
+                if (!TextUtils.isEmpty(data)) {
+                    if (data.contains("/pages/activity/lucky-turntable")) {
+                        int hermesIdIndex = data.indexOf("hermesId=");
+                        if (hermesIdIndex > 0){
+                            String hermesIdStr = data.substring(hermesIdIndex+9);
+                            if (hermesIdStr.contains("&")){
+                                id = hermesIdStr.substring(0,hermesIdStr.indexOf("&"));
+                            }else {
+                                id = hermesIdStr;
+                            }
+                        }
+                    }
+                }
+                break;
+            case "2":
+                List<RefBean> ref = bean.getRef();
+                if (ref != null && ref.size() > 0) {
+                    long mpId = ref.get(0).getMpId();
+                    id = String.valueOf(mpId);
+                }
+                break;
+            case "5":
+                List<RefBean> categoryRef = bean.getRef();
+                if (categoryRef != null && categoryRef.size() > 0) {
+                    String categoryCode = categoryRef.get(0).getCategoryCode();
+                    id = categoryCode;
+                }
+                break;
+            case "6":
+                String pageId = "";
+                if (bean.getRef() != null && !bean.getRef().isEmpty() && !TextUtils.isEmpty(bean.getRef().get(0).getId())) {
+                    pageId = bean.getRef().get(0).getId();
+                }
+                id = pageId;
+                break;
+            case "8":
+                if (bean.getRef() != null && bean.getRef().size() > 0) {
+                    long mpId1 = bean.getRef().get(0).getMpId();
+                    id = String.valueOf(mpId1);
+                }
+                break;
+        }
+        return id;
     }
 
 }

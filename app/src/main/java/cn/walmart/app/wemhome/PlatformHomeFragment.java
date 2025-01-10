@@ -1,5 +1,7 @@
 package cn.walmart.app.wemhome;
 
+import static androidx.recyclerview.widget.RecyclerView.SCROLL_STATE_IDLE;
+import static androidx.recyclerview.widget.RecyclerView.SCROLL_STATE_SETTLING;
 import static cn.walmart.app.wemutil.PermissionsUtils.necessaryPermissions;
 
 import android.Manifest;
@@ -21,6 +23,7 @@ import android.os.Handler;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -93,7 +96,9 @@ import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemhome.widget.RecyclerViewItemHeightDecoration;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
+import cn.walmart.app.wemmodel.event.BuriedPointEvent;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.event.HomeContainerEvent;
 import cn.walmart.app.wemmodel.event.TabSelectEvent;
@@ -115,6 +120,8 @@ import cn.walmart.app.wemutil.PreferenceUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.AllkindTabsPopuWinsow;
 import cn.walmart.app.wemwidget.AnimationNestedScrollView;
 import cn.walmart.app.wemwidget.BadgeValueTextView;
@@ -235,6 +242,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     private boolean isChangeAddressNoRefresh = false;//切换地址是否需要刷新首页
     private SkeletonScreen skeletonScreen;//骨架屏
     PermissionExplainPopup permissionExplainPopup;
+    private boolean isFirst;
 
     public static PlatformHomeFragment newInstance(String id) {
         Bundle args = new Bundle();
@@ -247,6 +255,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        isFirst = true;
         if (getIntentId() != null) {
             isHomeModel = false;
             type = "2";
@@ -343,6 +352,11 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     public void onSupportInvisible() {
         super.onSupportInvisible();
         ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#ffffff").init();
+        if (isHomeModel) {
+            BuriedPointUtil.getInstance().addPageLeavePoint(new Path("", BuriedPointConstantPath.homePage,"",""),null);
+        }else {
+            BuriedPointUtil.getInstance().addPageLeavePoint(new Path("", BuriedPointConstantPath.decorate,"",""),null);
+        }
     }
 
     @Override
@@ -350,6 +364,8 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         super.onSupportVisible();
         ImmersionBar.with(this).titleBar(R.id.titleBar).init();
         if (isHomeModel) {
+            BuriedPointUtil.getInstance().addPageViewPoint(isFirst,
+                    new Path("", BuriedPointConstantPath.homePage,"",""),null);
             setStatusBarColor();
             if (city_name_style_A != null && !StringUtil.isEmpty(ShareInfo.getInstance().getAddress())) {
                 city_name_style_A.setText(ShareInfo.getInstance().getAddress());
@@ -361,12 +377,14 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             }
             setRlNewLocationVisible();
         }else {
+            BuriedPointUtil.getInstance().addPageViewPoint(isFirst,
+                    new Path("", BuriedPointConstantPath.decorate,"",""),null);
             getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);//黑色
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                 getActivity().getWindow().setStatusBarColor(getActivity().getResources().getColor(R.color.white));
             }
         }
-
+        isFirst = false;
         if (ShareInfo.getInstance().isPositionerInited()) {
             if (mCmsHomeAdapter == null || mCmsHomeAdapter.getData().isEmpty() || isChangeAddressNoRefresh) {
                 requestHomeData();
@@ -707,6 +725,16 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         mCmsHomeAdapter.setEnableLoadMore(false);
 //        mCmsHomeAdapter.setHeaderFooterEmpty(false, false);
         mContainerRV.setAdapter(mCmsHomeAdapter);
+        mContainerRV.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
+                super.onScrollStateChanged(recyclerView, newState);
+//                Log.e("aa----", "onScrollStateChanged: "+newState );
+                if (newState == SCROLL_STATE_IDLE){
+                    EventBus.getDefault().post(new BuriedPointEvent(0));
+                }
+            }
+        });
 
 //        mCmsHomeAdapter.setLoadMoreView(new YJGLoadMoreView());
 //        mCmsHomeAdapter.setEnableLoadMore(true);
@@ -1061,6 +1089,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
      */
     @SuppressLint("CheckResult")
     private void getWidgetsInfo(boolean loading, String type, String id) {
+        BuriedPointUtil.getInstance().cleanByPath("path");
         String cityCode = ShareInfo.getInstance().getCityCode();
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();

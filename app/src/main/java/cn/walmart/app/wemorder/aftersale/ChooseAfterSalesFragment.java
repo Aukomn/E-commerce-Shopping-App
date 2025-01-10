@@ -60,6 +60,7 @@ import com.zhihu.matisse.internal.entity.CaptureStrategy;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
+import org.json.JSONException;
 
 import java.io.File;
 import java.io.IOException;
@@ -79,6 +80,8 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.location.CurrentAddressInfo;
 import cn.walmart.app.wemorder.aftersale.adapter.ChooseAfterSalesAdapter;
 import cn.walmart.app.wemorder.aftersale.adapter.SelectPicAdapter;
@@ -101,6 +104,8 @@ import cn.walmart.app.wemutil.NewGlideEngine;
 import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import io.reactivex.Observable;
 import io.reactivex.Observer;
@@ -190,7 +195,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
     public static final String RETURNFLAG = "returnFlag";
     public static final String extField1O = "extField1Order";
     public   String extField1Order="" ;
-
+    private String orderCode;
 
     public static ChooseAfterSalesFragment newInstance(String orderCode, String selectresult, String storeId, String returnFlag ,String extField1) {
         Bundle bundle = new Bundle();
@@ -216,6 +221,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
         if (!EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().register(this);
         }
+        orderCode= getArguments().getString(EXTRA_ORDER_CODE);
         storeaAddressDialog = new StoreaAddressDialog(requireContext());
         iv_goback.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -699,6 +705,51 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
         mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
         storeInfo();
         getmyorderdetailOrderCode();
+        upStarEventPoint();
+    }
+    /**
+     * 进入页面上报
+     */
+    private void upStarEventPoint(){
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(orderCode);
+        Path path=new Path();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.serviceApply; // 页面主路径
+        path.pageName="售后申请"; // 页面名称
+        path.pageId=""+orderCode; // 页面ID
+        path.referPageUrl=""; // 前向页面路径
+        path.referPath=""; // 前向页面主路径
+        path.referPageName=""; // 前向页面名称
+        path.referPageId=""; // 前向页面ID
+        Log.d("===进入上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageViewPoint(true,path,paramExt);
+
+    }
+    @Override
+    public void onStop() {
+        super.onStop();
+        upEndEventPoint();
+    }
+    /**
+     * 页面离开上报
+     */
+    private void upEndEventPoint(){
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(orderCode);
+        Path path=new Path();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.serviceApply; // 页面主路径
+        path.pageName="售后申请"; // 页面名称
+        path.pageId=orderCode; // 页面ID
+        path.referPageUrl=""; // 前向页面路径
+        path.referPath=""; // 前向页面主路径
+        path.referPageName=""; // 前向页面名称
+        path.referPageId=""; // 前向页面ID
+        Log.d("===离开上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageLeavePoint(path,paramExt);
+
     }
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void updateRecyImage(ImageLocalMedia event) {

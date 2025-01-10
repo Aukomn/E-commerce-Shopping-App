@@ -67,7 +67,7 @@ public class GoodsDetailsViewModel extends BaseViewModel {
         params.put("activityPlatform", 2);
         params.put("businessType", 1);
 //        params.put("positioner", ShareInfo.getInstance().getPositioner());
-        params.put("positioner", "2410170000000004-1-0");
+//        params.put("positioner", "2410170000000004-1-0");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getCartCount2(params)

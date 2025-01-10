@@ -29,8 +29,11 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.receiver.ApplicationLifecycleListener;
 import cn.walmart.app.base.receiver.ForegroundChangedReceiver;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.keyboad.KeyboardVisibilityObserver;
@@ -118,7 +121,9 @@ public class App extends Application {
 
         random16();
 
-//        initBuriedPointUtil();
+        initBuriedPointUtil();
+        installPoint();
+
     }
 
     //生成16位随机数 //未登录时传sessionId，登录传ut
@@ -188,7 +193,7 @@ public class App extends Application {
         ScreenUtils.init(this);
     }
 
-    private void initBuriedPointUtil(){
+    private void initBuriedPointUtil() {
 
         try {
             PackageManager packageManager = getPackageManager();
@@ -199,6 +204,25 @@ public class App extends Application {
             }
         } catch (PackageManager.NameNotFoundException e) {
             BuriedPointUtil.getInstance().init();
+        }
+    }
+
+    private void installPoint() {
+        String version = CacheUtil.loadPrefsString(this, Constant.prefs.KEY_APP_VERSION, "");
+        if (TextUtils.isEmpty(version)) {
+            ParamExt paramExt=new ParamExt();
+            paramExt.setInstall_type("first");
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_install
+                    , BuriedPointConstant.app_install
+                    , paramExt, null);
+
+        } else if (!AppUtil.getAppVersionName(this).equals(version)) {
+            ParamExt paramExt=new ParamExt();
+            paramExt.setInstall_type("update");
+
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_install
+                    , BuriedPointConstant.app_install
+                    , paramExt, null);
         }
     }
 

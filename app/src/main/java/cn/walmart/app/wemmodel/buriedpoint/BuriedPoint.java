@@ -78,8 +78,7 @@ public class BuriedPoint {
 
 
     public String traceId; // 请求ID
-    public String paramExt; // 扩展字段，json
-
+    public ParamExt paramExt; // 扩展字段，json
 
     public BuriedPoint() {
         String packageName = App.getInstance().getPackageName();
@@ -114,8 +113,10 @@ public class BuriedPoint {
         sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
 
         if (AccountHelper.getInstance().isLogin()) {
-            userId = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
-            hid = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
+            if( AccountHelper.getInstance().getUserInfo().getData().getUserInfo()!=null){
+                userId = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
+                hid = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
+            }
         }
 
 //        oaid = "";
@@ -142,6 +143,19 @@ public class BuriedPoint {
 
             storeRealId = String.join(",", realId);
             shopRealType = String.join(",", realType);
+        }
+    }
+
+    public void setPath(Path path) {
+        if (path != null) {
+            pageUrl = path.pageUrl;
+            this.path = path.path;
+            pageName = path.pageName;
+            pageId = path.pageId;
+            referPageUrl = path.referPageUrl;
+            referPath = path.referPath;
+            referPageName = path.referPageName;
+            referPageId = path.referPageId;
         }
     }
 
@@ -442,11 +456,19 @@ public class BuriedPoint {
         this.traceId = traceId;
     }
 
-    public String getParamExt() {
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
+    }
+
+    public ParamExt getParamExt() {
         return paramExt;
     }
 
-    public void setParamExt(String paramExt) {
+    public void setParamExt(ParamExt paramExt) {
         this.paramExt = paramExt;
     }
 }
