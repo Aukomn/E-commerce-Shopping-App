@@ -37,6 +37,10 @@ import io.reactivex.subjects.BehaviorSubject;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public abstract class BaseFragment extends SupportFragment implements LifecycleProvider<FragmentEvent> {
+    public String referPageUrl;
+    public String referPath;
+    public String referPageName;
+    public String referPageId;
 
     private final BehaviorSubject<FragmentEvent> lifecycleSubject = BehaviorSubject.create();
 

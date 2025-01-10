@@ -719,10 +719,10 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
         path.path= BuriedPointConstantPath.serviceApply; // 页面主路径
         path.pageName="售后申请"; // 页面名称
         path.pageId=""+orderCode; // 页面ID
-        path.referPageUrl=""; // 前向页面路径
-        path.referPath=""; // 前向页面主路径
-        path.referPageName=""; // 前向页面名称
-        path.referPageId=""; // 前向页面ID
+        path.referPageUrl=""+referPageUrl; // 前向页面路径
+        path.referPath=""+referPath; // 前向页面主路径
+        path.referPageName=""+referPageName; // 前向页面名称
+        path.referPageId=""+referPageId; // 前向页面ID
         Log.d("===进入上报传参==","=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageViewPoint(true,path,paramExt);
 
@@ -743,10 +743,10 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
         path.path= BuriedPointConstantPath.serviceApply; // 页面主路径
         path.pageName="售后申请"; // 页面名称
         path.pageId=orderCode; // 页面ID
-        path.referPageUrl=""; // 前向页面路径
-        path.referPath=""; // 前向页面主路径
-        path.referPageName=""; // 前向页面名称
-        path.referPageId=""; // 前向页面ID
+        path.referPageUrl=""+referPageUrl; // 前向页面路径
+        path.referPath=""+referPath; // 前向页面主路径
+        path.referPageName=""+referPageName; // 前向页面名称
+        path.referPageId=""+referPageId; // 前向页面ID
         Log.d("===离开上报传参==","=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageLeavePoint(path,paramExt);
 
