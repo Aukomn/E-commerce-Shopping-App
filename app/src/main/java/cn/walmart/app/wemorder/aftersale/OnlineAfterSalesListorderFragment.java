@@ -586,11 +586,17 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     try {
                         Log.d("====取消==","=="+"");
                         if (result.isSuccess()){
+//                            String data=result.getData();
+//                            org.json.JSONObject jsonObject=new org.json.JSONObject(data);
+//                            Log.d("====取消==","=="+jsonObject.getString("returnStatusNote"));
+//                            showToast(jsonObject.getString("returnStatusNote"));
                             page=1;
                             dataDTOList.clear();
                             myreverseordercenterquerylist();
                         }else {
-                            showToast(result.getMessage());
+                            if(TextUtils.isEmpty(result.getMessage())){
+                                showToast(result.getMessage());
+                            }
                         }
 
 

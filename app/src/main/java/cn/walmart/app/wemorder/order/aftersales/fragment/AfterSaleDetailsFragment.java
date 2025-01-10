@@ -25,10 +25,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.blankj.utilcode.util.ToastUtils;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.wanglu.photoviewerlibrary.PhotoViewer;
@@ -566,7 +568,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     }else if(baoozhuan>0){
                                         tv_freight.setText("(含" +baozhuangtext+ ")");
                                     }else if(yunfeiPrice>0){
-                                        tv_freight.setText("(含" +baozhuangtext+ ")");
+                                        tv_freight.setText("(含" +yunfeiText+ ")");
                                     }else {
                                         tv_freight.setVisibility(View.GONE);
                                     }
@@ -858,11 +860,17 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 .subscribe(result -> {
                     DialogUtil.dismissYJGLoadingDialog();
                     try {
-                        Log.d("====取消==","=="+result.getMessage());
+                        Log.d("====取消==","=="+new Gson().toJson(result));
                         if (result.isSuccess()){
-                            pop();
+//                            String data=result.getData();
+//                             org.json.JSONObject jsonObject=new org.json.JSONObject(data);
+//                            Log.d("====取消==","=="+jsonObject.getString("returnStatusNote"));
+//                            showToast(jsonObject.getString("returnStatusNote"));
+                            getmyorderdetailOrderCode();
                         }else {
-                            showToast(result.getMessage());
+                            if(TextUtils.isEmpty(result.getMessage())){
+                                showToast(result.getMessage());
+                            }
                         }
 
 
