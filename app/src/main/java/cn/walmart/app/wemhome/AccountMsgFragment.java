@@ -57,6 +57,9 @@ public class AccountMsgFragment extends BaseMsgFragment {
      * 进入页面上报
      */
     private void upStarEventPoint(){
+        if(getPreFragment()!=null){
+            referPageUrl=getPreFragment().getClass().getName();
+        }
         Path path=new Path();
         path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.acountMessage; // 页面主路径

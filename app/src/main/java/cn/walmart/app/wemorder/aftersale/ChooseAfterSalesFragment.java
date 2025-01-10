@@ -711,7 +711,9 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
      * 进入页面上报
      */
     private void upStarEventPoint(){
-
+        if(getPreFragment()!=null){
+            referPageUrl=getPreFragment().getClass().getName();
+        }
         ParamExt paramExt=new ParamExt();
         paramExt.setOrder_id(orderCode);
         Path path=new Path();

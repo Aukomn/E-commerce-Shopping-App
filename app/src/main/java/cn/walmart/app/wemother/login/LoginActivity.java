@@ -121,6 +121,7 @@ public class LoginActivity extends HyperBaseActivity {
      * 进入页面上报
      */
     private void upStarEventPoint(){
+
         Path path=new Path();
         path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.app_launch; // 页面主路径

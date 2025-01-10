@@ -460,6 +460,9 @@ public class PaymentResultFragment extends BaseFragment {
      * 进入页面上报
      */
     private void upStarEventPoint(){
+        if(getPreFragment()!=null){
+            referPageUrl=getPreFragment().getClass().getName();
+        }
         ParamExt paramExt=new ParamExt();
         paramExt.setStatus(status);
         paramExt.setPayment_method(payment_method);

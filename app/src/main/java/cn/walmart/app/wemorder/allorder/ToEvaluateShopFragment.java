@@ -414,7 +414,9 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
      * 进入页面上报
      */
     private void upStarEventPoint(){
-
+        if(getPreFragment()!=null){
+            referPageUrl=getPreFragment().getClass().getName();
+        }
         ParamExt paramExt=new ParamExt();
         paramExt.setOrder_id(mParam1);
         Path path=new Path();

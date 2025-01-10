@@ -671,8 +671,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
      * 进入页面上报
      */
     private void upStarEventPoint(){
-        org.json.JSONObject jsonObject=new org.json.JSONObject();
-
+        if(getPreFragment()!=null){
+            referPageUrl=getPreFragment().getClass().getName();
+        }
         Path path=new Path();
         path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.orderCreate; // 页面主路径
