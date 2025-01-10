@@ -178,7 +178,6 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     private GoodsDetailsViewModel detailsViewModel;
     private final CategoryProductReq params = new CategoryProductReq();
     private boolean searchMode = true;//搜索模式，见底后转为，推荐模式
-    private long startTime = 0;
 
     public static SearchAllFragment newInstance(String keyword) {
         return newInstance("", keyword);
@@ -233,13 +232,11 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         params.firstPage();
         params.setKeyword(mKeyword);
 
-        startTime = System.currentTimeMillis();
-
         ParamExt paramExt = new ParamExt();
-        paramExt.setIs_newly_open("true");
+        paramExt.setKeyword(mKeyword);
         Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, paramExt, path);
 
+        BuriedPointUtil.getInstance().addPageViewPoint(true, path, paramExt);
     }
 
     @Override
@@ -462,26 +459,21 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             viewModel.refreshCartItemsTagCount(this, mAdapter.getData());
         }
 
-        startTime = System.currentTimeMillis();
-
         ParamExt paramExt = new ParamExt();
-        paramExt.setIs_newly_open("false");
-
+        paramExt.setKeyword(mKeyword);
         Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
 
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, paramExt, path);
-
+        BuriedPointUtil.getInstance().addPageViewPoint(false, path, paramExt);
     }
 
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
-        startTime = System.currentTimeMillis();
 
         ParamExt paramExt = new ParamExt();
-        paramExt.setStay_time(System.currentTimeMillis() - startTime);
-        Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.leave_wxapp_page, BuriedPointConstant.leave_wxapp_page, paramExt, path);
+        paramExt.setKeyword(mKeyword);
+        Path  path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
+        BuriedPointUtil.getInstance().addPageLeavePoint(path, paramExt);
     }
 
     /**

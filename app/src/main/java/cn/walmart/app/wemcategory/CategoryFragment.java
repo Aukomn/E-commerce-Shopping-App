@@ -117,7 +117,6 @@ public class CategoryFragment extends BaseFragment {
     private YJGEmptyView emptyView = null;
     @BindView(R.id.relaViewlayout)
     RelativeLayout relaViewlayout;
-    private long startTime = 0;
 
     public static CategoryFragment newInstance(boolean showBack, String categoryCode) {
         CategoryFragment fragment = new CategoryFragment();
@@ -151,17 +150,15 @@ public class CategoryFragment extends BaseFragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        startTime = System.currentTimeMillis();
-
         ParamExt paramExt = new ParamExt();
-        paramExt.setIs_newly_open("true");
+        paramExt.setFrom(showBack ? "categoryTab" : "element");//用户点击底部tab进入分类页：categoryTab，从资源位进入分类页：element
         Path path;
         if (showBack) {
             path = new Path("", BuriedPointConstantPath.classification, "", "");
         } else {
             path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
         }
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, paramExt, path);
+        BuriedPointUtil.getInstance().addPageViewPoint(true, path, paramExt);
     }
 
     @Override
@@ -1126,13 +1123,11 @@ public class CategoryFragment extends BaseFragment {
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
-        startTime = System.currentTimeMillis();
         ImmersionBar.with(this)
                 .titleBar(R.id.ll_top)
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.color_2Effffff)
                 .init();
-
 
         if (isPositionerSuccess) {
             isPositionerSuccess = false;
@@ -1144,15 +1139,14 @@ public class CategoryFragment extends BaseFragment {
         }
 
         ParamExt paramExt = new ParamExt();
-        paramExt.setIs_newly_open("true");
-
+        paramExt.setFrom(showBack ? "categoryTab" : "element");//用户点击底部tab进入分类页：categoryTab，从资源位进入分类页：element
         Path path;
         if (showBack) {
             path = new Path("", BuriedPointConstantPath.classification, "", "");
         } else {
             path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
         }
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, paramExt, path);
+        BuriedPointUtil.getInstance().addPageViewPoint(false, path, paramExt);
     }
 
     @Override
@@ -1160,14 +1154,14 @@ public class CategoryFragment extends BaseFragment {
         super.onSupportInvisible();
 
         ParamExt paramExt = new ParamExt();
-        paramExt.setStay_time(System.currentTimeMillis() - startTime);
+        paramExt.setFrom(showBack ? "categoryTab" : "element");//用户点击底部tab进入分类页：categoryTab，从资源位进入分类页：element
         Path path;
         if (showBack) {
             path = new Path("", BuriedPointConstantPath.classification, "", "");
         } else {
             path = new Path("", BuriedPointConstantPath.classification, "", "", "", BuriedPointConstantPath.homePage, "", "");
         }
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.leave_wxapp_page, BuriedPointConstant.leave_wxapp_page, paramExt, path);
+        BuriedPointUtil.getInstance().addPageLeavePoint(path, paramExt);
     }
 
     private void getProducts() {
