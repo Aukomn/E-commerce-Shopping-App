@@ -31,6 +31,7 @@ public class ParamExt {
     private String target_path;
     private String target_page_id;
     private List<ActivityInfo> activity_info;
+    private List<ParamExtCoupon> coupon;
 
 
     private String tab_1;
@@ -61,6 +62,7 @@ public class ParamExt {
     private String invite_user;
 
     private String type;
+    private String freight_id;
 
     public ParamExt() {
     }
@@ -249,7 +251,6 @@ public class ParamExt {
     }
 
 
-
     public String getCat_id_1() {
         return cat_id_1;
     }
@@ -354,6 +355,14 @@ public class ParamExt {
         this.activity_info = activity_info;
     }
 
+    public List<ParamExtCoupon> getCoupon() {
+        return coupon;
+    }
+
+    public void setCoupon(List<ParamExtCoupon> coupon) {
+        this.coupon = coupon;
+    }
+
     public String getTab_1() {
         return tab_1;
     }
@@ -448,5 +457,13 @@ public class ParamExt {
 
     public String getType() {
         return type;
+    }
+
+    public String getFreight_id() {
+        return freight_id;
+    }
+
+    public void setFreight_id(String freight_id) {
+        this.freight_id = freight_id;
     }
 }
