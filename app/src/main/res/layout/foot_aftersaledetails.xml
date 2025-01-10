@@ -204,7 +204,7 @@
                 android:id="@+id/tv_returnremark"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:text="退款原因"
+                android:text=""
                 android:textColor="@color/color_111314"
                 android:textSize="14dp"
                 app:layout_constraintRight_toRightOf="parent" />
@@ -228,7 +228,7 @@
                 android:gravity="end"
                 android:ellipsize="end"
                 android:layout_height="match_parent"
-                android:text="退款说明"
+                android:text=""
                 android:textColor="@color/color_111314"
                 android:textSize="14dp"
                 app:layout_constraintRight_toRightOf="parent" />
