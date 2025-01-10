@@ -29,7 +29,6 @@ import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.android.flexbox.FlexboxLayout;
-import com.shuyu.gsyvideoplayer.GSYVideoManager;
 import com.shuyu.gsyvideoplayer.listener.GSYSampleCallBack;
 import com.youth.banner.Banner;
 
@@ -86,6 +85,7 @@ public class ModuleProduct {
     int maxPictureCount = 8;
     int videoStart = -1;
     int pictureStart = -1;
+    boolean isFirst = true;
 
 
     public ModuleProduct(HyperBaseFragment fragment, GoodsDetailViewModel viewModel, ModuleProductBinding binding) {
@@ -122,7 +122,7 @@ public class ModuleProduct {
         });
     }
 
-    public void showCouponBottomSheet(){
+    public void showCouponBottomSheet() {
         CouponBottomSheet bottomSheet = new CouponBottomSheet(viewModel);
         bottomSheet.show(fragment.getChildFragmentManager(), "coupon_sheet");
     }
@@ -142,8 +142,8 @@ public class ModuleProduct {
         View inflateCard = View.inflate(fragment.getActivity(), R.layout.show_bottom_limit_desc, null);
 //        inflateCard.setMinimumHeight(ScreenUtil.getDisplayHeight()/3);
         popupWindowCall = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
-        Log.d("===ScreenUtil==","=="+ScreenUtil.getDisplayHeight());
-        popupWindowCall.setHeight(ScreenUtil.getDisplayHeight()/2);
+        Log.d("===ScreenUtil==", "==" + ScreenUtil.getDisplayHeight());
+        popupWindowCall.setHeight(ScreenUtil.getDisplayHeight() / 2);
         popupWindowCall.setFocusable(true);
         popupWindowCall.setOutsideTouchable(true);
         popupWindowCall.setAnimationStyle(R.style.anim_menu_bottombar);
@@ -220,30 +220,17 @@ public class ModuleProduct {
                     @Override
                     public void onPageSelected(int position) {
                         super.onPageSelected(position);
-                        RecyclerView.ViewHolder viewHolder = adapter.getVHMap().get(position);
-                        if (viewHolder instanceof BannerVideoHolder ) {
-                            BannerVideoHolder videoHolder= (BannerVideoHolder) viewHolder;
-                            if (NetworkUtils.isWifiConnected()) {
-                                videoHolder.player.startPlayLogic();
-                            }
-                            videoHolder.player.setVideoAllCallBack(new GSYSampleCallBack() {
-                                @Override
-                                public void onPrepared(String url, Object... objects) {
-                                    super.onPrepared(url, objects);
-//                                    GSYVideoManager.instance().setNeedMute(true);
-                                    banner.stop();
-                                    banner.isAutoLoop(false);
-                                }
+                        Log.i("aa----", "---1111");
+                        resetPlayer( adapter, position);
+                    }
 
-                                @Override
-                                public void onClickBlank(String url, Object... objects) {
-                                    super.onClickBlank(url, objects);
-                                    if (objects.length > 1 && objects[1] instanceof GoodsControlVideo) {
-                                        videoFullWindows(url);
-                                    }
-                                }
-                            });
+                    @Override
+                    public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
+                        super.onPageScrolled(position, positionOffset, positionOffsetPixels);
+                        if (isFirst && position == 0) {
+                            resetPlayer( adapter, position);
                         }
+
                     }
                 });
             } else {
@@ -487,7 +474,7 @@ public class ModuleProduct {
                         cutOffTime = givenDateTimeStr + timeString;
                     } else {
                         givenDateTimeStr = getDayString(givenDateTimeStr, dateFormat);
-                        cutOffTime = givenDateTimeStr + " "+timeString;
+                        cutOffTime = givenDateTimeStr + " " + timeString;
                     }
 
 
@@ -600,5 +587,45 @@ public class ModuleProduct {
         return targetDateFormat.format(date);
     }
 
+
+    private void resetPlayer( BannerMultipleTypesAdapter adapter, int position) {
+        RecyclerView.ViewHolder viewHolder = adapter.getVHMap().get(position);
+        if (viewHolder instanceof BannerVideoHolder) {
+            isFirst = false;
+
+            BannerVideoHolder videoHolder = (BannerVideoHolder) viewHolder;
+            if (NetworkUtils.isWifiConnected()) {
+                videoHolder.player.startPlayLogic();
+                binding.banner.stop();
+                binding.banner.isAutoLoop(false);
+            } else {
+                binding.banner.isAutoLoop(true);
+                binding.banner.start();
+            }
+            videoHolder.player.setVideoAllCallBack(new GSYSampleCallBack() {
+
+                @Override
+                public void onAutoComplete(String url, Object... objects) {
+                    super.onAutoComplete(url, objects);
+                    if (NetworkUtils.isWifiConnected()) {
+                        videoHolder.player.startPlayLogic();
+                        binding.banner.stop();
+                        binding.banner.isAutoLoop(false);
+                    } else {
+                        binding.banner.isAutoLoop(true);
+                        binding.banner.start();
+                    }
+                }
+
+                @Override
+                public void onClickBlank(String url, Object... objects) {
+                    super.onClickBlank(url, objects);
+                    if (objects.length > 1 && objects[1] instanceof GoodsControlVideo) {
+                        videoFullWindows(url);
+                    }
+                }
+            });
+        }
+    }
 
 }
