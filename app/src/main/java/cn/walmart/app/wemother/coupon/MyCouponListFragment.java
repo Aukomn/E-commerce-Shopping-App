@@ -86,7 +86,7 @@ public class MyCouponListFragment extends BaseFragment {
 //                showToast("跳转到优惠券凑单页");
                 MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
                 ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
-                        canUseCouponList.getHermesId() + "", canUseCouponList.getType() + ""));
+                        canUseCouponList.getHermesId() + "", canUseCouponList.getType() + "", canUseCouponList.getTitle()));
             } else if (view.getId() == R.id.viewclick12) {
                 MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
                 if (canUseCouponList.getCouponUsageStatus() == 10) {

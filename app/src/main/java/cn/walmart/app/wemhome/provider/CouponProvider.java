@@ -303,7 +303,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
      */
     private void toCouponGoods(String promotionId, String promotionType, String tagName, String tagDesc){
 //        优惠券凑单
-        mFragment.start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType));
+        mFragment.start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType,tagName));
     }
 
     /**

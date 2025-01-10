@@ -365,7 +365,7 @@ public class H5WebFragment extends BaseFragment {
     }
 
     private void intentCoudan(String promotionId, String promotionType) {
-        start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType));
+        start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType,""));
     }
 
     private void getUT(String callback) {

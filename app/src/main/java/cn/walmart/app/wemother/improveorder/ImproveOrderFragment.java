@@ -68,7 +68,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private static final String EXTRA_THIRD_FRONT_CATE_IDS = "EXTRA_THIRD_FRONT_CATE_IDS";//11必传
     private static final String EXTRA_PROMOTION_ID = "EXTRA_PROMOTION_ID";//8必传
     private static final String EXTRA_PROMOTION_TYPE = "EXTRA_PROMOTION_TYPE";//8必传
-    private static final String EXTRA_PROMOTION_COUPON = "EXTRA_PROMOTION_COUPON";//8必传
+    private static final String EXTRA_PROMOTION_NAME = "EXTRA_PROMOTION_NAME";//8必传
     private static final String EXTRA_PROMOTION_ACTIVITY_INFO = "EXTRA_PROMOTION_ACTIVITY_INFO";//8必传
     private static final String EXTRA_PROMOTION_FREIGHT_ID = "EXTRA_PROMOTION_FREIGHT_ID";//8必传
 
@@ -96,7 +96,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     /**
      * 运费凑单
      */
-    public static ImproveOrderFragment newInstanceDeliverFee(String storeId, long[] thirdCateIds) {
+    public static ImproveOrderFragment newInstanceDeliverFee(String storeId, long[] thirdCateIds, String freight_id) {
         StringBuilder thirdCateId = new StringBuilder();
         if (thirdCateIds != null && thirdCateIds.length > 0) {
             for (long cateId : thirdCateIds) {
@@ -112,54 +112,32 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         bundle.putString(EXTRA_STORE_ID, storeId);
         bundle.putString(EXTRA_STORE_LIST, "");
         bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, thirdCateId.toString());
-        fragment.setArguments(bundle);
-        return fragment;
-    }
-
-    /**
-     * 运费凑单
-     */
-    public static ImproveOrderFragment newInstanceDeliverFee(String storeId, long[] thirdCateIds, String coupon, String activity_info, String freight_id) {
-        StringBuilder thirdCateId = new StringBuilder();
-        if (thirdCateIds != null && thirdCateIds.length > 0) {
-            for (long cateId : thirdCateIds) {
-                thirdCateId.append(cateId);
-                thirdCateId.append(",");
-            }
-        } else {
-            LogUtils.e("Alex", "cateIds参数有误");
-        }
-        ImproveOrderFragment fragment = new ImproveOrderFragment();
-        Bundle bundle = new Bundle();
-        bundle.putString(EXTRA_TYPE, "11");
-        bundle.putString(EXTRA_STORE_ID, storeId);
-        bundle.putString(EXTRA_STORE_LIST, "");
-        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, thirdCateId.toString());
-        bundle.putString(EXTRA_PROMOTION_COUPON, coupon);
-        bundle.putString(EXTRA_PROMOTION_ACTIVITY_INFO, activity_info);
         bundle.putString(EXTRA_PROMOTION_FREIGHT_ID, freight_id);
         fragment.setArguments(bundle);
         return fragment;
     }
 
-    public static ImproveOrderFragment newInstancePromotion(String promotionId, String promotionType) {
+
+    public static ImproveOrderFragment newInstancePromotion(String promotionId, String promotionType, String promotionName) {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "8");
         bundle.putString(EXTRA_PROMOTION_ID, promotionId);
         bundle.putString(EXTRA_PROMOTION_TYPE, promotionType);
+        bundle.putString(EXTRA_PROMOTION_NAME, promotionName);
 
         fragment.setArguments(bundle);
         return fragment;
     }
 
-    public static ImproveOrderFragment newInstancePromotionWithStoreId(String promotionId, String promotionType, String storeId) {
+    public static ImproveOrderFragment newInstancePromotionWithStoreId(String promotionId, String promotionType, String storeId, String activity_info) {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "8");
         bundle.putString(EXTRA_STORE_ID, storeId);
         bundle.putString(EXTRA_PROMOTION_ID, promotionId);
         bundle.putString(EXTRA_PROMOTION_TYPE, promotionType);
+        bundle.putString(EXTRA_PROMOTION_ACTIVITY_INFO, activity_info);
         fragment.setArguments(bundle);
         return fragment;
     }
@@ -208,9 +186,10 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private String improveType;
     private String promotionId;
     private String promotionType;
+    private String promotionName;
     private String storeId;
     private String freight_id;
-    private List<ParamExtCoupon> paramExtCouponList;
+    private List<ParamExtCoupon> paramExtCouponList = new ArrayList<>();
     private List<ActivityInfo> activityInfoList;
     private long startTime = 0;
 
@@ -233,20 +212,20 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 params.setSearchRequestType(8);
                 promotionId = getArguments().getString(EXTRA_PROMOTION_ID);
                 promotionType = getArguments().getString(EXTRA_PROMOTION_TYPE);
+                promotionName = getArguments().getString(EXTRA_PROMOTION_NAME);
                 storeId = getArguments().getString(EXTRA_STORE_ID);
                 params.setPromotionId(promotionId);
                 params.setPromotionType(promotionType);
+                ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
+                paramExtCoupon.setCoupon_id(promotionId);
+                paramExtCoupon.setCoupon_name(promotionName);
+                paramExtCoupon.setStatus(promotionType);
+                paramExtCouponList.add(paramExtCoupon);
                 break;
         }
         freight_id = getArguments().getString(EXTRA_PROMOTION_FREIGHT_ID);
-        String coupon = getArguments().getString(EXTRA_PROMOTION_COUPON);
+
         String activity_info = getArguments().getString(EXTRA_PROMOTION_ACTIVITY_INFO);
-        if (StringUtil.isEmpty(coupon)) {
-            paramExtCouponList = null;
-        } else {
-            paramExtCouponList = GsonUtils.fromJson(coupon, new TypeToken<List<ParamExtCoupon>>() {
-            }.getType());
-        }
         if (StringUtil.isEmpty(activity_info)) {
             activityInfoList = null;
         } else {
