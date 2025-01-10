@@ -539,8 +539,8 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                                     PictureListBean item = new PictureListBean();
                                     LinkBean linkBean = new LinkBean();
                                     item.setImgSrc(jsonObject.has("imgSrc") ? jsonObject.getString("imgSrc") : "");
-                                    linkBean.setData(jsonObject.has("data") ? jsonLinkObject.getString("data") : "");
-                                    linkBean.setType(jsonObject.has("type") ? jsonLinkObject.getString("type") : "");
+                                    linkBean.setData(jsonLinkObject.has("data") ? jsonLinkObject.getString("data") : "");
+                                    linkBean.setType(jsonLinkObject.has("type") ? jsonLinkObject.getString("type") : "");
                                     item.setLink(linkBean);
                                     pictureListBeans.add(item);
 
