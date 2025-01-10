@@ -455,14 +455,22 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         mFragment.hideLoading();
                         isGetGoods = false;
                         if (result == null || result.getListObj() == null || result.getListObj().isEmpty()) {
-                            canLoadMore = false;
+                            if (!TextUtils.isEmpty(result.getSequenceId())){
+                                sequenceId = result.getSequenceId();
+                            }
+                            canLoadMore = result.isHasMore();
                             if (mPageNum == 1 && mGoodsListAdapter != null) {
                                 mGoodsListAdapter.setNewData(null);
                                 mGoodsListAdapter.setEmptyView(R.layout.view_empty_list, recommendGoodsRV);
                             }
+                            if (canLoadMore){
+                                mPageNum++;
+                            }
                             return;
                         }
-                        sequenceId = result.getSequenceId();
+                        if (!TextUtils.isEmpty(result.getSequenceId())){
+                            sequenceId = result.getSequenceId();
+                        }
                         canLoadMore = result.isHasMore();
                         //获取价格再一起显示
                         getPriceStockList(helper, result.getListObj(),temp);

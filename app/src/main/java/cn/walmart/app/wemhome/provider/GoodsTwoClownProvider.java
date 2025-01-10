@@ -181,9 +181,15 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                     .subscribe(result -> {
                         mFragment.hideLoading();
                         if (result == null || result.getListObj() == null || result.getListObj().isEmpty()) {
-                            canLoadMore = false;
+                            if (!TextUtils.isEmpty(result.getSequenceId())){
+                                sequenceId = result.getSequenceId();
+                            }
+                            canLoadMore = result.isHasMore();
                             if (mPageNum == 1 && mGoodsListAdapter != null) {
                                 mGoodsListAdapter.setNewData(null);
+                            }
+                            if (canLoadMore){
+                                mPageNum++;
                             }
                             return;
                         }
