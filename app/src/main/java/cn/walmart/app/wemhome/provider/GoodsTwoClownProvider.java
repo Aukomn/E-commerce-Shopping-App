@@ -346,7 +346,9 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                 if (!TextUtils.isEmpty(data.getStockNum())){
                     bean.setStockNum((int)Double.parseDouble(data.getStockNum()));
                 }
-
+                bean.setSpuId(data.getSpuId());
+                bean.setSpuName(data.getSpuName());
+                //bean.setRecommendService(data.getRecommendService());
                 bean.setMoreStyle(data.getSpuflag() == 1);
                 bean.setShowNewCustomer("1400".equals(data.getHermesType()));
                 bean.setGoodsUnit(data.getUnit());
@@ -538,7 +540,13 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
         paramExt.setUpc(bean.getId()+"");
         paramExt.setUpc_name(bean.getFirstName());
         paramExt.setUpc_index((index+1)+"");
-        paramExt.setUpc_type(0);
+        int upcType = 1;//上架
+        if (bean.getStockNum() == 0){
+            upcType = 3;//售罄
+        }else if (bean.getStockNum() < 0){
+            upcType = 4;//超配
+        }
+        paramExt.setUpc_type(upcType);//售卖状态
         paramExt.setUpc_biztype(bean.getDeliveryType()+"");
         paramExt.setSpu_id(bean.getSpuId());
         paramExt.setSpu_name(bean.getSpuName());

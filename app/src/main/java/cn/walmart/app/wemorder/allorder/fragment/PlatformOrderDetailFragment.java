@@ -573,22 +573,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 break;
 
 
-            case R.id.order_detail_red_package_fragment:
-                PromptReceiveRedEnvelopePopup promptReceiveRedEnvelopePopup = new PromptReceiveRedEnvelopePopup(getContext());
-                promptReceiveRedEnvelopePopup.showPopupWindow();
-                Glide.with(getContext()).load(paymentResultPopBean.getData().getSharePicUrl2()).into(promptReceiveRedEnvelopePopup.tvContentShare);
-                promptReceiveRedEnvelopePopup.setGoodsOnClickListener(new PromptReceiveRedEnvelopePopup.GoodsOnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        if (v.getId() == R.id.tv_content_share) {
-                            showPopShare(orderCode, paymentResultPopBean.getData().getSharePicUrl1(), promptReceiveRedEnvelopePopup);
-                        } else if (v.getId() == R.id.tv_content_close) {
-                            promptReceiveRedEnvelopePopup.dismiss();
-                        }
-                    }
-                });
-                break;
-
             case R.id.order_detail_red_package_close:
                 if (orderDetailRedPackageFragment.getVisibility() != View.GONE) {
                     orderDetailRedPackageFragment.setVisibility(View.GONE);
@@ -1493,27 +1477,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         recy_imageView.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.HORIZONTAL,false));
         getGoodList();
     }
-    /**
-     * 进入页面上报
-     */
-    private void upStarEventPoint(){
-        ParamExt paramExt=new ParamExt();
-        paramExt.setOrder_id(orderCode);
-        paramExt.setOrder_status(orderCode);
 
-
-        Path path=new Path();
-        path.pageUrl=getClass().getName(); // 页面路径
-        path.path= BuriedPointConstantPath.orderList; // 页面主路径
-        path.pageName="订单详情"; // 页面名称
-        path.pageId=""+orderCode; // 页面ID
-        path.referPageUrl=""; // 前向页面路径
-        path.referPath=""; // 前向页面主路径
-        path.referPageName=""; // 前向页面名称
-        path.referPageId=""; // 前向页面ID
-        Log.d("===上报传参==","=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPoint("browse_wxapp_page","browse_wxapp_page",paramExt,path);
-    }
     private UiSettings uiSettings;
     private void initMapView(){
         if (aMap == null) {
@@ -1534,55 +1498,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
     }
 
-
-    //准时宝信息
-    private void getTimeoutFlag() {
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getTimeoutFlag(storeId + "")
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    if (result != null && result.getData() != null && !result.getData().isEmpty()) {
-                        ll_ji_ji_bao.setVisibility(View.VISIBLE);
-                        String content = "";
-                        for (JiJiBaoBean.Data data : result.getData()) {
-                            content = content + "超时" + PriceUtils.zHuan2String(data.getPeriod()) + "分钟赔" + "<font color=\"#FF2942\">" + PriceUtils.zHuan2String(data.getFaceValue()) + "元优惠券" + "</font>" + "，";
-                        }
-                        tv_ji_ji_bao.setText(Html.fromHtml(content.substring(0, content.length() - 1)));
-                    } else {
-                        ll_ji_ji_bao.setVisibility(View.GONE);
-                    }
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
-
-    private void orderArrivalTime() {
-        Map<String, Object> option = new HashMap<>();
-        option.put("orderCode", orderCode);
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .orderArrivalTime(option)
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    if (result != null && result.getData() != null) {
-                        getTimeoutFlag();
-                        String statusStr = result.getData().getStatusStr();
-                        String timeoutMinutes = result.getData().getTimeoutMinutes();
-                        if (!StringUtil.isEmpty(timeoutMinutes) && "1".equals(result.getData().getTimeoutFlag())) {
-                            tv_ji_ji_bao_state.setText("超时" + timeoutMinutes + "分钟  " + statusStr);
-                        } else {
-                            tv_ji_ji_bao_state.setText(statusStr);
-                        }
-                    }
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onOrderEvent(OrderButtonEvent event) {
         if(event.isUpData()){
@@ -1857,33 +1772,52 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         return baseRVAdapter;
     }
 
-
-
-    /* 分享弹窗
+    /**
+     * 进入页面上报
      */
-    private void showPopShare(String getOrderCode, String sharedImageURL, PromptReceiveRedEnvelopePopup promptReceiveRedEnvelopePopup) {
-        UserInfoBean.UserInfo userinfo = null;
-        try {
-            userinfo = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        if (userinfo == null) {
-            return;
-        }
-        String title = userinfo.getNickname() + "给你发红包啦，快来领取吧！ 比比谁最大~";
-        String mSharedContent = "领红包啦";
+    private String order_status;
+    private void upStarEventPoint(){
 
-        Glide.with(getContext()).asBitmap().load(sharedImageURL).into(new SimpleTarget<Bitmap>() {
-            @Override
-            public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                mSharedBitmap = resource;
-                ShareWXHelper.getInstance().shareMimiProgramShopAndRedBackageActive(getContext(), mSharedBitmap, title, mSharedContent, sharedImageURL, getOrderCode);
-            }
-        });
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(orderCode);
+        paramExt.setOrder_status(order_status);
+        Path path=new Path();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.Detail; // 页面主路径
+        path.pageName="订单详情"; // 页面名称
+        path.pageId=""+orderCode; // 页面ID
+        path.referPageUrl=""; // 前向页面路径
+        path.referPath=""; // 前向页面主路径
+        path.referPageName=""; // 前向页面名称
+        path.referPageId=""; // 前向页面ID
+        Log.d("===进入上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageViewPoint(true,path,paramExt);
     }
 
-
+    @Override
+    public void onStop() {
+        super.onStop();
+        upEndEventPoint();
+    }
+    /**
+     * 页面离开上报
+     */
+    private void upEndEventPoint(){
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(orderCode);
+        paramExt.setOrder_status(order_status);
+        Path path=new Path();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.Detail; // 页面主路径
+        path.pageName="订单详情"; // 页面名称
+        path.pageId=orderCode; // 页面ID
+        path.referPageUrl=""; // 前向页面路径
+        path.referPath=""; // 前向页面主路径
+        path.referPageName=""; // 前向页面名称
+        path.referPageId=""; // 前向页面ID
+        Log.d("===离开上报传参==",new Gson().toJson(paramExt)+"=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageLeavePoint(path,paramExt);
+    }
     /**
      * 订单详情数据绑定
      *
@@ -1894,7 +1828,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         final BaseViewHolderExt helper = new BaseViewHolderExt(getRootView());
         final List<OrderListBean.Orders> ordersBeanList = result.getOrders();
-
+        order_status=result.getOrderStatus()+"";
+        upStarEventPoint();
         binding.titleStatus.setText(result.getOrderStatusStr());
         //  //orderStatus: 1010待支付  1050待发货  1060已发货  1070待评价 1999已完成 9000已取消
         binding.actionBtns.btnCancelOrder.setVisibility(View.GONE);
@@ -2196,8 +2131,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
 //        shopPhone.addAll(result.getTelPhones());
         shopKfId = result.getCsTekGroupId();
-
-        Log.d("==留言==","=="+ordersBean.getOrderRemarkUser());
+        //留言
         if (!TextUtils.isEmpty(result.getOrderRemarkUser())) {
             ly_remarkNew.setVisibility(View.VISIBLE);
             tv_remarkNew.setText(result.getOrderRemarkUser());
@@ -2283,7 +2217,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
             }
         }
-        Log.d("====LogisticFlag==","=="+result.getHiddenLogisticFlag());
         if(result.getHiddenLogisticFlag()==1){//是否隐藏物流轨迹  1-是 0-否
             binding.viewDelivery.rootLayout.setVisibility(View.GONE);
         }
@@ -2567,7 +2500,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    Log.d("====物流信息=2=",""+result);
+                    Log.d("====物流信息=2=",""+new Gson().toJson(result));
                     if (result != null && result.code.equals("0")) {
                         tv_peisongren_desc.setText("快递公司："+result.data.orderInfoDelivery.deliverySheetCompanyName);
                         if(result.data.logisticsStatusLogs.size()>0){
@@ -2609,7 +2542,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                 }, throwable -> {
                     hideLoading();
-                    Log.d("====物流信息=getMessage=", throwable.getMessage());
                 });
     }
 
@@ -2933,8 +2865,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 tv_qiqtianwuliyou.setVisibility(View.GONE);
             }
             TextView tv_quehuoMS=helper.getView(R.id.tv_quehuoMS);
-            Log.d("==getLeakGoodsStr=","=="+item.getLeakGoodsStr());
-            if(!TextUtils.isEmpty(item.getLeakGoodsStr())){
+            if(!TextUtils.isEmpty(item.getLeakGoodsStr())){//商品缺货描述
                 tv_quehuoMS.setVisibility(View.VISIBLE);
                 String textcon[]=item.getLeakGoodsStr().split("￥");
                 SpannableString spannableString = new SpannableString(item.getLeakGoodsStr());

@@ -377,7 +377,13 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         paramExt.setUpc(bean.getId()+"");
         paramExt.setUpc_name(bean.getFirstName());
         paramExt.setUpc_index((index+1)+"");
-        paramExt.setUpc_type(bean.getStockNum());
+        int upcType = 1;//上架
+        if (bean.getStockNum() == 0){
+            upcType = 3;//售罄
+        }else if (bean.getStockNum() < 0){
+            upcType = 4;//超配
+        }
+        paramExt.setUpc_type(upcType);
         paramExt.setUpc_biztype(bean.getDeliveryType()+"");
         paramExt.setSpu_id(bean.getSpuId());
         paramExt.setSpu_name(bean.getSpuName());

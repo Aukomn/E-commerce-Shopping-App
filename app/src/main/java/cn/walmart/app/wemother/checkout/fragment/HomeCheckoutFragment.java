@@ -41,6 +41,7 @@ import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chinapay.mobilepayment.activity.MainActivity;
 import com.chinapay.mobilepayment.utils.Utils;
+import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
@@ -52,6 +53,7 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
+import org.json.JSONException;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -62,6 +64,7 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemother.address.model.AddressInfo;
 import cn.walmart.app.wemorder.order.o2ohome.fragment.AgreementInfoFragment;
 import cn.walmart.app.wemorder.order.o2ohome.fragment.HomeSureMultiDetailFragment;
@@ -72,6 +75,8 @@ import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 import cn.walmart.app.wemmodel.event.MainTabSelectEvent;
@@ -611,8 +616,48 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         } else {
             CheckStore();
         }
+        upStarEventPoint();
     }
+    /**
+     * 进入页面上报
+     */
+    private void upStarEventPoint(){
+        org.json.JSONObject jsonObject=new org.json.JSONObject();
 
+        Path path=new Path();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.orderCreate; // 页面主路径
+        path.pageName="订单确认结算"; // 页面名称
+        path.pageId=""; // 页面ID
+        path.referPageUrl=""; // 前向页面路径
+        path.referPath=""; // 前向页面主路径
+        path.referPageName=""; // 前向页面名称
+        path.referPageId=""; // 前向页面ID
+        Log.d("===进入上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageViewPoint(true,path,null);
+    }
+    @Override
+    public void onStop() {
+        super.onStop();
+        upEndEventPoint();
+    }
+    /**
+     * 页面离开上报
+     */
+    private void upEndEventPoint(){
+
+        Path path=new Path();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.orderCreate; // 页面主路径
+        path.pageName="购物车"; // 页面名称
+        path.pageId=""; // 页面ID
+        path.referPageUrl=""; // 前向页面路径
+        path.referPath=""; // 前向页面主路径
+        path.referPageName=""; // 前向页面名称
+        path.referPageId=""; // 前向页面ID
+        Log.d("===离开上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageLeavePoint(path,null);
+    }
 
     /**
      * 初始化监听

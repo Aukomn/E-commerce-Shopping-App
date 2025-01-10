@@ -52,6 +52,14 @@ public class ParamExt {
     private String order_id;
 
     private String order_status;
+    private String status;
+    private String payment_method;
+    private String error;
+    private String union_id;
+    private String open_id;
+    private String invite_code;
+    private String invite_user;
+
     private String type;
 
     public ParamExt() {
@@ -80,6 +88,61 @@ public class ParamExt {
         this.cat_name_3 = cat_name_3;
     }
 
+    public String getUnion_id() {
+        return union_id;
+    }
+
+    public void setUnion_id(String union_id) {
+        this.union_id = union_id;
+    }
+
+    public String getOpen_id() {
+        return open_id;
+    }
+
+    public void setOpen_id(String open_id) {
+        this.open_id = open_id;
+    }
+
+    public String getInvite_code() {
+        return invite_code;
+    }
+
+    public void setInvite_code(String invite_code) {
+        this.invite_code = invite_code;
+    }
+
+    public String getInvite_user() {
+        return invite_user;
+    }
+
+    public void setInvite_user(String invite_user) {
+        this.invite_user = invite_user;
+    }
+
+    public String getPayment_method() {
+        return payment_method;
+    }
+
+    public void setPayment_method(String payment_method) {
+        this.payment_method = payment_method;
+    }
+
+    public String getError() {
+        return error;
+    }
+
+    public void setError(String error) {
+        this.error = error;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
 
     public String getComponent_id() {
         return component_id;

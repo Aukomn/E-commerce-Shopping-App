@@ -9,13 +9,17 @@ import androidx.annotation.IntDef;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import com.amap.api.maps2d.model.LatLng;
+import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -308,19 +312,13 @@ public class OrderFragment extends BaseFragment {
     @Override
     public void onStop() {
         super.onStop();
-        Log.d("===上报传参==","==离开=="+"==");
         upEndEventPoint();
     }
 
     /**
      * 订单列表离开上报
      */
-    private long starTime=System.currentTimeMillis();
     private void upEndEventPoint(){
-
-        ParamExt paramExt=new ParamExt();
-        paramExt.setStay_time(System.currentTimeMillis()-starTime);
-
         Path path=new Path();
         path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.orderList; // 页面主路径
@@ -330,8 +328,7 @@ public class OrderFragment extends BaseFragment {
         path.referPath=""; // 前向页面主路径
         path.referPageName=""; // 前向页面名称
         path.referPageId=""; // 前向页面ID
-//        Log.d("===上报传参==",jsonObject.toString()+"=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPoint("leave_wxapp_page","leave_wxapp_page",paramExt,path);
+        BuriedPointUtil.getInstance().addPageLeavePoint(path,null);
     }
 
 }
