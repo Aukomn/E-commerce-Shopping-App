@@ -15,6 +15,8 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.blankj.utilcode.util.GsonUtils;
+import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
@@ -34,6 +36,14 @@ import cn.walmart.app.wemcart.fragment.CartContainerFragment;
 import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 import cn.walmart.app.wemcategory.data.CategoryProductReq;
 
+import cn.walmart.app.wemmodel.buriedpoint.ActivityInfo;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExtCoupon;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.dialog.BaseBottomSheetDialog;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemother.login.AccountHelper;
@@ -58,6 +68,9 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private static final String EXTRA_THIRD_FRONT_CATE_IDS = "EXTRA_THIRD_FRONT_CATE_IDS";//11必传
     private static final String EXTRA_PROMOTION_ID = "EXTRA_PROMOTION_ID";//8必传
     private static final String EXTRA_PROMOTION_TYPE = "EXTRA_PROMOTION_TYPE";//8必传
+    private static final String EXTRA_PROMOTION_COUPON = "EXTRA_PROMOTION_COUPON";//8必传
+    private static final String EXTRA_PROMOTION_ACTIVITY_INFO = "EXTRA_PROMOTION_ACTIVITY_INFO";//8必传
+    private static final String EXTRA_PROMOTION_FREIGHT_ID = "EXTRA_PROMOTION_FREIGHT_ID";//8必传
 
     // start(ImproveOrderFragment.newInstanceDeliverFee("storeId", "运费凑单标签", "运费凑单描述", long[]三级CateIds));
     // start(ImproveOrderFragment.newInstancePromotion("promotionId", "promotionType", "优惠标签", "优惠描述"));
@@ -103,17 +116,44 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         return fragment;
     }
 
+    /**
+     * 运费凑单
+     */
+    public static ImproveOrderFragment newInstanceDeliverFee(String storeId, long[] thirdCateIds, String coupon, String activity_info, String freight_id) {
+        StringBuilder thirdCateId = new StringBuilder();
+        if (thirdCateIds != null && thirdCateIds.length > 0) {
+            for (long cateId : thirdCateIds) {
+                thirdCateId.append(cateId);
+                thirdCateId.append(",");
+            }
+        } else {
+            LogUtils.e("Alex", "cateIds参数有误");
+        }
+        ImproveOrderFragment fragment = new ImproveOrderFragment();
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_TYPE, "11");
+        bundle.putString(EXTRA_STORE_ID, storeId);
+        bundle.putString(EXTRA_STORE_LIST, "");
+        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, thirdCateId.toString());
+        bundle.putString(EXTRA_PROMOTION_COUPON, coupon);
+        bundle.putString(EXTRA_PROMOTION_ACTIVITY_INFO, activity_info);
+        bundle.putString(EXTRA_PROMOTION_FREIGHT_ID, freight_id);
+        fragment.setArguments(bundle);
+        return fragment;
+    }
+
     public static ImproveOrderFragment newInstancePromotion(String promotionId, String promotionType) {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "8");
         bundle.putString(EXTRA_PROMOTION_ID, promotionId);
         bundle.putString(EXTRA_PROMOTION_TYPE, promotionType);
+
         fragment.setArguments(bundle);
         return fragment;
     }
 
-    public static ImproveOrderFragment newInstancePromotionWithStoreId(String promotionId, String promotionType,String storeId) {
+    public static ImproveOrderFragment newInstancePromotionWithStoreId(String promotionId, String promotionType, String storeId) {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "8");
@@ -169,11 +209,16 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private String promotionId;
     private String promotionType;
     private String storeId;
+    private String freight_id;
+    private List<ParamExtCoupon> paramExtCouponList;
+    private List<ActivityInfo> activityInfoList;
+    private long startTime = 0;
 
     @Override
     public void onCreate(@Nullable @org.jetbrains.annotations.Nullable Bundle
                                  savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         improveType = getArguments().getString(EXTRA_TYPE);
         switch (improveType) {
             case "11":
@@ -193,6 +238,29 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 params.setPromotionType(promotionType);
                 break;
         }
+        freight_id = getArguments().getString(EXTRA_PROMOTION_FREIGHT_ID);
+        String coupon = getArguments().getString(EXTRA_PROMOTION_COUPON);
+        String activity_info = getArguments().getString(EXTRA_PROMOTION_ACTIVITY_INFO);
+        if (StringUtil.isEmpty(coupon)) {
+            paramExtCouponList = null;
+        } else {
+            paramExtCouponList = GsonUtils.fromJson(coupon, new TypeToken<List<ParamExtCoupon>>() {
+            }.getType());
+        }
+        if (StringUtil.isEmpty(activity_info)) {
+            activityInfoList = null;
+        } else {
+            activityInfoList = GsonUtils.fromJson(activity_info, new TypeToken<List<ActivityInfo>>() {
+            }.getType());
+        }
+
+        ParamExt paramExt = new ParamExt();
+        paramExt.setCoupon(paramExtCouponList);
+        paramExt.setActivity_info(activityInfoList);
+        paramExt.setFreight_id(freight_id);
+        Path path = new Path("", BuriedPointConstantPath.couponGoods, "", "", "", BuriedPointConstantPath.cart, "", "");
+        BuriedPointUtil.getInstance().addPageViewPoint(true, path, paramExt);
+
     }
 
     @Override
@@ -207,11 +275,32 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             detailsViewModel.getCartCount(ImproveOrderFragment.this);
             searchViewModel.refreshCartItemsTagCount(this, mAdapter.getData());
         }
+
+        ParamExt paramExt = new ParamExt();
+        paramExt.setCoupon(paramExtCouponList);
+        paramExt.setActivity_info(activityInfoList);
+        paramExt.setFreight_id(freight_id);
+        Path path = new Path("", BuriedPointConstantPath.couponGoods, "", "", "", BuriedPointConstantPath.cart, "", "");
+        BuriedPointUtil.getInstance().addPageViewPoint(false, path, paramExt);
+
+    }
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+
+        ParamExt paramExt = new ParamExt();
+        paramExt.setCoupon(paramExtCouponList);
+        paramExt.setActivity_info(activityInfoList);
+        paramExt.setFreight_id(freight_id);
+        Path path = new Path("", BuriedPointConstantPath.couponGoods, "", "", "", BuriedPointConstantPath.cart, "", "");
+        BuriedPointUtil.getInstance().addPageLeavePoint(path, paramExt);
     }
 
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
+
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
         float density = getResources().getDisplayMetrics().density;
         float marginLeft = 100 * density;
@@ -375,7 +464,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         switch (improveType) {
             case "11":
                 tagDialogTitle = "运费优惠说明";
-                tagDialogBold = null ;
+                tagDialogBold = null;
 //                tagDialogBold = "运费" + data.deliverAmount + "元，" + improve_desc.getText().toString();
                 tagDialogContent = "实际运费优惠，以订单结算页结果为准";
                 break;
@@ -395,7 +484,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     }
 
     @OnClick({R.id.btn_back, R.id.retry, R.id.improve_detail_icon, R.id.goto_cart_layout, R.id.filter_deliverType, R.id.sort_saleNum, R.id.filter_price})
-   public void onClick(View view) {
+    public void onClick(View view) {
         switch (view.getId()) {
             case R.id.btn_back:
                 pop();
@@ -451,7 +540,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 //                    if (fieldType.equals(FieldType.SALE_NUM)) {
 //                        sort_saleNum_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
 //                    } else {
-                        sort_saleNum_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                    sort_saleNum_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
 //                    }
 
                     params.setField(fieldType);
@@ -487,7 +576,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private BaseBottomSheetDialog bottomSheetDialog;
 
     private void ShowCallDialog() {
-        if(bottomSheetDialog !=null && bottomSheetDialog.isShowing()) {
+        if (bottomSheetDialog != null && bottomSheetDialog.isShowing()) {
             return;
         }
         bottomSheetDialog = new BaseBottomSheetDialog(requireContext());
@@ -538,7 +627,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private void resetAndGetImproveData() {
         mAdapter.setNewData(new ArrayList<>());
         noDataLayout.setVisibility(View.GONE);
-        improveViewModel.getImproveData(ImproveOrderFragment.this, params, storeId,true);
+        improveViewModel.getImproveData(ImproveOrderFragment.this, params, storeId, true);
     }
 
     @Override
@@ -558,7 +647,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     @Override
     public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
         params.nextPage();
-        improveViewModel.getImproveData(ImproveOrderFragment.this, params, storeId,true);
+        improveViewModel.getImproveData(ImproveOrderFragment.this, params, storeId, true);
         refreshLayout.finishLoadMore();
     }
 
