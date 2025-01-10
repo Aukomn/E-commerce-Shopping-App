@@ -289,7 +289,7 @@ public class OrderFragment extends BaseFragment {
             Bundle bundle = new Bundle();
             bundle.putString(OrderListFragment.EXTRA_TRADE_TYPE, orderType);
             bundle.putBoolean(OrderListFragment.EXTRA_IS_GROUP, isGroup);
-
+            bundle.putString("referPath", BuriedPointConstantPath.orderList);
             OrderListFragment fragment = new OrderListFragment();
             fragment.setArguments(bundle);
 

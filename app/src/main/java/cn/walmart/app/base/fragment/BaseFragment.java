@@ -148,6 +148,9 @@ public abstract class BaseFragment extends SupportFragment implements LifecycleP
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         mRootView = inflater.inflate(getLayoutId(), container, false);
         mUnbinder = ButterKnife.bind(this, mRootView);
+        referPath=getArguments().getString("referPath");
+        referPageName=getArguments().getString("referPageName");
+        referPageId=getArguments().getString("referPageId");
 
         return mRootView;
     }

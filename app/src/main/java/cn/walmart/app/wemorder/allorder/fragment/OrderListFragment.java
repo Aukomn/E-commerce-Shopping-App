@@ -132,6 +132,7 @@ public class OrderListFragment extends BaseFragment {
 
     public static final String EXTRA_TRADE_TYPE = "orderTradeType";
     public static final String EXTRA_IS_GROUP = "isGroup";
+    public static String referPath = "referPath";
 
     String orderTradeType;
     boolean isGroup;
@@ -196,7 +197,6 @@ public class OrderListFragment extends BaseFragment {
         }
         Log.i("OrderViewModel", "onLazyInitViewExt");
         viewModel = new ViewModelProvider(this).get(OrderViewModel.class);
-
         orderTradeType = getArguments().getString(EXTRA_TRADE_TYPE);
         isGroup = getArguments().getBoolean(EXTRA_IS_GROUP);
 
