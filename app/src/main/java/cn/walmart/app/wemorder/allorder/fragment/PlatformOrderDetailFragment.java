@@ -97,6 +97,7 @@ import cn.walmart.app.wemmodel.CartAdSourceBean;
 import cn.walmart.app.wemmodel.ShareData;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.ShareInfoBean;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.OrderButtonEvent;
 import cn.walmart.app.wemmodel.event.OrderEvent;
@@ -1776,14 +1777,10 @@ public class PlatformOrderDetailFragment extends BaseFragment {
      */
     private String order_status;
     private void upStarEventPoint(){
-        JSONObject jsonObject=new JSONObject();
-        try {
-            jsonObject.put("order_id",orderCode);
-            jsonObject.put("order_status",order_status);
 
-        } catch (JSONException e) {
-            throw new RuntimeException(e);
-        }
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(orderCode);
+        paramExt.setOrder_status(order_status);
         Path path=new Path();
         path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.Detail; // 页面主路径
@@ -1794,7 +1791,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         path.referPageName=""; // 前向页面名称
         path.referPageId=""; // 前向页面ID
         Log.d("===进入上报传参==","=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPoint("browse_wxapp_page","browse_wxapp_page",jsonObject.toString(),path);
+        BuriedPointUtil.getInstance().addPageViewPoint(true,path,paramExt);
     }
 
     @Override
@@ -1805,19 +1802,10 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     /**
      * 页面离开上报
      */
-    private long starTime=System.currentTimeMillis();
     private void upEndEventPoint(){
-        JSONObject jsonObject=new JSONObject();
-        try {
-            long endTime=System.currentTimeMillis();
-            long staytime=endTime-starTime;
-            jsonObject.put("stayTime",staytime);
-            jsonObject.put("order_id",orderCode);
-            jsonObject.put("order_status",order_status);
-
-        } catch (JSONException e) {
-            throw new RuntimeException(e);
-        }
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(orderCode);
+        paramExt.setOrder_status(order_status);
         Path path=new Path();
         path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.Detail; // 页面主路径
@@ -1827,8 +1815,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         path.referPath=""; // 前向页面主路径
         path.referPageName=""; // 前向页面名称
         path.referPageId=""; // 前向页面ID
-        Log.d("===离开上报传参==",jsonObject.toString()+"=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPoint("leave_wxapp_page","leave_wxapp_page",jsonObject.toString(),path);
+        Log.d("===离开上报传参==",new Gson().toJson(paramExt)+"=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageLeavePoint(path,paramExt);
     }
     /**
      * 订单详情数据绑定

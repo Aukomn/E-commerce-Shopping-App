@@ -52,6 +52,9 @@ public class ParamExt {
     private String order_id;
 
     private String order_status;
+    private String status;
+    private String payment_method;
+    private String error;
     private String type;
 
     public ParamExt() {
@@ -80,6 +83,29 @@ public class ParamExt {
         this.cat_name_3 = cat_name_3;
     }
 
+    public String getPayment_method() {
+        return payment_method;
+    }
+
+    public void setPayment_method(String payment_method) {
+        this.payment_method = payment_method;
+    }
+
+    public String getError() {
+        return error;
+    }
+
+    public void setError(String error) {
+        this.error = error;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
 
     public String getComponent_id() {
         return component_id;

@@ -80,6 +80,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.location.CurrentAddressInfo;
 import cn.walmart.app.wemorder.aftersale.adapter.ChooseAfterSalesAdapter;
@@ -696,13 +697,9 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
      * 进入页面上报
      */
     private void upStarEventPoint(){
-        org.json.JSONObject jsonObject=new org.json.JSONObject();
-        try {
-            jsonObject.put("order_id",orderCode);
 
-        } catch (JSONException e) {
-            throw new RuntimeException(e);
-        }
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(orderCode);
         Path path=new Path();
         path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.serviceApply; // 页面主路径
@@ -713,7 +710,8 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
         path.referPageName=""; // 前向页面名称
         path.referPageId=""; // 前向页面ID
         Log.d("===进入上报传参==","=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPoint("browse_wxapp_page","browse_wxapp_page",jsonObject.toString(),path);
+        BuriedPointUtil.getInstance().addPageViewPoint(true,path,paramExt);
+
     }
     @Override
     public void onStop() {
@@ -723,18 +721,9 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
     /**
      * 页面离开上报
      */
-    private long starTime=System.currentTimeMillis();
     private void upEndEventPoint(){
-        org.json.JSONObject jsonObject=new org.json.JSONObject();
-        try {
-            long endTime=System.currentTimeMillis();
-            long staytime=endTime-starTime;
-            jsonObject.put("stayTime",staytime);
-            jsonObject.put("order_id",orderCode);
-
-        } catch (JSONException e) {
-            throw new RuntimeException(e);
-        }
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(orderCode);
         Path path=new Path();
         path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.serviceApply; // 页面主路径
@@ -744,8 +733,9 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
         path.referPath=""; // 前向页面主路径
         path.referPageName=""; // 前向页面名称
         path.referPageId=""; // 前向页面ID
-        Log.d("===离开上报传参==",jsonObject.toString()+"=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPoint("leave_wxapp_page","leave_wxapp_page",jsonObject.toString(),path);
+        Log.d("===离开上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageLeavePoint(path,paramExt);
+
     }
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void updateRecyImage(ImageLocalMedia event) {

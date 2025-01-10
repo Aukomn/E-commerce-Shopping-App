@@ -120,8 +120,6 @@ public class LoginActivity extends HyperBaseActivity {
      * 进入页面上报
      */
     private void upStarEventPoint(){
-        org.json.JSONObject jsonObject=new org.json.JSONObject();
-
         Path path=new Path();
         path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.app_launch; // 页面主路径
@@ -131,8 +129,9 @@ public class LoginActivity extends HyperBaseActivity {
         path.referPath=""; // 前向页面主路径
         path.referPageName=""; // 前向页面名称
         path.referPageId=""; // 前向页面ID
-        Log.d("===进入上报传参==",jsonObject.toString()+"=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPoint("browse_wxapp_page","browse_wxapp_page",jsonObject.toString(),path);
+        Log.d("===进入上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageViewPoint(true,path,null);
+
     }
     @Override
     public void onStop() {
@@ -142,16 +141,7 @@ public class LoginActivity extends HyperBaseActivity {
     /**
      * 页面离开上报
      */
-    private long starTime=System.currentTimeMillis();
     private void upEndEventPoint(){
-        org.json.JSONObject jsonObject=new org.json.JSONObject();
-        try {
-            long endTime=System.currentTimeMillis();
-            long staytime=endTime-starTime;
-            jsonObject.put("stayTime",staytime);
-        } catch (JSONException e) {
-            throw new RuntimeException(e);
-        }
         Path path=new Path();
         path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.app_launch; // 页面主路径
@@ -161,8 +151,8 @@ public class LoginActivity extends HyperBaseActivity {
         path.referPath=""; // 前向页面主路径
         path.referPageName=""; // 前向页面名称
         path.referPageId=""; // 前向页面ID
-        Log.d("===离开上报传参==",jsonObject.toString()+"=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPoint("leave_wxapp_page","leave_wxapp_page",jsonObject.toString(),path);
+        Log.d("===离开上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageLeavePoint(path,null);
     }
     @Override
     protected void onDestroy() {
