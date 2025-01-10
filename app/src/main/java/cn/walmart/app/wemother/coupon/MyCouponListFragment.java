@@ -82,12 +82,12 @@ public class MyCouponListFragment extends BaseFragment {
         couponsItemAdapter.setLoadMoreView(new YJGLoadMoreView());
         couponsItemAdapter.setEnableLoadMore(false);
         couponsItemAdapter.setOnItemChildClickListener((baseQuickAdapter, view, i) -> {
-            if (view.getId() == R.id.viewclick13 || view.getId() == R.id.viewclick1) {
+            if (view.getId() == R.id.viewclick13  || view.getId() == R.id.viewclick1  ) {
 //                showToast("跳转到优惠券凑单页");
                 MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
                 ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
                         canUseCouponList.getHermesId() + "", canUseCouponList.getType() + ""));
-            } else if (view.getId() == R.id.viewclick12) {
+            } else if (view.getId() == R.id.viewclick12  ) {
                 MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
                 if (canUseCouponList.getCouponUsageStatus() == 10) {
                     ((SupportFragment) getParentFragment()).start(MyCouponDetail2Fragment.getInstance(canUseCouponList.getHermesId() + "", canUseCouponList.getCouponId(), couponType));
@@ -109,7 +109,9 @@ public class MyCouponListFragment extends BaseFragment {
 //        mRefreshLy.setEnableRefresh(true);
         mRefreshLy.setEnableLoadMore(false);
         mRefreshLy.setOnRefreshListener(refreshLayout -> {
-
+            if (couponsItemAdapter.getFooterLayoutCount() > 0) {
+                couponsItemAdapter.removeAllFooterView();
+            }
             if (null != couponsItemAdapter) couponsItemAdapter.setEnableLoadMore(false);
             mCurPageNum = 1;
             getCouponListByType(false, false);
@@ -147,10 +149,10 @@ public class MyCouponListFragment extends BaseFragment {
 
     private void setPageData(MyCouponItemBean resultBean, boolean isLoadMore) {
         mRefreshLy.finishRefresh();
+
         if (couponsItemAdapter.getFooterLayoutCount() > 0) {
             couponsItemAdapter.removeAllFooterView();
         }
-        couponsItemAdapter.addFooterView(LayoutInflater.from(requireContext()).inflate(R.layout.footer_no_more, null));
         if (mCurPageNum == 1) {
             couponsItemAdapter.setNewData(resultBean.getData());
             if (resultBean.getData() == null || resultBean.getData().size() == 0) {
@@ -160,7 +162,7 @@ public class MyCouponListFragment extends BaseFragment {
             couponsItemAdapter.addData(resultBean.getData());
         }
         checkNoMoreData(resultBean.getData().size());
-
+        mCurPageNum++;
     }
 
     /**
@@ -171,11 +173,11 @@ public class MyCouponListFragment extends BaseFragment {
     private void checkNoMoreData(int total) {
         couponsItemAdapter.loadMoreComplete();
         if (mPageSize > total) {
+            couponsItemAdapter.addFooterView(LayoutInflater.from(requireContext()).inflate(R.layout.footer_no_more, null));
             couponsItemAdapter.setEnableLoadMore(false);
             mRefreshLy.finishLoadMore();
             mRefreshLy.setEnableLoadMore(false);
         } else {
-            mCurPageNum++;
             couponsItemAdapter.setEnableLoadMore(true);
         }
     }
