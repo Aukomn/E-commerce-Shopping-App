@@ -113,6 +113,7 @@ import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.PreferenceUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.AllkindTabsPopuWinsow;
 import cn.walmart.app.wemwidget.AnimationNestedScrollView;
@@ -191,6 +192,8 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     AnimationNestedScrollView search_sv_view;
     @BindView(R.id.rl_addresstop)
     RelativeLayout rl_addresstop;
+    @BindView(R.id.load_more_load_end_view)
+    View load_more_load_end_view;
 
     public static final int REQUEST_CODE_SELECT_CITY = 1;
     private static final int REQUEST_CODE_OPEN_GPS = 2;
@@ -211,7 +214,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     //状态栏颜色
     String statusBarColor;
     //当前状态栏style
-    int statusBarStyle;
+    //int statusBarStyle;
     TemplateVariableBean tabTVB;
     TabAdapterStyle2 mTabAdapter;
     //默认选中的tab项
@@ -379,7 +382,10 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
 
     private void setStatusBarColor() {
         if (clPlatformHomeTop.getVisibility() == View.VISIBLE) {
-            ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#ffffff").init();
+            getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);//黑色
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                getActivity().getWindow().setStatusBarColor(getActivity().getResources().getColor(R.color.white));
+            }
         } else {
             if (!StringUtil.isEmpty(statusBarColor)) {
                 ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(statusBarColor).init();
@@ -1092,7 +1098,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                         bgHomeTop.setImageResource(R.color.color_transparent);
                     } else {
                         mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
-                        Glide.with(getContext()).load(bgImg).into(bgHomeTop);
+                        Glide.with(getContext()).load(bgImg+ "?eo-img.format=webp&eo-img.resize=w/" + ScreenUtils.getScreenWidth()).into(bgHomeTop);
                     }
                     setTopViewStyle(false);
                     String bgColor = ReleasePageBeans.getBgColor();
@@ -1195,9 +1201,11 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             }
             if (lastCmsTypeNum == CmsHomeAdapter.GOODS_TWO_CLOWN || lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS) {
                 mRefreshLy.setEnableLoadMore(true);
+                load_more_load_end_view.setVisibility(View.GONE);
             } else {
                 //当不是这些分页在最后一页，显示没有更多了。。
                 mCmsHomeAdapter.setLoadMoreView(new YJGLoadMoreView());
+                load_more_load_end_view.setVisibility(View.VISIBLE);
                 mRefreshLy.setEnableLoadMore(false);
             }
         }
@@ -1239,7 +1247,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             String backgroundImg = templateVariable.getBackgroundImg();
             if (!StringUtil.isEmpty(backgroundImg)) {
                 hasBackgroundImg = true;
-                Glide.with(this).asBitmap().load(backgroundImg).into(new SimpleTarget<Bitmap>() {
+                Glide.with(this).asBitmap().load(backgroundImg+ "?eo-img.format=webp&eo-img.resize=w/" + ScreenUtils.getScreenWidth()).into(new SimpleTarget<Bitmap>() {
                     @Override
                     public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                         int width = resource.getWidth();
@@ -1253,7 +1261,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                         mSearchBarLy_style_A.setBackground(drawable);
                     }
                 });
-                statusBarStyle = style;
             }
 
             if (backgroundBean != null && !hasBackgroundImg) {
@@ -1466,7 +1473,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             }
 
             if (!StringUtil.isEmpty(backgroundImg)) {
-                Glide.with(getContext()).asBitmap().load(backgroundImg).into(new SimpleTarget<Bitmap>() {
+                Glide.with(getContext()).asBitmap().load(backgroundImg+ "?eo-img.format=webp&eo-img.resize=w/" + ScreenUtils.getScreenWidth()).into(new SimpleTarget<Bitmap>() {
                     @Override
                     public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                         Drawable drawable = new BitmapDrawable(resource);

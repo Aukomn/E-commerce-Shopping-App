@@ -1,11 +1,14 @@
 package cn.walmart.app.wemmodel;
 
+import androidx.annotation.Nullable;
+
 import java.util.List;
 
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemhome.bean.GoodsDistanceBean;
 import cn.walmart.app.wemhome.bean.PriceNewBean;
 import cn.walmart.app.wemother.shop.bean.DetailPriceBean;
+import cn.walmart.app.wemwidget.GoodsListItemBean;
 
 public class GoodModuleDataBean {
 
@@ -1053,6 +1056,16 @@ public class GoodModuleDataBean {
             public void setScriptIconUrl(String scriptIconUrl) {
                 this.scriptIconUrl = scriptIconUrl;
             }
+        }
+
+        @Override
+        public boolean equals(@Nullable Object obj) {
+            if (obj instanceof GoodModuleDataBean.ListObj) {
+                return this.mpId .equals(((ListObj) obj).mpId);
+            } else {
+                return false;
+            }
+
         }
     }
 

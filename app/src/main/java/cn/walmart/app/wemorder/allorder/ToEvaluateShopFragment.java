@@ -49,7 +49,11 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.azhon.appupdate.utils.LogUtil;
+import com.blankj.utilcode.util.SizeUtils;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.Transformation;
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
+import com.bumptech.glide.request.RequestOptions;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
@@ -96,6 +100,7 @@ import cn.walmart.app.wemmodel.EntryTerm;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.event.OrderButtonEvent;
 import cn.walmart.app.wemmodel.event.OrderEvent;
+import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
 import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
 import cn.walmart.app.wemorder.order.PermissionChecker;
@@ -114,6 +119,7 @@ import cn.walmart.app.wemutil.GlideUtils;
 import cn.walmart.app.wemutil.KeyboardUtils;
 import cn.walmart.app.wemutil.NewGlideEngine;
 import cn.walmart.app.wemutil.PermissionsUtils;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.SharedPreferencesUtils;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.constant.Constant;
@@ -566,9 +572,12 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                         }else {
                             iv_imageshow.setVisibility(View.VISIBLE);
                             iv_remove.setVisibility(View.VISIBLE);
-                            Glide.with(mContext)
-                                    .load(orderlist.get(position).getSelectList().get(position3).getPath())
-                                    .apply(GlideUtils.circleCrop(8))
+
+                            Transformation<Bitmap> transformation = new RoundedCorners(SizeUtils.dp2px(8));
+                            Glide.with(holder.itemView.getContext()).load(orderlist.get(position).getSelectList().get(position3).getPath() + "?eo-img.format=webp&eo-img.resize=w/" + ScreenUtils.dp2px(74))
+                                    .apply(new RequestOptions()
+                                            .transform(transformation)
+                                            .placeholder(R.drawable.wem_image_product_placeholder))
                                     .into(iv_imageshow);
                             tv_Addimage.setVisibility(View.GONE);
                         }
@@ -1348,6 +1357,36 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                     hideLoading();
                     Timber.e(throwable, throwable.getMessage());
                 });
+    }
+    private List<Uri> mCurrentSelecteduri = new ArrayList<>();//图片集合
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (data == null || data.getExtras() == null) {
+            return;
+        }
+        Log.d("====回掉==","=333=");
+        if (requestCode == Constant.CHOOSE_REQUEST) {
+            List<LocalMedia> localList = new ArrayList<>();
+            mCurrentSelecteduri = Matisse.obtainResult(data);
+            Log.d("====回掉==", "=222=" + mCurrentSelecteduri.size());
+            for (Uri uripath : mCurrentSelecteduri) {
+                LocalMedia localMedia = new LocalMedia();
+                localMedia.setUriPath(uripath);
+                localMedia.setPath(uripath.getPath());
+                localList.add(localMedia);
+            }
+            for (int img=0;img<localList.size();img++) {
+                doUploadPhoto(localList.get(img).getUriPath(),img);
+            }
+            for (int i = 0; i < orderlist.get(imageSelPosinfather).getSelectList().size(); i++) {
+                LocalMedia localMedia2 = orderlist.get(imageSelPosinfather).getSelectList().get(i);
+                localList.add(localMedia2);
+            }
+            orderlist.get(imageSelPosinfather).getSelectList().clear();
+            orderlist.get(imageSelPosinfather).getSelectList().addAll(localList);
+        }
+
     }
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void updateRecyImage(ImageLocalMedia event) {

@@ -141,9 +141,8 @@
                 android:layout_height="wrap_content"
                 android:visibility="visible" />
             <cn.walmart.app.wemwidget.recyclerview.NoRecyclerView
-                android:id="@+id/rv_list_one"
+                android:id="@+id/rv_list_oneAll"
                 android:layout_width="match_parent"
-
                 android:layout_height="wrap_content"
                 android:overScrollMode="never"
                 android:scrollbars="none"

@@ -7,7 +7,7 @@ public interface Constant {
     int CHOOSE_REQUEST = 1888;//图片回调
 
     static String getHost2() {
-//        return environment.online.ODY;    // 正式环境地址
+//        return environment.develop.ODY;    // 正式环境地址
         return Env.QA.equals(BuildConfig.FLAVOR) ? environment.develop.ODY : environment.online.ODY;
     }
 

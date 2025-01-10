@@ -5,12 +5,14 @@ import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
+import android.media.Image;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -176,7 +178,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     Set<String> checkedList = new LinkedHashSet<>();
     // 记录非选中的商品
     Set<String> unCheckedList = new LinkedHashSet<>();
-    @BindView(R.id.rv_list_one)
+    @BindView(R.id.rv_list_oneAll)
     NoRecyclerView rvListOne;
     @BindView(R.id.empty_rl)
     RelativeLayout empty_rl;
@@ -1043,6 +1045,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     private List<NewCartBean.InvalidItemBean> mInvalidItemList;
     InvalidProductItemAdapter invalidProductItemAdapter;
 
+    private boolean isTopCDShow=true;
     /**
      * 接口请求 - 购物车列表
      */
@@ -1050,7 +1053,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     private void getShopcarInfo() {
 //        DialogUtil.showYJGLoadingDialog(getContext());
         LatLng latLng = ShareInfo.getInstance().getLatLng();
-
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .cartWalmart("1", "1", "", ShareInfo.getInstance().getProvinceCode() == null ? "310000" : ShareInfo.getInstance().getProvinceCode(), ShareInfo.getInstance().getCityCode() != null ? ShareInfo.getInstance().getCityCode() : "310000",
@@ -1124,16 +1126,27 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                         firstItemAdapter = new FirstItemAdapter(mList);
                         rvListOne.setAdapter(firstItemAdapter);
-
-//                        int[] positionHeight = new int[4];
-//                        move(scroll.getScrollY(),positionHeight);
-//                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-//                            scroll.setOnScrollChangeListener((View.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
-//
-//                                move(scrollY,positionHeight);
-//                            });
-//                        }
-
+                        View head_chooseaftersales = LayoutInflater.from(getContext()).inflate(R.layout.cat_top_gocoudan_view, null);
+                        RelativeLayout ticket_rlNew=head_chooseaftersales.findViewById(R.id.ticket_rlNew);
+                        TextView ticket_typeNew=head_chooseaftersales.findViewById(R.id.ticket_typeNew);
+                        TextView tv_cart_coupon_titleNew=head_chooseaftersales.findViewById(R.id.tv_cart_coupon_titleNew);
+                        ImageView  couon_decNew=head_chooseaftersales.findViewById(R.id.couon_decNew);
+                        TextView buy_coupon_cartNew=head_chooseaftersales.findViewById(R.id.buy_coupon_cartNew);
+                        couon_decNew.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View view) {
+                                //优惠券描述
+                                showCouponDecDialog();
+                            }
+                        });
+                        firstItemAdapter.addHeaderView(head_chooseaftersales);
+                        int[] positionHeight = new int[4];
+                        move(scroll.getScrollY(),positionHeight);
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                            scroll.setOnScrollChangeListener((View.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
+                                move(scrollY,positionHeight);
+                            });
+                        }
 
                         state = new boolean[mList.size()];
                         if (result.getHermesList() != null && result.getHermesList().size() > 0) {
@@ -1142,16 +1155,26 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             if (hermesBean != null) {
                                 if (hermesBean.isSatisfy() && hermesBean.isSatisfyLimit()) {
                                     buy_coupon_cart.setText("去逛逛");
+                                    buy_coupon_cartNew.setText("去逛逛");
                                 } else {
                                     buy_coupon_cart.setText("去凑单");
+                                    buy_coupon_cartNew.setText("去凑单");
+
                                 }
-                                ticket_rl.setVisibility(View.VISIBLE);
+                                ticket_rl.setVisibility(View.GONE);
+                                ticket_rlNew.setVisibility(View.VISIBLE);
                                 mCouonDec = !TextUtils.isEmpty(hermesBean.getDesc()) ? hermesBean.getDesc() : "";
                                 ticket_type.setText(!TextUtils.isEmpty(hermesBean.getTagName()) ? hermesBean.getTagName() : "");
+                                ticket_typeNew.setText(!TextUtils.isEmpty(hermesBean.getTagName()) ? hermesBean.getTagName() : "");
                                 tv_cart_coupon_title.setText(!TextUtils.isEmpty(hermesBean.getTips()) ? hermesBean.getTips() : "");
+                                tv_cart_coupon_titleNew.setText(!TextUtils.isEmpty(hermesBean.getTips()) ? hermesBean.getTips() : "");
+
+
 
                             } else {
                                 ticket_rl.setVisibility(View.GONE);
+                                ticket_rlNew.setVisibility(View.GONE);
+
                             }
                             buy_coupon_cart.setOnClickListener(new View.OnClickListener() {
                                 @Override
@@ -1161,14 +1184,22 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                                 }
                             });
+                            buy_coupon_cartNew.setOnClickListener(new View.OnClickListener() {
+                                @Override
+                                public void onClick(View v) {
+                                    ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
+                                            hermesBean.getHermesId(), hermesBean.getType() + ""));
+
+                                }
+                            });
                         } else {
                             ticket_rl.setVisibility(View.GONE);
+                            ticket_rlNew.setVisibility(View.GONE);
                         }
 
                     } catch (NullPointerException |
                              ArrayIndexOutOfBoundsException e) {
                         ticket_rl.setVisibility(View.GONE);
-
                         e.printStackTrace();
                     }
 
@@ -1222,7 +1253,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
-
     private void move(int scrollY, int[] positionHeight) {
 
         RecyclerView.ViewHolder holder = rvListOne.findViewHolderForAdapterPosition(0);
@@ -1247,21 +1277,30 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
             itemView = rvListOne.findViewHolderForAdapterPosition(firstVisiblePosition).itemView;
             View moveView = itemView.findViewById(R.id.rl_store_type);
-            moveView.bringToFront();
-            if (firstVisiblePosition > 0) {
-                if (scrollY - positionHeight[firstVisiblePosition - 1] < layoutParams.topMargin) {
-                    moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1]);
-                } else {
-                    moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - layoutParams.topMargin);
-                }
-            } else {
+            if(moveView!=null){
+                moveView.bringToFront();
+                if (firstVisiblePosition > 0) {
 
-                if (scrollY < layoutParams.topMargin) {
-                    moveView.setTranslationY(scrollY);
+                    if (scrollY - positionHeight[firstVisiblePosition - 1] < layoutParams.topMargin) {
+                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1]);
+                    } else {
+                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - layoutParams.topMargin);
+                    }
+
                 } else {
-                    moveView.setTranslationY(scrollY - layoutParams.topMargin);
+
+                    if (scrollY < layoutParams.topMargin) {
+                        Log.d("===滑动==",scrollY+"=11="+layoutParams.topMargin);
+
+                        moveView.setTranslationY(scrollY);
+                    } else {
+                        moveView.setTranslationY(scrollY - layoutParams.topMargin);
+
+                        Log.d("===滑动==",scrollY+"=22="+layoutParams.topMargin);
+                    }
                 }
             }
+
         }
     }
 
@@ -1495,6 +1534,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             TextView tv_deliveryName = baseViewHolder.getView(R.id.tv_deliveryName);
             TextView tv_freightStatus = baseViewHolder.getView(R.id.tv_freightStatus);
             TextView tv_over_weight = baseViewHolder.getView(R.id.tv_over_weight);
+
             //运费
             if (cartStoreListBean.getFreight() == 0) {
                 tv_freightStatus.setText("已包邮");
@@ -1613,6 +1653,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             SecondItemAdapter adapter = new SecondItemAdapter(itemListBeanList, hermesListBean);
 
             recyclerView.setAdapter(adapter);
+
 //            adapter.setNewData(itemListBeanList);
             adapter.notifyDataSetChanged();
 

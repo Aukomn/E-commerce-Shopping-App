@@ -1333,7 +1333,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 tv_package_price.setText("+￥" + PriceUtils.zHuan22(packageAmount));
             } else {
                 ll_package_price_sub.setVisibility(View.VISIBLE);
-                tv_package_price.setText("+0.00");
+                tv_package_price.setText("+￥0.00");
             }
             double freightAmount = walmartCheckoutBean.getFreightAmount();
             if (freightAmount > 0) {

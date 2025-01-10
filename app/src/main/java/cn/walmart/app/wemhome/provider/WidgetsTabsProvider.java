@@ -453,17 +453,25 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(result -> {
                         mFragment.hideLoading();
+                        isGetGoods = false;
                         if (result == null || result.getListObj() == null || result.getListObj().isEmpty()) {
-                            canLoadMore = false;
+                            if (!TextUtils.isEmpty(result.getSequenceId())){
+                                sequenceId = result.getSequenceId();
+                            }
+                            canLoadMore = result.isHasMore();
                             if (mPageNum == 1 && mGoodsListAdapter != null) {
                                 mGoodsListAdapter.setNewData(null);
                                 mGoodsListAdapter.setEmptyView(R.layout.view_empty_list, recommendGoodsRV);
                             }
+                            if (canLoadMore){
+                                mPageNum++;
+                            }
                             return;
                         }
-                        sequenceId = result.getSequenceId();
+                        if (!TextUtils.isEmpty(result.getSequenceId())){
+                            sequenceId = result.getSequenceId();
+                        }
                         canLoadMore = result.isHasMore();
-                        isGetGoods = false;
                         //获取价格再一起显示
                         getPriceStockList(helper, result.getListObj(),temp);
                     }, throwable -> {
@@ -537,6 +545,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
     @SuppressLint("CheckResult")
     private void getGoodsCount(List<GoodModuleDataBean.ListObj> listObj) {
+        if (!AccountHelper.getInstance().isLogin()){
+            return;
+        }
         StringBuilder ids = new StringBuilder();
         for (int i = 0, len = listObj.size(); i < len; i++) {
             GoodModuleDataBean.ListObj entity = listObj.get(i);
@@ -561,19 +572,20 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         Map<String, Integer> cartCountMap = result.getData();
                         // 获取值的集合的迭代器
                         if (result.isSuccess() && !cartCountMap.isEmpty()) {
-                            for (int i = 0; i < mCatList.size(); i++) {
-                                GoodModuleDataBean.ListObj entity = mCatList.get(i);
-                                String key = entity.getMpId();
+                            for (int i = 0; i < mGoodsListAdapter.getData().size(); i++) {
+                                GoodsListItemBean entity = mGoodsListAdapter.getData().get(i);
+                                String key = String.valueOf(entity.getId());
                                 if (cartCountMap.containsKey(key)) {
                                     if (cartCountMap.get(key) != null) {
-                                        if (cartCountMap.get(key).intValue() != entity.getQuantityInCart()) {
-                                            entity.setQuantityInCart(cartCountMap.get(key).intValue());
+                                        if (cartCountMap.get(key).intValue() != entity.getAddNum()) {
+                                            entity.setAddNum(cartCountMap.get(key).intValue());
+                                            mGoodsListAdapter.notifyItemChanged(i);
                                             //mGoodsAdapter.notifyItemChanged(i);
-                                            if (mGoodsListAdapter.getData().size() > i) {
+                                            /*if (mGoodsListAdapter.getData().size() > i) {
                                                 mGoodsListAdapter.getData().get(i).setAddAction(true);
                                                 mGoodsListAdapter.getData().get(i).setAddNum(cartCountMap.get(key).intValue());
                                                 mGoodsListAdapter.notifyItemChanged(i);
-                                            }
+                                            }*/
                                         }
                                     }
                                 }

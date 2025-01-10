@@ -201,22 +201,22 @@ public class MainActivity extends BaseActivity {
         if (data == null || data.getExtras() == null) {
             return;
         }
-        if (requestCode == Constant.CHOOSE_REQUEST) {
-            ImageLocalMedia imageLocalMedia = new ImageLocalMedia(true);
-            List<LocalMedia> localList = new ArrayList<>();
-            mCurrentSelectedPath = Matisse.obtainPathResult(data);
-            mCurrentSelecteduri = Matisse.obtainResult(data);
-            Log.d("====回掉==", "=222=" + mCurrentSelecteduri.size());
-            for (Uri uripath : mCurrentSelecteduri) {
-                LocalMedia localMedia = new LocalMedia();
-                localMedia.setUriPath(uripath);
-                localMedia.setPath(uripath.getPath());
-                localList.add(localMedia);
-            }
-            imageLocalMedia.setSelectList(localList);
-            EventBus.getDefault().post(imageLocalMedia);
-
-        }
+//        if (requestCode == Constant.CHOOSE_REQUEST) {
+//            ImageLocalMedia imageLocalMedia = new ImageLocalMedia(true);
+//            List<LocalMedia> localList = new ArrayList<>();
+//            mCurrentSelectedPath = Matisse.obtainPathResult(data);
+//            mCurrentSelecteduri = Matisse.obtainResult(data);
+//            Log.d("====回掉==", "=222=" + mCurrentSelecteduri.size());
+//            for (Uri uripath : mCurrentSelecteduri) {
+//                LocalMedia localMedia = new LocalMedia();
+//                localMedia.setUriPath(uripath);
+//                localMedia.setPath(uripath.getPath());
+//                localList.add(localMedia);
+//            }
+//            imageLocalMedia.setSelectList(localList);
+//            EventBus.getDefault().post(imageLocalMedia);
+//
+//        }
 
         String pay_result = data.getExtras().getString("pay_result");
         if ("success".equalsIgnoreCase(pay_result)) {

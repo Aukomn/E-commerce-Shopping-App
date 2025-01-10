@@ -38,6 +38,7 @@ import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.GridItemDecoration;
 import cn.walmart.app.wemwidget.LinkBean;
@@ -84,7 +85,8 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
         int bgStyle = data.getBgStyle();
         if (bgStyle == 2) {
             String bgImg = data.getBgImg();
-            Glide.with(mContext).load(bgImg).into(ivBg);
+            int width = ivBg.getWidth() > 0 ? ivBg.getWidth() : ScreenUtils.getScreenWidth() - ScreenUtils.dp2px(16);
+            Glide.with(mContext).load(bgImg+ "?eo-img.format=webp&eo-img.resize=w/" + width).into(ivBg);
         } else {
             String bgColor = data.getBgColor();
             if (bgColor.contains("linear-gradient")) {

@@ -53,6 +53,8 @@ import com.youth.banner.Banner;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -76,6 +78,7 @@ import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
+import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
 import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
@@ -512,7 +515,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
         return multiItems;
     }
 
-    private void bindAdInfo(ReleasePageBean releasePageBean) {
+    private void bindAdInfo(ReleasePageBean releasePageBean) throws JSONException {
         /*cvUserCenterAd.setVisibility(View.VISIBLE);*/
         if (releasePageBean == null || releasePageBean.getModuleList() == null) {
             cvUserCenterAd.setVisibility(View.GONE);
@@ -528,9 +531,20 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                         ReleasePageBean.ModuleListBean moduleListBean = platformPageMultiItem.getModuleListBean();
                         if (null != moduleListBean) {
                             List<String> picString = moduleListBean.getTemplateVariable().getList();
-                            Gson gson = new Gson();
+//                            Gson gson = new Gson();
                             for (String pic : picString) {
-                                pictureListBeans.add(gson.fromJson(pic, PictureListBean.class));
+
+                                    JSONObject jsonObject = new JSONObject(pic);
+                                    JSONObject jsonLinkObject = jsonObject.getJSONObject("link");
+                                    PictureListBean item = new PictureListBean();
+                                    LinkBean linkBean = new LinkBean();
+                                    item.setImgSrc(jsonObject.has("imgSrc") ? jsonObject.getString("imgSrc") : "");
+                                    linkBean.setData(jsonLinkObject.has("data") ? jsonLinkObject.getString("data") : "");
+                                    linkBean.setType(jsonLinkObject.has("type") ? jsonLinkObject.getString("type") : "");
+                                    item.setLink(linkBean);
+                                    pictureListBeans.add(item);
+
+//                                pictureListBeans.add(gson.fromJson(pic, PictureListBean.class));
                             }
                         }
                         if (null != pictureListBeans && pictureListBeans.size() > 0) {
@@ -1086,6 +1100,9 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
 
     @SuppressLint("CheckResult")
     private void getGoodsCount(List<GoodModuleDataBean.ListObj> listObj) {
+        if (!AccountHelper.getInstance().isLogin()) {
+            return;
+        }
         StringBuilder ids = new StringBuilder();
         for (int i = 0, len = listObj.size(); i < len; i++) {
             GoodModuleDataBean.ListObj entity = listObj.get(i);

@@ -92,7 +92,7 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         int screenWidth = ScreenUtils.getScreenWidth();
 //        int itemWidth = screenWidth - ScreenUtils.dp2px(bgMarginHor*2);
         int itemWidth = screenWidth - ScreenUtils.dp2px(16);
-        Glide.with(mFragment).asBitmap().load(bgimgUrl+"?eo-img.format=webp&eo-img.resize=w/200").into(new SimpleTarget<Bitmap>() {
+        Glide.with(mFragment).asBitmap().load(bgimgUrl+"?eo-img.format=webp&eo-img.resize=w/"+itemWidth).into(new SimpleTarget<Bitmap>() {
             @Override
             public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                 int width = resource.getWidth();
@@ -101,11 +101,9 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
                 params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
                 params2.height = itemWidth * height / width;
                 imageView.setLayoutParams(params2);
-                Glide.with(mFragment).load(bgimgUrl).centerCrop().into(imageView);
-
+                Glide.with(mFragment).load(resource).centerCrop().into(imageView);
             }
         });
-
         imageView.setOnTouchListener(new View.OnTouchListener() {
             @Override
             public boolean onTouch(View v, MotionEvent event) {

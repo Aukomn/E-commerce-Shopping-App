@@ -50,6 +50,10 @@ public class GoodsControlVideo extends StandardGSYVideoPlayer {
     }
     public void pause(){
         getGSYVideoManager().pause();
+    }
+
+    public void stop(){
+        getGSYVideoManager().stop();
 
     }
 }

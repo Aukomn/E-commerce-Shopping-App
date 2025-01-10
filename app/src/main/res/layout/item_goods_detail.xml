@@ -193,7 +193,7 @@
                         android:layout_gravity="center_vertical"
                         android:layout_height="15dp"
                         android:contentDescription="@string/app_name"
-                        android:src="@drawable/ic_goods_new_price_tag" />
+                        android:src="@drawable/ic_new_price" />
 
                     <TextView
                         android:layout_width="wrap_content"

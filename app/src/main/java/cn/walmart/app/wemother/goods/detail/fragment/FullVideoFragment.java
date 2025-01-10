@@ -51,7 +51,7 @@ public class FullVideoFragment extends Fragment {
     @Override
     public void onPause() {
         super.onPause();
-        binding.player.pause();
+        binding.player.stop();
     }
 
     @Override

@@ -25,10 +25,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.blankj.utilcode.util.ToastUtils;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.wanglu.photoviewerlibrary.PhotoViewer;
@@ -55,6 +57,7 @@ import cn.walmart.app.wemorder.order.o2ohome.dialog.DeliveryTimeListDialog;
 import cn.walmart.app.wemorder.order.platform.bean.ShopMessageDataBean;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
 import cn.walmart.app.wemutil.BigDecimalUtils;
+import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.dialog.SelectTimeDialog;
@@ -362,8 +365,6 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                             //goodsReturnType 寄回方式 0 前往门店退货 ,1 上门取货
                             //returnStatus  退货状态 4000 待审核；4010 审核通过；4020 审核不通过；4030 待验货；4040 验货通过；4041 验货不通过；4099 已完成；9000 已关闭
                             if (orderdetailreturnBean.getCode().equals("0")) {
-
-
                                 tv_apply.setVisibility(View.GONE);
                                 ctl_apply.setVisibility(View.GONE);
                                 actualReturnExtField1 = orderdetailreturnBean.getData().getActualReturnExtField1();
@@ -371,9 +372,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 orderCode = orderdetailreturnBean.getData().getOrderCode();
                                 returnStatus = orderdetailreturnBean.getData().getReturnStatus();
                                 ShStoreId=orderdetailreturnBean.getData().getStoreId();
-                                if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getReturnStatus())){
-                                    Log.d("====--->Myorderdetail", orderdetailreturnBeandto.getExtField1()+"===getReturnStatus==" + orderdetailreturnBean.getData().getReturnStatus() + ",getType=" + orderdetailreturnBean.getData().getType() + "," + ",getGoodsReturnType=" + orderdetailreturnBean.getData().getGoodsReturnType());
-                                }
+
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("4000")) {
                                     tv_arrivestorestarttime.setVisibility(View.GONE);
                                     tv_apply.setText("取消申请");
@@ -525,6 +524,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                        orderdetailreturnBean.getData().getReturnProduct().get(0).setOrderSource(orderdetailreturnBean.getData().getOrderSource());
                                    }
                                     returnProductList.addAll(orderdetailreturnBean.getData().getReturnProduct());
+                                    returnProductList1.clear();
                                     if (orderdetailreturnBean.getData().getReturnProduct().size() > 3) {
                                         for (int index = 0; index < 3; index++) {
                                             returnProductList1.add(orderdetailreturnBean.getData().getReturnProduct().get(index));
@@ -568,7 +568,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     }else if(baoozhuan>0){
                                         tv_freight.setText("(含" +baozhuangtext+ ")");
                                     }else if(yunfeiPrice>0){
-                                        tv_freight.setText("(含" +baozhuangtext+ ")");
+                                        tv_freight.setText("(含" +yunfeiText+ ")");
                                     }else {
                                         tv_freight.setVisibility(View.GONE);
                                     }
@@ -772,7 +772,6 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 if (commonResultBean.getCode().equals("0")) {
                                     tv_arrivestorestarttime.setText(selectTimeResult);
                                     tv_arrivestorestarttime.setVisibility(View.VISIBLE);
-
                                     getmyorderdetailOrderCode();
 
 
@@ -850,7 +849,8 @@ public class AfterSaleDetailsFragment extends BaseFragment {
     }
 
     public void getMyorderdetailreturncancel() {
-        showLoading();
+        DialogUtil.showYJGLoadingDialog(this.getContext());
+
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getMyorderdetailreturncancel(EXTRA_CODEID)
@@ -858,14 +858,20 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    hideLoading();
+                    DialogUtil.dismissYJGLoadingDialog();
                     try {
-                        Log.d("====取消==","=="+result.code);
-                        if (result != null && result.isSuccessful()) {
-                            pop();
+                        Log.d("====取消==","=="+new Gson().toJson(result));
+                        if (result.isSuccess()){
+//                            String data=result.getData();
+//                             org.json.JSONObject jsonObject=new org.json.JSONObject(data);
+//                            Log.d("====取消==","=="+jsonObject.getString("returnStatusNote"));
+//                            showToast(jsonObject.getString("returnStatusNote"));
+                            getmyorderdetailOrderCode();
+                        }else {
+                            if(TextUtils.isEmpty(result.getMessage())){
+                                showToast(result.getMessage());
+                            }
                         }
-                        showToast(result.getMsg());
-
 
 
                     } catch (Exception e) {
@@ -873,7 +879,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                     }
                 }, throwable -> {
-                    hideLoading();
+                    DialogUtil.dismissYJGLoadingDialog();
                     Timber.e(throwable, throwable.getMessage());
                 });
 

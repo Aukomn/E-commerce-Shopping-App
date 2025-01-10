@@ -1,6 +1,7 @@
 package cn.walmart.app.wemorder.aftersale.adapter;
 
 import android.annotation.SuppressLint;
+import android.graphics.Bitmap;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,12 +14,17 @@ import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.blankj.utilcode.util.SizeUtils;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.Transformation;
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
+import com.bumptech.glide.request.RequestOptions;
 
 import java.util.ArrayList;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemutil.GlideUtils;
+import cn.walmart.app.wemutil.ScreenUtils;
 
 public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.SelectPicHolder> {
     ArrayList<String> localMedialist =new ArrayList<String>();
@@ -51,7 +57,12 @@ public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.Sele
               }else {
                   holder.ctl_iv.setVisibility(View.VISIBLE);
                   holder.ly_def.setVisibility(View.GONE);
-                  Glide.with(holder.itemView.getContext()).load(localMedia).apply(GlideUtils.circleCrop(8)).into(holder.iv);
+                  Transformation<Bitmap> transformation = new RoundedCorners(SizeUtils.dp2px(8));
+                  Glide.with(holder.itemView.getContext()).load(localMedia + "?eo-img.format=webp&eo-img.resize=w/" + ScreenUtils.dp2px(74))
+                          .apply(new RequestOptions()
+                                  .transform(transformation)
+                                  .placeholder(R.drawable.wem_image_product_placeholder))
+                          .into(holder.iv);
               }
 
               holder.itemView.setOnClickListener(new View.OnClickListener() {

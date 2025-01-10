@@ -72,7 +72,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         ImageView ivPic = holder.getView(R.id.ivPicture);
         ImageView ivIconTL = holder.getView(R.id.ivIconTL);
         ImageView ivIconTR = holder.getView(R.id.ivIconTR);
-        TextView tvIconBL = holder.getView(R.id.tvIconBL);
+        ImageView ivIconBL = holder.getView(R.id.ivIconBL);
         ImageView ivSendType = holder.getView(R.id.ivSendType);
         LinearLayout llCoupon1 = holder.getView(R.id.llCoupon1);
         TextView tvCouponHead1 = holder.getView(R.id.tvCouponHead1);
@@ -89,7 +89,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         //Glide.with(mContext).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
 //            ivPic.setImageResource(R.drawable.image_product_placeholder);
 
-        Glide.with(mContext).load(item.getPictureUrl() + "?eo-img.format=webp&eo-img.resize=w/200")
+        /*Glide.with(mContext).load(item.getPictureUrl() + "?eo-img.format=webp&eo-img.resize=w/200")
                 .placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder)
                 .addListener(new RequestListener<Drawable>() {
                     @Override
@@ -120,14 +120,18 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
                         });
                         return false;
                     }
-                }).into(ivPic);
+                }).into(ivPic);*/
+        Glide.with(mContext).load(item.getPictureUrl()+ "?eo-img.format=webp&eo-img.resize=w/"+itemWidth)
+                .override(itemWidth, itemWidth)
+                .placeholder(R.drawable.wem_image_product_placeholder)
+                .error(R.drawable.wem_image_product_placeholder).into(ivPic);
 //            ivPic.setLayoutParams(params);
 //        } else {
 //            Glide.with(mContext).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
 //        }
         setImage(ivIconTL, item.getIconTL());//左上角标
         setImage(ivIconTR, item.getIconTR());//右上角标
-        tvIconBL.setVisibility(item.isMoreStyle() ? View.VISIBLE : View.GONE);//左下，多款可选
+        ivIconBL.setVisibility(item.isMoreStyle() ? View.VISIBLE : View.GONE);//左下，多款可选
         setGoodsTitle(tvTitle, item);//名称
         setText(tvSecondTitle, item.getSellingPoints());//描述
         int resId = AppCommonValueUtils.getResID(item.getDeliveryType());
