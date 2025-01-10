@@ -1227,7 +1227,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 @Override
                                 public void onClick(View v) {
                                     ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
-                                            hermesBean.getHermesId(), hermesBean.getType() + ""));
+                                            hermesBean.getHermesId(), hermesBean.getType() + "",hermesBean.getTagName()));
 
                                 }
                             });
@@ -1235,7 +1235,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 @Override
                                 public void onClick(View v) {
                                     ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
-                                            hermesBean.getHermesId(), hermesBean.getType() + ""));
+                                            hermesBean.getHermesId(), hermesBean.getType() + "",hermesBean.getTagName()));
 
                                 }
                             });
@@ -1613,7 +1613,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     try {
                         if (cartStoreListBean.getFreightStatus() != 0 && cartStoreListBean.getFreightStatus() != 2 && cartStoreListBean.getFreightCategoryList() != null) {
                             //活动传100,优惠券200
-                            ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstanceDeliverFee("" + cartStoreListBean.getStoreId(), cartStoreListBean.getFreightCategoryList()));
+                            ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstanceDeliverFee("" + cartStoreListBean.getStoreId(), cartStoreListBean.getFreightCategoryList(),cartStoreListBean.getFreightTemplateId()));
+
                         }
                     } catch (NullPointerException e) {
                         e.printStackTrace();
@@ -1892,7 +1893,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotionWithStoreId(
                             "" + bean.getHermesId(),
                             hermesListBean.get(baseViewHolder.getAdapterPosition()).getType() + "",
-                            storeId
+                            storeId,""+hermesListBean.get(baseViewHolder.getAdapterPosition()).getTagName()
                     ));
                 }
             });
