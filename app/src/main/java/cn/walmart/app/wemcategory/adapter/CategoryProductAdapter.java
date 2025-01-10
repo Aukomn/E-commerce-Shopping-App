@@ -179,11 +179,15 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         if (couponList.size() > 0) {
             GoodsListItemBean.GoodsCouponItemBean coupon = couponList.get(0);
             w1 = setCouponView(coupon, holder.getView(R.id.llCoupon1), holder.getView(R.id.tvCouponHead1), holder.getView(R.id.tvCouponName1));
+        } else {
+            holder.setGone(R.id.llCoupon1, false);
         }
         float w2 = 0;
         if (couponList.size() > 1) {
             GoodsListItemBean.GoodsCouponItemBean coupon = couponList.get(1);
             w2 = setCouponView(coupon, holder.getView(R.id.llCoupon2), holder.getView(R.id.tvCouponHead2), holder.getView(R.id.tvCouponName2));
+        } else {
+            holder.setGone(R.id.llCoupon2, false);
         }
         /*float w3 = 0;
         if (couponList.size() > 2) {
