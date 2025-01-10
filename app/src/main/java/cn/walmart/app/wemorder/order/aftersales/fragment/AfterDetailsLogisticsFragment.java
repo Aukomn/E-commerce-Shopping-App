@@ -60,6 +60,7 @@ import cn.walmart.app.wemorder.orderbean.TransportDataBean;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.GlideUtils;
 import cn.walmart.app.wemutil.PermissionsUtils;
+import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
 import cn.walmart.app.wemwidget.adapter.holder.BaseViewHolder;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -326,7 +327,12 @@ public class AfterDetailsLogisticsFragment extends BaseFragment implements EasyP
                                     .icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
                                             .decodeResource(getResources(), R.mipmap.qishou_iconse_ss)))
                                     .draggable(true));
-                            marker1.setTitle("距离您"+ result.data.distince+"米");
+                            if(result.data.distince>=1000){
+                                double juli=result.data.distince/1000;
+                                marker1.setTitle("距离您"+ PriceUtils.zHuan2String(juli+"")+"km");
+                            }else {
+                                marker1.setTitle("距离您"+ result.data.distince+"米");
+                            }
                             marker1.showInfoWindow();
                             mapviewMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(result.data.latitude,
                                     result.data.longitude), 15));

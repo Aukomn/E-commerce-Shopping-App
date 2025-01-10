@@ -567,7 +567,9 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
                     return;
                 }
                 if (type.equals("3") && goodsReturnType.isEmpty()) {
-                    showToast("请选择退货方式");
+                    showToast("请选择前往门店或上门取货");
+                    recyclerview.scrollToPosition(chooseAfterSalesAdapter.getItemCount()-1);
+
                     return;
                 }
 
@@ -663,10 +665,11 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
                             try {
                                 hideLoading();
                                 String results = result.string();
-                                Log.v("====myreverseo", "myreverseordercenterRequest=" + results);
+                                Log.v("====售后申请==", "myreverseordercenterRequest=" + results);
                                 if (!TextUtils.isEmpty(results)) {
                                     MyreverseordercenterBean commonResultBean = new Gson().fromJson(results, MyreverseordercenterBean.class);
                                     if (commonResultBean.getCode().equals("0")) {
+                                        showToast("提交成功，请耐心等待处理");
                                         startWithPop(AfterSaleDetailsFragment.newInstance(commonResultBean.getData().get(0)));
                                     } else {
                                         showToast(commonResultBean.getMessage());
@@ -953,7 +956,6 @@ private List<Uri> mCurrentSelecteduri = new ArrayList<>();//图片集合
                         }
                     }
                     selectPicAdapter.setList(returnPicList);
-                    hideLoading();
                 }, throwable -> {
                     DialogUtil.dismissLoadingDialog();
                     ToastUtil.alert(getContext(), throwable.getMessage());

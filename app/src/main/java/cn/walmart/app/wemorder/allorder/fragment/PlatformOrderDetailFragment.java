@@ -2281,7 +2281,12 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
                                     .icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
                                             .decodeResource(getResources(), R.mipmap.qishou_iconse_ss)))
                                     .draggable(true));
-                             marker1.setTitle("距离您"+ result.data.distince+"米");
+                            if(result.data.distince>=1000){
+                                double juli=result.data.distince/1000;
+                                marker1.setTitle("距离您"+ PriceUtils.zHuan2String(juli+"")+"km");
+                            }else {
+                                marker1.setTitle("距离您"+ result.data.distince+"米");
+                            }
                             marker1.showInfoWindow();
                             aMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(result.data.latitude,
                                     result.data.longitude), 15));
