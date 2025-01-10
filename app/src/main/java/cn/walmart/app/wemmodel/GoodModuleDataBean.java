@@ -9,6 +9,7 @@ import cn.walmart.app.wemhome.bean.GoodsDistanceBean;
 import cn.walmart.app.wemhome.bean.PriceNewBean;
 import cn.walmart.app.wemother.shop.bean.DetailPriceBean;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
+import cn.walmart.app.wemwidget.RecommendService;
 
 public class GoodModuleDataBean {
 
@@ -238,7 +239,7 @@ public class GoodModuleDataBean {
         private boolean showLinePrice;//是否显示划线价
         private String spuId;
         private String spuName;
-        //private GoodsListItemBean.RecommendService recommendService;
+        private RecommendService recommendService;
 
         public String getSpuId() {
             return spuId;
@@ -256,13 +257,13 @@ public class GoodModuleDataBean {
             this.spuName = spuName;
         }
 
-        /*public GoodsListItemBean.RecommendService getRecommendService() {
+        public RecommendService getRecommendService() {
             return recommendService;
         }
 
-        public void setRecommendService(GoodsListItemBean.RecommendService recommendService) {
+        public void setRecommendService(RecommendService recommendService) {
             this.recommendService = recommendService;
-        }*/
+        }
 
         public List<String> getSellingPoints() {
             return sellingPoints;

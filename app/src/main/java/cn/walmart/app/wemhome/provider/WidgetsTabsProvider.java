@@ -43,6 +43,7 @@ import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
+import com.google.gson.Gson;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -646,7 +647,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 }
                 bean.setSpuId(data.getSpuId());
                 bean.setSpuName(data.getSpuName());
-                //bean.setRecommendService(data.getRecommendService());
+                bean.setRecommendService(data.getRecommendService());
                 bean.setMoreStyle(data.getSpuflag() == 1);
                 bean.setShowNewCustomer("1400".equals(data.getHermesType()));
                 bean.setGoodsUnit(data.getUnit());
