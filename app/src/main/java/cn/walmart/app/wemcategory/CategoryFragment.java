@@ -51,6 +51,7 @@ import cn.walmart.app.wemmodel.AddCartReq;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
 import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.event.CategoryEvent;
@@ -152,7 +153,7 @@ public class CategoryFragment extends BaseFragment {
         super.onCreate(savedInstanceState);
         startTime = System.currentTimeMillis();
 
-        ParamExt paramExt=new ParamExt();
+        ParamExt paramExt = new ParamExt();
         paramExt.setIs_newly_open("true");
         Path path;
         if (showBack) {
@@ -399,7 +400,7 @@ public class CategoryFragment extends BaseFragment {
 
                 BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
 
-                ParamExt paramExt=new ParamExt();
+                ParamExt paramExt = new ParamExt();
                 paramExt.setComponent_id("category1");
                 paramExt.setComponent_name("一级分类");
                 paramExt.setCat_id_1(String.valueOf(id));
@@ -455,7 +456,7 @@ public class CategoryFragment extends BaseFragment {
             mViewModel.getNextLevelCateList(CategoryFragment.this, id);
 
 
-            ParamExt paramExt=new ParamExt();
+            ParamExt paramExt = new ParamExt();
             paramExt.setComponent_id("category1");
             paramExt.setComponent_name("一级分类");
             paramExt.setCat_id_1(String.valueOf(id));
@@ -518,7 +519,7 @@ public class CategoryFragment extends BaseFragment {
                 BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
 
 
-                ParamExt paramExt=new ParamExt();
+                ParamExt paramExt = new ParamExt();
                 paramExt.setComponent_id("category2");
                 paramExt.setComponent_name("二级分类");
                 paramExt.setCat_id_1(String.valueOf(primaryCategoryAdapter.getItem(position).getId()));
@@ -541,7 +542,7 @@ public class CategoryFragment extends BaseFragment {
             BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
 
 
-            ParamExt paramExt=new ParamExt();
+            ParamExt paramExt = new ParamExt();
             paramExt.setComponent_id("category2");
             paramExt.setComponent_name("二级分类");
             paramExt.setCat_id_1(String.valueOf(primaryCategoryAdapter.getItem(position).getId()));
@@ -588,7 +589,7 @@ public class CategoryFragment extends BaseFragment {
             BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
 
 
-            ParamExt paramExt=new ParamExt();
+            ParamExt paramExt = new ParamExt();
             paramExt.setComponent_id("category3");
             paramExt.setComponent_name("三级分类");
             paramExt.setCat_id_1(String.valueOf(primaryCategoryAdapter.getItem(position).getId()));
@@ -668,8 +669,13 @@ public class CategoryFragment extends BaseFragment {
             } else {
                 threeBean = new SecondaryCategoryEntity();
             }
-            ParamExt data = new ParamExt("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), null, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax, String.valueOf(params.getSortBy()), null, String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
-
+            RecommendService recommendService = new RecommendService();
+            if (item.recommendService != null) {
+                recommendService.setTrace_id(item.recommendService.traceId);
+                recommendService.setAlg_id(item.recommendService.algId);
+                recommendService.setRequest_id(item.recommendService.requestId);
+            }
+            ParamExt data = new ParamExt("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), item.deliveryType, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", item.spuId, item.spuName, item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax, String.valueOf(params.getSortBy()), recommendService, String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
             Path path;
             if (showBack) {
                 path = new Path("", BuriedPointConstantPath.classification, "", "");
@@ -692,7 +698,11 @@ public class CategoryFragment extends BaseFragment {
             } else {
                 threeBean = new SecondaryCategoryEntity();
             }
-            ParamExt data = new ParamExt("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), null, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax, String.valueOf(params.getSortBy()), null, String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
+            RecommendService recommendService = new RecommendService();
+            recommendService.setAlg_id(item.recommendService.algId);
+            recommendService.setRequest_id(item.recommendService.requestId);
+            recommendService.setTrace_id(item.recommendService.traceId);
+            ParamExt data = new ParamExt("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), item.deliveryType, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", item.spuId, item.spuName, item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax, String.valueOf(params.getSortBy()), recommendService, String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
             Path path;
             if (showBack) {
                 path = new Path("", BuriedPointConstantPath.classification, "", "");
@@ -919,7 +929,11 @@ public class CategoryFragment extends BaseFragment {
             }
             for (int position = firstVisibleItemPosition; position < lastVisibleItemPosition; position++) {
                 CategoryProductEntity item = productAdapter.getItem(position);
-                ParamExt data = new ParamExt("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), null, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax, String.valueOf(params.getSortBy()), null, String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
+                RecommendService recommendService = new RecommendService();
+                recommendService.setAlg_id(item.recommendService.algId);
+                recommendService.setRequest_id(item.recommendService.requestId);
+                recommendService.setTrace_id(item.recommendService.traceId);
+                ParamExt data = new ParamExt("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), item.deliveryType, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", item.spuId, item.spuName, item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax, String.valueOf(params.getSortBy()), recommendService, String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
                 Path path;
                 if (showBack) {
                     path = new Path("", BuriedPointConstantPath.classification, "", "");
@@ -1125,7 +1139,7 @@ public class CategoryFragment extends BaseFragment {
             }
         }
 
-        ParamExt paramExt=new ParamExt();
+        ParamExt paramExt = new ParamExt();
         paramExt.setIs_newly_open("true");
 
         Path path;
@@ -1141,7 +1155,7 @@ public class CategoryFragment extends BaseFragment {
     public void onSupportInvisible() {
         super.onSupportInvisible();
 
-        ParamExt paramExt=new ParamExt();
+        ParamExt paramExt = new ParamExt();
         paramExt.setStay_time(System.currentTimeMillis() - startTime);
         Path path;
         if (showBack) {

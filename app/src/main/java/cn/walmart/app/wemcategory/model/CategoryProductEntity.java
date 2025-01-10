@@ -62,6 +62,9 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public List<CategoryProductsPriceEntity.CouponTag> couponTagList;
 
     public String unit;
+    public int deliveryType;
+    public String spuId;
+    public String spuName;
 
     public String url60x60;
     public String url100x100;
@@ -76,6 +79,7 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public List<String> deliveryTags;
 
     public List<ScriptsDTO> scripts;
+    public RecommendServiceBean recommendService;
     public boolean spuFlag;
 
     public boolean showAddAnimation = false;
@@ -85,5 +89,11 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
         public Integer displayType;
         public String scriptName;
         public String scriptIconUrl;
+    }
+    public static class RecommendServiceBean {
+        // 显示类型0、无 1、主图左上 2、主图右上  3、商品名称前 4、价格区
+        public String requestId;
+        public String traceId;
+        public String algId;
     }
 }
