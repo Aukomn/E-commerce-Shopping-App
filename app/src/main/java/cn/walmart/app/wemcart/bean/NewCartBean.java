@@ -749,6 +749,7 @@ public class PlatformSummaryHermesBean implements Serializable {
         private double freight;
         private int   freightStatus;
         private String freightDesc;
+        private String freightTemplateId;
         private long[] freightCategoryList;
         private double packageFee;
         private String warehouseCode;
@@ -781,6 +782,14 @@ public class PlatformSummaryHermesBean implements Serializable {
 
         public void setStoreName(String storeName) {
             this.storeName = storeName;
+        }
+
+        public String getFreightTemplateId() {
+            return freightTemplateId;
+        }
+
+        public void setFreightTemplateId(String freightTemplateId) {
+            this.freightTemplateId = freightTemplateId;
         }
 
         public String getChannelCode() {
