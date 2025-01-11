@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.blankj.utilcode.util.ObjectUtils;
+import com.bumptech.glide.Glide;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
@@ -113,6 +114,7 @@ public class CategoryFragment extends BaseFragment {
     private CenterLinearLayoutManager rvFirstLayoutManager;
     private CenterLinearLayoutManager rvSecondLayoutManager;
     private CenterLinearLayoutManager rvThirdLayoutManager;
+    private LinearLayoutManager linearLayoutManager;
 
     private YJGEmptyView emptyView = null;
     @BindView(R.id.relaViewlayout)
@@ -608,7 +610,8 @@ public class CategoryFragment extends BaseFragment {
     }
 
     private void setProductList() {
-        binding.rvProduct.setLayoutManager(new LinearLayoutManager(requireContext()));
+        linearLayoutManager = new LinearLayoutManager(requireContext());
+        binding.rvProduct.setLayoutManager(linearLayoutManager);
         binding.rvProduct.addItemDecoration(
                 new HorizontalDividerItemDecoration.Builder(getContext())
                         .colorResId(R.color.color_e3e5e6)
@@ -897,15 +900,54 @@ public class CategoryFragment extends BaseFragment {
                 super.onScrollStateChanged(recyclerView, newState);
                 if (newState == RecyclerView.SCROLL_STATE_IDLE) {
                     getVisiblePosition();
+                    // 当RecyclerView滑动停止时，重新加载图片
+//                    Glide.with(getContext()).resumeRequests();
+                }else{
+//                    int totalItemCount = linearLayoutManager.getItemCount();
+//                    int lastVisibleItem = linearLayoutManager.findLastVisibleItemPosition();
+//
+//                    // 判断是否滑动到了20%的位置
+//                    if (lastVisibleItem >= totalItemCount - 5) {
+//                        // 加载下一页的数据
+//                        if (mViewModel.isHaveNext == 1) {
+//                            binding.refreshLayout.setRefreshFooter(new CategoryRefreshNextFooter(getContext()));
+//                            mViewModel.isNewProduct = 0;
+//                            params.nextPage();
+//                            if (secondIndex == 0) {
+//                                long id = primaryCategoryAdapter.getItem(firstIndex).getId();
+//                                params.setNavCategoryIds(id);
+//                                params.setSearchRequestType(4);
+//                                params.setFirstFrontCateIds(String.valueOf(id));
+////                        params.setSecondFrontCateIds("0");
+////                        params.setThirdFrontCateIds("0");
+//                                params.setSequenceId(mViewModel.sequenceId);
+//                            } else {
+//                                if (threeCategoryAdapter.getData() != null && threeCategoryAdapter.getData().size() > 0) {
+//                                    long id = threeCategoryAdapter.getItem(threeIndex).getId();
+//                                    params.setNavCategoryIds(id);
+//                                    params.setSearchRequestType(5);
+//                                    params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+//                                    params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+//                                    params.setThirdFrontCateIds(String.valueOf(id));
+//                                    params.setSequenceId(mViewModel.sequenceId);
+//                                }
+//                            }
+//                            getProducts();
+//                            return;
+//                        }
+//                    }
+
+                    // 当RecyclerView正在滑动时，暂停加载图片
+//                    Glide.with(getContext()).pauseRequests();
                 }
             }
         });
     }
 
     private void getVisiblePosition() {
-        LinearLayoutManager layoutManager = (LinearLayoutManager) binding.rvProduct.getLayoutManager();
-        int firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition();
-        int lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition();
+
+        int firstVisibleItemPosition = linearLayoutManager.findFirstVisibleItemPosition();
+        int lastVisibleItemPosition = linearLayoutManager.findLastVisibleItemPosition();
         Log.e("addOnScrollListener", "firstVisibleItemPosition=" + firstVisibleItemPosition + " &lastVisibleItemPosition=" + lastVisibleItemPosition);
         if (firstVisibleItemPosition > -1 && firstVisibleItemPosition < lastVisibleItemPosition && lastVisibleItemPosition < productAdapter.getItemCount()) {
             CategoryEntity.CategoryList primaryBean;

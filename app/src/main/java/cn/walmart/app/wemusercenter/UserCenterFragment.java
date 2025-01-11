@@ -28,10 +28,13 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
+import com.alibaba.fastjson.JSON;
 import com.amap.api.maps2d.model.LatLng;
+import com.blankj.utilcode.util.GsonUtils;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
@@ -53,6 +56,7 @@ import com.youth.banner.Banner;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -79,6 +83,7 @@ import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.wemwidget.LinkBean;
+import cn.walmart.app.wemwidget.RefBean;
 import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
 import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
@@ -534,17 +539,24 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
 //                            Gson gson = new Gson();
                             for (String pic : picString) {
 
-                                    JSONObject jsonObject = new JSONObject(pic);
-                                    JSONObject jsonLinkObject = jsonObject.getJSONObject("link");
+                                JSONObject jsonObject = new JSONObject(pic);
+                                JSONObject jsonLinkObject = jsonObject.getJSONObject("link");
+//                                if (jsonLinkObject.has("ref") && !StringUtil.isEmpty(jsonLinkObject.getString("ref")) && !jsonLinkObject.getString("ref").equals("[]")) {//后台返回ref 有时候是""
+//                                    pictureListBeans.add(gson.fromJson(pic, PictureListBean.class));
+//                                } else {
                                     PictureListBean item = new PictureListBean();
                                     LinkBean linkBean = new LinkBean();
                                     item.setImgSrc(jsonObject.has("imgSrc") ? jsonObject.getString("imgSrc") : "");
                                     linkBean.setData(jsonLinkObject.has("data") ? jsonLinkObject.getString("data") : "");
                                     linkBean.setType(jsonLinkObject.has("type") ? jsonLinkObject.getString("type") : "");
+                                    List<RefBean> ref = new ArrayList<>();
+                                    if (jsonLinkObject.has("ref") && !StringUtil.isEmpty(jsonLinkObject.getString("ref")) && !jsonLinkObject.getString("ref").equals("[]")) {
+                                        ref =  JSON.parseArray(jsonLinkObject.getString("ref"),RefBean.class);
+                                    }
+                                    linkBean.setRef(ref);
                                     item.setLink(linkBean);
                                     pictureListBeans.add(item);
-
-//                                pictureListBeans.add(gson.fromJson(pic, PictureListBean.class));
+//                                }
                             }
                         }
                         if (null != pictureListBeans && pictureListBeans.size() > 0) {

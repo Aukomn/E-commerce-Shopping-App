@@ -128,7 +128,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:textColor="@color/color_111314"
                 android:textSize="@dimen/sp_14"
                 tools:text="云南阳光玫瑰青提 约450g/盒（单果8g起）云南阳光玫瑰青提 约450g/盒（单果8g起）" />
@@ -364,7 +364,7 @@
             <LinearLayout
                 android:id="@+id/price_layout"
                 android:layout_width="match_parent"
-                android:layout_height="22dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dp_3"
                 android:orientation="horizontal">
 

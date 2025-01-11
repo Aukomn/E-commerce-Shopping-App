@@ -472,7 +472,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
         ParamExt paramExt = new ParamExt();
         paramExt.setKeyword(mKeyword);
-        Path  path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
+        Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
         BuriedPointUtil.getInstance().addPageLeavePoint(path, paramExt);
     }
 
@@ -507,8 +507,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         et_key.setText(mKeyword);
         viewModel = new ViewModelProvider(this).get(SearchViewModel.class);
         detailsViewModel = new ViewModelProvider(this).get(GoodsDetailsViewModel.class);
-
-        recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
+        linearLayoutManager = new LinearLayoutManager(requireContext());
+        recyclerView.setLayoutManager(linearLayoutManager);
 //        recyclerView.addItemDecoration(
 //                new HorizontalDividerItemDecoration.Builder(getContext())
 //                        .colorResId(R.color.color_e3e5e6)
@@ -615,6 +615,20 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 super.onScrollStateChanged(recyclerView, newState);
                 if (newState == RecyclerView.SCROLL_STATE_IDLE) {
                     getVisiblePosition();
+//                } else {
+//                    int totalItemCount = linearLayoutManager.getItemCount();
+//                    int lastVisibleItem = linearLayoutManager.findLastVisibleItemPosition();
+//
+//                    // 判断是否滑动到了20%的位置
+//                    if (lastVisibleItem >= totalItemCount * 0.5) {
+//                        params.nextPage();
+//                        if (searchMode) {
+//                            search(false);
+//                        } else {
+//                            getRecommendedData();
+//                        }
+//                        refreshLayout.finishLoadMore();
+//                    }
                 }
             }
 
@@ -703,6 +717,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         });
 
         viewModel.recommendedData.observe(getViewLifecycleOwner(), data -> {
+
             if (!ObjectUtils.isEmpty(data)) {
                 if (params.getPageNum() == 1) {
                     CategoryProductEntity entity = new CategoryProductEntity();
@@ -774,9 +789,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
     private void getVisiblePosition() {
 
-        LinearLayoutManager layoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
-        int firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition();
-        int lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition();
+        int firstVisibleItemPosition = linearLayoutManager.findFirstVisibleItemPosition();
+        int lastVisibleItemPosition = linearLayoutManager.findLastVisibleItemPosition();
         Log.e("addOnScrollListener", "firstVisibleItemPosition=" + firstVisibleItemPosition + " &lastVisibleItemPosition=" + lastVisibleItemPosition);
         if (firstVisibleItemPosition > -1 && firstVisibleItemPosition < lastVisibleItemPosition && lastVisibleItemPosition < mAdapter.getItemCount()) {
             for (int position = firstVisibleItemPosition; position < lastVisibleItemPosition; position++) {

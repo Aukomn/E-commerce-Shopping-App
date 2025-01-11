@@ -7,6 +7,7 @@ import android.animation.ObjectAnimator;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.os.Build;
 import android.text.TextUtils;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
@@ -59,7 +60,8 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     @ColorInt
     private static final int TEXT_RED = Color.parseColor("#ED220B");
     private int type = 0;
-
+    private int itemWidth = 0;
+    private String format;
     static {
         mPriceTagMap.put(1400, R.drawable.ic_new_price);
         mPriceTagMap.put(1500, R.drawable.ic_instant_price);
@@ -74,7 +76,15 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             addItemType(1, R.layout.item_category_product_big);// big 指的是图片大一点
         }
         this.type = type;
+        int screenWidth = ScreenUtils.getScreenWidthNew();
+        itemWidth = (screenWidth - ScreenUtils.dp2px(type == 1 ? 198 : 126));
         mPriceTypeface = Typeface.createFromAsset(App.getInstance().getAssets(), "fonts/Bogle-Bold_576244641.otf");
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            format = "AVIF";
+        } else {
+            format = "webp";
+        }
     }
 
     @Override
@@ -163,8 +173,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     }
 
     private void setDeliveryAndCouponLayout(BaseViewHolder holder, CategoryProductEntity item) {
-        int screenWidth = ScreenUtils.getScreenWidthNew();
-        int itemWidth = (screenWidth - ScreenUtils.dp2px(type == 1 ? 198 : 126));
+
         int deW = 0;
         ImageView ivSendType = holder.getView(R.id.ivSendType);
         if (item.deliveryTags != null && item.deliveryTags.size() > 0) {
@@ -364,10 +373,12 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 //            );
         }
 
+
         int width = imageView.getWidth() > 0 ? imageView.getWidth() : type == 1 ? ScreenUtils.dp2px(80) : ScreenUtils.dp2px(96);
-        Glide.with(mContext).load(item.picUrl + "?eo-img.format=webp&eo-img.resize=w/" + width)
+        Glide.with(mContext).load(item.picUrl + "?eo-img.format=" + format + "&eo-img.resize=w/" + width)
                 .apply(new RequestOptions()
                         .transform(transformation)
+                        .error(R.drawable.wem_image_product_placeholder)
                         .placeholder(R.drawable.wem_image_product_placeholder))
                 .into(imageView);
 

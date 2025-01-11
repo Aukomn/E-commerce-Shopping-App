@@ -1,337 +1,352 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:fillViewport="true"
-    android:layout_height="match_parent">
-
-<androidx.constraintlayout.widget.ConstraintLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content">
-
-    <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:contentDescription="@string/app_name"
-        android:scaleType="centerCrop"
-        android:src="@drawable/ic_login_background"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <ImageView
-        android:id="@+id/iv_login_back"
-        android:layout_width="@dimen/dp_44"
-        android:layout_height="@dimen/dp_44"
-        android:contentDescription="@string/app_name"
-        android:scaleType="centerInside"
-        android:src="@drawable/ic_app_toolbar_close"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    android:layout_height="match_parent"
+    android:fillViewport="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="190dp"
-        app:layout_constraintHeight="match_parent"
-        android:background="@drawable/bg_ffffff_top_r16"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:layout_height="wrap_content">
 
-        <TextView
-            android:id="@+id/tv_register_title_tips"
-            android:layout_width="wrap_content"
+        <ImageView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="24dp"
-            android:text="首次微信授权登录需绑定您的手机号"
-            android:textColor="#111314"
-            android:textSize="18sp"
+            android:contentDescription="@string/app_name"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_login_background"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/tv_login_phone_code_tips"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="24dp"
-            android:text="+86"
-            android:textColor="#AFB4B6"
-            android:textSize="16sp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tv_register_title_tips"
-            app:layout_goneMarginTop="42dp" />
-
-        <View
-            android:layout_width="1dp"
-            android:layout_height="0dp"
-            android:layout_marginStart="24dp"
-            android:background="#AFB4B6"
-            app:layout_constraintBottom_toBottomOf="@id/tv_login_phone_code_tips"
-            app:layout_constraintStart_toEndOf="@id/tv_login_phone_code_tips"
-            app:layout_constraintTop_toTopOf="@id/tv_login_phone_code_tips" />
-
-        <cn.walmart.app.wemwidget.SeaEditText
-            android:id="@+id/edit_phone_number"
-            android:layout_width="0dp"
-            android:layout_height="24dp"
-            android:layout_marginStart="48dp"
-            android:layout_marginEnd="24dp"
-            android:background="@null"
-            android:hint="请输入手机号"
-            android:inputType="number"
-            android:lines="1"
-            android:maxLength="11"
-            android:singleLine="true"
-            android:textColor="#111314"
-            android:textColorHint="#888E91"
-            android:textSize="16sp"
-            app:clear_icon="@drawable/ic_login_clear"
-            app:layout_constraintBaseline_toBaselineOf="@id/tv_login_phone_code_tips"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/tv_login_phone_code_tips" />
-
-        <View
-            android:id="@+id/view_mobile_line"
-            android:layout_width="0dp"
-            android:layout_height="0.5dp"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="24dp"
-            android:background="#E3E5E6"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/edit_phone_number" />
-
-        <TextView
-            android:id="@+id/tv_mobile_error"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="手机号格式有误"
-            android:textColor="#ED220B"
-            android:textSize="13sp"
-            android:visibility="gone"
-            app:layout_constraintStart_toStartOf="@id/edit_phone_number"
-            app:layout_constraintTop_toBottomOf="@id/view_mobile_line" />
-
-        <cn.walmart.app.wemwidget.SeaEditText
-            android:id="@+id/edit_phone_sms_code"
-            android:layout_width="0dp"
-            android:layout_height="24dp"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="18dp"
-            android:layout_marginEnd="12dp"
-            android:background="@null"
-            android:hint="请输入短信验证码"
-            android:inputType="number"
-            android:lines="1"
-            android:maxLength="6"
-            android:singleLine="true"
-            android:textColor="#111314"
-            android:textColorHint="#888E91"
-            android:textSize="16sp"
-            app:clear_icon="@drawable/ic_login_clear"
-            app:layout_constraintEnd_toStartOf="@+id/tv_login_sms_code"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tv_mobile_error" />
-
-        <TextView
-            android:id="@+id/tv_login_sms_code"
-            android:layout_width="90dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="24dp"
-            android:gravity="end"
-            android:text="获取验证码"
-            android:textColor="#888E91"
-            android:textSize="16dp"
-            app:layout_constraintBaseline_toBaselineOf="@id/edit_phone_sms_code"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <View
-            android:id="@+id/view_sms_code_line"
-            android:layout_width="0dp"
-            android:layout_height="0.5dp"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="24dp"
-            android:background="#E3E5E6"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/edit_phone_sms_code" />
-
-        <TextView
-            android:id="@+id/tv_sms_code_error"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="验证码有误"
-            android:textColor="#ED220B"
-            android:textSize="13sp"
-            android:visibility="gone"
-            app:layout_constraintStart_toStartOf="@id/edit_phone_sms_code"
-            app:layout_constraintTop_toBottomOf="@id/view_sms_code_line" />
-
-        <cn.walmart.app.wemwidget.SeaEditText
-            android:id="@+id/edit_phone_invite_code"
-            android:layout_width="0dp"
-            android:layout_height="24dp"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="18dp"
-            android:layout_marginEnd="24dp"
-            android:background="@null"
-            android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-            android:hint="邀请码（非必填）"
-            android:inputType="textVisiblePassword"
-            android:lines="1"
-            android:maxLength="12"
-            android:singleLine="true"
-            android:textColor="#111314"
-            android:textColorHint="#888E91"
-            android:textSize="16sp"
-            app:clear_icon="@drawable/ic_login_clear"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tv_sms_code_error" />
-
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0.5dp"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="24dp"
-            android:background="#E3E5E6"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/edit_phone_invite_code" />
-
-        <CheckBox
-            android:id="@+id/box_privacy"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="54dp"
-            android:button="@drawable/ic_login_box_drawable"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/edit_phone_invite_code" />
-
-        <TextView
-            android:id="@+id/tv_login_privacy"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:layout_marginTop="53dp"
-            android:layout_marginEnd="24dp"
-            android:textColor="#5C6163"
-            android:textSize="12sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/box_privacy"
-            app:layout_constraintTop_toBottomOf="@id/edit_phone_invite_code" />
-
-        <CheckBox
-            android:id="@+id/box_sdk"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
-            android:layout_marginTop="28dp"
-            android:button="@drawable/ic_login_box_drawable"
-            android:contentDescription="@string/app_name"
-            android:src="@drawable/ic_login_box_normal"
-            app:layout_constraintStart_toStartOf="@id/box_privacy"
-            app:layout_constraintTop_toBottomOf="@id/box_privacy" />
-
-        <TextView
-            android:id="@+id/tv_login_sdk"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:layout_marginTop="98dp"
-            android:layout_marginEnd="24dp"
-            android:textColor="#5C6163"
-            android:textSize="12sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/box_privacy"
-            app:layout_constraintTop_toBottomOf="@id/edit_phone_invite_code" />
-
-        <cn.walmart.app.wemwidget.StateButton
-            android:id="@+id/btn_login"
-            android:layout_width="match_parent"
-            android:layout_height="49dp"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="155dp"
-            android:layout_marginEnd="24dp"
-            android:enabled="false"
-            android:stateListAnimator="@null"
-            android:text="登录"
-            android:textSize="18sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/edit_phone_invite_code"
-            app:normalBackgroundColor="#0787F3"
-            app:normalTextColor="@color/color_white"
-            app:pressedBackgroundColor="#055598"
-            app:pressedTextColor="@color/color_white"
-            app:radius="@dimen/dp_28"
-            app:unableBackgroundColor="#B5DBFB"
-            app:unableTextColor="@color/color_white" />
-
         <ImageView
-            android:id="@+id/iv_login_wechat"
-            android:layout_width="26dp"
-            android:layout_height="26dp"
-            android:layout_marginBottom="12dp"
+            android:id="@+id/iv_login_back"
+            android:layout_width="@dimen/dp_44"
+            android:layout_height="@dimen/dp_44"
             android:contentDescription="@string/app_name"
-            android:src="@drawable/ic_login_wechat"
-            app:layout_constraintBottom_toTopOf="@id/tv_register_bottom_tips"
-            app:layout_constraintEnd_toStartOf="@id/tv_login_wechat"
-            app:layout_constraintHorizontal_chainStyle="packed"
-            app:layout_constraintStart_toStartOf="parent" />
-
-        <TextView
-            android:id="@+id/tv_login_wechat"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:text="微信登录"
-            android:textColor="#323638"
-            android:textSize="14sp"
-            app:layout_constraintBottom_toBottomOf="@id/iv_login_wechat"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/iv_login_wechat"
-            app:layout_constraintTop_toTopOf="@id/iv_login_wechat" />
-
-        <TextView
-            android:id="@+id/tv_register_bottom_tips"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="80dp"
-            android:layout_marginBottom="60dp"
-            android:text="未注册手机号自动创建沃尔玛账号"
-            android:textColor="#888E91"
-            android:textSize="12sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_app_toolbar_close"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btn_login"
-            app:layout_constraintVertical_bias="1" />
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <androidx.constraintlayout.widget.Group
-            android:id="@+id/group_register"
-            android:layout_width="wrap_content"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="gone"
-            app:constraint_referenced_ids="tv_register_title_tips" />
+            android:layout_marginTop="190dp"
+            android:background="@drawable/bg_ffffff_top_r16"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight="match_parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
-        <androidx.constraintlayout.widget.Group
-            android:id="@+id/group_wechat_login"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:constraint_referenced_ids="iv_login_wechat,tv_login_wechat,tv_register_bottom_tips" />
+            <TextView
+                android:id="@+id/tv_register_title_tips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="24dp"
+                android:text="首次微信授权登录需绑定您的手机号"
+                android:textColor="#111314"
+                android:textSize="18sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_login_phone_code_tips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="24dp"
+                android:text="+86"
+                android:textColor="#AFB4B6"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_register_title_tips"
+                app:layout_goneMarginTop="42dp" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="24dp"
+                android:background="#AFB4B6"
+                app:layout_constraintBottom_toBottomOf="@id/tv_login_phone_code_tips"
+                app:layout_constraintStart_toEndOf="@id/tv_login_phone_code_tips"
+                app:layout_constraintTop_toTopOf="@id/tv_login_phone_code_tips" />
+
+            <cn.walmart.app.wemwidget.SeaEditText
+                android:id="@+id/edit_phone_number"
+                android:layout_width="0dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="48dp"
+                android:layout_marginEnd="24dp"
+                android:background="@null"
+                android:hint="请输入手机号"
+                android:inputType="number"
+                android:lines="1"
+                android:maxLength="11"
+                android:singleLine="true"
+                android:textColor="#111314"
+                android:textColorHint="#888E91"
+                android:textSize="16sp"
+                app:clear_icon="@drawable/ic_login_clear"
+                app:layout_constraintBaseline_toBaselineOf="@id/tv_login_phone_code_tips"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tv_login_phone_code_tips" />
+
+            <View
+                android:id="@+id/view_mobile_line"
+                android:layout_width="0dp"
+                android:layout_height="0.5dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="24dp"
+                android:background="#E3E5E6"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/edit_phone_number" />
+
+            <TextView
+                android:id="@+id/tv_mobile_error"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="手机号格式有误"
+                android:textColor="#ED220B"
+                android:textSize="13sp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="@id/edit_phone_number"
+                app:layout_constraintTop_toBottomOf="@id/view_mobile_line" />
+
+            <cn.walmart.app.wemwidget.SeaEditText
+                android:id="@+id/edit_phone_sms_code"
+                android:layout_width="0dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginEnd="12dp"
+                android:background="@null"
+                android:hint="请输入短信验证码"
+                android:inputType="number"
+                android:lines="1"
+                android:maxLength="6"
+                android:singleLine="true"
+                android:textColor="#111314"
+                android:textColorHint="#888E91"
+                android:textSize="16sp"
+                app:clear_icon="@drawable/ic_login_clear"
+                app:layout_constraintEnd_toStartOf="@+id/tv_login_sms_code"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_mobile_error" />
+
+            <TextView
+                android:id="@+id/tv_login_sms_code"
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="24dp"
+                android:gravity="end"
+                android:text="获取验证码"
+                android:textColor="#888E91"
+                android:textSize="16dp"
+                app:layout_constraintBaseline_toBaselineOf="@id/edit_phone_sms_code"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <View
+                android:id="@+id/view_sms_code_line"
+                android:layout_width="0dp"
+                android:layout_height="0.5dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="24dp"
+                android:background="#E3E5E6"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/edit_phone_sms_code" />
+
+            <TextView
+                android:id="@+id/tv_sms_code_error"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="验证码有误"
+                android:textColor="#ED220B"
+                android:textSize="13sp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="@id/edit_phone_sms_code"
+                app:layout_constraintTop_toBottomOf="@id/view_sms_code_line" />
+
+            <cn.walmart.app.wemwidget.SeaEditText
+                android:id="@+id/edit_phone_invite_code"
+                android:layout_width="0dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginEnd="24dp"
+                android:background="@null"
+                android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+                android:hint="邀请码（非必填）"
+                android:inputType="textVisiblePassword"
+                android:lines="1"
+                android:maxLength="12"
+                android:singleLine="true"
+                android:textColor="#111314"
+                android:textColorHint="#888E91"
+                android:textSize="16sp"
+                app:clear_icon="@drawable/ic_login_clear"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_sms_code_error" />
+
+            <View
+                android:id="@+id/view"
+                android:layout_width="0dp"
+                android:layout_height="0.5dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="24dp"
+                android:background="#E3E5E6"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/edit_phone_invite_code" />
+
+            <TextView
+                android:id="@+id/edit_phone_invite_code_error"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="4dp"
+                android:text="邀请码有误"
+                android:textColor="@color/color_ed220b"
+                android:textSize="12sp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/view"
+                tools:visibility="visible" />
+
+            <CheckBox
+                android:id="@+id/box_privacy"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="54dp"
+                android:button="@drawable/ic_login_box_drawable"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/edit_phone_invite_code" />
+
+            <TextView
+                android:id="@+id/tv_login_privacy"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="53dp"
+                android:layout_marginEnd="24dp"
+                android:textColor="#5C6163"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/box_privacy"
+                app:layout_constraintTop_toBottomOf="@id/edit_phone_invite_code" />
+
+            <CheckBox
+                android:id="@+id/box_sdk"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginTop="28dp"
+                android:button="@drawable/ic_login_box_drawable"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/ic_login_box_normal"
+                app:layout_constraintStart_toStartOf="@id/box_privacy"
+                app:layout_constraintTop_toBottomOf="@id/box_privacy" />
+
+            <TextView
+                android:id="@+id/tv_login_sdk"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="98dp"
+                android:layout_marginEnd="24dp"
+                android:textColor="#5C6163"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/box_privacy"
+                app:layout_constraintTop_toBottomOf="@id/edit_phone_invite_code" />
+
+            <cn.walmart.app.wemwidget.StateButton
+                android:id="@+id/btn_login"
+                android:layout_width="match_parent"
+                android:layout_height="49dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="155dp"
+                android:layout_marginEnd="24dp"
+                android:enabled="false"
+                android:stateListAnimator="@null"
+                android:text="登录"
+                android:textSize="18sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/edit_phone_invite_code"
+                app:normalBackgroundColor="#0787F3"
+                app:normalTextColor="@color/color_white"
+                app:pressedBackgroundColor="#055598"
+                app:pressedTextColor="@color/color_white"
+                app:radius="@dimen/dp_28"
+                app:unableBackgroundColor="#B5DBFB"
+                app:unableTextColor="@color/color_white" />
+
+            <ImageView
+                android:id="@+id/iv_login_wechat"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_marginBottom="12dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/ic_login_wechat"
+                app:layout_constraintBottom_toTopOf="@id/tv_register_bottom_tips"
+                app:layout_constraintEnd_toStartOf="@id/tv_login_wechat"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_login_wechat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="微信登录"
+                android:textColor="#323638"
+                android:textSize="14sp"
+                app:layout_constraintBottom_toBottomOf="@id/iv_login_wechat"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/iv_login_wechat"
+                app:layout_constraintTop_toTopOf="@id/iv_login_wechat" />
+
+            <TextView
+                android:id="@+id/tv_register_bottom_tips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="80dp"
+                android:layout_marginBottom="60dp"
+                android:text="未注册手机号自动创建沃尔玛账号"
+                android:textColor="#888E91"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btn_login"
+                app:layout_constraintVertical_bias="1" />
+
+            <androidx.constraintlayout.widget.Group
+                android:id="@+id/group_register"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:constraint_referenced_ids="tv_register_title_tips" />
+
+            <androidx.constraintlayout.widget.Group
+                android:id="@+id/group_wechat_login"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:constraint_referenced_ids="iv_login_wechat,tv_login_wechat,tv_register_bottom_tips" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.core.widget.NestedScrollView>
