@@ -1,5 +1,6 @@
 package cn.walmart.app.wemorder.allorder;
 
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
 import static cn.walmart.app.wemutil.PermissionsUtils.CarmPermissions;
 import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CAMERA;
 import static cn.walmart.app.wemutil.PermissionsUtils.necessaryPermissions;
@@ -633,7 +634,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                             iv_remove.setVisibility(View.VISIBLE);
 
                             Transformation<Bitmap> transformation = new RoundedCorners(SizeUtils.dp2px(8));
-                            Glide.with(holder.itemView.getContext()).load(orderlist.get(position).getSelectList().get(position3).getPath() + "?eo-img.format=webp&eo-img.resize=w/" + ScreenUtils.dp2px(74))
+                            Glide.with(holder.itemView.getContext()).load(orderlist.get(position).getSelectList().get(position3).getPath() + getImageUrl() + ScreenUtils.dp2px(74))
                                     .apply(new RequestOptions()
                                             .transform(transformation)
                                             .placeholder(R.drawable.wem_image_product_placeholder))

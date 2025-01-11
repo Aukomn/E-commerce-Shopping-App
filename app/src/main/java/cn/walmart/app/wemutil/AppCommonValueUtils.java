@@ -9,6 +9,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.bumptech.glide.Glide;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.single.BasePermissionListener;
@@ -183,6 +184,14 @@ public class AppCommonValueUtils {
             tv.setText("");
             tv.setBackground(null);
         }
+    }
+    public static String getImageUrl(){
+        /*if (android.os.Build.VERSION.SDK_INT >=android.os.Build.VERSION_CODES.S){
+            return "?eo-img.format=AVIF&eo-img.resize=w/";
+        }else {
+            return"?eo-img.format=webp&eo-img.resize=w/";
+        }*/
+        return"?eo-img.format=webp&eo-img.resize=w/";
     }
 
 }

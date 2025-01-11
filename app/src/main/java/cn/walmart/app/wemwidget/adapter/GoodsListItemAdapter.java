@@ -1,5 +1,7 @@
 package cn.walmart.app.wemwidget.adapter;
 
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
+
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -22,11 +24,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.DataSource;
-import com.bumptech.glide.load.engine.GlideException;
-import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.CustomTarget;
-import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
@@ -107,7 +105,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         //Glide.with(mContext).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
 //            ivPic.setImageResource(R.drawable.image_product_placeholder);
 
-        /*Glide.with(mContext).load(item.getPictureUrl() + "?eo-img.format=webp&eo-img.resize=w/200")
+        /*Glide.with(mContext).load(item.getPictureUrl())
                 .placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder)
                 .addListener(new RequestListener<Drawable>() {
                     @Override
@@ -139,10 +137,14 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
                         return false;
                     }
                 }).into(ivPic);*/
-        Glide.with(mContext).load(item.getPictureUrl()+ "?eo-img.format=webp&eo-img.resize=w/"+itemWidth)
+        Glide.with(mContext).load(item.getPictureUrl()+ getImageUrl() +itemWidth)
                 .override(itemWidth, itemWidth)
                 .placeholder(R.drawable.wem_image_product_placeholder)
                 .error(R.drawable.wem_image_product_placeholder).into(ivPic);
+        ViewGroup.LayoutParams params = ivPic.getLayoutParams();
+        params.width = itemWidth;
+        params.height = itemWidth;
+        ivPic.setLayoutParams(params);
 //            ivPic.setLayoutParams(params);
 //        } else {
 //            Glide.with(mContext).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
