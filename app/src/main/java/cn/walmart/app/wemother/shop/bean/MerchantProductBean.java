@@ -36,6 +36,10 @@ public class MerchantProductBean {
         public Double marketPrice;
         public Double hermesPrice;
         public Integer stockNum;
+        public String spuId;
+        public String spuName;
+
+
 
         public String getMpid() {
             return mpid;
@@ -53,6 +57,21 @@ public class MerchantProductBean {
             return getMainAttrValueId() + "_" + getSecondaryAttrValueId();
         }
 
+        public String getSpuId() {
+            return spuId;
+        }
+
+        public void setSpuId(String spuId) {
+            this.spuId = spuId;
+        }
+
+        public String getSpuName() {
+            return spuName;
+        }
+
+        public void setSpuName(String spuName) {
+            this.spuName = spuName;
+        }
     }
 
     public static class SerialMerchantProdMedia {

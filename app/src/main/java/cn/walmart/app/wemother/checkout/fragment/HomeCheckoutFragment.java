@@ -453,15 +453,18 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         Bundle bundle = new Bundle();
         Log.i("从购物车加载", "checkoutBean===" + JSONObject.toJSONString(checkoutBean));
         bundle.putParcelable(EXTRA_CHECKOUT_BEAN, checkoutBean);
+
         HomeCheckoutFragment fragment = new HomeCheckoutFragment();
         fragment.setArguments(bundle);
         return fragment;
     }
 
-    public static HomeCheckoutFragment newInstance(WalmartCheckoutBean checkoutBean) {
+    public static HomeCheckoutFragment newInstance(WalmartCheckoutBean checkoutBean,String referPath,String referPageName) {
         Bundle bundle = new Bundle();
         Log.i("从购物车加载", "checkoutBean===" + JSONObject.toJSONString(checkoutBean));
         bundle.putParcelable(EXTRA_CHECKOUT_BEAN, checkoutBean);
+        bundle.putString("referPath", referPath);
+        bundle.putString("referPageName", referPageName);
         HomeCheckoutFragment fragment = new HomeCheckoutFragment();
         fragment.setArguments(bundle);
         return fragment;
@@ -2379,7 +2382,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                             checkoutYSFOrderPay(respReserved);
                         } else {
                             showToast("未安装云闪付APP");
-                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "", false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, "",MainFragment.TAB_INDEX_CART));
+                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
+                                    false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, "",MainFragment.TAB_INDEX_CART,
+                                    BuriedPointConstantPath.orderCreate,"订单结算页"));
                         }
                     } else if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterAppId)) {
                         JSONObject jsonObject = JSONObject.parseObject(result);
@@ -2394,10 +2399,13 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         String message = jsonObject.getString("message");
                         if ("PAY_SUCCESS".equals(payStatus)) {
                             showToast(payResult);
-                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "", true, deliveryDesc,MainFragment.TAB_INDEX_CART));
+                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
+                                    true, deliveryDesc,MainFragment.TAB_INDEX_CART,BuriedPointConstantPath.orderCreate,"订单结算页"));
                         } else {
                             showToast(message);
-                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "", false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, message,MainFragment.TAB_INDEX_CART));
+                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
+                                    false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, message,MainFragment.TAB_INDEX_CART,
+                                    BuriedPointConstantPath.orderCreate,"订单结算页"));
                         }
                     }
                 }, throwable -> {
@@ -2484,17 +2492,22 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             switch (event.getType()) {
                 case PayEvent.TYPE_PAY_SUCCESS:
                     showToast("支付成功");
-                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "", true, deliveryDesc,MainFragment.TAB_INDEX_CART));
+                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
+                            true, deliveryDesc,MainFragment.TAB_INDEX_CART,BuriedPointConstantPath.orderCreate,"订单结算页"));
                     break;
                 case PayEvent.TYPE_PAY_FAIL:
                     //cancelOrder();
                     showToast("支付失败");
-                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "", false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, "",MainFragment.TAB_INDEX_CART));
+                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
+                            false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, "",MainFragment.TAB_INDEX_CART,
+                            BuriedPointConstantPath.orderCreate,"订单结算页"));
                     break;
                 case PayEvent.TYPE_PAY_CANCEL:
 //                    EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_MINE));
 //                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false), MainFragment.class, false);
-                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "", false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, PayEvent.PAY_CANCEL_MESSAGE,MainFragment.TAB_INDEX_CART));
+                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
+                            false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, PayEvent.PAY_CANCEL_MESSAGE,MainFragment.TAB_INDEX_CART,
+                            BuriedPointConstantPath.orderCreate,"订单结算页"));
                     showToast("支付取消");
                     break;
             }

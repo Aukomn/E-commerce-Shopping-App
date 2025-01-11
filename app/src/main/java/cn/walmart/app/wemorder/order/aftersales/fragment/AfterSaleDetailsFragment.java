@@ -131,9 +131,11 @@ public class AfterSaleDetailsFragment extends BaseFragment {
     public static final String EXTRA_CODE = "id";
     public  String EXTRA_CODEID ;
 
-    public static AfterSaleDetailsFragment newInstance(String orderCode) {
+    public static AfterSaleDetailsFragment newInstance(String orderCode,String referPath,String referPageName) {
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_CODE, orderCode);
+        bundle.putString("referPath", referPath);
+        bundle.putString("referPageName", referPageName);
         AfterSaleDetailsFragment fragment = new AfterSaleDetailsFragment();
         fragment.setArguments(bundle);
         return fragment;

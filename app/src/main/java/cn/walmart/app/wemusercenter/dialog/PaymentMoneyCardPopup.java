@@ -368,7 +368,7 @@ public class PaymentMoneyCardPopup extends BasePopupWindow {
                             } else {
                                 if(mFragment!=null) {
                                     mFragment.showToast(payResult);
-                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, false, null, null));
+                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, false, null));
                                 }
                             }
                         } else {

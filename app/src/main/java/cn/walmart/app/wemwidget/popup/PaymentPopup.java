@@ -44,6 +44,7 @@ import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.RSAEncryption;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemwidget.StateButton;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
@@ -139,11 +140,13 @@ public class PaymentPopup extends BasePopupWindow {
                 if (onPaymentListener != null) {
                     onPaymentListener.onPaymentSuccess();
                 }
-                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, true, null));
+                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, true, null,
+                        mFragment.referPath,mFragment.getClass().getName()));
                 ToastUtil.alert(getContext(), "支付成功");
                 break;
             case PayEvent.TYPE_PAY_FAIL:
-                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, false, null));
+                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, false, null
+                ,mFragment.referPath,mFragment.getClass().getName()));
 
                 ToastUtil.alert(getContext(), "支付失败");
                 break;
@@ -180,6 +183,7 @@ public class PaymentPopup extends BasePopupWindow {
     public PaymentPopup(Context context,PayGatewayListBean paymentChannelVO, BaseFragment fragment, String orderCode, String orderAmount) {
         super(context);
         mFragment = fragment;
+        Log.d("===mFragment==","=="+mFragment.getClass().getName());
         this.orderCode = orderCode;
         this.orderAmount = orderAmount;
         setOutSideDismiss(true);
@@ -426,13 +430,15 @@ public class PaymentPopup extends BasePopupWindow {
                             if("PAY_SUCCESS".equals(payStatus)){
                                 if(mFragment!=null){
                                     mFragment.showToast(payResult);
-                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, true, null));
+                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, true, null
+                                    ,mFragment.referPath,mFragment.getClass().getName()));
 
                                 }
                             } else {
                                 if(mFragment!=null) {
                                     mFragment.showToast(payResult);
-                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, false, null, null));
+                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, false, null
+                                    ,mFragment.referPath,mFragment.getClass().getName()));
                                 }
                             }
                         } else {

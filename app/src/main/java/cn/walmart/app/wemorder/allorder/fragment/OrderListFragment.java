@@ -132,6 +132,7 @@ public class OrderListFragment extends BaseFragment {
 
     public static final String EXTRA_TRADE_TYPE = "orderTradeType";
     public static final String EXTRA_IS_GROUP = "isGroup";
+    public static String referPath = "referPath";
 
     String orderTradeType;
     boolean isGroup;
@@ -196,7 +197,6 @@ public class OrderListFragment extends BaseFragment {
         }
         Log.i("OrderViewModel", "onLazyInitViewExt");
         viewModel = new ViewModelProvider(this).get(OrderViewModel.class);
-
         orderTradeType = getArguments().getString(EXTRA_TRADE_TYPE);
         isGroup = getArguments().getBoolean(EXTRA_IS_GROUP);
 
@@ -256,7 +256,7 @@ public class OrderListFragment extends BaseFragment {
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             // TODO 进入订单详情
             String orderId = mAdapter.getItem(i).orderCode;
-            ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
+            ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstanceMD(orderId, false,BuriedPointConstantPath.orderList,"订单列表"));
 
         });
         mAdapter.setOnActionListener(new OrderAdapter.OnActionListener() {
@@ -293,7 +293,7 @@ public class OrderListFragment extends BaseFragment {
             public void onCommon(OrderListEntity item, int position) {//去评价
 //                String orderId = item.orderCode;
                 String orderId = mAdapter.getItem(position).orderCode;
-                ((SupportFragment) getParentFragment()).start(ToEvaluateShopFragment.newInstance(orderId, item.storeId + ""));
+                ((SupportFragment) getParentFragment()).start(ToEvaluateShopFragment.newInstance(orderId, item.storeId + "",BuriedPointConstantPath.orderList,"订单列表"));
 
             }
 
@@ -324,7 +324,7 @@ public class OrderListFragment extends BaseFragment {
             @Override
             public void onImageClick(int itempos) {
                 String orderId = mAdapter.getItem(itempos).orderCode;
-             ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
+                ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstanceMD(orderId, false,BuriedPointConstantPath.orderList,"订单列表"));
             }
             @Override
             public void onLookInvoiceClick(OrderListEntity item) {//查看开票
@@ -386,28 +386,8 @@ public class OrderListFragment extends BaseFragment {
                 networkErrorLayout.setVisibility(View.VISIBLE);
             }
         });
-        upStarEventPoint();
     }
 
-    /**
-     * 进入页面上报
-     */
-    private void upStarEventPoint(){
-        if(getPreFragment()!=null){
-            referPageUrl=getPreFragment().getClass().getName();
-        }
-        Path path=new Path();
-        path.pageUrl=getClass().getName(); // 页面路径
-        path.path= BuriedPointConstantPath.orderList; // 页面主路径
-        path.pageName="订单列表"; // 页面名称
-        path.pageId=""+orderTradeType; // 页面ID
-        path.referPageUrl=""+referPageUrl; // 前向页面路径
-        path.referPath=""+referPath; // 前向页面主路径
-        path.referPageName=""+referPageName; // 前向页面名称
-        path.referPageId=""+referPageId; // 前向页面ID
-        Log.d("===进入上报传参==","=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPageViewPoint(true,path,null);
-    }
 
 
     private final List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDts = new ArrayList<>();

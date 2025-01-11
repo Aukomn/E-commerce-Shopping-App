@@ -175,7 +175,7 @@ public class GroupFragment extends BaseFragment {
             mShopFragment.setCateId(cateId);
         }
         map.put(TAB_INDEX_SHOPPING_BAG, new CartFragment());
-        map.put(TAB_INDEX_ORDER, OrderFragment.newInstance(OrderFragment.TYPE_ALL,true, true));
+        map.put(TAB_INDEX_ORDER, OrderFragment.newInstance(OrderFragment.TYPE_ALL,true, true,null));
         return map;
     }
 
