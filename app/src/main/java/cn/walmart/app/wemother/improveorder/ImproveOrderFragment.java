@@ -197,6 +197,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private List<ActivityInfo> activityInfoList = new ArrayList<>();
     private long startTime = 0;
     private LinearLayoutManager linearLayoutManager;
+    private boolean isStartReadyLoad = false;
 
     @Override
     public void onCreate(@Nullable @org.jetbrains.annotations.Nullable Bundle
@@ -327,6 +328,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             searchViewModel.refreshCartItemsTagCount(this, mAdapter.getData());
         });
         improveViewModel.loadDataHasMore.observe(getViewLifecycleOwner(), hasMore -> {
+            refreshLayout.finishLoadMore();
             if (hasMore) {
                 refreshLayout.setEnableLoadMore(true);
             } else {
@@ -338,6 +340,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                     mAdapter.addData(entity);
                 }
                 refreshLayout.setEnableLoadMore(false);
+
             }
         });
         improveViewModel.firstPageSuccess.observe(getViewLifecycleOwner(), success -> {
@@ -433,6 +436,16 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                         AddToCartAnimator.TYPE_IMPROVE
                 );
             });
+        });
+
+        mAdapter.setOnResourceReadyListener(position -> {
+            Log.e("index", "1PageReady= " + params.getPageNum() + "");
+            if (improveViewModel.isHaveNext) {
+                Log.e("index", "2PageReady= " + params.getPageNum() + "");
+                isStartReadyLoad = true;
+                params.nextPage();
+                improveViewModel.getImproveData(ImproveOrderFragment.this, params, storeId, false);
+            }
         });
         resetAndGetImproveData();
         searchViewModel.getFilter(this, storeId);
@@ -689,9 +702,11 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 
     @Override
     public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
-        params.nextPage();
-        improveViewModel.getImproveData(ImproveOrderFragment.this, params, storeId, true);
-        refreshLayout.finishLoadMore();
+        Log.e("indexPage", "1onLoadMore=" + params.getPageNum() + "");
+        if (!isStartReadyLoad && improveViewModel.isHaveNext) {
+            Log.e("indexPage", "2onLoadMore=" + params.getPageNum() + "");
+            params.nextPage();
+            improveViewModel.getImproveData(ImproveOrderFragment.this, params, storeId, false);
+        }
     }
-
 }

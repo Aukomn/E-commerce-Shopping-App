@@ -37,6 +37,8 @@ public class ImproveViewModel extends BaseViewModel {
     public final MutableLiveData<Boolean> firstPageSuccess = new MutableLiveData<>();
     public final MutableLiveData<ImproveEntity> improveEntity = new MutableLiveData<>();
 
+    // #0无数据  1有数据，可翻页
+    public boolean isHaveNext ;
     public void getImproveData(BaseFragment context, CategoryProductReq params, String storeId, boolean isLoading) {
         if (isLoading) {
             showLoading(context.requireContext());
@@ -54,9 +56,9 @@ public class ImproveViewModel extends BaseViewModel {
                             int showCount = params.getPageNum() * params.getPageSize();
                             result.getData().hasMore = showCount < result.getData().totalCount;
                         }
-                        boolean hasMore = result.getData().hasMore;
+                        isHaveNext= result.getData().hasMore;
                         if (!ObjectUtils.isEmpty(result.getData().productList)) {
-                            refreshProductsPrice(context, params, result.getData().productList, isLoading, hasMore);
+                            refreshProductsPrice(context, params, result.getData().productList, isLoading, isHaveNext);
                             return;
                         }
                         if (isLoading) {
@@ -66,7 +68,7 @@ public class ImproveViewModel extends BaseViewModel {
                             ToastUtil.alertCenter(context.requireContext(), "没搜到相关数据");
                         }
                         improveItemList.setValue(new ArrayList<>());
-                        loadDataHasMore.setValue(hasMore);
+                        loadDataHasMore.setValue(isHaveNext);
                     } else {
                         if (params.getPageNum() == 1) {
                             firstPageSuccess.setValue(false);

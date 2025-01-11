@@ -1,7 +1,5 @@
 package cn.walmart.app.wemcategory.adapter;
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
-
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
@@ -9,6 +7,7 @@ import android.animation.ObjectAnimator;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.text.TextUtils;
 import android.view.View;
@@ -29,9 +28,13 @@ import com.blankj.utilcode.util.ConvertUtils;
 import com.blankj.utilcode.util.SizeUtils;
 import com.blankj.utilcode.util.SpanUtils;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.DataSource;
 import com.bumptech.glide.load.Transformation;
+import com.bumptech.glide.load.engine.GlideException;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
+import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.RequestOptions;
+import com.bumptech.glide.request.target.Target;
 import com.chad.library.adapter.base.BaseMultiItemQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 
@@ -64,6 +67,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     private int type = 0;
     private int itemWidth = 0;
     private String format;
+
     static {
         mPriceTagMap.put(1400, R.drawable.ic_new_price);
         mPriceTagMap.put(1500, R.drawable.ic_instant_price);
@@ -381,6 +385,20 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                         .transform(transformation)
                         .error(R.drawable.wem_image_product_placeholder)
                         .placeholder(R.drawable.wem_image_product_placeholder))
+                .listener(new RequestListener<Drawable>() {
+                    @Override
+                    public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
+                        return false;
+                    }
+
+                    @Override
+                    public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
+                        if (resourceReadyListener != null && (getItemCount() - holder.getLayoutPosition() == 4)) {
+                            resourceReadyListener.onResourceReady(holder.getLayoutPosition());
+                        }
+                        return false;
+                    }
+                })
                 .into(imageView);
 
         List<CategoryProductEntity.ScriptsDTO> scripts = item.scripts;
@@ -612,5 +630,15 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     public void setOnAddShoppingListener(OnAddShoppingListener listener) {
         this.shoppingListener = listener;
+    }
+
+    private OnResourceReadyListener resourceReadyListener;
+
+    public interface OnResourceReadyListener {
+        void onResourceReady(int position);
+    }
+
+    public void setOnResourceReadyListener(OnResourceReadyListener listener) {
+        this.resourceReadyListener = listener;
     }
 }

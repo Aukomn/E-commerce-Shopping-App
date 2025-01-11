@@ -178,6 +178,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     private GoodsDetailsViewModel detailsViewModel;
     private final CategoryProductReq params = new CategoryProductReq();
     private boolean searchMode = true;//搜索模式，见底后转为，推荐模式
+    private boolean isStartReadyLoad = false;
 
     public static SearchAllFragment newInstance(String keyword) {
         return newInstance("", keyword);
@@ -601,6 +602,19 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             });
         });
 
+        mAdapter.setOnResourceReadyListener(position -> {
+            Log.e("index", "1PageReady= " + params.getPageNum() + "");
+            if (viewModel.isHaveNext) {
+                Log.e("index", "2PageReady= " + params.getPageNum() + "");
+                isStartReadyLoad = true;
+                params.nextPage();
+                if (searchMode) {
+                    search(false);
+                } else {
+                    getRecommendedData();
+                }
+            }
+        });
         refreshLayout.setEnableRefresh(false);
         refreshLayout.setOnLoadMoreListener(this);
 
@@ -702,6 +716,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 entity.categoryName = "NO_MORE_DATA";
                 mAdapter.addData(entity);
                 refreshLayout.setEnableLoadMore(false);
+                refreshLayout.finishLoadMore();
             }
         });
 
@@ -714,6 +729,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 }
                 getVisiblePosition();
             }
+            refreshLayout.finishLoadMore();
         });
 
         viewModel.recommendedData.observe(getViewLifecycleOwner(), data -> {
@@ -725,6 +741,9 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     mAdapter.addData(entity);
                 }
                 mAdapter.addData(data);
+            }
+            if (viewModel.isHaveNext) {
+                refreshLayout.finishLoadMore();
             }
         });
 
@@ -1140,13 +1159,19 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
      */
     @Override
     public void onLoadMore(@NonNull @NotNull RefreshLayout refreshLayout) {
-        params.nextPage();
-        if (searchMode) {
-            search(false);
+        Log.e("indexPage", "1onLoadMore=" + params.getPageNum() + "");
+        if (!isStartReadyLoad && viewModel.isHaveNext) {
+            Log.e("indexPage", "2onLoadMore=" + params.getPageNum() + "");
+            params.nextPage();
+            if (searchMode) {
+                search(false);
+            } else {
+                getRecommendedData();
+            }
+//            refreshLayout.finishLoadMore();
         } else {
-            getRecommendedData();
+            isStartReadyLoad = false;
         }
-        refreshLayout.finishLoadMore();
     }
 
     /**
