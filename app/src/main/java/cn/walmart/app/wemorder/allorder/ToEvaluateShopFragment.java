@@ -210,11 +210,13 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
     private int imageSelPosinson;
     EditText editTextInput;
 
-    public static ToEvaluateShopFragment newInstance(String param1, String param2) {
+    public static ToEvaluateShopFragment newInstance(String param1, String param2,String referPath,String referPageName) {
         ToEvaluateShopFragment fragment = new ToEvaluateShopFragment();
         Bundle args = new Bundle();
         args.putString(ARG_PARAM1, param1);
         args.putString(ARG_PARAM2, param2);
+        args.putString("referPath", referPath);
+        args.putString("referPageName", referPageName);
         fragment.setArguments(args);
         return fragment;
     }
@@ -1449,11 +1451,9 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         if (data == null || data.getExtras() == null) {
             return;
         }
-        Log.d("====回掉==","=333=");
         if (requestCode == Constant.CHOOSE_REQUEST) {
             List<LocalMedia> localList = new ArrayList<>();
             mCurrentSelecteduri = Matisse.obtainResult(data);
-            Log.d("====回掉==", "=222=" + mCurrentSelecteduri.size());
             for (Uri uripath : mCurrentSelecteduri) {
                 LocalMedia localMedia = new LocalMedia();
                 localMedia.setUriPath(uripath);
@@ -1476,7 +1476,6 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
     public void updateRecyImage(ImageLocalMedia event) {
        if(event!=null&&event.isImageShow()){
            List<LocalMedia> localList=event.getSelectList();
-           Log.d("====回掉==","=333="+localList.size());
            for (int img=0;img<localList.size();img++) {
                doUploadPhoto(localList.get(img).getUriPath(),img);
 
@@ -1529,7 +1528,6 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                     DialogUtil.dismissLoadingDialog();
 //                    List<LocalMedia> localList=new ArrayList<>();
                     final String uploadVOUrl = uploadVO.getUrl();
-                    Log.d("===uploadVOUrl==","=="+uploadVOUrl);
 //                    LocalMedia localMedia=new  LocalMedia();
 //                    localMedia.setType("img");
 //                    localMedia.setPath(uploadVOUrl);

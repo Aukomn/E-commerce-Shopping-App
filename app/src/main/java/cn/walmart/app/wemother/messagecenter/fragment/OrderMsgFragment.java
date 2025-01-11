@@ -119,7 +119,7 @@ public class OrderMsgFragment extends BaseMsgFragment {
                     return;
                 }
 
-                start(PlatformOrderDetailFragment.newInstance(orderId, false));
+                start(PlatformOrderDetailFragment.newInstanceMD(orderId, false,BuriedPointConstantPath.orderMessage,"订单信息"));
                 break;
             case 13:
             case 14:
@@ -130,7 +130,7 @@ public class OrderMsgFragment extends BaseMsgFragment {
                     ToastUtil.alertCenter(requireContext(), "订单信息错误");
                     return;
                 }
-                start(AfterSaleDetailsFragment.newInstance(orderId2));
+                start(AfterSaleDetailsFragment.newInstance(orderId2,BuriedPointConstantPath.orderMessage,"订单信息"));
                 break;
         }
     }

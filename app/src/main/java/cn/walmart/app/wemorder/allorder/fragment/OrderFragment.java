@@ -90,11 +90,12 @@ public class OrderFragment extends BaseFragment {
     }
 
 
-    public static OrderFragment newInstance(@OrderType int orderType, boolean isGroup, boolean isTabFragment) {
+    public static OrderFragment newInstance(@OrderType int orderType, boolean isGroup, boolean isTabFragment,String referPageName) {
         Bundle bundle = new Bundle();
         bundle.putInt(EXTRA_TYPE, orderType);
         bundle.putBoolean(EXTRA_IS_TAB, isTabFragment);
         bundle.putBoolean(EXTRA_IS_GROUP, isGroup);
+        bundle.putString("referPageName", referPageName);
         OrderFragment fragment = new OrderFragment();
         fragment.setArguments(bundle);
 
@@ -106,6 +107,7 @@ public class OrderFragment extends BaseFragment {
         bundle.putBoolean(EXTRA_IS_TAB, isTabFragment);
         bundle.putBoolean(EXTRA_IS_GROUP, isGroup);
         bundle.putInt(EXTRA_TAB_INDEX, tabIndex);
+
         OrderFragment fragment = new OrderFragment();
         fragment.setArguments(bundle);
 

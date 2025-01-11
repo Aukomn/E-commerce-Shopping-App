@@ -382,6 +382,18 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
 
         return fragment;
     }
+    public static PlatformOrderDetailFragment newInstanceMD(String orderCode, boolean isGroup,String referPath,String referPageName) {
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_ORDER_CODE, orderCode);
+        bundle.putBoolean(EXTRA_ORDER_GROUP, isGroup);
+        bundle.putString("referPath", referPath);
+        bundle.putString("referPageName", referPageName);
+
+        PlatformOrderDetailFragment fragment = new PlatformOrderDetailFragment();
+        fragment.setArguments(bundle);
+
+        return fragment;
+    }
 
     public static PlatformOrderDetailFragment newInstance(String orderCode, boolean isGroup, boolean isJdStore) {
         Bundle bundle = new Bundle();
@@ -422,8 +434,6 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
     ,R.id.tv_shanchudingdan,R.id.tv_shenqingshou,R.id.tv_ZaiCiOpen,R.id.btn_GouPingJBtn,R.id.iv_MenDianIcon})
     void onClick(View view) {
         switch (view.getId()) {
-
-
             case R.id.tv_dh:
                 //店铺导航
                 if (detailInfo.getOrders().get(0).getSoCommunityGroupon().getLat() != null && detailInfo.getOrders().get(0).getSoCommunityGroupon().getLng() != null) {
@@ -570,7 +580,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
                 }
                 break;
             case R.id.btn_GouPingJBtn://去评价
-                start(ToEvaluateShopFragment.newInstance(orderCode,""+detailInfo.getStoreId()));
+                start(ToEvaluateShopFragment.newInstance(orderCode,""+detailInfo.getStoreId(),BuriedPointConstantPath.Detail,"订单详情"));
 
                 break;
             case R.id.tv_shenqingshou://申请售后
@@ -2830,7 +2840,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
 //                        start(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
                         start(NewAfterSalesFragment.newInstance(merchantCode));
                     }else {
-                        start(AfterSaleDetailsFragment.newInstance(item.getReturnIds().get(0)));
+                        start(AfterSaleDetailsFragment.newInstance(item.getReturnIds().get(0),BuriedPointConstantPath.Detail,"订单详情"));
                     }
 
 

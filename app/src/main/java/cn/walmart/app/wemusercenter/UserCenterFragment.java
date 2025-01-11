@@ -600,7 +600,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
      */
     private void startOrdersIfLogin(int type, boolean isGroup) {
         AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-            ((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));
+            ((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false,"个人中心"));
 //            ((SupportFragment) getParentFragment()).start(OrderContainerFragment.newInstance(type, isGroup, false));
         });
         /*((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));*/
