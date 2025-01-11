@@ -184,8 +184,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         canLoadMore = false;
         ReleasePageBean.ModuleListBean module = item.getModuleListBean();
         TemplateVariableBean templateVariableBean = module.getTemplateVariable();
-        pageBgColor = item.getModuleListBean().getPageBgColor();
-        pageBgColor = "#F3F5F6";
+        pageBgColor = templateVariableBean.getBackgroundColor();
+        //pageBgColor = "#F3F5F6";
         tabId = module.getId();
         tabs = templateVariableBean.getTabs();
         mPosition = position;
