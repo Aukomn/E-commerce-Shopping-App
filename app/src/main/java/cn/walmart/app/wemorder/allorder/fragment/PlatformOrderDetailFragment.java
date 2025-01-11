@@ -632,7 +632,6 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
     }
     //门店信息
     private void getShopData(String storeId){
-        showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getShopMessageData(storeId)

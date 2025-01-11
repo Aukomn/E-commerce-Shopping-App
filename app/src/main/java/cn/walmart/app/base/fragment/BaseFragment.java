@@ -147,9 +147,12 @@ public abstract class BaseFragment extends PathBaseFragment implements Lifecycle
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         mRootView = inflater.inflate(getLayoutId(), container, false);
         mUnbinder = ButterKnife.bind(this, mRootView);
-        referPath=getArguments().getString("referPath");
-        referPageName=getArguments().getString("referPageName");
-        referPageId=getArguments().getString("referPageId");
+        if(getArguments()!=null){
+            referPath=getArguments().getString("referPath");
+            referPageName=getArguments().getString("referPageName");
+            referPageId=getArguments().getString("referPageId");
+
+        }
 
         return mRootView;
     }

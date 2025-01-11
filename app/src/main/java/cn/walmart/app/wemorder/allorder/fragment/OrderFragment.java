@@ -285,7 +285,7 @@ public class OrderFragment extends BaseFragment {
                     orderType = "9999"; // 已取消
                     break;
             }
-
+            upStarEventPoint(i+"");
             Bundle bundle = new Bundle();
             bundle.putString(OrderListFragment.EXTRA_TRADE_TYPE, orderType);
             bundle.putBoolean(OrderListFragment.EXTRA_IS_GROUP, isGroup);
@@ -312,6 +312,26 @@ public class OrderFragment extends BaseFragment {
     @Retention(RetentionPolicy.SOURCE)
     @interface OrderType {
     }
+    /**
+     * 进入页面上报
+     */
+    private void upStarEventPoint(String orderTradeType){
+        if(getPreFragment()!=null){
+            referPageUrl=getPreFragment().getClass().getName();
+        }
+        Path path=new Path();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.orderList; // 页面主路径
+        path.pageName="订单列表"; // 页面名称
+        path.pageId=""+orderTradeType; // 页面ID
+        path.referPageUrl=""+referPageUrl; // 前向页面路径
+        path.referPath=""+referPath; // 前向页面主路径
+        path.referPageName=""+referPageName; // 前向页面名称
+        path.referPageId=""+referPageId; // 前向页面ID
+        Log.d("===进入上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageViewPoint(true,path,null);
+    }
+
     @Override
     public void onStop() {
         super.onStop();

@@ -1262,7 +1262,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         discount_money.setVisibility(View.GONE);
                         Log.e("购物车", "firstItemAdapter==null");
                         firstItemAdapter.replaceData(mList);
-//                        bindEmptyView();
                     } else {
                         bottom_view.setVisibility(View.VISIBLE);
                         mEditCB.setVisibility(View.VISIBLE);
@@ -1282,7 +1281,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     hideSkeleton();
                     resetScrollHeight();
                 }, throwable -> {
-                    hideSkeleton();
                     DialogUtil.dismissYJGLoadingDialog();
                     cartBean = new NewCartBean();
                     mRefreshLy.finishRefresh();
@@ -1297,6 +1295,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             }
                         });
                     }
+                    hideSkeleton();
+
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
@@ -1354,8 +1354,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     private void hideSkeleton() {
         if (skeletonScreen != null && isSkeletonScreenShowing) {
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                if(mList!=null&&mList.size()==0){
+//                    bindEmptyView();
+                }
                 skeletonScreen.hide();
                 isSkeletonScreenShowing = false;
+
             }, 1000);
         }
     }
@@ -1431,8 +1435,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 ((GroupFragment) parentFragment).popTo(MainFragment.class, false);
             }
         });
-        empty_rl.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                mRefreshLy.getHeight()));
+        empty_rl.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, mRefreshLy.getHeight()));
         empty_rl.addView(emptyView);
         mRefreshLy.requestLayout();
 
