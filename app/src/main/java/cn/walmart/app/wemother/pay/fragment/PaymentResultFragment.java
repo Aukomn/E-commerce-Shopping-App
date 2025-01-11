@@ -152,7 +152,9 @@ public class PaymentResultFragment extends BaseFragment {
 
         return fragment;
     }
-    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount, boolean success, String deliveryDesc,int tabIndex) {
+    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount,
+                                                    boolean success, String deliveryDesc,int tabIndex,
+                                                    String referPath,String referPageName) {
         final PaymentResultFragment fragment = new PaymentResultFragment();
 
         Bundle bundle = new Bundle();
@@ -161,12 +163,16 @@ public class PaymentResultFragment extends BaseFragment {
         bundle.putString(EXTRA_ORDER_ORDERAMOUNT_INFO, orderAmount);
         bundle.putBoolean(EXTRA_PAY_SUCCESS, success);
         bundle.putInt(EXTRA_TAB_INDEX, tabIndex);
+        bundle.putString("referPath", referPath);
+        bundle.putString("referPageName", referPageName);
+
         fragment.setArguments(bundle);
 
         return fragment;
     }
 
-    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount, boolean success, String deliveryDesc, WalmartCheckoutBean checkoutBean) {
+    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount,
+                                                    boolean success, String deliveryDesc, String referPath,String referPageName) {
         final PaymentResultFragment fragment = new PaymentResultFragment();
 
         Bundle bundle = new Bundle();
@@ -175,13 +181,17 @@ public class PaymentResultFragment extends BaseFragment {
         bundle.putString(EXTRA_ORDER_ORDERAMOUNT_INFO, orderAmount);
         bundle.putBoolean(EXTRA_PAY_SUCCESS, success);
         bundle.putString(EXTRA_DELIVERY_DESC, deliveryDesc);
-        bundle.putParcelable(EXTRA_CHECKOUT_BEAN, checkoutBean);
+        bundle.putString("referPath", referPath);
+        bundle.putString("referPageName", referPageName);
         fragment.setArguments(bundle);
 
         return fragment;
     }
 
-    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount, boolean success, String deliveryDesc, WalmartCheckoutBean checkoutBean, String paymentChecked, String failMessage,int tabIndex) {
+    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount,
+                                                    boolean success, String deliveryDesc, WalmartCheckoutBean checkoutBean,
+                                                    String paymentChecked, String failMessage,int tabIndex,
+                                                    String referPath,String referPageName) {
         final PaymentResultFragment fragment = new PaymentResultFragment();
 
         Bundle bundle = new Bundle();
@@ -194,6 +204,8 @@ public class PaymentResultFragment extends BaseFragment {
         bundle.putString(EXTRA_PAYMENT_CHECKED, paymentChecked);
         bundle.putString(EXTRA_FAIL_MESSAGE, failMessage);
         bundle.putInt(EXTRA_TAB_INDEX, tabIndex);
+        bundle.putString("referPath", referPath);
+        bundle.putString("referPageName", referPageName);
         fragment.setArguments(bundle);
 
         return fragment;

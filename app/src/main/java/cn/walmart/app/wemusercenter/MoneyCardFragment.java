@@ -92,8 +92,8 @@ public class MoneyCardFragment extends BaseFragment {
     ImageView ivBack;
     @BindView(R.id.tvSale)
     TextView tvSale;
-    @BindView(R.id.ivSaleBottom)
-    ImageView ivSaleBottom;
+    @BindView(R.id.tvSaleBottom)
+    TextView tvSaleBottom;
     @BindView(R.id.tvRule)
     TextView tvRule;
     @BindView(R.id.ivCardBg)
@@ -542,10 +542,12 @@ public class MoneyCardFragment extends BaseFragment {
             tvSale.setVisibility(View.VISIBLE);
             if (cardBean.getToApplyDetail() != null && cardBean.getToApplyDetail().getTag() != null) {
                 tvSale.setText(cardBean.getToApplyDetail().getTag());
+                tvSaleBottom.setText(cardBean.getToApplyDetail().getTag());
             } else {
                 tvSale.setText("特惠低价");
+                tvSaleBottom.setText("特惠低价");
             }
-            ivSaleBottom.setVisibility(View.VISIBLE);
+            tvSaleBottom.setVisibility(View.VISIBLE);
             tvTip.setVisibility(View.GONE);
             tvTipBottom.setVisibility(View.GONE);
             groupCardHave.setVisibility(View.GONE);
@@ -604,7 +606,7 @@ public class MoneyCardFragment extends BaseFragment {
                 clBuy.setVisibility(View.VISIBLE);
                 clBottomBuy.setVisibility(View.VISIBLE);
                 tvSale.setVisibility(View.GONE);
-                ivSaleBottom.setVisibility(View.GONE);
+                tvSaleBottom.setVisibility(View.GONE);
                 tvTip.setVisibility(View.VISIBLE);
                 tvTipBottom.setVisibility(View.VISIBLE);
                 if (status == 2) {

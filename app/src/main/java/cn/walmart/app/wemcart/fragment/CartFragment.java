@@ -657,7 +657,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 Log.v("购物车", "onSuccess==");
                 DialogUtil.dismissYJGLoadingDialog();
                 WalmartCheckoutBean bean = JSONObject.parseObject(result, WalmartCheckoutBean.class);
-                ((SupportFragment) getParentFragment()).start(HomeCheckoutFragment.newInstance(bean));
+                ((SupportFragment) getParentFragment()).start(HomeCheckoutFragment.newInstance(bean,BuriedPointConstantPath.cart,"购物车"));
             }
 
 
@@ -771,7 +771,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         switch (event.getType()) {
             case AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS:
                 //修改地址成功
-                Log.v("购物车", "接收修改地址成功");
+                Log.v("===购物车==", "接收修改地址成功");
                 getShopcarInfo();
                 break;
         }
@@ -1097,7 +1097,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      * 接口请求 - 购物车列表
      */
     @SuppressLint("CheckResult")
-    private void getShopcarInfo() {
+    private void  getShopcarInfo() {
 //        DialogUtil.showYJGLoadingDialog(getContext());
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         RetrofitClient.getInstance()
@@ -1116,7 +1116,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     mCouonDec = "";
                     checkedList.clear();
                     unCheckedList.clear();
-                    Log.e("购物车", "firstItemAdapter==null");
+                    Log.e("===购物车===", "firstItemAdapter==null");
                     try {
                         cartBean = result;
                         mList = cartBean.getCartStoreList();
@@ -1169,6 +1169,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                             rl_invalid.setVisibility(View.GONE);
                             llCartNoMore.setVisibility(View.GONE);
+
                         }
 
                         firstItemAdapter = new FirstItemAdapter(mList);
@@ -1191,9 +1192,13 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         move(scroll.getScrollY(),positionHeight);
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                             scroll.setOnScrollChangeListener((View.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
-                                move(scrollY,positionHeight);
+                                if(mList.size()>0){
+                                    move(scrollY,positionHeight);
+                                }
                             });
                         }
+
+
 
                         state = new boolean[mList.size()];
                         if (result.getHermesList() != null && result.getHermesList().size() > 0) {
@@ -1274,7 +1279,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         }
 
                         discount_money.setText("已减¥" + PriceUtils.zHuan22(result.getCartSummary().getTotalDiscountAmount()));
-                        Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
 //                        EventBus.getDefault().post(new CartNumberEvent());
                     }
@@ -1354,9 +1358,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     private void hideSkeleton() {
         if (skeletonScreen != null && isSkeletonScreenShowing) {
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                if(mList!=null&&mList.size()==0){
-//                    bindEmptyView();
-                }
                 skeletonScreen.hide();
                 isSkeletonScreenShowing = false;
 
@@ -1969,7 +1970,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                 }
             });
-            Log.d("====getPicUrl==", "==" + itemListBean.getPicUrl());
             Glide.with(getContext()).load(itemListBean.getPicUrl())
                     .placeholder(R.mipmap.ic_defualt_picture)
                     .error(R.mipmap.ic_defualt_picture)

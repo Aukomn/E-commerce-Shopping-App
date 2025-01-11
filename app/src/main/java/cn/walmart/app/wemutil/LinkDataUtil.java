@@ -186,7 +186,7 @@ public class LinkDataUtil {
 
                 break;
             case "我的订单":
-                mFragment.start(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false, false));
+                mFragment.start(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false, false,"个人中心"));
                 break;
             case "我的钱包":
                 mFragment.start(new MoneyCardFragment());

@@ -676,7 +676,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
                                     MyreverseordercenterBean commonResultBean = new Gson().fromJson(results, MyreverseordercenterBean.class);
                                     if (commonResultBean.getCode().equals("0")) {
                                         showToast("提交成功，请耐心等待处理");
-                                        startWithPop(AfterSaleDetailsFragment.newInstance(commonResultBean.getData().get(0)));
+                                        startWithPop(AfterSaleDetailsFragment.newInstance(commonResultBean.getData().get(0),BuriedPointConstantPath.serviceApply,"申请售后"));
                                     } else {
                                         showToast(commonResultBean.getMessage());
                                     }
@@ -757,7 +757,6 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
     public void updateRecyImage(ImageLocalMedia event) {
         if(event!=null&&event.isImageShow()){
             List<LocalMedia> localList=event.getSelectList();
-            Log.d("====回掉==","=333="+localList.size());
             for (int img=0;img<localList.size();img++) {
                 doUploadPhoto(localList.get(img).getUriPath());
             }
@@ -941,7 +940,6 @@ private List<Uri> mCurrentSelecteduri = new ArrayList<>();//图片集合
             ImageLocalMedia imageLocalMedia = new ImageLocalMedia(true);
             List<LocalMedia> localList = new ArrayList<>();
             mCurrentSelecteduri = Matisse.obtainResult(data);
-            Log.d("====回掉==", "=222=" + mCurrentSelecteduri.size());
             for (Uri uripath : mCurrentSelecteduri) {
 //                LocalMedia localMedia = new LocalMedia();
 //                localMedia.setUriPath(uripath);

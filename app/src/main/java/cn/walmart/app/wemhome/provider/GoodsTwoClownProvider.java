@@ -357,7 +357,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                 }
                 bean.setSpuId(data.getSpuId());
                 bean.setSpuName(data.getSpuName());
-                //bean.setRecommendService(data.getRecommendService());
+                bean.setRecommendService(data.getRecommendService());
                 bean.setMoreStyle(data.getSpuflag() == 1);
                 bean.setShowNewCustomer("1400".equals(data.getHermesType()));
                 bean.setGoodsUnit(data.getUnit());

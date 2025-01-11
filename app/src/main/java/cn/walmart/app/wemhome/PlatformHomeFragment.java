@@ -2,6 +2,7 @@ package cn.walmart.app.wemhome;
 
 import static androidx.recyclerview.widget.RecyclerView.SCROLL_STATE_IDLE;
 import static androidx.recyclerview.widget.RecyclerView.SCROLL_STATE_SETTLING;
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
 import static cn.walmart.app.wemutil.PermissionsUtils.necessaryPermissions;
 
 import android.Manifest;
@@ -1127,7 +1128,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                         bgHomeTop.setImageResource(R.color.color_transparent);
                     } else {
                         mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
-                        Glide.with(getContext()).load(bgImg+ "?eo-img.format=webp&eo-img.resize=w/" + ScreenUtils.getScreenWidth()).into(bgHomeTop);
+                        Glide.with(getContext()).load(bgImg+ getImageUrl() + ScreenUtils.getScreenWidth()).into(bgHomeTop);
                     }
                     setTopViewStyle(false);
                     String bgColor = ReleasePageBeans.getBgColor();
@@ -1276,7 +1277,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             String backgroundImg = templateVariable.getBackgroundImg();
             if (!StringUtil.isEmpty(backgroundImg)) {
                 hasBackgroundImg = true;
-                Glide.with(this).asBitmap().load(backgroundImg+ "?eo-img.format=webp&eo-img.resize=w/" + ScreenUtils.getScreenWidth()).into(new SimpleTarget<Bitmap>() {
+                Glide.with(this).asBitmap().load(backgroundImg+ getImageUrl() + ScreenUtils.getScreenWidth()).into(new SimpleTarget<Bitmap>() {
                     @Override
                     public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                         int width = resource.getWidth();
@@ -1502,7 +1503,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             }
 
             if (!StringUtil.isEmpty(backgroundImg)) {
-                Glide.with(getContext()).asBitmap().load(backgroundImg+ "?eo-img.format=webp&eo-img.resize=w/" + ScreenUtils.getScreenWidth()).into(new SimpleTarget<Bitmap>() {
+                Glide.with(getContext()).asBitmap().load(backgroundImg+ getImageUrl() + ScreenUtils.getScreenWidth()).into(new SimpleTarget<Bitmap>() {
                     @Override
                     public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                         Drawable drawable = new BitmapDrawable(resource);

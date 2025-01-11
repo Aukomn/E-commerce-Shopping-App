@@ -1,5 +1,6 @@
 package cn.walmart.app.wemorder.allorder;
 
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
 import static cn.walmart.app.wemutil.PermissionsUtils.CarmPermissions;
 import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CAMERA;
 import static cn.walmart.app.wemutil.PermissionsUtils.necessaryPermissions;
@@ -21,6 +22,7 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.text.Editable;
+import android.text.Html;
 import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.util.Base64;
@@ -122,6 +124,7 @@ import cn.walmart.app.wemusercenter.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.wemusercenter.usercenter.bean.ShopBiaoQianDataBean;
 import cn.walmart.app.wemusercenter.usercenter.layoutmanage.FlowLayoutNewManager;
 import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.DeviceUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.FileUtil;
 import cn.walmart.app.wemutil.GlideUtils;
@@ -205,16 +208,20 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
     LinearLayout llAllLayoutView;
     @BindView(R.id.scrollview)
     NestedScrollView scrollview;
-
+    @BindView(R.id.tv_commentGZ)
+    TextView tv_commentGZ;
     private int imageSelPosinfather;
     private int imageSelPosinson;
     EditText editTextInput;
 
-    public static ToEvaluateShopFragment newInstance(String param1, String param2) {
+
+    public static ToEvaluateShopFragment newInstance(String param1, String param2,String referPath,String referPageName) {
         ToEvaluateShopFragment fragment = new ToEvaluateShopFragment();
         Bundle args = new Bundle();
         args.putString(ARG_PARAM1, param1);
         args.putString(ARG_PARAM2, param2);
+        args.putString("referPath", referPath);
+        args.putString("referPageName", referPageName);
         fragment.setArguments(args);
         return fragment;
     }
@@ -242,6 +249,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         }
         initView();
         hideParentSoftKeyborad();
+        bumpProtocolPage(1007);
     }
 //    private List<LocalMedia> selectList = new ArrayList<>();
 
@@ -631,7 +639,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                             iv_remove.setVisibility(View.VISIBLE);
 
                             Transformation<Bitmap> transformation = new RoundedCorners(SizeUtils.dp2px(8));
-                            Glide.with(holder.itemView.getContext()).load(orderlist.get(position).getSelectList().get(position3).getPath() + "?eo-img.format=webp&eo-img.resize=w/" + ScreenUtils.dp2px(74))
+                            Glide.with(holder.itemView.getContext()).load(orderlist.get(position).getSelectList().get(position3).getPath() + getImageUrl() + ScreenUtils.dp2px(74))
                                     .apply(new RequestOptions()
                                             .transform(transformation)
                                             .placeholder(R.drawable.wem_image_product_placeholder))
@@ -1027,6 +1035,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         }
 
     }
+    private EntryTerm entryTerm;
     private void bumpProtocolPage(int protocolId) {
         showLoading();
         Disposable subscribe = fetchProtocol(protocolId)
@@ -1037,9 +1046,11 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                                 showToast("获取评价规则失败");
                                 return;
                             }
-                            Intent intent = new Intent(getActivity(), ProtocolDetailActivity.class);
-                            intent.putExtra("detail", result.get(0));
-                            startActivity(intent);
+                            entryTerm=result.get(0);
+                             Log.d("====规则==","=="+result.get(0).getContent());
+
+                            tv_commentGZ.setText(Html.fromHtml(result.get(0).getContent().replace("&nbsp;","")));
+
                         }, throwable -> {
                             Timber.e(throwable);
                             showToast(throwable.getMessage());
@@ -1097,7 +1108,13 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                 break;
             case R.id.ll_pingjiaGZ:
 //                showToast("评价规则后台还未配置");
-                bumpProtocolPage(1007);
+                if(entryTerm==null){
+                    showToast("暂无评价规则");
+                    return;
+                }
+                Intent intent = new Intent(getActivity(), ProtocolDetailActivity.class);
+                intent.putExtra("detail", entryTerm);
+                startActivity(intent);
                 break;
             case R.id.commit_btn:
                 for (int i=0;i<orderlist.size();i++){
@@ -1449,11 +1466,9 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         if (data == null || data.getExtras() == null) {
             return;
         }
-        Log.d("====回掉==","=333=");
         if (requestCode == Constant.CHOOSE_REQUEST) {
             List<LocalMedia> localList = new ArrayList<>();
             mCurrentSelecteduri = Matisse.obtainResult(data);
-            Log.d("====回掉==", "=222=" + mCurrentSelecteduri.size());
             for (Uri uripath : mCurrentSelecteduri) {
                 LocalMedia localMedia = new LocalMedia();
                 localMedia.setUriPath(uripath);
@@ -1476,7 +1491,6 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
     public void updateRecyImage(ImageLocalMedia event) {
        if(event!=null&&event.isImageShow()){
            List<LocalMedia> localList=event.getSelectList();
-           Log.d("====回掉==","=333="+localList.size());
            for (int img=0;img<localList.size();img++) {
                doUploadPhoto(localList.get(img).getUriPath(),img);
 
@@ -1529,7 +1543,6 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                     DialogUtil.dismissLoadingDialog();
 //                    List<LocalMedia> localList=new ArrayList<>();
                     final String uploadVOUrl = uploadVO.getUrl();
-                    Log.d("===uploadVOUrl==","=="+uploadVOUrl);
 //                    LocalMedia localMedia=new  LocalMedia();
 //                    localMedia.setType("img");
 //                    localMedia.setPath(uploadVOUrl);

@@ -175,7 +175,6 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
                 .subscribe(uploadVO -> {
                     DialogUtil.dismissLoadingDialog();
                     final String uploadVOUrl = uploadVO.getUrl();
-                    Log.d("===uploadVOUrl==", "==" + uploadVOUrl);
                     UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
                     userInfoBean.setHeadPicUrl(uploadVOUrl);
 //                    ToastUtils.show("上传成功");

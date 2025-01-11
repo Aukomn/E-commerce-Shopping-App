@@ -1,5 +1,7 @@
 package cn.walmart.app.wemhome.provider;
 
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
+
 import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -435,7 +437,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 tvTitle.setText("");
 //                Glide.with(ivName).load(bean.getImg()).into(ivName);
                 int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.getScreenWidth() / 4;
-                Glide.with(mContext).load(bean.getImg() + "?eo-img.format=webp&eo-img.resize=w/" + width)
+                Glide.with(mContext).load(bean.getImg() + getImageUrl() + width)
                         .apply(new RequestOptions()
                                 .transform(transformation))
                         .into(ivName);
@@ -521,7 +523,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 ivName.setVisibility(View.VISIBLE);
                 tvTitle.setText("");
                 int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.getScreenWidth() / 2;
-                Glide.with(mContext).load(bean.getImg() + "?eo-img.format=webp&eo-img.resize=w/" + width)
+                Glide.with(mContext).load(bean.getImg() + getImageUrl() + width)
                         .apply(new RequestOptions()
                                 .transform(transformation))
                         .into(ivName);
@@ -655,7 +657,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         public void onBindView(BaseViewHolderExt holder, GoodModuleDataBean.ListObj data, int position, int size) {
             setTextPrice(holder.getView(R.id.tvValue),data.getPrice());
             RatioImageView imageView = holder.getView(R.id.ivImage);
-            Glide.with(mContext).load(data.getPicUrl()+"?eo-img.format=webp&eo-img.resize=w/"+ScreenUtil.dp2px(78)).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView);
+            Glide.with(mContext).load(data.getPicUrl()+getImageUrl()+ScreenUtil.dp2px(78)).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView);
             imageView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -713,8 +715,8 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             RatioImageView imageView2 = holder.getView(R.id.ivImage2);
             setTextPrice(holder.getView(R.id.tvValue1),data.getPrice1());
             setTextPrice(holder.getView(R.id.tvValue2),data.getPrice2());
-            Glide.with(mContext).load(data.getPicUrl1()+"?eo-img.format=webp&eo-img.resize=w/"+ScreenUtil.dp2px(78)).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView1);
-            Glide.with(mContext).load(data.getPicUrl2()+"?eo-img.format=webp&eo-img.resize=w/"+ScreenUtil.dp2px(78)).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView2);
+            Glide.with(mContext).load(data.getPicUrl1()+getImageUrl()+ScreenUtil.dp2px(78)).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView1);
+            Glide.with(mContext).load(data.getPicUrl2()+getImageUrl()+ScreenUtil.dp2px(78)).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView2);
             clItem.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {

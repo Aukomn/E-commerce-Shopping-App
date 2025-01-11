@@ -1,6 +1,8 @@
 package cn.walmart.app.wemhome.provider;
 
 
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
+
 import android.graphics.Bitmap;
 import android.graphics.Matrix;
 import android.text.TextUtils;
@@ -92,7 +94,7 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         int screenWidth = ScreenUtils.getScreenWidth();
 //        int itemWidth = screenWidth - ScreenUtils.dp2px(bgMarginHor*2);
         int itemWidth = screenWidth - ScreenUtils.dp2px(16);
-        Glide.with(mFragment).asBitmap().load(bgimgUrl+"?eo-img.format=webp&eo-img.resize=w/"+itemWidth).into(new SimpleTarget<Bitmap>() {
+        Glide.with(mFragment).asBitmap().load(bgimgUrl + getImageUrl() + itemWidth).into(new SimpleTarget<Bitmap>() {
             @Override
             public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                 int width = resource.getWidth();

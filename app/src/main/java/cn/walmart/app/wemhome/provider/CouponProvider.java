@@ -102,12 +102,13 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
             //  设置控件背景颜色或图片
             try{
                 RelativeLayout llView = helper.getView(R.id.ly_item);
+                RecyclerView vBg = helper.getView(R.id.rv_recommendation_coupon);
                 if(mBgStyle == 1 &&!StringUtil.isEmpty(templateVariableBean.getBgColor())){
                     if (templateVariableBean.getBgColor().contains("linear-gradient")) {
                         Drawable drw = ColorUtil.parseLinearGradient(templateVariableBean.getBgColor());
-                        helper.getView(R.id.ly_item).setBackground(drw);
+                        vBg.setBackground(drw);
                     }else {
-                        helper.getView(R.id.ly_item).setBackgroundColor(Color.parseColor(templateVariableBean.getBgColor()));
+                        vBg.setBackgroundColor(Color.parseColor(templateVariableBean.getBgColor()));
                     }
                 }else if(mBgStyle == 2 &&!TextUtils.isEmpty(templateVariableBean.getBgImg())){
                     Glide.with(mContext)

@@ -256,7 +256,7 @@ public class OrderListFragment extends BaseFragment {
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             // TODO 进入订单详情
             String orderId = mAdapter.getItem(i).orderCode;
-            ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
+            ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstanceMD(orderId, false,BuriedPointConstantPath.orderList,"订单列表"));
 
         });
         mAdapter.setOnActionListener(new OrderAdapter.OnActionListener() {
@@ -293,7 +293,7 @@ public class OrderListFragment extends BaseFragment {
             public void onCommon(OrderListEntity item, int position) {//去评价
 //                String orderId = item.orderCode;
                 String orderId = mAdapter.getItem(position).orderCode;
-                ((SupportFragment) getParentFragment()).start(ToEvaluateShopFragment.newInstance(orderId, item.storeId + ""));
+                ((SupportFragment) getParentFragment()).start(ToEvaluateShopFragment.newInstance(orderId, item.storeId + "",BuriedPointConstantPath.orderList,"订单列表"));
 
             }
 
@@ -324,7 +324,7 @@ public class OrderListFragment extends BaseFragment {
             @Override
             public void onImageClick(int itempos) {
                 String orderId = mAdapter.getItem(itempos).orderCode;
-             ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
+                ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstanceMD(orderId, false,BuriedPointConstantPath.orderList,"订单列表"));
             }
             @Override
             public void onLookInvoiceClick(OrderListEntity item) {//查看开票

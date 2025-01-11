@@ -1,5 +1,7 @@
 package cn.walmart.app.wemcategory.adapter;
 
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
+
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
@@ -372,7 +374,6 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 //                    new RoundedCorners(SizeUtils.dp2px(4))
 //            );
         }
-
 
         int width = imageView.getWidth() > 0 ? imageView.getWidth() : type == 1 ? ScreenUtils.dp2px(80) : ScreenUtils.dp2px(96);
         Glide.with(mContext).load(item.picUrl + "?eo-img.format=" + format + "&eo-img.resize=w/" + width)
