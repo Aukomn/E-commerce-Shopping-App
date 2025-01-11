@@ -22,6 +22,7 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.text.Editable;
+import android.text.Html;
 import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.util.Base64;
@@ -123,6 +124,7 @@ import cn.walmart.app.wemusercenter.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.wemusercenter.usercenter.bean.ShopBiaoQianDataBean;
 import cn.walmart.app.wemusercenter.usercenter.layoutmanage.FlowLayoutNewManager;
 import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.DeviceUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.FileUtil;
 import cn.walmart.app.wemutil.GlideUtils;
@@ -206,10 +208,12 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
     LinearLayout llAllLayoutView;
     @BindView(R.id.scrollview)
     NestedScrollView scrollview;
-
+    @BindView(R.id.tv_commentGZ)
+    TextView tv_commentGZ;
     private int imageSelPosinfather;
     private int imageSelPosinson;
     EditText editTextInput;
+
 
     public static ToEvaluateShopFragment newInstance(String param1, String param2,String referPath,String referPageName) {
         ToEvaluateShopFragment fragment = new ToEvaluateShopFragment();
@@ -245,6 +249,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         }
         initView();
         hideParentSoftKeyborad();
+        bumpProtocolPage(1007);
     }
 //    private List<LocalMedia> selectList = new ArrayList<>();
 
@@ -1030,6 +1035,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         }
 
     }
+    private EntryTerm entryTerm;
     private void bumpProtocolPage(int protocolId) {
         showLoading();
         Disposable subscribe = fetchProtocol(protocolId)
@@ -1040,9 +1046,11 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                                 showToast("获取评价规则失败");
                                 return;
                             }
-                            Intent intent = new Intent(getActivity(), ProtocolDetailActivity.class);
-                            intent.putExtra("detail", result.get(0));
-                            startActivity(intent);
+                            entryTerm=result.get(0);
+                             Log.d("====规则==","=="+result.get(0).getContent());
+
+                            tv_commentGZ.setText(Html.fromHtml(result.get(0).getContent().replace("&nbsp;","")));
+
                         }, throwable -> {
                             Timber.e(throwable);
                             showToast(throwable.getMessage());
@@ -1100,7 +1108,13 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                 break;
             case R.id.ll_pingjiaGZ:
 //                showToast("评价规则后台还未配置");
-                bumpProtocolPage(1007);
+                if(entryTerm==null){
+                    showToast("暂无评价规则");
+                    return;
+                }
+                Intent intent = new Intent(getActivity(), ProtocolDetailActivity.class);
+                intent.putExtra("detail", entryTerm);
+                startActivity(intent);
                 break;
             case R.id.commit_btn:
                 for (int i=0;i<orderlist.size();i++){

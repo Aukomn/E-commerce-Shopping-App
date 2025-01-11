@@ -314,7 +314,6 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
     OrderListBean.Data detailInfo;
     private String shopKfId;//客服id
     private String orderId;//订单id
-    private String captainMobile;//团长电话
     private final int operateType = 0;//订单类型
     private String extField1;//配送方式 1-极速达 2-准时达 3-全城配
     private long storeId;//店铺id

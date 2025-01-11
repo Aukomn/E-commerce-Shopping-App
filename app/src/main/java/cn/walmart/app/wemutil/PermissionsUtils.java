@@ -18,7 +18,7 @@ import pub.devrel.easypermissions.EasyPermissions;
 public class PermissionsUtils {
     private static String descCameraPermission = "您使用扫码购功能识别商品、评价商品或申请售后拍照时，我们需获取您的设备相机权限。若您拒绝，您将无法体验前述功能。";
     private static String descReadAndWritePermission = "您使用评价发布拍照或申请售后拍照时，我们需获取您的设备相机权限。若您拒绝，您将无法体验前述功能。";
-    private static String descCallPhonePermission = "拨打沃尔玛客服电话";
+    private static String descCallPhonePermission = "您在沃尔玛拨打电话时，我们需要访问您的电话权限，若您拒绝，您将无法体验前述功能";
     private static String descLocationPermission = "建议您打开位置信息，以便沃尔玛为您提供更准确的商品信息和配送服务。";
     private static String descClipPermission = "您在沃尔玛粘贴验证码、邀请码等信息时，我们需获取您的剪贴板权限。若您拒绝，您将无法体验前述功能。";
 
