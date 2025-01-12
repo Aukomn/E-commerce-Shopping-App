@@ -70,6 +70,7 @@ import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.wemutil.MoneyTextUtils;
 import cn.walmart.app.wemutil.PriceTextUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.ThreadUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.listener.OnSimplePageChangeListener;
@@ -423,7 +424,7 @@ public class ModuleProduct {
                         binding.getRoot().setBackground(null);
                     }
                     Glide.with(binding.ivImage)
-                            .load(item.getImage())
+                            .load(item.getImage() + "?eo-img.format=webp&eo-img.resize=w/" + ScreenUtils.dp2px(42))
                             .placeholder(R.drawable.ic_goods_detail_default_svg)
                             .error(R.drawable.ic_goods_detail_default_svg)
                             .transform(new RoundedCorners((int) (4 * binding.ivImage.getResources().getDisplayMetrics().density)))
