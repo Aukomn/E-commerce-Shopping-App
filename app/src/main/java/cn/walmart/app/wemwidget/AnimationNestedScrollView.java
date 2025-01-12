@@ -2,15 +2,22 @@ package cn.walmart.app.wemwidget;
 
 import android.content.Context;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.view.MotionEvent;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.core.widget.NestedScrollView;
+import androidx.recyclerview.widget.RecyclerView;
+
+import cn.walmart.app.R;
+import cn.walmart.app.wemutil.ScreenUtil;
 
 public class AnimationNestedScrollView extends NestedScrollView {
     public AnimationNestedScrollView(Context context) {
         super(context);
     }
+
     private OnAnimationScrollChangeListener onAnimationScrollChangeListener;
 
     public AnimationNestedScrollView(Context context, AttributeSet attrs) {
@@ -21,19 +28,33 @@ public class AnimationNestedScrollView extends NestedScrollView {
         this.onAnimationScrollChangeListener = listener;
     }
 
-   public interface OnAnimationScrollChangeListener {
-        void onScrollChanged(Float dy );
+    public interface OnAnimationScrollChangeListener {
+        void onScrollChanged(Float dy);
     }
 
-//    @Override
-//    public boolean dispatchTouchEvent(MotionEvent ev) {
-//        return false;
-//    }
 
     @Override
     public boolean onInterceptTouchEvent(@NonNull MotionEvent ev) {
         return false;
     }
+
+    int h = ScreenUtil.dp2px(63);
+
+    @Override
+    public void onNestedPreScroll(@NonNull View target, int dx, int dy, @NonNull int[] consumed, int type) {
+
+       RecyclerView recyclerView= findViewById(R.id.rv_container);
+       if (recyclerView. findViewHolderForAdapterPosition(0)!=null){
+           int top= recyclerView. findViewHolderForAdapterPosition(0).itemView.getTop();
+           Log.i("bb----", "yy==" + getScrollY() + "  top==" + top);
+           if (-top<h){
+               scrollBy(0, dy);
+           }
+       }
+
+        super.onNestedPreScroll(target, dx, dy, consumed, type);
+    }
+
 
     @Override
     protected void onScrollChanged(int l, int t, int oldl, int oldt) {

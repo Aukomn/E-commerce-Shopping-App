@@ -27,23 +27,15 @@ public class InnerRecyclerView extends RecyclerView {
 
     }
 
-//
-//
-//
-//    @Override
-//    public boolean onInterceptTouchEvent(MotionEvent e) {
-//
-//        getParent().requestDisallowInterceptTouchEvent(true);
-//        requestDisallowInterceptTouchEvent(!canScroll);
-//
-//        if (!canScroll){
-//            return false;
-//        }else {
-//        }
-//
-//
-//        return super.onInterceptTouchEvent(e);
-//    }
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        if (canScroll){
+            return super.dispatchTouchEvent(ev);
+        }
+        return false;
+    }
+
+
 
 
     @Override

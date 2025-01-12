@@ -66,26 +66,7 @@ public class MyRecyclerView extends RecyclerView implements NestedScrollingParen
 //
 //        return super.dispatchTouchEvent(event);
 //    }
-//
-//    @Override
-//    public boolean onInterceptTouchEvent(MotionEvent event) {
-////        switch (event.getAction()) {
-////            case MotionEvent.ACTION_DOWN:
-////                startY = event.getY();
-////                downEvent = null;
-////                break;
-////            case MotionEvent.ACTION_MOVE:
-//////                if (startY > event.getY()) {
-////
-////
-////                break;
-////
-////        }
-////        requestDisallowInterceptTouchEvent(false);
-//
-//        return super.onInterceptTouchEvent(event);
-//    }
-//
+
 
 
     @Override
@@ -93,14 +74,18 @@ public class MyRecyclerView extends RecyclerView implements NestedScrollingParen
         Log.i("bb----", "2222==");
         LinearLayoutManager linearLayoutManager = (LinearLayoutManager) getLayoutManager();
         int position = linearLayoutManager.findFirstVisibleItemPosition();
-        if (position==3){
-            startNestedScroll(ViewCompat.SCROLL_AXIS_VERTICAL);
+        if (findViewHolderForAdapterPosition(3).itemView!=null){
             InnerRecyclerView view = findViewHolderForAdapterPosition(3).itemView.findViewById(R.id.rv_recommendation_goods);
-            view.setCanScroll(true);
-            view.dispatchTouchEvent(event);
-            return true;
+            view.setCanScroll(false);
+            if (position==3){
+                startNestedScroll(ViewCompat.SCROLL_AXIS_VERTICAL);
+                view.setCanScroll(true);
+                view.dispatchTouchEvent(event);
+                return true;
+            }
 
         }
+
         return super.onTouchEvent(event);
     }
 
@@ -156,5 +141,12 @@ public class MyRecyclerView extends RecyclerView implements NestedScrollingParen
     @Override
     public int getNestedScrollAxes() {
         return mParentHelper.getNestedScrollAxes();
+    }
+
+    @Override
+    public boolean onNestedPreFling(View target, float velocityX, float velocityY) {
+        Log.i("bb----", "66666");
+
+        return super.onNestedPreFling(target, velocityX, velocityY);
     }
 }
