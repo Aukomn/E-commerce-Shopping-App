@@ -1,7 +1,7 @@
 package cn.walmart.app.wemhome.provider;
 
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
 
 import android.content.Context;
 import android.graphics.Color;
@@ -97,7 +97,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
         if (bgStyle == 2) {
             String bgImg = data.getBgImg();
             int width = ivBg.getWidth() > 0 ? ivBg.getWidth() : ScreenUtils.getScreenWidth() - ScreenUtils.dp2px(16);
-            Glide.with(mContext).load(bgImg+ getImageUrl() + width).into(ivBg);
+            Glide.with(mContext).load(bgImg+ getImageWebpUrl() + width).into(ivBg);
         } else {
             String bgColor = data.getBgColor();
             if (bgColor.contains("linear-gradient")) {
