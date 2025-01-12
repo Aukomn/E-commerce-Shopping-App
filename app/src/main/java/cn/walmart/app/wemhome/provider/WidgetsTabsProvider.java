@@ -23,6 +23,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -211,9 +212,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
         //页签rv 首页商品列表tab
         mCategoryFilterRV = helper.getView(R.id.rv_category_filter);
-        FrameLayout ll_tab_bg = helper.getView(R.id.ll_tab_bg);
+        RelativeLayout rlTabs = helper.getView(R.id.rlTabs);
         if (!StringUtil.isEmpty(pageBgColor)) {
-            ll_tab_bg.setBackgroundColor(Color.parseColor(pageBgColor));
+            rlTabs.setBackgroundColor(Color.parseColor(pageBgColor));
         }
         //先固定两个样式参数调试
         tabStyle = 3;
