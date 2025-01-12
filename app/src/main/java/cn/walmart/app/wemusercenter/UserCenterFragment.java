@@ -1135,6 +1135,9 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                         LogUtils.d(TAG, "getGoodsCount empty");
                         return;
                     }
+                    if(result.getCode().equals("770012")){
+                        AccountHelper.getInstance().emptyLoginData();
+                    }
                     Map<String, Integer> cartCountMap = result.getData();
                     // 获取值的集合的迭代器
                     if (result.isSuccess() && !cartCountMap.isEmpty()) {

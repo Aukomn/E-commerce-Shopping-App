@@ -1768,7 +1768,11 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(unreadMsgBaseReq -> {
+                    if(unreadMsgBaseReq.getCode().equals("770012")){
+                        AccountHelper.getInstance().emptyLoginData();
+                    }
                     if (unreadMsgBaseReq.isSuccess() && unreadMsgBaseReq.getData() != null) {
+
                         final int count = unreadMsgBaseReq.getData().unReadMsgCount;
                         if (count > 0) {
                             badgeValueTextView.setVisibility(View.VISIBLE);

@@ -13,6 +13,7 @@ import java.util.concurrent.TimeUnit;
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.messagecenter.model.entity.MsgDate;
 import cn.walmart.app.wemother.messagecenter.model.entity.OrderSectionEntity;
 import cn.walmart.app.wemother.messagecenter.model.entity.OrderVO;
@@ -39,6 +40,9 @@ public class MsgCentreViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(listBaseReq -> {
+                    if(listBaseReq.getCode().equals("770012")){
+                        AccountHelper.getInstance().emptyLoginData();
+                    }
                     if (listBaseReq.isSuccess()) {
                         unreadMsgListLiveData.setValue(listBaseReq.getData());
 
