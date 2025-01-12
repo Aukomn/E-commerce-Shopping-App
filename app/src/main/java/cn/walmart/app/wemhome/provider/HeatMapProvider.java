@@ -103,7 +103,7 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
                 params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
                 params2.height = itemWidth * height / width;
                 imageView.setLayoutParams(params2);
-                Glide.with(mFragment).load(resource).centerCrop().into(imageView);
+                Glide.with(mFragment).load(bgimgUrl + getImageUrl() + itemWidth).centerCrop().into(imageView);
             }
         });
         imageView.setOnTouchListener(new View.OnTouchListener() {

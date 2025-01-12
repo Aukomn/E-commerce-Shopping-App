@@ -153,7 +153,7 @@ public class GlobalShopFragment extends BaseFragment {
         mTabLy.setTabData(isNewUi ? getTabEntitiesNew() : getTabEntities());
         mFragments = isNewUi ? getFragmentsNew() : getFragments();
         //判断是否配置首页
-        isSetHomePage();
+//        isSetHomePage();
     }
 
     private int operateType;

@@ -186,11 +186,14 @@ public class AppCommonValueUtils {
         }
     }
     public static String getImageUrl(){
-        /*if (android.os.Build.VERSION.SDK_INT >=android.os.Build.VERSION_CODES.S){
+        if (android.os.Build.VERSION.SDK_INT >=android.os.Build.VERSION_CODES.S){
             return "?eo-img.format=AVIF&eo-img.resize=w/";
         }else {
             return"?eo-img.format=webp&eo-img.resize=w/";
-        }*/
+        }
+        //return"?eo-img.format=webp&eo-img.resize=w/";
+    }
+    public static String getImageWebpUrl(){
         return"?eo-img.format=webp&eo-img.resize=w/";
     }
 

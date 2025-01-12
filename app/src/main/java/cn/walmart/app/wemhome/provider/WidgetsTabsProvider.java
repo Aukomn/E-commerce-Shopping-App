@@ -828,11 +828,13 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             if (recommendGoodsRV != null && mGoodsListAdapter != null){
                 for (int i = 0; i<mGoodsListAdapter.getItemCount();i++){
                    View v = recommendGoodsRV.getLayoutManager().getChildAt(i);
-                   Rect r = new Rect();
-                   v.getLocalVisibleRect(r);
-                   if (!r.isEmpty()){
-                       addPoint("view",i,mGoodsListAdapter.getData().get(i));
-                   }
+                    if(v != null){
+                        Rect r = new Rect();
+                        v.getLocalVisibleRect(r);
+                        if (!r.isEmpty()){
+                            addPoint("view",i,mGoodsListAdapter.getData().get(i));
+                        }
+                    }
                 }
             }
         }

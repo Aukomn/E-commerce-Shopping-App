@@ -270,32 +270,9 @@ public interface ApiService2 {
             @Url String url
     );
 
-    //平台首页
-    @GET("cms-web/api/cmsPage/getReleasePage")
-    Observable<ResultCode<ADInfoPhp>> getReleasePageByType(
-            @Query("type") String type
-    );
 
-    //平台首页
-    @GET("cms-web/api/cmsPage/getReleasePage")
-    Observable<ResultCode<ReleasePageBean>> getReleasePage(
-            @Query("platform") String platform,
-            @Query("lang") String lang,
-            @Query("preview") String preview,
-            @Query("type") String type,
-            @Query("platformId") String platformId
-    );
 
-    //各业态平台首页
-    @GET("cms-web/api/cmsPage/getReleasePage")
-    Observable<ResultCode<ReleasePageBean>> getTypeReleasePage(
-            @Query("platform") String platform,
-            @Query("lang") String lang,
-            @Query("preview") String preview,
-            @Query("type") String type,
-            @Query("id") String id,
-            @Query("platformId") String platformId
-    );
+
 
     //各业态平台首页（沃尔玛新）
     @GET("/cms-web/frontapi/common/page/get")
@@ -357,15 +334,6 @@ public interface ApiService2 {
             @Query("platformId") String platformId
     );
 
-    //平台首页tab
-    @GET("cms-web/api/cmsPage/getReleasePageFooter")
-    Observable<ResultCode<List<TabEntityBean>>> getReleasePageFooter(
-            @Query("platform") String platform,
-            @Query("lang") String lang,
-            @Query("preview") String preview,
-            @Query("type") String type,
-            @Query("platformId") String platformId
-    );
 
     //各业态平台首页tab
     @GET("cms-web/api/cmsPage/getReleasePageFooter")

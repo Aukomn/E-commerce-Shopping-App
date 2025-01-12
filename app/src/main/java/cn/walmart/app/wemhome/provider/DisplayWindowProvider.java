@@ -1,6 +1,7 @@
 package cn.walmart.app.wemhome.provider;
 
 import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
 
 import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
@@ -437,7 +438,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 tvTitle.setText("");
 //                Glide.with(ivName).load(bean.getImg()).into(ivName);
                 int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.getScreenWidth() / 4;
-                Glide.with(mContext).load(bean.getImg() + getImageUrl() + width)
+                Glide.with(mContext).load(bean.getImg() + getImageWebpUrl() + width)
                         .apply(new RequestOptions()
                                 .transform(transformation))
                         .into(ivName);
@@ -523,7 +524,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 ivName.setVisibility(View.VISIBLE);
                 tvTitle.setText("");
                 int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.getScreenWidth() / 2;
-                Glide.with(mContext).load(bean.getImg() + getImageUrl() + width)
+                Glide.with(mContext).load(bean.getImg() + getImageWebpUrl() + width)
                         .apply(new RequestOptions()
                                 .transform(transformation))
                         .into(ivName);

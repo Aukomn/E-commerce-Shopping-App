@@ -255,7 +255,7 @@ public class GlobalShopHomeWidgetFragment extends HomeShopBaseFragment {
         mCmsHomeAdapter = new CmsHomeAdapter(mParentFragment);
         mContainerRV.setAdapter(mCmsHomeAdapter);
 
-        getWidgetsInfo();
+//        getWidgetsInfo();
 
         iv_cart.setVisibility(View.VISIBLE);
         getStoreInfo();
