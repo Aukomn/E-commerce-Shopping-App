@@ -78,7 +78,6 @@ import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
 import cn.walmart.app.wemutil.LogUtils;
-import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
@@ -91,6 +90,7 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemwidget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
+import cn.walmart.app.wemwidget.recyclerview.InnerRecyclerView;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.functions.Consumer;
@@ -132,7 +132,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     private final List<GoodModuleDataBean.ListObj> mCatList = new ArrayList<>(); //  商品列表
 
     //  商品列表adapter
-    private RecyclerView recommendGoodsRV;
+    private InnerRecyclerView recommendGoodsRV;
 
     static final int PAGE_SIZE = 10;
     private int mPageNum = 1;
@@ -779,7 +779,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         if (recommendGoodsRV == null) {
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
             recommendGoodsRV.setHasFixedSize(true);
-
+            recommendGoodsRV.setNestedScrollingEnabled(true);
+            recommendGoodsRV.resize();
             StaggeredGridLayoutManager layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
             //layoutManager.setGapStrategy(StaggeredGridLayoutManager.GAP_HANDLING_NONE);
             recommendGoodsRV.setLayoutManager(layoutManager);
@@ -795,9 +796,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             mGoodsListAdapter.setUpFetchEnable(true);
             recommendGoodsRV.setAdapter(mGoodsListAdapter);
 
-            recommendGoodsRV.setNestedScrollingEnabled(true);
 
-            recommendGoodsRV.getLayoutParams().height= ScreenUtil.getDisplayHeight();
+//            recommendGoodsRV.getLayoutParams().height= ScreenUtil.getDisplayHeight();
 
 
             recommendGoodsRV.addOnScrollListener(new RecyclerView.OnScrollListener() {

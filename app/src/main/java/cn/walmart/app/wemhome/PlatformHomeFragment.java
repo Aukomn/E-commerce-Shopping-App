@@ -731,7 +731,8 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         mCmsHomeAdapter.setEnableLoadMore(false);
 //        mCmsHomeAdapter.setHeaderFooterEmpty(false, false);
         mContainerRV.setAdapter(mCmsHomeAdapter);
-        mContainerRV.getLayoutParams().height=ScreenUtil.getDisplayHeight();
+
+//        mContainerRV.getLayoutParams().height=ScreenUtil.getDisplayHeight();
 
         mContainerRV.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
