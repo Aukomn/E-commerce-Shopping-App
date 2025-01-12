@@ -1,6 +1,6 @@
 package cn.walmart.app.wemhome.adapter;
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
 import static cn.walmart.app.wemutil.DrawableUtil.setRadiusBackground;
 
 import android.graphics.Color;
@@ -82,7 +82,7 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
         if (item.getIcon()!= null && item.getIcon().isEmpty()){
             Glide.with(mContext).load(mContext.getResources().getDrawable(R.drawable.wem_image_product_placeholder)).into(iv);
         }else {
-            Glide.with(mContext).load(item.getIcon() + getImageUrl() + ScreenUtils.dp2px(50)).into(iv);
+            Glide.with(mContext).load(item.getIcon() + getImageWebpUrl() + ScreenUtils.dp2px(50)).into(iv);
         }
         //曝光埋点
         ParamExt paramExt = new ParamExt();
