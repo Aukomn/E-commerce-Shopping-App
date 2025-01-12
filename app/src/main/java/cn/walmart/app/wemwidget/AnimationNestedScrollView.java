@@ -2,7 +2,7 @@ package cn.walmart.app.wemwidget;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import android.view.MotionEvent;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.core.widget.NestedScrollView;
@@ -23,16 +23,6 @@ public class AnimationNestedScrollView extends NestedScrollView {
 
    public interface OnAnimationScrollChangeListener {
         void onScrollChanged(Float dy );
-    }
-
-//    @Override
-//    public boolean dispatchTouchEvent(MotionEvent ev) {
-//        return false;
-//    }
-
-    @Override
-    public boolean onInterceptTouchEvent(@NonNull MotionEvent ev) {
-        return false;
     }
 
     @Override

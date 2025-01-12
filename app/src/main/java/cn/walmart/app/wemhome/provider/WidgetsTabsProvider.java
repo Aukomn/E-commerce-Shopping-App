@@ -28,6 +28,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
@@ -78,7 +79,6 @@ import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
 import cn.walmart.app.wemutil.LogUtils;
-import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
@@ -779,7 +779,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         if (recommendGoodsRV == null) {
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
             recommendGoodsRV.setHasFixedSize(true);
-
             StaggeredGridLayoutManager layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
             //layoutManager.setGapStrategy(StaggeredGridLayoutManager.GAP_HANDLING_NONE);
             recommendGoodsRV.setLayoutManager(layoutManager);
@@ -794,21 +793,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             mGoodsListAdapter.setEnableLoadMore(true);
             mGoodsListAdapter.setUpFetchEnable(true);
             recommendGoodsRV.setAdapter(mGoodsListAdapter);
-
-            recommendGoodsRV.setNestedScrollingEnabled(true);
-
-            recommendGoodsRV.getLayoutParams().height= ScreenUtil.getDisplayHeight();
-
-
-            recommendGoodsRV.addOnScrollListener(new RecyclerView.OnScrollListener() {
-                @Override
-                public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                    super.onScrolled(recyclerView, dx, dy);
-                    Log.i("bb----", "3333==");
-
-                }
-            });
-
         }
         int size = mGoodsListAdapter.getData().size();
         if (mPageNum == 1) {
