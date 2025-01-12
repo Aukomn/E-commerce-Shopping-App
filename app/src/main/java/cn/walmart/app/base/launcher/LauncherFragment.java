@@ -271,7 +271,44 @@ public class LauncherFragment extends BaseFragment {
     }
 
     private void getHomeAndGetWel() {
+        getWelcomeInfo();
 
+    }
+
+    @SuppressLint("CheckResult")
+    private void getWelcomeInfo() {
+        startMainPageIfNotNeedGuide();
+//        RetrofitClient.getInstance().getNewApiService()
+//                .getReleasePageByType("20")
+//                .map(new ResultCodeTransformFunction<ADInfoPhp>())
+//                .timeout(5, TimeUnit.SECONDS)
+//                .flatMap(adInfoPhp -> {
+//                    Log.d("===启动==","==");
+//                    if (adInfoPhp != null) {
+//                        try {
+////                                bean.imageURL = adInfoPhp.getModuleList().get(0).getTemplateVariable().getPictureList().get(0).getSrc();
+////                                // 预加载图片
+////                                final Drawable drawable = Glide.with(getContext()).load(bean.imageURL)
+////                                        .submit(ScreenUtil.getDisplayWidth(), ScreenUtil.getDisplayHeight())
+////                                        .get();
+//                            ShareInfo.getInstance().startAdInfo = adInfoPhp;
+//                        } catch (Exception e) {
+//                            e.printStackTrace();
+//                        }
+//                    }
+//                    return Observable.timer(DELAYS, TimeUnit.SECONDS);
+//                })
+//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe(o -> {
+//                    startMainPageIfNotNeedGuide();
+//                }, throwable -> {
+//                    startMainPageIfNotNeedGuide();
+//                    Timber.e(throwable, throwable.getMessage());
+//                }, () -> {
+//                    Timber.e("初始化结束");
+//                });
     }
 
 

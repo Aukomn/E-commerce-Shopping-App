@@ -270,6 +270,11 @@ public interface ApiService2 {
             @Url String url
     );
 
+    //平台首页
+    @GET("cms-web/api/cmsPage/getReleasePage")
+    Observable<ResultCode<ADInfoPhp>> getReleasePageByType(
+            @Query("type") String type
+    );
 
 
 
