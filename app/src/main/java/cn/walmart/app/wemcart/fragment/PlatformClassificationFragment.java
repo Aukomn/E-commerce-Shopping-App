@@ -160,8 +160,6 @@ public class PlatformClassificationFragment extends BaseFragment {
 
         initAdapter();
 
-        //获取搜索文本
-        getWidgetsInfo();
 
         // 查询接口
         getCategoryTypeSec();
@@ -210,33 +208,6 @@ public class PlatformClassificationFragment extends BaseFragment {
         mCategoryRight.setAdapter(rightItemAdapter);
     }
 
-    //获取搜索文本
-    @SuppressLint("CheckResult")
-    private void getWidgetsInfo() {
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getReleasePage("2", "zh_CN", "0", "1", "3")
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(ReleasePageBeans -> {
-                    if (ReleasePageBeans != null && ReleasePageBeans.getModuleList().size() != 0) {
-                        for (ReleasePageBean.ModuleListBean module : ReleasePageBeans.getModuleList()) {
-                            final String widgets_type = module.getTemplateCode();
-                            if ("header".equals(widgets_type)) {//导航搜索
-                                TemplateVariableBean templateVariable = module.getTemplateVariable();
-                                //搜索提示文字
-                                String searchTxt = templateVariable.getSearchTxt();
-                                mTvSearch.setText(searchTxt);
-                                break;
-                            }
-                        }
-                    }
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
 
     /**
      * 设置右侧顶部Banner数据

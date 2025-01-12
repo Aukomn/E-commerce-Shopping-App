@@ -387,8 +387,6 @@ public class PlatformSearchFragment extends BaseFragment {
         //获取搜索文本
         if (!StringUtil.isEmpty(searchHint)) {
             mKeywordET.setHint(searchHint);
-        } else {
-            getWidgetsInfo();
         }
 
         mKeywordET.setHighlightColor(getResources().getColor(R.color.high_light_color));
@@ -519,39 +517,6 @@ public class PlatformSearchFragment extends BaseFragment {
         }
     }
 
-    //获取搜索文本
-    private void getWidgetsInfo() {
-        Log.i("Alex", "getWidgetsInfo");
-        RetrofitClient.getInstance().getNewApiService()
-                .getReleasePage("2", "zh_CN", "0", "1", "3")
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(ReleasePageBeans -> {
-
-                    if (ReleasePageBeans != null && ReleasePageBeans.getModuleList().size() != 0) {
-                        for (ReleasePageBean.ModuleListBean module : ReleasePageBeans.getModuleList()) {
-                            final String widgets_type = module.getTemplateCode();
-                            if ("header".equals(widgets_type)) {//导航搜索
-                                TemplateVariableBean templateVariable = module.getTemplateVariable();
-                                //搜索提示文字
-                                String searchTxt = templateVariable.getSearchTxt();
-                                mKeywordET.setHint(searchTxt);
-
-                                if (TextUtils.equals(HomeShopDetailsFragment.TAG, fromTag) || TextUtils.equals("ArrivalShopCmsFragment", fromTag)
-                                        || TextUtils.equals("HomeShopAllCateFragment", fromTag)) {
-                                    mKeywordET.setHint("搜索店铺内商品");
-                                    mTvSearch.setVisibility(View.GONE);
-                                }
-                                break;
-                            }
-                        }
-                    }
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
 
     /**
      * 获取热门搜素关键词

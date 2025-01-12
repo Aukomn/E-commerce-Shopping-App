@@ -119,6 +119,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:visibility="gone"
-        app:constraint_referenced_ids="web_feature_layout" />
+        app:constraint_referenced_ids="web_feature_layout,view_detail_tips_line_1,tv_goods_detail_tips,view_detail_tips_line_2" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

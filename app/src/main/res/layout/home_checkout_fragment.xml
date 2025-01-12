@@ -29,7 +29,7 @@
             <TextView
                 android:layout_marginHorizontal="8dp"
                 android:id="@+id/iv_split_order_tips"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:background="@drawable/bg_ffe5d2_r6"

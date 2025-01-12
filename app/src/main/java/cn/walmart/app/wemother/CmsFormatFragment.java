@@ -144,7 +144,6 @@ public class CmsFormatFragment extends BaseFragment {
         storeId = getArguments().getString(EXTRA_STORE_ID);
         showYun = getArguments().getBoolean(EXTRA_SHOW_YUN);
 
-        getReleasePageFooter();
 
         /*mFragments = getFragments();
 
@@ -155,72 +154,6 @@ public class CmsFormatFragment extends BaseFragment {
                 , mFragments.get(TAB_INDEX_ORDER));*/
     }
 
-    @SuppressLint("CheckResult")
-    private void getReleasePageFooter() {
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getReleasePageFooter(pageId)
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    hideLoading();
-
-                    mFragments = getFragments(result);
-
-                    if(result.size() == 1){
-                        loadMultipleRootFragment(R.id.ly_shop_container, TAB_INDEX_HOME
-                                , mFragments.get(0));
-                    } else if(result.size() == 2){
-                        loadMultipleRootFragment(R.id.ly_shop_container, TAB_INDEX_HOME
-                                , mFragments.get(0)
-                                , mFragments.get(1));
-                    } else if(result.size() == 3){
-                        loadMultipleRootFragment(R.id.ly_shop_container, TAB_INDEX_HOME
-                                , mFragments.get(0)
-                                , mFragments.get(1)
-                                , mFragments.get(2));
-                    } else if(result.size() == 4){
-                        loadMultipleRootFragment(R.id.ly_shop_container, TAB_INDEX_HOME
-                                , mFragments.get(0)
-                                , mFragments.get(1)
-                                , mFragments.get(2)
-                                , mFragments.get(3));
-                    } else if(result.size() == 5){
-                        loadMultipleRootFragment(R.id.ly_shop_container, TAB_INDEX_HOME
-                                , mFragments.get(0)
-                                , mFragments.get(1)
-                                , mFragments.get(2)
-                                , mFragments.get(3)
-                                , mFragments.get(4));
-                    } else if(result.size() == 6){
-                        loadMultipleRootFragment(R.id.ly_shop_container, TAB_INDEX_HOME
-                                , mFragments.get(0)
-                                , mFragments.get(1)
-                                , mFragments.get(2)
-                                , mFragments.get(3)
-                                , mFragments.get(4)
-                                , mFragments.get(5));
-                    }
-
-                    /*loadMultipleRootFragment(R.id.ly_shop_container, TAB_INDEX_HOME
-                            , mFragments.get(TAB_INDEX_HOME)
-                            , mFragments.get(TAB_INDEX_CATEGORY)
-                            , mFragments.get(TAB_INDEX_SHOPPING_BAG)
-                            , mFragments.get(TAB_INDEX_ORDER));*/
-
-                    // 设置底导航数据
-                    mTabLy.setTabData(getTabEntitiesNum(result));
-                    mTabLy.setOnTabSelectListener(getTabSelectListener());
-                    // 更新购物车数量
-                    updateCartCount();
-
-                }, throwable -> {
-                    hideLoading();
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void updateTabBar(CartNumberEvent event) {
