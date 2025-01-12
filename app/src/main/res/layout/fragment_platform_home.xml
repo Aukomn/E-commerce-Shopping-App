@@ -17,7 +17,6 @@
         android:id="@+id/search_sv_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true"
         android:layout_below="@id/ly_search_bar_style_A">
         <LinearLayout
             android:layout_width="match_parent"
@@ -30,7 +29,7 @@
                 android:layout_weight="1"
                 app:srlReboundDuration="600">
 
-                <androidx.recyclerview.widget.RecyclerView
+                <cn.walmart.app.wemhome.provider.MyRecyclerView
                     android:id="@+id/rv_container"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
