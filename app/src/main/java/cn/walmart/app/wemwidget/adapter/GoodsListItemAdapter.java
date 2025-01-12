@@ -11,6 +11,7 @@ import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.style.ImageSpan;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -23,6 +24,7 @@ import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.load.engine.GlideException;
 import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.CustomTarget;
@@ -85,6 +87,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
 
     @Override
     protected void convert(@NonNull BaseViewHolder holder, GoodsListItemBean item) {
+        Log.e("GoodsWidyh===", "convert:"+holder.getLayoutPosition() );
         TextView tvTitle = holder.getView(R.id.tvTitle);
         TextView tvSecondTitle = holder.getView(R.id.tvSecondTitle);
         ImageView ivPic = holder.getView(R.id.ivPicture);
@@ -139,8 +142,13 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
                         return false;
                     }
                 }).into(ivPic);*/
-        Glide.with(mContext).load(item.getPictureUrl()+ "?eo-img.format=webp&eo-img.resize=w/"+itemWidth)
+        ViewGroup.LayoutParams params = ivPic.getLayoutParams();
+        params.width = itemWidth;
+        params.height = itemWidth;
+        ivPic.setLayoutParams(params);
+        Glide.with(mContext).load(item.getPictureUrl()+ "?eo-img.format=AVIF&eo-img.resize=w/"+itemWidth)
                 .override(itemWidth, itemWidth)
+                .diskCacheStrategy(DiskCacheStrategy.ALL)
                 .placeholder(R.drawable.wem_image_product_placeholder)
                 .error(R.drawable.wem_image_product_placeholder).into(ivPic);
 //            ivPic.setLayoutParams(params);
