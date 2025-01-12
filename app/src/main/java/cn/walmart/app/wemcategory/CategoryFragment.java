@@ -434,6 +434,7 @@ public class CategoryFragment extends BaseFragment {
         primaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
+            linearLayoutManager.scrollToPosition(0);
             //获取分类刷新筛选标签
             setSelectTagNewStatue();
             //  刷新二级分类列表、三级分类列表 、 商品列表数据
@@ -480,6 +481,7 @@ public class CategoryFragment extends BaseFragment {
         binding.rvSecondaryCategory.setAdapter(secondaryCategoryAdapter);
         secondaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
+            linearLayoutManager.scrollToPosition(0);
             //获取分类刷新筛选标签
             setSelectTagNewStatue();
             mViewModel.isNewProduct = 1;
@@ -572,6 +574,7 @@ public class CategoryFragment extends BaseFragment {
         binding.rvThreeCategory.setAdapter(threeCategoryAdapter);
         threeCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
+            linearLayoutManager.scrollToPosition(0);
             mViewModel.isNewProduct = 1;
             mViewModel.isHaveNext = 0;
             mViewModel.sequenceId = "";

@@ -43,7 +43,6 @@ import cn.walmart.app.wemwidget.dialog.PrivacyBigRoundDialog;
  */
 public class LinkDataUtil {
 
-    private static boolean requireUpdate;
 
     public static void setLinkClick(BaseFragment mFragment, LinkBean bean) {
         if (bean == null || bean.getType() == null) return;
@@ -56,7 +55,7 @@ public class LinkDataUtil {
                     if (data.contains("/pages/activity/lucky-turntable")) { //大转盘，特殊处理
                         if (AccountHelper.getInstance().isLogin()) {
                             String url = data+"&ut=" + AccountHelper.getInstance().getToken() + "&positioner=" + ShareInfo.getInstance().getPositioner();
-                            showBigRound(url, mFragment);
+                            mFragment.start(H5WebFragment.getInstance(url));
                         } else {
                             goToLogin();
                         }
@@ -210,50 +209,7 @@ public class LinkDataUtil {
         }
     }
 
-    private static PrivacyViewModel viewModel;
 
-    private static void showBigRound(String data, BaseFragment fragment) {
-        if (viewModel == null) {
-            viewModel = new ViewModelProvider(fragment).get(PrivacyViewModel.class);
-            viewModel.bigRoundLiveData.observe(fragment.getViewLifecycleOwner(), pair -> {
-                String url = pair.first;
-                List<EntryTerm> entryTerms = pair.second;
-                if (entryTerms == null || entryTerms.size() == 0) {
-                    fragment.start(H5WebFragment.getInstance(url));
-                } else {
-                    requireUpdate = false;
-                    for (EntryTerm entryTerm : entryTerms) {
-                        if (entryTerm.isRequireUpdate()) {
-                            requireUpdate = true;
-                            break;
-                        }
-                    }
-                    if (!requireUpdate) {
-                        fragment.start(H5WebFragment.getInstance(url));
-                    } else {
-                        PrivacyBigRoundDialog dialog = PrivacyBigRoundDialog.instance(fragment.getContext().getString(R.string.choujiang_xieyi), entryTerms);
-                        dialog.setOnConfirmListener(agree -> {
-                            if (agree) {
-                                final String json = CacheUtil.loadPrefsString(fragment.getContext(), "big_round_entry_protocol", null);
-                                final List<SignEntry> entries = new Gson().fromJson(json, new TypeToken<List<SignEntry>>() {
-                                }.getType());
-                                if (entries != null) {
-                                    viewModel.signEntry(fragment, entries);
-                                }
-                                fragment.start(H5WebFragment.getInstance(url));
-                            }
-                            dialog.dismiss();
-                        });
-                        assert fragment.getFragmentManager() != null;
-                        dialog.show(fragment.getFragmentManager(), PrivacyBigRoundDialog.class.getName());
-                    }
-
-                }
-            });
-        }
-        viewModel.getBigRoundPrivacy(fragment,data);
-
-    }
 
     public static String getLinkPagePath(LinkBean bean){
         String path = "";

@@ -22,6 +22,7 @@ public class JsRO {
     public static final String TYPE_SHARE_LINK= "shareLink";
     public static final String TYPE_GET_LOCATION= "getlocation";
     public static final String TYPE_GET_UT= "getut";
+    public static final String TYPE_PROTOCOL_POP= "protocolPop";
     public static final String TYPE_GET_STOREIDSANDUT= "storeIdsAndut";
     public static final String TYPE_GET_ACTIONRESULT= "actionResult";
     public static final String TYPE_GET_SAVEPOSTERIMAGE= "savePosterImage";
