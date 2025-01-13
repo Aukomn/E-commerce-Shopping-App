@@ -1,7 +1,7 @@
 package cn.walmart.app.wemhome.provider;
 
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
 
 import android.graphics.Bitmap;
 import android.graphics.Matrix;
@@ -26,7 +26,6 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.wemhome.WidgetsSkipHelper;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.HeatMapCoordinate;
 import cn.walmart.app.wemhome.bean.HeatMapDataBean;
@@ -94,7 +93,7 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         int screenWidth = ScreenUtils.getScreenWidth();
 //        int itemWidth = screenWidth - ScreenUtils.dp2px(bgMarginHor*2);
         int itemWidth = screenWidth - ScreenUtils.dp2px(16);
-        Glide.with(mFragment).asBitmap().load(bgimgUrl + getImageUrl() + itemWidth).into(new SimpleTarget<Bitmap>() {
+        Glide.with(mFragment).asBitmap().load(bgimgUrl + getImageWebpUrl() + itemWidth).into(new SimpleTarget<Bitmap>() {
             @Override
             public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                 int width = resource.getWidth();
@@ -103,7 +102,7 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
                 params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
                 params2.height = itemWidth * height / width;
                 imageView.setLayoutParams(params2);
-                Glide.with(mFragment).load(bgimgUrl + getImageUrl() + itemWidth).centerCrop().into(imageView);
+                Glide.with(mFragment).load(bgimgUrl + getImageWebpUrl() + itemWidth).centerCrop().into(imageView);
             }
         });
         imageView.setOnTouchListener(new View.OnTouchListener() {

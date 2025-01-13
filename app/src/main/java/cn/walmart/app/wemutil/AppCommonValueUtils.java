@@ -204,4 +204,8 @@ public class AppCommonValueUtils {
 
     }
 
+    public static String getImageUrl(String url,int width){
+        return url+getImageWebpUrl()+getNearestEven(width);
+    }
+
 }
