@@ -15,7 +15,6 @@ import android.util.ArrayMap;
 import android.view.View;
 
 import androidx.annotation.RequiresApi;
-import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
@@ -40,6 +39,7 @@ import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
+import cn.walmart.app.wemhome.widget.InnerTwoRecyclerView;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
@@ -63,7 +63,6 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemwidget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
-import cn.walmart.app.wemwidget.recyclerview.InnerRecyclerView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.functions.Consumer;
 import io.reactivex.plugins.RxJavaPlugins;
@@ -82,7 +81,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
     String pageBgColor;
     private String TAG = this.getClass().getSimpleName();
     private List<GoodModuleDataBean.ListObj> mCatList = new ArrayList<>(); //  商品列表
-    private InnerRecyclerView recommendGoodsRV;
+    private InnerTwoRecyclerView recommendGoodsRV;
     private StaggeredGridLayoutManager layoutManager;
     //  商品列表adapter
     private GoodsListItemAdapter mGoodsListAdapter;

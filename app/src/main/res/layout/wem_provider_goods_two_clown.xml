@@ -10,7 +10,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
-            <cn.walmart.app.wemwidget.recyclerview.InnerRecyclerView
+            <cn.walmart.app.wemhome.widget.InnerTwoRecyclerView
                 android:id="@+id/rvGoodsList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
