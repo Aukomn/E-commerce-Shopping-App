@@ -16,7 +16,6 @@ import com.chinapay.mobilepayment.global.ResultInfo;
 import com.chinapay.mobilepayment.utils.Utils;
 import com.huawei.hms.framework.common.NetworkUtil;
 import com.tencent.bugly.crashreport.CrashReport;
-import com.zhihu.matisse.Matisse;
 
 import org.greenrobot.eventbus.EventBus;
 import org.json.JSONException;
@@ -35,8 +34,6 @@ import cn.walmart.app.base.receiver.ApplicationLifecycleListener;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemmodel.event.PushEvent;
-import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
-import cn.walmart.app.wemorder.orderbean.LocalMedia;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.ClipboardManagerUtil;
 import cn.walmart.app.wemutil.JiGuangJumpHelper;
@@ -58,6 +55,8 @@ public class MainActivity extends BaseActivity {
         setTheme(R.style.splashTheme_content);
         super.onCreate(savedInstanceState);
         handleIntent(false);
+        Log.i("aa----","aaa-----");
+
         initLaunchType();
     }
 
@@ -260,7 +259,7 @@ public class MainActivity extends BaseActivity {
 
         Intent intent = getIntent();
         if (intent != null && intent.getAction() != null && "android.intent.action.VIEW".equals(intent.getAction()) &&
-                intent.getData() != null && intent.getData().getScheme() != null && intent.getData().getScheme().startsWith("http")) {
+                intent.getData() != null && intent.getData().getScheme() != null) {
             // 应用是被浏览器拉起的
             ApplicationLifecycleListener.from= BuriedPointConstant.deeplink;
         } else {

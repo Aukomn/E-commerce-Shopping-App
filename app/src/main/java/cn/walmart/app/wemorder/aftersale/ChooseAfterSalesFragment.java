@@ -1,7 +1,5 @@
 package cn.walmart.app.wemorder.aftersale;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
+
 import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CAMERA;
 
 import android.Manifest;
@@ -35,6 +33,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
@@ -60,7 +59,6 @@ import com.zhihu.matisse.internal.entity.CaptureStrategy;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
-import org.json.JSONException;
 
 import java.io.File;
 import java.io.IOException;
@@ -85,7 +83,6 @@ import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.location.CurrentAddressInfo;
 import cn.walmart.app.wemorder.aftersale.adapter.ChooseAfterSalesAdapter;
 import cn.walmart.app.wemorder.aftersale.adapter.SelectPicAdapter;
-import cn.walmart.app.wemorder.allorder.ToEvaluateShopFragment;
 import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
 import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.wemorder.allorder.bean.MyreverseordercenterRequest;
@@ -171,6 +168,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
     private AddressViewModel mAddressViewModel;
     String returnFlag;
     Uri photoUri;
+    boolean isFirst=true;
 
     @Override
     protected int getLayoutId() {
@@ -726,7 +724,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
         path.referPageName=""+referPageName; // 前向页面名称
         path.referPageId=""+referPageId; // 前向页面ID
         Log.d("===进入上报传参==","=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPageViewPoint(true,path,paramExt);
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,path,paramExt);
 
     }
     @Override
@@ -738,6 +736,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
      * 页面离开上报
      */
     private void upEndEventPoint(){
+        isFirst=false;
         ParamExt paramExt=new ParamExt();
         paramExt.setOrder_id(orderCode);
         Path path=new Path();

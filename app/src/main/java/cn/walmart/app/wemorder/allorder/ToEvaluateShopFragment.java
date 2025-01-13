@@ -3,11 +3,9 @@ package cn.walmart.app.wemorder.allorder;
 import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
 import static cn.walmart.app.wemutil.PermissionsUtils.CarmPermissions;
 import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CAMERA;
-import static cn.walmart.app.wemutil.PermissionsUtils.necessaryPermissions;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
@@ -18,9 +16,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
 import android.provider.MediaStore;
-import android.provider.Settings;
 import android.text.Editable;
 import android.text.Html;
 import android.text.TextUtils;
@@ -28,29 +24,23 @@ import android.text.TextWatcher;
 import android.util.Base64;
 import android.util.Log;
 import android.util.TypedValue;
-import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-import androidx.core.content.FileProvider;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.azhon.appupdate.utils.LogUtil;
 import com.blankj.utilcode.util.SizeUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.Transformation;
@@ -61,11 +51,7 @@ import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
-import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
-import com.karumi.dexter.listener.single.BasePermissionListener;
-import com.karumi.dexter.listener.single.CompositePermissionListener;
-import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.wanglu.photoviewerlibrary.PhotoViewer;
 import com.zhihu.matisse.Matisse;
@@ -76,26 +62,16 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Type;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
+
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
@@ -110,7 +86,6 @@ import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.OrderButtonEvent;
 import cn.walmart.app.wemmodel.event.OrderEvent;
-import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
 import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
 import cn.walmart.app.wemorder.order.PermissionChecker;
@@ -123,8 +98,6 @@ import cn.walmart.app.wemusercenter.usercenter.bean.CommentNewAddBean;
 import cn.walmart.app.wemusercenter.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.wemusercenter.usercenter.bean.ShopBiaoQianDataBean;
 import cn.walmart.app.wemusercenter.usercenter.layoutmanage.FlowLayoutNewManager;
-import cn.walmart.app.wemutil.AppUtil;
-import cn.walmart.app.wemutil.DeviceUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.FileUtil;
 import cn.walmart.app.wemutil.GlideUtils;
@@ -148,13 +121,10 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.functions.Function;
 import io.reactivex.schedulers.Schedulers;
 import pub.devrel.easypermissions.EasyPermissions;
-import razerdp.basepopup.QuickPopupBuilder;
-import razerdp.basepopup.QuickPopupConfig;
-import razerdp.util.SimpleAnimationUtils;
 import timber.log.Timber;
 /**
  * A simple {@link Fragment} subclass.
- * Use the {@link ToEvaluateShopFragment#newInstance} factory method to
+ * Use the {@link cn.walmart.app.wemorder.allorder.ToEvaluateShopFragment#newInstance} factory method to
  * create an instance of this fragment.
  */
 
@@ -213,6 +183,8 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
     private int imageSelPosinfather;
     private int imageSelPosinson;
     EditText editTextInput;
+
+    boolean isFirst=true;
 
 
     public static ToEvaluateShopFragment newInstance(String param1, String param2,String referPath,String referPageName) {
@@ -437,7 +409,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         path.referPageName=""+referPageName; // 前向页面名称
         path.referPageId=""+referPageId; // 前向页面ID
         Log.d("===进入上报传参==","=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPageViewPoint(true,path,paramExt);
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,path,paramExt);
     }
     @Override
     public void onStop() {
@@ -449,6 +421,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
      */
     private long starTime=System.currentTimeMillis();
     private void upEndEventPoint(){
+        isFirst=false;
         ParamExt paramExt=new ParamExt();
         paramExt.setOrder_id(mParam1);
         Path path=new Path();

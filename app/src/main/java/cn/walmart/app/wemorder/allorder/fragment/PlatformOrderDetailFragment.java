@@ -347,6 +347,8 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
     @BindView(R.id.iv_MenDianIcon)
     ImageView iv_MenDianIcon;
 
+    boolean isFirst=true;
+
     private PlatformOrderDetailFragmentBinding binding;
 
     public static PlatformOrderDetailFragment newInstance(String orderCode, ArrayList<String> codeList, boolean isGroup) {
@@ -1665,7 +1667,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         path.referPageName=""+referPageName; // 前向页面名称
         path.referPageId=""+referPageId; // 前向页面ID
         Log.d("===进入上报传参==","=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPageViewPoint(true,path,paramExt);
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,path,paramExt);
     }
 
     @Override
@@ -1677,6 +1679,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
      * 页面离开上报
      */
     private void upEndEventPoint(){
+        isFirst=false;
         ParamExt paramExt=new ParamExt();
         paramExt.setOrder_id(orderCode);
         paramExt.setOrder_status(order_status);

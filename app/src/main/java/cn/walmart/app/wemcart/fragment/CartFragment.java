@@ -7,7 +7,6 @@ import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.media.Image;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -50,7 +49,6 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
-import org.json.JSONException;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -2206,7 +2204,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         // 修改商品数量
         @SuppressLint("CheckResult")
         private void updateGoodNum(ItemNumList productList, int num) {
-            DialogUtil.showYJGLoadingDialog(getContext());
+//            DialogUtil.showYJGLoadingDialog(getContext());
 
             Map<String, Object> options = new HashMap<>();
             ShareInfo info = ShareInfo.getInstance();
@@ -2223,7 +2221,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribeOn(Schedulers.io())
                     .subscribe(o -> {
-                        DialogUtil.dismissYJGLoadingDialog();
+//                        DialogUtil.dismissYJGLoadingDialog();
                         // 刷新购物车列表
                         if (o.getCode() != 0) {
                             // 返回格式：{"errorMessage":"库存不足:永安莴笋永安莴笋1","code":"130180","message":"库存不足:永安莴笋永安莴笋1","data":null}

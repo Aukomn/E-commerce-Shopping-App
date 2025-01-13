@@ -382,17 +382,17 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         GSYVideoManager.onResume();
 
         BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), getParamExt());
-        isFirst = false;
     }
 
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
         GSYVideoManager.onPause();
-
+        isFirst = false;
         BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), getParamExt());
     }
 
+    @Override
     public Path getPath() {
         Path path=super.getPath();
         path.pageUrl = getClass().getName();
