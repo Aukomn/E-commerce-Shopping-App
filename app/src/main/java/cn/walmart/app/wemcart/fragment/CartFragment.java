@@ -1,6 +1,8 @@
 package cn.walmart.app.wemcart.fragment;
 
 
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
+
 import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
@@ -102,6 +104,7 @@ import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.MoneyTextUtils;
 import cn.walmart.app.wemutil.PriceTextUtil;
 import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
@@ -1766,7 +1769,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             TextView goods_des = baseViewHolder.getView(R.id.goods_des);
             TextView status = baseViewHolder.getView(R.id.tv_invalid_status);
 
-            Glide.with(getContext()).load(bean.getPicUrl()).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(pic);
+            Glide.with(getContext()).load(bean.getPicUrl() + getImageUrl() + ScreenUtils.dp2px(70)).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(pic);
             if (!TextUtils.isEmpty(bean.getChineseName())) {
                 goods_des.setText(bean.getChineseName());
             }
@@ -1978,7 +1981,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                 }
             });
-            Glide.with(getContext()).load(itemListBean.getPicUrl())
+            Glide.with(getContext()).load(itemListBean.getPicUrl()+ getImageUrl() + ScreenUtils.dp2px(70))
                     .placeholder(R.mipmap.ic_defualt_picture)
                     .error(R.mipmap.ic_defualt_picture)
                     .into(pic);
