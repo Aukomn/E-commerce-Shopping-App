@@ -15,6 +15,7 @@ import android.util.ArrayMap;
 import android.view.View;
 
 import androidx.annotation.RequiresApi;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
@@ -39,7 +40,6 @@ import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
-import cn.walmart.app.wemhome.widget.InnerTwoRecyclerView;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
@@ -81,7 +81,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
     String pageBgColor;
     private String TAG = this.getClass().getSimpleName();
     private List<GoodModuleDataBean.ListObj> mCatList = new ArrayList<>(); //  商品列表
-    private InnerTwoRecyclerView recommendGoodsRV;
+    private RecyclerView recommendGoodsRV;
     private StaggeredGridLayoutManager layoutManager;
     //  商品列表adapter
     private GoodsListItemAdapter mGoodsListAdapter;
@@ -479,9 +479,6 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
         }
         if (recommendGoodsRV == null) {
             recommendGoodsRV = helper.getView(R.id.rvGoodsList);
-            recommendGoodsRV.setHasFixedSize(true);
-            recommendGoodsRV.setNestedScrollingEnabled(true);
-            recommendGoodsRV.resize();
             layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
             recommendGoodsRV.setLayoutManager(layoutManager);
             if (recommendGoodsRV.getItemDecorationCount() == 0) {
