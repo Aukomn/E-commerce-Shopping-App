@@ -3,7 +3,11 @@ package cn.walmart.app.wemother.goods.detail.widget;
 import android.content.Context;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
+import android.view.View;
+import android.widget.ImageView;
 
+import com.blankj.utilcode.util.NetworkUtils;
+import com.shuyu.gsyvideoplayer.listener.GSYSampleCallBack;
 import com.shuyu.gsyvideoplayer.video.StandardGSYVideoPlayer;
 
 import cn.walmart.app.R;
@@ -22,9 +26,35 @@ public class GoodsControlVideo extends StandardGSYVideoPlayer {
         super(context, attrs);
     }
 
+    public boolean isNeedMute = false;
+
     @Override
     public int getLayoutId() {
         return R.layout.goods_control_video_layout;
+    }
+
+    @Override
+    protected void init(Context context) {
+        super.init(context);
+        ImageView iv_sound = findViewById(R.id.iv_sound);
+        iv_sound.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                iv_sound.setImageResource(isNeedMute ? R.mipmap.icon_sound_off : R.mipmap.icon_sound_on);
+                isNeedMute = !isNeedMute;
+                setNeedMute(isNeedMute);
+            }
+        });
+        setVideoAllCallBack(new GSYSampleCallBack() {
+
+            @Override
+            public void onAutoComplete(String url, Object... objects) {
+                super.onAutoComplete(url, objects);
+                if (!isNeedMute) {
+                    stop();
+                }
+            }
+        });
     }
 
     @Override
@@ -44,18 +74,22 @@ public class GoodsControlVideo extends StandardGSYVideoPlayer {
     protected void touchDoubleUp(MotionEvent e) {
         super.touchDoubleUp(e);
     }
-    public void setNeedMute(){//设置静音
-        getGSYVideoManager().getPlayer().setNeedMute(true);
-    }
-    public void start(){
+
+    public void start() {
         getGSYVideoManager().start();
     }
-    public void pause(){
+
+    public void pause() {
         getGSYVideoManager().pause();
     }
 
-    public void stop(){
+    public void stop() {
         getGSYVideoManager().stop();
+
+    }
+
+    public void setNeedMute(boolean isNeedMute) {
+        getGSYVideoManager().getPlayer().setNeedMute(isNeedMute);
 
     }
 }
