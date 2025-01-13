@@ -393,6 +393,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), getParamExt());
     }
 
+    @Override
     public Path getPath() {
         Path path=super.getPath();
         path.pageUrl = getClass().getName();
