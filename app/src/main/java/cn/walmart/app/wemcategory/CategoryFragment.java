@@ -17,7 +17,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.blankj.utilcode.util.ObjectUtils;
-import com.bumptech.glide.Glide;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
@@ -905,7 +904,7 @@ public class CategoryFragment extends BaseFragment {
                     getVisiblePosition();
                     // 当RecyclerView滑动停止时，重新加载图片
 //                    Glide.with(getContext()).resumeRequests();
-                }else{
+                } else {
 //                    int totalItemCount = linearLayoutManager.getItemCount();
 //                    int lastVisibleItem = linearLayoutManager.findLastVisibleItemPosition();
 //
@@ -1233,7 +1232,8 @@ public class CategoryFragment extends BaseFragment {
         if (searchViewModel.defaultDelivery.getValue() == null) {
             defaultDeliverCode = 1;
         } else {
-            defaultDeliverCode = searchViewModel.defaultDelivery.getValue().deliveryCode;
+            Integer code = searchViewModel.defaultDelivery.getValue().deliveryCode;
+            defaultDeliverCode = code == null ? 0 : code;
         }
         refreshDeliverImageText(defaultDeliverCode, false);
         params.setPriceRange("0,");

@@ -30,9 +30,13 @@ public class InnerRecyclerView extends RecyclerView {
     }
 
     public void resize(){
-        AnimationNestedScrollView layout = (AnimationNestedScrollView) getParent().getParent().getParent().getParent().getParent().getParent();
-        mMaxHeight = layout.getHeight();
-        requestLayout();
+        try {
+            AnimationNestedScrollView layout = (AnimationNestedScrollView) getParent().getParent().getParent().getParent().getParent().getParent();
+            mMaxHeight = layout.getHeight();
+            requestLayout();
+        } catch (Exception e) {
+
+        }
     }
 
     @Override
