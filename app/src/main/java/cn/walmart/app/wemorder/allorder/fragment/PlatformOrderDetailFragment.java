@@ -1303,7 +1303,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         ns_info.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() {
             @Override
             public void onScrollChange(NestedScrollView v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
-                if(map_Newview.getVisibility()==View.VISIBLE){
+                if(map_Newview!=null&&map_Newview.getVisibility()==View.VISIBLE){
                     if(detailInfo!=null&&detailInfo.getOrderStatus()==1060){
                         // 这里可以添加你的逻辑代码
                         // 例如，检查scrollY值来判断NestedScrollView是否滑动到顶部或底部
