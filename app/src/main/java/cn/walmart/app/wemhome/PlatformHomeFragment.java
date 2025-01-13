@@ -3,6 +3,7 @@ package cn.walmart.app.wemhome;
 import static androidx.recyclerview.widget.RecyclerView.SCROLL_STATE_IDLE;
 import static androidx.recyclerview.widget.RecyclerView.SCROLL_STATE_SETTLING;
 import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
 import static cn.walmart.app.wemutil.PermissionsUtils.necessaryPermissions;
 
 import android.Manifest;
@@ -1134,7 +1135,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                         bgHomeTop.setImageResource(R.color.color_transparent);
                     } else {
                         mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
-                        Glide.with(getContext()).load(bgImg+ getImageUrl() + ScreenUtils.getScreenWidth()).into(bgHomeTop);
+                        Glide.with(getContext()).load(bgImg+ getImageWebpUrl() + ScreenUtils.getScreenWidth()).into(bgHomeTop);
                     }
                     setTopViewStyle(false);
                     String bgColor = ReleasePageBeans.getBgColor();
