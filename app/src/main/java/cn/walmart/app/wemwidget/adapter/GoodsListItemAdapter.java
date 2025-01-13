@@ -84,6 +84,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
 
     @Override
     protected void convert(@NonNull BaseViewHolder holder, GoodsListItemBean item) {
+        System.out.println("GoodsListItemAdapter:"+holder.getLayoutPosition());
         TextView tvTitle = holder.getView(R.id.tvTitle);
         TextView tvSecondTitle = holder.getView(R.id.tvSecondTitle);
         ImageView ivPic = holder.getView(R.id.ivPicture);

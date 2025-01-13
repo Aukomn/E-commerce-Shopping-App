@@ -71,17 +71,8 @@
                 android:layout_marginLeft="21dp"
                 android:layout_marginRight="21dp"
                 android:src="@drawable/bottom_no_more_data" />
-            <!--        <include layout="@layout/common_load_more_no_data" />-->
 
         </FrameLayout>
-        <!--            <androidx.recyclerview.widget.RecyclerView-->
-        <!--                android:id="@+id/rv_recommendation_goods"-->
-        <!--                android:layout_width="match_parent"-->
-        <!--                android:layout_height="wrap_content"-->
-        <!--                android:orientation="vertical"-->
-        <!--                android:overScrollMode="never"-->
-        <!--                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"-->
-        <!--                tools:listitem="@layout/fragment_new_home_goods_recommend_item" />-->
 
     </LinearLayout>
 

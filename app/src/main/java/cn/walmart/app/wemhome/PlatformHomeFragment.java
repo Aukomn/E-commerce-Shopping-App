@@ -1,7 +1,6 @@
 package cn.walmart.app.wemhome;
 
 import static androidx.recyclerview.widget.RecyclerView.SCROLL_STATE_IDLE;
-import static androidx.recyclerview.widget.RecyclerView.SCROLL_STATE_SETTLING;
 import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
 import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
 import static cn.walmart.app.wemutil.PermissionsUtils.necessaryPermissions;
@@ -488,7 +487,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         int TV_TITLE_MAX_TOP_MARGIN = dp2px(getActivity(), 11.5f);
         final int screenHeight = ScreenUtil.getDisplayHeight();
         int categoryHeight = dp2px(getActivity(), 40f);
-        search_sv_view.setNestedScrollingEnabled(true);
         search_sv_view.setOnAnimationScrollListener(dy -> {
             /*EventBus.getDefault().post(new TabBarEvent()
                     .setPageType(TabBarEvent.PAGE_HOME)
@@ -725,7 +723,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         mContainerRV.setItemViewCacheSize(20);
         mContainerRV.setHasFixedSize(true);
         mContainerRV.setItemAnimator(null);
-        mContainerRV.setNestedScrollingEnabled(true);
         mCmsHomeAdapter = new CmsHomeAdapter((BaseFragment) getParentFragment(), this);
         mCmsHomeAdapter.openLoadAnimation(BaseQuickAdapter.ALPHAIN);
         mCmsHomeAdapter.setEnableLoadMore(false);
@@ -759,7 +756,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                 //上拉刷新，获取首页组件
                 getWidgetsInfo(true, type, id);
                 if (mRefreshLy != null) {
-                    mRefreshLy.finishRefresh(1500);
+                    mRefreshLy.finishRefresh(500);
                 }
             }
 
@@ -770,7 +767,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                 mCmsHomeAdapter.load(lastCmsTypeNum);
                 //加载更多,加载更多商品
                 if (mRefreshLy != null) {
-                    mRefreshLy.finishLoadMore(1000);
+                    mRefreshLy.finishLoadMore(500);
                 }
             }
         });

@@ -18,10 +18,8 @@ import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.RelativeSizeSpan;
 import android.util.ArrayMap;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -43,7 +41,6 @@ import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
-import com.google.gson.Gson;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -794,23 +791,10 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             }
             recommendGoodsRV.setItemAnimator(null);
             mGoodsListAdapter.setLoadMoreView(new YJGLoadMoreView());
+            mGoodsListAdapter.setPreLoadNumber(2);
             mGoodsListAdapter.setEnableLoadMore(true);
             mGoodsListAdapter.setUpFetchEnable(true);
             recommendGoodsRV.setAdapter(mGoodsListAdapter);
-
-
-//            recommendGoodsRV.getLayoutParams().height= ScreenUtil.getDisplayHeight();
-
-
-            recommendGoodsRV.addOnScrollListener(new RecyclerView.OnScrollListener() {
-                @Override
-                public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                    super.onScrolled(recyclerView, dx, dy);
-                    Log.i("bb----", "3333==");
-
-                }
-            });
-
         }
         int size = mGoodsListAdapter.getData().size();
         if (mPageNum == 1) {
