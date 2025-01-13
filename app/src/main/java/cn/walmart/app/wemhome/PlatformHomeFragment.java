@@ -24,7 +24,6 @@ import android.os.Handler;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -245,6 +244,8 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     PermissionExplainPopup permissionExplainPopup;
     private boolean isFirst;
 
+
+
     public static PlatformHomeFragment newInstance(String id) {
         Bundle args = new Bundle();
         PlatformHomeFragment fragment = new PlatformHomeFragment();
@@ -310,11 +311,12 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                 break;
         }
     }
-    private void locationDialog(){
+
+    private void locationDialog() {
         PermissionsUtils.getInstance(this, new PermissionsUtils.OnPermissionListener() {
             @Override
             public void isResult(boolean isSuccess) {
-                if (isSuccess){
+                if (isSuccess) {
                     if (isGpsOPen(getContext())) {
                         startLocationByEnable();
                     } else {
@@ -354,9 +356,9 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         super.onSupportInvisible();
         ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#ffffff").init();
         if (isHomeModel) {
-            BuriedPointUtil.getInstance().addPageLeavePoint(new Path("", BuriedPointConstantPath.homePage,"",""),null);
-        }else {
-            BuriedPointUtil.getInstance().addPageLeavePoint(new Path("", BuriedPointConstantPath.decorate,"",""),null);
+            BuriedPointUtil.getInstance().addPageLeavePoint(new Path("", BuriedPointConstantPath.homePage, "", ""), null);
+        } else {
+            BuriedPointUtil.getInstance().addPageLeavePoint(new Path("", BuriedPointConstantPath.decorate, "", ""), null);
         }
     }
 
@@ -366,7 +368,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         ImmersionBar.with(this).titleBar(R.id.titleBar).init();
         if (isHomeModel) {
             BuriedPointUtil.getInstance().addPageViewPoint(isFirst,
-                    new Path("", BuriedPointConstantPath.homePage,"",""),null);
+                    new Path("", BuriedPointConstantPath.homePage, "", ""), null);
             setStatusBarColor();
             if (city_name_style_A != null && !StringUtil.isEmpty(ShareInfo.getInstance().getAddress())) {
                 city_name_style_A.setText(ShareInfo.getInstance().getAddress());
@@ -377,9 +379,9 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                 startLocationByEnable();
             }
             setRlNewLocationVisible();
-        }else {
+        } else {
             BuriedPointUtil.getInstance().addPageViewPoint(isFirst,
-                    new Path("", BuriedPointConstantPath.decorate,"",""),null);
+                    new Path("", BuriedPointConstantPath.decorate, "", ""), null);
             getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);//黑色
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                 getActivity().getWindow().setStatusBarColor(getActivity().getResources().getColor(R.color.white));
@@ -485,6 +487,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         int TV_TITLE_MAX_TOP_MARGIN = dp2px(getActivity(), 11.5f);
         final int screenHeight = ScreenUtil.getDisplayHeight();
         int categoryHeight = dp2px(getActivity(), 40f);
+        search_sv_view.setNestedScrollingEnabled(true);
         search_sv_view.setOnAnimationScrollListener(dy -> {
             /*EventBus.getDefault().post(new TabBarEvent()
                     .setPageType(TabBarEvent.PAGE_HOME)
@@ -556,7 +559,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                     }
                 }
 
-                if (mContainerRV != null){
+                if (mContainerRV != null) {
                     LinearLayoutManager layoutManager = (LinearLayoutManager) mContainerRV.getLayoutManager();
                     View tabsIndexView = layoutManager.getChildAt(tabsIndex);
                     if (tabsIndexView != null) {
@@ -721,17 +724,21 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         mContainerRV.setItemViewCacheSize(20);
         mContainerRV.setHasFixedSize(true);
         mContainerRV.setItemAnimator(null);
+        mContainerRV.setNestedScrollingEnabled(true);
         mCmsHomeAdapter = new CmsHomeAdapter((BaseFragment) getParentFragment(), this);
         mCmsHomeAdapter.openLoadAnimation(BaseQuickAdapter.ALPHAIN);
         mCmsHomeAdapter.setEnableLoadMore(false);
 //        mCmsHomeAdapter.setHeaderFooterEmpty(false, false);
         mContainerRV.setAdapter(mCmsHomeAdapter);
+
+//        mContainerRV.getLayoutParams().height=ScreenUtil.getDisplayHeight();
+
         mContainerRV.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
                 super.onScrollStateChanged(recyclerView, newState);
 //                Log.e("aa----", "onScrollStateChanged: "+newState );
-                if (newState == SCROLL_STATE_IDLE){
+                if (newState == SCROLL_STATE_IDLE) {
                     EventBus.getDefault().post(new BuriedPointEvent(0));
                 }
             }
@@ -750,7 +757,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                 super.onRefresh(refreshLayout);
                 //上拉刷新，获取首页组件
                 getWidgetsInfo(true, type, id);
-                if (mRefreshLy != null){
+                if (mRefreshLy != null) {
                     mRefreshLy.finishRefresh(1500);
                 }
             }
@@ -761,7 +768,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                 super.onLoadMore(refreshLayout);
                 mCmsHomeAdapter.load(lastCmsTypeNum);
                 //加载更多,加载更多商品
-                if (mRefreshLy != null){
+                if (mRefreshLy != null) {
                     mRefreshLy.finishLoadMore(1000);
                 }
             }
@@ -975,7 +982,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     }
 
 
-
     /**
      * 开启定位是否显示
      */
@@ -1136,7 +1142,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                         rl_home_bg.setBackgroundColor(Color.parseColor(bgColor));
                         ((HomeRefreshHeader) mRefreshLy.getRefreshHeader()).setBgColor(bgColor);
                         mRefreshLy.setBackgroundColor(Color.parseColor(bgColor));
-                    }else {
+                    } else {
                         rl_home_bg.setBackgroundColor(getResources().getColor(R.color.color_transparent));
                     }
                     //分析CMS组件数据
@@ -1486,14 +1492,14 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                     tvTitle.setTextSize(16);
                     tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
                     ivSelectFire.setVisibility(View.VISIBLE);
-                    if (tabIcon.getVisibility()==View.VISIBLE){
+                    if (tabIcon.getVisibility() == View.VISIBLE) {
                         animation(tabIcon);
                     }
                 } else {
                     ivSelectFire.setVisibility(View.INVISIBLE);
                     tvTitle.setTextSize(14);
                     tvTitle.setTypeface(Typeface.DEFAULT);
-                    if (tabIcon.getVisibility()==View.VISIBLE){
+                    if (tabIcon.getVisibility() == View.VISIBLE) {
                         animationE(tabIcon);
                     }
                 }
@@ -1514,7 +1520,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             }
         }
 
-        private void animation(View view){
+        private void animation(View view) {
             ObjectAnimator scaleUpX = ObjectAnimator.ofFloat(view, "scaleX", 1.1f);
             ObjectAnimator scaleUpY = ObjectAnimator.ofFloat(view, "scaleY", 1.1f);
             AnimatorSet animatorSet = new AnimatorSet();
@@ -1522,7 +1528,8 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             animatorSet.setDuration(300);
             animatorSet.start();
         }
-        private void animationE(View view){
+
+        private void animationE(View view) {
             ObjectAnimator scaleUpX = ObjectAnimator.ofFloat(view, "scaleX", 1.0f);
             ObjectAnimator scaleUpY = ObjectAnimator.ofFloat(view, "scaleY", 1.0f);
             AnimatorSet animatorSet = new AnimatorSet();
@@ -1716,7 +1723,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     private void setTopViewStyle(boolean isEmpty) {
         if (!isHomeModel) return;
         if (isEmpty) {
-            search_sv_view.smoothScrollTo(0,0);
+            search_sv_view.smoothScrollTo(0, 0);
             layoutCategoryFilter.setVisibility(View.INVISIBLE);
             tabsIndexY = 1;
             ly_search_style_A.setVisibility(View.GONE);
@@ -1728,7 +1735,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             iv_message_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
             setTittle(true);
         } else {
-            search_sv_view.smoothScrollTo(0,0);
+            search_sv_view.smoothScrollTo(0, 0);
             tabsIndexY = 1;
             layoutCategoryFilter.setVisibility(View.INVISIBLE);
             setStatusBarColor();
@@ -1813,6 +1820,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        EasyPermissions.onRequestPermissionsResult(requestCode,permissions,grantResults,this);
+        EasyPermissions.onRequestPermissionsResult(requestCode, permissions, grantResults, this);
     }
 }

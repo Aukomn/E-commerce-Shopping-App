@@ -13,7 +13,6 @@ import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.style.ImageSpan;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -146,7 +145,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         params.height = itemWidth;
         ivPic.setLayoutParams(params);
         Glide.with(mContext).load(item.getPictureUrl()+ getImageUrl() +itemWidth)
-                .override(itemWidth, itemWidth)
+//                .override(itemWidth, itemWidth)
                 .placeholder(R.drawable.wem_image_product_placeholder)
                 .error(R.drawable.wem_image_product_placeholder).into(ivPic);
 //            ivPic.setLayoutParams(params);

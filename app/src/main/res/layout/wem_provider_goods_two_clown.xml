@@ -5,15 +5,12 @@
     android:orientation="vertical"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
         <LinearLayout
             android:id="@+id/llView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
-            <androidx.recyclerview.widget.RecyclerView
+            <cn.walmart.app.wemwidget.recyclerview.InnerRecyclerView
                 android:id="@+id/rvGoodsList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -41,5 +38,4 @@
 
             </FrameLayout>
         </LinearLayout>
-    </ScrollView>
 </LinearLayout>

@@ -8,15 +8,10 @@
     android:background="#F3F5F6"
     android:clipChildren="false">
 
-    <ScrollView
-        android:id="@+id/scroll_view"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
             <RelativeLayout
                 android:id="@+id/rlTabs"
@@ -24,71 +19,70 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rv_category_filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginRight="@dimen/dp_16"
-                    android:orientation="horizontal"
-                    android:overScrollMode="never"
-                    android:paddingLeft="6dp"
-                    android:paddingTop="@dimen/dp_12"
-                    android:paddingRight="16dp"
-                    android:paddingBottom="@dimen/dp_12"
-                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    tools:itemCount="12" />
-
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/iv_tab_arrow"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentTop="true"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginTop="@dimen/dp_20"
-                    android:layout_marginEnd="@dimen/dp_12"
-                    android:src="@mipmap/tab_arrow" />
-            </RelativeLayout>
-
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv_recommendation_goods"
-                android:layout_width="match_parent"
+                android:id="@+id/rv_category_filter"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginRight="@dimen/dp_16"
                 android:orientation="horizontal"
                 android:overScrollMode="never"
-                android:paddingTop="@dimen/dp_4"
-                android:paddingBottom="@dimen/dp_4"
-                android:paddingLeft="@dimen/dp_4"
-                android:paddingRight="@dimen/dp_4"
-                app:layoutManager="androidx.recyclerview.widget.StaggeredGridLayoutManager"
-                tools:listitem="@layout/fragment_new_home_goods_two_columns_item2" />
-            <FrameLayout
-                android:id="@+id/load_more_load_end_view"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:visibility="gone"
-                tools:visibility="visible">
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="@dimen/dp_48"
-                    android:layout_marginLeft="21dp"
-                    android:layout_marginRight="21dp"
-                    android:src="@drawable/bottom_no_more_data" />
-                <!--        <include layout="@layout/common_load_more_no_data" />-->
+                android:paddingLeft="6dp"
+                android:paddingTop="@dimen/dp_12"
+                android:paddingRight="16dp"
+                android:paddingBottom="@dimen/dp_12"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="12" />
 
-            </FrameLayout>
-<!--            <androidx.recyclerview.widget.RecyclerView-->
-<!--                android:id="@+id/rv_recommendation_goods"-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:orientation="vertical"-->
-<!--                android:overScrollMode="never"-->
-<!--                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"-->
-<!--                tools:listitem="@layout/fragment_new_home_goods_recommend_item" />-->
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/iv_tab_arrow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="@dimen/dp_20"
+                android:layout_marginEnd="@dimen/dp_12"
+                android:src="@mipmap/tab_arrow" />
+        </RelativeLayout>
 
-        </LinearLayout>
+        <cn.walmart.app.wemwidget.recyclerview.InnerRecyclerView
+            android:id="@+id/rv_recommendation_goods"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:overScrollMode="never"
+            android:paddingLeft="@dimen/dp_4"
+            android:paddingTop="@dimen/dp_4"
+            android:paddingRight="@dimen/dp_4"
+            android:paddingBottom="@dimen/dp_4"
+            app:layoutManager="androidx.recyclerview.widget.StaggeredGridLayoutManager"
+            tools:listitem="@layout/wem_item_goods_list_item_view" />
 
+        <FrameLayout
+            android:id="@+id/load_more_load_end_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            tools:visibility="visible">
 
-    </ScrollView>
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/dp_48"
+                android:layout_marginLeft="21dp"
+                android:layout_marginRight="21dp"
+                android:src="@drawable/bottom_no_more_data" />
+            <!--        <include layout="@layout/common_load_more_no_data" />-->
+
+        </FrameLayout>
+        <!--            <androidx.recyclerview.widget.RecyclerView-->
+        <!--                android:id="@+id/rv_recommendation_goods"-->
+        <!--                android:layout_width="match_parent"-->
+        <!--                android:layout_height="wrap_content"-->
+        <!--                android:orientation="vertical"-->
+        <!--                android:overScrollMode="never"-->
+        <!--                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"-->
+        <!--                tools:listitem="@layout/fragment_new_home_goods_recommend_item" />-->
+
+    </LinearLayout>
 
 </FrameLayout>

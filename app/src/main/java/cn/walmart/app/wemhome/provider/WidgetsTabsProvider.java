@@ -29,7 +29,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
@@ -93,6 +92,7 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemwidget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
+import cn.walmart.app.wemwidget.recyclerview.InnerRecyclerView;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.functions.Consumer;
@@ -134,7 +134,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     private final List<GoodModuleDataBean.ListObj> mCatList = new ArrayList<>(); //  商品列表
 
     //  商品列表adapter
-    private RecyclerView recommendGoodsRV;
+    private InnerRecyclerView recommendGoodsRV;
 
     static final int PAGE_SIZE = 10;
     private int mPageNum = 1;
@@ -781,6 +781,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         if (recommendGoodsRV == null) {
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
             recommendGoodsRV.setHasFixedSize(true);
+            recommendGoodsRV.setNestedScrollingEnabled(true);
+            recommendGoodsRV.resize();
             StaggeredGridLayoutManager layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
             //layoutManager.setGapStrategy(StaggeredGridLayoutManager.GAP_HANDLING_NONE);
             recommendGoodsRV.setLayoutManager(layoutManager);
@@ -795,6 +797,20 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             mGoodsListAdapter.setEnableLoadMore(true);
             mGoodsListAdapter.setUpFetchEnable(true);
             recommendGoodsRV.setAdapter(mGoodsListAdapter);
+
+
+//            recommendGoodsRV.getLayoutParams().height= ScreenUtil.getDisplayHeight();
+
+
+            recommendGoodsRV.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                @Override
+                public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                    super.onScrolled(recyclerView, dx, dy);
+                    Log.i("bb----", "3333==");
+
+                }
+            });
+
         }
         int size = mGoodsListAdapter.getData().size();
         if (mPageNum == 1) {
