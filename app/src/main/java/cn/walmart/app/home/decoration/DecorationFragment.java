@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentDecorationBinding;
+import cn.walmart.app.home.decoration.engine.DecorationEngine;
 import cn.walmart.app.home.decoration.viewmodel.DecorationViewModel;
 
 public class DecorationFragment extends HyperBaseFragment {
@@ -20,7 +21,7 @@ public class DecorationFragment extends HyperBaseFragment {
     private FragmentDecorationBinding binding;
     private DecorationViewModel viewModel;
 
-
+    private DecorationEngine engine;
 
     @Nullable
     @Override
@@ -46,6 +47,7 @@ public class DecorationFragment extends HyperBaseFragment {
 
     private void initView() {
         binding.recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, OrientationHelper.VERTICAL));
+        binding.recyclerView.setAdapter(engine.getDecorationEngine());
     }
 
     @Override

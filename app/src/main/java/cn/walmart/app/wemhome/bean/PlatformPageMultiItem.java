@@ -1,9 +1,11 @@
 package cn.walmart.app.wemhome.bean;
 
+import cn.walmart.app.home.decoration.engine.EngineEntity;
+
 /**
  * 平台首页与购物中心商品分类
  */
-public class PlatformPageMultiItem {
+public class PlatformPageMultiItem implements EngineEntity {
 
     //cms页面类型
     private int cmsPageType;
