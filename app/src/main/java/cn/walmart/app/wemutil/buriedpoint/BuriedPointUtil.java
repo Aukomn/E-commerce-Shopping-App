@@ -6,7 +6,6 @@ import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
-import android.os.SystemClock;
 import android.util.Log;
 
 import com.google.gson.Gson;
@@ -154,6 +153,8 @@ public class BuriedPointUtil {
     }
 
     public void cleanByPath(String path) {
+        Log.i("aa----", "清空了="+path );
+
         history.put(path, null);
     }
 
@@ -198,7 +199,7 @@ public class BuriedPointUtil {
     public void startTimer() {
         cancel();
         alarmManager.setRepeating(AlarmManager.ELAPSED_REALTIME_WAKEUP,
-                SystemClock.elapsedRealtime() + time, time, pendingIntent);
+                System.currentTimeMillis() + time, time, pendingIntent);
     }
 
     public void cancel() {
@@ -258,21 +259,33 @@ public class BuriedPointUtil {
 
 
     private boolean hasPoint(BuriedPoint buriedPoint) {
-        String shortString = getShort(buriedPoint);
 
         if (buriedPoint.path == null || buriedPoint.paramExt ==null || !isExpose(buriedPoint)) {
+            Log.e("aa----", "没有去重");
+
             return false;
         }
+        String shortString = getShort(buriedPoint);
+
+        Log.e("aa----", "去重key："+shortString);
 
         HashSet<String> set = history.get(buriedPoint.path);
+
+
+
         if (set != null) {
             if (set.contains(shortString)) {
+                Log.e("aa----", "去重成功");
+
                 return true;
             }
         } else {
             set = new HashSet<>();
+            history.put(buriedPoint.path,set);
+
         }
         set.add(shortString);
+        Log.e("aa----", "去重失败");
 
         return false;
 
