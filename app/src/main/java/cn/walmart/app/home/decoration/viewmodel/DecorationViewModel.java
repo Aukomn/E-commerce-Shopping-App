@@ -5,5 +5,4 @@ import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 public class DecorationViewModel extends HyperBaseViewModel {
 
 
-
 }
