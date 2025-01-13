@@ -9,6 +9,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.shuyu.gsyvideoplayer.listener.GSYMediaPlayerListener;
+import com.shuyu.gsyvideoplayer.video.StandardGSYVideoPlayer;
+
 import cn.walmart.app.databinding.FragmentFullVideoBinding;
 
 public class FullVideoFragment extends Fragment {
@@ -40,6 +43,70 @@ public class FullVideoFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         binding.player.setUp(getVideoUrl(), true, null);
         binding.player.startPlayLogic();
+        //视频放大 业务逻辑实现 暂时未写完
+//        binding.player.getGSYVideoManager().getPlayer().setNeedMute(true);//设置静音
+//        binding.player.getGSYVideoManager().setListener(new GSYMediaPlayerListener() {
+//            @Override
+//            public void onPrepared() {
+//
+//            }
+//
+//            @Override
+//            public void onAutoCompletion() {
+//
+//            }
+//
+//            @Override
+//            public void onCompletion() {
+//
+//            }
+//
+//            @Override
+//            public void onBufferingUpdate(int percent) {
+//
+//            }
+//
+//            @Override
+//            public void onSeekComplete() {
+//
+//            }
+//
+//            @Override
+//            public void onError(int what, int extra) {
+//
+//            }
+//
+//            @Override
+//            public void onInfo(int what, int extra) {
+//
+//            }
+//
+//            @Override
+//            public void onVideoSizeChanged() {
+//
+//            }
+//
+//            @Override
+//            public void onBackFullscreen() {
+//
+//            }
+//
+//            @Override
+//            public void onVideoPause() {
+//
+//            }
+//
+//            @Override
+//            public void onVideoResume() {
+//
+//            }
+//
+//            @Override
+//            public void onVideoResume(boolean seek) {
+//
+//            }
+//        });
+
     }
 
     @Override

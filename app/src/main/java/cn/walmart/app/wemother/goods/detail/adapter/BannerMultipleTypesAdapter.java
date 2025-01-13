@@ -52,6 +52,7 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
         if (holder.getItemViewType() == 7) {
             BannerVideoHolder videoHolder = (BannerVideoHolder) holder;
             videoHolder.player.setUp(data.pictureUrl, true, null);
+
             ImageView imageView = new ImageView(context);
             Glide.with(imageView).load(data.pictureUrl).centerCrop().into(imageView);
             videoHolder.player.setThumbImageView(imageView);
