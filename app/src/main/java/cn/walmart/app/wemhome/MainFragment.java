@@ -34,6 +34,7 @@ import cn.walmart.app.base.launcher.push.PushAction;
 import cn.walmart.app.base.launcher.push.PushReport;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.home.HomeDcFragment;
 import cn.walmart.app.wemcart.fragment.CartContainerFragment;
 import cn.walmart.app.wemcart.fragment.CartFragment;
 import cn.walmart.app.wemcategory.CategoryFragment;
@@ -99,7 +100,8 @@ public class MainFragment extends BaseFragment {
      */
     boolean isShowScrollTop;
 
-    PlatformHomeFragment mHomeFragment;
+    private HomeDcFragment mHomeDcFragment;
+
 
     Map<Integer, SupportFragment> mFragments;
 
@@ -172,13 +174,13 @@ public class MainFragment extends BaseFragment {
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(result -> {
                         hideLoading();
-                        Log.v("dsfdsdss", "mHomeFragment==" + mHomeFragment);
                         for (ReleasePageBean.ModuleListBean module : result.getModuleList()) {
                             final String widgets_type = module.getTemplateCode();
                             TemplateVariableBean templateVariable = module.getTemplateVariable();
                             if ("plat-index".equals(widgets_type)) {// 首页顶部
-                                if (mHomeFragment != null) {
-                                    mHomeFragment.setSearchStyle(templateVariable);
+                                if (mHomeDcFragment != null) {
+                                    // TODO
+//                                    mHomeDcFragment.setSearchStyle(templateVariable);
                                 }
                             } else if ("nav-bottom".equals(widgets_type)) {//底部导航
                                 List<String> listOfStrings = templateVariable.getList();
@@ -255,7 +257,7 @@ public class MainFragment extends BaseFragment {
      */
     private Map<Integer, SupportFragment> getFragments() {
         final LinkedHashMap<Integer, SupportFragment> map = new LinkedHashMap<>();
-        map.put(TAB_INDEX_HOME, mHomeFragment = new PlatformHomeFragment());
+        map.put(TAB_INDEX_HOME, mHomeDcFragment = new HomeDcFragment());
         map.put(TAB_INDEX_DISCOVER, new CategoryFragment());
         map.put(TAB_INDEX_MEMBER_CODE, new MemberCodeFragment());
         map.put(TAB_INDEX_CART, new CartFragment());
@@ -378,26 +380,15 @@ public class MainFragment extends BaseFragment {
         LinearLayout llTap = homeTabLy.findViewById(R.id.ll_tap);
         ImageView iv_holder = homeTabLy.findViewById(R.id.iv_holder);
         if (currPosition == TAB_INDEX_HOME) {
-            if (isShowScrollTop) {
-                /*if (!StringUtil.isEmpty(backTopIcon)) {
-                    Glide.with(getContext()).load(backTopIcon).into(iv_holder);
-                } else {
-                    Glide.with(getContext()).load(R.mipmap.ic_tab_home_scroll_top).into(iv_holder);
-                }*/
-            } else {
+            if (!isShowScrollTop) {
                 if (bigHomeIcon.isEmpty()) {
-                    Glide.with(getContext()).load(R.mipmap.ic_tab_home_active).into(iv_holder);
+                    Glide.with(this).load(R.mipmap.ic_tab_home_active).into(iv_holder);
                 } else {
-                    Glide.with(getContext()).load(bigHomeIcon).into(iv_holder);
+                    Glide.with(this).load(bigHomeIcon).into(iv_holder);
                 }
             }
             llTap.setVisibility(View.INVISIBLE);
             iv_holder.setVisibility(View.VISIBLE);
-            /*homeTabLy.findViewById(R.id.iv_holder).setOnClickListener(v -> {
-                if (mHomeFragment != null && isShowScrollTop) {
-                    mHomeFragment.rollBackTop();
-                }
-            });*/
         } else {
             iv_holder.setVisibility(View.GONE);
             llTap.setVisibility(View.VISIBLE);
@@ -410,9 +401,9 @@ public class MainFragment extends BaseFragment {
         llTapCur.setVisibility(View.GONE);
         ivHolderCur.setVisibility(View.VISIBLE);
         if (scangoIcon.isEmpty()) {
-            Glide.with(getContext()).load(R.mipmap.ic_tab_membership).into(ivHolderCur);
+            Glide.with(this).load(R.mipmap.ic_tab_membership).into(ivHolderCur);
         } else {
-            Glide.with(getContext()).load(scangoIcon).into(ivHolderCur);
+            Glide.with(this).load(scangoIcon).into(ivHolderCur);
         }
 
 
@@ -475,12 +466,7 @@ public class MainFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(account -> {
-                    //登录失效状态
-                    /*if ("770012".equals(account.getCode())) {
-                        AccountHelper.getInstance().logout();
-                        return;
-                    }*/
-                    if(account.getCode().equals("770012")){
+                    if (account.getCode().equals("770012")) {
                         AccountHelper.getInstance().emptyLoginData();
                     }
                     AccountHelper.getInstance().setUserInfo(account);
@@ -564,7 +550,7 @@ public class MainFragment extends BaseFragment {
     // 主页切换页卡事件
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void updateTabBar(MainTabSelectEvent event) {
-        if (mFragments != null && mFragments.size() > 0 && event.getPosition() >= 0) {
+        if (mFragments != null && !mFragments.isEmpty() && event.getPosition() >= 0) {
             if (event.getPosition() < mFragments.size()) {
                 mTabLayout.setCurrentTab(event.getPosition());
                 showHideFragment(mFragments.get(event.getPosition()));

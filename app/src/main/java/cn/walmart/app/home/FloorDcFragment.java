@@ -1,0 +1,49 @@
+package cn.walmart.app.home;
+
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
+
+import cn.walmart.app.base.fragment.HyperBaseFragment;
+import cn.walmart.app.databinding.FragmentFloorDcBinding;
+import cn.walmart.app.home.viewmodel.FloorDcViewModel;
+
+public class FloorDcFragment extends HyperBaseFragment {
+
+    private FragmentFloorDcBinding binding;
+    private FloorDcViewModel viewModel;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        binding = FragmentFloorDcBinding.inflate(inflater, container, false);
+        return binding.getRoot();
+    }
+
+    @Override
+    protected void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
+
+    }
+
+    private void initArguments() {
+
+    }
+
+    private void initViewModel() {
+        viewModel = new ViewModelProvider(this).get(FloorDcViewModel.class);
+    }
+
+    private void initView() {
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
+}
