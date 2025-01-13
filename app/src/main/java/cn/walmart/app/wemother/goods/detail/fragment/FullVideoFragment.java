@@ -44,7 +44,6 @@ public class FullVideoFragment extends Fragment {
         binding.player.setUp(getVideoUrl(), true, null);
         binding.player.startPlayLogic();
         //视频放大 业务逻辑实现 暂时未写完
-//        binding.player.getGSYVideoManager().getPlayer().setNeedMute(true);//设置静音
 //        binding.player.getGSYVideoManager().setListener(new GSYMediaPlayerListener() {
 //            @Override
 //            public void onPrepared() {

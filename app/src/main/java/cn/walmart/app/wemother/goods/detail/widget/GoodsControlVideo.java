@@ -44,7 +44,9 @@ public class GoodsControlVideo extends StandardGSYVideoPlayer {
     protected void touchDoubleUp(MotionEvent e) {
         super.touchDoubleUp(e);
     }
-
+    public void setNeedMute(){//设置静音
+        getGSYVideoManager().getPlayer().setNeedMute(true);
+    }
     public void start(){
         getGSYVideoManager().start();
     }
