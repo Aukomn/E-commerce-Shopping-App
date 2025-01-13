@@ -589,14 +589,18 @@ public class ModuleProduct {
     }
 
 
-    private void resetPlayer( BannerMultipleTypesAdapter adapter, int position) {
+    private void resetPlayer(BannerMultipleTypesAdapter adapter, int position) {
         RecyclerView.ViewHolder viewHolder = adapter.getVHMap().get(position);
         if (viewHolder instanceof BannerVideoHolder) {
             isFirst = false;
 
             BannerVideoHolder videoHolder = (BannerVideoHolder) viewHolder;
             if (NetworkUtils.isWifiConnected()) {
-                videoHolder.player.startPlayLogic();
+                if (videoHolder.player.isNeedMute) {
+                    videoHolder.player.stop();
+                } else {
+                    videoHolder.player.startPlayLogic();
+                }
                 binding.banner.stop();
                 binding.banner.isAutoLoop(false);
             } else {
@@ -609,7 +613,11 @@ public class ModuleProduct {
                 public void onAutoComplete(String url, Object... objects) {
                     super.onAutoComplete(url, objects);
                     if (NetworkUtils.isWifiConnected()) {
-                        videoHolder.player.startPlayLogic();
+                        if (videoHolder.player.isNeedMute) {
+                            videoHolder.player.stop();
+                        } else {
+                            videoHolder.player.startPlayLogic();
+                        }
                         binding.banner.stop();
                         binding.banner.isAutoLoop(false);
                     } else {
