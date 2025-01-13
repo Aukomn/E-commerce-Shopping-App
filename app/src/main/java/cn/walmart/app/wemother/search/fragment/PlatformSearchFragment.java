@@ -41,8 +41,6 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.wemhome.bean.ReleasePageBean;
-import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemother.login.AccountHelper;
@@ -115,12 +113,12 @@ public class PlatformSearchFragment extends BaseFragment {
     private String keyWord;
     //cms业态带来的搜索提示文字
     private String searchHint;
+    private String search_type;
     private boolean isNewUi;
     private boolean foldSearchKeywordList = true;
 
     private boolean layoutByClearHistory = false;
 
-    private long startTime = 0;
 
     public static SupportFragment newInstance() {
         PlatformSearchFragment fragment = new PlatformSearchFragment();
@@ -202,13 +200,10 @@ public class PlatformSearchFragment extends BaseFragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        startTime = System.currentTimeMillis();
 
-        ParamExt paramExt=new ParamExt();
+        ParamExt paramExt = new ParamExt();
         paramExt.setIs_newly_open("true");
-
-        Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, paramExt, path);
+        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
     }
 
     @Override
@@ -228,27 +223,16 @@ public class PlatformSearchFragment extends BaseFragment {
                 .init();
         _getSearchHistoryListFromLocalAndRefreshUI();
 
-        startTime = System.currentTimeMillis();
-
-        ParamExt paramExt=new ParamExt();
+        ParamExt paramExt = new ParamExt();
         paramExt.setIs_newly_open("false");
-
-        Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.browse_wxapp_page, BuriedPointConstant.browse_wxapp_page, paramExt, path);
-
+        BuriedPointUtil.getInstance().addPageViewPoint(false, getPath(), paramExt);
     }
 
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
-        startTime = System.currentTimeMillis();
-
-        ParamExt paramExt=new ParamExt();
-        paramExt.setStay_time(System.currentTimeMillis() - startTime);
-
-        Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.leave_wxapp_page, BuriedPointConstant.leave_wxapp_page, paramExt, path);
+        ParamExt paramExt = new ParamExt();
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), paramExt);
     }
 
     @Override
@@ -304,15 +288,14 @@ public class PlatformSearchFragment extends BaseFragment {
                             .showPopupWindow();
                     break;
                 case R.id.tv_keyword:
+                    search_type = "latest";//手动搜索：manual，联想词搜索：sugword，底纹词搜索：shadow，最近搜索：latest，热门搜索：hot，跳转搜索：skip
                     doSearch(mKeywordItemAdapter.getItem(position).t);
 
-                    ParamExt paramExt=new ParamExt();
+                    ParamExt paramExt = new ParamExt();
                     paramExt.setComponent_id("latest_search");
                     paramExt.setComponent_name("最近搜索");
                     paramExt.setKeyword(mKeywordItemAdapter.getItem(position).t);
-
-                    Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_latest_search, paramExt, path);
+                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_latest_search, paramExt, getPath());
                     break;
                 case R.id.iv_keyword_fold:
                     foldSearchKeywordList = false;
@@ -395,6 +378,7 @@ public class PlatformSearchFragment extends BaseFragment {
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                    search_type = "manual";//手动搜索：manual，联想词搜索：sugword，底纹词搜索：shadow，最近搜索：latest，热门搜索：hot，跳转搜索：skip
                     doSearch(mKeywordET.getText().toString().trim());
                     return true;
                 }
@@ -439,19 +423,16 @@ public class PlatformSearchFragment extends BaseFragment {
                     foldSearchKeywordList = false;
                     _getSearchHistoryListFromLocalAndRefreshUI();
                 } else {
+                    search_type = "sugword";//手动搜索：manual，联想词搜索：sugword，底纹词搜索：shadow，最近搜索：latest，热门搜索：hot，跳转搜索：skip
                     doSearch(key);
                     KeyboardUtils.hideSoftInput(mKeywordET);
 
-
-                    ParamExt paramExt=new ParamExt();
-                    paramExt.setComponent_id("latest_search");
-                    paramExt.setComponent_name("最近搜索");
+                    ParamExt paramExt = new ParamExt();
+                    paramExt.setComponent_id("sugword_search");
+                    paramExt.setComponent_name("联想词搜索");
                     paramExt.setKeyword(key);
-                    paramExt.setElement_index(i);
-
-
-                    Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_sugword_search, paramExt, path);
+                    paramExt.setElement_index(i + 1);
+                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_sugword_search, paramExt, getPath());
                 }
             }
         });
@@ -467,13 +448,11 @@ public class PlatformSearchFragment extends BaseFragment {
             fuzzySearchAdapter.setNewData(data);
 
 
-            ParamExt paramExt=new ParamExt();
+            ParamExt paramExt = new ParamExt();
             paramExt.setComponent_id("latest_search");
             paramExt.setComponent_name("最近搜索");
             paramExt.setKeyword(mKeywordET.getText().toString());
-
-            Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_view, BuriedPointConstant.name_view_sugword_search, paramExt, path);
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_view, BuriedPointConstant.name_view_sugword_search, paramExt, getPath());
         });
 
 //        mGoodsItemAdapter = new GoodsItemAdapter(null);
@@ -503,16 +482,13 @@ public class PlatformSearchFragment extends BaseFragment {
                 pop();
                 break;
             case R.id.tv_search:
+                search_type = "manual";//手动搜索：manual，联想词搜索：sugword，底纹词搜索：shadow，最近搜索：latest，热门搜索：hot，跳转搜索：skip
                 doSearch(mKeywordET.getText().toString().trim());
-
-
-                ParamExt paramExt=new ParamExt();
-                paramExt.setComponent_id("latest_search");
-                paramExt.setComponent_name("最近搜索");
+                ParamExt paramExt = new ParamExt();
+                paramExt.setComponent_id("manual_word_search");
+                paramExt.setComponent_name("手动搜索");
                 paramExt.setKeyword(mKeywordET.getText().toString().trim());
-
-                Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap__manual_word_search, paramExt, path);
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap__manual_word_search, paramExt, getPath());
                 break;
         }
     }
@@ -608,7 +584,7 @@ public class PlatformSearchFragment extends BaseFragment {
         appendSearchHistoryToLocal(keyword);
 
         ISupportFragment preFragment = getPreFragment();
-        startForResult(SearchAllFragment.newInstance(keyword), REQUEST_CODE);
+        startForResult(SearchAllFragment.newInstance(keyword, search_type), REQUEST_CODE);
 
 
 //        start(GoodsDetailFragment.newInstance("2411130000008703"));
@@ -863,15 +839,10 @@ public class PlatformSearchFragment extends BaseFragment {
                 mKeywordRecordRV.setVisibility(View.INVISIBLE);
             }
             mKeywordItemAdapter.setNewData(keywordList);
-
-
-            ParamExt paramExt=new ParamExt();
+            ParamExt paramExt = new ParamExt();
             paramExt.setComponent_id("latest_search");
             paramExt.setComponent_name("最近搜索");
-
-
-            Path path = new Path("", BuriedPointConstantPath.search, "", "", "", BuriedPointConstantPath.homePage, "", "");
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_view, BuriedPointConstant.name_view_latest_search, paramExt, path);
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_view, BuriedPointConstant.name_view_latest_search, paramExt, getPath());
         }
     }
 
@@ -926,6 +897,16 @@ public class PlatformSearchFragment extends BaseFragment {
             sb.append("|");
         }
         CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_SEARCH_RECORD, sb.toString());
+    }
+
+
+    public Path getPath() {
+        Path path = super.getPath();
+        path.pageUrl = getClass().getName();
+        path.path = BuriedPointConstantPath.search;
+        path.pageId = "";
+        path.pageName = "搜索发现页";
+        return path;
     }
 
 }

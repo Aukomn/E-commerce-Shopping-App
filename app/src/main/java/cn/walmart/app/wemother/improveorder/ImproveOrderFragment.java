@@ -209,6 +209,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             case "11":
                 String storeList = getArguments().getString(EXTRA_STORE_LIST);
                 String frontCate3Ids = getArguments().getString(EXTRA_THIRD_FRONT_CATE_IDS);
+                freight_id = getArguments().getString(EXTRA_PROMOTION_FREIGHT_ID);
                 params.setSearchRequestType(11);
                 storeId = getArguments().getString(EXTRA_STORE_ID);
                 params.setStoreList(storeList);
@@ -237,14 +238,13 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 }
                 break;
         }
-        freight_id = getArguments().getString(EXTRA_PROMOTION_FREIGHT_ID);
+
 
         ParamExt paramExt = new ParamExt();
         paramExt.setCoupon(paramExtCouponList);
         paramExt.setActivity_info(activityInfoList);
         paramExt.setFreight_id(freight_id);
-        Path path = new Path("", BuriedPointConstantPath.couponGoods, "", "", "", BuriedPointConstantPath.cart, "", "");
-        BuriedPointUtil.getInstance().addPageViewPoint(true, path, paramExt);
+        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
 
     }
 
@@ -265,8 +265,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         paramExt.setCoupon(paramExtCouponList);
         paramExt.setActivity_info(activityInfoList);
         paramExt.setFreight_id(freight_id);
-        Path path = new Path("", BuriedPointConstantPath.couponGoods, "", "", "", BuriedPointConstantPath.cart, "", "");
-        BuriedPointUtil.getInstance().addPageViewPoint(false, path, paramExt);
+        BuriedPointUtil.getInstance().addPageViewPoint(false, getPath(), paramExt);
 
     }
 
@@ -278,8 +277,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         paramExt.setCoupon(paramExtCouponList);
         paramExt.setActivity_info(activityInfoList);
         paramExt.setFreight_id(freight_id);
-        Path path = new Path("", BuriedPointConstantPath.couponGoods, "", "", "", BuriedPointConstantPath.cart, "", "");
-        BuriedPointUtil.getInstance().addPageLeavePoint(path, paramExt);
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), paramExt);
     }
 
     @Override
@@ -708,5 +706,15 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             params.nextPage();
             improveViewModel.getImproveData(ImproveOrderFragment.this, params, storeId, false);
         }
+    }
+
+
+    public Path getPath() {
+        Path path = super.getPath();
+        path.pageUrl = getClass().getName();
+        path.path = BuriedPointConstantPath.couponGoods;
+        path.pageId = StringUtil.isEmpty(storeId) ? promotionId : storeId;
+        path.pageName = "凑单页";
+        return path;
     }
 }
