@@ -24,10 +24,13 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemother.messagecenter.adapter.MessageItemAdapter;
 import cn.walmart.app.wemother.messagecenter.bean.MessageListBean;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.wemwidget.BadgeValueTextView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -74,6 +77,8 @@ public class MessageCenterFragment extends BaseFragment implements View.OnClickL
      */
     private MessageItemAdapter messageItemAdapter;
 
+    private boolean isFirst=true;
+
     /**
      * 布局文件
      */
@@ -105,6 +110,8 @@ public class MessageCenterFragment extends BaseFragment implements View.OnClickL
         super.onSupportVisible();
         ImmersionBar.with(this).titleBar(R.id.ly_title_bar).init();
         getMessage();
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,getPath(),null);
+
     }
 
     /**
@@ -314,5 +321,22 @@ public class MessageCenterFragment extends BaseFragment implements View.OnClickL
         bean.setMsgType("平台");
         bean.setMsg("暂无新消息");
         return bean;
+    }
+
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.pageUrl = getClass().getName();
+        path.path = BuriedPointConstantPath.messageCenter;
+        path.pageName = "消息中心";
+
+        return path;
+    }
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        isFirst=false;
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(),null);
     }
 }
