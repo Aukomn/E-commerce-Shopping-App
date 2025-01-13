@@ -1,6 +1,7 @@
 package cn.walmart.app.wemwidget.adapter;
 
 import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getNearestEven;
 
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -144,7 +145,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         params.width = itemWidth;
         params.height = itemWidth;
         ivPic.setLayoutParams(params);
-        Glide.with(mContext).load(item.getPictureUrl()+ getImageUrl() +itemWidth)
+        Glide.with(mContext).load(item.getPictureUrl()+ getImageUrl() +getNearestEven(itemWidth))
 //                .override(itemWidth, itemWidth)
                 .placeholder(R.drawable.wem_image_product_placeholder)
                 .error(R.drawable.wem_image_product_placeholder).into(ivPic);

@@ -9,7 +9,6 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.bumptech.glide.Glide;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.single.BasePermissionListener;
@@ -195,6 +194,14 @@ public class AppCommonValueUtils {
     }
     public static String getImageWebpUrl(){
         return"?eo-img.format=webp&eo-img.resize=w/";
+    }
+
+    public static int getNearestEven(int value){
+        if (value%2!=0){
+            return value-1;
+        }
+        return value;
+
     }
 
 }
