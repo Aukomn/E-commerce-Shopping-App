@@ -9,7 +9,6 @@ import androidx.annotation.IntDef;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
 
 import com.amap.api.maps2d.model.LatLng;
 import com.google.gson.Gson;
@@ -18,8 +17,6 @@ import com.gyf.immersionbar.ImmersionBar;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
-import org.json.JSONException;
-import org.json.JSONObject;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -33,7 +30,6 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentOrderBinding;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemmodel.event.RealBackEvent;
@@ -78,6 +74,7 @@ public class OrderFragment extends BaseFragment {
     @BindView(R.id.rbtn_store_order)
     RadioButton rbtn_store_order;
     private FragmentOrderBinding binding;
+    boolean isFirst=true;
 
     public static OrderFragment newInstance(@OrderType int orderType, boolean isTabFragment) {
         Bundle bundle = new Bundle();
@@ -331,7 +328,7 @@ public class OrderFragment extends BaseFragment {
         path.referPageName=""+referPageName; // 前向页面名称
         path.referPageId=""+referPageId; // 前向页面ID
         Log.d("===进入上报传参==","=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPageViewPoint(true,path,null);
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,path,null);
     }
 
     @Override
@@ -344,6 +341,7 @@ public class OrderFragment extends BaseFragment {
      * 订单列表离开上报
      */
     private void upEndEventPoint(){
+        isFirst=false;
         Path path=new Path();
         path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.orderList; // 页面主路径

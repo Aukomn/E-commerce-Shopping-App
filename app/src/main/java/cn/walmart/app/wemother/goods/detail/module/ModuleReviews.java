@@ -12,7 +12,6 @@ import com.google.gson.reflect.TypeToken;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.Objects;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
@@ -91,7 +90,8 @@ public class ModuleReviews {
                         viewModel.productVO.getValue().id.toString(),
                         viewModel.evaluateList.getValue(),
                         viewModel.productVO.getValue().canSale,
-                        viewModel.productVO.getValue().stockNum
+                        viewModel.productVO.getValue().stockNum,
+                        viewModel.paramEXt.getValue().getSpu_name()
                 ));
             }
         });
