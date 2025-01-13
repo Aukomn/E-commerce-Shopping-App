@@ -1,12 +1,14 @@
 package cn.walmart.app.base.launcher;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.google.gson.Gson;
 import com.gyf.immersionbar.BarHide;
 import com.gyf.immersionbar.ImmersionBar;
 import com.igexin.sdk.PushManager;
@@ -17,6 +19,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemmodel.viewmodel.PrivacyViewModel;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.ImageLoaderUtil;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.dialog.PrivacyDialog;
 import cn.walmart.app.wemwidget.keyboad.KeyboardVisibilityObserver;
@@ -43,12 +46,21 @@ public class PrivacyEmptyFragment extends BaseFragment {
 
         PrivacyViewModel viewModel = new ViewModelProvider(this).get(PrivacyViewModel.class);
         viewModel.termsLiveData.observe(getViewLifecycleOwner(), entryTerms -> {
+            Log.d("===main==",LauncherFragment.isNeedShow(getContext(),entryTerms)+"==isNeedShow=="+new Gson().toJson(entryTerms));
+
+            if (null == entryTerms || entryTerms.size() == 0) {
+                viewModel.getPrivacy(this);
+                return;
+            }
             if (!LauncherFragment.isNeedShow(getContext(),entryTerms)) {
+                Log.d("====entryTerms==","====11");
                 //TODO
                 initThirdPartySDK();
                 startWithPop(new SplashFragment());
                 return;
             }
+
+            Log.d("====entryTerms==","====222");
 
             PrivacyDialog dialog = PrivacyDialog.instance(getString(R.string.privacy_policy), entryTerms);
             dialog.setOnConfirmListener(agree -> {
