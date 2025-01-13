@@ -24,10 +24,10 @@ public class ParamExt {
     private String cat_name_3;
 
 
-    private int component_index;
+    private Integer component_index;
     private String component_title;
     private String element_name;
-    private int element_index;
+    private Integer element_index;
     private String target_path;
     private String target_page_id;
     private List<ActivityInfo> activity_info;
@@ -35,7 +35,7 @@ public class ParamExt {
 
 
     private String tab_1;
-    private int tab_1_index;
+    private Integer tab_1_index;
 
     private RecommendService recommend_service;
 
@@ -48,7 +48,7 @@ public class ParamExt {
 
     private String launch_type;
 
-    private long stay_time;
+    private Long stay_time;
 
     private String order_id;
 
@@ -299,11 +299,11 @@ public class ParamExt {
         this.cat_name_3 = cat_name_3;
     }
 
-    public int getComponent_index() {
+    public Integer getComponent_index() {
         return component_index;
     }
 
-    public void setComponent_index(int component_index) {
+    public void setComponent_index(Integer component_index) {
         this.component_index = component_index;
     }
 
@@ -323,11 +323,11 @@ public class ParamExt {
         this.element_name = element_name;
     }
 
-    public int getElement_index() {
+    public Integer getElement_index() {
         return element_index;
     }
 
-    public void setElement_index(int element_index) {
+    public void setElement_index(Integer element_index) {
         this.element_index = element_index;
     }
 
@@ -371,11 +371,11 @@ public class ParamExt {
         this.tab_1 = tab_1;
     }
 
-    public int getTab_1_index() {
+    public Integer getTab_1_index() {
         return tab_1_index;
     }
 
-    public void setTab_1_index(int tab_1_index) {
+    public void setTab_1_index(Integer tab_1_index) {
         this.tab_1_index = tab_1_index;
     }
 
@@ -427,11 +427,11 @@ public class ParamExt {
         this.launch_type = launch_type;
     }
 
-    public long getStay_time() {
+    public Long getStay_time() {
         return stay_time;
     }
 
-    public void setStay_time(long stay_time) {
+    public void setStay_time(Long stay_time) {
         this.stay_time = stay_time;
     }
 

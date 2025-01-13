@@ -1,41 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools">
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
         <LinearLayout
             android:id="@+id/llView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
-            <cn.walmart.app.wemwidget.recyclerview.InnerRecyclerView
+
+            <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvGoodsList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:overScrollMode="never"
-                android:paddingTop="@dimen/dp_4"
-                android:paddingBottom="@dimen/dp_4"
                 android:paddingLeft="@dimen/dp_4"
+                android:paddingTop="@dimen/dp_4"
                 android:paddingRight="@dimen/dp_4"
+                android:paddingBottom="@dimen/dp_4"
                 app:layoutManager="androidx.recyclerview.widget.StaggeredGridLayoutManager"
                 tools:listitem="@layout/fragment_new_home_goods_two_columns_item2" />
+
             <FrameLayout
                 android:id="@+id/load_more_load_end_view"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:visibility="gone"
                 tools:visibility="visible">
+
                 <ImageView
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/dp_48"
                     android:layout_marginLeft="21dp"
                     android:layout_marginRight="21dp"
                     android:src="@drawable/bottom_no_more_data" />
-                <!--        <include layout="@layout/common_load_more_no_data" />-->
 
             </FrameLayout>
         </LinearLayout>
+    </ScrollView>
 </LinearLayout>

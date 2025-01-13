@@ -260,7 +260,7 @@ public class BuriedPointUtil {
     private boolean hasPoint(BuriedPoint buriedPoint) {
         String shortString = getShort(buriedPoint);
 
-        if (buriedPoint.path == null || buriedPoint.paramExt ==null) {
+        if (buriedPoint.path == null || buriedPoint.paramExt ==null || !isExpose(buriedPoint)) {
             return false;
         }
 
@@ -276,6 +276,21 @@ public class BuriedPointUtil {
 
         return false;
 
+    }
+
+
+
+    private boolean isExpose(BuriedPoint buriedPoint){
+        switch (buriedPoint.eventName){
+            case "view_navigationTabModule":
+            case "view_kitchenModule":
+            case "view_sku_card":
+
+                return true;
+
+        }
+
+        return false;
     }
 
     private String getShort(BuriedPoint buriedPoint) {

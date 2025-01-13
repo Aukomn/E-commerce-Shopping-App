@@ -63,7 +63,6 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemwidget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
-import cn.walmart.app.wemwidget.recyclerview.InnerRecyclerView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.functions.Consumer;
 import io.reactivex.plugins.RxJavaPlugins;
@@ -82,7 +81,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
     String pageBgColor;
     private String TAG = this.getClass().getSimpleName();
     private List<GoodModuleDataBean.ListObj> mCatList = new ArrayList<>(); //  商品列表
-    private InnerRecyclerView recommendGoodsRV;
+    private RecyclerView recommendGoodsRV;
     private StaggeredGridLayoutManager layoutManager;
     //  商品列表adapter
     private GoodsListItemAdapter mGoodsListAdapter;
@@ -480,9 +479,6 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
         }
         if (recommendGoodsRV == null) {
             recommendGoodsRV = helper.getView(R.id.rvGoodsList);
-            recommendGoodsRV.setHasFixedSize(true);
-            recommendGoodsRV.setNestedScrollingEnabled(true);
-            recommendGoodsRV.resize();
             layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
             recommendGoodsRV.setLayoutManager(layoutManager);
             if (recommendGoodsRV.getItemDecorationCount() == 0) {

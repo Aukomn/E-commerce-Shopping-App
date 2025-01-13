@@ -131,12 +131,12 @@ public class BuriedPoint {
                 storeIdTypeBean = ShareInfo.getInstance().getStoreIdTypeList().get(i);
                 if (i == 0) {
                     try {
-                        storeId = (int) storeIdTypeBean.getStoreId();
+                        storeId = (int) storeIdTypeBean.getStoreCoverageId();
                     } catch (Exception e) {
                     }
                     shopType = storeIdTypeBean.getDeliveryType();
                 }
-                realId[storeIdTypeBean.getDeliveryType() - 1] = String.valueOf(storeIdTypeBean.getStoreId());
+                realId[storeIdTypeBean.getDeliveryType() - 1] = String.valueOf(storeIdTypeBean.getStoreCoverageId());
                 realType[storeIdTypeBean.getDeliveryType() - 1] = String.valueOf(storeIdTypeBean.getDeliveryType());
             }
 
