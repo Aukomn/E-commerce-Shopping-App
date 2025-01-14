@@ -462,7 +462,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
 
     //页签吸顶定义的相关参数
     private int tabsIndex = -1;//页签（需要吸顶的item，position）
-    private int tabsTopHeight = 0;//页签顶部item总高度
     List<Integer> positionList = new ArrayList<>();//已计算过的item，position集合
     private RecyclerViewItemHeightDecoration decorationRecy = null;
 
@@ -569,10 +568,9 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                     }
                 }
             }
-//            if (!positionList.isEmpty() && tabsTopHeight > 0 && (dy / 0.65f - categoryHeight) > tabsTopHeight) {
-//                Log.e("==position--", dy + "-----" + tabsIndex + "----height---------" + tabsTopHeight + "----" + categoryHeight);
+//            Log.e("==position--","---"+tabsIndex+"---"+tabsIndexY);
+//            Log.e("==position--", dy + "-----" + tabsIndex + "----height---------" + "----" + categoryFilterY);
             if (categoryFilterY > 0 && categoryFilterY > tabsIndexY && dy > 0 && tabsIndex >= 0) {
-                //Log.e("==position--", dy + "-----=" + tabsIndexY + "=----height---------=" + tabsTopHeight + "=----=" + categoryHeight);
                 if (layoutCategoryFilter != null) {
                     showTab();
                     mSearchBarLy_style_A.setAlpha(1f);
@@ -1093,7 +1091,11 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
      */
     @SuppressLint("CheckResult")
     private void getWidgetsInfo(boolean loading, String type, String id) {
-        BuriedPointUtil.getInstance().cleanByPath("path");
+        if (isHomeModel){
+            BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.homePage);
+        }else {
+            BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.decorate);
+        }
         String cityCode = ShareInfo.getInstance().getCityCode();
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
@@ -1164,7 +1166,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
 
     private void cleanTopTabsValues() throws InterruptedException {
         tabsIndex = -1;//页签（需要吸顶的item，position）
-        tabsTopHeight = 0;//页签顶部item总高度
         int itemDecorationCount = mContainerRV.getItemDecorationCount();
         for (int i = 0; i < itemDecorationCount; i++) {
             mContainerRV.removeItemDecorationAt(i);
