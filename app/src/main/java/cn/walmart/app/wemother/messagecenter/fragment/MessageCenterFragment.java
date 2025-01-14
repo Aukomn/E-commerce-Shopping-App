@@ -110,7 +110,6 @@ public class MessageCenterFragment extends BaseFragment implements View.OnClickL
         super.onSupportVisible();
         ImmersionBar.with(this).titleBar(R.id.ly_title_bar).init();
         getMessage();
-        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,getPath(),null);
 
     }
 
