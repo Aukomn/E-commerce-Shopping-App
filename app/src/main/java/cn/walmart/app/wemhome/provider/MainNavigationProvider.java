@@ -2,6 +2,7 @@ package cn.walmart.app.wemhome.provider;
 
 
 import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
+import static cn.walmart.app.wemutil.LinkDataUtil.getLinkPageId;
 
 import android.content.Context;
 import android.graphics.Color;
@@ -36,6 +37,7 @@ import cn.walmart.app.wemhome.bean.ListBean;
 import cn.walmart.app.wemhome.bean.MainNavAdapterBean;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
+import cn.walmart.app.wemmodel.buriedpoint.ActivityInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemutil.ColorUtil;
@@ -166,9 +168,13 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
             if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
                 path.path = BuriedPointConstantPath.decorate;
                 path.referPath = BuriedPointConstantPath.homePage;
+                path.referPageName = "首页";
+                path.pageName = "装修活动页";
             }else {
                 path.path = BuriedPointConstantPath.homePage;
+                path.pageName = "首页";
             }
+            path.pageId = BuriedPointUtil.getInstance().getPageId();
             //设置大金刚区数据
             if (row > 0 && bigList.size() > 0) {
                 int clo = ((bigList.size() - 1) / row) + 1;//每行显示的最大数量
@@ -233,15 +239,15 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                         paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(bean.getLink()));
                         paramExt.setTarget_page_id(LinkDataUtil.getLinkPageId(bean.getLink()));
                     }
-                    /*if ("有活动".equals(item.getMarkTitle())){
+                    if (bean.getLink() != null && "1".equals(bean.getLink().getType())){
                         ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
                         ActivityInfo info = new ActivityInfo();
-                        info.setActivity_id("");
-                        info.setActivity_name("大转盘");
+                        info.setActivity_id(getLinkPageId(bean.getLink()));
+                        info.setActivity_name(bean.getName());
                         info.setActivity_type("1");
                         activityInfos.add(info);
                         paramExt.setActivity_info(activityInfos);
-                    }*/
+                    }
 
                     BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap,
                             BuriedPointConstant.type_tap+"_"+BuriedHomeComponent.module_nav,
