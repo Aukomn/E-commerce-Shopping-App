@@ -714,15 +714,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
         }
         ParamExt paramExt=new ParamExt();
         paramExt.setOrder_id(orderCode);
-        Path path=new Path();
-        path.pageUrl=getClass().getName(); // 页面路径
-        path.path= BuriedPointConstantPath.serviceApply; // 页面主路径
-        path.pageName="售后申请"; // 页面名称
-        path.pageId=""+orderCode; // 页面ID
-        path.referPageUrl=""+referPageUrl; // 前向页面路径
-        path.referPath=""+referPath; // 前向页面主路径
-        path.referPageName=""+referPageName; // 前向页面名称
-        path.referPageId=""+referPageId; // 前向页面ID
+        Path path=getPath();
         Log.d("===进入上报传参==","=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageViewPoint(isFirst,path,paramExt);
 
@@ -739,15 +731,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
         isFirst=false;
         ParamExt paramExt=new ParamExt();
         paramExt.setOrder_id(orderCode);
-        Path path=new Path();
-        path.pageUrl=getClass().getName(); // 页面路径
-        path.path= BuriedPointConstantPath.serviceApply; // 页面主路径
-        path.pageName="售后申请"; // 页面名称
-        path.pageId=orderCode; // 页面ID
-        path.referPageUrl=""+referPageUrl; // 前向页面路径
-        path.referPath=""+referPath; // 前向页面主路径
-        path.referPageName=""+referPageName; // 前向页面名称
-        path.referPageId=""+referPageId; // 前向页面ID
+        Path path=getPath();
         Log.d("===离开上报传参==","=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageLeavePoint(path,paramExt);
 
@@ -1143,5 +1127,20 @@ private List<Uri> mCurrentSelecteduri = new ArrayList<>();//图片集合
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         EasyPermissions.onRequestPermissionsResult(requestCode,permissions,grantResults,this);
+    }
+
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.serviceApply; // 页面主路径
+        path.pageName="售后申请"; // 页面名称
+        path.pageId=""+orderCode; // 页面ID
+        path.referPageUrl=""+referPageUrl; // 前向页面路径
+        path.referPath=""+referPath; // 前向页面主路径
+        path.referPageName=""+referPageName; // 前向页面名称
+        path.referPageId=""+referPageId; // 前向页面ID
+
+        return path;
     }
 }

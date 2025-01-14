@@ -16,12 +16,13 @@ public class PathBaseFragment extends SupportFragment {
             path.referPageUrl = preFragment.getClass().getName();
             if (preFragment instanceof PathBaseFragment) {
                 PathBaseFragment pathBaseFragment = (PathBaseFragment) preFragment;
-                path.referPath = pathBaseFragment.getPath().referPath;
-                path.referPageUrl = pathBaseFragment.getPath().referPageUrl;
-                path.referPageId = pathBaseFragment.getPath().referPageId;
-                path.referPageName = pathBaseFragment.getPath().referPageName;
+                path.referPath = pathBaseFragment.getPath().path;
+                path.referPageUrl = pathBaseFragment.getPath().pageUrl;
+                path.referPageId = pathBaseFragment.getPath().pageId;
+                path.referPageName = pathBaseFragment.getPath().pageName;
             }
         }
+        path.pageUrl = getClass().getName();
 
         return path;
     }
