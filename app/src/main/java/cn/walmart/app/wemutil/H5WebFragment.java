@@ -409,10 +409,13 @@ public class H5WebFragment extends BaseFragment {
                         showBigRound(url, H5WebFragment.this);
                         break;
                     case JsRO.TYPE_SEND_ACTIVITYINFO:
-                        Log.e("aa-- H5Web",result.getData().toString());
-                        JSONObject data = result.getData().getJSONObject("data");
+                        JSONObject data = result.getData().getJSONObject("prize_level");
                         prize_level = data.getString("prize_level");
-                        activityInfoList.addAll(new Gson().fromJson(data.getString("activity_info"), ArrayList.class));
+                        if (activityInfoList != null && activityInfoList.size() > 0) {
+                            activityInfoList.clear();
+                        }
+                        activityInfoList.addAll(new Gson().fromJson(result.getData().getString("activity_info"), new TypeToken<List<ActivityInfo>>() {
+                        }.getType()));
                         break;
                 }
             } catch (JSONException e) {
