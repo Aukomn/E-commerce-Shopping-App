@@ -140,6 +140,7 @@ public class HomepageStoreBean {
         private double storeLatitude;
         private double storeLongitude;
         private double storeDistance;
+        private int walmartCode;
         public void setStoreId(long storeId) {
             this.storeId = storeId;
         }
@@ -182,6 +183,13 @@ public class HomepageStoreBean {
             return storeDistance;
         }
 
+        public int getWalmartCode() {
+            return walmartCode;
+        }
+
+        public void setWalmartCode(int walmartCode) {
+            this.walmartCode = walmartCode;
+        }
     }
 
 }
