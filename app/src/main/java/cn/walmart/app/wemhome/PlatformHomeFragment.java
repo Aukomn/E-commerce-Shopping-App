@@ -549,7 +549,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                     List<PlatformPageMultiItem> multiItems = mCmsHomeAdapter.getData();
                     recyclerCount = multiItems.size();
                     for (int i = 0; i < multiItems.size(); i++) {
-                        Log.e("plaframHome", "position--" + i + "--type" + multiItems.get(i).getItemType());
+//                        Log.e("plaframHome", "position--" + i + "--type" + multiItems.get(i).getItemType());
                         if (multiItems.get(i).getItemType() == CmsHomeAdapter.ITEM_TABS) {
                             tabsIndex = i;
                         }
@@ -557,11 +557,12 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                 }
 
                 if (mContainerRV != null) {
-                    LinearLayoutManager layoutManager = (LinearLayoutManager) mContainerRV.getLayoutManager();
-                    View tabsIndexView = layoutManager.getChildAt(tabsIndex);
-                    if (tabsIndexView != null) {
+                    View v = mCmsHomeAdapter.getViewByPosition(mContainerRV,tabsIndex,R.id.rlTabs);
+                    /*LinearLayoutManager layoutManager = (LinearLayoutManager) mContainerRV.getLayoutManager();
+                    View tabsIndexView = layoutManager.getChildAt(tabsIndex);*/
+                    if (v != null) {
                         int[] location = new int[2];
-                        tabsIndexView.getLocationOnScreen(location);
+                        v.getLocationOnScreen(location);
                         tabsIndexY = location[1];
                     } else {
                         tabsIndexY = categoryFilterY + 1;
