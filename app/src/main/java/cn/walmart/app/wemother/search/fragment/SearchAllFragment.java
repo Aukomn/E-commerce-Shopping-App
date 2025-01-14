@@ -76,6 +76,7 @@ import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment
 import cn.walmart.app.wemutil.AddToCartAnimator;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
@@ -94,6 +95,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
     private static final String EXTRA_NAVCATEGORYIDS = "navCategoryIds";
     private static final String EXTRA_KEY_WORD = "keyword";
+    private static final String EXTRA_SEARCH_TYPE = "searchType";
     private static final String EXTRA_ISGLOBAL = "isGlobal";
     private static final String EXTRA_ISJINXUAN = "isJinXuan";
     private static final String STOREID = "storeId";
@@ -180,15 +182,16 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     private boolean searchMode = true;//搜索模式，见底后转为，推荐模式
     private boolean isStartReadyLoad = false;
 
-    public static SearchAllFragment newInstance(String keyword) {
-        return newInstance("", keyword);
+    public static SearchAllFragment newInstance(String keyword, String search_type) {
+        return newInstance("", keyword, search_type);
     }
 
-    public static SearchAllFragment newInstance(String navCategoryIds, String keyword) {
+    public static SearchAllFragment newInstance(String navCategoryIds, String keyword, String search_type) {
         SearchAllFragment fragment = new SearchAllFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_NAVCATEGORYIDS, navCategoryIds);
         bundle.putString(EXTRA_KEY_WORD, keyword);
+        bundle.putString(EXTRA_SEARCH_TYPE, search_type);
         fragment.setArguments(bundle);
         return fragment;
     }
@@ -235,9 +238,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
         ParamExt paramExt = new ParamExt();
         paramExt.setKeyword(mKeyword);
-        Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
-
-        BuriedPointUtil.getInstance().addPageViewPoint(true, path, paramExt);
+        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
     }
 
     @Override
@@ -462,9 +463,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
         ParamExt paramExt = new ParamExt();
         paramExt.setKeyword(mKeyword);
-        Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
-
-        BuriedPointUtil.getInstance().addPageViewPoint(false, path, paramExt);
+        BuriedPointUtil.getInstance().addPageViewPoint(false, getPath(), paramExt);
     }
 
     @Override
@@ -473,8 +472,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
         ParamExt paramExt = new ParamExt();
         paramExt.setKeyword(mKeyword);
-        Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
-        BuriedPointUtil.getInstance().addPageLeavePoint(path, paramExt);
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), paramExt);
     }
 
     /**
@@ -543,7 +541,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             data.setSearch_type("manual");
             data.setUpc(String.valueOf(item.mpId));
             data.setUpc_name(item.mpName);
-            data.setUpc_index(String.valueOf(position));
+            data.setUpc_index(String.valueOf(position + 1));
             data.setUpc_type(item.deliveryType);
             data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
             data.setSpu_id(item.spuId);
@@ -551,10 +549,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             data.setRecommend_service(recommendService);
             data.setOriginal_price(item.strikeThroughPrice == null ? null : item.strikeThroughPrice);
             data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
-//            ParamExt data = new ParamExt(, "商品搜索结果", "", String.valueOf(item.mpId), item.mpName, position, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax,null,recommendService,null,null,null,null,null,null);
-
-            Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_trigger_sku_component, BuriedPointConstant.name_tap_sku_card, data, path);
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_trigger_sku_component, BuriedPointConstant.name_tap_sku_card, data, getPath());
         });
         mAdapter.setOnAddShoppingListener((item, position) -> {
             AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
@@ -588,7 +583,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 data.setSearch_type("manual");
                 data.setUpc(String.valueOf(item.mpId));
                 data.setUpc_name(item.mpName);
-                data.setUpc_index(String.valueOf(position));
+                data.setUpc_index(String.valueOf(position + 1));
                 data.setUpc_type(item.deliveryType);
                 data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
                 data.setSpu_id(item.spuId);
@@ -596,9 +591,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 data.setRecommend_service(recommendService);
                 data.setOriginal_price(item.strikeThroughPrice == null ? null : item.strikeThroughPrice);
                 data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
-//                ParamExt data = new ParamExt("search_goods_result", "商品搜索结果", mKeyword, "search_type", String.valueOf(item.mpId), item.mpName, position, "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax,null,null,null,null,null,null,null,null);
-                Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_add_to_cart, BuriedPointConstant.name_add_to_cart, data, path);
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_add_to_cart, BuriedPointConstant.name_add_to_cart, data, getPath());
             });
         });
 
@@ -828,7 +821,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 data.setSearch_type("manual");
                 data.setUpc(String.valueOf(item.mpId));
                 data.setUpc_name(item.mpName);
-                data.setUpc_index(String.valueOf(position));
+                data.setUpc_index(String.valueOf(position + 1));
                 data.setUpc_type(item.deliveryType);
                 data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
                 data.setSpu_id(item.spuId);
@@ -836,9 +829,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 data.setRecommend_service(recommendService);
                 data.setOriginal_price(item.strikeThroughPrice == null ? null : item.strikeThroughPrice);
                 data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
-//                ParamExt data = new ParamExt("search_goods_result", "商品搜索结果", mKeyword, "search_type", String.valueOf(item.mpId), item.mpName, position, "", item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", "", item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice: item.salePriceWithTax,null,null,null,null,null,null,null,null);
-                Path path = new Path("", BuriedPointConstantPath.searchResult, "", "", "", BuriedPointConstantPath.homePage, "", "");
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, data, path);
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, data, getPath());
             }
         }
     }
@@ -1362,5 +1353,32 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     public void refreshSearchResultEvent(RefreshSearchResultEvent event) {
         this.mKeyword = event.key;
 //        getList();
+    }
+
+
+    public Path getPath() {
+        Path path = super.getPath();
+        path.pageUrl = getClass().getName();
+        path.path = BuriedPointConstantPath.searchResult;
+        path.pageId = "";
+        path.pageName = "搜索结果页";
+        return path;
+    }
+
+
+    public String getSortType() {
+        String soryBy = "";
+        if ((params.getSortBy() == null || params.getSortBy() == 0) && StringUtil.isEmpty(params.getField())) {
+            soryBy = "综合";
+        } else if (params.getSortBy() == 1 && params.getSortBy().equals("saleNum")) {
+            soryBy = "销量";
+        } else if (params.getSortBy() == 1 && params.getSortBy().equals("price")) {
+            soryBy = "价格-升序";
+        } else if (params.getSortBy() == 0 && params.getSortBy().equals("price")) {
+            soryBy = "价格-降序";
+        } else {
+            soryBy = "";
+        }
+        return soryBy;
     }
 }
