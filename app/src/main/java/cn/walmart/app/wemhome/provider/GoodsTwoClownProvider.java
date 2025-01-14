@@ -444,7 +444,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                 @Override
                 public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                     GoodsListItemBean bean = mGoodsListAdapter.getData().get(i);
-                    if (view.getId() == R.id.ivPicture){
+                    if (view.getId() == R.id.llGoodsItemView){
                         addPoint("tap",i,bean);
                         WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                         widgetsGoodsCommonsHelper.clickItem(String.valueOf(bean.getId()));

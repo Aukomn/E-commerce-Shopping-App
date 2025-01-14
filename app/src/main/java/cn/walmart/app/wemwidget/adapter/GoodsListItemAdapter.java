@@ -273,7 +273,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             holder.setGone(R.id.ivAddCart, false);
         }
         setText(holder.getView(R.id.tvAddCount), item.getAddNum() > 0 ? String.valueOf(item.getAddNum()) : "");
-        holder.addOnClickListener(R.id.ivPicture, R.id.ivAddBtn);
+        holder.addOnClickListener(R.id.llGoodsItemView, R.id.ivAddBtn);
         //曝光埋点
         if (isShowWindow){
             addPoint(holder.getLayoutPosition(),item);
