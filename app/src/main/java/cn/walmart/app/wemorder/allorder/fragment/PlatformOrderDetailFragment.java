@@ -2276,7 +2276,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
                                     .draggable(true));
                             if(result.data.distince>=1000){
                                 double juli=result.data.distince/1000;
-                                marker1.setTitle("距离您"+ PriceUtils.zHuan2String(juli+"")+"km");
+                                marker1.setTitle("距离您"+ PriceUtils.zHuan22(juli)+"km");
                             }else {
                                 marker1.setTitle("距离您"+ result.data.distince+"米");
                             }
