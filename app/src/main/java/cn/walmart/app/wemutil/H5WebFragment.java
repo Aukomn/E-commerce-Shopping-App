@@ -56,6 +56,7 @@ import org.json.JSONObject;
 
 import java.net.URISyntaxException;
 import java.text.DecimalFormat;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -71,6 +72,9 @@ import cn.walmart.app.wemmodel.EntryTerm;
 import cn.walmart.app.wemmodel.JsRO;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.SignEntry;
+import cn.walmart.app.wemmodel.buriedpoint.ActivityInfo;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemmodel.viewmodel.PrivacyViewModel;
 import cn.walmart.app.wemorder.order.o2ohome.fragment.UserAgreementInfoFragment;
@@ -80,6 +84,8 @@ import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.pay.PaymentHelper;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.MyWebView;
 import cn.walmart.app.wemwidget.dialog.AskDialog;
@@ -104,6 +110,11 @@ public class H5WebFragment extends BaseFragment {
     private static boolean requireUpdate;
     PermissionExplainPopup permissionExplainPopup;
 
+    private String prize_level;
+    private String promotionId;
+    private String promotionName;
+    private String promotionType;
+
     public static H5WebFragment getInstance(String url) {
         H5WebFragment h5MapFragment = new H5WebFragment();
         Bundle bundle = new Bundle();
@@ -114,6 +125,7 @@ public class H5WebFragment extends BaseFragment {
 
     private MyWebView webView;
     private RelativeLayout ly_title_bar;
+
 
     @Override
     protected int getLayoutId() {
@@ -132,6 +144,35 @@ public class H5WebFragment extends BaseFragment {
         ly_title_bar = findViewById(R.id.ly_title_bar);
         if (url.contains("/pages/activity/lucky-turntable")) {
             ly_title_bar.setVisibility(View.GONE);
+
+            ParamExt paramExt = new ParamExt();
+            List<ActivityInfo> activityInfoList = new ArrayList<>();
+            ActivityInfo activityInfo = new ActivityInfo();
+            activityInfo.setActivity_id(promotionId);
+            activityInfo.setActivity_name(promotionName);
+            activityInfo.setActivity_type(promotionType);
+            activityInfoList.add(activityInfo);
+            paramExt.setActivity_info(activityInfoList);
+            paramExt.setPrize_level(StringUtil.isEmpty(prize_level) ? "" : prize_level);
+            BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
+
+        }
+    }
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        if (url.contains("/pages/activity/lucky-turntable")) {
+            ParamExt paramExt = new ParamExt();
+            List<ActivityInfo> activityInfoList = new ArrayList<>();
+            ActivityInfo activityInfo = new ActivityInfo();
+            activityInfo.setActivity_id(promotionId);
+            activityInfo.setActivity_name(promotionName);
+            activityInfo.setActivity_type(promotionType);
+            activityInfoList.add(activityInfo);
+            paramExt.setActivity_info(activityInfoList);
+            paramExt.setPrize_level(StringUtil.isEmpty(prize_level) ? "" : prize_level);
+            BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), paramExt);
         }
     }
 
@@ -873,6 +914,15 @@ public class H5WebFragment extends BaseFragment {
         }
         viewModel.getBigRoundPrivacy(fragment, data);
 
+    }
+
+    public Path getPath() {
+        Path path = super.getPath();
+        path.pageUrl = getClass().getName();
+        path.path = BuriedPointConstantPath.bigwheel;
+        path.pageId = "";
+        path.pageName = "大转盘活动页";
+        return path;
     }
 }
 
