@@ -1,6 +1,8 @@
 package cn.walmart.app.wemhome.bean;
 
-public class ThreeColumnsTitle {
+import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
+
+public class ThreeColumnsTitle implements EngineEntity {
 
     private String title;
 

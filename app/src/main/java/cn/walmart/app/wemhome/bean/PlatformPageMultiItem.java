@@ -1,6 +1,6 @@
 package cn.walmart.app.wemhome.bean;
 
-import cn.walmart.app.home.decoration.engine.EngineEntity;
+import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
 
 /**
  * 平台首页与购物中心商品分类

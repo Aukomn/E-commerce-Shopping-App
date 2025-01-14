@@ -18,6 +18,7 @@ public class DecorationEngine {
     private void initDecorationEngine(DecorationService service) {
         engineHelper = new QuickAdapterHelper.Builder(service.getAdapter())
                 .setTrailingLoadStateAdapter(new HyperLoadMoreAdapter())
+                .setConfig(new ConcatAdapter.Config.Builder().setIsolateViewTypes(false).build())
                 .build();
     }
 

@@ -3,7 +3,7 @@ package cn.walmart.app.wemwidget;
 import androidx.annotation.Nullable;
 import java.util.List;
 
-import cn.walmart.app.home.decoration.engine.EngineEntity;
+import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
 
 public class GoodsListItemBean implements EngineEntity {
     private long id;

@@ -6,13 +6,16 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.chad.library.adapter4.BaseSingleItemAdapter;
-
+import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 
-public class MainNavigationAdapter extends BaseSingleItemAdapter<PlatformPageMultiItem, EngineViewHolder> {
+public class MainNavigationAdapter extends DecorationSingleAdapter<PlatformPageMultiItem, EngineViewHolder> {
 
+
+    public MainNavigationAdapter(int viewType) {
+        super(viewType);
+    }
 
     @Override
     protected void onBindViewHolder(@NonNull EngineViewHolder engineViewHolder, @Nullable PlatformPageMultiItem platformPageMultiItem) {
@@ -21,13 +24,8 @@ public class MainNavigationAdapter extends BaseSingleItemAdapter<PlatformPageMul
 
     @NonNull
     @Override
-    protected EngineViewHolder onCreateViewHolder(@NonNull Context context, @NonNull ViewGroup viewGroup, int i) {
+    protected EngineViewHolder onCreateViewHolder(@NonNull Context context, @NonNull ViewGroup viewGroup, int viewType) {
         return null;
-    }
-
-    @Override
-    public boolean isFullSpanItem(int itemType) {
-        return true;
     }
 
 }

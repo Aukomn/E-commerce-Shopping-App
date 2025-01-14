@@ -12,7 +12,6 @@ import cn.walmart.app.home.decoration.engine.EngineViewHolder;
 
 public class HyperLoadMoreAdapter extends TrailingLoadStateAdapter<EngineViewHolder> {
 
-
     @Override
     public void onBindViewHolder(@NonNull EngineViewHolder engineViewHolder, @NonNull LoadState loadState) {
 
