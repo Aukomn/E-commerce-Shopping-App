@@ -15,6 +15,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.telephony.TelephonyManager;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.webkit.JavascriptInterface;
@@ -111,9 +112,8 @@ public class H5WebFragment extends BaseFragment {
     PermissionExplainPopup permissionExplainPopup;
 
     private String prize_level;
-    private String promotionId;
-    private String promotionName;
-    private String promotionType;
+
+    private List<ActivityInfo> activityInfoList = new ArrayList<>();
 
     public static H5WebFragment getInstance(String url) {
         H5WebFragment h5MapFragment = new H5WebFragment();
@@ -146,12 +146,6 @@ public class H5WebFragment extends BaseFragment {
             ly_title_bar.setVisibility(View.GONE);
 
             ParamExt paramExt = new ParamExt();
-            List<ActivityInfo> activityInfoList = new ArrayList<>();
-            ActivityInfo activityInfo = new ActivityInfo();
-            activityInfo.setActivity_id(promotionId);
-            activityInfo.setActivity_name(promotionName);
-            activityInfo.setActivity_type(promotionType);
-            activityInfoList.add(activityInfo);
             paramExt.setActivity_info(activityInfoList);
             paramExt.setPrize_level(StringUtil.isEmpty(prize_level) ? "" : prize_level);
             BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
@@ -164,12 +158,6 @@ public class H5WebFragment extends BaseFragment {
         super.onSupportInvisible();
         if (url.contains("/pages/activity/lucky-turntable")) {
             ParamExt paramExt = new ParamExt();
-            List<ActivityInfo> activityInfoList = new ArrayList<>();
-            ActivityInfo activityInfo = new ActivityInfo();
-            activityInfo.setActivity_id(promotionId);
-            activityInfo.setActivity_name(promotionName);
-            activityInfo.setActivity_type(promotionType);
-            activityInfoList.add(activityInfo);
             paramExt.setActivity_info(activityInfoList);
             paramExt.setPrize_level(StringUtil.isEmpty(prize_level) ? "" : prize_level);
             BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), paramExt);
@@ -419,6 +407,12 @@ public class H5WebFragment extends BaseFragment {
                         break;
                     case JsRO.TYPE_PROTOCOL_POP://提示弹框
                         showBigRound(url, H5WebFragment.this);
+                        break;
+                    case JsRO.TYPE_SEND_ACTIVITYINFO:
+                        Log.e("aa-- H5Web",result.getData().toString());
+                        JSONObject data = result.getData().getJSONObject("data");
+                        prize_level = data.getString("prize_level");
+                        activityInfoList.addAll(new Gson().fromJson(data.getString("activity_info"), ArrayList.class));
                         break;
                 }
             } catch (JSONException e) {

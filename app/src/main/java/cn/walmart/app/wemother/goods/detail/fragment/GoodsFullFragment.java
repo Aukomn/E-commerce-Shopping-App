@@ -79,6 +79,7 @@ public class GoodsFullFragment extends HyperBaseFragment {
 
     private void initView() {
         binding.viewPager.setAdapter(new GoodsFullAdapter(this, getVideoUrl(), getImages(), getIndex()));
+        binding.viewPager.setUserInputEnabled(false);
         new TabLayoutMediator(binding.tabLayout, binding.viewPager,
                 (tab, position) -> {
                     switch (position) {

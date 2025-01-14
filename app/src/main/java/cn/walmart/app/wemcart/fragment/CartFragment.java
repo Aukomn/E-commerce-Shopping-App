@@ -1229,7 +1229,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 @Override
                                 public void onClick(View v) {
                                     ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
-                                            hermesBean.getHermesId(), hermesBean.getType() + "",hermesBean.getTagName()));
+                                            hermesBean.getHermesId(), "2",hermesBean.getTagName()));
 
                                 }
                             });
@@ -1237,7 +1237,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 @Override
                                 public void onClick(View v) {
                                     ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
-                                            hermesBean.getHermesId(), hermesBean.getType() + "",hermesBean.getTagName()));
+                                            hermesBean.getHermesId(),  "2",hermesBean.getTagName()));
 
                                 }
                             });
