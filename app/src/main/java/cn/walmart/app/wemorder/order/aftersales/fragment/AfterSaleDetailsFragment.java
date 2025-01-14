@@ -123,6 +123,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
     TextView tv_freight;
     View view_lineXX;
     private String ShStoreId;
+    private ConstraintLayout ll_tuikuanYY,ll_tuikuanSM;
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_aftersaledetails;
@@ -167,6 +168,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         protected boolean isLayoutRTL() {
             return true;
         }
+
     }
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
         selectTimeResultDialog = new SelectTimeResultDialog(requireActivity());
@@ -181,6 +183,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         recyclerview.setAdapter(afterSaleDetailsAdapter);
         View foot_aftersaledetails = LayoutInflater.from(getContext()).inflate(R.layout.foot_aftersaledetails, null);
         View head_aftersaledetails = LayoutInflater.from(getContext()).inflate(R.layout.head_aftersaledetails, null);
+        ll_tuikuanYY=foot_aftersaledetails.findViewById(R.id.ll_tuikuanYY);
+        ll_tuikuanSM=foot_aftersaledetails.findViewById(R.id.ll_tuikuanSM);
+
         tv_freight = head_aftersaledetails.findViewById(R.id.tv_freight);
         tv_ordercreatetime = foot_aftersaledetails.findViewById(R.id.tv_ordercreatetime);
         tv_ordercode = foot_aftersaledetails.findViewById(R.id.tv_ordercode);
@@ -643,6 +648,12 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 type = orderdetailreturnBean.getData().getType() + "";
                                 tv_saleafter.setText(orderdetailreturnBean.getData().getTypeStr());
                                 tv_returnremark.setText(orderdetailreturnBean.getData().getReturnReason());
+                                if(orderdetailreturnBean.getData().getOrderSource()==19){
+                                    ll_tuikuanYY.setVisibility(View.GONE);
+                                }
+                                if(orderdetailreturnBean.getData().getOrderSource()==19){
+                                    ll_tuikuanSM.setVisibility(View.GONE);
+                                }
                                 if(orderdetailreturnBean.getData().getReturnReason().equals("3009")){
                                     tv_returnremark.setText("拒收");
                                     ctl_address.setVisibility(View.GONE);
