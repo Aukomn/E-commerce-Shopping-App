@@ -21,7 +21,6 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -37,7 +36,6 @@ import com.trello.rxlifecycle3.android.ActivityEvent;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
-import org.json.JSONException;
 
 import java.util.HashMap;
 import java.util.List;
@@ -103,6 +101,7 @@ public class LoginActivity extends HyperBaseActivity {
     private String shareCode;
     private String sourceType;
     private String sourceParameter;
+    boolean isFirst=true;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -134,7 +133,7 @@ public class LoginActivity extends HyperBaseActivity {
         path.referPageName = ""; // 前向页面名称
         path.referPageId = ""; // 前向页面ID
         Log.d("===进入上报传参==", "==" + new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPageViewPoint(true, path, null);
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst, path, null);
 
     }
 
@@ -148,6 +147,7 @@ public class LoginActivity extends HyperBaseActivity {
      * 页面离开上报
      */
     private void upEndEventPoint() {
+        isFirst=false;
         Path path = new Path();
         path.pageUrl = getClass().getName(); // 页面路径
         path.path = BuriedPointConstantPath.app_launch; // 页面主路径

@@ -31,5 +31,4 @@ public class BuriedPointConstantPath {
     public static final String privacyPolicy = "supermarket/PrivacyPolicy";
     public static final String servicePolicy = "supermarket/ServicePolicy";
 
-
 }
