@@ -20,6 +20,9 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -101,7 +104,7 @@ public class LoginActivity extends HyperBaseActivity {
     private String shareCode;
     private String sourceType;
     private String sourceParameter;
-    boolean isFirst=true;
+    boolean isFirst = true;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -147,7 +150,7 @@ public class LoginActivity extends HyperBaseActivity {
      * 页面离开上报
      */
     private void upEndEventPoint() {
-        isFirst=false;
+        isFirst = false;
         Path path = new Path();
         path.pageUrl = getClass().getName(); // 页面路径
         path.path = BuriedPointConstantPath.app_launch; // 页面主路径
@@ -199,7 +202,7 @@ public class LoginActivity extends HyperBaseActivity {
             @Override
             public void afterTextChanged(Editable s) {
                 binding.editPhoneNumber.getPaint().setFakeBoldText(s.length() > 0);
-                binding.btnLogin.setEnabled(s.length() == 11 && Objects.requireNonNull(binding.editPhoneSmsCode.getText()).length() == 6);
+                binding.btnLogin.setEnabled(s.length() == 11 && Objects.requireNonNull(binding.editPhoneSmsCode.getText()).length() == 6 && binding.boxPrivacy.isChecked() && binding.boxSdk.isChecked());
                 if (s.length() == 11) {
                     if (smsCodeDisposable == null || smsCodeDisposable.isDisposed()) {
                         binding.tvLoginSmsCode.setOnClickListener(LoginActivity.this::fetchSmsCode);
@@ -222,7 +225,7 @@ public class LoginActivity extends HyperBaseActivity {
             @Override
             public void afterTextChanged(Editable s) {
                 binding.editPhoneSmsCode.getPaint().setFakeBoldText(s.length() > 0);
-                binding.btnLogin.setEnabled(s.length() == 6 && Objects.requireNonNull(binding.editPhoneNumber.getText()).length() == 11);
+                binding.btnLogin.setEnabled(s.length() == 6 && Objects.requireNonNull(binding.editPhoneNumber.getText()).length() == 11 && binding.boxPrivacy.isChecked() && binding.boxSdk.isChecked());
                 if (binding.tvSmsCodeError.getVisibility() == View.VISIBLE) {
                     binding.tvSmsCodeError.setVisibility(View.GONE);
                 }
@@ -233,6 +236,18 @@ public class LoginActivity extends HyperBaseActivity {
             public void afterTextChanged(Editable s) {
                 binding.editPhoneInviteCodeError.setVisibility(View.GONE);
                 binding.editPhoneInviteCode.getPaint().setFakeBoldText(s.length() > 0);
+            }
+        });
+        binding.boxPrivacy.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                binding.btnLogin.setEnabled(binding.editPhoneSmsCode.length() == 6 && Objects.requireNonNull(binding.editPhoneNumber.getText()).length() == 11 && binding.boxPrivacy.isChecked() && binding.boxSdk.isChecked());
+            }
+        });
+        binding.boxSdk.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                binding.btnLogin.setEnabled(binding.editPhoneSmsCode.length() == 6 && Objects.requireNonNull(binding.editPhoneNumber.getText()).length() == 11 && binding.boxPrivacy.isChecked() && binding.boxSdk.isChecked());
             }
         });
     }
@@ -343,9 +358,9 @@ public class LoginActivity extends HyperBaseActivity {
                                     String isnew = result.getData().isNew() ? "yes" : "no";
                                     upLoginEventPoint("fail", isnew, null, result.getMessage());
                                 }
-                                if (result.getCode().equals("010019")){
+                                if (result.getCode().equals("010019")) {
                                     binding.tvSmsCodeError.setVisibility(View.VISIBLE);
-                                }else if(result.getCode().equals("010736")) {
+                                } else if (result.getCode().equals("010736")) {
                                     binding.editPhoneInviteCodeError.setVisibility(View.VISIBLE);
                                 } else {
                                     LoginFailureDialog loginFailureDialog = new LoginFailureDialog(LoginActivity.this, result.getMessage());
