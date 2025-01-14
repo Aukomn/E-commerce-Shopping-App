@@ -1657,15 +1657,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         ParamExt paramExt=new ParamExt();
         paramExt.setOrder_id(orderCode);
         paramExt.setOrder_status(order_status);
-        Path path=new Path();
-        path.pageUrl=getClass().getName(); // 页面路径
-        path.path= BuriedPointConstantPath.Detail; // 页面主路径
-        path.pageName="订单详情"; // 页面名称
-        path.pageId=""+orderCode; // 页面ID
-        path.referPageUrl=""+referPageUrl; // 前向页面路径
-        path.referPath=""+referPath; // 前向页面主路径
-        path.referPageName=""+referPageName; // 前向页面名称
-        path.referPageId=""+referPageId; // 前向页面ID
+        Path path=getPath();// 前向页面ID
         Log.d("===进入上报传参==","=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageViewPoint(isFirst,path,paramExt);
     }
@@ -1683,15 +1675,8 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         ParamExt paramExt=new ParamExt();
         paramExt.setOrder_id(orderCode);
         paramExt.setOrder_status(order_status);
-        Path path=new Path();
-        path.pageUrl=getClass().getName(); // 页面路径
-        path.path= BuriedPointConstantPath.Detail; // 页面主路径
-        path.pageName="订单详情"; // 页面名称
-        path.pageId=orderCode; // 页面ID
-        path.referPageUrl=""+referPageUrl; // 前向页面路径
-        path.referPath=""+referPath; // 前向页面主路径
-        path.referPageName=""+referPageName; // 前向页面名称
-        path.referPageId=""+referPageId; // 前向页面ID
+
+        Path path=getPath();
         Log.d("===离开上报传参==",new Gson().toJson(paramExt)+"=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageLeavePoint(path,paramExt);
     }
@@ -3054,4 +3039,18 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         dialog.show();
     }
 
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.Detail; // 页面主路径
+        path.pageName="订单详情"; // 页面名称
+        path.pageId=orderCode; // 页面ID
+        path.referPageUrl=""+referPageUrl; // 前向页面路径
+        path.referPath=""+referPath; // 前向页面主路径
+        path.referPageName=""+referPageName; // 前向页面名称
+        path.referPageId=""+referPageId; // 前向页面ID
+
+        return path;
+    }
 }

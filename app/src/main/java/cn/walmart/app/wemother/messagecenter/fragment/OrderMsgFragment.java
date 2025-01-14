@@ -4,22 +4,16 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 
-import androidx.fragment.app.FragmentManager;
-
 import com.google.gson.Gson;
 
-import org.json.JSONException;
-
-import java.util.List;
-
 import cn.walmart.app.R;
+import cn.walmart.app.wemhome.BaseMsgFragment;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
+import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSaleDetailsFragment;
 import cn.walmart.app.wemother.messagecenter.adapter.PrivateMsgType;
 import cn.walmart.app.wemother.messagecenter.model.entity.OrderSectionEntity;
-import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSaleDetailsFragment;
-import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemhome.BaseMsgFragment;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 
@@ -60,15 +54,7 @@ public class OrderMsgFragment extends BaseMsgFragment {
         if(getPreFragment()!=null){
             referPageUrl=getPreFragment().getClass().getName();
         }
-        Path path=new Path();
-        path.pageUrl=getClass().getName(); // 页面路径
-        path.path= BuriedPointConstantPath.orderMessage; // 页面主路径
-        path.pageName=getString(R.string.msg_of_order); // 页面名称
-        path.pageId=""; // 页面ID
-        path.referPageUrl=""+referPageUrl; // 前向页面路径
-        path.referPath=""+referPath; // 前向页面主路径
-        path.referPageName=""+referPageName; // 前向页面名称
-        path.referPageId=""+referPageId; // 前向页面ID
+        Path path=getPath();
         Log.d("===进入上报传参==","=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageViewPoint(true,path,null);
     }
@@ -80,15 +66,7 @@ public class OrderMsgFragment extends BaseMsgFragment {
 
     private void upEndEventPoint(){
 
-        Path path=new Path();
-        path.pageUrl=getClass().getName(); // 页面路径
-        path.path= BuriedPointConstantPath.orderMessage; // 页面主路径
-        path.pageName=getString(R.string.msg_of_order); // 页面名称
-        path.pageId=""; // 页面ID
-        path.referPageUrl=""+referPageUrl; // 前向页面路径
-        path.referPath=""+referPath; // 前向页面主路径
-        path.referPageName=""+referPageName; // 前向页面名称
-        path.referPageId=""+referPageId; // 前向页面ID
+        Path path=getPath();
         Log.d("===离开上报传参==","=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageLeavePoint(path,null);
     }
@@ -133,5 +111,19 @@ public class OrderMsgFragment extends BaseMsgFragment {
                 start(AfterSaleDetailsFragment.newInstance(orderId2,BuriedPointConstantPath.orderMessage,"订单信息"));
                 break;
         }
+    }
+
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.orderMessage; // 页面主路径
+        path.pageName=getString(R.string.msg_of_order); // 页面名称
+        path.pageId=""; // 页面ID
+        path.referPageUrl=""+referPageUrl; // 前向页面路径
+        path.referPath=""+referPath; // 前向页面主路径
+        path.referPageName=""+referPageName; // 前向页面名称
+        path.referPageId=""+referPageId; // 前向页面ID
+        return path;
     }
 }

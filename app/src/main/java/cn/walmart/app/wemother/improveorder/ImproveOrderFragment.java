@@ -13,13 +13,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
-import com.blankj.utilcode.util.GsonUtils;
-import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
@@ -36,25 +32,18 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.wemcart.fragment.CartContainerFragment;
-import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 import cn.walmart.app.wemcategory.data.CategoryProductReq;
-
+import cn.walmart.app.wemcategory.model.CategoryProductEntity;
+import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.wemmodel.AddCartReq;
 import cn.walmart.app.wemmodel.buriedpoint.ActivityInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExtCoupon;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
-import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
-import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
-import cn.walmart.app.wemwidget.dialog.BaseBottomSheetDialog;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
-import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.wemmodel.AddCartReq;
 import cn.walmart.app.wemmodel.viewmodel.GoodsDetailsViewModel;
+import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
 import cn.walmart.app.wemother.search.fragment.SearchAdapter;
 import cn.walmart.app.wemother.search.fragment.SearchViewModel;
@@ -62,8 +51,10 @@ import cn.walmart.app.wemother.search.helper.IGoodsCallback;
 import cn.walmart.app.wemother.search.widget.FilterView;
 import cn.walmart.app.wemutil.AddToCartAnimator;
 import cn.walmart.app.wemutil.LogUtils;
-import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
-import me.yokeyword.fragmentation.SupportFragment;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemwidget.dialog.BaseBottomSheetDialog;
 
 public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreListener, IGoodsCallback {
 
@@ -711,10 +702,11 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 
     public Path getPath() {
         Path path = super.getPath();
-        path.pageUrl = getClass().getName();
         path.path = BuriedPointConstantPath.couponGoods;
         path.pageId = StringUtil.isEmpty(storeId) ? promotionId : storeId;
         path.pageName = "凑单页";
+        path.referPath = BuriedPointConstantPath.cart;
+
         return path;
     }
 }

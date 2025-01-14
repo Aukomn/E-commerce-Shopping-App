@@ -356,9 +356,9 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         super.onSupportInvisible();
         ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#ffffff").init();
         if (isHomeModel) {
-            BuriedPointUtil.getInstance().addPageLeavePoint(new Path("", BuriedPointConstantPath.homePage, "", ""), null);
+            BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), null);
         } else {
-            BuriedPointUtil.getInstance().addPageLeavePoint(new Path("", BuriedPointConstantPath.decorate, "", ""), null);
+            BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), null);
         }
     }
 
@@ -367,8 +367,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         super.onSupportVisible();
         ImmersionBar.with(this).titleBar(R.id.titleBar).init();
         if (isHomeModel) {
-            BuriedPointUtil.getInstance().addPageViewPoint(isFirst,
-                    new Path("", BuriedPointConstantPath.homePage, "", ""), null);
+            BuriedPointUtil.getInstance().addPageViewPoint(isFirst,getPath(), null);
             setStatusBarColor();
             if (city_name_style_A != null && !StringUtil.isEmpty(ShareInfo.getInstance().getAddress())) {
                 city_name_style_A.setText(ShareInfo.getInstance().getAddress());
@@ -380,8 +379,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             }
             setRlNewLocationVisible();
         } else {
-            BuriedPointUtil.getInstance().addPageViewPoint(isFirst,
-                    new Path("", BuriedPointConstantPath.decorate, "", ""), null);
+            BuriedPointUtil.getInstance().addPageViewPoint(isFirst,getPath(), null);
             getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);//黑色
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                 getActivity().getWindow().setStatusBarColor(getActivity().getResources().getColor(R.color.white));
@@ -1819,5 +1817,23 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         EasyPermissions.onRequestPermissionsResult(requestCode, permissions, grantResults, this);
+    }
+
+
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        if (isHomeModel){
+            path.path = BuriedPointConstantPath.homePage;
+            path.pageName = "首页";
+
+        }else {
+            path.path = BuriedPointConstantPath.decorate;
+            path.pageName = "装修活动页";
+
+        }
+//        path.pageId = getGoodsId();
+
+        return path;
     }
 }

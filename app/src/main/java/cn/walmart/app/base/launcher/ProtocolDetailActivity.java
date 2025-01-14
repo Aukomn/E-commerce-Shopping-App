@@ -14,8 +14,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.gson.Gson;
 
-import org.json.JSONException;
-
 import cn.walmart.app.databinding.ActivityProtocolDetailBinding;
 import cn.walmart.app.wemmodel.EntryTerm;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
@@ -113,4 +111,5 @@ public class ProtocolDetailActivity extends AppCompatActivity {
         mViewBinding.detailWb.loadData(detail.getContent(), "text/html; charset=utf-8", "UTF-8");
         mViewBinding.backIv.setOnClickListener(v -> finish());
     }
+
 }

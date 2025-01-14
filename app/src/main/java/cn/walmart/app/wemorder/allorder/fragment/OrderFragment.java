@@ -318,15 +318,7 @@ public class OrderFragment extends BaseFragment {
         if(getPreFragment()!=null){
             referPageUrl=getPreFragment().getClass().getName();
         }
-        Path path=new Path();
-        path.pageUrl=getClass().getName(); // 页面路径
-        path.path= BuriedPointConstantPath.orderList; // 页面主路径
-        path.pageName="订单列表"; // 页面名称
-        path.pageId=""+orderTradeType; // 页面ID
-        path.referPageUrl=""+referPageUrl; // 前向页面路径
-        path.referPath=""+referPath; // 前向页面主路径
-        path.referPageName=""+referPageName; // 前向页面名称
-        path.referPageId=""+referPageId; // 前向页面ID
+        Path path=getPath();// 前向页面ID
         Log.d("===进入上报传参==","=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageViewPoint(isFirst,path,null);
     }
@@ -342,18 +334,24 @@ public class OrderFragment extends BaseFragment {
      */
     private void upEndEventPoint(){
         isFirst=false;
-        Path path=new Path();
-        path.pageUrl=getClass().getName(); // 页面路径
-        path.path= BuriedPointConstantPath.orderList; // 页面主路径
-        path.pageName="订单列表"; // 页面名称
-        path.pageId=""; // 页面ID
+        Path path=getPath();
+        Log.d("===离开上报传参==","=="+new Gson().toJson(path));
+
+        BuriedPointUtil.getInstance().addPageLeavePoint(path,null);
+    }
+
+    @Override
+    public Path getPath() {
+        Path path = super.getPath();
+        path.path = BuriedPointConstantPath.orderList;
+//        path.pageId = getGoodsId();
+        path.pageName = "订单列表";
         path.referPageUrl=""+referPageUrl; // 前向页面路径
         path.referPath=""+referPath; // 前向页面主路径
         path.referPageName=""+referPageName; // 前向页面名称
         path.referPageId=""+referPageId; // 前向页面ID
-        Log.d("===离开上报传参==","=="+new Gson().toJson(path));
 
-        BuriedPointUtil.getInstance().addPageLeavePoint(path,null);
+        return path;
     }
 
 }
