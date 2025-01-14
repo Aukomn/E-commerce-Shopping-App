@@ -29,7 +29,7 @@
             <TextView
                 android:layout_marginHorizontal="8dp"
                 android:id="@+id/iv_split_order_tips"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:background="@drawable/bg_ffe5d2_r6"
@@ -38,7 +38,7 @@
                 android:paddingTop="4dp"
                 android:paddingBottom="4dp"
                 android:layout_marginBottom="8dp"
-                android:text="将分多个配送单，因天气交通或运力等原因部配送可能延迟"
+                android:text="将分多个配送单，因天气交通或运力等原因部分配送可能延迟"
                 android:textColor="#ff111314"
                 android:textSize="13sp"
                 android:visibility="gone"

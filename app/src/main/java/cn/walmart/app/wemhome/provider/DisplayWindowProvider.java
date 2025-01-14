@@ -1,5 +1,9 @@
 package cn.walmart.app.wemhome.provider;
 
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getNearestEven;
+
 import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -53,6 +57,8 @@ import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.MySpannableString;
@@ -61,6 +67,10 @@ import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.RatioImageView;
@@ -72,8 +82,9 @@ import io.reactivex.schedulers.Schedulers;
  */
 public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
     private final BaseFragment mFragment;
-
-    private List<Banner> bannerList = new ArrayList<>();
+    private final List<Banner> bannerList = new ArrayList<>();
+    private int mPosition;
+    private String componentName = "橱窗";
 
     @Override
     public int viewType() {
@@ -93,12 +104,14 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
     public void convert(@NonNull BaseViewHolderExt holder, PlatformPageMultiItem item, int position) {
         ReleasePageBean.ModuleListBean moduleListBean = item.getModuleListBean();
         TemplateVariableBean templateVariableBean = moduleListBean.getTemplateVariable();
-        if (CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
+        if (CmsHomeAdapter.isHttp) {//避免removeItem的时候，接口重复请求
             if (templateVariableBean.getMagicCubes() != null) {
+                mPosition = position;
+                componentName = templateVariableBean.getCustomName();
                 //int space8 = ScreenUtil.dp2px(16);
                 LinearLayout llProvider = holder.getView(R.id.llProvider);
                 llProvider.removeAllViews();
-                getGoodsData(llProvider,templateVariableBean,moduleListBean.getId(), moduleListBean.getGroupKeys());
+                getGoodsData(llProvider, templateVariableBean, moduleListBean.getId(), moduleListBean.getGroupKeys());
             }
         }
     }
@@ -110,7 +123,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
      * @param groupKeys
      */
     @SuppressLint("CheckResult")
-    private void getGoodsData(LinearLayout llProvider,TemplateVariableBean templateVariableBean,long moduleId, String groupKeys) {
+    private void getGoodsData(LinearLayout llProvider, TemplateVariableBean templateVariableBean, long moduleId, String groupKeys) {
         String positioner = ShareInfo.getInstance().getPositioner();
         if (positioner == null || positioner.isEmpty()) {
             return;
@@ -126,8 +139,8 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                     List<GoodModuleDataBean.ListObj> list = result.getListObj();
                     //橱窗组件最少要有4个商品，少于4个整个组件不显示
                     if (list != null && list.size() > 3) {
-                        getGoodsPrice(llProvider,templateVariableBean,list);
-                    }else {
+                        getGoodsPrice(llProvider, templateVariableBean, list);
+                    } else {
                         llProvider.removeAllViews();
                     }
                 });
@@ -139,7 +152,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
      * @param list
      */
     @SuppressLint("CheckResult")
-    private void getGoodsPrice(LinearLayout llProvider,TemplateVariableBean templateVariableBean,List<GoodModuleDataBean.ListObj> list) {
+    private void getGoodsPrice(LinearLayout llProvider, TemplateVariableBean templateVariableBean, List<GoodModuleDataBean.ListObj> list) {
         StringBuffer sb = new StringBuffer();
         for (int i = 0; i < list.size(); i++) {
             if (i == list.size() - 1) {
@@ -171,7 +184,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                                 }
 
                             }
-                            addView(llProvider,templateVariableBean,list);
+                            addView(llProvider, templateVariableBean, list);
                         }
                     });
         }
@@ -180,7 +193,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
     /**
      * 添加组件
      */
-    private void addView(LinearLayout llProvider,TemplateVariableBean templateVariableBean,List<GoodModuleDataBean.ListObj> list) {
+    private void addView(LinearLayout llProvider, TemplateVariableBean templateVariableBean, List<GoodModuleDataBean.ListObj> list) {
         this.bannerList.clear();
         int moduleType = templateVariableBean.getStyle();
         int radiusStyle = templateVariableBean.getRadiusStyle();
@@ -188,9 +201,9 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         String pageMargin = templateVariableBean.getPageMargin();
         String marginTop = templateVariableBean.getMarginTop();
         String marginBottom = templateVariableBean.getMarginBottom();
-        int bgMarginTop = Integer.parseInt((TextUtils.isEmpty(marginTop))? "0":marginTop);
-        int bgMarginBottom = Integer.parseInt((TextUtils.isEmpty(marginBottom))? "0":marginBottom);
-        llProvider.setPadding(0, ScreenUtil.dp2px(bgMarginTop),0,ScreenUtil.dp2px(bgMarginBottom));
+        int bgMarginTop = Integer.parseInt((TextUtils.isEmpty(marginTop)) ? "0" : marginTop);
+        int bgMarginBottom = Integer.parseInt((TextUtils.isEmpty(marginBottom)) ? "0" : marginBottom);
+        llProvider.setPadding(0, ScreenUtil.dp2px(bgMarginTop), 0, ScreenUtil.dp2px(bgMarginBottom));
 //        int bgMarginHor = Integer.parseInt((TextUtils.isEmpty(pageMargin))? "0":pageMargin);//左右边距
         int bgMarginHor = 16;//左右边距
         //处理数据，分成相应类型的数量
@@ -230,76 +243,134 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         for (int i = 0; i < map.size(); i++) {
             int pageML = 8;
             int pageMR = 8;
-            if (i == 0){
+            if (i == 0) {
                 pageML = bgMarginHor;
             }
-            if (i == map.size() - 1){
+            if (i == map.size() - 1) {
                 pageMR = bgMarginHor;
             }
             int key = mapKeys.get(i);
             List<GoodModuleDataBean.ListObj> moduleData = map.get(key);
-            if (moduleData == null && moduleData.size() == 0){
+            if (moduleData == null && moduleData.size() == 0) {
                 //移除橱窗
                 llProvider.removeAllViews();
                 return;
             }
             int goodsSize = moduleData.size();
             if (moduleType == 1) {//商品数量必须是双的
-                if (goodsSize >= 2){
+                if (goodsSize >= 2) {
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
                     lp.setMargins(pageML, 0, pageMR, 0);
-                    if (goodsSize % 2 == 0){
-                        llProvider.addView(setWindowView2(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
-                    }else {//单数,移除最后一个
-                        llProvider.addView(setWindowView2(magicCubes.get(i), moduleData.subList(0,goodsSize - 1),radiusStyle,radius), lp);
+                    if (goodsSize % 2 == 0) {
+                        llProvider.addView(setWindowView2(magicCubes.get(i), moduleData, radiusStyle, radius, i), lp);
+                    } else {//单数,移除最后一个
+                        llProvider.addView(setWindowView2(magicCubes.get(i), moduleData.subList(0, goodsSize - 1), radiusStyle, radius, i), lp);
                     }
-                }else {
+                    if (magicCubes.get(i).getDataList() != null && magicCubes.get(i).getDataList().size() > 0) {
+                        MagicCubeDataBean magic = magicCubes.get(i).getDataList().get(0);
+                        addPoint(BuriedPointConstant.type_view, i, magic.getTitleName(), magic.getLink());
+                    }
+                } else {
                     //移除橱窗
                     llProvider.removeAllViews();
                     return;
                 }
             } else if (moduleType == 2) {
                 if (i == 0 && key == 0) {
-                    if (goodsSize >= 2){
+                    if (goodsSize >= 2) {
                         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
                         lp.setMargins(pageML, 0, pageMR, 0);
-                        if (goodsSize % 2 == 0){
-                            llProvider.addView(setWindowView2(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
-                        }else {//单数,移除最后一个
-                            llProvider.addView(setWindowView2(magicCubes.get(i), moduleData.subList(0,goodsSize - 1),radiusStyle,radius), lp);
+                        if (goodsSize % 2 == 0) {
+                            llProvider.addView(setWindowView2(magicCubes.get(i), moduleData, radiusStyle, radius, i), lp);
+                        } else {//单数,移除最后一个
+                            llProvider.addView(setWindowView2(magicCubes.get(i), moduleData.subList(0, goodsSize - 1), radiusStyle, radius, i), lp);
                         }
-                    }else {
+                        if (magicCubes.get(i).getDataList() != null && magicCubes.get(i).getDataList().size() > 0) {
+                            MagicCubeDataBean magic = magicCubes.get(i).getDataList().get(0);
+                            addPoint(BuriedPointConstant.type_view, i, magic.getTitleName(), magic.getLink());
+                        }
+                    } else {
                         //移除橱窗
                         llProvider.removeAllViews();
                         return;
                     }
                 } else {
-                    if (goodsSize > 0){
+                    if (goodsSize > 0) {
                         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
                         lp.setMargins(pageML, 0, pageMR, 0);
-                        llProvider.addView(setWindowView1(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
-                    }else {
+                        llProvider.addView(setWindowView1(magicCubes.get(i), moduleData, radiusStyle, radius, i), lp);
+                        if (magicCubes.get(i).getDataList() != null && magicCubes.get(i).getDataList().size() > 0) {
+                            MagicCubeDataBean magic = magicCubes.get(i).getDataList().get(0);
+                            addPoint(BuriedPointConstant.type_view, i, magic.getTitleName(), magic.getLink());
+                        }
+                    } else {
                         //移除橱窗
                         llProvider.removeAllViews();
                         return;
                     }
                 }
             } else {
-                if (goodsSize > 0){
+                if (goodsSize > 0) {
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
                     lp.setMargins(pageML, 0, pageMR, 0);
-                    llProvider.addView(setWindowView1(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
-                }else {
+                    llProvider.addView(setWindowView1(magicCubes.get(i), moduleData, radiusStyle, radius, i), lp);
+                    if (magicCubes.get(i).getDataList() != null && magicCubes.get(i).getDataList().size() > 0) {
+                        MagicCubeDataBean magic = magicCubes.get(i).getDataList().get(0);
+                        addPoint(BuriedPointConstant.type_view, i, magic.getTitleName(), magic.getLink());
+                    }
+                } else {
                     //移除橱窗
                     llProvider.removeAllViews();
                     return;
                 }
             }
         }
-        for (Banner b : bannerList){
+        for (Banner b : bannerList) {
             b.isAutoLoop(true);
             b.start();
         }
+    }
+
+    /**
+     * 添加埋点
+     */
+    private void addPoint(String type, int index, String title, LinkBean linkBean) {
+        ParamExt paramExt = new ParamExt();
+        paramExt.setComponent_id(BuriedHomeComponent.module_kitchen);
+        paramExt.setComponent_name(BuriedHomeComponent.module_name_kitchen);
+        paramExt.setComponent_index(mPosition + 1);
+        paramExt.setComponent_title(componentName);
+        //小金刚需要加上大金刚的总数量？
+        paramExt.setElement_index(index + 1);
+        paramExt.setElement_name(title);
+        if (linkBean != null) {
+            paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(linkBean));
+            paramExt.setTarget_page_id(LinkDataUtil.getLinkPageId(linkBean));
+        }
+                    /*if ("有活动".equals(item.getMarkTitle())){
+                        ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
+                        ActivityInfo info = new ActivityInfo();
+                        info.setActivity_id("");
+                        info.setActivity_name("大转盘");
+                        info.setActivity_type("1");
+                        activityInfos.add(info);
+                        paramExt.setActivity_info(activityInfos);
+                    }*/
+
+        Path path = new Path();
+        if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
+            path.path = BuriedPointConstantPath.decorate;
+            path.referPath = BuriedPointConstantPath.homePage;
+            path.referPageName = "首页";
+            path.pageName = "装修活动页";
+        }else {
+            path.path = BuriedPointConstantPath.homePage;
+            path.pageName = "首页";
+        }
+        path.pageId = BuriedPointUtil.getInstance().getPageId();
+        BuriedPointUtil.getInstance().addPoint(type,
+                type + "_" + BuriedHomeComponent.module_kitchen,
+                paramExt, path);
     }
 
     /**
@@ -332,12 +403,12 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         return realPrice;
     }
 
-    private View setWindowView1( MagicCubesBean magicCubesBean, List<GoodModuleDataBean.ListObj> list,int radiusStyle,float radius) {
+    private View setWindowView1(MagicCubesBean magicCubesBean, List<GoodModuleDataBean.ListObj> list, int radiusStyle, float radius, int index) {
         Gson gson = new Gson();
-        Log.e("display","小的商品数据/n"+gson.toJson(list));
+        Log.e("display", "小的商品数据/n" + gson.toJson(list));
         List<MagicCubeDataBean> listBean = magicCubesBean.getDataList();
         View v = LayoutInflater.from(mContext).inflate(R.layout.provider_home_display_window1, null);
-        LinkBean link = null;
+        MagicCubeDataBean bean = null;
         int moveCount = 1;
         boolean isScroll = true;//是否自动轮播
         if (listBean != null && listBean.size() > 0) {
@@ -352,9 +423,8 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             TextView tvTitle = v.findViewById(R.id.tvName);
             ImageView ivName = v.findViewById(R.id.ivName);
             TextView tvSlogan = v.findViewById(R.id.tvSlogan);
-            MagicCubeDataBean bean = listBean.get(0);
+            bean = listBean.get(0);
             isScroll = (bean.getMoveStyle() == 1);
-            link = bean.getLink();
             if (bean.getBgStyle() == 1) {
                 int[] colors = new int[]{
                         Color.parseColor(bean.getBgColor()),
@@ -371,13 +441,12 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 ivName.setVisibility(View.VISIBLE);
                 tvTitle.setText("");
 //                Glide.with(ivName).load(bean.getImg()).into(ivName);
-                int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.dp2px((float) ScreenUtils.getScreenWidth() / 4);
-                Glide.with(mContext).load(bean.getImg() + "?eo-img.format=webp&eo-img.resize=w/" + width)
+                int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.getScreenWidth() / 4;
+                Glide.with(mContext).load(getImageUrl(bean.getImg(), width))
                         .apply(new RequestOptions()
-                                .transform(transformation)
-                                .placeholder(R.drawable.wem_image_product_placeholder))
+                                .transform(transformation))
                         .into(ivName);
-            }else {
+            } else {
                 ivName.setVisibility(View.GONE);
                 tvTitle.setText(bean.getTitleName());
                 tvTitle.setTextColor(Color.parseColor(bean.getTitleColor()));
@@ -387,9 +456,9 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             moveCount = bean.getMoveCount();
         }
         List<GoodModuleDataBean.ListObj> goodList = new ArrayList<>();
-        if (list.size() > moveCount){
-            goodList.addAll(list.subList(0,moveCount));
-        }else {
+        if (list.size() > moveCount) {
+            goodList.addAll(list.subList(0, moveCount));
+        } else {
             goodList.addAll(list);
         }
         if (goodList != null && goodList.size() > 0) {
@@ -399,49 +468,29 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             banner.setDelayTime(2000);
             banner.isAutoLoop(false);
             banner.setUserInputEnabled(false);
-                /*banner.addOnPageChangeListener(new OnPageChangeListener() {
-                    @Override
-                    public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-                        *//*if (positionOffset < 0.5) {
-                            tvValue.setAlpha(1 - positionOffset * 2);
-                        } else {
-                            tvValue.setAlpha(positionOffset);
-                        }*//*
-                        //tvValue.setAlpha(positionOffset);
-                    }
-
-                    @Override
-                    public void onPageSelected(int position) {
-                        *//*GoodModuleDataBean.ListObj bean = (GoodModuleDataBean.ListObj) banner.getAdapter().getData(position);
-                        setTextPrice(tvValue, bean.getPrice());
-                        setAlphaAnimation(tvValue);*//*
-                    }
-
-                    @Override
-                    public void onPageScrollStateChanged(int state) {
-
-                    }
-                });*/
-            BannerItemAdapter bannerItemAdapter = new BannerItemAdapter(goodList, link);
+            BannerItemAdapter bannerItemAdapter = new BannerItemAdapter(goodList, bean, index);
             banner.setAdapter(bannerItemAdapter);
-            if (isScroll){
+            if (isScroll) {
                 bannerList.add(banner);
             }
         }
-        LinkBean finalLink = link;
+        MagicCubeDataBean finalBean = bean;
         v.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                LinkDataUtil.setLinkClick(mFragment, finalLink);
+                if (finalBean != null) {
+                    addPoint(BuriedPointConstant.type_view, index, finalBean.getTitleName(), finalBean.getLink());
+                    LinkDataUtil.setLinkClick(mFragment, finalBean.getLink());
+                }
             }
         });
         return v;
     }
 
-    private View setWindowView2(MagicCubesBean magicCubesBean, List<GoodModuleDataBean.ListObj> list,int radiusStyle,float radius) {
+    private View setWindowView2(MagicCubesBean magicCubesBean, List<GoodModuleDataBean.ListObj> list, int radiusStyle, float radius, int index) {
         List<MagicCubeDataBean> listBean = magicCubesBean.getDataList();
         View v = LayoutInflater.from(mContext).inflate(R.layout.provider_home_display_window2, null);
-        LinkBean link = null;
+        MagicCubeDataBean bean = null;
         int moveCount = 2;
         boolean isScroll = true;
         if (listBean != null && listBean.size() > 0) {
@@ -460,9 +509,8 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             View tvTabBg = v.findViewById(R.id.tvTabBg);
             View vTab = v.findViewById(R.id.vTab);
             CardView cardTab = v.findViewById(R.id.cardTab);
-            MagicCubeDataBean bean = listBean.get(0);
+            bean = listBean.get(0);
             isScroll = (bean.getMoveStyle() == 1);
-            link = bean.getLink();
             if (bean.getBgStyle() == 1) {
                 int[] colors = new int[]{
                         Color.parseColor(bean.getBgColor()),
@@ -476,10 +524,16 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             //标题图片和文案同时存在，图片优先
             if (bean.getImg() != null && !bean.getImg().isEmpty()) {
                 //setViewBg(tvTitle, "", bean.getImg(), 2);
+                Transformation<Bitmap> transformation = new RoundedCorners(SizeUtils.dp2px(8));
                 ivName.setVisibility(View.VISIBLE);
                 tvTitle.setText("");
-                Glide.with(ivName).load(bean.getImg()).into(ivName);
-            }else {
+                int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.getScreenWidth() / 2;
+                Glide.with(mContext).load(bean.getImg() + getImageWebpUrl() + width)
+                        .apply(new RequestOptions()
+                                .transform(transformation))
+                        .into(ivName);
+//                Glide.with(ivName).load(bean.getImg()).into(ivName);
+            } else {
                 ivName.setVisibility(View.GONE);
                 tvTitle.setText(bean.getTitleName());
                 tvTitle.setTextColor(Color.parseColor(bean.getTitleColor()));
@@ -516,69 +570,48 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
 
         }
         List<GoodModuleDataBean.ListObj> goodList = new ArrayList<>();
-                if (list.size() > moveCount){
-            goodList.addAll(list.subList(0,moveCount));
-        }else {
+        if (list.size() > moveCount) {
+            goodList.addAll(list.subList(0, moveCount));
+        } else {
             goodList.addAll(list);
         }
-        if (goodList != null && goodList.size() > 0){
+        if (goodList != null && goodList.size() > 0) {
             List<DisplayWindowBannerDataBean> bannerList = new ArrayList<>();
-                for (int i = 0; i < goodList.size(); i++) {
-                    GoodModuleDataBean.ListObj obj = goodList.get(i);
-                    if (i % 2 == 0) {
-                        DisplayWindowBannerDataBean bd = new DisplayWindowBannerDataBean();
-                        bd.setPicUrl1(obj.getPicUrl());
-                        bd.setPrice1(obj.getPrice());
-                        bd.setId1(obj.getMpId());
-                        bannerList.add(bd);
-                    } else {
-                        DisplayWindowBannerDataBean bd = bannerList.get(i/2);
-                        bd.setPicUrl2(obj.getPicUrl());
-                        bd.setPrice2(obj.getPrice());
-                        bd.setId2(obj.getMpId());
-                    }
+            for (int i = 0; i < goodList.size(); i++) {
+                GoodModuleDataBean.ListObj obj = goodList.get(i);
+                if (i % 2 == 0) {
+                    DisplayWindowBannerDataBean bd = new DisplayWindowBannerDataBean();
+                    bd.setPicUrl1(obj.getPicUrl());
+                    bd.setPrice1(obj.getPrice());
+                    bd.setId1(obj.getMpId());
+                    bannerList.add(bd);
+                } else {
+                    DisplayWindowBannerDataBean bd = bannerList.get(i / 2);
+                    bd.setPicUrl2(obj.getPicUrl());
+                    bd.setPrice2(obj.getPrice());
+                    bd.setId2(obj.getMpId());
                 }
+            }
 
             Banner banner = v.findViewById(R.id.banner1);
             banner.setScrollTime(500);
             banner.setDelayTime(2000);
             banner.isAutoLoop(false);
             banner.setUserInputEnabled(false);
-                    /*banner.addOnPageChangeListener(new OnPageChangeListener() {
-                        @Override
-                        public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-                            *//*if (positionOffset < 0.5) {
-                                llValue.setAlpha(1 - positionOffset * 2);
-                            } else {
-                                llValue.setAlpha(positionOffset);
-                            }*//*
-                            //llValue.setAlpha(1-positionOffset);
-                        }
-
-                        @Override
-                        public void onPageSelected(int position) {
-                            *//*DisplayWindowBannerDataBean bean = (DisplayWindowBannerDataBean) banner.getAdapter().getData(position);
-                            setTextPrice(tvValue1, bean.getPrice1());
-                            setTextPrice(tvValue2, bean.getPrice2());
-                            setAlphaAnimation(llValue);*//*
-                        }
-
-                        @Override
-                        public void onPageScrollStateChanged(int state) {
-                            String s = state + "";
-                        }
-                    });*/
-            BannerItem2Adapter bannerItemAdapter = new BannerItem2Adapter(bannerList, link);
+            BannerItem2Adapter bannerItemAdapter = new BannerItem2Adapter(bannerList, bean, index);
             banner.setAdapter(bannerItemAdapter);
-            if (isScroll){
+            if (isScroll) {
                 this.bannerList.add(banner);
             }
         }
-        LinkBean finalLink = link;
+        MagicCubeDataBean finalBean = bean;
         v.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                LinkDataUtil.setLinkClick(mFragment, finalLink);
+                if (finalBean != null) {
+                    addPoint(BuriedPointConstant.type_view, index, finalBean.getTitleName(), finalBean.getLink());
+                    LinkDataUtil.setLinkClick(mFragment, finalBean.getLink());
+                }
             }
         });
         return v;
@@ -606,11 +639,13 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
     }
 
     class BannerItemAdapter extends BannerAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> {
-        private LinkBean link = null;
+        private MagicCubeDataBean magicCubeDataBean = null;
+        private int index;
 
-        public BannerItemAdapter(List<GoodModuleDataBean.ListObj> list, LinkBean link) {
+        public BannerItemAdapter(List<GoodModuleDataBean.ListObj> list, MagicCubeDataBean magicCubeDataBean, int index) {
             super(list);
-            this.link = link;
+            this.magicCubeDataBean = magicCubeDataBean;
+            this.index = index;
         }
 
         @Override
@@ -625,25 +660,29 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
 
         @Override
         public void onBindView(BaseViewHolderExt holder, GoodModuleDataBean.ListObj data, int position, int size) {
-            setTextPrice(holder.getView(R.id.tvValue),data.getPrice());
+            setTextPrice(holder.getView(R.id.tvValue), data.getPrice());
             RatioImageView imageView = holder.getView(R.id.ivImage);
-            Glide.with(mContext).load(data.getPicUrl()+"?eo-img.format=webp&eo-img.resize=w/"+ScreenUtil.dp2px(78)).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView);
+            Glide.with(mContext).load(data.getPicUrl() + getImageUrl() + getNearestEven(ScreenUtil.dp2px(78))).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView);
             imageView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    LinkDataUtil.setLinkClick(mFragment, link);
+                    if (magicCubeDataBean != null) {
+                        addPoint(BuriedPointConstant.type_view, index, magicCubeDataBean.getTitleName(), magicCubeDataBean.getLink());
+                        LinkDataUtil.setLinkClick(mFragment, magicCubeDataBean.getLink());
+                    }
                 }
             });
         }
+
         private void setTextPrice(TextView tv, String price) {
             tv.setTypeface(OtfUtil.getBogleBold());
             if (price != null && !price.isEmpty()) {
                 //String pri = String.format("%.2f", Float.valueOf(price));
                 String pri = PriceUtils.zHuan2(Double.parseDouble(price));
                 MySpannableString mySpan = new MySpannableString(mContext, "¥" + pri);
-                if (pri.contains(".")){
+                if (pri.contains(".")) {
                     mySpan.first("¥").size(10).first(pri.substring(pri.indexOf("."))).size(12);
-                }else {
+                } else {
                     mySpan.first("¥").size(10);
                 }
                 tv.setText(mySpan);
@@ -656,11 +695,13 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
     }
 
     class BannerItem2Adapter extends BannerAdapter<DisplayWindowBannerDataBean, BaseViewHolderExt> {
-        private LinkBean link = null;
+        private MagicCubeDataBean magicCubeDataBean = null;
+        private int index;
 
-        public BannerItem2Adapter(List<DisplayWindowBannerDataBean> list, LinkBean link) {
+        public BannerItem2Adapter(List<DisplayWindowBannerDataBean> list, MagicCubeDataBean magicCubeDataBean, int index) {
             super(list);
-            this.link = link;
+            this.magicCubeDataBean = magicCubeDataBean;
+            this.index = index;
         }
 
         @Override
@@ -678,26 +719,30 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             ConstraintLayout clItem = holder.getView(R.id.clItem);
             RatioImageView imageView1 = holder.getView(R.id.ivImage1);
             RatioImageView imageView2 = holder.getView(R.id.ivImage2);
-            setTextPrice(holder.getView(R.id.tvValue1),data.getPrice1());
-            setTextPrice(holder.getView(R.id.tvValue2),data.getPrice2());
-            Glide.with(mContext).load(data.getPicUrl1()+"?eo-img.format=webp&eo-img.resize=w/"+ScreenUtil.dp2px(78)).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView1);
-            Glide.with(mContext).load(data.getPicUrl2()+"?eo-img.format=webp&eo-img.resize=w/"+ScreenUtil.dp2px(78)).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView2);
+            setTextPrice(holder.getView(R.id.tvValue1), data.getPrice1());
+            setTextPrice(holder.getView(R.id.tvValue2), data.getPrice2());
+            Glide.with(mContext).load(data.getPicUrl1() + getImageUrl() + getNearestEven(ScreenUtil.dp2px(78))).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView1);
+            Glide.with(mContext).load(data.getPicUrl2() + getImageUrl() + getNearestEven(ScreenUtil.dp2px(78))).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView2);
             clItem.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    LinkDataUtil.setLinkClick(mFragment, link);
+                    if (magicCubeDataBean != null) {
+                        addPoint(BuriedPointConstant.type_view, index, magicCubeDataBean.getTitleName(), magicCubeDataBean.getLink());
+                        LinkDataUtil.setLinkClick(mFragment, magicCubeDataBean.getLink());
+                    }
                 }
             });
         }
+
         private void setTextPrice(TextView tv, String price) {
             tv.setTypeface(OtfUtil.getBogleBold());
             if (price != null && !price.isEmpty()) {
                 //String pri = String.format("%.2f", Float.valueOf(price));
                 String pri = PriceUtils.zHuan2(Double.parseDouble(price));
                 MySpannableString mySpan = new MySpannableString(mContext, "¥" + pri);
-                if (pri.contains(".")){
+                if (pri.contains(".")) {
                     mySpan.first("¥").size(10).first(pri.substring(pri.indexOf("."))).size(12);
-                }else {
+                } else {
                     mySpan.first("¥").size(10);
                 }
                 tv.setText(mySpan);
@@ -708,7 +753,6 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             }
         }
     }
-
 
 
     private void setAlphaAnimation(View view) {

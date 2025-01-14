@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -30,11 +29,11 @@ import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentGoodsDetailBinding;
 import cn.walmart.app.shimmerlayout.Skeleton;
 import cn.walmart.app.shimmerlayout.SkeletonScreen;
-import cn.walmart.app.wemcart.fragment.CartContainerFragment;
 import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.AddCartEvent;
 import cn.walmart.app.wemmodel.event.AddCartSuccessEvent;
-import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemother.coupon.event.OnCouponDetailPauseEvent;
 import cn.walmart.app.wemother.goods.detail.module.ModuleFeature;
@@ -46,6 +45,9 @@ import cn.walmart.app.wemother.goods.detail.widget.StandardBottomSheet;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemutil.AddToCartAnimator;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class GoodsDetailFragment extends HyperBaseFragment {
@@ -57,6 +59,8 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     private int appBarHeight, dividerHeight;
     private int scrollPosition = 0;
     private int smoothScrollPosition = -1;
+    private boolean isFirst = true;
+    private ParamExt paramExt = new ParamExt();
 
     public static void startFragment(SupportFragment supportFragment, String goodsId) {
         GoodsDetailFragment fragment = new GoodsDetailFragment();
@@ -88,9 +92,11 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         super.onViewCreated(view, savedInstanceState);
         EventBus.getDefault().register(this);
     }
+
     private SkeletonScreen skeletonScreen;
+
     //骨架屏
-    private void starShimmerLayout(){
+    private void starShimmerLayout() {
 //        StatusTopBar(true);
         skeletonScreen = Skeleton.bind(binding.nestedScrollView)
                 .load(R.layout.layout_goodsdetail_layout_skeleton)
@@ -136,7 +142,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             binding.moduleReviews.getRoot().setVisibility(!it.getData().isEmpty() ? View.VISIBLE : View.GONE);
             Objects.requireNonNull(binding.tabLayout.getTabAt(1))
                     .view.setVisibility(!it.getData().isEmpty() ? View.VISIBLE : View.INVISIBLE);
-            if(skeletonScreen!=null){
+            if (skeletonScreen != null) {
                 skeletonScreen.hide();
             }
         });
@@ -144,12 +150,14 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             binding.nestedScrollView.setVisibility(it ? View.VISIBLE : View.INVISIBLE);
             binding.clBottomLayout.setVisibility(it ? View.VISIBLE : View.INVISIBLE);
             binding.layoutNetworkError.getRoot().setVisibility(it ? View.GONE : View.VISIBLE);
-            if(skeletonScreen!=null){
+            if (skeletonScreen != null) {
                 skeletonScreen.hide();
             }
         });
         viewModel.productVO.observe(this, it -> {
+
             if (binding == null) return;
+
             if (it.canSale != null && it.canSale == 0) {
                 binding.btnAddCart.setEnabled(false);
                 binding.btnAddCart.setText("商品已下架");
@@ -162,25 +170,35 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             }
         });
         viewModel.fetchProductInfo(getGoodsId());
+
+        viewModel.paramEXt.observeForever(paramExt -> {
+            getParamExt().setUpc_name(paramExt.getUpc_name());
+            getParamExt().setUpc_type(paramExt.getUpc_type());
+            getParamExt().setUpc_biztype(paramExt.getUpc_biztype());
+            getParamExt().setSpu_id(paramExt.getSpu_id());
+            getParamExt().setSpu_name(paramExt.getSpu_name());
+
+        });
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onEvent(OnCouponDetailPauseEvent event) {
-        if(event.isFromGoodsDetail){
-            if(product!=null){
+        if (event.isFromGoodsDetail) {
+            if (product != null) {
                 product.showCouponBottomSheet();
             }
         }
     }
 
     private ModuleProduct product;
+
     private void initView() {
 
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("商品"));
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("评价"));
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("详情"));
 
-        product=new ModuleProduct(this, viewModel, binding.moduleProduct);
+        product = new ModuleProduct(this, viewModel, binding.moduleProduct);
         new ModuleReviews(this, viewModel, binding.moduleReviews);
         new ModuleFeature(this, viewModel, binding.moduleFeature);
 
@@ -276,17 +294,25 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             } else {
                 startActivity(new Intent(getContext(), LoginActivity.class));
             }
+            getParamExt().setComponent_id("product_details_add_to_cart");
+            getParamExt().setComponent_name("商详页加车");
+
+//            getParamExt().setSpu_id(paramExt.getSpu_id());
+//            getParamExt().setSpu_name(paramExt.getSpu_name());
+
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.name_add_to_cart, BuriedPointConstant.name_add_to_cart, getParamExt(), getPath());
+
         });
         binding.viewCartIcon.setOnClickListener(v -> {
             if (AccountHelper.getInstance().isLogin()) {
-               popTo(MainFragment.class, false);
+                popTo(MainFragment.class, false);
                 EventBus.getDefault().post(new TabBarEvent()
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
                         .setIndex(MainFragment.TAB_INDEX_CART));
 //                start(CartContainerFragment.newInstance());
 
-            }else{
+            } else {
                 startActivity(new Intent(getContext(), LoginActivity.class));
             }
         });
@@ -299,7 +325,8 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         addToCartAnimator.startAnimation(
                 binding.btnAddCart,
                 R.drawable.bg_0787f3,
-                () ->{} ,
+                () -> {
+                },
                 AddToCartAnimator.TYPE_DETAIL
         );
     }
@@ -314,7 +341,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 //            showToast("新人价商品限购" + viewModel.productVO.getValue().hermesStockNum.intValue() + "件，超出将以原价加入购物车");
         }
         // 加车成功再显示动画
-        viewModel.addCart(getGoodsId(), viewModel.standardUI.getValue()==null?1:viewModel.standardUI.getValue().step.getValue());
+        viewModel.addCart(getGoodsId(), viewModel.standardUI.getValue() == null ? 1 : viewModel.standardUI.getValue().step.getValue());
     }
 
     private void updateTabSelection(int scrollY) {
@@ -352,13 +379,37 @@ public class GoodsDetailFragment extends HyperBaseFragment {
                 .statusBarDarkFont(true)
                 .init();
         GSYVideoManager.onResume();
+
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), getParamExt());
     }
 
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
         GSYVideoManager.onPause();
+        isFirst = false;
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), getParamExt());
     }
+
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.path = BuriedPointConstantPath.goodsDetail;
+        path.pageId = getGoodsId();
+        path.pageName = "商品详情页";
+
+        return path;
+
+    }
+
+    public ParamExt getParamExt() {
+        if (paramExt == null) {
+            paramExt = new ParamExt();
+            paramExt.setUpc(getGoodsId());
+        }
+        return paramExt;
+    }
+
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onAddCartEvent(AddCartEvent event) {

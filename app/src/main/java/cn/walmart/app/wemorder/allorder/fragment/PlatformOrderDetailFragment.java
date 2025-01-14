@@ -1,14 +1,11 @@
 package cn.walmart.app.wemorder.allorder.fragment;
 
 import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CALL_PHONE;
-import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CAMERA;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ClipData;
 import android.content.Context;
-import android.content.pm.ActivityInfo;
-import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -26,7 +23,6 @@ import android.util.Base64;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -41,8 +37,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.core.content.ContextCompat;
-import androidx.core.text.HtmlCompat;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -56,15 +50,10 @@ import com.amap.api.maps2d.model.BitmapDescriptorFactory;
 import com.amap.api.maps2d.model.LatLng;
 import com.amap.api.maps2d.model.Marker;
 import com.amap.api.maps2d.model.MarkerOptions;
-import com.amap.api.maps2d.model.Text;
-import com.amap.api.maps2d.model.TextOptions;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.request.target.SimpleTarget;
-import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
@@ -74,9 +63,6 @@ import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.wanglu.photoviewerlibrary.PhotoViewer;
-import com.zhihu.matisse.Matisse;
-import com.zhihu.matisse.MimeType;
-import com.zhihu.matisse.internal.entity.CaptureStrategy;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -93,20 +79,16 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.HttpObserver;
-import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.databinding.PlatformOrderDetailFragmentBinding;
-import cn.walmart.app.wemcart.bean.PlusVipBean;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.AddCartReq;
-import cn.walmart.app.wemmodel.CartAdSourceBean;
 import cn.walmart.app.wemmodel.ShareData;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemmodel.ShareInfoBean;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.OrderButtonEvent;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
@@ -119,48 +101,29 @@ import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
 import cn.walmart.app.wemorder.allorder.bean.SoVerificationCodeBean;
 import cn.walmart.app.wemorder.allorder.fragment.Invoicing.InvoicingNewFragment;
 import cn.walmart.app.wemorder.allorder.fragment.Invoicing.LookInvoiceFragment;
-import cn.walmart.app.wemorder.order.aftersales.bean.AfterSalesBean;
 import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSaleDetailsFragment;
-import cn.walmart.app.wemorder.order.aftersales.fragment.ApplyAfterSaleFragment;
-import cn.walmart.app.wemorder.order.aftersales.fragment.ApplyRefundFragment;
 import cn.walmart.app.wemorder.order.aftersales.fragment.ApplySaleListsFragment;
-import cn.walmart.app.wemorder.order.aftersales.fragment.OrderRelationAfterSalesListFragment;
-import cn.walmart.app.wemorder.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.wemorder.order.comment.fragment.AddToCommentFragment;
-import cn.walmart.app.wemorder.order.o2ohome.model.JiJiBaoBean;
 import cn.walmart.app.wemorder.order.platform.bean.CancelOrderReason;
-import cn.walmart.app.wemorder.order.platform.bean.ExpressDeliveryInfoBean;
-import cn.walmart.app.wemorder.order.platform.bean.PackageInfoBean;
 import cn.walmart.app.wemorder.order.platform.bean.ReturnAgainCartDataBean;
 import cn.walmart.app.wemorder.order.platform.bean.ShopMessageDataBean;
 import cn.walmart.app.wemorder.order.platform.dialog.CancelOrderReasonDialog;
-import cn.walmart.app.wemother.floor.bean.LotteryListBean;
-import cn.walmart.app.wemother.globalshop.GlobalShopFragment;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
-import cn.walmart.app.wemother.group.GroupFragment;
-import cn.walmart.app.wemother.group.bean.ShareRequestItem;
-import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.wemother.login.bean.UserInfoBean;
 import cn.walmart.app.wemother.pay.bean.PaymentResultPopBean;
-import cn.walmart.app.wemother.shop.fragment.ArrivalShopCmsFragment;
-import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.BigDecimalUtils;
-import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.DateUtil;
-import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.GetBitmapUtil;
 import cn.walmart.app.wemutil.GlideUtils;
-import cn.walmart.app.wemutil.NewGlideEngine;
 import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.PriceUtils;
-import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ShareWXHelper;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemutil.constant.Constant;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.JudgeNestedScrollView;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
@@ -171,15 +134,12 @@ import cn.walmart.app.wemwidget.adapter.BaseRVAdapter;
 import cn.walmart.app.wemwidget.adapter.holder.BaseViewHolder;
 import cn.walmart.app.wemwidget.dialog.PrivacyPolicyDialog;
 import cn.walmart.app.wemwidget.popup.ContactPopup;
-import cn.walmart.app.wemwidget.popup.LogisticsTracePopup;
 import cn.walmart.app.wemwidget.popup.PaymentPopup;
-import cn.walmart.app.wemwidget.popup.PromptReceiveRedEnvelopePopup;
 import cn.walmart.app.wemwidget.popup.ShareNavPopup;
 import cn.walmart.app.wemwidget.popup.TurntablePopup;
 import cn.walmart.app.wemwidget.timber.TimerWidget;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 import pub.devrel.easypermissions.EasyPermissions;
 import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
@@ -354,12 +314,10 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
     OrderListBean.Data detailInfo;
     private String shopKfId;//客服id
     private String orderId;//订单id
-    private String captainMobile;//团长电话
     private final int operateType = 0;//订单类型
     private String extField1;//配送方式 1-极速达 2-准时达 3-全城配
     private long storeId;//店铺id
 
-    private int getType;
 
     private boolean isGroup;
 
@@ -388,6 +346,8 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
     TextView tv_jiaoyimendian;
     @BindView(R.id.iv_MenDianIcon)
     ImageView iv_MenDianIcon;
+
+    boolean isFirst=true;
 
     private PlatformOrderDetailFragmentBinding binding;
 
@@ -418,6 +378,18 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_ORDER_CODE, orderCode);
         bundle.putBoolean(EXTRA_ORDER_GROUP, isGroup);
+        PlatformOrderDetailFragment fragment = new PlatformOrderDetailFragment();
+        fragment.setArguments(bundle);
+
+        return fragment;
+    }
+    public static PlatformOrderDetailFragment newInstanceMD(String orderCode, boolean isGroup,String referPath,String referPageName) {
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_ORDER_CODE, orderCode);
+        bundle.putBoolean(EXTRA_ORDER_GROUP, isGroup);
+        bundle.putString("referPath", referPath);
+        bundle.putString("referPageName", referPageName);
+
         PlatformOrderDetailFragment fragment = new PlatformOrderDetailFragment();
         fragment.setArguments(bundle);
 
@@ -463,8 +435,6 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
     ,R.id.tv_shanchudingdan,R.id.tv_shenqingshou,R.id.tv_ZaiCiOpen,R.id.btn_GouPingJBtn,R.id.iv_MenDianIcon})
     void onClick(View view) {
         switch (view.getId()) {
-
-
             case R.id.tv_dh:
                 //店铺导航
                 if (detailInfo.getOrders().get(0).getSoCommunityGroupon().getLat() != null && detailInfo.getOrders().get(0).getSoCommunityGroupon().getLng() != null) {
@@ -611,7 +581,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
                 }
                 break;
             case R.id.btn_GouPingJBtn://去评价
-                start(ToEvaluateShopFragment.newInstance(orderCode,""+detailInfo.getStoreId()));
+                start(ToEvaluateShopFragment.newInstance(orderCode,""+detailInfo.getStoreId(),BuriedPointConstantPath.Detail,"订单详情"));
 
                 break;
             case R.id.tv_shenqingshou://申请售后
@@ -673,7 +643,6 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
     }
     //门店信息
     private void getShopData(String storeId){
-        showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getShopMessageData(storeId)
@@ -804,7 +773,6 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         popupWindowCall.showAtLocation(getActivity().findViewById(R.id.all_linyout),
                 Gravity.BOTTOM, 0, 0);
     }
-
     private PopupWindow popupWindowCard;
     private int isxuanzheShop;
     //再次购买
@@ -1129,6 +1097,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
     String topPoster;
 
 
+
     private void copy(String text) {
         try {
             android.content.ClipboardManager cmb = (android.content.ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
@@ -1336,7 +1305,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         ns_info.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() {
             @Override
             public void onScrollChange(NestedScrollView v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
-                if(map_Newview.getVisibility()==View.VISIBLE){
+                if(map_Newview!=null&&map_Newview.getVisibility()==View.VISIBLE){
                     if(detailInfo!=null&&detailInfo.getOrderStatus()==1060){
                         // 这里可以添加你的逻辑代码
                         // 例如，检查scrollY值来判断NestedScrollView是否滑动到顶部或底部
@@ -1378,6 +1347,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         recy_imageView.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.HORIZONTAL,false));
         getGoodList();
     }
+
     private UiSettings uiSettings;
     private void initMapView(){
         if (aMap == null) {
@@ -1676,6 +1646,41 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
 
 
     /**
+     * 进入页面上报
+     */
+    private String order_status;
+
+    private void upStarEventPoint(){
+        if(getPreFragment()!=null){
+            referPageUrl=getPreFragment().getClass().getName();
+        }
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(orderCode);
+        paramExt.setOrder_status(order_status);
+        Path path=getPath();// 前向页面ID
+        Log.d("===进入上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,path,paramExt);
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        upEndEventPoint();
+    }
+    /**
+     * 页面离开上报
+     */
+    private void upEndEventPoint(){
+        isFirst=false;
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(orderCode);
+        paramExt.setOrder_status(order_status);
+
+        Path path=getPath();
+        Log.d("===离开上报传参==",new Gson().toJson(paramExt)+"=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageLeavePoint(path,paramExt);
+    }
+    /**
      * 订单详情数据绑定
      *
      * @param result 接口数据对象
@@ -1685,7 +1690,8 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
 
         final BaseViewHolderExt helper = new BaseViewHolderExt(getRootView());
         final List<OrderListBean.Orders> ordersBeanList = result.getOrders();
-
+        order_status=result.getOrderStatus()+"";
+        upStarEventPoint();
         binding.titleStatus.setText(result.getOrderStatusStr());
         //  //orderStatus: 1010待支付  1050待发货  1060已发货  1070待评价 1999已完成 9000已取消
         binding.actionBtns.btnCancelOrder.setVisibility(View.GONE);
@@ -1892,6 +1898,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         extField1=result.getExtField1();
 //        operateType = result.getProductOperateType().getOperateType();
         storeId = result.getStoreId();
+//        orderArrivalTime();
 
         tv_shop.setText(result.getStoreName());
 
@@ -2073,7 +2080,6 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
 
             }
         }
-        Log.d("====LogisticFlag==","=="+result.getHiddenLogisticFlag());
         if(result.getHiddenLogisticFlag()==1){//是否隐藏物流轨迹  1-是 0-否
             binding.viewDelivery.rootLayout.setVisibility(View.GONE);
         }
@@ -2085,20 +2091,6 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         } else {
             helper.getView(R.id.ll_duct).setVisibility(View.GONE);
         }
-
-
-
-        if ("5".equals(extField4)) {
-            helper.setGone(R.id.tv_label_pickup, true);
-            if ("24".equals(ordersBean.getOrderDeliveryMethodId())) {
-                helper.setText(R.id.tv_label_pickup, "自提团");
-            } else {
-                helper.setText(R.id.tv_label_pickup, "快递团");
-            }
-        } else {
-            helper.setGone(R.id.tv_label_pickup, false);
-        }
-
 
         if (result.getOrderSource() == 6) {
             shop_type_points.setVisibility(View.VISIBLE);
@@ -2186,6 +2178,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         if (isJdStore) {
             btn_apply_refund.setText("申请售后");
         }
+
         if(result.getOrderStatus()==1060){
             rl_buttomView.setVisibility(View.GONE);
         }else {
@@ -2281,7 +2274,12 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
                                     .icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
                                             .decodeResource(getResources(), R.mipmap.qishou_iconse_ss)))
                                     .draggable(true));
-                             marker1.setTitle("距离您"+ result.data.distince+"米");
+                            if(result.data.distince>=1000){
+                                double juli=result.data.distince/1000;
+                                marker1.setTitle("距离您"+ PriceUtils.zHuan2String(juli+"")+"km");
+                            }else {
+                                marker1.setTitle("距离您"+ result.data.distince+"米");
+                            }
                             marker1.showInfoWindow();
                             aMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(result.data.latitude,
                                     result.data.longitude), 15));
@@ -2397,7 +2395,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    Log.d("====物流信息=2=",""+result);
+                    Log.d("====物流信息=2=",""+new Gson().toJson(result));
                     if (result != null && result.code.equals("0")) {
                         tv_peisongren_desc.setText("快递公司："+result.data.orderInfoDelivery.deliverySheetCompanyName);
                         if(result.data.logisticsStatusLogs.size()>0){
@@ -2442,7 +2440,6 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
                     Log.d("====物流信息=getMessage=", throwable.getMessage());
                 });
     }
-
 
 
 
@@ -2595,7 +2592,9 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
                                     Log.d("====","==取消=="+result.getMessage()+"=="+result.getData());
                                     hideLoading();
                                     if(!isCheckedAdd){
-                                        showToast(result.getMessage());
+//                                        showToast(result.getMessage());
+                                        showToast("订单已取消");
+
                                     }
                                     getGoodList();
                                 }, throwable -> {
@@ -2708,8 +2707,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
                 tv_qiqtianwuliyou.setVisibility(View.GONE);
             }
             TextView tv_quehuoMS=helper.getView(R.id.tv_quehuoMS);
-            Log.d("==getLeakGoodsStr=","=="+item.getLeakGoodsStr());
-            if(!TextUtils.isEmpty(item.getLeakGoodsStr())){
+            if(!TextUtils.isEmpty(item.getLeakGoodsStr())){//商品缺货描述
                 tv_quehuoMS.setVisibility(View.VISIBLE);
                 String textcon[]=item.getLeakGoodsStr().split("￥");
                 SpannableString spannableString = new SpannableString(item.getLeakGoodsStr());
@@ -2739,9 +2737,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
 
             helper.setText(R.id.tv_sale_price, "￥" + PriceUtils.zHuan2(item.getProductPriceSale()));
 
-            RecyclerView rv_consume_promise_list = helper.getView(R.id.rv_consume_promise_list);
             helper.setVisible(R.id.tv_standards_desc, item.getStandard() != null);
-
 
             if (TextUtils.isEmpty(item.getCheckProductAttr())) {
                 helper.setText(R.id.tv_standards_desc, item.getStandard());
@@ -2831,7 +2827,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
 //                        start(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
                         start(NewAfterSalesFragment.newInstance(merchantCode));
                     }else {
-                        start(AfterSaleDetailsFragment.newInstance(item.getReturnIds().get(0)));
+                        start(AfterSaleDetailsFragment.newInstance(item.getReturnIds().get(0),BuriedPointConstantPath.Detail,"订单详情"));
                     }
 
 
@@ -2937,6 +2933,68 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         }
     }
 
+    public Bitmap Rfile2Bitmap() {
+        //修改R.drawable.pic为你自己的文件即可
+        if (operateType == 0) {
+            return BitmapFactory.decodeResource(getResources(), R.mipmap.loading_logo);//此处实现文件类型的转换
+        } else {
+            return BitmapFactory.decodeResource(getResources(), R.mipmap.loading_more_icon);//此处实现文件类型的转换
+        }
+    }
+
+
+    //分享图片/分享店铺（需要自己设置对应的图片内容）
+    public void showPlaybillPopup(Bitmap bitmap) {
+        final QuickPopup quickPopup = QuickPopupBuilder.with(getContext())
+                .contentView(R.layout.popup_share_order_customer_service)
+                .config(new QuickPopupConfig()
+                        .withClick(R.id.ly_wechat_friend, v -> {
+
+                            if (bitmap != null) {
+                                ShareWXHelper.getInstance().shareImage(getContext(), SendMessageToWX.Req.WXSceneSession, bitmap);
+                            }
+                        }, true)
+                        .withClick(R.id.ly_wechat_moments, v -> {
+                            if (bitmap != null) {
+                                ShareWXHelper.getInstance().shareImage(getContext(), SendMessageToWX.Req.WXSceneTimeline, bitmap);
+                            }
+
+                        }, true)
+                        .withClick(R.id.ll_customer_service_bg, null, true)
+                        .withDismissAnimation(SimpleAnimationUtils.getDefaultScaleAnimation(false))
+                        .withShowAnimation(SimpleAnimationUtils.getDefaultScaleAnimation(true))
+                        .dismissOnOutSideTouch(true)
+                )
+                .show();
+
+
+        //设置海报图片内容
+        ImageView billPic = quickPopup.findViewById(R.id.iv_playbill_image);
+        if (bitmap != null) {
+            billPic.setImageBitmap(bitmap);
+        }
+        //赋值海报bitmap
+        //playbillBitmap = “xxx”;
+
+        // 保存图片
+        quickPopup.findViewById(R.id.ly_save_playbill).setOnClickListener(v -> {
+
+            final View playbillLy = quickPopup.findViewById(R.id.iv_playbill_image);
+
+            playbillLy.setDrawingCacheEnabled(true);
+            playbillLy.buildDrawingCache();
+
+            Bitmap getBitmap = Bitmap.createBitmap(playbillLy.getDrawingCache());
+            playbillLy.setDrawingCacheEnabled(false);
+
+            GetBitmapUtil.saveImageToGallery(getBitmap);
+
+            ToastUtil.alert(getContext(), "保存到相册成功");
+
+            quickPopup.dismiss();
+        });
+    }
+
 
     public String getNum(int num) {
         if (num == 0) {
@@ -2981,4 +3039,18 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         dialog.show();
     }
 
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.Detail; // 页面主路径
+        path.pageName="订单详情"; // 页面名称
+        path.pageId=orderCode; // 页面ID
+        path.referPageUrl=""+referPageUrl; // 前向页面路径
+        path.referPath=""+referPath; // 前向页面主路径
+        path.referPageName=""+referPageName; // 前向页面名称
+        path.referPageId=""+referPageId; // 前向页面ID
+
+        return path;
+    }
 }

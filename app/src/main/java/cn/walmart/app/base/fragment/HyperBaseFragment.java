@@ -19,9 +19,8 @@ import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import io.reactivex.Observable;
 import io.reactivex.subjects.BehaviorSubject;
-import me.yokeyword.fragmentation.SupportFragment;
 
-public abstract class HyperBaseFragment extends SupportFragment implements LifecycleProvider<FragmentEvent> {
+public abstract class HyperBaseFragment extends PathBaseFragment implements LifecycleProvider<FragmentEvent> {
 
     private final BehaviorSubject<FragmentEvent> lifecycleSubject = BehaviorSubject.create();
 

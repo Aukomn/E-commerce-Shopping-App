@@ -55,6 +55,9 @@ public class CategoryProductsPriceEntity implements Serializable {
     // 只有满减
     public List<OptionTag> optionTagList;
 
+    public String spuId;
+    public String spuName;
+
     public List<GoodModuleDataBean.ListObj.ScriptBean> getScripts() {
         return scripts;
     }

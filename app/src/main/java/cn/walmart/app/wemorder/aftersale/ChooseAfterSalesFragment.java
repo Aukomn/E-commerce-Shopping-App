@@ -1,7 +1,5 @@
 package cn.walmart.app.wemorder.aftersale;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
+
 import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CAMERA;
 
 import android.Manifest;
@@ -35,6 +33,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
@@ -79,10 +78,11 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.location.CurrentAddressInfo;
 import cn.walmart.app.wemorder.aftersale.adapter.ChooseAfterSalesAdapter;
 import cn.walmart.app.wemorder.aftersale.adapter.SelectPicAdapter;
-import cn.walmart.app.wemorder.allorder.ToEvaluateShopFragment;
 import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
 import cn.walmart.app.wemorder.allorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.wemorder.allorder.bean.MyreverseordercenterRequest;
@@ -101,6 +101,8 @@ import cn.walmart.app.wemutil.NewGlideEngine;
 import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import io.reactivex.Observable;
 import io.reactivex.Observer;
@@ -166,6 +168,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
     private AddressViewModel mAddressViewModel;
     String returnFlag;
     Uri photoUri;
+    boolean isFirst=true;
 
     @Override
     protected int getLayoutId() {
@@ -190,7 +193,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
     public static final String RETURNFLAG = "returnFlag";
     public static final String extField1O = "extField1Order";
     public   String extField1Order="" ;
-
+    private String orderCode;
 
     public static ChooseAfterSalesFragment newInstance(String orderCode, String selectresult, String storeId, String returnFlag ,String extField1) {
         Bundle bundle = new Bundle();
@@ -216,6 +219,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
         if (!EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().register(this);
         }
+        orderCode= getArguments().getString(EXTRA_ORDER_CODE);
         storeaAddressDialog = new StoreaAddressDialog(requireContext());
         iv_goback.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -567,7 +571,9 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
                     return;
                 }
                 if (type.equals("3") && goodsReturnType.isEmpty()) {
-                    showToast("请选择退货方式");
+                    showToast("请选择前往门店或上门取货");
+                    recyclerview.scrollToPosition(chooseAfterSalesAdapter.getItemCount()-1);
+
                     return;
                 }
 
@@ -663,11 +669,12 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
                             try {
                                 hideLoading();
                                 String results = result.string();
-                                Log.v("====myreverseo", "myreverseordercenterRequest=" + results);
+                                Log.v("====售后申请==", "myreverseordercenterRequest=" + results);
                                 if (!TextUtils.isEmpty(results)) {
                                     MyreverseordercenterBean commonResultBean = new Gson().fromJson(results, MyreverseordercenterBean.class);
                                     if (commonResultBean.getCode().equals("0")) {
-                                        startWithPop(AfterSaleDetailsFragment.newInstance(commonResultBean.getData().get(0)));
+                                        showToast("提交成功，请耐心等待处理");
+                                        startWithPop(AfterSaleDetailsFragment.newInstance(commonResultBean.getData().get(0),BuriedPointConstantPath.serviceApply,"申请售后"));
                                     } else {
                                         showToast(commonResultBean.getMessage());
                                     }
@@ -696,12 +703,43 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
         mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
         storeInfo();
         getmyorderdetailOrderCode();
+        upStarEventPoint();
+    }
+    /**
+     * 进入页面上报
+     */
+    private void upStarEventPoint(){
+        if(getPreFragment()!=null){
+            referPageUrl=getPreFragment().getClass().getName();
+        }
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(orderCode);
+        Path path=getPath();
+        Log.d("===进入上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,path,paramExt);
+
+    }
+    @Override
+    public void onStop() {
+        super.onStop();
+        upEndEventPoint();
+    }
+    /**
+     * 页面离开上报
+     */
+    private void upEndEventPoint(){
+        isFirst=false;
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(orderCode);
+        Path path=getPath();
+        Log.d("===离开上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageLeavePoint(path,paramExt);
+
     }
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void updateRecyImage(ImageLocalMedia event) {
         if(event!=null&&event.isImageShow()){
             List<LocalMedia> localList=event.getSelectList();
-            Log.d("====回掉==","=333="+localList.size());
             for (int img=0;img<localList.size();img++) {
                 doUploadPhoto(localList.get(img).getUriPath());
             }
@@ -885,7 +923,6 @@ private List<Uri> mCurrentSelecteduri = new ArrayList<>();//图片集合
             ImageLocalMedia imageLocalMedia = new ImageLocalMedia(true);
             List<LocalMedia> localList = new ArrayList<>();
             mCurrentSelecteduri = Matisse.obtainResult(data);
-            Log.d("====回掉==", "=222=" + mCurrentSelecteduri.size());
             for (Uri uripath : mCurrentSelecteduri) {
 //                LocalMedia localMedia = new LocalMedia();
 //                localMedia.setUriPath(uripath);
@@ -953,7 +990,6 @@ private List<Uri> mCurrentSelecteduri = new ArrayList<>();//图片集合
                         }
                     }
                     selectPicAdapter.setList(returnPicList);
-                    hideLoading();
                 }, throwable -> {
                     DialogUtil.dismissLoadingDialog();
                     ToastUtil.alert(getContext(), throwable.getMessage());
@@ -1091,5 +1127,20 @@ private List<Uri> mCurrentSelecteduri = new ArrayList<>();//图片集合
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         EasyPermissions.onRequestPermissionsResult(requestCode,permissions,grantResults,this);
+    }
+
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.serviceApply; // 页面主路径
+        path.pageName="售后申请"; // 页面名称
+        path.pageId=""+orderCode; // 页面ID
+        path.referPageUrl=""+referPageUrl; // 前向页面路径
+        path.referPath=""+referPath; // 前向页面主路径
+        path.referPageName=""+referPageName; // 前向页面名称
+        path.referPageId=""+referPageId; // 前向页面ID
+
+        return path;
     }
 }

@@ -15,7 +15,7 @@
         android:background="@mipmap/ic_category_select_bg"
         android:padding="@dimen/dp_3"
         android:scaleType="centerCrop"
-        android:src="@mipmap/ic_launcher" />
+        android:src="@drawable/wem_image_product_placeholder" />
 
     <CheckedTextView
         android:id="@+id/tv_title"

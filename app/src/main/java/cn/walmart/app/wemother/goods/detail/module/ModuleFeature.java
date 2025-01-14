@@ -12,6 +12,7 @@ import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.ModuleFeatureBinding;
 import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.ScreenUtils;
 
 public class ModuleFeature {
 
@@ -66,7 +67,7 @@ public class ModuleFeature {
             if (!TextUtils.isEmpty(viewModel.productInfoVO.getValue().specialProductDescUrl)) {
                 builder.append(String.format(Locale.getDefault(), "<div style=\"font-size: "
                         + ScreenUtil.dp2px(6)
-                        + "px; color: rgb(136, 142, 145);\"><b>%s</b></div>", viewModel.productInfoVO.getValue().specialProductDescUrl));
+                        + "px; color: rgb(136, 142, 145);\"><b>%s</b></div>", viewModel.productInfoVO.getValue().specialProductDescUrl+"?eo-img.format=webp"  + "&eo-img.resize=w/" + ScreenUtils.getScreenWidthNew()));
                 binding.groupGoodsFeature.setVisibility(View.VISIBLE);
             }
 

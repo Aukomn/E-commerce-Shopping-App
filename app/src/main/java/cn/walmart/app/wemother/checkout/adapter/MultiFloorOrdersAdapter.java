@@ -262,7 +262,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         TextView tvGoodsCount = helper.getView(R.id.tv_goods_count);
         TextView tv_return_goods_type = helper.getView(R.id.tv_return_goods_type);
         tv_multi_count.setText("共" + num + "件");
-        tv_multi_goods_price.setText("￥"+PriceUtils.zHuan22(item.productOriginalAmount));
+        tv_multi_goods_price.setText("￥"+PriceUtils.zHuan2(item.productOriginalAmount));
         if (productList != null && productList.size() > 1) {
             //多商品类表信息
             DataHolder.getInstance().setProductList(productList);

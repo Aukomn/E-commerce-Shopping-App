@@ -31,12 +31,15 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.amap.api.maps2d.model.LatLng;
 import com.azhon.appupdate.utils.LogUtil;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
@@ -53,6 +56,7 @@ import org.json.JSONObject;
 
 import java.net.URISyntaxException;
 import java.text.DecimalFormat;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -64,9 +68,15 @@ import cn.walmart.app.wemcategory.CategoryBackFragment;
 import cn.walmart.app.wemhome.bean.StoreIdTypeBean;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.wemmembercode.MemberCodeFragment;
+import cn.walmart.app.wemmodel.EntryTerm;
 import cn.walmart.app.wemmodel.JsRO;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.SignEntry;
+import cn.walmart.app.wemmodel.buriedpoint.ActivityInfo;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.PayEvent;
+import cn.walmart.app.wemmodel.viewmodel.PrivacyViewModel;
 import cn.walmart.app.wemorder.order.o2ohome.fragment.UserAgreementInfoFragment;
 import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemother.MyCouponFragment;
@@ -74,9 +84,12 @@ import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.pay.PaymentHelper;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.MyWebView;
 import cn.walmart.app.wemwidget.dialog.AskDialog;
+import cn.walmart.app.wemwidget.dialog.PrivacyBigRoundDialog;
 import cn.walmart.app.wemwidget.popup.PermissionExplainPopup;
 import me.yokeyword.fragmentation.SupportFragment;
 import pub.devrel.easypermissions.EasyPermissions;
@@ -94,7 +107,13 @@ public class H5WebFragment extends BaseFragment {
     private static final int REQUEST_CODE_OPEN_GPS = 2;
     private int mLocationError;
 
+    private static boolean requireUpdate;
     PermissionExplainPopup permissionExplainPopup;
+
+    private String prize_level;
+    private String promotionId;
+    private String promotionName;
+    private String promotionType;
 
     public static H5WebFragment getInstance(String url) {
         H5WebFragment h5MapFragment = new H5WebFragment();
@@ -106,6 +125,7 @@ public class H5WebFragment extends BaseFragment {
 
     private MyWebView webView;
     private RelativeLayout ly_title_bar;
+
 
     @Override
     protected int getLayoutId() {
@@ -124,6 +144,35 @@ public class H5WebFragment extends BaseFragment {
         ly_title_bar = findViewById(R.id.ly_title_bar);
         if (url.contains("/pages/activity/lucky-turntable")) {
             ly_title_bar.setVisibility(View.GONE);
+
+            ParamExt paramExt = new ParamExt();
+            List<ActivityInfo> activityInfoList = new ArrayList<>();
+            ActivityInfo activityInfo = new ActivityInfo();
+            activityInfo.setActivity_id(promotionId);
+            activityInfo.setActivity_name(promotionName);
+            activityInfo.setActivity_type(promotionType);
+            activityInfoList.add(activityInfo);
+            paramExt.setActivity_info(activityInfoList);
+            paramExt.setPrize_level(StringUtil.isEmpty(prize_level) ? "" : prize_level);
+            BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
+
+        }
+    }
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        if (url.contains("/pages/activity/lucky-turntable")) {
+            ParamExt paramExt = new ParamExt();
+            List<ActivityInfo> activityInfoList = new ArrayList<>();
+            ActivityInfo activityInfo = new ActivityInfo();
+            activityInfo.setActivity_id(promotionId);
+            activityInfo.setActivity_name(promotionName);
+            activityInfo.setActivity_type(promotionType);
+            activityInfoList.add(activityInfo);
+            paramExt.setActivity_info(activityInfoList);
+            paramExt.setPrize_level(StringUtil.isEmpty(prize_level) ? "" : prize_level);
+            BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), paramExt);
         }
     }
 
@@ -172,6 +221,10 @@ public class H5WebFragment extends BaseFragment {
 
         getPhoneInfo();
 
+        if (url.contains("/pages/activity/lucky-turntable")) { //大转盘，特殊处理
+            showBigRound(url, H5WebFragment.this);
+        }
+
     }
 
     String deviceId;
@@ -214,9 +267,6 @@ public class H5WebFragment extends BaseFragment {
             throw new RuntimeException(e);
         }
         String info = result.toString();
-        if (StringUtil.isEmpty(callback)) {
-            callback = "window.payTradeInfo";
-        }
         //调用js
         evaluateJavascript(callback + "(" + info + ")");
     }
@@ -225,6 +275,17 @@ public class H5WebFragment extends BaseFragment {
     public String zHuan(double f) {
         DecimalFormat df = new DecimalFormat("0.00");
         return df.format(f);
+    }
+
+    private void agreeResult(int result) {
+        JSONObject jsonObject = new JSONObject();
+        try {
+            jsonObject.put("agreeValue", result);
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+        //调用js
+        evaluateJavascript("setProtocolValue(" + jsonObject.toString() + ")");
     }
 
 
@@ -356,6 +417,9 @@ public class H5WebFragment extends BaseFragment {
                     case JsRO.TYPE_SHARE_LINK://其他连接
 
                         break;
+                    case JsRO.TYPE_PROTOCOL_POP://提示弹框
+                        showBigRound(url, H5WebFragment.this);
+                        break;
                 }
             } catch (JSONException e) {
                 showToast("参数无法解析" + e.getMessage());
@@ -365,7 +429,7 @@ public class H5WebFragment extends BaseFragment {
     }
 
     private void intentCoudan(String promotionId, String promotionType) {
-        start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType));
+        start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType, ""));
     }
 
     private void getUT(String callback) {
@@ -504,7 +568,6 @@ public class H5WebFragment extends BaseFragment {
             }
         });
     }
-
 
 
     private void goMyCoupon() {
@@ -658,7 +721,10 @@ public class H5WebFragment extends BaseFragment {
                 }
                 return false;
             }
-
+            if (url.contains("/pages/activity/lucky-turntable")) { //大转盘，特殊处理
+                showBigRound(url, H5WebFragment.this);
+                return false;
+            }
             if (!StringUtil.isEmpty(url)) {
                 return url.startsWith("http://") || url.startsWith("https://");
             }
@@ -797,6 +863,66 @@ public class H5WebFragment extends BaseFragment {
     public String[] necessaryPermissions() {
         return new String[]{Manifest.permission.ACCESS_COARSE_LOCATION,
                 Manifest.permission.ACCESS_FINE_LOCATION};
+    }
+
+    private static PrivacyViewModel viewModel;
+
+    private void showBigRound(String data, BaseFragment fragment) {
+        if (viewModel == null) {
+            viewModel = new ViewModelProvider(fragment).get(PrivacyViewModel.class);
+            viewModel.bigRoundLiveData.observe(fragment.getViewLifecycleOwner(), pair -> {
+                String url = pair.first;
+                List<EntryTerm> entryTerms = pair.second;
+                if (entryTerms == null || entryTerms.size() == 0) {
+                    agreeResult(1);
+                    //                        fragment.start(H5WebFragment.getInstance(url));
+                } else {
+                    requireUpdate = false;
+                    for (EntryTerm entryTerm : entryTerms) {
+                        if (entryTerm.isRequireUpdate()) {
+                            requireUpdate = true;
+                            break;
+                        }
+                    }
+                    if (!requireUpdate) {
+                        agreeResult(1);
+//                        fragment.start(H5WebFragment.getInstance(url));
+                    } else {
+                        PrivacyBigRoundDialog dialog = PrivacyBigRoundDialog.instance(fragment.getContext().getString(R.string.choujiang_xieyi), entryTerms);
+                        dialog.setOnConfirmListener(agree -> {
+                            if (agree) {
+                                final String json = CacheUtil.loadPrefsString(fragment.getContext(), "big_round_entry_protocol", null);
+                                final List<SignEntry> entries = new Gson().fromJson(json, new TypeToken<List<SignEntry>>() {
+                                }.getType());
+                                if (entries != null) {
+                                    viewModel.signEntry(fragment, entries);
+                                }
+                                agreeResult(1);
+//                                fragment.start(H5WebFragment.getInstance(url));
+                            } else {
+                                agreeResult(0);
+                            }
+                            dialog.dismiss();
+                        });
+
+                        assert fragment.getFragmentManager() != null;
+                        dialog.show(fragment.getFragmentManager(), PrivacyBigRoundDialog.class.getName());
+                    }
+
+                }
+            });
+        }
+        viewModel.getBigRoundPrivacy(fragment, data);
+
+    }
+
+    public Path getPath() {
+        Path path = super.getPath();
+        path.pageUrl = getClass().getName();
+        path.path = BuriedPointConstantPath.bigwheel;
+        path.pageId = "";
+        path.pageName = "大转盘活动页";
+        return path;
     }
 }
 

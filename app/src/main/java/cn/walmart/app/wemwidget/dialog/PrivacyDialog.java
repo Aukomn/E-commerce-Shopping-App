@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.text.Html;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextPaint;
@@ -143,18 +144,20 @@ public class PrivacyDialog extends DialogFragment {
         if (mContent != null && mContent.size() > 0) {
 
             String content = mContent.get(1001).getContent();
-            int count = 0;
-            while (content.indexOf("<li>") != -1) {
-                count++;
-                content = content.replaceFirst("<li>", "    " + count + ".    ");
-            }
-            String noHtmlTags = content.replace("&nbsp;", " ")
-                    .replace("&middot;", "·")
+//            int count = 0;
+//            while (content.indexOf("<li>") != -1) {
+//                count++;
+//                content = content.replaceFirst("<li>", "    " + count + ".    ");
+//            }
+            String noHtmlTags = content
+                    .replace("&nbsp;", " ")
                     .replace("&ldquo;", "“")
                     .replace("&rdquo;", "”")
-                    .replaceAll("<[^>]*>", "");
-            mBinding.tvContent.setText(noHtmlTags);
-//        mBinding.tvContent.setText(Html.fromHtml(content));
+                    .replace("href", "");
+//                    .replaceAll("&middot;", " ");
+//                    .replaceAll("<[^>]*>", "");
+//            mBinding.tvContent.setText(noHtmlTags);
+        mBinding.tvContent.setText(Html.fromHtml(noHtmlTags).toString());
             mBinding.content.setVisibility(View.GONE);
 //        mBinding.content.loadData(mContent.get(1001).getContent(), "text/html; charset=utf-8", "UTF-8");
 

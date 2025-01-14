@@ -102,12 +102,13 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
             //  设置控件背景颜色或图片
             try{
                 RelativeLayout llView = helper.getView(R.id.ly_item);
+                RecyclerView vBg = helper.getView(R.id.rv_recommendation_coupon);
                 if(mBgStyle == 1 &&!StringUtil.isEmpty(templateVariableBean.getBgColor())){
                     if (templateVariableBean.getBgColor().contains("linear-gradient")) {
                         Drawable drw = ColorUtil.parseLinearGradient(templateVariableBean.getBgColor());
-                        helper.getView(R.id.ly_item).setBackground(drw);
+                        vBg.setBackground(drw);
                     }else {
-                        helper.getView(R.id.ly_item).setBackgroundColor(Color.parseColor(templateVariableBean.getBgColor()));
+                        vBg.setBackgroundColor(Color.parseColor(templateVariableBean.getBgColor()));
                     }
                 }else if(mBgStyle == 2 &&!TextUtils.isEmpty(templateVariableBean.getBgImg())){
                     Glide.with(mContext)
@@ -163,26 +164,27 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                             setCouponAdapter(result.getData().getListObj(),helper,rowCouponNum);
                         }else {
                             LogUtils.d(TAG,"CouponInfo listObj is null");
-                            helper.setGone(R.id.ly_item,false);
-                            if (mCmsHomeAdapter != null){
+                            //helper.setGone(R.id.ly_item,false);
+                            helper.getView(R.id.clTitle).setVisibility(View.GONE);
+                            /*if (mCmsHomeAdapter != null){
                                 mCmsHomeAdapter.removeItem(multiItem);
-                            }
+                            }*/
                         }
                     } else {
                         LogUtils.d(TAG,"getCouponInfoById fail "+result.getMsg());
-                        helper.setGone(R.id.ly_item,false);
-                        if (mCmsHomeAdapter != null){
+                        helper.getView(R.id.clTitle).setVisibility(View.GONE);
+                        /*if (mCmsHomeAdapter != null){
                             mCmsHomeAdapter.removeItem(multiItem);
-                        }
+                        }*/
                     }
                 }, throwable -> {
                     LogUtils.d(TAG,"CouponInfo getCouponInfoById failed");
                     Timber.e(throwable, throwable.getMessage());
                     LogUtils.d(TAG,"CouponInfo "+throwable.getMessage());
-                    helper.setGone(R.id.ly_item,false);
-                    if (mCmsHomeAdapter != null){
+                    helper.getView(R.id.clTitle).setVisibility(View.GONE);
+                    /*if (mCmsHomeAdapter != null){
                         mCmsHomeAdapter.removeItem(multiItem);
-                    }
+                    }*/
                 });
     }
 
@@ -303,7 +305,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
      */
     private void toCouponGoods(String promotionId, String promotionType, String tagName, String tagDesc){
 //        优惠券凑单
-        mFragment.start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType));
+        mFragment.start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType,tagName));
     }
 
     /**

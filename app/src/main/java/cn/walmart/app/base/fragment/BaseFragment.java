@@ -34,9 +34,12 @@ import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import io.reactivex.Observable;
 import io.reactivex.subjects.BehaviorSubject;
-import me.yokeyword.fragmentation.SupportFragment;
 
-public abstract class BaseFragment extends SupportFragment implements LifecycleProvider<FragmentEvent> {
+public abstract class BaseFragment extends PathBaseFragment implements LifecycleProvider<FragmentEvent> {
+    public String referPageUrl;
+    public String referPath;
+    public String referPageName;
+    public String referPageId;
 
     private final BehaviorSubject<FragmentEvent> lifecycleSubject = BehaviorSubject.create();
 
@@ -144,6 +147,12 @@ public abstract class BaseFragment extends SupportFragment implements LifecycleP
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         mRootView = inflater.inflate(getLayoutId(), container, false);
         mUnbinder = ButterKnife.bind(this, mRootView);
+        if(getArguments()!=null){
+            referPath=getArguments().getString("referPath");
+            referPageName=getArguments().getString("referPageName");
+            referPageId=getArguments().getString("referPageId");
+
+        }
 
         return mRootView;
     }

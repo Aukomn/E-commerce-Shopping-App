@@ -140,7 +140,7 @@ public class GlobalShopHomeFragment extends BaseFragment {
             mStoreId = getArguments().getString(EXTRA_KEY_STORE_ID);
         }
         //判断是否配置首页
-        isSetHomePage();
+//        isSetHomePage();
         //initView();
         getStoreInfo();
         getCollectedState();

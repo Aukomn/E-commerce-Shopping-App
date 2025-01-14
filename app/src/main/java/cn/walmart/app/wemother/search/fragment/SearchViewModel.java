@@ -42,7 +42,8 @@ public class SearchViewModel extends BaseViewModel {
     public final MutableLiveData<Boolean> recommendDataHasMore = new MutableLiveData<>();
     public final MutableLiveData<Boolean> firstPageSuccess = new MutableLiveData<>();
 
-
+    // #0无数据  1有数据，可翻页
+    public boolean isHaveNext ;
     public void fuzzySearch(BaseFragment context, String key) {
         Map<String, Object> params = new ArrayMap<>();
         params.put("keyword", key);
@@ -89,9 +90,9 @@ public class SearchViewModel extends BaseViewModel {
                             int showCount = params.getPageNum() * params.getPageSize();
                             result.getData().hasMore = showCount < result.getData().totalCount;
                         }
-                        boolean hasMore = result.getData().hasMore;
+                        isHaveNext = result.getData().hasMore;
                         if (!ObjectUtils.isEmpty(result.getData().productList)) {
-                            refreshProductsPrice(context, params, result.getData().productList, isLoading, isRecommended, hasMore);
+                            refreshProductsPrice(context, params, result.getData().productList, isLoading, isRecommended, isHaveNext);
                             return;
                         }
                         if (isLoading) {
@@ -106,9 +107,9 @@ public class SearchViewModel extends BaseViewModel {
                             searchData.setValue(new ArrayList<>());
                         }
                         if (isRecommended) {
-                            recommendDataHasMore.setValue(hasMore);
+                            recommendDataHasMore.setValue(isHaveNext);
                         } else {
-                            searchDataHasMore.setValue(hasMore);
+                            searchDataHasMore.setValue(isHaveNext);
                         }
                     } else {
                         if (!isRecommended && params.getPageNum() == 1) {

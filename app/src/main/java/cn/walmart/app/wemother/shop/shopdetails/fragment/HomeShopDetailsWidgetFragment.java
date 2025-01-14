@@ -66,7 +66,7 @@ public class HomeShopDetailsWidgetFragment extends BaseFragment {
         mCmsHomeAdapter = new CmsHomeAdapter((BaseFragment) getParentFragment());
         mContainerRV.setAdapter(mCmsHomeAdapter);
 
-        getWidgetsInfo();
+//        getWidgetsInfo();
     }
 
     private void getWidgetsInfo() {

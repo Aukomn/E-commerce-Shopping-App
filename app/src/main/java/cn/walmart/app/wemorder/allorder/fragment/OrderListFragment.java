@@ -47,6 +47,8 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -63,6 +65,8 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.AddCartReq;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemorder.TipsClass;
@@ -97,6 +101,8 @@ import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.wemwidget.YJGLoadMoreView;
@@ -126,6 +132,7 @@ public class OrderListFragment extends BaseFragment {
 
     public static final String EXTRA_TRADE_TYPE = "orderTradeType";
     public static final String EXTRA_IS_GROUP = "isGroup";
+    public static String referPath = "referPath";
 
     String orderTradeType;
     boolean isGroup;
@@ -190,7 +197,6 @@ public class OrderListFragment extends BaseFragment {
         }
         Log.i("OrderViewModel", "onLazyInitViewExt");
         viewModel = new ViewModelProvider(this).get(OrderViewModel.class);
-
         orderTradeType = getArguments().getString(EXTRA_TRADE_TYPE);
         isGroup = getArguments().getBoolean(EXTRA_IS_GROUP);
 
@@ -231,26 +237,39 @@ public class OrderListFragment extends BaseFragment {
             params.nextPage();
             getOrderList(false);
         });
-        yjgEmptyView.setEmptyActionText("去逛逛");
-        yjgEmptyView.setEmptyActionBg(Color.parseColor("#FFFFFF"));
-        yjgEmptyView.setEmptyActionStroke(Color.parseColor("#ffc9cdcf"));
-        yjgEmptyView.setEmptyActionTextColor(Color.parseColor("#111314"));
-        yjgEmptyView.setEmptyActionBgSe(Color.parseColor("#FFFFFF"));
-        yjgEmptyView.setEmptyActionStrokeSe(Color.parseColor("#ffc9cdcf"));
-        yjgEmptyView.setEmptyActionTextColorSe(Color.parseColor("#111314"));
-        yjgEmptyView.setEmptyActionListener(view -> {
-            ((SupportFragment) getParentFragment()). pop();
-            EventBus.getDefault().post(new TabBarEvent()
-                    .setPageType(TabBarEvent.PAGE_HOME)
-                    .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
-                    .setIndex(MainFragment.TAB_INDEX_HOME));
-            ((SupportFragment) getParentFragment()). popTo(MainFragment.class, false);//跳转到一级菜单的购物车
-
+        yjgEmptyView.findViewById(R.id.btn_empty_action).setVisibility(View.GONE);
+        yjgEmptyView.findViewById(R.id.tv_goguangguang).setVisibility(View.VISIBLE);
+//        yjgEmptyView.setEmptyActionText("去逛逛");
+//        yjgEmptyView.setEmptyActionBg(Color.parseColor("#FFFFFF"));
+//        yjgEmptyView.setEmptyActionStroke(Color.parseColor("#ffc9cdcf"));
+//        yjgEmptyView.setEmptyActionTextColor(Color.parseColor("#111314"));
+//        yjgEmptyView.setEmptyActionBgSe(Color.parseColor("#FFFFFF"));
+//        yjgEmptyView.setEmptyActionStrokeSe(Color.parseColor("#ffc9cdcf"));
+//        yjgEmptyView.setEmptyActionTextColorSe(Color.parseColor("#111314"));
+//        yjgEmptyView.setEmptyActionListener(view -> {
+//            ((SupportFragment) getParentFragment()). pop();
+//            EventBus.getDefault().post(new TabBarEvent()
+//                    .setPageType(TabBarEvent.PAGE_HOME)
+//                    .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+//                    .setIndex(MainFragment.TAB_INDEX_HOME));
+//            ((SupportFragment) getParentFragment()). popTo(MainFragment.class, false);//跳转到一级菜单的购物车
+//
+//        });
+        yjgEmptyView.findViewById(R.id.tv_goguangguang).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                ((SupportFragment) getParentFragment()). pop();
+                EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                        .setIndex(MainFragment.TAB_INDEX_HOME));
+                ((SupportFragment) getParentFragment()). popTo(MainFragment.class, false);//跳转到一级菜单的购物车
+            }
         });
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             // TODO 进入订单详情
             String orderId = mAdapter.getItem(i).orderCode;
-            ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
+            ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstanceMD(orderId, false,BuriedPointConstantPath.orderList,"订单列表"));
 
         });
         mAdapter.setOnActionListener(new OrderAdapter.OnActionListener() {
@@ -287,7 +306,7 @@ public class OrderListFragment extends BaseFragment {
             public void onCommon(OrderListEntity item, int position) {//去评价
 //                String orderId = item.orderCode;
                 String orderId = mAdapter.getItem(position).orderCode;
-                ((SupportFragment) getParentFragment()).start(ToEvaluateShopFragment.newInstance(orderId, item.storeId + ""));
+                ((SupportFragment) getParentFragment()).start(ToEvaluateShopFragment.newInstance(orderId, item.storeId + "",BuriedPointConstantPath.orderList,"订单列表"));
 
             }
 
@@ -318,7 +337,7 @@ public class OrderListFragment extends BaseFragment {
             @Override
             public void onImageClick(int itempos) {
                 String orderId = mAdapter.getItem(itempos).orderCode;
-             ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
+                ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstanceMD(orderId, false,BuriedPointConstantPath.orderList,"订单列表"));
             }
             @Override
             public void onLookInvoiceClick(OrderListEntity item) {//查看开票
@@ -380,8 +399,9 @@ public class OrderListFragment extends BaseFragment {
                 networkErrorLayout.setVisibility(View.VISIBLE);
             }
         });
-
     }
+
+
 
     private final List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDts = new ArrayList<>();
 
@@ -1322,7 +1342,9 @@ public class OrderListFragment extends BaseFragment {
                                     hideLoading();
                                     EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, orderNo));
                                     if(!isCheckedAdd){
-                                        showToast(result.getMessage());
+//                                        showToast(result.getMessage());
+                                        showToast("订单已取消");
+
                                     }
 //
                                 }, throwable -> {

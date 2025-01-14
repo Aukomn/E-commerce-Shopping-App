@@ -26,7 +26,7 @@ public class CategoryProductReq {
     private String field = null;
     private String sequenceId;
     private int pageNum = 1;
-    private final int pageSize = 20;
+    private final int pageSize = 10;
 
     private String storeList; //凑单参数
     private String promotionId;//凑单参数

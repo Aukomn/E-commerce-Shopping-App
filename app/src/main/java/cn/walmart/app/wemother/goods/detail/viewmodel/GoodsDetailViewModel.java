@@ -22,6 +22,7 @@ import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemmodel.AddCartReq;
 import cn.walmart.app.wemmodel.GoodsBannerBean;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.event.AddCartSuccessEvent;
 import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 import cn.walmart.app.wemother.goods.detail.model.EvaluateTag;
@@ -61,6 +62,10 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public final MutableLiveData<GoodsDelivery> goodsDelivery = new MutableLiveData<>();
 
     public final MutableLiveData<Integer> receiveCoupon = new MutableLiveData<>();
+    ParamExt paramExtModel =new ParamExt();
+
+    public final MutableLiveData<ParamExt> paramEXt = new MutableLiveData<>();
+
 
     public void fetchProductInfo(String productId) {
         Disposable subscribe = Observable
@@ -71,6 +76,11 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             superscriptVO.setValue(it.getData().superscriptVO);
                             mpRestrictVO.setValue(it.getData().mpRestrictVO);
                             goodsFeature.setValue(mappingFeature(it.getData()));
+
+                            paramExtModel.setUpc_name(it.getData().productInfoVO.chineseName);
+                            paramEXt.setValue(paramExtModel);
+
+
                         }),
                         getCommonList(productId, 1).doOnNext(reviewsList::setValue),
                         getEvaluateTagList(productId).doOnNext(it -> init.setValue(true)).doOnNext(it -> evaluateList.setValue(it.getData())),
@@ -96,6 +106,13 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                         }
                     }
                     productVO.setValue(it.getFirst().productVO);
+
+                    paramExtModel.setCurrent_price(it.getFirst().productVO.hermesPrice);
+                    paramExtModel.setOriginal_price(it.getFirst().productVO.strikeThroughPrice);
+                    paramExtModel.setUpc_biztype(it.getFirst().productVO.deliveryTypes);
+                    paramExtModel.setUpc_type(it.getFirst().productVO.canSale);
+                    paramEXt.setValue(paramExtModel);
+
                     return Observable.just(it);
                 })
                 .flatMap(it ->
@@ -126,11 +143,20 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                             serial.marketPrice = priceEntity.marketPrice;
                                             serial.hermesPrice = priceEntity.hermesPrice;
                                             serial.stockNum = priceEntity.stockNum.intValue();
+                                            serial.spuId=priceEntity.spuId;
+                                            serial.spuName=priceEntity.spuName;
                                         });
                                         try {
                                             StandardUI standardUI = new StandardUI();
                                             standardUI.mpId = String.valueOf(it.getFirst().productVO.id);
                                             standardUI.init(it.getFirst().serialList);
+
+                                            MerchantProductBean.GoodsSerial goodsSerial = it.getFirst().serialList.get(0);
+
+                                            paramExtModel.setSpu_id(goodsSerial.spuId);
+                                            paramExtModel.setSpu_name(goodsSerial.spuName);
+                                            paramEXt.setValue(paramExtModel);
+
                                             it.setEighth(standardUI);
                                             return Observable.just(it);
                                         } catch (Exception e) {

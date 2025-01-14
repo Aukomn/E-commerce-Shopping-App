@@ -49,7 +49,7 @@
         android:layout_marginLeft="8.5dp"
         android:layout_marginTop="12dp"
         android:maxLines="2"
-        tools:text="江西省九江市浔阳区西苑西路与南京路交叉路口往东南 约50米(联盛·九江快乐城)东南约50米"
+        tools:text=" "
         android:textColor="@color/color_333333"
         android:textSize="16sp"
         android:textStyle="bold" />

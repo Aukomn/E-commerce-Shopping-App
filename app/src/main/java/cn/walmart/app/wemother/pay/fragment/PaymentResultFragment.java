@@ -23,6 +23,7 @@ import androidx.annotation.Nullable;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
+import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -49,7 +50,8 @@ import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.PaymentChannelVO;
 import cn.walmart.app.wemmodel.ShareData;
 import cn.walmart.app.wemmodel.ShareInfoBean;
-import cn.walmart.app.wemmodel.event.MainTabSelectEvent;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
@@ -71,6 +73,8 @@ import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ShareWXHelper;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.StateButton;
 import cn.walmart.app.wemwidget.popup.PromptReceiveRedEnvelopePopup;
@@ -146,7 +150,9 @@ public class PaymentResultFragment extends BaseFragment {
 
         return fragment;
     }
-    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount, boolean success, String deliveryDesc,int tabIndex) {
+    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount,
+                                                    boolean success, String deliveryDesc,int tabIndex,
+                                                    String referPath,String referPageName) {
         final PaymentResultFragment fragment = new PaymentResultFragment();
 
         Bundle bundle = new Bundle();
@@ -155,12 +161,16 @@ public class PaymentResultFragment extends BaseFragment {
         bundle.putString(EXTRA_ORDER_ORDERAMOUNT_INFO, orderAmount);
         bundle.putBoolean(EXTRA_PAY_SUCCESS, success);
         bundle.putInt(EXTRA_TAB_INDEX, tabIndex);
+        bundle.putString("referPath", referPath);
+        bundle.putString("referPageName", referPageName);
+
         fragment.setArguments(bundle);
 
         return fragment;
     }
 
-    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount, boolean success, String deliveryDesc, WalmartCheckoutBean checkoutBean) {
+    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount,
+                                                    boolean success, String deliveryDesc, String referPath,String referPageName) {
         final PaymentResultFragment fragment = new PaymentResultFragment();
 
         Bundle bundle = new Bundle();
@@ -169,13 +179,17 @@ public class PaymentResultFragment extends BaseFragment {
         bundle.putString(EXTRA_ORDER_ORDERAMOUNT_INFO, orderAmount);
         bundle.putBoolean(EXTRA_PAY_SUCCESS, success);
         bundle.putString(EXTRA_DELIVERY_DESC, deliveryDesc);
-        bundle.putParcelable(EXTRA_CHECKOUT_BEAN, checkoutBean);
+        bundle.putString("referPath", referPath);
+        bundle.putString("referPageName", referPageName);
         fragment.setArguments(bundle);
 
         return fragment;
     }
 
-    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount, boolean success, String deliveryDesc, WalmartCheckoutBean checkoutBean, String paymentChecked, String failMessage,int tabIndex) {
+    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount,
+                                                    boolean success, String deliveryDesc, WalmartCheckoutBean checkoutBean,
+                                                    String paymentChecked, String failMessage,int tabIndex,
+                                                    String referPath,String referPageName) {
         final PaymentResultFragment fragment = new PaymentResultFragment();
 
         Bundle bundle = new Bundle();
@@ -188,6 +202,8 @@ public class PaymentResultFragment extends BaseFragment {
         bundle.putString(EXTRA_PAYMENT_CHECKED, paymentChecked);
         bundle.putString(EXTRA_FAIL_MESSAGE, failMessage);
         bundle.putInt(EXTRA_TAB_INDEX, tabIndex);
+        bundle.putString("referPath", referPath);
+        bundle.putString("referPageName", referPageName);
         fragment.setArguments(bundle);
 
         return fragment;
@@ -332,6 +348,7 @@ public class PaymentResultFragment extends BaseFragment {
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.transparent)
                 .init();
+        upStarEventPoint();
     }
 
     private String handlerDeliveryDsc(String deliveryDesc){
@@ -387,13 +404,13 @@ public class PaymentResultFragment extends BaseFragment {
             paymentChecked = getArguments().getString(EXTRA_PAYMENT_CHECKED);
             failMessage = getArguments().getString(EXTRA_FAIL_MESSAGE);
         }
-        if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(paymentChecked)){
-            if(!StringUtil.isEmpty(failMessage) && failMessage.contains("密码错误")){
-                tv_pay_fail.setText("礼品卡密码错误，请重试或选择其它支付方式");
-            }
-        }
+        error=failMessage;
+        payment_method=paymentChecked;
+
         if (!paySuccess) {
+            status="fail";
             if(PayEvent.PAY_CANCEL_MESSAGE.equals(failMessage)){
+                error="支付取消";
                 ll_pay_success.setVisibility(View.GONE);
                 btn_restart_pay.setVisibility(View.VISIBLE);
                 btn_restart_pay.setText("查看订单");
@@ -407,6 +424,7 @@ public class PaymentResultFragment extends BaseFragment {
                 mPaymentState.setImageResource(R.mipmap.icon_pay_doing);
                 iv_pay_result.setVisibility(View.GONE);
             }else{
+                error="支付失败";
                 ll_pay_success.setVisibility(View.GONE);
                 btn_restart_pay.setVisibility(View.VISIBLE);
                 ll_pay_info.setVisibility(View.GONE);
@@ -417,7 +435,14 @@ public class PaymentResultFragment extends BaseFragment {
             }
 
         }
+        if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(paymentChecked)){
+            if(!StringUtil.isEmpty(failMessage) && failMessage.contains("密码错误")){
+                error="礼品卡密码错误";
+                tv_pay_fail.setText("礼品卡密码错误，请重试或选择其它支付方式");
+            }
+        }
         if(paySuccess && !StringUtil.isEmpty(deliveryDesc)){
+            status="success";
             tv_delivery_desc.setVisibility(View.VISIBLE);
             tv_delivery_desc.setText(deliveryDesc);
         }
@@ -438,7 +463,47 @@ public class PaymentResultFragment extends BaseFragment {
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
     }
+    private String status;
+    private String payment_method;
+    private String error;
+    /**
+     * 进入页面上报
+     */
+    private void upStarEventPoint(){
+        if(getPreFragment()!=null){
+            referPageUrl=getPreFragment().getClass().getName();
+        }
+        ParamExt paramExt=new ParamExt();
+        paramExt.setStatus(status);
+        paramExt.setPayment_method(payment_method);
+        paramExt.setError(error);
+        Path path=getPath();
+        Log.d("===进入上报传参==",new Gson().toJson(paramExt)+"=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageViewPoint(true,path,paramExt);
 
+    }
+
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        upEndEventPoint();
+
+    }
+
+    /**
+     * 页面离开上报
+     */
+    private long starTime=System.currentTimeMillis();
+    private void upEndEventPoint(){
+        ParamExt paramExt=new ParamExt();
+        paramExt.setStatus(status);
+        paramExt.setPayment_method(payment_method);
+        paramExt.setError(error);
+        Path path=getPath();
+        Log.d("===离开上报传参==",new Gson().toJson(paramExt)+"=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageLeavePoint(path,paramExt);
+    }
 
     /**
      * 订单详情接口
@@ -884,4 +949,18 @@ public class PaymentResultFragment extends BaseFragment {
         return spanColor;
     }
 
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.paidStatus; // 页面主路径
+        path.pageName="支付结果页"; // 页面名称
+        path.pageId=""; // 页面ID
+        path.referPageUrl=""+referPageUrl; // 前向页面路径
+        path.referPath=""+referPath; // 前向页面主路径
+        path.referPageName=""+referPageName; // 前向页面名称
+        path.referPageId=""+referPageId; // 前向页面ID
+
+        return path;
+    }
 }

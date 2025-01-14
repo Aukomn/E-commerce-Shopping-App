@@ -28,15 +28,13 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
+import com.alibaba.fastjson.JSON;
 import com.amap.api.maps2d.model.LatLng;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
-import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
-import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
@@ -65,69 +63,67 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.BuildConfig;
-import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
-import cn.walmart.app.wemhome.bean.ReleasePageBean;
-import cn.walmart.app.wemmodel.event.UserInfoSavedEvent;
-import cn.walmart.app.wemorder.allorder.fragment.OrderContainerFragment;
-
-import cn.walmart.app.wemusercenter.about.fragment.AboutFragment;
-
-import cn.walmart.app.wemusercenter.dialog.CallServiceTipsPopup;
-import cn.walmart.app.wemusercenter.dialog.MoneyCardDialogCard;
-import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
-import cn.walmart.app.wemutil.AppUtil;
-import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.R;
-import cn.walmart.app.wemwidget.LinkBean;
-import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
-import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.wemwidget.GoodsListItemBean;
-import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
-import cn.walmart.app.wemutil.constant.SysGlobal;
-import cn.walmart.app.wemother.MyCouponFragment;
+import cn.walmart.app.wemhome.MsgCentreFragment;
+import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
+import cn.walmart.app.wemhome.bean.PictureListBean;
+import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
+import cn.walmart.app.wemhome.bean.ReleasePageBean;
+import cn.walmart.app.wemmodel.GoodModuleDataBean;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
-
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.event.UserEvent;
+import cn.walmart.app.wemmodel.event.UserInfoSavedEvent;
+import cn.walmart.app.wemorder.aftersale.NewAfterSalesFragment;
+import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
+import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSalesListFragment;
+import cn.walmart.app.wemother.MyCouponFragment;
+import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
+import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemother.login.bean.UserInfoBean;
 import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
-import cn.walmart.app.wemhome.MsgCentreFragment;
-
-import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSalesListFragment;
-
-import cn.walmart.app.wemorder.aftersale.NewAfterSalesFragment;
-import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
-import cn.walmart.app.wemmodel.GoodModuleDataBean;
-import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
-import cn.walmart.app.wemhome.bean.PictureListBean;
-import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
+import cn.walmart.app.wemusercenter.about.fragment.AboutFragment;
+import cn.walmart.app.wemusercenter.about.fragment.CardRechargeFragment;
+import cn.walmart.app.wemusercenter.adapter.UserCenterNoticeAdAdapter;
 import cn.walmart.app.wemusercenter.adapter.UserMoneyCardListAdapter;
+import cn.walmart.app.wemusercenter.dialog.CallServiceTipsPopup;
+import cn.walmart.app.wemusercenter.dialog.MoneyCardDialogCard;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemusercenter.usercenter.bean.MoneyCardItemBean;
 import cn.walmart.app.wemusercenter.usercenter.bean.MoneySaveCardBean;
-import cn.walmart.app.wemusercenter.about.fragment.CardRechargeFragment;
 import cn.walmart.app.wemusercenter.usercenter.fragment.CommentCenterFragment;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
+import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.GlideUtils;
+import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemusercenter.adapter.UserCenterNoticeAdAdapter;
-import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemwidget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-import cn.walmart.app.wemwidget.recyclerview.CategoryRefreshNextFooter;
+import cn.walmart.app.wemwidget.GoodsListItemBean;
+import cn.walmart.app.wemwidget.LinkBean;
+import cn.walmart.app.wemwidget.RefBean;
+import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
+import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
 import cn.walmart.app.wemwidget.indicator.MyRectangleIndicator;
+import cn.walmart.app.wemwidget.recyclerview.CategoryRefreshNextFooter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -239,6 +235,8 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
     CmsHomeAdapter cmsHomeAdapter;
     private boolean canLoadMore;
     private CallServiceTipsPopup placementLocationTipsPopup;
+
+    private boolean isFirst=true;
 
     @OnClick({R.id.iv_message,
             R.id.my_orderbt, R.id.ly_pre_payment, R.id.clCardView,
@@ -398,7 +396,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
             @Override
             public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                 GoodsListItemBean bean = mGoodsListAdapter.getData().get(i);
-                if (view.getId() == R.id.ivPicture) {
+                if (view.getId() == R.id.llGoodsItemView) {
                     isPositionerSuccess = true;
                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper((BaseFragment) getParentFragment());
                     widgetsGoodsCommonsHelper.clickItem(String.valueOf(bean.getId()));
@@ -534,17 +532,24 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
 //                            Gson gson = new Gson();
                             for (String pic : picString) {
 
-                                    JSONObject jsonObject = new JSONObject(pic);
-                                    JSONObject jsonLinkObject = jsonObject.getJSONObject("link");
+                                JSONObject jsonObject = new JSONObject(pic);
+                                JSONObject jsonLinkObject = jsonObject.getJSONObject("link");
+//                                if (jsonLinkObject.has("ref") && !StringUtil.isEmpty(jsonLinkObject.getString("ref")) && !jsonLinkObject.getString("ref").equals("[]")) {//后台返回ref 有时候是""
+//                                    pictureListBeans.add(gson.fromJson(pic, PictureListBean.class));
+//                                } else {
                                     PictureListBean item = new PictureListBean();
                                     LinkBean linkBean = new LinkBean();
                                     item.setImgSrc(jsonObject.has("imgSrc") ? jsonObject.getString("imgSrc") : "");
                                     linkBean.setData(jsonLinkObject.has("data") ? jsonLinkObject.getString("data") : "");
                                     linkBean.setType(jsonLinkObject.has("type") ? jsonLinkObject.getString("type") : "");
+                                    List<RefBean> ref = new ArrayList<>();
+                                    if (jsonLinkObject.has("ref") && !StringUtil.isEmpty(jsonLinkObject.getString("ref")) && !jsonLinkObject.getString("ref").equals("[]")) {
+                                        ref =  JSON.parseArray(jsonLinkObject.getString("ref"),RefBean.class);
+                                    }
+                                    linkBean.setRef(ref);
                                     item.setLink(linkBean);
                                     pictureListBeans.add(item);
-
-//                                pictureListBeans.add(gson.fromJson(pic, PictureListBean.class));
+//                                }
                             }
                         }
                         if (null != pictureListBeans && pictureListBeans.size() > 0) {
@@ -599,7 +604,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
      */
     private void startOrdersIfLogin(int type, boolean isGroup) {
         AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-            ((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));
+            ((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false,"个人中心"));
 //            ((SupportFragment) getParentFragment()).start(OrderContainerFragment.newInstance(type, isGroup, false));
         });
         /*((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));*/
@@ -1122,6 +1127,9 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                         LogUtils.d(TAG, "getGoodsCount empty");
                         return;
                     }
+                    if(result.getCode().equals("770012")){
+                        AccountHelper.getInstance().emptyLoginData();
+                    }
                     Map<String, Integer> cartCountMap = result.getData();
                     // 获取值的集合的迭代器
                     if (result.isSuccess() && !cartCountMap.isEmpty()) {
@@ -1430,12 +1438,29 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
 
         }
         getMoneySaveCardInfo(true);
+
+
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,getPath(),null);
+
+    }
+
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.pageUrl = getClass().getName();
+        path.path = BuriedPointConstantPath.userCenter;
+        path.pageName = "我的";
+
+        return path;
     }
 
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
         isOnlyRefreshGoodsCount = true;
+        isFirst=false;
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(),null);
+
     }
 
     @Override

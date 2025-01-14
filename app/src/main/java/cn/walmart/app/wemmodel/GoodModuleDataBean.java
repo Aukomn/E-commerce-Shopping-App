@@ -9,6 +9,7 @@ import cn.walmart.app.wemhome.bean.GoodsDistanceBean;
 import cn.walmart.app.wemhome.bean.PriceNewBean;
 import cn.walmart.app.wemother.shop.bean.DetailPriceBean;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
+import cn.walmart.app.wemwidget.RecommendService;
 
 public class GoodModuleDataBean {
 
@@ -236,6 +237,33 @@ public class GoodModuleDataBean {
         private boolean showHermesLabel;//是否展示营销标签 控制 ：满促、优惠券 标签
         private boolean showCorner;//商品角标；（仅控制： 右上角、左上角位置标签）
         private boolean showLinePrice;//是否显示划线价
+        private String spuId;
+        private String spuName;
+        private RecommendService recommendService;
+
+        public String getSpuId() {
+            return spuId;
+        }
+
+        public void setSpuId(String spuId) {
+            this.spuId = spuId;
+        }
+
+        public String getSpuName() {
+            return spuName;
+        }
+
+        public void setSpuName(String spuName) {
+            this.spuName = spuName;
+        }
+
+        public RecommendService getRecommendService() {
+            return recommendService;
+        }
+
+        public void setRecommendService(RecommendService recommendService) {
+            this.recommendService = recommendService;
+        }
 
         public List<String> getSellingPoints() {
             return sellingPoints;

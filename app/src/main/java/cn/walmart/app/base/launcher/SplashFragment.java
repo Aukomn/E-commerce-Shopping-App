@@ -92,30 +92,31 @@ public class SplashFragment extends BaseFragment {
     }
 
     private void getSplashData() {
-        RetrofitClient.getInstance().getNewApiService()
-                .getReleasePageByType("19")
-                .map(new ResultCodeTransformFunction<ADInfoPhp>())
-                .timeout(5, TimeUnit.SECONDS)
-                .flatMap(adInfoPhp -> {
-                    try {
-                        // 预加载图片
-                        ShareInfo.getInstance().welcomeAdInfo = adInfoPhp;
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-                    return Observable.timer(DELAYS, TimeUnit.SECONDS);
-                })
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(o -> {
-                    handleData();
-                }, throwable -> {
-                    handleData();
-                    Timber.e(throwable, throwable.getMessage());
-                }, () -> {
-                    Timber.e("初始化结束");
-                });
+//        RetrofitClient.getInstance().getNewApiService()
+//                .getReleasePageByType("19")
+//                .map(new ResultCodeTransformFunction<ADInfoPhp>())
+//                .timeout(5, TimeUnit.SECONDS)
+//                .flatMap(adInfoPhp -> {
+//                    try {
+//                        // 预加载图片
+//                        ShareInfo.getInstance().welcomeAdInfo = adInfoPhp;
+//                    } catch (Exception e) {
+//                        e.printStackTrace();
+//                    }
+//                    return Observable.timer(DELAYS, TimeUnit.SECONDS);
+//                })
+//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe(o -> {
+//                    handleData();
+//                }, throwable -> {
+//                    handleData();
+//                    Timber.e(throwable, throwable.getMessage());
+//                }, () -> {
+//                    Timber.e("初始化结束");
+//                });
+        handleData();;
     }
 
     class SplashItemAdapter extends BannerAdapter<ADInfoPhp.ModuleListBean.TemplateVariableBean.PictureListBean, BaseViewHolderExt> {

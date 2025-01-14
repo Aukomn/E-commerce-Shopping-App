@@ -147,7 +147,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                    baseViewHolder.getView(R.id.cl_itemOnclick).setOnClickListener(new View.OnClickListener() {
                        @Override
                        public void onClick(View view) {
-                           ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTOList.get(position).getId().toString()));
+                           ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTOList.get(position).getId().toString(),null,"售后列表"));
 
                        }
                    });
@@ -193,7 +193,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                         storeAfterListSonAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
                             @Override
                             public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-                                ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTOList.get(baseViewHolder.getLayoutPosition()).getId()+""));
+                                ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTOList.get(position).getId().toString(),null,"售后列表"));
 
                             }
                         });
@@ -586,11 +586,17 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     try {
                         Log.d("====取消==","=="+"");
                         if (result.isSuccess()){
+//                            String data=result.getData();
+//                            org.json.JSONObject jsonObject=new org.json.JSONObject(data);
+//                            Log.d("====取消==","=="+jsonObject.getString("returnStatusNote"));
+//                            showToast(jsonObject.getString("returnStatusNote"));
                             page=1;
                             dataDTOList.clear();
                             myreverseordercenterquerylist();
                         }else {
-                            showToast(result.getMessage());
+                            if(TextUtils.isEmpty(result.getMessage())){
+                                showToast(result.getMessage());
+                            }
                         }
 
 

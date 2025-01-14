@@ -16,10 +16,10 @@
         android:src="@mipmap/img_empty_not_found" />
 
     <TextView
-        android:layout_marginTop="@dimen/dp_8"
         android:id="@+id/tv_regret"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_8"
         android:gravity="center"
         android:text="当前地址无法服务"
         android:textColor="@color/color_111314"
@@ -31,8 +31,8 @@
         android:id="@+id/tv_empty_description"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
         android:layout_marginTop="@dimen/dp_4"
+        android:gravity="center"
         android:text="换个地址看看"
         android:textColor="#888E91"
         android:textSize="@dimen/sp_14" />
@@ -49,6 +49,7 @@
         android:paddingTop="@dimen/dp_9"
         android:paddingEnd="@dimen/dp_32"
         android:paddingBottom="@dimen/dp_9"
+        android:text="切换地址"
         android:textSize="@dimen/dp_16"
         android:visibility="gone"
         app:normalBackgroundColor="@color/white"
@@ -56,7 +57,18 @@
         app:normalStrokeWidth="0.5dp"
         app:normalTextColor="@color/color_111314"
         app:radius="999dp"
-        android:text="切换地址"
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/tv_goguangguang"
+        android:layout_width="128dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/shape_border_c9cdcf_s1_c99"
+        android:gravity="center"
+        android:text="去逛逛"
+        android:textColor="#111314"
+        android:visibility="gone"
         tools:visibility="visible" />
 
 </LinearLayout>

@@ -10,6 +10,9 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import java.util.LinkedList;
 
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import timber.log.Timber;
 
 /**
@@ -42,6 +45,12 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
     private Activity currActivity;
 
     private final LinkedList<Activity> activityStack = new LinkedList<>();
+
+
+    private long startTime;
+
+    public static String from=BuriedPointConstant.desktop;
+
 
     /**
      * @return 应用前后台状态
@@ -99,6 +108,15 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
 
         Timber.d("PreActivity:" + preActivity);
         Timber.d("CurrActivity:" + currActivity);
+
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setLaunch_type(from);
+
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_launch, BuriedPointConstant.app_launch, paramExt, null);
+
+        startTime=System.currentTimeMillis();
+
     }
 
     @Override
@@ -131,6 +149,11 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
                 preActivity = null;
             }
         }
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setStay_time(System.currentTimeMillis()-startTime);
+
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.exit_app, BuriedPointConstant.exit_app, paramExt, null);
     }
 
     @Override

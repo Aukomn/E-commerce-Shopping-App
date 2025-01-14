@@ -480,6 +480,9 @@ public class MainFragment extends BaseFragment {
                         AccountHelper.getInstance().logout();
                         return;
                     }*/
+                    if(account.getCode().equals("770012")){
+                        AccountHelper.getInstance().emptyLoginData();
+                    }
                     AccountHelper.getInstance().setUserInfo(account);
                     CacheUtil.savePrefs(App.getInstance(), "com.yijiago.user.id", account.getData().getUserInfo().getUserId());
                 }, throwable -> {

@@ -1,6 +1,7 @@
 package cn.walmart.app.wemother.goods.detail.adapter;
 
 import android.content.Context;
+import android.os.Build;
 import android.util.SparseArray;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -15,6 +16,8 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemmodel.GoodsBannerBean;
+import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.ScreenUtils;
 
 
 public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, RecyclerView.ViewHolder> {
@@ -49,6 +52,7 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
         if (holder.getItemViewType() == 7) {
             BannerVideoHolder videoHolder = (BannerVideoHolder) holder;
             videoHolder.player.setUp(data.pictureUrl, true, null);
+
             ImageView imageView = new ImageView(context);
             Glide.with(imageView).load(data.pictureUrl).centerCrop().into(imageView);
             videoHolder.player.setThumbImageView(imageView);
@@ -57,13 +61,20 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
             });
             vHMap.append(position, videoHolder);
         } else {
+            String format;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                format = "AVIF";
+            } else {
+                format = "webp";
+            }
             BannerImageHolder imageHolder = (BannerImageHolder) holder;
             Glide.with(imageHolder.imageView)
-                    .load(data.pictureUrl)
+                    .load(data.pictureUrl+"?eo-img.format=" + format + "&eo-img.resize=w/" + ScreenUtils.getScreenWidthNew())
                     .placeholder(R.drawable.ic_goods_detail_default_svg)
                     .error(R.drawable.ic_goods_detail_default_svg)
                     .centerCrop()
                     .into(imageHolder.imageView);
+
             vHMap.append(position, imageHolder);
         }
     }

@@ -43,13 +43,16 @@ public class PrivacyViewModel extends BaseViewModel {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(entryTerms -> {
+                         Log.d("====entryTerms==",""+new Gson().toJson(entryTerms));
                             hideLoading();
                             CacheUtil.savePrefs(App.getInstance(), "entry_protocol", new Gson().toJson(entryTerms));
                             termsLiveData.setValue(entryTerms);
                         },
                         throwable -> {
                             Timber.tag("privacy").e(throwable);
-//                            ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+                            Log.d("====entryTerms==","==throwable=="+throwable.getMessage());
+
+//                           z ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                             hideLoading();
                             termsLiveData.setValue(null);
                         },

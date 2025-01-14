@@ -121,7 +121,8 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                         ((SupportFragment) getParentFragment())
                                 .start(ImproveOrderFragment.newInstancePromotion(
                                                 String.valueOf(couponTag.getId()),
-                                                String.valueOf(couponTag.getType())
+                                                String.valueOf(couponTag.getType()),
+                                                couponTag.getTitle()
                                         )
                                 );
                     }
@@ -150,7 +151,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                 }
 
                 AmountUtil.formatCouponAmount(itemBinding.tvCouponPrice, couponTag.getDiscountAmount());
-                itemBinding.tvCouponDesc.setText(String.format("满%s可用",MoneyTextUtils.toMoney2(couponTag.getUseLimit()) ));
+                itemBinding.tvCouponDesc.setText(String.format("满%s可用", MoneyTextUtils.toMoney2(couponTag.getUseLimit())));
                 itemBinding.tvCouponDate.setText(DateUtil.formatData(couponTag.getStartTime(), couponTag.getEndTime()));
                 itemBinding.tvCouponDate.setVisibility(couponTag.getStartTime() != null && couponTag.getEndTime() != null ? View.VISIBLE : View.GONE);
                 if (couponTag.getIsInterestCard() != null && couponTag.getIsInterestCard() == 1) {
@@ -228,7 +229,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                     dismiss();
                     CouponTag couponTag = viewModel.couponTag.getValue().get(0).getCouponTagList().get(i);
                     ((SupportFragment) getParentFragment())
-                            .start(MyCouponDetail2Fragment.getInstance(String.valueOf(couponTag.getId()), "", "0",true));
+                            .start(MyCouponDetail2Fragment.getInstance(String.valueOf(couponTag.getId()), "", "0", true));
                 }
             }
             if (v.getId() == R.id.tv_coupon_button) {
@@ -247,7 +248,8 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                             ((SupportFragment) getParentFragment())
                                     .start(ImproveOrderFragment.newInstancePromotion(
                                                     String.valueOf(couponTag.getId()),
-                                                    String.valueOf(couponTag.getType())
+                                                    String.valueOf(couponTag.getType()),
+                                                    couponTag.getTitle()
                                             )
                                     );
                         }
@@ -255,7 +257,6 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                 }
             }
         });
-
 
     }
 

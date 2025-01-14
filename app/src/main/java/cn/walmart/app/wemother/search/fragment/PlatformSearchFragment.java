@@ -1,7 +1,6 @@
 package cn.walmart.app.wemother.search.fragment;
 
 import android.annotation.SuppressLint;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextUtils;
@@ -14,6 +13,12 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseSectionQuickAdapter;
 import com.google.android.flexbox.FlexDirection;
@@ -21,29 +26,6 @@ import com.google.android.flexbox.FlexLine;
 import com.google.android.flexbox.FlexWrap;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-
-import cn.walmart.app.R;
-import cn.walmart.app.wemutil.constant.Constant;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.wemhome.bean.ReleasePageBean;
-import cn.walmart.app.wemhome.bean.TemplateVariableBean;
-import cn.walmart.app.wemother.search.bean.HotwordSearchBean;
-import cn.walmart.app.wemother.search.bean.SearchHistoryEntity;
-import cn.walmart.app.wemother.search.bean.ValuWordSearchBean;
-import cn.walmart.app.wemother.search.event.SaveSearchHistoryEvent;
-import cn.walmart.app.wemother.search.widget.MaxLineFlexboxLayoutManager;
-import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
-import cn.walmart.app.wemutil.CacheUtil;
-import cn.walmart.app.wemutil.DeviceUtil;
-import cn.walmart.app.wemutil.KeyboardUtils;
-import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -53,14 +35,33 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.search.bean.HotwordSearchBean;
+import cn.walmart.app.wemother.search.bean.SearchHistoryEntity;
+import cn.walmart.app.wemother.search.bean.ValuWordSearchBean;
+import cn.walmart.app.wemother.search.event.SaveSearchHistoryEvent;
+import cn.walmart.app.wemother.search.widget.MaxLineFlexboxLayoutManager;
+import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment;
+import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.DeviceUtil;
+import cn.walmart.app.wemutil.KeyboardUtils;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemutil.constant.Constant;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -112,10 +113,12 @@ public class PlatformSearchFragment extends BaseFragment {
     private String keyWord;
     //cms业态带来的搜索提示文字
     private String searchHint;
+    private String search_type;
     private boolean isNewUi;
     private boolean foldSearchKeywordList = true;
 
     private boolean layoutByClearHistory = false;
+
 
     public static SupportFragment newInstance() {
         PlatformSearchFragment fragment = new PlatformSearchFragment();
@@ -195,6 +198,15 @@ public class PlatformSearchFragment extends BaseFragment {
     private SearchViewModel viewModel;
 
     @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        ParamExt paramExt = new ParamExt();
+        paramExt.setIs_newly_open("true");
+        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
+    }
+
+    @Override
     protected int getLayoutId() {
         return R.layout.platform_search;
     }
@@ -210,6 +222,17 @@ public class PlatformSearchFragment extends BaseFragment {
                 .statusBarColor(R.color.color_F3F5F6)
                 .init();
         _getSearchHistoryListFromLocalAndRefreshUI();
+
+        ParamExt paramExt = new ParamExt();
+        paramExt.setIs_newly_open("false");
+        BuriedPointUtil.getInstance().addPageViewPoint(false, getPath(), paramExt);
+    }
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        ParamExt paramExt = new ParamExt();
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), paramExt);
     }
 
     @Override
@@ -265,7 +288,14 @@ public class PlatformSearchFragment extends BaseFragment {
                             .showPopupWindow();
                     break;
                 case R.id.tv_keyword:
+                    search_type = "latest";//手动搜索：manual，联想词搜索：sugword，底纹词搜索：shadow，最近搜索：latest，热门搜索：hot，跳转搜索：skip
                     doSearch(mKeywordItemAdapter.getItem(position).t);
+
+                    ParamExt paramExt = new ParamExt();
+                    paramExt.setComponent_id("latest_search");
+                    paramExt.setComponent_name("最近搜索");
+                    paramExt.setKeyword(mKeywordItemAdapter.getItem(position).t);
+                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_latest_search, paramExt, getPath());
                     break;
                 case R.id.iv_keyword_fold:
                     foldSearchKeywordList = false;
@@ -340,8 +370,6 @@ public class PlatformSearchFragment extends BaseFragment {
         //获取搜索文本
         if (!StringUtil.isEmpty(searchHint)) {
             mKeywordET.setHint(searchHint);
-        } else {
-            getWidgetsInfo();
         }
 
         mKeywordET.setHighlightColor(getResources().getColor(R.color.high_light_color));
@@ -350,6 +378,7 @@ public class PlatformSearchFragment extends BaseFragment {
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                    search_type = "manual";//手动搜索：manual，联想词搜索：sugword，底纹词搜索：shadow，最近搜索：latest，热门搜索：hot，跳转搜索：skip
                     doSearch(mKeywordET.getText().toString().trim());
                     return true;
                 }
@@ -377,6 +406,7 @@ public class PlatformSearchFragment extends BaseFragment {
                     fuzzySearchAdapter.setKey(keyword);
                     viewModel.fuzzySearch(PlatformSearchFragment.this, keyword);
 
+
 //                    getSearchGoodsByKeyword(keyword);
                 }
             }
@@ -393,8 +423,16 @@ public class PlatformSearchFragment extends BaseFragment {
                     foldSearchKeywordList = false;
                     _getSearchHistoryListFromLocalAndRefreshUI();
                 } else {
+                    search_type = "sugword";//手动搜索：manual，联想词搜索：sugword，底纹词搜索：shadow，最近搜索：latest，热门搜索：hot，跳转搜索：skip
                     doSearch(key);
                     KeyboardUtils.hideSoftInput(mKeywordET);
+
+                    ParamExt paramExt = new ParamExt();
+                    paramExt.setComponent_id("sugword_search");
+                    paramExt.setComponent_name("联想词搜索");
+                    paramExt.setKeyword(key);
+                    paramExt.setElement_index(i + 1);
+                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_sugword_search, paramExt, getPath());
                 }
             }
         });
@@ -408,6 +446,13 @@ public class PlatformSearchFragment extends BaseFragment {
             mKeywordRecordRV.setVisibility(View.GONE);
             mKeywordVagueRV.setVisibility(View.VISIBLE);
             fuzzySearchAdapter.setNewData(data);
+
+
+            ParamExt paramExt = new ParamExt();
+            paramExt.setComponent_id("latest_search");
+            paramExt.setComponent_name("最近搜索");
+            paramExt.setKeyword(mKeywordET.getText().toString());
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_view, BuriedPointConstant.name_view_sugword_search, paramExt, getPath());
         });
 
 //        mGoodsItemAdapter = new GoodsItemAdapter(null);
@@ -437,44 +482,17 @@ public class PlatformSearchFragment extends BaseFragment {
                 pop();
                 break;
             case R.id.tv_search:
+                search_type = "manual";//手动搜索：manual，联想词搜索：sugword，底纹词搜索：shadow，最近搜索：latest，热门搜索：hot，跳转搜索：skip
                 doSearch(mKeywordET.getText().toString().trim());
+                ParamExt paramExt = new ParamExt();
+                paramExt.setComponent_id("manual_word_search");
+                paramExt.setComponent_name("手动搜索");
+                paramExt.setKeyword(mKeywordET.getText().toString().trim());
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap__manual_word_search, paramExt, getPath());
                 break;
         }
     }
 
-    //获取搜索文本
-    private void getWidgetsInfo() {
-        Log.i("Alex", "getWidgetsInfo");
-        RetrofitClient.getInstance().getNewApiService()
-                .getReleasePage("2", "zh_CN", "0", "1", "3")
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(ReleasePageBeans -> {
-
-                    if (ReleasePageBeans != null && ReleasePageBeans.getModuleList().size() != 0) {
-                        for (ReleasePageBean.ModuleListBean module : ReleasePageBeans.getModuleList()) {
-                            final String widgets_type = module.getTemplateCode();
-                            if ("header".equals(widgets_type)) {//导航搜索
-                                TemplateVariableBean templateVariable = module.getTemplateVariable();
-                                //搜索提示文字
-                                String searchTxt = templateVariable.getSearchTxt();
-                                mKeywordET.setHint(searchTxt);
-
-                                if (TextUtils.equals(HomeShopDetailsFragment.TAG, fromTag) || TextUtils.equals("ArrivalShopCmsFragment", fromTag)
-                                        || TextUtils.equals("HomeShopAllCateFragment", fromTag)) {
-                                    mKeywordET.setHint("搜索店铺内商品");
-                                    mTvSearch.setVisibility(View.GONE);
-                                }
-                                break;
-                            }
-                        }
-                    }
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
 
     /**
      * 获取热门搜素关键词
@@ -566,7 +584,9 @@ public class PlatformSearchFragment extends BaseFragment {
         appendSearchHistoryToLocal(keyword);
 
         ISupportFragment preFragment = getPreFragment();
-        startForResult(SearchAllFragment.newInstance(keyword), REQUEST_CODE);
+        startForResult(SearchAllFragment.newInstance(keyword, search_type), REQUEST_CODE);
+
+
 //        start(GoodsDetailFragment.newInstance("2411130000008703"));
 
         // 跳转搜索结果页
@@ -819,6 +839,10 @@ public class PlatformSearchFragment extends BaseFragment {
                 mKeywordRecordRV.setVisibility(View.INVISIBLE);
             }
             mKeywordItemAdapter.setNewData(keywordList);
+            ParamExt paramExt = new ParamExt();
+            paramExt.setComponent_id("latest_search");
+            paramExt.setComponent_name("最近搜索");
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_view, BuriedPointConstant.name_view_latest_search, paramExt, getPath());
         }
     }
 
@@ -873,6 +897,16 @@ public class PlatformSearchFragment extends BaseFragment {
             sb.append("|");
         }
         CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_SEARCH_RECORD, sb.toString());
+    }
+
+
+    public Path getPath() {
+        Path path = super.getPath();
+        path.pageUrl = getClass().getName();
+        path.path = BuriedPointConstantPath.search;
+        path.pageId = "";
+        path.pageName = "搜索发现页";
+        return path;
     }
 
 }

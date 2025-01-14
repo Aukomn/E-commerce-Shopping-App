@@ -1,12 +1,11 @@
 package cn.walmart.app.wemorder.allorder;
 
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
 import static cn.walmart.app.wemutil.PermissionsUtils.CarmPermissions;
 import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CAMERA;
-import static cn.walmart.app.wemutil.PermissionsUtils.necessaryPermissions;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
@@ -17,39 +16,36 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
 import android.provider.MediaStore;
-import android.provider.Settings;
 import android.text.Editable;
+import android.text.Html;
 import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.util.Base64;
 import android.util.Log;
 import android.util.TypedValue;
-import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-import androidx.core.content.FileProvider;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.azhon.appupdate.utils.LogUtil;
+import com.blankj.utilcode.util.SizeUtils;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.Transformation;
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
+import com.bumptech.glide.request.RequestOptions;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
@@ -68,22 +64,14 @@ import org.greenrobot.eventbus.ThreadMode;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Type;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
+
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
@@ -94,6 +82,8 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemmodel.EntryTerm;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.OrderButtonEvent;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
@@ -114,8 +104,11 @@ import cn.walmart.app.wemutil.GlideUtils;
 import cn.walmart.app.wemutil.KeyboardUtils;
 import cn.walmart.app.wemutil.NewGlideEngine;
 import cn.walmart.app.wemutil.PermissionsUtils;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.SharedPreferencesUtils;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
 import cn.walmart.app.wemwidget.Round8ImageView;
@@ -128,13 +121,10 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.functions.Function;
 import io.reactivex.schedulers.Schedulers;
 import pub.devrel.easypermissions.EasyPermissions;
-import razerdp.basepopup.QuickPopupBuilder;
-import razerdp.basepopup.QuickPopupConfig;
-import razerdp.util.SimpleAnimationUtils;
 import timber.log.Timber;
 /**
  * A simple {@link Fragment} subclass.
- * Use the {@link ToEvaluateShopFragment#newInstance} factory method to
+ * Use the {@link cn.walmart.app.wemorder.allorder.ToEvaluateShopFragment#newInstance} factory method to
  * create an instance of this fragment.
  */
 
@@ -188,16 +178,22 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
     LinearLayout llAllLayoutView;
     @BindView(R.id.scrollview)
     NestedScrollView scrollview;
-
+    @BindView(R.id.tv_commentGZ)
+    TextView tv_commentGZ;
     private int imageSelPosinfather;
     private int imageSelPosinson;
     EditText editTextInput;
 
-    public static ToEvaluateShopFragment newInstance(String param1, String param2) {
+    boolean isFirst=true;
+
+
+    public static ToEvaluateShopFragment newInstance(String param1, String param2,String referPath,String referPageName) {
         ToEvaluateShopFragment fragment = new ToEvaluateShopFragment();
         Bundle args = new Bundle();
         args.putString(ARG_PARAM1, param1);
         args.putString(ARG_PARAM2, param2);
+        args.putString("referPath", referPath);
+        args.putString("referPageName", referPageName);
         fragment.setArguments(args);
         return fragment;
     }
@@ -225,6 +221,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         }
         initView();
         hideParentSoftKeyborad();
+        bumpProtocolPage(1007);
     }
 //    private List<LocalMedia> selectList = new ArrayList<>();
 
@@ -391,6 +388,37 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         getShopFWBiaoQian(1);
         getShopFWBiaoQian(2);
 //        getSaveData();
+        upStarEventPoint();
+    }
+    /**
+     * 进入页面上报
+     */
+    private void upStarEventPoint(){
+        if(getPreFragment()!=null){
+            referPageUrl=getPreFragment().getClass().getName();
+        }
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(mParam1);
+        Path path=getPath();
+        Log.d("===进入上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,path,paramExt);
+    }
+    @Override
+    public void onStop() {
+        super.onStop();
+        upEndEventPoint();
+    }
+    /**
+     * 页面离开上报
+     */
+    private long starTime=System.currentTimeMillis();
+    private void upEndEventPoint(){
+        isFirst=false;
+        ParamExt paramExt=new ParamExt();
+        paramExt.setOrder_id(mParam1);
+        Path path=getPath();
+        Log.d("===离开上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageLeavePoint(path,paramExt);
     }
     protected void hideParentSoftKeyborad(){
         //点空白处隐藏软键盘
@@ -566,9 +594,12 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                         }else {
                             iv_imageshow.setVisibility(View.VISIBLE);
                             iv_remove.setVisibility(View.VISIBLE);
-                            Glide.with(mContext)
-                                    .load(orderlist.get(position).getSelectList().get(position3).getPath())
-                                    .apply(GlideUtils.circleCrop(8))
+
+                            Transformation<Bitmap> transformation = new RoundedCorners(SizeUtils.dp2px(8));
+                            Glide.with(holder.itemView.getContext()).load(orderlist.get(position).getSelectList().get(position3).getPath() + getImageUrl() + ScreenUtils.dp2px(74))
+                                    .apply(new RequestOptions()
+                                            .transform(transformation)
+                                            .placeholder(R.drawable.wem_image_product_placeholder))
                                     .into(iv_imageshow);
                             tv_Addimage.setVisibility(View.GONE);
                         }
@@ -623,8 +654,36 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
 //                                    addImage();
                                     Phootoposition=position;
 
-                                    Log.d("===report=1=","report=="+checkStoragePermission());
-
+                                    Log.d("===report=1=","report=="+checkStoragePermission(getActivity()));
+//                                    final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
+//                                            .with(getView(), "权限被拒绝，请授权后使用")
+//                                            .withOpenSettingsButton(R.string.str_opening)
+//                                            .build();
+//                                    Dexter.withActivity(getActivity())
+//                                            .withPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+//                                            .withListener(new CompositePermissionListener(new BasePermissionListener() {
+//                                                @Override
+//                                                public void onPermissionGranted(PermissionGrantedResponse response) {
+//                                                    super.onPermissionGranted(response);
+//                                                    Matisse.from(getActivity())
+//                                                            .choose(MimeType.ofImage(), false)
+//                                                            .countable(true)
+//                                                            .capture(true)//相机是否使用
+//                                                            .theme(R.style.Matisse_Dracula)
+//                                                            .captureStrategy(new CaptureStrategy(true, "cn.walmart.app.fileprovider", "test"))
+//                                                            .maxSelectable(7- orderlist.get(position).getSelectList().size())
+//                                                            .restrictOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
+//                                                            .thumbnailScale(0.85f)
+//                                                            .imageEngine(new NewGlideEngine())
+//                                                            .showSingleMediaType(true)
+//                                                            .originalEnable(true)
+//                                                            .maxOriginalSize(1)
+//                                                            .autoHideToolbarOnSingleTap(true)
+//                                                            .forResult(Constant.CHOOSE_REQUEST);
+//
+//                                                }
+//                                            }, snackbarOnDeniedPermissionListener))
+//                                            .check();
                                     if ( checkStoragePermission(getActivity())) {
                                         Matisse.from(getActivity())
                                                 .choose(MimeType.ofImage(), false)
@@ -683,7 +742,6 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                                             }
                                         }).showPermissionDialog(PERMISSION_CAMERA);
                                     }
-
 
 
                                 }else {
@@ -934,6 +992,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         }
 
     }
+    private EntryTerm entryTerm;
     private void bumpProtocolPage(int protocolId) {
         showLoading();
         Disposable subscribe = fetchProtocol(protocolId)
@@ -944,9 +1003,11 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                                 showToast("获取评价规则失败");
                                 return;
                             }
-                            Intent intent = new Intent(getActivity(), ProtocolDetailActivity.class);
-                            intent.putExtra("detail", result.get(0));
-                            startActivity(intent);
+                            entryTerm=result.get(0);
+                             Log.d("====规则==","=="+result.get(0).getContent());
+
+                            tv_commentGZ.setText(Html.fromHtml(result.get(0).getContent().replace("&nbsp;","")));
+
                         }, throwable -> {
                             Timber.e(throwable);
                             showToast(throwable.getMessage());
@@ -1004,7 +1065,13 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                 break;
             case R.id.ll_pingjiaGZ:
 //                showToast("评价规则后台还未配置");
-                bumpProtocolPage(1007);
+                if(entryTerm==null){
+                    showToast("暂无评价规则");
+                    return;
+                }
+                Intent intent = new Intent(getActivity(), ProtocolDetailActivity.class);
+                intent.putExtra("detail", entryTerm);
+                startActivity(intent);
                 break;
             case R.id.commit_btn:
                 for (int i=0;i<orderlist.size();i++){
@@ -1349,11 +1416,38 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
+    private List<Uri> mCurrentSelecteduri = new ArrayList<>();//图片集合
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (data == null || data.getExtras() == null) {
+            return;
+        }
+        if (requestCode == Constant.CHOOSE_REQUEST) {
+            List<LocalMedia> localList = new ArrayList<>();
+            mCurrentSelecteduri = Matisse.obtainResult(data);
+            for (Uri uripath : mCurrentSelecteduri) {
+                LocalMedia localMedia = new LocalMedia();
+                localMedia.setUriPath(uripath);
+                localMedia.setPath(uripath.getPath());
+                localList.add(localMedia);
+            }
+            for (int img=0;img<localList.size();img++) {
+                doUploadPhoto(localList.get(img).getUriPath(),img);
+            }
+            for (int i = 0; i < orderlist.get(imageSelPosinfather).getSelectList().size(); i++) {
+                LocalMedia localMedia2 = orderlist.get(imageSelPosinfather).getSelectList().get(i);
+                localList.add(localMedia2);
+            }
+            orderlist.get(imageSelPosinfather).getSelectList().clear();
+            orderlist.get(imageSelPosinfather).getSelectList().addAll(localList);
+        }
+
+    }
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void updateRecyImage(ImageLocalMedia event) {
        if(event!=null&&event.isImageShow()){
            List<LocalMedia> localList=event.getSelectList();
-           Log.d("====回掉==","=333="+localList.size());
            for (int img=0;img<localList.size();img++) {
                doUploadPhoto(localList.get(img).getUriPath(),img);
 
@@ -1406,7 +1500,6 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                     DialogUtil.dismissLoadingDialog();
 //                    List<LocalMedia> localList=new ArrayList<>();
                     final String uploadVOUrl = uploadVO.getUrl();
-                    Log.d("===uploadVOUrl==","=="+uploadVOUrl);
 //                    LocalMedia localMedia=new  LocalMedia();
 //                    localMedia.setType("img");
 //                    localMedia.setPath(uploadVOUrl);
@@ -1445,9 +1538,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
         }
         return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
     }
-    private boolean checkStoragePermission() {
-        return ContextCompat.checkSelfPermission(getActivity(), Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
-    }
+
     @Override
     public void onPermissionsGranted(int requestCode, List<String> perms) {
         Log.d("===perms=1=",checkStoragePermission(getContext())+"=qq="+perms.toString());
@@ -1512,5 +1603,19 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         EasyPermissions.onRequestPermissionsResult(requestCode,permissions,grantResults,this);
+    }
+
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.commentCreate; // 页面主路径
+        path.pageName="发表评价"; // 页面名称
+        path.pageId=""+mParam1; // 页面ID
+        path.referPageUrl=""+referPageUrl; // 前向页面路径
+        path.referPath=""+referPath; // 前向页面主路径
+        path.referPageName=""+referPageName; // 前向页面名称
+        path.referPageId=""+referPageId; // 前向页面ID
+        return path;
     }
 }

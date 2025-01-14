@@ -1,6 +1,7 @@
 package cn.walmart.app.wemorder.allorder.fragment;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.RadioButton;
 
@@ -10,6 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.amap.api.maps2d.model.LatLng;
+import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 
 import org.greenrobot.eventbus.EventBus;
@@ -28,6 +30,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentOrderBinding;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemmodel.event.RealBackEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
@@ -39,6 +42,8 @@ import cn.walmart.app.wemother.flutter.HyperFlutterActivity;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemusercenter.usercenter.fragment.CancellationAccountFragment;
 import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 import io.flutter.embedding.android.FlutterActivity;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -69,6 +74,7 @@ public class OrderFragment extends BaseFragment {
     @BindView(R.id.rbtn_store_order)
     RadioButton rbtn_store_order;
     private FragmentOrderBinding binding;
+    boolean isFirst=true;
 
     public static OrderFragment newInstance(@OrderType int orderType, boolean isTabFragment) {
         Bundle bundle = new Bundle();
@@ -81,11 +87,12 @@ public class OrderFragment extends BaseFragment {
     }
 
 
-    public static OrderFragment newInstance(@OrderType int orderType, boolean isGroup, boolean isTabFragment) {
+    public static OrderFragment newInstance(@OrderType int orderType, boolean isGroup, boolean isTabFragment,String referPageName) {
         Bundle bundle = new Bundle();
         bundle.putInt(EXTRA_TYPE, orderType);
         bundle.putBoolean(EXTRA_IS_TAB, isTabFragment);
         bundle.putBoolean(EXTRA_IS_GROUP, isGroup);
+        bundle.putString("referPageName", referPageName);
         OrderFragment fragment = new OrderFragment();
         fragment.setArguments(bundle);
 
@@ -97,6 +104,7 @@ public class OrderFragment extends BaseFragment {
         bundle.putBoolean(EXTRA_IS_TAB, isTabFragment);
         bundle.putBoolean(EXTRA_IS_GROUP, isGroup);
         bundle.putInt(EXTRA_TAB_INDEX, tabIndex);
+
         OrderFragment fragment = new OrderFragment();
         fragment.setArguments(bundle);
 
@@ -276,11 +284,11 @@ public class OrderFragment extends BaseFragment {
                     orderType = "9999"; // 已取消
                     break;
             }
-
+            upStarEventPoint(i+"");
             Bundle bundle = new Bundle();
             bundle.putString(OrderListFragment.EXTRA_TRADE_TYPE, orderType);
             bundle.putBoolean(OrderListFragment.EXTRA_IS_GROUP, isGroup);
-
+            bundle.putString("referPath", BuriedPointConstantPath.orderList);
             OrderListFragment fragment = new OrderListFragment();
             fragment.setArguments(bundle);
 
@@ -302,6 +310,48 @@ public class OrderFragment extends BaseFragment {
     })
     @Retention(RetentionPolicy.SOURCE)
     @interface OrderType {
+    }
+    /**
+     * 进入页面上报
+     */
+    private void upStarEventPoint(String orderTradeType){
+        if(getPreFragment()!=null){
+            referPageUrl=getPreFragment().getClass().getName();
+        }
+        Path path=getPath();// 前向页面ID
+        Log.d("===进入上报传参==","=="+new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,path,null);
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        upEndEventPoint();
+    }
+
+    /**
+     * 订单列表离开上报
+     */
+    private void upEndEventPoint(){
+        isFirst=false;
+        Path path=getPath();
+        Log.d("===离开上报传参==","=="+new Gson().toJson(path));
+
+        BuriedPointUtil.getInstance().addPageLeavePoint(path,null);
+    }
+
+    @Override
+    public Path getPath() {
+        Path path = super.getPath();
+        path.path = BuriedPointConstantPath.orderList;
+//        path.pageId = getGoodsId();
+        path.pageName = "订单列表";
+        path.referPageUrl=""+referPageUrl; // 前向页面路径
+        path.referPath=""+referPath; // 前向页面主路径
+        path.referPageName=""+referPageName; // 前向页面名称
+        path.referPageId=""+referPageId; // 前向页面ID
+
+        return path;
     }
 
 }

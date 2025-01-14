@@ -307,7 +307,7 @@ public class HomeShopDetailsFragment extends HomeShopBaseFragment implements Loc
         keyWord = getArguments().getString("keyWord");
         LocationManager.getInstance().addLocationHandler(this);
         //判断是否配置首页
-        isSetHomePage();
+//        isSetHomePage();
         //initView();
         //配送信息优先显示促销标签里面的
         queryStorePromotionTags();

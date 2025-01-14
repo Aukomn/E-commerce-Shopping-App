@@ -484,7 +484,7 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
                         iv_cart.setVisibility(View.GONE);
                         tvCartCount.setVisibility(View.GONE);
                         initShopInfo();
-                        getWidgetsInfo();
+//                        getWidgetsInfo();
                     } else {
                         DialogUtil.dismissYJGLoadingDialog();
                         ly_title_function.setVisibility(View.GONE);
@@ -715,61 +715,7 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
                 });
     }
 
-    //显示精选好货
-    private void getWidgetsChoiceInfo() {
 
-        if (StringUtil.isEmpty(choiceId)) {
-            DialogUtil.dismissYJGLoadingDialog();
-            return;
-        }
-        RetrofitClient.getInstance().getNewApiService()
-                .getTypeReleasePage("2", "zh_CN", "0", "3", choiceId, "3")
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(ReleasePageBeans -> {
-                    DialogUtil.dismissYJGLoadingDialog();
-                    final List<PlatformPageMultiItem> multiItems = transformDataForProvider(ReleasePageBeans);
-                    mCmsHomeAdapter.setNewData(multiItems);
-                    mCmsHomeAdapter.loadMoreEnd();
-
-                    if (null != productList) {
-                        setGuiProductList(productList);
-                    }
-                }, throwable -> {
-                    DialogUtil.dismissYJGLoadingDialog();
-                    mCmsHomeAdapter.setNewData(null);
-                    //没有配置首页时，跳转到店铺详情页
-                    //start(HomeShopDetailsFragment.getInstance(String.valueOf(shopId)));
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
-
-    //显示云超
-    private void getShopWidgetsInfo(String yunId) {
-
-        RetrofitClient.getInstance().getNewApiService()
-                .getHomeDetailsReleasePage("zh_CN", "1", "0", "11", yunId, "3")
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(ReleasePageBeans -> {
-                    DialogUtil.dismissYJGLoadingDialog();
-                    if (ReleasePageBeans != null && !StringUtil.isEmpty(ReleasePageBeans.getName())) {
-                        //tv_yun_title.setText(ReleasePageBeans.getName());
-                    }
-                    iv_cart.setVisibility(View.GONE);
-                    tvCartCount.setVisibility(View.GONE);
-                    final List<PlatformPageMultiItem> multiItems = transformDataForProvider(ReleasePageBeans);
-                    mCmsHomeAdapter.setNewData(multiItems);
-                    mCmsHomeAdapter.loadMoreEnd();
-                }, throwable -> {
-                    DialogUtil.dismissYJGLoadingDialog();
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
 
     /**
      * 数据结构转换，非常重要，全部数据模型，并在 adapter 中区分对应数据

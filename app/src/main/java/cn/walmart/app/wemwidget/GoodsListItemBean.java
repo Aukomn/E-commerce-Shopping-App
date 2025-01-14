@@ -2,9 +2,6 @@ package cn.walmart.app.wemwidget;
 
 import androidx.annotation.Nullable;
 
-import androidx.annotation.Nullable;
-
-import androidx.annotation.Nullable;
 
 import java.util.List;
 
@@ -30,6 +27,33 @@ public class GoodsListItemBean {
 
     private int addNum;//加购数量
     private String sellingPoints;
+    private String spuId;
+    private String spuName;
+    private RecommendService recommendService;
+
+    public String getSpuId() {
+        return spuId;
+    }
+
+    public void setSpuId(String spuId) {
+        this.spuId = spuId;
+    }
+
+    public String getSpuName() {
+        return spuName;
+    }
+
+    public void setSpuName(String spuName) {
+        this.spuName = spuName;
+    }
+
+    public RecommendService getRecommendService() {
+        return recommendService;
+    }
+
+    public void setRecommendService(RecommendService recommendService) {
+        this.recommendService = recommendService;
+    }
 
     public String getSellingPoints() {
         return sellingPoints;

@@ -35,6 +35,8 @@ import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentReviewsBinding;
 import cn.walmart.app.databinding.LayoutReviewsItemBinding;
 import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.AddCartEvent;
 import cn.walmart.app.wemmodel.event.AddCartSuccessEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
@@ -42,18 +44,21 @@ import cn.walmart.app.wemother.goods.detail.model.EvaluateTag;
 import cn.walmart.app.wemother.goods.detail.model.ReviewsData;
 import cn.walmart.app.wemother.goods.detail.utils.ReviewsUtil;
 import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsReviewsViewModel;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class GoodsReviewsFragment extends HyperBaseFragment {
 
-    public static SupportFragment newInstance(String goodsId, ArrayList<EvaluateTag> tags,Integer canSale,Double stockNum) {
+    public static SupportFragment newInstance(String goodsId, ArrayList<EvaluateTag> tags,Integer canSale,Double stockNum,String name) {
         GoodsReviewsFragment fragment = new GoodsReviewsFragment();
         Bundle bundle = new Bundle();
         bundle.putString("goodsId", goodsId);
         bundle.putParcelableArrayList("tags", tags);
         bundle.putInt("canSale",canSale);
         bundle.putDouble("stockNum",stockNum);
+        bundle.putString("name",name);
         fragment.setArguments(bundle);
         return fragment;
     }
@@ -67,6 +72,10 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
     private int page = 1;
     private Long tagId;
     private String tagName;
+
+    boolean isFirst=true;
+
+    ParamExt paramExt;
 
     @Nullable
     @Override
@@ -107,6 +116,11 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
     private String getGoodsId() {
         if (getArguments() == null) return null;
         return getArguments().getString("goodsId", null);
+    }
+
+    private String getGoodNme() {
+        if (getArguments() == null) return null;
+        return getArguments().getString("name", null);
     }
 
     private ArrayList<EvaluateTag> getTagList() {
@@ -297,6 +311,9 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
     public void onSupportVisible() {
         super.onSupportVisible();
         ImmersionBar.with(this).titleBar(binding.toolbar).statusBarDarkFont(true).init();
+
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,getPath(),getParamExt());
+
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -311,5 +328,33 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
         super.onDestroyView();
         EventBus.getDefault().unregister(this);
         binding = null;
+    }
+
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.path = BuriedPointConstantPath.evaluation;
+        path.pageId = getGoodsId();
+        path.pageName = "全部评价";
+
+        return path;
+
+    }
+
+    public ParamExt getParamExt() {
+        if (paramExt == null) {
+            paramExt = new ParamExt();
+            paramExt.setUpc(getGoodsId());
+            paramExt.setSpu_name(getGoodNme());
+        }
+        return paramExt;
+    }
+
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        isFirst=false;
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(),getParamExt());
     }
 }

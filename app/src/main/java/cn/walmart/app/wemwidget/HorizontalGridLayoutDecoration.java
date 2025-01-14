@@ -40,6 +40,12 @@ public class HorizontalGridLayoutDecoration extends RecyclerView.ItemDecoration 
             }else {
                 outRect.top = space / 2;//横向和竖向都是space，竖向不知道为什么需要除以2
             }
+            if (state.getItemCount() % row == 0){
+                int position = parent.getChildAdapterPosition(view);
+                if (position > state.getItemCount() - row - 1){
+                    outRect.right = side;
+                }
+            }
         }
         if (parent.getChildAdapterPosition(view) == state.getItemCount()-1){
             outRect.right = side;

@@ -14,13 +14,13 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -56,6 +56,8 @@ import cn.walmart.app.wemmodel.EntryTerm;
 import cn.walmart.app.wemmodel.ResultCode;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.SignEntry;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.AuthEvent;
 import cn.walmart.app.wemmodel.event.LoginSuccessEvent;
 import cn.walmart.app.wemmodel.event.MoneyCardEvent;
@@ -68,6 +70,7 @@ import cn.walmart.app.wemother.login.bean.SignEntryResponse;
 import cn.walmart.app.wemother.login.bean.UserInfoBean;
 import cn.walmart.app.wemother.login.bean.WXAccessTokenBean;
 import cn.walmart.app.wemother.login.bean.WXLoginResultBean;
+import cn.walmart.app.wemother.login.dialog.LoginFailureDialog;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.ClipboardManagerUtil;
 import cn.walmart.app.wemutil.DeviceUtil;
@@ -76,6 +79,8 @@ import cn.walmart.app.wemutil.NetworkUtils;
 import cn.walmart.app.wemutil.RSAEncryption;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.listener.OnSimpleTextWatcher;
 import io.reactivex.Observable;
@@ -91,9 +96,12 @@ public class LoginActivity extends HyperBaseActivity {
 
     private boolean authing;
     private String unionLoginId;
+    private String open_id;
+
     private String shareCode;
     private String sourceType;
     private String sourceParameter;
+    boolean isFirst=true;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -107,6 +115,50 @@ public class LoginActivity extends HyperBaseActivity {
         initView();
         initListener();
         EventBus.getDefault().register(this);
+        upStarEventPoint();
+    }
+
+    /**
+     * 进入页面上报
+     */
+    private void upStarEventPoint() {
+
+        Path path = new Path();
+        path.pageUrl = getClass().getName(); // 页面路径
+        path.path = BuriedPointConstantPath.app_launch; // 页面主路径
+        path.pageName = "登录注册页"; // 页面名称
+        path.pageId = ""; // 页面ID
+        path.referPageUrl = ""; // 前向页面路径
+        path.referPath = ""; // 前向页面主路径
+        path.referPageName = ""; // 前向页面名称
+        path.referPageId = ""; // 前向页面ID
+        Log.d("===进入上报传参==", "==" + new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst, path, null);
+
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        upEndEventPoint();
+    }
+
+    /**
+     * 页面离开上报
+     */
+    private void upEndEventPoint() {
+        isFirst=false;
+        Path path = new Path();
+        path.pageUrl = getClass().getName(); // 页面路径
+        path.path = BuriedPointConstantPath.app_launch; // 页面主路径
+        path.pageName = "登录注册页"; // 页面名称
+        path.pageId = ""; // 页面ID
+        path.referPageUrl = ""; // 前向页面路径
+        path.referPath = ""; // 前向页面主路径
+        path.referPageName = ""; // 前向页面名称
+        path.referPageId = ""; // 前向页面ID
+        Log.d("===离开上报传参==", "==" + new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageLeavePoint(path, null);
     }
 
     @Override
@@ -179,6 +231,7 @@ public class LoginActivity extends HyperBaseActivity {
         binding.editPhoneInviteCode.addTextChangedListener(new OnSimpleTextWatcher() {
             @Override
             public void afterTextChanged(Editable s) {
+                binding.editPhoneInviteCodeError.setVisibility(View.GONE);
                 binding.editPhoneInviteCode.getPaint().setFakeBoldText(s.length() > 0);
             }
         });
@@ -256,16 +309,19 @@ public class LoginActivity extends HyperBaseActivity {
                                 if (binding.groupRegister.getVisibility() == View.VISIBLE) {
                                     showToast("绑定成功");
                                 }
-                                runOnUiThread(new Runnable() {
-                                    @Override
-                                    public void run() {
-                                        if (!StringUtil.isEmpty((binding.editPhoneInviteCode.getText()).toString()) && !StringUtil.isEmpty(result.getData().getMessage())) {
-                                            ToastUtil.alertCenter(LoginActivity.this, result.getData().getMessage());
-                                        } else {
+
+                                if (!StringUtil.isEmpty((binding.editPhoneInviteCode.getText()).toString()) && !StringUtil.isEmpty(result.getData().getMessage())) {
+                                    binding.editPhoneInviteCodeError.setVisibility(View.VISIBLE);
+                                    return;
+                                } else {
+                                    runOnUiThread(new Runnable() {
+                                        @Override
+                                        public void run() {
                                             ToastUtil.alertCenter(LoginActivity.this, "登录成功");
                                         }
-                                    }
-                                });
+                                    });
+                                }
+
 
                                 if (result.getData().getIsNew()) {
                                     EventBus.getDefault().post(new MoneyCardEvent());
@@ -276,26 +332,86 @@ public class LoginActivity extends HyperBaseActivity {
                                 CacheUtil.removePrefs(App.getInstance(), "sourceParameter");
                                 ClipboardManagerUtil.clearFirstClipboard(this);
                                 UserInfoBean userInfoBean = getUserInfoBean(phone);
-
                                 AccountHelper.getInstance().setUserInfo(userInfoBean);
+                                String isnew = result.getData().isNew() ? "yes" : "no";
+                                upLoginEventPoint("success", isnew, null, null);
                                 EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
-
 
                             } else {
                                 assert result != null;
-                                if (result.getCode().equals("010019")) {
+                                if (result.getData() != null) {
+                                    String isnew = result.getData().isNew() ? "yes" : "no";
+                                    upLoginEventPoint("fail", isnew, null, result.getMessage());
+                                }
+                                if (result.getCode().equals("010019")){
                                     binding.tvSmsCodeError.setVisibility(View.VISIBLE);
+                                }else if(result.getCode().equals("010736")) {
+                                    binding.editPhoneInviteCodeError.setVisibility(View.VISIBLE);
                                 } else {
-                                    showToast(result.getMessage());
+                                    LoginFailureDialog loginFailureDialog = new LoginFailureDialog(LoginActivity.this, result.getMessage());
+                                    loginFailureDialog.setCanceledOnTouchOutside(false);
+                                    loginFailureDialog.setCancelable(false);
+                                    loginFailureDialog.show();
                                 }
                             }
                             hideLoading();
                         }, throwable -> {
                             Timber.e(throwable);
                             showToast(throwable.getMessage());
+                            upLoginEventPoint("fail", null, null, throwable.getMessage());
                             hideLoading();
                         }
                 );
+    }
+
+    /**
+     * 登录上报
+     */
+    private void upLoginEventPoint(String status, String is_first_time, String invite_user, String error) {
+//        org.json.JSONObject jsonObject=new org.json.JSONObject();
+//        try {
+//            jsonObject.put("status",status+"");//成功：success，失败：fail
+//            jsonObject.put("is_first_time",is_first_time);//是否首次登录（新注册用户）：yes/no，账号注销后再次登录也算首次。
+//            if(!TextUtils.isEmpty(unionLoginId)){
+//                jsonObject.put("union_id",unionLoginId);//微信用户id，微信授权登录时上报
+//                jsonObject.put("open_id",open_id);//微信open_id，微信授权登录时上报
+//                jsonObject.put("type","wechat");//"账号登录：wechat 微信登录：account"
+//
+//            }else {
+//                jsonObject.put("type","account");//"账号登录：wechat 微信登录：account"
+//
+//            }
+//
+//            jsonObject.put("invite_code",Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());//用户注册或登录时填写成功的邀请码
+//            jsonObject.put("invite_user",invite_user);//通过活动裂变带来的新注册用户，上报邀请人的user_id
+//            jsonObject.put("error",error);//登录失败原因：待开发侧补充失败类型枚举
+//
+//        } catch (JSONException e) {
+//            throw new RuntimeException(e);
+//        }
+        ParamExt paramExt = new ParamExt();
+        paramExt.setStatus(status);
+        if (!TextUtils.isEmpty(unionLoginId)) {
+            paramExt.setUnion_id(unionLoginId);
+            paramExt.setOpen_id(open_id);
+            paramExt.setType("wechat");
+
+        } else {
+            paramExt.setType("account");
+        }
+        Path path = new Path();
+        path.pageUrl = getClass().getName(); // 页面路径
+        path.path = BuriedPointConstantPath.app_launch; // 页面主路径
+        path.pageName = "登录注册页"; // 页面名称
+        path.pageId = ""; // 页面ID
+        path.referPageUrl = ""; // 前向页面路径
+        path.referPath = ""; // 前向页面主路径
+        path.referPageName = ""; // 前向页面名称
+        path.referPageId = ""; // 前向页面ID
+        Log.d("===进入上报传参==", new Gson().toJson(paramExt) + "==" + new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageViewPoint(true, path, paramExt);
+
+
     }
 
     @NonNull
@@ -525,6 +641,7 @@ public class LoginActivity extends HyperBaseActivity {
         return getToken(code)
                 .flatMap(it -> {
                     Map<String, Object> options = new HashMap<>();
+                    open_id = it.getOpenid();
                     options.put("openId", it.getOpenid());
                     options.put("token", it.getAccess_token());
                     options.put("deviceInfo", getDeviceInfo());
@@ -641,6 +758,7 @@ public class LoginActivity extends HyperBaseActivity {
                                 return;
                             }
                             Intent intent = new Intent(this, ProtocolDetailActivity.class);
+                            intent.putExtra("protocolId", protocolId);
                             intent.putExtra("detail", result.get(0));
                             startActivity(intent);
                         }, throwable -> {

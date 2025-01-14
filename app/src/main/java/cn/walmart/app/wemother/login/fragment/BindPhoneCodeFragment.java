@@ -27,10 +27,13 @@ import java.util.Map;
 import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.UserEvent;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.VerificationCodeView;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -66,6 +69,8 @@ public class BindPhoneCodeFragment extends LoginBaseFragment implements View.OnC
     private String unionLoginId;
     // 验证码
     private String phoneCode;
+
+    boolean isFirst=true;
 
     @Override
     protected int getLayoutId() {
@@ -111,6 +116,15 @@ public class BindPhoneCodeFragment extends LoginBaseFragment implements View.OnC
         ImmersionBar.with(this)
                 .titleBar(R.id.ly_title_bar)
                 .init();
+
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,getPath(),null);
+    }
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        isFirst=false;
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(),null);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.M)
@@ -223,6 +237,17 @@ public class BindPhoneCodeFragment extends LoginBaseFragment implements View.OnC
                     Timber.e(throwable, throwable.getMessage());
                     showToast(throwable.getMessage());
                 });
+    }
+
+
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.path= BuriedPointConstantPath.bindPhoneNumber; // 页面主路径
+        path.pageName="绑定手机号页面"; // 页面名称
+//        path.pageId=""; // 页面ID
+
+        return path;
     }
 
 }

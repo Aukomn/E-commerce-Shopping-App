@@ -1,6 +1,8 @@
 package cn.walmart.app.wemhome.provider;
 
 
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
+
 import android.graphics.Bitmap;
 import android.graphics.Matrix;
 import android.text.TextUtils;
@@ -24,7 +26,6 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.wemhome.WidgetsSkipHelper;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.HeatMapCoordinate;
 import cn.walmart.app.wemhome.bean.HeatMapDataBean;
@@ -92,18 +93,28 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         int screenWidth = ScreenUtils.getScreenWidth();
 //        int itemWidth = screenWidth - ScreenUtils.dp2px(bgMarginHor*2);
         int itemWidth = screenWidth - ScreenUtils.dp2px(16);
-        Glide.with(mFragment).asBitmap().load(bgimgUrl+"?eo-img.format=webp&eo-img.resize=w/"+itemWidth).into(new SimpleTarget<Bitmap>() {
-            @Override
-            public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                int width = resource.getWidth();
-                int height = resource.getHeight();
-                ViewGroup.LayoutParams params2 =  imageView.getLayoutParams();
-                params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
-                params2.height = itemWidth * height / width;
-                imageView.setLayoutParams(params2);
-                Glide.with(mFragment).load(resource).centerCrop().into(imageView);
-            }
-        });
+        if (temp.getWidth() > 0 && temp.getHeight() > 0){
+            int width = temp.getWidth();
+            int height = temp.getHeight();
+            ViewGroup.LayoutParams params2 =  imageView.getLayoutParams();
+            params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
+            params2.height = itemWidth * height / width;
+            imageView.setLayoutParams(params2);
+            Glide.with(mFragment).load(bgimgUrl + getImageWebpUrl() + itemWidth).centerCrop().into(imageView);
+        }else {
+            Glide.with(mFragment).asBitmap().load(bgimgUrl + getImageWebpUrl() + itemWidth).into(new SimpleTarget<Bitmap>() {
+                @Override
+                public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+                    int width = resource.getWidth();
+                    int height = resource.getHeight();
+                    ViewGroup.LayoutParams params2 =  imageView.getLayoutParams();
+                    params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
+                    params2.height = itemWidth * height / width;
+                    imageView.setLayoutParams(params2);
+                    Glide.with(mFragment).load(bgimgUrl + getImageWebpUrl() + itemWidth).centerCrop().into(imageView);
+                }
+            });
+        }
         imageView.setOnTouchListener(new View.OnTouchListener() {
             @Override
             public boolean onTouch(View v, MotionEvent event) {
