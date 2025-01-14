@@ -56,7 +56,7 @@ public class ProtocolExplainActivity extends AppCompatActivity {
     private Path getPath(){
         Path path=new Path();
         path.pageUrl = getClass().getName(); // 页面路径
-        path.path = BuriedPointConstantPath.app_launch; // 页面主路径
+        path.path = BuriedPointConstantPath.refuseAgreementDesc; // 页面主路径
         path.pageName = "拒绝用户协议授权说明页"; // 页面名称
         return path;
 
