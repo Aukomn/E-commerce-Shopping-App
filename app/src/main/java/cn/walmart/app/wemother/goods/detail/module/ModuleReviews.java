@@ -91,7 +91,8 @@ public class ModuleReviews {
                         viewModel.evaluateList.getValue(),
                         viewModel.productVO.getValue().canSale,
                         viewModel.productVO.getValue().stockNum,
-                        viewModel.paramEXt.getValue().getSpu_name()
+//                        viewModel.paramEXt.getValue().getSpu_name()
+                        ""
                 ));
             }
         });
