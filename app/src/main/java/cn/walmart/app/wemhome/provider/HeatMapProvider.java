@@ -93,18 +93,28 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         int screenWidth = ScreenUtils.getScreenWidth();
 //        int itemWidth = screenWidth - ScreenUtils.dp2px(bgMarginHor*2);
         int itemWidth = screenWidth - ScreenUtils.dp2px(16);
-        Glide.with(mFragment).asBitmap().load(bgimgUrl + getImageWebpUrl() + itemWidth).into(new SimpleTarget<Bitmap>() {
-            @Override
-            public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                int width = resource.getWidth();
-                int height = resource.getHeight();
-                ViewGroup.LayoutParams params2 =  imageView.getLayoutParams();
-                params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
-                params2.height = itemWidth * height / width;
-                imageView.setLayoutParams(params2);
-                Glide.with(mFragment).load(bgimgUrl + getImageWebpUrl() + itemWidth).centerCrop().into(imageView);
-            }
-        });
+        if (temp.getWidth() > 0 && temp.getHeight() > 0){
+            int width = temp.getWidth();
+            int height = temp.getHeight();
+            ViewGroup.LayoutParams params2 =  imageView.getLayoutParams();
+            params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
+            params2.height = itemWidth * height / width;
+            imageView.setLayoutParams(params2);
+            Glide.with(mFragment).load(bgimgUrl + getImageWebpUrl() + itemWidth).centerCrop().into(imageView);
+        }else {
+            Glide.with(mFragment).asBitmap().load(bgimgUrl + getImageWebpUrl() + itemWidth).into(new SimpleTarget<Bitmap>() {
+                @Override
+                public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+                    int width = resource.getWidth();
+                    int height = resource.getHeight();
+                    ViewGroup.LayoutParams params2 =  imageView.getLayoutParams();
+                    params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
+                    params2.height = itemWidth * height / width;
+                    imageView.setLayoutParams(params2);
+                    Glide.with(mFragment).load(bgimgUrl + getImageWebpUrl() + itemWidth).centerCrop().into(imageView);
+                }
+            });
+        }
         imageView.setOnTouchListener(new View.OnTouchListener() {
             @Override
             public boolean onTouch(View v, MotionEvent event) {

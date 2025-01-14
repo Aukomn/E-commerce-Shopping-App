@@ -79,6 +79,7 @@ public class TemplateVariableBean {
     private boolean displayBuyBtn;
     private boolean displayEvaluate;
     private int height;
+    private int width;
     private int selected;
     private int selectedStyle;
     private int margin;
@@ -535,6 +536,14 @@ public class TemplateVariableBean {
     }
     public int getHeight() {
         return height;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public void setWidth(int width) {
+        this.width = width;
     }
 
     public void setDisplayNav(boolean displayNav) {
