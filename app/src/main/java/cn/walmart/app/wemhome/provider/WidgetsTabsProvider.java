@@ -77,6 +77,7 @@ import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
 import cn.walmart.app.wemutil.LogUtils;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
@@ -768,18 +769,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 }
             });
         }
-        Path path = new Path();
-        if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
-            path.path = BuriedPointConstantPath.decorate;
-            path.referPath = BuriedPointConstantPath.homePage;
-            path.referPageName = "首页";
-            path.pageName = "装修活动页";
-        }else {
-            path.path = BuriedPointConstantPath.homePage;
-            path.pageName = "首页";
-        }
-        path.pageId = BuriedPointUtil.getInstance().getPageId();
-        mGoodsListAdapter.setBuriedPointData(mPosition,componentName,curTabPos,tabs.get(curTabPos).getTitle(), path);
         if (recommendGoodsRV == null) {
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
             recommendGoodsRV.setHasFixedSize(true);
@@ -801,6 +790,20 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             mGoodsListAdapter.setUpFetchEnable(true);
             recommendGoodsRV.setAdapter(mGoodsListAdapter);
         }
+        Path path = new Path();
+        if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
+            path.path = BuriedPointConstantPath.decorate;
+            path.referPath = BuriedPointConstantPath.homePage;
+            path.referPageName = "首页";
+            path.pageName = "装修活动页";
+        }else {
+            path.path = BuriedPointConstantPath.homePage;
+            path.pageName = "首页";
+        }
+        path.pageId = BuriedPointUtil.getInstance().getPageId();
+        int[] location = new int[2];
+        recommendGoodsRV.getLocationOnScreen(location);
+        mGoodsListAdapter.setBuriedPointData(mPosition,componentName,curTabPos,tabs.get(curTabPos).getTitle(), path,location[1] < ScreenUtils.getScreenHeight());
         int size = mGoodsListAdapter.getData().size();
         if (mPageNum == 1) {
             mGoodsListAdapter.setNewData(goodsList);
@@ -832,13 +835,17 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     public void getWindowView(BuriedPointEvent event){
         if (event.pointType == 0){
             if (recommendGoodsRV != null && mGoodsListAdapter != null){
-                for (int i = 0; i<mGoodsListAdapter.getItemCount();i++){
-                   View v = recommendGoodsRV.getLayoutManager().getChildAt(i);
-                    if(v != null){
-                        Rect r = new Rect();
-                        v.getGlobalVisibleRect(r);
-                        if (!r.isEmpty()){
-                            addPoint("view",i,mGoodsListAdapter.getData().get(i));
+                int[] location = new int[2];
+                recommendGoodsRV.getLocationOnScreen(location);
+                if (location[1] < ScreenUtils.getScreenHeight()){
+                    for (int i = 0; i<mGoodsListAdapter.getItemCount();i++){
+                        View v = recommendGoodsRV.getLayoutManager().getChildAt(i);
+                        if(v != null){
+                            Rect r = new Rect();
+                            v.getGlobalVisibleRect(r);
+                            if (!r.isEmpty()){
+                                addPoint("view",i,mGoodsListAdapter.getData().get(i));
+                            }
                         }
                     }
                 }
