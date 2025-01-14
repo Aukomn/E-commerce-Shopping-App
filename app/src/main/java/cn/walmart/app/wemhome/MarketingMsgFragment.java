@@ -1,6 +1,5 @@
 package cn.walmart.app.wemhome;
 
-import android.os.Bundle;
 import android.util.Log;
 
 import com.google.gson.Gson;
@@ -38,11 +37,22 @@ public class MarketingMsgFragment extends BaseMsgFragment {
     protected int getEmptyIconRes() {
         return R.drawable.icon_empty_marketing_msg;
     }
+
+
     @Override
-    public void onLazyInitView(Bundle savedInstanceState) {
-        super.onLazyInitView(savedInstanceState);
+    public void onSupportVisible() {
+        super.onSupportVisible();
         upStarEventPoint();
+
     }
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        upEndEventPoint();
+
+    }
+
     /**
      * 进入页面上报
      */
@@ -54,11 +64,7 @@ public class MarketingMsgFragment extends BaseMsgFragment {
         Log.d("===进入上报传参==","=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageViewPoint(true,path,null);
     }
-    @Override
-    public void onStop() {
-        super.onStop();
-        upEndEventPoint();
-    }
+
 
     private void upEndEventPoint(){
         Path path=getPath();

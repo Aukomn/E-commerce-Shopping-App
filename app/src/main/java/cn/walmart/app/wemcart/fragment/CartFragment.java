@@ -374,7 +374,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 }
             }
         });
-        upStarEventPoint();
     }
     /**
      * 进入页面上报
@@ -389,11 +388,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
     }
 
-    @Override
-    public void onStop() {
-        super.onStop();
-        upEndEventPoint();
-    }
     /**
      * 页面离开上报
      */
@@ -422,6 +416,15 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             getAdFirst();
             isToLogin = false;
         }
+        upStarEventPoint();
+
+    }
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        upEndEventPoint();
+
     }
 
     CouponDecDialog dialog;
