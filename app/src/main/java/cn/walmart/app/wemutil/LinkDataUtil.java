@@ -75,7 +75,7 @@ public class LinkDataUtil {
                 break;
             case "3"://搜索(关键字)
                 String key = bean.getData();
-                mFragment.start(SearchAllFragment.newInstance(key));
+                mFragment.start(SearchAllFragment.newInstance(key,"skip"));//手动搜索：manual，联想词搜索：sugword，底纹词搜索：shadow，最近搜索：latest，热门搜索：hot，跳转搜索：skip
                 break;
             case "4"://站内页
                 startToAppPage(mFragment, bean);
