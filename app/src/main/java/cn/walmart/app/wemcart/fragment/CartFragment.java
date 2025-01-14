@@ -1163,12 +1163,13 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                         firstItemAdapter = new FirstItemAdapter(mList);
                         rvListOne.setAdapter(firstItemAdapter);
-                        firstItemAdapter.setLoadMoreView(new YJGLoadMoreView());
-                        firstItemAdapter.setEnableLoadMore(false);
+//                        firstItemAdapter.setLoadMoreView(new YJGLoadMoreView());
+//                        firstItemAdapter.setEnableLoadMore(false);
                         firstItemAdapter.setUpFetchEnable(true);
                         firstItemAdapter.setOnLoadMoreListener(() -> {
                         });
-                        firstItemAdapter.loadMoreEnd();
+//                        firstItemAdapter.loadMoreEnd();
+                        firstItemAdapter.setEnableLoadMore(false);
 
                         View head_chooseaftersales = LayoutInflater.from(getContext()).inflate(R.layout.cat_top_gocoudan_view, null);
                         RelativeLayout ticket_rlNew=head_chooseaftersales.findViewById(R.id.ticket_rlNew);
