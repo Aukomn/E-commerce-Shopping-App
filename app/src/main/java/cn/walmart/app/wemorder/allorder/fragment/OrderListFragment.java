@@ -237,21 +237,34 @@ public class OrderListFragment extends BaseFragment {
             params.nextPage();
             getOrderList(false);
         });
-        yjgEmptyView.setEmptyActionText("去逛逛");
-        yjgEmptyView.setEmptyActionBg(Color.parseColor("#FFFFFF"));
-        yjgEmptyView.setEmptyActionStroke(Color.parseColor("#ffc9cdcf"));
-        yjgEmptyView.setEmptyActionTextColor(Color.parseColor("#111314"));
-        yjgEmptyView.setEmptyActionBgSe(Color.parseColor("#FFFFFF"));
-        yjgEmptyView.setEmptyActionStrokeSe(Color.parseColor("#ffc9cdcf"));
-        yjgEmptyView.setEmptyActionTextColorSe(Color.parseColor("#111314"));
-        yjgEmptyView.setEmptyActionListener(view -> {
-            ((SupportFragment) getParentFragment()). pop();
-            EventBus.getDefault().post(new TabBarEvent()
-                    .setPageType(TabBarEvent.PAGE_HOME)
-                    .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
-                    .setIndex(MainFragment.TAB_INDEX_HOME));
-            ((SupportFragment) getParentFragment()). popTo(MainFragment.class, false);//跳转到一级菜单的购物车
-
+        yjgEmptyView.findViewById(R.id.btn_empty_action).setVisibility(View.GONE);
+        yjgEmptyView.findViewById(R.id.tv_goguangguang).setVisibility(View.VISIBLE);
+//        yjgEmptyView.setEmptyActionText("去逛逛");
+//        yjgEmptyView.setEmptyActionBg(Color.parseColor("#FFFFFF"));
+//        yjgEmptyView.setEmptyActionStroke(Color.parseColor("#ffc9cdcf"));
+//        yjgEmptyView.setEmptyActionTextColor(Color.parseColor("#111314"));
+//        yjgEmptyView.setEmptyActionBgSe(Color.parseColor("#FFFFFF"));
+//        yjgEmptyView.setEmptyActionStrokeSe(Color.parseColor("#ffc9cdcf"));
+//        yjgEmptyView.setEmptyActionTextColorSe(Color.parseColor("#111314"));
+//        yjgEmptyView.setEmptyActionListener(view -> {
+//            ((SupportFragment) getParentFragment()). pop();
+//            EventBus.getDefault().post(new TabBarEvent()
+//                    .setPageType(TabBarEvent.PAGE_HOME)
+//                    .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+//                    .setIndex(MainFragment.TAB_INDEX_HOME));
+//            ((SupportFragment) getParentFragment()). popTo(MainFragment.class, false);//跳转到一级菜单的购物车
+//
+//        });
+        yjgEmptyView.findViewById(R.id.tv_goguangguang).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                ((SupportFragment) getParentFragment()). pop();
+                EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                        .setIndex(MainFragment.TAB_INDEX_HOME));
+                ((SupportFragment) getParentFragment()). popTo(MainFragment.class, false);//跳转到一级菜单的购物车
+            }
         });
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             // TODO 进入订单详情

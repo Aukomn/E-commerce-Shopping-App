@@ -14,6 +14,7 @@ import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.style.ImageSpan;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -53,12 +54,13 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
     private boolean isShowConner = true;
     private boolean isShowHer = true;
     private boolean isShowLinePrice = true;
+    private boolean isShowWindow = true;
     private String btnColor;
-     int layoutIndex;
-     String layoutName;
-     int  tabIndex;
-     String tabTitle;
-     Path mPath;
+    private int layoutIndex;
+    private String layoutName;
+    private int  tabIndex;
+    private String tabTitle;
+    private Path mPath;
 
     public GoodsListItemAdapter() {
         super(R.layout.wem_item_goods_list_item_view);
@@ -74,12 +76,13 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         this.isShowLinePrice = isShowLinePrice;
         this.btnColor = btnColor;
     }
-    public void setBuriedPointData(int layoutIndex, String layoutName, int  tabIndex, String tabTitle, Path mPath){
+    public void setBuriedPointData(int layoutIndex, String layoutName, int  tabIndex, String tabTitle, Path mPath,boolean isShowWindow){
         this.layoutIndex = layoutIndex;
         this.layoutName = layoutName;
         this.tabIndex = tabIndex;
         this.tabTitle = tabTitle;
         this.mPath = mPath;
+        this.isShowWindow = isShowWindow;
     }
 
     @Override
@@ -272,9 +275,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         setText(holder.getView(R.id.tvAddCount), item.getAddNum() > 0 ? String.valueOf(item.getAddNum()) : "");
         holder.addOnClickListener(R.id.ivPicture, R.id.ivAddBtn);
         //曝光埋点
-        Rect r = new Rect();
-        holder.itemView.getLocalVisibleRect(r);
-        if (!r.isEmpty()){
+        if (isShowWindow){
             addPoint(holder.getLayoutPosition(),item);
         }
     }

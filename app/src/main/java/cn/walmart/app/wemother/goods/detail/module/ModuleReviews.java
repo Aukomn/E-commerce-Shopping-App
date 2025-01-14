@@ -86,12 +86,17 @@ public class ModuleReviews {
                 }
 
 
+                String upcName="";
+                if (viewModel.paramEXt.getValue()!=null){
+                    upcName=viewModel.paramEXt.getValue().getUpc_name();
+                }
+
                 fragment.start(GoodsReviewsFragment.newInstance(
                         viewModel.productVO.getValue().id.toString(),
                         viewModel.evaluateList.getValue(),
                         viewModel.productVO.getValue().canSale,
                         viewModel.productVO.getValue().stockNum,
-                        viewModel.paramEXt.getValue().getSpu_name()
+                        upcName
                 ));
             }
         });

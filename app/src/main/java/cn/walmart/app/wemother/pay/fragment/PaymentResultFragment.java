@@ -348,6 +348,7 @@ public class PaymentResultFragment extends BaseFragment {
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.transparent)
                 .init();
+        upStarEventPoint();
     }
 
     private String handlerDeliveryDsc(String deliveryDesc){
@@ -455,7 +456,6 @@ public class PaymentResultFragment extends BaseFragment {
             }
         }
         getDetailInfo();
-        upStarEventPoint();
         getRootView().setVisibility(View.VISIBLE);
     }
 
@@ -482,11 +482,15 @@ public class PaymentResultFragment extends BaseFragment {
         BuriedPointUtil.getInstance().addPageViewPoint(true,path,paramExt);
 
     }
+
+
     @Override
-    public void onStop() {
-        super.onStop();
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
         upEndEventPoint();
+
     }
+
     /**
      * 页面离开上报
      */
