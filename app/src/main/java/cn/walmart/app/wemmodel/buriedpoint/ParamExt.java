@@ -63,6 +63,7 @@ public class ParamExt {
 
     private String type;
     private String freight_id;
+    private String prize_level;
 
     public ParamExt() {
     }
@@ -465,5 +466,13 @@ public class ParamExt {
 
     public void setFreight_id(String freight_id) {
         this.freight_id = freight_id;
+    }
+
+    public String getPrize_level() {
+        return prize_level;
+    }
+
+    public void setPrize_level(String prize_level) {
+        this.prize_level = prize_level;
     }
 }
