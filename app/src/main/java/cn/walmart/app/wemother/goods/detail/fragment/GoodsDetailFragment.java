@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -172,11 +173,16 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         viewModel.fetchProductInfo(getGoodsId());
 
         viewModel.paramEXt.observeForever(paramExt -> {
+            boolean needSend= TextUtils.isEmpty(getParamExt().getUpc());
+            getParamExt().setUpc(paramExt.getUpc());
             getParamExt().setUpc_name(paramExt.getUpc_name());
             getParamExt().setUpc_type(paramExt.getUpc_type());
             getParamExt().setUpc_biztype(paramExt.getUpc_biztype());
             getParamExt().setSpu_id(paramExt.getSpu_id());
             getParamExt().setSpu_name(paramExt.getSpu_name());
+            if (needSend){
+                BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), getParamExt());
+            }
 
         });
     }
@@ -380,7 +386,6 @@ public class GoodsDetailFragment extends HyperBaseFragment {
                 .init();
         GSYVideoManager.onResume();
 
-        BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), getParamExt());
     }
 
     @Override
@@ -405,7 +410,6 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     public ParamExt getParamExt() {
         if (paramExt == null) {
             paramExt = new ParamExt();
-            paramExt.setUpc(getGoodsId());
         }
         return paramExt;
     }

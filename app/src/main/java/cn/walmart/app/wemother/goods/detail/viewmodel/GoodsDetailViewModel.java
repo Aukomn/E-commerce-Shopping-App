@@ -78,7 +78,6 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             goodsFeature.setValue(mappingFeature(it.getData()));
 
                             paramExtModel.setUpc_name(it.getData().productInfoVO.chineseName);
-                            paramEXt.setValue(paramExtModel);
 
 
                         }),
@@ -107,6 +106,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                     }
                     productVO.setValue(it.getFirst().productVO);
 
+                    paramExtModel.setUpc(it.getFirst().productVO.code);
                     paramExtModel.setCurrent_price(it.getFirst().productVO.hermesPrice);
                     paramExtModel.setOriginal_price(it.getFirst().productVO.strikeThroughPrice);
                     paramExtModel.setUpc_biztype(it.getFirst().productVO.deliveryTypes);
