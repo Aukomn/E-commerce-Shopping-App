@@ -10,15 +10,17 @@ import androidx.viewpager.widget.ViewPager;
 import com.flyco.tablayout.SlidingTabLayout;
 import com.gyf.immersionbar.ImmersionBar;
 
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.wemother.coupon.MyCouponListFragment;
-
 import java.util.ArrayList;
 import java.util.List;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemother.coupon.MyCouponListFragment;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 
 /**
@@ -35,6 +37,8 @@ public class MyCouponFragment extends BaseFragment {
     @BindView(R.id.my_coupons)
     ViewPager myCouponsViewPager;
 
+    boolean isFirst=true;
+
     @Override
     protected int getLayoutId() {
         return R.layout.my_coupons;
@@ -48,6 +52,15 @@ public class MyCouponFragment extends BaseFragment {
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.color_white)
                 .init();
+
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,getPath(),null);
+    }
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        isFirst=false;
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(),null);
     }
 
     @OnClick({R.id.iv_goback})
@@ -103,4 +116,14 @@ public class MyCouponFragment extends BaseFragment {
         return new String[]{"全部", "全场券", "商品券", "历史优惠券"};
     }
 
+
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.path= BuriedPointConstantPath.myCoupon; // 页面主路径
+        path.pageName="我的优惠券"; // 页面名称
+//        path.pageId=""; // 页面ID
+
+        return path;
+    }
 }
