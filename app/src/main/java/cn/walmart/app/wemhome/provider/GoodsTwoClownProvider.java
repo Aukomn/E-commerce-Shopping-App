@@ -473,9 +473,13 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
         if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
             path.path = BuriedPointConstantPath.decorate;
             path.referPath = BuriedPointConstantPath.homePage;
+            path.referPageName = "首页";
+            path.pageName = "装修活动页";
         }else {
             path.path = BuriedPointConstantPath.homePage;
+            path.pageName = "首页";
         }
+        path.pageId = BuriedPointUtil.getInstance().getPageId();
         mGoodsListAdapter.setBuriedPointData(mPosition,componentName,-1,"", path);
         if (recommendGoodsRV == null) {
             recommendGoodsRV = helper.getView(R.id.rvGoodsList);
@@ -587,9 +591,13 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
         if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
             path.path = BuriedPointConstantPath.decorate;
             path.referPath = BuriedPointConstantPath.homePage;
+            path.referPageName = "首页";
+            path.pageName = "装修活动页";
         }else {
             path.path = BuriedPointConstantPath.homePage;
+            path.pageName = "首页";
         }
+        path.pageId = BuriedPointUtil.getInstance().getPageId();
         BuriedPointUtil.getInstance().addPoint(eventType, eventName,
                 paramExt,path);
     }

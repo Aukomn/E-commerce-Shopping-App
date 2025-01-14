@@ -16,7 +16,7 @@ public class ReleasePageBean {
     public static final int TYPE_MARKETING = 7;//营销页
     public static final int TYPE_CONSULTATION_DETAILS = 8;//资讯详情页
     public static final int TYPE_SHOP_MARKETING = 9;//店铺营销页
-
+    private long id;
     private List<ModuleListBean> moduleList;
 
     private String typeStr;
@@ -35,6 +35,14 @@ public class ReleasePageBean {
     private String sharePosters;
 
     private String shareImg;
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
 
     public String getBgImg() {
         return bgImg;

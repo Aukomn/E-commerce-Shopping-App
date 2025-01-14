@@ -1,6 +1,5 @@
 package cn.walmart.app.wemhome;
 
-import android.os.Bundle;
 import android.util.Log;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
@@ -48,11 +47,20 @@ public class AccountMsgFragment extends BaseMsgFragment {
     protected BaseQuickAdapter<OrderSectionEntity, BaseViewHolder> createAdapter() {
         return new AccountMsgAdapter();
     }
+
     @Override
-    public void onLazyInitView(Bundle savedInstanceState) {
-        super.onLazyInitView(savedInstanceState);
+    public void onSupportVisible() {
+        super.onSupportVisible();
         upStarEventPoint();
     }
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        upEndEventPoint();
+
+    }
+
     /**
      * 进入页面上报
      */
@@ -64,11 +72,7 @@ public class AccountMsgFragment extends BaseMsgFragment {
         Log.d("===进入上报传参==","=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageViewPoint(true,path,null);
     }
-    @Override
-    public void onStop() {
-        super.onStop();
-        upEndEventPoint();
-    }
+
 
     private void upEndEventPoint(){
         Path path=getPath();

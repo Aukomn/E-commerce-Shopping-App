@@ -76,6 +76,8 @@ public class BuriedPointUtil {
     private final HashMap<String, HashSet<String>> history = new HashMap<>();
 
     private long pageViewTime = 0;//浏览页面开始时间毫秒数
+    private String pageId = "";//仅首页使用，page_id
+    private String referPageId = "";//仅首页使用，referPage_id
 
     private final Gson gson = new Gson();
 
@@ -127,7 +129,7 @@ public class BuriedPointUtil {
         addPageViewPoint(path, paramExt);
     }
 
-    public void addPageViewPoint(Path path, ParamExt paramExt) {
+    private void addPageViewPoint(Path path, ParamExt paramExt) {
         BuriedPoint buriedPoint = new BuriedPoint();
         buriedPoint.eventType = BuriedPointConstant.browse_wxapp_page;
         buriedPoint.eventName = BuriedPointConstant.browse_wxapp_page;
@@ -298,6 +300,11 @@ public class BuriedPointUtil {
     }
 
 
+    /**
+     * 检查是不是曝光
+     * @param buriedPoint
+     * @return
+     */
     private boolean isExpose(BuriedPoint buriedPoint) {
         switch (buriedPoint.eventName) {
             case "view_navigationTabModule":
@@ -311,15 +318,18 @@ public class BuriedPointUtil {
         return false;
     }
 
+    /**
+     * 去掉脏数据
+     * @param buriedPoint
+     * @return
+     */
     private boolean isErrorPoint(BuriedPoint buriedPoint) {
         if (buriedPoint.paramExt != null
                 && buriedPoint.paramExt.getStay_time() != null
                 && buriedPoint.paramExt.getStay_time() == 0) {
             return true;
         }
-
         return false;
-
     }
 
     private String getShort(BuriedPoint buriedPoint) {
@@ -425,5 +435,19 @@ public class BuriedPointUtil {
         }
     }
 
+    public String getPageId() {
+        return pageId;
+    }
 
+    public void setPageId(String pageId) {
+        this.pageId = pageId;
+    }
+
+    public String getReferPageId() {
+        return referPageId;
+    }
+
+    public void setReferPageId(String referPageId) {
+        this.referPageId = referPageId;
+    }
 }
