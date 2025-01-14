@@ -736,14 +736,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             }else {
                 mGoodsListAdapter = new GoodsListItemAdapter();
             }
-            Path path = new Path();
-            if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
-                path.path = BuriedPointConstantPath.decorate;
-                path.referPath = BuriedPointConstantPath.homePage;
-            }else {
-                path.path = BuriedPointConstantPath.homePage;
-            }
-            mGoodsListAdapter.setBuriedPointData(mPosition,componentName,curTabPos,tabs.get(curTabPos).getTitle(), path);
             mGoodsListAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
                 @Override
                 public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
@@ -776,6 +768,14 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 }
             });
         }
+        Path path = new Path();
+        if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
+            path.path = BuriedPointConstantPath.decorate;
+            path.referPath = BuriedPointConstantPath.homePage;
+        }else {
+            path.path = BuriedPointConstantPath.homePage;
+        }
+        mGoodsListAdapter.setBuriedPointData(mPosition,componentName,curTabPos,tabs.get(curTabPos).getTitle(), path);
         if (recommendGoodsRV == null) {
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
             recommendGoodsRV.setHasFixedSize(true);
