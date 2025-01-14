@@ -79,6 +79,8 @@ public class BuriedPointUtil {
 
     private final Gson gson = new Gson();
 
+    private final HashSet<String> pathHistory = new HashSet<>();
+
     /**
      * 上报埋点
      *
@@ -122,6 +124,10 @@ public class BuriedPointUtil {
      * 上报页面浏览埋点
      */
     public void addPageViewPoint(boolean isFirst, Path path, ParamExt paramExt) {
+        addPageViewPoint(path, paramExt);
+    }
+
+    public void addPageViewPoint(Path path, ParamExt paramExt) {
         BuriedPoint buriedPoint = new BuriedPoint();
         buriedPoint.eventType = BuriedPointConstant.browse_wxapp_page;
         buriedPoint.eventName = BuriedPointConstant.browse_wxapp_page;
@@ -129,7 +135,13 @@ public class BuriedPointUtil {
         if (paramExt == null) {
             paramExt = new ParamExt();
         }
-        paramExt.setIs_newly_open(isFirst ? "true" : "false");
+
+        if (pathHistory.contains(path.path)) {
+            paramExt.setIs_newly_open("false");
+        } else {
+            pathHistory.add(path.path);
+            paramExt.setIs_newly_open("true");
+        }
         buriedPoint.paramExt = paramExt;
 
         pageViewTime = System.currentTimeMillis();
@@ -147,13 +159,16 @@ public class BuriedPointUtil {
         if (paramExt == null) {
             paramExt = new ParamExt();
         }
+        if (time == 0) {
+            return;
+        }
         paramExt.setStay_time(time);
         buriedPoint.paramExt = paramExt;
         addPoint(buriedPoint, path);
     }
 
     public void cleanByPath(String path) {
-        Log.i("aa----", "清空了="+path );
+        Log.i("aa----", "清空了=" + path);
 
         history.put(path, null);
     }
@@ -165,6 +180,10 @@ public class BuriedPointUtil {
      */
     private void addPoint(BuriedPoint buriedPoint) {
         Log.i("aa----", "buriedPoint=" + gson.toJson(buriedPoint));
+
+        if (isErrorPoint(buriedPoint)) {
+            return;
+        }
 
         if (hasPoint(buriedPoint)) {
             Log.i("aa----", "被去重的：buriedPoint=" + gson.toJson(buriedPoint));
@@ -258,7 +277,7 @@ public class BuriedPointUtil {
 
 
     private boolean hasPoint(BuriedPoint buriedPoint) {
-        if (buriedPoint.path == null || buriedPoint.paramExt ==null || !isExpose(buriedPoint)) {
+        if (buriedPoint.path == null || buriedPoint.paramExt == null || !isExpose(buriedPoint)) {
             return false;
         }
         String shortString = getShort(buriedPoint);
@@ -270,7 +289,7 @@ public class BuriedPointUtil {
             }
         } else {
             set = new HashSet<>();
-            history.put(buriedPoint.path,set);
+            history.put(buriedPoint.path, set);
         }
         set.add(shortString);
 
@@ -279,9 +298,8 @@ public class BuriedPointUtil {
     }
 
 
-
-    private boolean isExpose(BuriedPoint buriedPoint){
-        switch (buriedPoint.eventName){
+    private boolean isExpose(BuriedPoint buriedPoint) {
+        switch (buriedPoint.eventName) {
             case "view_navigationTabModule":
             case "view_kitchenModule":
             case "view_sku_card":
@@ -291,6 +309,17 @@ public class BuriedPointUtil {
         }
 
         return false;
+    }
+
+    private boolean isErrorPoint(BuriedPoint buriedPoint) {
+        if (buriedPoint.paramExt != null
+                && buriedPoint.paramExt.getStay_time() != null
+                && buriedPoint.paramExt.getStay_time() == 0) {
+            return true;
+        }
+
+        return false;
+
     }
 
     private String getShort(BuriedPoint buriedPoint) {
