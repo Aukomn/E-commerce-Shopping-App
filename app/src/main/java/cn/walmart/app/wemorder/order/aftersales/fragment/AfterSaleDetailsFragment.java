@@ -648,10 +648,10 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 type = orderdetailreturnBean.getData().getType() + "";
                                 tv_saleafter.setText(orderdetailreturnBean.getData().getTypeStr());
                                 tv_returnremark.setText(orderdetailreturnBean.getData().getReturnReason());
-                                if(orderdetailreturnBean.getData().getReturnReason().equals("test")){
+                                if(orderdetailreturnBean.getData().getOrderSource()==19){
                                     ll_tuikuanYY.setVisibility(View.GONE);
                                 }
-                                if(orderdetailreturnBean.getData().getReturnRemark().equals("test")){
+                                if(orderdetailreturnBean.getData().getOrderSource()==19){
                                     ll_tuikuanSM.setVisibility(View.GONE);
                                 }
                                 if(orderdetailreturnBean.getData().getReturnReason().equals("3009")){
