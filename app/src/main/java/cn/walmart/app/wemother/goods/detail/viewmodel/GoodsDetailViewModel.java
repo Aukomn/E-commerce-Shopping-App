@@ -62,7 +62,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public final MutableLiveData<GoodsDelivery> goodsDelivery = new MutableLiveData<>();
 
     public final MutableLiveData<Integer> receiveCoupon = new MutableLiveData<>();
-    ParamExt paramExt=new ParamExt();
+    ParamExt paramExtModel =new ParamExt();
 
     public final MutableLiveData<ParamExt> paramEXt = new MutableLiveData<>();
 
@@ -77,7 +77,9 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             mpRestrictVO.setValue(it.getData().mpRestrictVO);
                             goodsFeature.setValue(mappingFeature(it.getData()));
 
-                            paramExt.setUpc_name(it.getData().productInfoVO.chineseName);
+                            paramExtModel.setUpc_name(it.getData().productInfoVO.chineseName);
+                            paramEXt.setValue(paramExtModel);
+
 
                         }),
                         getCommonList(productId, 1).doOnNext(reviewsList::setValue),
@@ -105,10 +107,11 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                     }
                     productVO.setValue(it.getFirst().productVO);
 
-                    paramExt.setCurrent_price(it.getFirst().productVO.hermesPrice);
-                    paramExt.setOriginal_price(it.getFirst().productVO.strikeThroughPrice);
-                    paramExt.setUpc_biztype(it.getFirst().productVO.deliveryTypes);
-                    paramExt.setUpc_type(it.getFirst().productVO.canSale);
+                    paramExtModel.setCurrent_price(it.getFirst().productVO.hermesPrice);
+                    paramExtModel.setOriginal_price(it.getFirst().productVO.strikeThroughPrice);
+                    paramExtModel.setUpc_biztype(it.getFirst().productVO.deliveryTypes);
+                    paramExtModel.setUpc_type(it.getFirst().productVO.canSale);
+                    paramEXt.setValue(paramExtModel);
 
                     return Observable.just(it);
                 })
@@ -150,9 +153,9 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
 
                                             MerchantProductBean.GoodsSerial goodsSerial = it.getFirst().serialList.get(0);
 
-                                            paramExt.setSpu_id(goodsSerial.spuId);
-                                            paramExt.setSpu_name(goodsSerial.spuName);
-                                            paramEXt.setValue(paramExt);
+                                            paramExtModel.setSpu_id(goodsSerial.spuId);
+                                            paramExtModel.setSpu_name(goodsSerial.spuName);
+                                            paramEXt.setValue(paramExtModel);
 
                                             it.setEighth(standardUI);
                                             return Observable.just(it);

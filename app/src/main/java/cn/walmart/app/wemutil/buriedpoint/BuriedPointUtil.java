@@ -246,7 +246,6 @@ public class BuriedPointUtil {
                 String line;
                 BuriedPoint buriedPoint;
                 while ((line = reader.readLine()) != null) {
-                    Log.i("aa----", "文件:" + line);
                     buriedPoint = gson.fromJson(line, BuriedPoint.class);
                     pointList.add(buriedPoint);
                 }
@@ -259,33 +258,21 @@ public class BuriedPointUtil {
 
 
     private boolean hasPoint(BuriedPoint buriedPoint) {
-
         if (buriedPoint.path == null || buriedPoint.paramExt ==null || !isExpose(buriedPoint)) {
-            Log.e("aa----", "没有去重");
-
             return false;
         }
         String shortString = getShort(buriedPoint);
-
-        Log.e("aa----", "去重key："+shortString);
-
         HashSet<String> set = history.get(buriedPoint.path);
-
-
 
         if (set != null) {
             if (set.contains(shortString)) {
-                Log.e("aa----", "去重成功");
-
                 return true;
             }
         } else {
             set = new HashSet<>();
             history.put(buriedPoint.path,set);
-
         }
         set.add(shortString);
-        Log.e("aa----", "去重失败");
 
         return false;
 
