@@ -293,9 +293,9 @@ dependencies {
     api 'com.tencent.bugly:crashreport:latest.release'
     debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.14'
 
-    implementation "io.github.cymchad:BaseRecyclerViewAdapterHelper4:4.1.4"
-
-    implementation  'io.github.scwang90:refresh-layout-kernel:3.0.0-alpha'
-    implementation  'io.github.scwang90:refresh-header-classics:3.0.0-alpha'
+    implementation 'io.github.cymchad:BaseRecyclerViewAdapterHelper4:4.1.4'
+    implementation 'io.github.scwang90:refresh-layout-kernel:3.0.0-alpha'
+    implementation 'io.github.scwang90:refresh-header-classics:3.0.0-alpha'
+    implementation 'io.github.panpf.stickyitemdecoration:stickyitemdecoration:1.0.2'
 
 }
