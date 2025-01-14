@@ -396,7 +396,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
             @Override
             public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                 GoodsListItemBean bean = mGoodsListAdapter.getData().get(i);
-                if (view.getId() == R.id.ivPicture) {
+                if (view.getId() == R.id.llGoodsItemView) {
                     isPositionerSuccess = true;
                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper((BaseFragment) getParentFragment());
                     widgetsGoodsCommonsHelper.clickItem(String.valueOf(bean.getId()));
