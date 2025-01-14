@@ -736,14 +736,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             }else {
                 mGoodsListAdapter = new GoodsListItemAdapter();
             }
-            Path path = new Path();
-            if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
-                path.path = BuriedPointConstantPath.decorate;
-                path.referPath = BuriedPointConstantPath.homePage;
-            }else {
-                path.path = BuriedPointConstantPath.homePage;
-            }
-            mGoodsListAdapter.setBuriedPointData(mPosition,componentName,curTabPos,tabs.get(curTabPos).getTitle(), path);
             mGoodsListAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
                 @Override
                 public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
@@ -776,6 +768,18 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 }
             });
         }
+        Path path = new Path();
+        if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
+            path.path = BuriedPointConstantPath.decorate;
+            path.referPath = BuriedPointConstantPath.homePage;
+            path.referPageName = "首页";
+            path.pageName = "装修活动页";
+        }else {
+            path.path = BuriedPointConstantPath.homePage;
+            path.pageName = "首页";
+        }
+        path.pageId = BuriedPointUtil.getInstance().getPageId();
+        mGoodsListAdapter.setBuriedPointData(mPosition,componentName,curTabPos,tabs.get(curTabPos).getTitle(), path);
         if (recommendGoodsRV == null) {
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
             recommendGoodsRV.setHasFixedSize(true);
@@ -832,7 +836,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                    View v = recommendGoodsRV.getLayoutManager().getChildAt(i);
                     if(v != null){
                         Rect r = new Rect();
-                        v.getLocalVisibleRect(r);
+                        v.getGlobalVisibleRect(r);
                         if (!r.isEmpty()){
                             addPoint("view",i,mGoodsListAdapter.getData().get(i));
                         }
@@ -891,9 +895,13 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
             path.path = BuriedPointConstantPath.decorate;
             path.referPath = BuriedPointConstantPath.homePage;
+            path.referPageName = "首页";
+            path.pageName = "装修活动页";
         }else {
             path.path = BuriedPointConstantPath.homePage;
+            path.pageName = "首页";
         }
+        path.pageId = BuriedPointUtil.getInstance().getPageId();
         BuriedPointUtil.getInstance().addPoint(eventType, eventName,
                 paramExt,path);
     }

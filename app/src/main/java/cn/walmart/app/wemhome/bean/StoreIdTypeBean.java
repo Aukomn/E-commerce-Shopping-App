@@ -9,6 +9,9 @@ public class StoreIdTypeBean {
     private double storeDistance;
     private long storeCoverageId;
 
+    private int walmartCode;
+
+
     public long getStoreCoverageId() {
         return storeCoverageId;
     }
@@ -41,4 +44,11 @@ public class StoreIdTypeBean {
         return storeId;
     }
 
+    public int getWalmartCode() {
+        return walmartCode;
+    }
+
+    public void setWalmartCode(int walmartCode) {
+        this.walmartCode = walmartCode;
+    }
 }

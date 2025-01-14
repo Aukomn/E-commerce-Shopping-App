@@ -480,6 +480,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.color_F3F5F6)
                 .init();
+        upStarEventPoint();
+
     }
 
     @Override
@@ -665,7 +667,6 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         } else {
             CheckStore();
         }
-        upStarEventPoint();
     }
     /**
      * 进入页面上报
@@ -678,11 +679,15 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         Log.d("===进入上报传参==","=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageViewPoint(true,path,null);
     }
+
+
     @Override
-    public void onStop() {
-        super.onStop();
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
         upEndEventPoint();
+
     }
+
     /**
      * 页面离开上报
      */

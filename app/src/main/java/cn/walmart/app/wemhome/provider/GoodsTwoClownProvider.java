@@ -439,14 +439,6 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
             }else {
                 mGoodsListAdapter = new GoodsListItemAdapter();
             }
-            Path path = new Path();
-            if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
-                path.path = BuriedPointConstantPath.decorate;
-                path.referPath = BuriedPointConstantPath.homePage;
-            }else {
-                path.path = BuriedPointConstantPath.homePage;
-            }
-            mGoodsListAdapter.setBuriedPointData(mPosition,componentName,-1,"", path);
             mGoodsListAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
                 @Override
                 public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
@@ -477,6 +469,18 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                 }
             });
         }
+        Path path = new Path();
+        if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
+            path.path = BuriedPointConstantPath.decorate;
+            path.referPath = BuriedPointConstantPath.homePage;
+            path.referPageName = "首页";
+            path.pageName = "装修活动页";
+        }else {
+            path.path = BuriedPointConstantPath.homePage;
+            path.pageName = "首页";
+        }
+        path.pageId = BuriedPointUtil.getInstance().getPageId();
+        mGoodsListAdapter.setBuriedPointData(mPosition,componentName,-1,"", path);
         if (recommendGoodsRV == null) {
             recommendGoodsRV = helper.getView(R.id.rvGoodsList);
             layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
@@ -587,9 +591,13 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
         if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
             path.path = BuriedPointConstantPath.decorate;
             path.referPath = BuriedPointConstantPath.homePage;
+            path.referPageName = "首页";
+            path.pageName = "装修活动页";
         }else {
             path.path = BuriedPointConstantPath.homePage;
+            path.pageName = "首页";
         }
+        path.pageId = BuriedPointUtil.getInstance().getPageId();
         BuriedPointUtil.getInstance().addPoint(eventType, eventName,
                 paramExt,path);
     }

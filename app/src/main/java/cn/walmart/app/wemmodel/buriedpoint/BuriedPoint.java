@@ -11,7 +11,6 @@ import cn.walmart.app.wemhome.bean.StoreIdTypeBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.DeviceUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 
@@ -110,17 +109,20 @@ public class BuriedPoint {
             longitude = LocationManager.getInstance().getLocation().getLongitude();
         }
 
-        sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
+
 
         if (AccountHelper.getInstance().isLogin()) {
             if( AccountHelper.getInstance().getUserInfo().getData().getUserInfo()!=null){
                 userId = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
-                hid = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
+//                hid = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
             }
         }
 
 //        oaid = "";
         uuid = DeviceUtil.getDeviceId(App.getInstance());
+
+        //        sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
+        sessionId=uuid+"_"+System.currentTimeMillis();
 
         if (ShareInfo.getInstance().getStoreIdTypeList() != null) {
             StoreIdTypeBean storeIdTypeBean;
@@ -131,12 +133,12 @@ public class BuriedPoint {
                 storeIdTypeBean = ShareInfo.getInstance().getStoreIdTypeList().get(i);
                 if (i == 0) {
                     try {
-                        storeId = (int) storeIdTypeBean.getStoreCoverageId();
+                        storeId =  storeIdTypeBean.getWalmartCode();
                     } catch (Exception e) {
                     }
                     shopType = storeIdTypeBean.getDeliveryType();
                 }
-                realId[storeIdTypeBean.getDeliveryType() - 1] = String.valueOf(storeIdTypeBean.getStoreCoverageId());
+                realId[storeIdTypeBean.getDeliveryType() - 1] = String.valueOf(storeIdTypeBean.getWalmartCode());
                 realType[storeIdTypeBean.getDeliveryType() - 1] = String.valueOf(storeIdTypeBean.getDeliveryType());
             }
 

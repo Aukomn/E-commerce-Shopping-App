@@ -233,11 +233,14 @@ public class AddressViewModel extends BaseViewModel {
                                 long storeCoverageId = deliveryStore.getStoreCoverageId();
                                 int deliveryType2 = deliveryStore.getDeliveryType();
                                 double storeDistance = deliveryStore.getStoreDistance();
+                                int walmartCode = deliveryStore.getWalmartCode();
+
                                 StoreIdTypeBean storeIdTypeBean2 = new StoreIdTypeBean();
                                 storeIdTypeBean2.setStoreId(storeId2);
                                 storeIdTypeBean2.setDeliveryType(deliveryType2);
                                 storeIdTypeBean2.setStoreDistance(storeDistance);
                                 storeIdTypeBean2.setStoreCoverageId(storeCoverageId);
+                                storeIdTypeBean2.setWalmartCode(walmartCode);
                                 storeIdTypeList.add(storeIdTypeBean2);
                             }
                         }

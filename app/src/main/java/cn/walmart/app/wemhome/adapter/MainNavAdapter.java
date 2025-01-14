@@ -2,6 +2,7 @@ package cn.walmart.app.wemhome.adapter;
 
 import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
 import static cn.walmart.app.wemutil.DrawableUtil.setRadiusBackground;
+import static cn.walmart.app.wemutil.LinkDataUtil.getLinkPageId;
 
 import android.graphics.Color;
 import android.text.TextUtils;
@@ -16,8 +17,11 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.gson.Gson;
 
+import java.util.ArrayList;
+
 import cn.walmart.app.R;
 import cn.walmart.app.wemhome.bean.MainNavAdapterBean;
+import cn.walmart.app.wemmodel.buriedpoint.ActivityInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemutil.LinkDataUtil;
@@ -95,17 +99,17 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
         paramExt.setElement_name(item.getName());
         if (item.getLink()!= null){
             paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(item.getLink()));
-            paramExt.setTarget_page_id(LinkDataUtil.getLinkPageId(item.getLink()));
+            paramExt.setTarget_page_id(getLinkPageId(item.getLink()));
         }
-        /*if ("有活动".equals(item.getMarkTitle())){
+        if (item.getLink() != null && "1".equals(item.getLink().getType())){//目前只有大转盘活动
             ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
             ActivityInfo info = new ActivityInfo();
-            info.setActivity_id("");
-            info.setActivity_name("大转盘");
+            info.setActivity_id(getLinkPageId(item.getLink()));
+            info.setActivity_name(item.getName());
             info.setActivity_type("1");
             activityInfos.add(info);
             paramExt.setActivity_info(activityInfos);
-        }*/
+        }
         BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_view,
                 BuriedPointConstant.type_view+"_"+BuriedHomeComponent.module_nav,
                 paramExt,path);

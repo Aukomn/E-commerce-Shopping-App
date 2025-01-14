@@ -172,7 +172,6 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         viewModel.fetchProductInfo(getGoodsId());
 
         viewModel.paramEXt.observeForever(paramExt -> {
-
             getParamExt().setUpc_name(paramExt.getUpc_name());
             getParamExt().setUpc_type(paramExt.getUpc_type());
             getParamExt().setUpc_biztype(paramExt.getUpc_biztype());
