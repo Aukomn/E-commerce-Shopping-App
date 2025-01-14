@@ -395,7 +395,6 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     @Override
     public Path getPath() {
         Path path=super.getPath();
-        path.pageUrl = getClass().getName();
         path.path = BuriedPointConstantPath.goodsDetail;
         path.pageId = getGoodsId();
         path.pageName = "商品详情页";

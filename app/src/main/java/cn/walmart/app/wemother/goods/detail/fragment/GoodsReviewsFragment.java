@@ -333,7 +333,6 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
     @Override
     public Path getPath() {
         Path path=super.getPath();
-        path.pageUrl = getClass().getName();
         path.path = BuriedPointConstantPath.evaluation;
         path.pageId = getGoodsId();
         path.pageName = "全部评价";

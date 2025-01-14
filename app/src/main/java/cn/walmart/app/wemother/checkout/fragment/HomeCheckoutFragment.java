@@ -54,7 +54,6 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
-import org.json.JSONException;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -65,76 +64,74 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.base.activity.BaseActivity;
-import cn.walmart.app.wemother.address.model.AddressInfo;
-import cn.walmart.app.wemorder.order.o2ohome.fragment.AgreementInfoFragment;
-import cn.walmart.app.wemorder.order.o2ohome.fragment.HomeSureMultiDetailFragment;
-import cn.walmart.app.wemorder.order.o2ohome.fragment.UserAgreementInfoFragment;
-import cn.walmart.app.wemother.address.fragment.AddressEditFragment;
-import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.wemmodel.ConnectBean;
+import cn.walmart.app.wemmodel.PaymentChannelVO;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemutil.KeyboardListener;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
-import cn.walmart.app.wemutil.constant.SysGlobal;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
-import cn.walmart.app.wemmodel.event.MainTabSelectEvent;
 import cn.walmart.app.wemmodel.event.OrderCouponSelectEvent;
 import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemorder.order.groupbuy.bean.MerchantSelfBean;
 import cn.walmart.app.wemorder.order.groupbuy.dialog.SelectShipperPointDialog;
 import cn.walmart.app.wemorder.order.layout.BottomSubmitLayout;
+import cn.walmart.app.wemorder.order.o2ohome.dialog.DeliveryTimeListDialog;
+import cn.walmart.app.wemorder.order.o2ohome.fragment.AgreementInfoFragment;
+import cn.walmart.app.wemorder.order.o2ohome.fragment.HomeSureMultiDetailFragment;
+import cn.walmart.app.wemorder.order.o2ohome.fragment.UserAgreementInfoFragment;
+import cn.walmart.app.wemorder.order.o2ohome.model.Ext;
+import cn.walmart.app.wemorder.order.o2ohome.model.JiJiBaoBean;
+import cn.walmart.app.wemorder.order.platform.bean2.PayGatewayListBean;
+import cn.walmart.app.wemorder.order.platform.dialog.CouponListDialog;
+import cn.walmart.app.wemother.address.fragment.AddressEditFragment;
+import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
+import cn.walmart.app.wemother.address.model.AddressInfo;
+import cn.walmart.app.wemother.checkout.adapter.MultiFloorOrdersAdapter;
+import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
+import cn.walmart.app.wemother.checkout.bean.MpListBean;
+import cn.walmart.app.wemother.checkout.bean.OutStockBean;
+import cn.walmart.app.wemother.checkout.bean.PackingTipBean;
+import cn.walmart.app.wemother.checkout.bean.PrescriptionInfoBean;
+import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
+import cn.walmart.app.wemother.checkout.dialog.MakeInvoiceNewDialog;
+import cn.walmart.app.wemother.checkout.popup.CheckoutPaymentPopup;
+import cn.walmart.app.wemother.checkout.popup.DeliveryTimePopup;
+import cn.walmart.app.wemother.checkout.popup.FrightTipsPopup;
+import cn.walmart.app.wemother.checkout.popup.OutStockPopup;
+import cn.walmart.app.wemother.checkout.popup.PackingTipsPopup;
 import cn.walmart.app.wemother.checkout.view.CouponLayout;
 import cn.walmart.app.wemother.checkout.view.GoodsTotalLayout;
 import cn.walmart.app.wemother.checkout.view.InvoiceLayout;
 import cn.walmart.app.wemother.checkout.view.NewComersLayout;
 import cn.walmart.app.wemother.checkout.view.PromotionLayout;
-import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
-import cn.walmart.app.wemother.checkout.adapter.MultiFloorOrdersAdapter;
-import cn.walmart.app.wemother.checkout.popup.CheckoutPaymentPopup;
-import cn.walmart.app.wemorder.order.o2ohome.dialog.DeliveryTimeListDialog;
-import cn.walmart.app.wemother.checkout.popup.FrightTipsPopup;
-import cn.walmart.app.wemother.checkout.popup.PackingTipsPopup;
-import cn.walmart.app.wemorder.order.o2ohome.model.Ext;
-import cn.walmart.app.wemorder.order.o2ohome.model.JiJiBaoBean;
-import cn.walmart.app.wemother.checkout.bean.MpListBean;
-import cn.walmart.app.wemother.checkout.bean.OutStockBean;
-import cn.walmart.app.wemother.checkout.bean.PackingTipBean;
-import cn.walmart.app.wemother.checkout.bean.PrescriptionInfoBean;
-import cn.walmart.app.wemother.checkout.bean.CheckoutBean;
-import cn.walmart.app.wemorder.order.platform.bean2.PayGatewayListBean;
-import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
-import cn.walmart.app.wemorder.order.platform.dialog.CouponListDialog;
-import cn.walmart.app.wemother.checkout.dialog.MakeInvoiceNewDialog;
 import cn.walmart.app.wemother.pay.PaymentHelper;
 import cn.walmart.app.wemother.pay.dialog.PayPassDialog;
 import cn.walmart.app.wemother.pay.dialog.PayPassView;
 import cn.walmart.app.wemother.pay.fragment.PaymentResultFragment;
 import cn.walmart.app.wemother.pay.model.PayGatewayInfo;
-import cn.walmart.app.wemhome.MainFragment;
-import cn.walmart.app.wemmodel.ConnectBean;
 import cn.walmart.app.wemother.shop.widget.ConnectPop;
-import cn.walmart.app.wemutil.ScreenUtils;
-import cn.walmart.app.wemmodel.PaymentChannelVO;
-import cn.walmart.app.wemother.checkout.popup.DeliveryTimePopup;
-import cn.walmart.app.wemother.checkout.popup.OutStockPopup;
-import cn.walmart.app.wemwidget.popup.PaymentTipsPopup;
-import cn.walmart.app.wemwidget.popup.PromptPopup;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.KeyboardListener;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.RSAEncryption;
 import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemutil.constant.SysGlobal;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.keyboad.KeyboardVisibleEvent;
+import cn.walmart.app.wemwidget.popup.PaymentTipsPopup;
+import cn.walmart.app.wemwidget.popup.PromptPopup;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.internal.functions.Functions;
 import io.reactivex.plugins.RxJavaPlugins;
@@ -677,15 +674,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         if(getPreFragment()!=null){
             referPageUrl=getPreFragment().getClass().getName();
         }
-        Path path=new Path();
-        path.pageUrl=getClass().getName(); // 页面路径
-        path.path= BuriedPointConstantPath.orderCreate; // 页面主路径
-        path.pageName="订单确认结算"; // 页面名称
-        path.pageId=""; // 页面ID
-        path.referPageUrl=""+referPageUrl; // 前向页面路径
-        path.referPath=""+referPath; // 前向页面主路径
-        path.referPageName=""+referPageName; // 前向页面名称
-        path.referPageId=""+referPageId; // 前向页面ID
+        Path path=getPath();
         Log.d("===进入上报传参==","=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageViewPoint(true,path,null);
     }
@@ -699,15 +688,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
      */
     private void upEndEventPoint(){
 
-        Path path=new Path();
-        path.pageUrl=getClass().getName(); // 页面路径
-        path.path= BuriedPointConstantPath.orderCreate; // 页面主路径
-        path.pageName="购物车"; // 页面名称
-        path.pageId=""; // 页面ID
-        path.referPageUrl=""+referPageUrl; // 前向页面路径
-        path.referPath=""+referPath; // 前向页面主路径
-        path.referPageName=""+referPageName; // 前向页面名称
-        path.referPageId=""+referPageId; // 前向页面ID
+        Path path=getPath();
         Log.d("===离开上报传参==","=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageLeavePoint(path,null);
     }
@@ -2866,4 +2847,17 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 .subscribe(httpObserver);
     }
 
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.orderCreate; // 页面主路径
+        path.pageName="订单确认结算"; // 页面名称
+        path.pageId=""; // 页面ID
+        path.referPageUrl=""+referPageUrl; // 前向页面路径
+        path.referPath=""+referPath; // 前向页面主路径
+        path.referPageName=""+referPageName; // 前向页面名称
+        path.referPageId=""+referPageId; // 前向页面ID
+        return path;
+    }
 }

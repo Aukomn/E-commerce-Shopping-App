@@ -14,7 +14,6 @@ import android.util.Log;
 import android.view.View;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
-import android.webkit.WebViewClient;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -53,31 +52,31 @@ import java.util.concurrent.TimeUnit;
 import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.launcher.ProtocolDetailActivity;
 import cn.walmart.app.base.network.HttpObserver2;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.wemhome.MainFragment;
+import cn.walmart.app.wemmodel.EntryTerm;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
-import cn.walmart.app.wemwidget.dialog.AskDialog;
 import cn.walmart.app.wemmodel.event.MoneyCardEvent;
-import cn.walmart.app.base.launcher.ProtocolDetailActivity;
-import cn.walmart.app.wemmodel.EntryTerm;
-import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemorder.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.wemother.checkout.bean.WalmartCheckoutBean;
-import cn.walmart.app.wemother.pay.fragment.PaymentResultFragment;
-import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.pay.fragment.PaymentResultFragment;
+import cn.walmart.app.wemusercenter.dialog.MoneyCardDialogCard;
+import cn.walmart.app.wemusercenter.dialog.PaymentMoneyCardPopup;
 import cn.walmart.app.wemusercenter.usercenter.bean.MoneyCardItemBean;
 import cn.walmart.app.wemusercenter.usercenter.bean.MoneySaveCardBean;
 import cn.walmart.app.wemutil.MySpannableString;
-import cn.walmart.app.wemusercenter.dialog.MoneyCardDialogCard;
-import cn.walmart.app.wemusercenter.dialog.PaymentMoneyCardPopup;
 import cn.walmart.app.wemutil.OtfUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemwidget.dialog.AskDialog;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -178,8 +177,7 @@ public class MoneyCardFragment extends BaseFragment {
         super.onSupportInvisible();
         ParamExt paramExt = new ParamExt();
         paramExt.setType(String.valueOf(status));
-        BuriedPointUtil.getInstance().addPageLeavePoint(
-                new Path("", BuriedPointConstantPath.moneySavingCard,"",""),paramExt);
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(),paramExt);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.M)
@@ -357,8 +355,7 @@ public class MoneyCardFragment extends BaseFragment {
                     }
                     ParamExt paramExt = new ParamExt();
                     paramExt.setType(String.valueOf(status));
-                    BuriedPointUtil.getInstance().addPageViewPoint(isFirst,
-                            new Path("", BuriedPointConstantPath.moneySavingCard,"",""),paramExt);
+                    BuriedPointUtil.getInstance().addPageViewPoint(isFirst,getPath(),paramExt);
                     if (isFirst) isFirst = false;
                 }, throwable -> {
                     Log.v("dsfdsdss", "==" + throwable.getMessage());
@@ -860,5 +857,14 @@ public class MoneyCardFragment extends BaseFragment {
         if (EventBus.getDefault().isRegistered(this)){
             EventBus.getDefault().unregister(this);
         }
+    }
+
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.path= BuriedPointConstantPath.moneySavingCard; // 页面主路径
+        path.pageName="省钱卡详情页"; // 页面名称
+//        path.pageId=""; // 页面ID
+        return super.getPath();
     }
 }

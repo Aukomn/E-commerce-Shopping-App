@@ -28,7 +28,6 @@ import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
-import org.json.JSONException;
 
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
@@ -53,7 +52,6 @@ import cn.walmart.app.wemmodel.ShareData;
 import cn.walmart.app.wemmodel.ShareInfoBean;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
-import cn.walmart.app.wemmodel.event.MainTabSelectEvent;
 import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
@@ -479,15 +477,7 @@ public class PaymentResultFragment extends BaseFragment {
         paramExt.setStatus(status);
         paramExt.setPayment_method(payment_method);
         paramExt.setError(error);
-        Path path=new Path();
-        path.pageUrl=getClass().getName(); // 页面路径
-        path.path= BuriedPointConstantPath.paidStatus; // 页面主路径
-        path.pageName="支付结果页"; // 页面名称
-        path.pageId=""; // 页面ID
-        path.referPageUrl=""+referPageUrl; // 前向页面路径
-        path.referPath=""+referPath; // 前向页面主路径
-        path.referPageName=""+referPageName; // 前向页面名称
-        path.referPageId=""+referPageId; // 前向页面ID
+        Path path=getPath();
         Log.d("===进入上报传参==",new Gson().toJson(paramExt)+"=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageViewPoint(true,path,paramExt);
 
@@ -506,15 +496,7 @@ public class PaymentResultFragment extends BaseFragment {
         paramExt.setStatus(status);
         paramExt.setPayment_method(payment_method);
         paramExt.setError(error);
-        Path path=new Path();
-        path.pageUrl=getClass().getName(); // 页面路径
-        path.path= BuriedPointConstantPath.paidStatus; // 页面主路径
-        path.pageName="支付结果页"; // 页面名称
-        path.pageId=""; // 页面ID
-        path.referPageUrl=""+referPageUrl; // 前向页面路径
-        path.referPath=""+referPath; // 前向页面主路径
-        path.referPageName=""+referPageName; // 前向页面名称
-        path.referPageId=""+referPageId; // 前向页面ID
+        Path path=getPath();
         Log.d("===离开上报传参==",new Gson().toJson(paramExt)+"=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageLeavePoint(path,paramExt);
     }
@@ -963,4 +945,18 @@ public class PaymentResultFragment extends BaseFragment {
         return spanColor;
     }
 
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.pageUrl=getClass().getName(); // 页面路径
+        path.path= BuriedPointConstantPath.paidStatus; // 页面主路径
+        path.pageName="支付结果页"; // 页面名称
+        path.pageId=""; // 页面ID
+        path.referPageUrl=""+referPageUrl; // 前向页面路径
+        path.referPath=""+referPath; // 前向页面主路径
+        path.referPageName=""+referPageName; // 前向页面名称
+        path.referPageId=""+referPageId; // 前向页面ID
+
+        return path;
+    }
 }
