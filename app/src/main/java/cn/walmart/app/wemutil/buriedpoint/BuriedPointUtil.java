@@ -6,6 +6,7 @@ import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.os.SystemClock;
 import android.util.Log;
 
 import com.google.gson.Gson;
@@ -224,8 +225,10 @@ public class BuriedPointUtil {
 
     public void startTimer() {
         cancel();
+        Log.i("aa----","一分钟后发送");
+
         alarmManager.setRepeating(AlarmManager.ELAPSED_REALTIME_WAKEUP,
-                System.currentTimeMillis() + time, time, pendingIntent);
+                SystemClock.elapsedRealtime()+time, time, pendingIntent);
     }
 
     public void cancel() {
@@ -234,6 +237,7 @@ public class BuriedPointUtil {
 
 
     public void timeSend() {
+        Log.i("aa----","触发时间发送");
         sendPoints();
     }
 
