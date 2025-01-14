@@ -1649,6 +1649,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
      * 进入页面上报
      */
     private String order_status;
+    private int orderStatus;
 
     private void upStarEventPoint(){
         if(getPreFragment()!=null){
@@ -1656,7 +1657,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         }
         ParamExt paramExt=new ParamExt();
         paramExt.setOrder_id(orderCode);
-        paramExt.setOrder_status(order_status);
+        paramExt.setOrder_status(String.valueOf(orderStatus));
         Path path=getPath();// 前向页面ID
         Log.d("===进入上报传参==","=="+new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageViewPoint(isFirst,path,paramExt);
@@ -1674,7 +1675,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         isFirst=false;
         ParamExt paramExt=new ParamExt();
         paramExt.setOrder_id(orderCode);
-        paramExt.setOrder_status(order_status);
+        paramExt.setOrder_status(String.valueOf(orderStatus));
 
         Path path=getPath();
         Log.d("===离开上报传参==",new Gson().toJson(paramExt)+"=="+new Gson().toJson(path));
@@ -1691,6 +1692,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         final BaseViewHolderExt helper = new BaseViewHolderExt(getRootView());
         final List<OrderListBean.Orders> ordersBeanList = result.getOrders();
         order_status=result.getOrderStatus()+"";
+        orderStatus=getState(result.getOrderStatus());
         upStarEventPoint();
         binding.titleStatus.setText(result.getOrderStatusStr());
         //  //orderStatus: 1010待支付  1050待发货  1060已发货  1070待评价 1999已完成 9000已取消
@@ -3052,5 +3054,24 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         path.referPageId=""+referPageId; // 前向页面ID
 
         return path;
+    }
+
+    private int getState(int state){
+        //  //orderStatus: 1010待支付  1050待发货  1060已发货  1070待评价 1999已完成 9000已取消
+        // 订单状态，1：待付款，2：待配送/拣货中，3：待收货/待取货，4：已完成，5：已取消，6：已退款
+
+        switch (state){
+            case 1010:
+                return 1;
+            case 1050:
+                return 2;
+            case 1060:
+                return 3;
+            case 1999:
+                return 4;
+            case 9000:
+                return 5;
+        }
+        return 7;
     }
 }
