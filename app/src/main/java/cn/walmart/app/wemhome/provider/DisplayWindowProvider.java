@@ -3,6 +3,7 @@ package cn.walmart.app.wemhome.provider;
 import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
 import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
 import static cn.walmart.app.wemutil.AppCommonValueUtils.getNearestEven;
+import static cn.walmart.app.wemutil.LinkDataUtil.getLinkPageId;
 
 import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
@@ -57,6 +58,7 @@ import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.ActivityInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemutil.ColorUtil;
@@ -347,16 +349,17 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         if (linkBean != null) {
             paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(linkBean));
             paramExt.setTarget_page_id(LinkDataUtil.getLinkPageId(linkBean));
+            if ("1".equals(linkBean.getType())){
+                ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
+                ActivityInfo info = new ActivityInfo();
+                info.setActivity_id(getLinkPageId(linkBean));
+                info.setActivity_name("");
+                info.setActivity_type("1");
+                activityInfos.add(info);
+                paramExt.setActivity_info(activityInfos);
+            }
         }
-                    /*if ("有活动".equals(item.getMarkTitle())){
-                        ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
-                        ActivityInfo info = new ActivityInfo();
-                        info.setActivity_id("");
-                        info.setActivity_name("大转盘");
-                        info.setActivity_type("1");
-                        activityInfos.add(info);
-                        paramExt.setActivity_info(activityInfos);
-                    }*/
+
 
         Path path = new Path();
         if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
@@ -480,7 +483,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             @Override
             public void onClick(View v) {
                 if (finalBean != null) {
-                    addPoint(BuriedPointConstant.type_view, index, finalBean.getTitleName(), finalBean.getLink());
+                    addPoint(BuriedPointConstant.type_tap, index, finalBean.getTitleName(), finalBean.getLink());
                     LinkDataUtil.setLinkClick(mFragment, finalBean.getLink());
                 }
             }
@@ -610,7 +613,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             @Override
             public void onClick(View v) {
                 if (finalBean != null) {
-                    addPoint(BuriedPointConstant.type_view, index, finalBean.getTitleName(), finalBean.getLink());
+                    addPoint(BuriedPointConstant.type_tap, index, finalBean.getTitleName(), finalBean.getLink());
                     LinkDataUtil.setLinkClick(mFragment, finalBean.getLink());
                 }
             }
@@ -668,7 +671,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 @Override
                 public void onClick(View v) {
                     if (magicCubeDataBean != null) {
-                        addPoint(BuriedPointConstant.type_view, index, magicCubeDataBean.getTitleName(), magicCubeDataBean.getLink());
+                        addPoint(BuriedPointConstant.type_tap, index, magicCubeDataBean.getTitleName(), magicCubeDataBean.getLink());
                         LinkDataUtil.setLinkClick(mFragment, magicCubeDataBean.getLink());
                     }
                 }
@@ -728,7 +731,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 @Override
                 public void onClick(View v) {
                     if (magicCubeDataBean != null) {
-                        addPoint(BuriedPointConstant.type_view, index, magicCubeDataBean.getTitleName(), magicCubeDataBean.getLink());
+                        addPoint(BuriedPointConstant.type_tap, index, magicCubeDataBean.getTitleName(), magicCubeDataBean.getLink());
                         LinkDataUtil.setLinkClick(mFragment, magicCubeDataBean.getLink());
                     }
                 }

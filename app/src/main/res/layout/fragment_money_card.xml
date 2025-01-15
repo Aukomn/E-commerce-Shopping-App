@@ -350,6 +350,7 @@
                     android:id="@+id/clLogin"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:visibility="gone"
                     android:paddingTop="@dimen/dp_8">
                     <TextView
                         android:id="@+id/tvLogin"
