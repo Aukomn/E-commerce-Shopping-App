@@ -16,6 +16,8 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
@@ -65,6 +67,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private static final String EXTRA_PROMOTION_ID = "EXTRA_PROMOTION_ID";//8必传
     private static final String EXTRA_PROMOTION_TYPE = "EXTRA_PROMOTION_TYPE";//8必传
     private static final String EXTRA_PROMOTION_NAME = "EXTRA_PROMOTION_NAME";//8必传
+    private static final String EXTRA_PARAMEXTCOUPONS = "EXTRA_PARAMEXTCOUPONS";//8必传
     private static final String EXTRA_PROMOTION_FREIGHT_ID = "EXTRA_PROMOTION_FREIGHT_ID";//8必传
 
     // start(ImproveOrderFragment.newInstanceDeliverFee("storeId", "运费凑单标签", "运费凑单描述", long[]三级CateIds));
@@ -113,13 +116,14 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     }
 
 
-    public static ImproveOrderFragment newInstancePromotion(String promotionId, String promotionType, String promotionName) {
+    public static ImproveOrderFragment newInstancePromotion(String promotionId, String promotionType, String promotionName, String paramExtCoupons) {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "8");
         bundle.putString(EXTRA_PROMOTION_ID, promotionId);
         bundle.putString(EXTRA_PROMOTION_TYPE, promotionType);
         bundle.putString(EXTRA_PROMOTION_NAME, promotionName);
+        bundle.putString(EXTRA_PARAMEXTCOUPONS, paramExtCoupons);
 
         fragment.setArguments(bundle);
         return fragment;
@@ -183,6 +187,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private String promotionType;
     private String promotionName;
     private String storeId;
+    private String paramExtCoupons;
     private String freight_id;
     private List<ParamExtCoupon> paramExtCouponList = new ArrayList<>();
     private List<ActivityInfo> activityInfoList = new ArrayList<>();
@@ -212,14 +217,24 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 promotionType = getArguments().getString(EXTRA_PROMOTION_TYPE);
                 promotionName = getArguments().getString(EXTRA_PROMOTION_NAME);
                 storeId = getArguments().getString(EXTRA_STORE_ID);
+                paramExtCoupons = getArguments().getString(EXTRA_PARAMEXTCOUPONS);
                 params.setPromotionId(promotionId);
                 params.setPromotionType(promotionType);
+                if (!StringUtil.isEmpty(paramExtCoupons)) {
+                    if (paramExtCouponList != null && !paramExtCouponList.isEmpty()) {
+                        paramExtCouponList.clear();
+                    }
+                    paramExtCouponList.addAll(new Gson().fromJson(paramExtCoupons, new TypeToken<List<ParamExtCoupon>>() {
+                    }.getType()));
+                }
                 if (StringUtil.isEmpty(storeId)) {
-                    ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
-                    paramExtCoupon.setCoupon_id(promotionId);
-                    paramExtCoupon.setCoupon_name(promotionName);
-                    paramExtCoupon.setStatus(promotionType);
-                    paramExtCouponList.add(paramExtCoupon);
+                    if (paramExtCouponList == null || paramExtCouponList.isEmpty()) {
+                        ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
+                        paramExtCoupon.setCoupon_id(promotionId);
+                        paramExtCoupon.setCoupon_name(promotionName);
+                        paramExtCoupon.setStatus(promotionType);
+                        paramExtCouponList.add(paramExtCoupon);
+                    }
                 } else {
                     ActivityInfo activityInfo = new ActivityInfo();
                     activityInfo.setActivity_id(promotionId);
