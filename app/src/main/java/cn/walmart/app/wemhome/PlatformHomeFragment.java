@@ -1112,7 +1112,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         }
         mRefreshLy.setEnableLoadMore(true);
         RetrofitClient.getInstance().getNewApiService()
-                .getPageWidget("zh_CN", type, cityCode, areaCode, latLng.latitude, latLng.longitude, positioner, id, null, null)
+                .getPageWidget("zh_CN", type, cityCode, areaCode, latLng.longitude, latLng.latitude, positioner, id, null, null)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
