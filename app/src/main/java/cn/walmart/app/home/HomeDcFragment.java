@@ -36,6 +36,7 @@ public class HomeDcFragment extends HyperBaseFragment {
 
     private void initViewModel() {
         viewModel = new ViewModelProvider(this).get(HomeDcViewModel.class);
+        initBaseViewModel(viewModel);
     }
 
     private void initView() {

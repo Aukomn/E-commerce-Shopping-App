@@ -47,7 +47,7 @@ import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 
-public class TwoColumnWaterfallAdapter extends DecorationQuickAdapter<GoodsListItemBean, EngineViewHolder> {
+public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, EngineViewHolder> {
 
     private int itemWidth;
     private boolean isShowConner = true;
@@ -61,7 +61,7 @@ public class TwoColumnWaterfallAdapter extends DecorationQuickAdapter<GoodsListI
     private String tabTitle;
     private Path mPath;
 
-    public TwoColumnWaterfallAdapter(int viewType) {
+    public TwoColumnAdapter(int viewType) {
         super(viewType);
         int screenWidth = ScreenUtils.getScreenWidthNew();
         itemWidth = (screenWidth - DisplayUtil.dip2px(App.getInstance(), 24)) / 2;

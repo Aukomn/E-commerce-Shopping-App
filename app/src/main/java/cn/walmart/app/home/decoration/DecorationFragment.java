@@ -18,7 +18,6 @@ import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentDecorationBinding;
 import cn.walmart.app.home.decoration.engine.DecorationEngine;
 import cn.walmart.app.home.decoration.service.DecorationService;
-import cn.walmart.app.home.decoration.service.ServiceType;
 import cn.walmart.app.home.decoration.viewmodel.DecorationViewModel;
 
 public class DecorationFragment extends HyperBaseFragment {
@@ -68,18 +67,23 @@ public class DecorationFragment extends HyperBaseFragment {
 
     private void initViewModel() {
         viewModel = new ViewModelProvider(this).get(DecorationViewModel.class);
-        viewModel.engineDecorationList.observe(this, decoration -> {
-            List<DecorationService> collect = decoration.stream().filter(it -> it.getServiceType() == ServiceType.SERVICE_BANNER).map(it -> {
-                DecorationService decorationService = new DecorationService(it.getServiceType());
-                decorationService.initServiceData(List.of(it));
-                return decorationService;
-            }).collect(Collectors.toList());
-            engine.registerDecorationService(collect);
+        initBaseViewModel(viewModel);
+
+        viewModel.engineMainList.observe(this, mainList -> {
+            engine.getMainService().initServiceData(mainList);
         });
+
+        viewModel.engineDecorationList.observe(this, decoration -> {
+            engine.registerDecorationService(decoration.stream()
+                    .map(it -> new DecorationService(it.getServiceType(), List.of(it)))
+                    .collect(Collectors.toList())
+            );
+        });
+
     }
 
     private void initView() {
-        engine = new DecorationEngine(new DecorationService(ServiceType.SERVICE_TWO_COLUMN));
+        engine = new DecorationEngine(new DecorationService());
         binding.recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, OrientationHelper.VERTICAL));
         binding.recyclerView.setAdapter(engine.getDecorationEngine());
     }

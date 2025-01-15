@@ -36,6 +36,7 @@ public class FloorDcFragment extends HyperBaseFragment {
 
     private void initViewModel() {
         viewModel = new ViewModelProvider(this).get(FloorDcViewModel.class);
+        initBaseViewModel(viewModel);
     }
 
     private void initView() {

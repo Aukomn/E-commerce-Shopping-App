@@ -7,7 +7,7 @@ import com.chad.library.adapter4.BaseSingleItemAdapter;
 import java.util.List;
 
 import cn.walmart.app.home.decoration.adapter.MainNavigationAdapter;
-import cn.walmart.app.home.decoration.adapter.TwoColumnWaterfallAdapter;
+import cn.walmart.app.home.decoration.adapter.TwoColumnAdapter;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
 import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
@@ -15,19 +15,23 @@ import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
 public class DecorationService {
 
     private BaseQuickAdapter<?, ?> serviceAdapter;
+    private ServiceType serviceType;
 
-    public DecorationService(ServiceType type) {
-        switch (type) {
-            case SERVICE_BANNER:
-                serviceAdapter = new MainNavigationAdapter(ServiceType.SERVICE_BANNER.getItemType());
-                break;
-            case SERVICE_TWO_COLUMN:
-                serviceAdapter = new TwoColumnWaterfallAdapter(ServiceType.SERVICE_TWO_COLUMN.getItemType());
-                break;
-        }
+    public DecorationService() {
+        serviceAdapter = new TwoColumnAdapter(ServiceType.SERVICE_TWO_COLUMN.getItemType());
     }
 
-    public void initServiceData(List<? extends EngineEntity> list){
+    public DecorationService(ServiceType type, List<? extends EngineEntity> list) {
+        switch (type) {
+            case SERVICE_BANNER:
+                serviceType = ServiceType.SERVICE_BANNER;
+                serviceAdapter = new MainNavigationAdapter(ServiceType.SERVICE_BANNER.getItemType());
+                break;
+        }
+        initServiceData(list);
+    }
+
+    public void initServiceData(List<? extends EngineEntity> list) {
         submitListSafely(list);
     }
 
@@ -38,17 +42,26 @@ public class DecorationService {
     // 添加一个安全的提交列表方法
     @SuppressWarnings("unchecked")
     private void submitListSafely(List<? extends EngineEntity> list) {
-        if(serviceAdapter instanceof DecorationSingleAdapter){
+        if (list == null) return;
+        if (list.isEmpty()) return;
+        if (serviceAdapter == null) return;
+        if (serviceAdapter instanceof DecorationSingleAdapter) {
             ((BaseSingleItemAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).setItem(list.stream().findFirst().get());
-        }else{
+        } else {
             ((BaseQuickAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).submitList(list);
         }
-
     }
 
     @SuppressWarnings("unchecked")
     private void addAllListSafely(List<? extends EngineEntity> list) {
+        if (list == null) return;
+        if (list.isEmpty()) return;
+        if (serviceAdapter == null) return;
         ((BaseQuickAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).addAll(list);
+    }
+
+    public ServiceType getServiceType() {
+        return serviceType;
     }
 
     public BaseQuickAdapter<?, ?> getAdapter() {
