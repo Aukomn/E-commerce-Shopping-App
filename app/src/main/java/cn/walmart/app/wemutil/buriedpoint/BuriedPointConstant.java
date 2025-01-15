@@ -63,6 +63,10 @@ public class BuriedPointConstant {
     public static final String desktop="desktop";
     public static final String deeplink="deeplink";
     public static final String other="other";
+    public static final String return_status="return_status";
+
+
+
 
 
 }
