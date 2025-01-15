@@ -154,6 +154,9 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
         paramExt.setStay_time(System.currentTimeMillis()-startTime);
 
         BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.exit_app, BuriedPointConstant.exit_app, paramExt, null);
+
+        BuriedPointUtil.getInstance().timeSend();
+
     }
 
     @Override

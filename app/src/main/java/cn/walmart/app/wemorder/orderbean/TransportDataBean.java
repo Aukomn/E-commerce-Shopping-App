@@ -35,7 +35,7 @@ public class TransportDataBean {
         public String extField8;
         public Object arrivalTime;
         public String receiveFinishLocation;
-        public int distince;
+        public double distince;
         public String deliveryLogoUrl;
         public String courierPhone;
         public String logisticsStatus;

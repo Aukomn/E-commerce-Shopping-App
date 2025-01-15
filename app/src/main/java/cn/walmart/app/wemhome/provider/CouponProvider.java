@@ -164,26 +164,27 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                             setCouponAdapter(result.getData().getListObj(),helper,rowCouponNum);
                         }else {
                             LogUtils.d(TAG,"CouponInfo listObj is null");
-                            helper.setGone(R.id.ly_item,false);
-                            if (mCmsHomeAdapter != null){
+                            //helper.setGone(R.id.ly_item,false);
+                            helper.getView(R.id.clTitle).setVisibility(View.GONE);
+                            /*if (mCmsHomeAdapter != null){
                                 mCmsHomeAdapter.removeItem(multiItem);
-                            }
+                            }*/
                         }
                     } else {
                         LogUtils.d(TAG,"getCouponInfoById fail "+result.getMsg());
-                        helper.setGone(R.id.ly_item,false);
-                        if (mCmsHomeAdapter != null){
+                        helper.getView(R.id.clTitle).setVisibility(View.GONE);
+                        /*if (mCmsHomeAdapter != null){
                             mCmsHomeAdapter.removeItem(multiItem);
-                        }
+                        }*/
                     }
                 }, throwable -> {
                     LogUtils.d(TAG,"CouponInfo getCouponInfoById failed");
                     Timber.e(throwable, throwable.getMessage());
                     LogUtils.d(TAG,"CouponInfo "+throwable.getMessage());
-                    helper.setGone(R.id.ly_item,false);
-                    if (mCmsHomeAdapter != null){
+                    helper.getView(R.id.clTitle).setVisibility(View.GONE);
+                    /*if (mCmsHomeAdapter != null){
                         mCmsHomeAdapter.removeItem(multiItem);
-                    }
+                    }*/
                 });
     }
 

@@ -27,6 +27,7 @@ public class JsRO {
     public static final String TYPE_GET_ACTIONRESULT= "actionResult";
     public static final String TYPE_GET_SAVEPOSTERIMAGE= "savePosterImage";
     public static final String TYPE_GO_PROMOTIONLIST= "goPromotionList";
+    public static final String TYPE_SEND_ACTIVITYINFO= "sendActivityInfo";
 
     private String type;
     private String data;

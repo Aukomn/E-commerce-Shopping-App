@@ -909,7 +909,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     @SuppressLint("CheckResult")
     public void doChoiceAll(int isALL, boolean check) {
         Log.e("编辑 - 全选 | 反选", "isDelChecked" + isDelChecked);
-        DialogUtil.showYJGLoadingDialog(getContext());
+//        DialogUtil.showYJGLoadingDialog(getContext());
 
         Map<String, Object> options = new HashMap<>();
 
@@ -925,11 +925,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(o -> {
-                    DialogUtil.dismissYJGLoadingDialog();
+//                    DialogUtil.dismissYJGLoadingDialog();
                     // 刷新购物车列表
                     getShopcarInfo();
                 }, throwable -> {
-                    DialogUtil.dismissYJGLoadingDialog();
+//                    DialogUtil.dismissYJGLoadingDialog();
                     ToastUtil.alertCenter(getContext(), throwable.getMessage());
 
                 });
@@ -1163,12 +1163,13 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                         firstItemAdapter = new FirstItemAdapter(mList);
                         rvListOne.setAdapter(firstItemAdapter);
-                        firstItemAdapter.setLoadMoreView(new YJGLoadMoreView());
-                        firstItemAdapter.setEnableLoadMore(false);
+//                        firstItemAdapter.setLoadMoreView(new YJGLoadMoreView());
+//                        firstItemAdapter.setEnableLoadMore(false);
                         firstItemAdapter.setUpFetchEnable(true);
                         firstItemAdapter.setOnLoadMoreListener(() -> {
                         });
-                        firstItemAdapter.loadMoreEnd();
+//                        firstItemAdapter.loadMoreEnd();
+                        firstItemAdapter.setEnableLoadMore(false);
 
                         View head_chooseaftersales = LayoutInflater.from(getContext()).inflate(R.layout.cat_top_gocoudan_view, null);
                         RelativeLayout ticket_rlNew=head_chooseaftersales.findViewById(R.id.ticket_rlNew);

@@ -6,6 +6,7 @@ import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.os.SystemClock;
 import android.util.Log;
 
 import com.google.gson.Gson;
@@ -27,6 +28,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -82,6 +84,8 @@ public class BuriedPointUtil {
     private final Gson gson = new Gson();
 
     private final HashSet<String> pathHistory = new HashSet<>();
+
+    private final HashMap<String, Long> pathTime = new HashMap<>();
 
     /**
      * 上报埋点
@@ -147,6 +151,7 @@ public class BuriedPointUtil {
         buriedPoint.paramExt = paramExt;
 
         pageViewTime = System.currentTimeMillis();
+        pathTime.put(path.path, pageViewTime);
         addPoint(buriedPoint, path);
     }
 
@@ -157,7 +162,8 @@ public class BuriedPointUtil {
         BuriedPoint buriedPoint = new BuriedPoint();
         buriedPoint.eventType = BuriedPointConstant.leave_wxapp_page;
         buriedPoint.eventName = BuriedPointConstant.leave_wxapp_page;
-        long time = System.currentTimeMillis() - pageViewTime;
+        Long old = pathTime.get(path.path);
+        long time = System.currentTimeMillis() - Objects.requireNonNullElseGet(old, () -> pageViewTime);
         if (paramExt == null) {
             paramExt = new ParamExt();
         }
@@ -219,8 +225,10 @@ public class BuriedPointUtil {
 
     public void startTimer() {
         cancel();
+        Log.i("aa----","一分钟后发送");
+
         alarmManager.setRepeating(AlarmManager.ELAPSED_REALTIME_WAKEUP,
-                System.currentTimeMillis() + time, time, pendingIntent);
+                SystemClock.elapsedRealtime()+time, time, pendingIntent);
     }
 
     public void cancel() {
@@ -229,6 +237,7 @@ public class BuriedPointUtil {
 
 
     public void timeSend() {
+        Log.i("aa----","触发时间发送");
         sendPoints();
     }
 
@@ -302,6 +311,7 @@ public class BuriedPointUtil {
 
     /**
      * 检查是不是曝光
+     *
      * @param buriedPoint
      * @return
      */
@@ -320,6 +330,7 @@ public class BuriedPointUtil {
 
     /**
      * 去掉脏数据
+     *
      * @param buriedPoint
      * @return
      */

@@ -71,6 +71,7 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemwidget.HorizontalGridLayoutDecoration;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
+import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -129,7 +130,9 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         RecyclerView mRecyclerView = helper.getView(R.id.rvList);
         GridLayoutManager gridLayoutManager = new GridLayoutManager(mContext,row,RecyclerView.HORIZONTAL,false);
         mRecyclerView.setLayoutManager(gridLayoutManager);
-        mRecyclerView.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(12f), ScreenUtil.dp2px(4f),row));
+        if (mRecyclerView.getItemDecorationCount() == 0) {
+            mRecyclerView.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(12f), ScreenUtil.dp2px(4f),row));
+        }
         /*mRecyclerView.setLayoutManager(new NoScrollLayoutManager(mContext));
         List<List<GoodModuleDataBean.ListObj>> goodListList = new ArrayList<>();
         if (row > 1){
@@ -237,7 +240,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                         if (mPageNum == 1) {
                             helper.getView(R.id.clTitle).setVisibility(View.GONE);
                             if (mCmsHomeAdapter != null) {
-                                mCmsHomeAdapter.removeItem(multiItem);
+                                //mCmsHomeAdapter.removeItem(multiItem);
                             }
                         }
                     } else {
@@ -247,7 +250,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 }, throwable -> {
                     if (mPageNum == 1) {
                         if (mCmsHomeAdapter != null) {
-                            mCmsHomeAdapter.removeItem(multiItem);
+                            //mCmsHomeAdapter.removeItem(multiItem);
                         }
                     }
                     Log.v("daasssaa", "==" + throwable.getMessage());
