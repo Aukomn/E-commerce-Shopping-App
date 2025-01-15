@@ -127,18 +127,8 @@ public class LoginActivity extends HyperBaseActivity {
      * 进入页面上报
      */
     private void upStarEventPoint() {
-
-        Path path = new Path();
-        path.pageUrl = getClass().getName(); // 页面路径
-        path.path = BuriedPointConstantPath.app_launch; // 页面主路径
-        path.pageName = "登录注册页"; // 页面名称
-        path.pageId = ""; // 页面ID
-        path.referPageUrl = ""; // 前向页面路径
-        path.referPath = ""; // 前向页面主路径
-        path.referPageName = ""; // 前向页面名称
-        path.referPageId = ""; // 前向页面ID
-        Log.d("===进入上报传参==", "==" + new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPageViewPoint(isFirst, path, null);
+        Log.d("===进入上报传参==", "==" + new Gson().toJson(getPath()));
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), null);
 
     }
 
@@ -153,17 +143,8 @@ public class LoginActivity extends HyperBaseActivity {
      */
     private void upEndEventPoint() {
         isFirst = false;
-        Path path = new Path();
-        path.pageUrl = getClass().getName(); // 页面路径
-        path.path = BuriedPointConstantPath.app_launch; // 页面主路径
-        path.pageName = "登录注册页"; // 页面名称
-        path.pageId = ""; // 页面ID
-        path.referPageUrl = ""; // 前向页面路径
-        path.referPath = ""; // 前向页面主路径
-        path.referPageName = ""; // 前向页面名称
-        path.referPageId = ""; // 前向页面ID
-        Log.d("===离开上报传参==", "==" + new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPageLeavePoint(path, null);
+        Log.d("===离开上报传参==", "==" + new Gson().toJson(getPath()));
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), null);
     }
 
     @Override
@@ -318,17 +299,7 @@ public class LoginActivity extends HyperBaseActivity {
                     if (it != null) {
                         return Observable.just(it);
                     } else {
-                        getParamExt().setStatus("fail");
-                        String errorMsg = "";
-                        if (it.getCode().equals("10019")) {
-                            errorMsg = "验证码有误";
-                        } else if (it.getCode().equals("010205")) {
-                            errorMsg = "验证码已过期，请重新获取";
-                        } else if (it.getCode().equals("010736")) {
-                            errorMsg = "邀请码有误";
-                        }
-                        getParamExt().setError(errorMsg);
-                        addResult();
+                        upLoginEventPoint("fail", "", null, "未知错误");
                         return Observable.error(new RuntimeException("未知错误"));
                     }
                 })
@@ -365,14 +336,9 @@ public class LoginActivity extends HyperBaseActivity {
                                 String isnew = result.getData().isNew() ? "yes" : "no";
                                 upLoginEventPoint("success", isnew, null, null);
                                 EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
-                                getParamExt().setStatus("success");
-                                addResult();
                             } else {
                                 assert result != null;
-                                if (result.getData() != null) {
-                                    String isnew = result.getData().isNew() ? "yes" : "no";
-                                    upLoginEventPoint("fail", isnew, null, result.getMessage());
-                                }
+
                                 if (result.getCode().equals("010019")) {
                                     binding.tvSmsCodeError.setVisibility(View.VISIBLE);
                                 } else if (result.getCode().equals("010736")) {
@@ -383,8 +349,17 @@ public class LoginActivity extends HyperBaseActivity {
                                     loginFailureDialog.setCancelable(false);
                                     loginFailureDialog.show();
                                 }
-                                getParamExt().setStatus("fail");
-                                addResult();
+                                String errorMsg = "";
+                                if (result.getCode().equals("10019")) {
+                                    errorMsg = "验证码有误";
+                                } else if (result.getCode().equals("010205")) {
+                                    errorMsg = "验证码已过期，请重新获取";
+                                } else if (result.getCode().equals("010736")) {
+                                    errorMsg = "邀请码有误";
+                                }
+
+                                upLoginEventPoint("fail", "", null, errorMsg);
+
                             }
                             hideLoading();
                         }, throwable -> {
@@ -392,8 +367,6 @@ public class LoginActivity extends HyperBaseActivity {
                             showToast(throwable.getMessage());
                             upLoginEventPoint("fail", null, null, throwable.getMessage());
                             hideLoading();
-                            getParamExt().setStatus("fail");
-                            addResult();
                         }
                 );
     }
@@ -423,21 +396,20 @@ public class LoginActivity extends HyperBaseActivity {
 //        } catch (JSONException e) {
 //            throw new RuntimeException(e);
 //        }
-        ParamExt paramExt = new ParamExt();
-        paramExt.setStatus(status);
-        paramExt.setIs_first_time(is_first_time);
-        paramExt.setInvite_code(Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
+        getParamExt().setStatus(status);
         if (!TextUtils.isEmpty(unionLoginId)) {
-            paramExt.setUnion_id(unionLoginId);
-            paramExt.setOpen_id(open_id);
-            paramExt.setType("微信登录：wechat");
+            getParamExt().setUnion_id(unionLoginId);
+            getParamExt().setOpen_id(open_id);
+            getParamExt().setType("wechat");
+
         } else {
-            paramExt.setType("账号登录：account");
+            getParamExt().setType("account");
         }
 
-        Log.d("===进入上报传参==", new Gson().toJson(paramExt) + "==" + new Gson().toJson(getPath()));
-        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
+        getParamExt().setIs_first_time(is_first_time);
+        getParamExt().setError(error);
 
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.return_status, "return_login_status", getParamExt(), getPath());
 
     }
 
@@ -742,7 +714,7 @@ public class LoginActivity extends HyperBaseActivity {
     private void showTipsDialog(int source) {
         Dialog dialog = new Dialog(this);
         dialog.setContentView(R.layout.dialog_layout);
-        Objects.requireNonNull(dialog.getWindow()).setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        Objects.requireNonNull(dialog.getWindow()).setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
         WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
         params.width = WindowManager.LayoutParams.MATCH_PARENT;
         dialog.getWindow().setAttributes(params);
@@ -849,6 +821,8 @@ public class LoginActivity extends HyperBaseActivity {
         if (paramExt == null) {
             paramExt = new ParamExt();
         }
+        paramExt.setInvite_code(Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
+
         return paramExt;
     }
 
