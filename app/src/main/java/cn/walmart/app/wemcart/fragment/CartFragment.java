@@ -1330,19 +1330,24 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
             int firstVisiblePosition = 0;
             while (scrollY > positionHeight[firstVisiblePosition]) {
-                firstVisiblePosition++;
+                if (firstVisiblePosition<3){
+                    firstVisiblePosition++;
+                }
             }
 
             itemView = rvListOne.findViewHolderForAdapterPosition(firstVisiblePosition).itemView;
+
             View moveView = itemView.findViewById(R.id.rl_store_type);
-            if (moveView != null) {
+            View tv_over_weight=itemView.findViewById(R.id.tv_over_weight);
+
+            if(moveView!=null){
                 moveView.bringToFront();
                 if (firstVisiblePosition > 0) {
 
                     if (scrollY - positionHeight[firstVisiblePosition - 1] < layoutParams.topMargin) {
-                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1]);
+                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1]-tv_over_weight.getHeight());
                     } else {
-                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - layoutParams.topMargin);
+                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - layoutParams.topMargin-tv_over_weight.getHeight());
                     }
 
                 } else {
@@ -1732,7 +1737,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 checkBox.setChecked(checkNum == itemListBeanList.size());
             }
 //            int position = baseViewHolder.getBindingAdapterPosition();
-            int position = baseViewHolder.getAdapterPosition();
+            int position = baseViewHolder.getAdapterPosition()-1;
             cb_item_choice.setChecked(getAllCheckState(getData().size(), position, checkNum == itemListBeanList.size()));
 
             checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
