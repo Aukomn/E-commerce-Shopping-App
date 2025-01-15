@@ -264,7 +264,7 @@ public class MainNavigationAdapter extends DecorationSingleAdapter<PlatformPageM
 
     private Path getPointPath(Fragment mFragment) {
         Path path = new Path();
-        // TODO
+        // TODO DC HOME
 //        if ("FloorDcFragment".equals(mFragment.getParentFragment().getClass().getSimpleName())) {
 //            path.path = BuriedPointConstantPath.decorate;
 //            path.referPath = BuriedPointConstantPath.homePage;
