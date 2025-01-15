@@ -70,7 +70,7 @@ public class DecorationFragment extends HyperBaseFragment {
         initBaseViewModel(viewModel);
 
         viewModel.engineMainList.observe(this, mainList -> {
-            engine.getMainService().initServiceData(mainList);
+            engine.getMainService().submitServiceData(mainList);
         });
 
         viewModel.engineDecorationList.observe(this, decoration -> {

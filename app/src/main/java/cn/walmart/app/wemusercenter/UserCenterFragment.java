@@ -1599,7 +1599,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                     boolean isHavaCard = false;
                     for (CategoryProductsPriceEntity.CouponTag coupon : data.getCouponTagList()) {
                         if (count > 0) {
-                            GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
+                            GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean.GoodsCouponItemBean();
                             if (coupon.isInterestCard == 1) {
                                 isHavaCard = true;
                                 option.setType(1);
@@ -1620,7 +1620,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                     count = 2 - couponList.size();
                     for (CategoryProductsPriceEntity.OptionTag optionTag : data.optionTagList) {
                         if (count > 0) {
-                            GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
+                            GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean.GoodsCouponItemBean();
                             option.setType(3);
                             option.setId(optionTag.id);
                             option.setDesc(optionTag.tagDesc);

@@ -215,7 +215,7 @@ public class GoodsListItemBean implements EngineEntity {
         isAddAction = addAction;
     }
 
-    public class GoodsCouponItemBean{
+    public static class GoodsCouponItemBean{
         private long id;
         private int type;
         private String name;

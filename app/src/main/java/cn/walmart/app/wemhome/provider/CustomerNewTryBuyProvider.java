@@ -53,7 +53,6 @@ import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.PriceNewBean;
-import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
@@ -71,7 +70,6 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemwidget.HorizontalGridLayoutDecoration;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
-import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -628,7 +626,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             }
             for (CategoryProductsPriceEntity.CouponTag coupon : data.couponTagList) {
                 if (count > 0) {
-                    GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
+                    GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean.GoodsCouponItemBean();
                     if (coupon.isInterestCard == 1) {
                         option.setType(1);
                     } else {
@@ -648,7 +646,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             count = 2 - couponList.size();
             for (CategoryProductsPriceEntity.OptionTag optionTag : data.optionTagList) {
                 if (count > 0) {
-                    GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
+                    GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean.GoodsCouponItemBean();
                     option.setType(3);
                     option.setId(optionTag.id);
                     option.setDesc(optionTag.tagDesc);
