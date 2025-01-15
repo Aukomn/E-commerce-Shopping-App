@@ -107,7 +107,10 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                     productVO.setValue(it.getFirst().productVO);
 
                     paramExtModel.setUpc(it.getFirst().productVO.code);
-                    paramExtModel.setCurrent_price(it.getFirst().productVO.hermesPrice);
+
+                    Double hermesPrice=it.getFirst().productVO.hermesPrice;
+                    Double price=it.getFirst().productVO.price;
+                    paramExtModel.setCurrent_price(hermesPrice != null && hermesPrice > 0 ? hermesPrice : price);
                     paramExtModel.setOriginal_price(it.getFirst().productVO.strikeThroughPrice);
                     paramExtModel.setUpc_biztype(it.getFirst().productVO.deliveryTypes);
                     paramExtModel.setUpc_type(it.getFirst().productVO.canSale);
