@@ -26,6 +26,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.google.gson.Gson;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,6 +35,7 @@ import java.util.Objects;
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.LayoutCouponBottomSheetBinding;
 import cn.walmart.app.databinding.LayoutGoodsCouponItemBinding;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExtCoupon;
 import cn.walmart.app.wemother.coupon.MyCouponDetail2Fragment;
 import cn.walmart.app.wemother.goods.detail.model.CouponTag;
 import cn.walmart.app.wemother.goods.detail.model.RespCouponTag;
@@ -118,12 +120,21 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                 binding.tvGoodsCouponPromotionsBody2.setOnClickListener(v -> {
                     if (getParentFragment() != null) {
                         dismiss();
+
+                        List<ParamExtCoupon> paramExtCoupons = new ArrayList<>();
+                        ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
+                        paramExtCoupon.setStatus("2");
+                        paramExtCoupon.setCoupon_id(String.valueOf(couponTag.getId()));
+                        paramExtCoupon.setCoupon_name(couponTag.getTitle());
+                        paramExtCoupons.add(paramExtCoupon);
+                        String strParamExtCoupon = new Gson().toJson(paramExtCoupons);
+
                         ((SupportFragment) getParentFragment())
                                 .start(ImproveOrderFragment.newInstancePromotion(
-                                                String.valueOf(couponTag.getId()),
-                                                String.valueOf(couponTag.getType()),
-                                                couponTag.getTitle()
-                                        )
+                                        String.valueOf(couponTag.getId()),
+                                        String.valueOf(couponTag.getType()),
+                                        couponTag.getTitle(),
+                                        strParamExtCoupon)
                                 );
                     }
                 });
@@ -245,12 +256,21 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                     } else if (couponTag.getCouponStatus() == 2 || couponTag.getCouponStatus() == 3) {
                         if (getParentFragment() != null) {
                             dismiss();
+
+                            List<ParamExtCoupon> paramExtCoupons = new ArrayList<>();
+                            ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
+                            paramExtCoupon.setStatus("2");
+                            paramExtCoupon.setCoupon_id(couponTag.getId()+"");
+                            paramExtCoupon.setCoupon_name(couponTag.getTitle());
+                            paramExtCoupons.add(paramExtCoupon);
+                            String strParamExtCoupon = new Gson().toJson(paramExtCoupons);
+
                             ((SupportFragment) getParentFragment())
                                     .start(ImproveOrderFragment.newInstancePromotion(
-                                                    String.valueOf(couponTag.getId()),
-                                                    String.valueOf(couponTag.getType()),
-                                                    couponTag.getTitle()
-                                            )
+                                            String.valueOf(couponTag.getId()),
+                                            String.valueOf(couponTag.getType()),
+                                            couponTag.getTitle(),
+                                            strParamExtCoupon)
                                     );
                         }
                     }

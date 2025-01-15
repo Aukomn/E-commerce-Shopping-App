@@ -244,7 +244,22 @@ public static class HermesBean implements Serializable {
      * storeMpIds : [2411130000008590,2411130000008795]
      */
 
+//    {"hermesId":903002241230017,
+//     "hermesTitle":"非营销活动券",
+//     "type":4600,
+//            "subType":4601,
+//            "tagName":"优惠券",
+//            "tagDesc":"满100元减100元",
+//            "satisfy":true,
+//            "satisfyLimit":true,
+//            "tips":"优惠券已减100元",
+//            "hasGift":0,
+//            "hasExchange":0,
+//            "storeMpIds":null,
+//            "desc":"极速达/准时达/全城配商品适用，全球购商品不适用"}
+
     public String hermesId;
+    public String hermesTitle;
     public int type;
     public int subType;
     public String tagName;
@@ -263,6 +278,14 @@ public static class HermesBean implements Serializable {
 
     public void setHermesId(String hermesId) {
         this.hermesId = hermesId;
+    }
+
+    public String getHermesTitle() {
+        return hermesTitle;
+    }
+
+    public void setHermesTitle(String hermesTitle) {
+        this.hermesTitle = hermesTitle;
     }
 
     public int getType() {

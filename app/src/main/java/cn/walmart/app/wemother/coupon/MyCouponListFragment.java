@@ -10,12 +10,13 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.gson.Gson;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
-import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import butterknife.BindView;
@@ -23,11 +24,11 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExtCoupon;
 import cn.walmart.app.wemother.coupon.adapter.CouponListAdapter;
 import cn.walmart.app.wemhome.bean.MyCouponItemBean;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.wemwidget.YJGEmptyView;
-import cn.walmart.app.wemwidget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -97,8 +98,17 @@ public class MyCouponListFragment extends BaseFragment {
             if (view.getId() == R.id.viewclick13 || view.getId() == R.id.viewclick1) {
 //                showToast("跳转到优惠券凑单页");
                 MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
+
+                List<ParamExtCoupon> paramExtCoupons = new ArrayList<>();
+                ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
+                paramExtCoupon.setStatus("2");
+                paramExtCoupon.setCoupon_id(canUseCouponList.getHermesId()+"");
+                paramExtCoupon.setCoupon_name(canUseCouponList.getTitle());
+                paramExtCoupons.add(paramExtCoupon);
+                String strParamExtCoupon = new Gson().toJson(paramExtCoupons);
+
                 ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
-                        canUseCouponList.getHermesId() + "", canUseCouponList.getType() + "", canUseCouponList.getTitle()));
+                        canUseCouponList.getHermesId() + "", canUseCouponList.getType() + "", canUseCouponList.getTitle(), strParamExtCoupon));
             } else if (view.getId() == R.id.viewclick12) {
                 MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
                 if (canUseCouponList.getCouponUsageStatus() == 10) {

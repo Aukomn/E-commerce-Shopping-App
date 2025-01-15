@@ -34,6 +34,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -61,6 +62,7 @@ import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.EntryTerm;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExtCoupon;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.MoneyCardEvent;
 import cn.walmart.app.wemorder.order.platform.bean2.PayGatewayListBean;
@@ -259,7 +261,15 @@ public class MoneyCardFragment extends BaseFragment {
                     //去使用，跳转到优惠券凑单页
                     MoneyCardItemBean bean = mAdapter.getData().get(i);
                     if (bean.getCouponStatus().equals("0")) {
-                        mFragment.start(ImproveOrderFragment.newInstancePromotion(bean.getHermesId(), String.valueOf(bean.getHermesType()),bean.getHermesTitle()));
+                        List<ParamExtCoupon> paramExtCoupons = new ArrayList<>();
+                        ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
+                        paramExtCoupon.setStatus("2");
+                        paramExtCoupon.setCoupon_id(bean.getHermesId());
+                        paramExtCoupon.setCoupon_name(bean.getHermesTitle());
+                        paramExtCoupons.add(paramExtCoupon);
+                        String strParamExtCoupon = new Gson().toJson(paramExtCoupons);
+
+                        mFragment.start(ImproveOrderFragment.newInstancePromotion(bean.getHermesId(), String.valueOf(bean.getHermesType()),bean.getHermesTitle(), strParamExtCoupon));
 
                     }
                 }

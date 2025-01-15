@@ -15,7 +15,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.telephony.TelephonyManager;
-import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.webkit.JavascriptInterface;
@@ -75,6 +74,7 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.SignEntry;
 import cn.walmart.app.wemmodel.buriedpoint.ActivityInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
+import cn.walmart.app.wemmodel.buriedpoint.ParamExtCoupon;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemmodel.viewmodel.PrivacyViewModel;
@@ -426,7 +426,16 @@ public class H5WebFragment extends BaseFragment {
     }
 
     private void intentCoudan(String promotionId, String promotionType) {
-        start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType, ""));
+
+        List<ParamExtCoupon> paramExtCoupons = new ArrayList<>();
+        ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
+        paramExtCoupon.setStatus("2");
+        paramExtCoupon.setCoupon_id(promotionId);
+        paramExtCoupon.setCoupon_name("");
+        paramExtCoupons.add(paramExtCoupon);
+        String strParamExtCoupon = new Gson().toJson(paramExtCoupons);
+
+        start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType, "", strParamExtCoupon));
     }
 
     private void getUT(String callback) {

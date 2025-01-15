@@ -65,6 +65,8 @@ public class ParamExt {
     private String freight_id;
     private String prize_level;
 
+    private String is_first_time;
+
     public ParamExt() {
     }
 
@@ -474,5 +476,13 @@ public class ParamExt {
 
     public void setPrize_level(String prize_level) {
         this.prize_level = prize_level;
+    }
+
+    public String getIs_first_time() {
+        return is_first_time;
+    }
+
+    public void setIs_first_time(String is_first_time) {
+        this.is_first_time = is_first_time;
     }
 }
