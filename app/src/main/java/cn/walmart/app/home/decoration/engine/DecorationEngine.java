@@ -4,6 +4,8 @@ import androidx.recyclerview.widget.ConcatAdapter;
 
 import com.chad.library.adapter4.QuickAdapterHelper;
 
+import java.util.List;
+
 import cn.walmart.app.home.decoration.adapter.HyperLoadMoreAdapter;
 import cn.walmart.app.home.decoration.service.DecorationService;
 
@@ -18,17 +20,17 @@ public class DecorationEngine {
     private void initDecorationEngine(DecorationService service) {
         engineHelper = new QuickAdapterHelper.Builder(service.getAdapter())
                 .setTrailingLoadStateAdapter(new HyperLoadMoreAdapter())
-                .setConfig(new ConcatAdapter.Config.Builder().setIsolateViewTypes(false).build())
+                .setConfig(new ConcatAdapter.Config.Builder().setIsolateViewTypes(true).build())
                 .build();
     }
 
-    public void registerDecorationService(DecorationService... service) {
+    public void registerDecorationService(List<DecorationService> service) {
         for (DecorationService decorationService : service) {
             engineHelper.addBeforeAdapter(decorationService.getAdapter());
         }
     }
 
-    public void unregisterDecorationService(DecorationService... service) {
+    public void unregisterDecorationService(List<DecorationService> service) {
         for (DecorationService decorationService : service) {
             engineHelper.removeAdapter(decorationService.getAdapter());
         }

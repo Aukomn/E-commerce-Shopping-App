@@ -3,6 +3,8 @@ package cn.walmart.app.home.decoration.service;
 public enum ServiceType {
 
     //新人尝鲜价
+    SERVICE_UNKNOWN(0x81920000),
+    //新人尝鲜价
     SERVICE_NEW_TRY(0x81920001),
     //功能导航
     SERVICE_BANNER(0x81920002),

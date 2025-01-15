@@ -1,6 +1,7 @@
 package cn.walmart.app.wemhome.bean;
 
 import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
+import cn.walmart.app.home.decoration.service.ServiceType;
 
 /**
  * 平台首页与购物中心商品分类
@@ -13,8 +14,14 @@ public class PlatformPageMultiItem implements EngineEntity {
     private boolean isLastWidgets;
 
     private int itemType;
+    private ServiceType serviceType;
 
     private ReleasePageBean.ModuleListBean module;
+
+    public PlatformPageMultiItem(ServiceType serviceType, ReleasePageBean.ModuleListBean module) {
+        this.serviceType = serviceType;
+        this.module = module;
+    }
 
     public PlatformPageMultiItem(int itemType, ReleasePageBean.ModuleListBean module) {
         super();
@@ -31,6 +38,10 @@ public class PlatformPageMultiItem implements EngineEntity {
 
     public int getItemType() {
         return itemType;
+    }
+
+    public ServiceType getServiceType() {
+        return serviceType;
     }
 
     public int getCmsPageType() {

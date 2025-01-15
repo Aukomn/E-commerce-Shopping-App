@@ -48,6 +48,7 @@ import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 
 public class TwoColumnWaterfallAdapter extends DecorationQuickAdapter<GoodsListItemBean, EngineViewHolder> {
+
     private int itemWidth;
     private boolean isShowConner = true;
     private boolean isShowHer = true;
@@ -109,13 +110,8 @@ public class TwoColumnWaterfallAdapter extends DecorationQuickAdapter<GoodsListI
         params.height = itemWidth;
         ivPic.setLayoutParams(params);
         Glide.with(getContext()).load(item.getPictureUrl() + getImageUrl() + getNearestEven(itemWidth))
-//                .override(itemWidth, itemWidth)
                 .placeholder(R.drawable.wem_image_product_placeholder)
                 .error(R.drawable.wem_image_product_placeholder).into(ivPic);
-//            ivPic.setLayoutParams(params);
-//        } else {
-//            Glide.with(getContext()).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
-//        }
         setImage(ivIconTL, item.getIconTL());//左上角标
         setImage(ivIconTR, item.getIconTR());//右上角标
         ivIconBL.setVisibility(item.isMoreStyle() ? View.VISIBLE : View.GONE);//左下，多款可选
@@ -132,7 +128,7 @@ public class TwoColumnWaterfallAdapter extends DecorationQuickAdapter<GoodsListI
         }
         if (isShowHer && item.getGoodsCoupons() != null) {
             float w1 = 0;
-            if (item.getGoodsCoupons().size() > 0) {
+            if (!item.getGoodsCoupons().isEmpty()) {
                 GoodsListItemBean.GoodsCouponItemBean coupon = item.getGoodsCoupons().get(0);
                 w1 = setCouponView(coupon, llCoupon1, tvCouponHead1, tvCouponName1);
             } else {
@@ -159,7 +155,7 @@ public class TwoColumnWaterfallAdapter extends DecorationQuickAdapter<GoodsListI
             llCoupon1.setVisibility(View.GONE);
             llCoupon2.setVisibility(View.GONE);
         }
-        if (item.getPriceTags() != null && item.getPriceTags().size() > 0) {
+        if (item.getPriceTags() != null && !item.getPriceTags().isEmpty()) {
             setImage(ivPriceTag, item.getPriceTags().get(0));
         } else {
             ivPriceTag.setVisibility(View.GONE);
@@ -284,7 +280,7 @@ public class TwoColumnWaterfallAdapter extends DecorationQuickAdapter<GoodsListI
                     tvTitle.setText(sb);
                 }
             } else {
-                if (item.getNameTags() != null && item.getNameTags().size() > 0) {
+                if (item.getNameTags() != null && !item.getNameTags().isEmpty()) {
                     Glide.with(getContext())
                             .asBitmap()
                             .load(item.getNameTags().get(0))

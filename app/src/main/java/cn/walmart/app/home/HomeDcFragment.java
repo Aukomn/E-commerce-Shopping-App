@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentHomeDcBinding;
+import cn.walmart.app.home.decoration.DecorationFragment;
 import cn.walmart.app.home.viewmodel.HomeDcViewModel;
 
 public class HomeDcFragment extends HyperBaseFragment {
@@ -27,11 +28,10 @@ public class HomeDcFragment extends HyperBaseFragment {
 
     @Override
     protected void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
-
-    }
-
-    private void initArguments() {
-
+        initViewModel();
+        initView();
+        initContainer();
+        initData();
     }
 
     private void initViewModel() {
@@ -39,6 +39,15 @@ public class HomeDcFragment extends HyperBaseFragment {
     }
 
     private void initView() {
+
+    }
+
+    private void initContainer() {
+        loadRootFragment(binding.container.getId(), DecorationFragment.newInstance("1", null));
+    }
+
+    private void initData() {
+
     }
 
     @Override

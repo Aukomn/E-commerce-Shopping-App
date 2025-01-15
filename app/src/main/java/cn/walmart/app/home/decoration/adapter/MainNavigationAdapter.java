@@ -70,7 +70,7 @@ public class MainNavigationAdapter extends DecorationSingleAdapter<PlatformPageM
         CardView cardMainNav = holder.getView(R.id.cardMainNav);
         ImageView ivMainNavBg = holder.getView(R.id.ivMainNavBg);
         TemplateVariableBean data = item.getModuleListBean().getTemplateVariable();
-        if (data.getList() != null && data.getList().size() > 0) {
+        if (data.getList() != null && !data.getList().isEmpty()) {
             rlMainNav.setVisibility(View.VISIBLE);
             //获取整体主题样式
             int bgMarginHor = Integer.parseInt(data.getPageMargin());//左右边距
@@ -115,7 +115,7 @@ public class MainNavigationAdapter extends DecorationSingleAdapter<PlatformPageM
         String fontColor = data.getColor();
         int fontSize = data.getFontSize() / 2;
         //遍历处理数据
-        if (data.getList() != null && data.getList().size() > 0) {
+        if (data.getList() != null && !data.getList().isEmpty()) {
             int row = data.getRow();
             if (data.isShowAtom()) {
                 row--;
@@ -176,9 +176,9 @@ public class MainNavigationAdapter extends DecorationSingleAdapter<PlatformPageM
             rvBig.setAdapter(listAdapter);
             //根据行数，将list拆分为多个list
             int start = -1;
-            ArrayList<List<MainNavAdapterBean>> bigListList = new ArrayList();
+            ArrayList<List<MainNavAdapterBean>> bigListList = new ArrayList<>();
             for (int r = 1; r <= row; r++) {
-                ArrayList<MainNavAdapterBean> list = new ArrayList();
+                ArrayList<MainNavAdapterBean> list = new ArrayList<>();
                 for (int index = 0; index < bigList.size(); index++) {
                     if (index > start && index < r * clo) {
                         start = index;
@@ -259,21 +259,21 @@ public class MainNavigationAdapter extends DecorationSingleAdapter<PlatformPageM
         int spaceWidth = getContext().getResources().getDimensionPixelSize(R.dimen.dp_40);
         int screenWidth = ScreenUtils.getScreenWidth();
         //除以2是3个item，2个空白间距
-        int horizontalSpace = (screenWidth - count * itemWidth - 2 * spaceWidth) / (count - 1);
-        return horizontalSpace;
+        return (screenWidth - count * itemWidth - 2 * spaceWidth) / (count - 1);
     }
 
     private Path getPointPath(Fragment mFragment) {
         Path path = new Path();
-        if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())) {
-            path.path = BuriedPointConstantPath.decorate;
-            path.referPath = BuriedPointConstantPath.homePage;
-            path.referPageName = "首页";
-            path.pageName = "装修活动页";
-        } else {
+        // TODO
+//        if ("FloorDcFragment".equals(mFragment.getParentFragment().getClass().getSimpleName())) {
+//            path.path = BuriedPointConstantPath.decorate;
+//            path.referPath = BuriedPointConstantPath.homePage;
+//            path.referPageName = "首页";
+//            path.pageName = "装修活动页";
+//        } else {
             path.path = BuriedPointConstantPath.homePage;
             path.pageName = "首页";
-        }
+//        }
         path.pageId = BuriedPointUtil.getInstance().getPageId();
         return path;
     }
