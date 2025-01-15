@@ -169,6 +169,8 @@ public class GoodsDetailFragment extends HyperBaseFragment {
                 binding.btnAddCart.setEnabled(true);
                 binding.btnAddCart.setText("加入购物车");
             }
+
+
         });
         viewModel.fetchProductInfo(getGoodsId());
 
@@ -180,6 +182,9 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             getParamExt().setUpc_biztype(paramExt.getUpc_biztype());
             getParamExt().setSpu_id(paramExt.getSpu_id());
             getParamExt().setSpu_name(paramExt.getSpu_name());
+            getParamExt().setOriginal_price(paramExt.getOriginal_price());
+            getParamExt().setCurrent_price(paramExt.getCurrent_price());
+
             if (needSend){
                 BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), getParamExt());
             }

@@ -172,6 +172,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     private final Map<String, String> filterMap = new HashMap<>();
     private boolean isGlobal;//是否是全球购
     private String storeId;
+    private String searchType;
     private boolean isJinXuan;
 
     private final SearchAdapter mAdapter = new SearchAdapter(new ArrayList<>());
@@ -232,6 +233,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         isGlobal = getArguments().getBoolean(EXTRA_ISGLOBAL);
         isJinXuan = getArguments().getBoolean(EXTRA_ISJINXUAN);
         storeId = getArguments().getString(STOREID);
+        searchType = getArguments().getString(EXTRA_SEARCH_TYPE);
         searchMode = true;
         params.firstPage();
         params.setKeyword(mKeyword);
@@ -538,7 +540,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             data.setComponent_id("search_goods_result");
             data.setComponent_name("商品搜索结果");
             data.setKeyword(mKeyword);
-            data.setSearch_type("manual");
+            data.setSearch_type(searchType);//manual
             data.setUpc(String.valueOf(item.mpId));
             data.setUpc_name(item.mpName);
             data.setUpc_index(String.valueOf(position + 1));
@@ -580,7 +582,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 data.setComponent_id("search_goods_result");
                 data.setComponent_name("商品搜索结果");
                 data.setKeyword(mKeyword);
-                data.setSearch_type("manual");
+                data.setSearch_type(searchType);
                 data.setUpc(String.valueOf(item.mpId));
                 data.setUpc_name(item.mpName);
                 data.setUpc_index(String.valueOf(position + 1));
@@ -818,7 +820,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 data.setComponent_id("search_goods_result");
                 data.setComponent_name("商品搜索结果");
                 data.setKeyword(mKeyword);
-                data.setSearch_type("manual");
+                data.setSearch_type(searchType);//"manual"
                 data.setUpc(String.valueOf(item.mpId));
                 data.setUpc_name(item.mpName);
                 data.setUpc_index(String.valueOf(position + 1));
