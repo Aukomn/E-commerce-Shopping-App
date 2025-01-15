@@ -1319,19 +1319,24 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
             int firstVisiblePosition = 0;
             while (scrollY > positionHeight[firstVisiblePosition]) {
-                firstVisiblePosition++;
+                if (firstVisiblePosition<3){
+                    firstVisiblePosition++;
+                }
             }
 
             itemView = rvListOne.findViewHolderForAdapterPosition(firstVisiblePosition).itemView;
+
             View moveView = itemView.findViewById(R.id.rl_store_type);
+            View tv_over_weight=itemView.findViewById(R.id.tv_over_weight);
+
             if(moveView!=null){
                 moveView.bringToFront();
                 if (firstVisiblePosition > 0) {
 
                     if (scrollY - positionHeight[firstVisiblePosition - 1] < layoutParams.topMargin) {
-                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1]);
+                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1]-tv_over_weight.getHeight());
                     } else {
-                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - layoutParams.topMargin);
+                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - layoutParams.topMargin-tv_over_weight.getHeight());
                     }
 
                 } else {
