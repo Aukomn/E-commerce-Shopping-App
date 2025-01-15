@@ -349,7 +349,16 @@ public class LoginActivity extends HyperBaseActivity {
                                     loginFailureDialog.setCancelable(false);
                                     loginFailureDialog.show();
                                 }
-                                upLoginEventPoint("fail", "", null, result.getMessage());
+                                String errorMsg = "";
+                                if (result.getCode().equals("10019")) {
+                                    errorMsg = "验证码有误";
+                                } else if (result.getCode().equals("010205")) {
+                                    errorMsg = "验证码已过期，请重新获取";
+                                } else if (result.getCode().equals("010736")) {
+                                    errorMsg = "邀请码有误";
+                                }
+
+                                upLoginEventPoint("fail", "", null, errorMsg);
 
                             }
                             hideLoading();
