@@ -29,11 +29,15 @@ public class DecorationService {
                 serviceAdapter = new MainNavigationAdapter(ServiceType.SERVICE_BANNER.getItemType());
                 break;
         }
-        submitServiceData(list);
+        initServiceData(list);
     }
 
-    public void submitServiceData(List<? extends EngineEntity> list) {
+    public void initServiceData(List<? extends EngineEntity> list) {
         submitListSafely(list);
+    }
+
+    public void loadServiceData(List<? extends EngineEntity> list) {
+        addAllListSafely(list);
     }
 
     // 添加一个安全的提交列表方法
@@ -47,6 +51,14 @@ public class DecorationService {
         } else {
             ((BaseQuickAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).submitList(list);
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private void addAllListSafely(List<? extends EngineEntity> list) {
+        if (list == null) return;
+        if (list.isEmpty()) return;
+        if (serviceAdapter == null) return;
+        ((BaseQuickAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).addAll(list);
     }
 
     public ServiceType getServiceType() {

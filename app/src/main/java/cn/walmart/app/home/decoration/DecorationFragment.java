@@ -11,11 +11,15 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.OrientationHelper;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
+import com.chad.library.adapter4.loadState.LoadState;
+import com.chad.library.adapter4.loadState.trailing.TrailingLoadStateAdapter;
+
 import java.util.List;
 import java.util.stream.Collectors;
 
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentDecorationBinding;
+import cn.walmart.app.home.decoration.adapter.HyperLoadMoreAdapter;
 import cn.walmart.app.home.decoration.engine.DecorationEngine;
 import cn.walmart.app.home.decoration.service.DecorationService;
 import cn.walmart.app.home.decoration.viewmodel.DecorationViewModel;
@@ -69,8 +73,14 @@ public class DecorationFragment extends HyperBaseFragment {
         viewModel = new ViewModelProvider(this).get(DecorationViewModel.class);
         initBaseViewModel(viewModel);
 
-        viewModel.engineMainList.observe(this, mainList -> {
-            engine.getMainService().submitServiceData(mainList);
+        viewModel.engineMainListInit.observe(this, mainList -> {
+            engine.getMainService().initServiceData(mainList);
+            engine.setLoadState(new LoadState.NotLoading(false));
+        });
+
+        viewModel.engineMainListLoad.observe(this, mainList -> {
+            engine.getMainService().loadServiceData(mainList);
+            engine.setLoadState(new LoadState.NotLoading(false));
         });
 
         viewModel.engineDecorationList.observe(this, decoration -> {
@@ -83,13 +93,28 @@ public class DecorationFragment extends HyperBaseFragment {
     }
 
     private void initView() {
-        engine = new DecorationEngine(new DecorationService());
+
+        HyperLoadMoreAdapter loadMoreAdapter = new HyperLoadMoreAdapter();
+        loadMoreAdapter.setOnLoadMoreListener(new TrailingLoadStateAdapter.OnTrailingListener() {
+            @Override
+            public void onLoad() {
+                viewModel.loadMainListData("440304", "20056-1-2.37883,20270-3-10.082261");
+            }
+
+            @Override
+            public void onFailRetry() {
+                System.out.println("==========>onFailRetry");
+            }
+        });
+        loadMoreAdapter.setAutoLoadMore(true);
+        loadMoreAdapter.setPreloadSize(20);
+        engine = new DecorationEngine(new DecorationService(), loadMoreAdapter);
         binding.recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, OrientationHelper.VERTICAL));
         binding.recyclerView.setAdapter(engine.getDecorationEngine());
     }
 
     private void initData() {
-        viewModel.initDecorationPage(getTypeParams(), getIdParams(), "440300", "440304", 22.544122, 114.011965, "2410160000000308-1-0.061834,2410180000000029-2-12.505128");
+        viewModel.initDecorationPage(getTypeParams(), getIdParams(), "440300", "440304", 22.544073, 114.011912, "20056-1-2.37883,20270-3-10.082261");
     }
 
     @Override

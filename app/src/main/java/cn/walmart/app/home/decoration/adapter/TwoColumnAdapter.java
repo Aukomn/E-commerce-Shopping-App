@@ -44,7 +44,6 @@ import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 
 public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, EngineViewHolder> {
@@ -186,7 +185,7 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
         if (!TextUtils.isEmpty(price)) {
             float priceW = tvPrice.getPaint().measureText(price);
             if (ivPriceTag.getVisibility() == View.VISIBLE) {
-                if (priceW > itemWidth / 2) {
+                if (priceW > (float) itemWidth / 2) {
                     tvStickPrice.setVisibility(View.GONE);
                     tvStickPrice2.setVisibility(View.VISIBLE);
                     tvGoodsUnit.setVisibility(View.GONE);
@@ -196,7 +195,7 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
                     tvGoodsUnit2.setVisibility(View.GONE);
                 }
             } else {
-                if (priceW > itemWidth / 4 * 3) {
+                if (priceW > (float) itemWidth / 4 * 3) {
                     tvStickPrice.setVisibility(View.GONE);
                     tvStickPrice2.setVisibility(View.VISIBLE);
                     tvGoodsUnit.setVisibility(View.GONE);
@@ -212,27 +211,28 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
         }
         if (item.getStockNum() > 0) {
             ivAddBtn.setAlpha(1f);
-            holder.setGone(R.id.tvNoStock, false);
-            holder.setGone(R.id.noStockView, false);
-        } else {
-            ivAddBtn.setAlpha(0.4f);
             holder.setGone(R.id.tvNoStock, true);
             holder.setGone(R.id.noStockView, true);
+        } else {
+            ivAddBtn.setAlpha(0.4f);
+            holder.setGone(R.id.tvNoStock, false);
+            holder.setGone(R.id.noStockView, false);
         }
         if (!TextUtils.isEmpty(btnColor)) {
             ivAddBtn.setImageResource(R.drawable.wem_bg_text_good_count);
             ivAddBtn.setColorFilter(Color.parseColor(btnColor), PorterDuff.Mode.SRC_IN);
-            holder.setGone(R.id.ivAddCart, true);
+            holder.setGone(R.id.ivAddCart, false);
         } else {
             ivAddBtn.setImageResource(R.mipmap.wem_add_cart);
-            holder.setGone(R.id.ivAddCart, false);
+            holder.setGone(R.id.ivAddCart, true);
         }
         setText(holder.getView(R.id.tvAddCount), item.getAddNum() > 0 ? String.valueOf(item.getAddNum()) : "");
         //holder.addOnClickListener(R.id.llGoodsItemView, R.id.ivAddBtn);
 
         //曝光埋点
         if (isShowWindow) {
-            addPoint(holder.getLayoutPosition(), item);
+            // TODO DC HOME
+//            addPoint(holder.getLayoutPosition(), item);
         }
     }
 
@@ -241,11 +241,11 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
         if (item.isShowNewCustomer() || item.getNameTags() != null) {
             if (item.isShowNewCustomer()) {
                 spaceStr = "  ";
-                if (item.getNameTags() != null && item.getNameTags().size() > 0) {
+                if (item.getNameTags() != null && !item.getNameTags().isEmpty()) {
                     spaceStr = "   ";
                 }
             } else {
-                if (item.getNameTags() != null && item.getNameTags().size() > 0) {
+                if (item.getNameTags() != null && !item.getNameTags().isEmpty()) {
                     spaceStr = "  ";
                 }
             }
@@ -256,7 +256,7 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
                 drawable.setBounds(0, 0, drawable.getMinimumWidth(), drawable.getMinimumHeight());
                 ImageSpan imageSpan = new ImageSpan(drawable);
                 sb.setSpan(imageSpan, 0, 1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
-                if (item.getNameTags() != null && item.getNameTags().size() > 0) {
+                if (item.getNameTags() != null && !item.getNameTags().isEmpty()) {
                     Glide.with(getContext())
                             .asBitmap()
                             .load(item.getNameTags().get(0))
@@ -398,8 +398,9 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
             paramExt.setRecommend_service(rs);
         }
 
-        BuriedPointUtil.getInstance().addPoint("expose_sku_component", "view_sku_card",
-                paramExt, mPath);
+        // TODO DC HOME
+//        BuriedPointUtil.getInstance().addPoint("expose_sku_component", "view_sku_card",
+//                paramExt, mPath);
     }
 
     @NonNull

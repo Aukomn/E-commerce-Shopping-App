@@ -3,6 +3,7 @@ package cn.walmart.app.home.decoration.engine;
 import androidx.recyclerview.widget.ConcatAdapter;
 
 import com.chad.library.adapter4.QuickAdapterHelper;
+import com.chad.library.adapter4.loadState.LoadState;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,15 +20,15 @@ public class DecorationEngine {
     private DecorationService mainService;
     private List<DecorationService> itemService;
 
-    public DecorationEngine(DecorationService service) {
+    public DecorationEngine(DecorationService service, HyperLoadMoreAdapter hyperLoadMoreAdapter) {
         mainService = service;
         itemService = new ArrayList<>();
-        initDecorationEngine();
+        initDecorationEngine(hyperLoadMoreAdapter);
     }
 
-    private void initDecorationEngine() {
+    private void initDecorationEngine(HyperLoadMoreAdapter hyperLoadMoreAdapter) {
         engineHelper = new QuickAdapterHelper.Builder(mainService.getAdapter())
-                .setTrailingLoadStateAdapter(new HyperLoadMoreAdapter())
+                .setTrailingLoadStateAdapter(hyperLoadMoreAdapter)
                 .setConfig(new ConcatAdapter.Config.Builder().setIsolateViewTypes(true).build())
                 .build();
     }
@@ -60,6 +61,10 @@ public class DecorationEngine {
 
     public List<DecorationService> findItemService(ServiceType serviceType) {
         return itemService.stream().filter(it -> it.getServiceType() == serviceType).collect(Collectors.toList());
+    }
+
+    public void setLoadState(LoadState loadState) {
+        engineHelper.setTrailingLoadState(loadState);
     }
 
     public ConcatAdapter getDecorationEngine() {

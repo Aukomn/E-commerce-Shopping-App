@@ -31,8 +31,13 @@ import timber.log.Timber;
 
 public class DecorationViewModel extends HyperBaseViewModel {
 
-    public final MutableLiveData<List<GoodsListItemBean>> engineMainList = new MutableLiveData<>();
+    public final MutableLiveData<List<GoodsListItemBean>> engineMainListInit = new MutableLiveData<>();
+    public final MutableLiveData<List<GoodsListItemBean>> engineMainListLoad = new MutableLiveData<>();
     public final MutableLiveData<List<PlatformPageMultiItem>> engineDecorationList = new MutableLiveData<>();
+
+    private int pageNum = 2;
+    private String moduleId;
+    private String sequenceId = "";
 
     public void initDecorationPage(String type, String id, String cityCode, String areaCode, double longitude, double latitude, String position) {
         Disposable subscribe = requestDecorationData(type, id, cityCode, areaCode, longitude, latitude, position)
@@ -70,16 +75,34 @@ public class DecorationViewModel extends HyperBaseViewModel {
                         List<GoodsListItemBean> emptyList = Collections.emptyList();
                         return Observable.just(emptyList);
                     }
-                    return requestMainListData("", String.valueOf(item.getModuleListBean().getId()), position, 1, 10)
-                            .flatMap(result -> Observable.just(goodsListItemMapping(result.getListObj())));
+                    moduleId = String.valueOf(item.getModuleListBean().getId());
+                    if (item.getServiceType() == ServiceType.SERVICE_TABS) {
+                        moduleId = String.valueOf(item.getModuleListBean().getTemplateVariable().getTabs().get(0).getModules().get(0).getId());
+                    }
+                    return requestMainListData(moduleId, areaCode, position, 1, 20);
                 })
-                .doOnNext(engineMainList::setValue)
                 .subscribe(
                         result -> {
+                            engineMainListInit.setValue(result);
                         },
                         throwable -> {
                             Timber.e(throwable);
                             showToast(throwable.getMessage());
+                            throwable.printStackTrace();
+                        }
+                );
+    }
+
+    public void loadMainListData(String areaCode, String position) {
+        Disposable subscribe = requestMainListData(moduleId, areaCode, position, pageNum++, 20)
+                .subscribe(
+                        result -> {
+                            engineMainListLoad.setValue(result);
+                        },
+                        throwable -> {
+                            Timber.e(throwable);
+                            showToast(throwable.getMessage());
+                            throwable.printStackTrace();
                         }
                 );
     }
@@ -93,7 +116,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 .doOnNext(it -> BuriedPointUtil.getInstance().setPageId(String.valueOf(it.getId())));
     }
 
-    private Observable<GoodModuleDataBean> requestMainListData(String sequenceId, String moduleId, String position, int currentPage, int pageSize) {
+    private Observable<List<GoodsListItemBean>> requestMainListData(String moduleId, String areaCode, String position, int currentPage, int pageSize) {
         Map<String, Object> params = new ArrayMap<>();
         params.put("sequenceId", sequenceId);
         params.put("moduleId", moduleId);
@@ -106,13 +129,24 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 .getProductHome(params)
                 .map(new ResultCodeTransformFunction<>())
                 .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread());
+                .observeOn(AndroidSchedulers.mainThread())
+                .doOnNext(result -> sequenceId = result.getSequenceId())
+                .flatMap(result -> {
+                    if (!result.getListObj().isEmpty()) {
+                        String ids = String.join(",", result.getListObj().stream().map(GoodModuleDataBean.ListObj::getMpId).collect(Collectors.toList()));
+                        return requestProductPrice(ids, areaCode, position)
+                                .flatMap(its -> Observable.just(priceMapping(result, its.getData())));
+                    } else {
+                        return Observable.just(result);
+                    }
+                })
+                .flatMap(result -> Observable.just(goodsListItemMapping(result.getListObj())));
     }
 
-    private Observable<BaseReq<List<CategoryProductsPriceEntity>>> requestProductPrice(String goodsIds, String areaCode, String position) {
+    private Observable<BaseReq<List<CategoryProductsPriceEntity>>> requestProductPrice(String ids, String areaCode, String position) {
         return RetrofitClient.getInstance()
                 .getNewApiService()
-                .getProductPrice(goodsIds, areaCode, position)
+                .getProductPrice(ids, areaCode, position)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
     }
@@ -241,6 +275,51 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 return ServiceType.SERVICE_UNKNOWN;
         }
 
+    }
+
+    private GoodModuleDataBean priceMapping(GoodModuleDataBean result, List<CategoryProductsPriceEntity> productsPrice) {
+        for (GoodModuleDataBean.ListObj obj : result.getListObj()) {
+            String id = obj.getMpId();
+            for (CategoryProductsPriceEntity entity : productsPrice) {
+                String id2 = String.valueOf(entity.getMpId());
+                if (id2.equals(id)) {
+                    obj.setHermesType(String.valueOf(entity.hermesType));
+                    double price = getRealPrice(entity.salePriceWithTax, String.valueOf(entity.memberPrice), String.valueOf(entity.hermesPrice));
+                    obj.setPrice(String.valueOf(price));
+                    obj.setOptionTagList(entity.optionTagList);
+                    obj.setCouponTagList(entity.couponTagList);
+                    obj.setStockNum("" + entity.stockNum);
+                    obj.setUnit(entity.unit);
+                    if (entity.strikeThroughPrice != null) {
+                        obj.setStrikeThroughPrice(String.valueOf(entity.strikeThroughPrice));
+                    }
+                    break;
+                }
+            }
+        }
+        return result;
+    }
+
+    private double getRealPrice(double salePriceWithTax, String memberPrice, String hermesPrice) {
+        double memberPriceValue = -1;
+        double hermesPriceValue = -1;
+        double realPrice;
+        if (!StringUtil.isEmpty(memberPrice)) {
+            memberPriceValue = Double.parseDouble(memberPrice);
+        }
+        if (!StringUtil.isEmpty(hermesPrice)) {
+            hermesPriceValue = Double.parseDouble(hermesPrice);
+        }
+        if (memberPriceValue == -1 && hermesPriceValue == -1) {
+            realPrice = salePriceWithTax;
+        } else if (memberPriceValue == -1) {
+            realPrice = Math.min(salePriceWithTax, hermesPriceValue);
+        } else if (hermesPriceValue == -1) {
+            realPrice = Math.min(salePriceWithTax, memberPriceValue);
+        } else {
+            realPrice = Math.min(salePriceWithTax, Math.min(hermesPriceValue, memberPriceValue));
+        }
+        return realPrice;
     }
 
 }
