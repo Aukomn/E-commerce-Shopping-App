@@ -2479,7 +2479,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 case PayEvent.TYPE_PAY_SUCCESS:
                     showToast("支付成功");
                     startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
-                            true, deliveryDesc,MainFragment.TAB_INDEX_CART,BuriedPointConstantPath.orderCreate,"订单结算页"));
+                            true, deliveryDesc,walmartCheckoutBean, choiceOuterAppId, "",MainFragment.TAB_INDEX_CART,
+                            BuriedPointConstantPath.orderCreate,"订单结算页"));
                     break;
                 case PayEvent.TYPE_PAY_FAIL:
                     //cancelOrder();

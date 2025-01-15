@@ -150,9 +150,10 @@ public class PaymentResultFragment extends BaseFragment {
 
         return fragment;
     }
+
     public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount,
-                                                    boolean success, String deliveryDesc,int tabIndex,
-                                                    String referPath,String referPageName) {
+                                                    boolean success, String deliveryDesc, int tabIndex,
+                                                    String referPath, String referPageName) {
         final PaymentResultFragment fragment = new PaymentResultFragment();
 
         Bundle bundle = new Bundle();
@@ -170,7 +171,7 @@ public class PaymentResultFragment extends BaseFragment {
     }
 
     public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount,
-                                                    boolean success, String deliveryDesc, String referPath,String referPageName) {
+                                                    boolean success, String deliveryDesc, String referPath, String referPageName) {
         final PaymentResultFragment fragment = new PaymentResultFragment();
 
         Bundle bundle = new Bundle();
@@ -188,8 +189,8 @@ public class PaymentResultFragment extends BaseFragment {
 
     public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount,
                                                     boolean success, String deliveryDesc, WalmartCheckoutBean checkoutBean,
-                                                    String paymentChecked, String failMessage,int tabIndex,
-                                                    String referPath,String referPageName) {
+                                                    String paymentChecked, String failMessage, int tabIndex,
+                                                    String referPath, String referPageName) {
         final PaymentResultFragment fragment = new PaymentResultFragment();
 
         Bundle bundle = new Bundle();
@@ -269,11 +270,11 @@ public class PaymentResultFragment extends BaseFragment {
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
-                if(PayEvent.PAY_CANCEL_MESSAGE.equals(failMessage)){
+                if (PayEvent.PAY_CANCEL_MESSAGE.equals(failMessage)) {
                     //EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_CART));
-                    var tabIndex=getArguments().getInt(EXTRA_TAB_INDEX);
-                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false,false,tabIndex), MainFragment.class, false);
-                }else{
+                    var tabIndex = getArguments().getInt(EXTRA_TAB_INDEX);
+                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false, false, tabIndex), MainFragment.class, false);
+                } else {
                     pop();
                 }
                 break;
@@ -292,8 +293,8 @@ public class PaymentResultFragment extends BaseFragment {
                     gotoOrderDetail(mMerchantList);
                 } else {
                     //startWithPop(new OrderFragment());
-                    var tabIndex=getArguments().getInt(EXTRA_TAB_INDEX);
-                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false,false,tabIndex), MainFragment.class, false);
+                    var tabIndex = getArguments().getInt(EXTRA_TAB_INDEX);
+                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false, false, tabIndex), MainFragment.class, false);
                 }
                 break;
 
@@ -302,11 +303,11 @@ public class PaymentResultFragment extends BaseFragment {
                 shareOrder();
                 break;
             case R.id.btn_restart_pay:
-                if(PayEvent.PAY_CANCEL_MESSAGE.equals(failMessage)){
+                if (PayEvent.PAY_CANCEL_MESSAGE.equals(failMessage)) {
                     //EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_CART));
-                    var tabIndex=getArguments().getInt(EXTRA_TAB_INDEX);
-                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false,false,tabIndex), MainFragment.class, false);
-                }else{
+                    var tabIndex = getArguments().getInt(EXTRA_TAB_INDEX);
+                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false, false, tabIndex), MainFragment.class, false);
+                } else {
                     showPaymentPopup();
                 }
                 break;
@@ -314,8 +315,9 @@ public class PaymentResultFragment extends BaseFragment {
     }
 
     PaymentMethodPopup mPaymentPopup;
+
     private void showPaymentPopup() {
-        if(mPaymentPopup == null){
+        if (mPaymentPopup == null) {
             mPaymentPopup = new PaymentMethodPopup(getContext(), checkoutInfo, this, orderCode, orderAmount, paymentChecked, failMessage);
             mPaymentPopup.setOnPaymentListener(() -> {
                 startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount, true, deliveryDesc));
@@ -351,21 +353,21 @@ public class PaymentResultFragment extends BaseFragment {
         upStarEventPoint();
     }
 
-    private String handlerDeliveryDsc(String deliveryDesc){
-        if(!TextUtils.isEmpty(deliveryDesc)){
-            String day=deliveryDesc.replace("预计最快","").replace("送达","");
-            String desc="预计送达时间: "+day;
-            if(!deliveryDesc.contains("-")){ //全程配
-                if("今天".equals(day)){
-                      return desc+"("+DateUtil.getWeek(new Date())+")08:00-21:00";
-                }else if("明天".equals(day)){
-                      return desc+"("+DateUtil.getWeek(new Date(System.currentTimeMillis()+24*60*60*1000))+")08:00-21:00";
-                }else if("后天".equals(day)){
-                      return desc+"("+DateUtil.getWeek(new Date(System.currentTimeMillis()+2*24*60*60*1000))+")08:00-21:00";
-                }else{
-                      return desc+" 08:00-21:00";
+    private String handlerDeliveryDsc(String deliveryDesc) {
+        if (!TextUtils.isEmpty(deliveryDesc)) {
+            String day = deliveryDesc.replace("预计最快", "").replace("送达", "");
+            String desc = "预计送达时间: " + day;
+            if (!deliveryDesc.contains("-")) { //全程配
+                if ("今天".equals(day)) {
+                    return desc + "(" + DateUtil.getWeek(new Date()) + ")08:00-21:00";
+                } else if ("明天".equals(day)) {
+                    return desc + "(" + DateUtil.getWeek(new Date(System.currentTimeMillis() + 24 * 60 * 60 * 1000)) + ")08:00-21:00";
+                } else if ("后天".equals(day)) {
+                    return desc + "(" + DateUtil.getWeek(new Date(System.currentTimeMillis() + 2 * 24 * 60 * 60 * 1000)) + ")08:00-21:00";
+                } else {
+                    return desc + " 08:00-21:00";
                 }
-            }else{
+            } else {
                 return desc;
             }
         }
@@ -389,28 +391,28 @@ public class PaymentResultFragment extends BaseFragment {
             //可能为null
             mMerchantList = getArguments().getParcelable(EXTRA_ORDER_MERCHANTLIST_INFO);
             paySuccess = getArguments().getBoolean(EXTRA_PAY_SUCCESS);
-            Log.v("dsassss","www=="+orderAmount);
+            Log.v("dsassss", "www==" + orderAmount);
             //String amount = "<font color=\"#757575\">订单金额： </font><font color=\"#FF2832\">" + orderAmount + "</font>";
-            try{
+            try {
                 mPayAmountMoneyTV.setText(getPrice("¥" + PriceUtils.zHuan22(Double.valueOf(orderAmount))));
-            }catch (Exception e){
-                Log.v("dsassss","error=="+orderAmount);
+            } catch (Exception e) {
+                Log.v("dsassss", "error==" + orderAmount);
                 mPayAmountMoneyTV.setText("¥0.00");
             }
             mPayAmountMoneyTV.setVisibility(View.VISIBLE);
             deliveryDesc = getArguments().getString(EXTRA_DELIVERY_DESC);
-            deliveryDesc=handlerDeliveryDsc(deliveryDesc);
+            deliveryDesc = handlerDeliveryDsc(deliveryDesc);
             checkoutInfo = getArguments().getParcelable(EXTRA_CHECKOUT_BEAN);
             paymentChecked = getArguments().getString(EXTRA_PAYMENT_CHECKED);
             failMessage = getArguments().getString(EXTRA_FAIL_MESSAGE);
         }
-        error=failMessage;
-        payment_method=paymentChecked;
+        error = failMessage;
+        payment_method = paymentChecked;
 
         if (!paySuccess) {
-            status="fail";
-            if(PayEvent.PAY_CANCEL_MESSAGE.equals(failMessage)){
-                error="支付取消";
+            status = "fail";
+            if (PayEvent.PAY_CANCEL_MESSAGE.equals(failMessage)) {
+                error = "支付取消";
                 ll_pay_success.setVisibility(View.GONE);
                 btn_restart_pay.setVisibility(View.VISIBLE);
                 btn_restart_pay.setText("查看订单");
@@ -420,11 +422,11 @@ public class PaymentResultFragment extends BaseFragment {
                 tv_pay_fail.setText("支付结果处理中,  如您已完成支付，\n请耐心等待支付结果的获取");
                 mPaymentDescTV.setText("支付中");
                 mPayAmountMoneyTV2.setVisibility(View.VISIBLE);
-                mPayAmountMoneyTV2.setText(getPrice("¥" + PriceUtils.zHuan22(Double.valueOf(orderAmount)),24));
+                mPayAmountMoneyTV2.setText(getPrice("¥" + PriceUtils.zHuan22(Double.valueOf(orderAmount)), 24));
                 mPaymentState.setImageResource(R.mipmap.icon_pay_doing);
                 iv_pay_result.setVisibility(View.GONE);
-            }else{
-                error="支付失败";
+            } else {
+                error = "支付失败";
                 ll_pay_success.setVisibility(View.GONE);
                 btn_restart_pay.setVisibility(View.VISIBLE);
                 ll_pay_info.setVisibility(View.GONE);
@@ -434,24 +436,26 @@ public class PaymentResultFragment extends BaseFragment {
                 iv_pay_result.setVisibility(View.GONE);
             }
 
+        } else {
+            status = "success";
         }
-        if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(paymentChecked)){
-            if(!StringUtil.isEmpty(failMessage) && failMessage.contains("密码错误")){
-                error="礼品卡密码错误";
+        if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(paymentChecked)) {
+            if (!StringUtil.isEmpty(failMessage) && failMessage.contains("密码错误")) {
+                error = "礼品卡密码错误";
                 tv_pay_fail.setText("礼品卡密码错误，请重试或选择其它支付方式");
             }
         }
-        if(paySuccess && !StringUtil.isEmpty(deliveryDesc)){
-            status="success";
+        if (paySuccess && !StringUtil.isEmpty(deliveryDesc)) {
+            status = "success";
             tv_delivery_desc.setVisibility(View.VISIBLE);
             tv_delivery_desc.setText(deliveryDesc);
         }
         //getGoodList();
         //getShowPopup();
         //lotteryThemeWrite();
-        if(mMerchantList != null){
+        if (mMerchantList != null) {
             int operateType = mMerchantList.getOperateType();
-            if(operateType == 0){
+            if (operateType == 0) {
                 addOrderArrivalWithTx();
             }
         }
@@ -463,23 +467,25 @@ public class PaymentResultFragment extends BaseFragment {
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
     }
+
     private String status;
     private String payment_method;
     private String error;
+
     /**
      * 进入页面上报
      */
-    private void upStarEventPoint(){
-        if(getPreFragment()!=null){
-            referPageUrl=getPreFragment().getClass().getName();
+    private void upStarEventPoint() {
+        if (getPreFragment() != null) {
+            referPageUrl = getPreFragment().getClass().getName();
         }
-        ParamExt paramExt=new ParamExt();
+        ParamExt paramExt = new ParamExt();
         paramExt.setStatus(status);
         paramExt.setPayment_method(payment_method);
         paramExt.setError(error);
-        Path path=getPath();
-        Log.d("===进入上报传参==",new Gson().toJson(paramExt)+"=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPageViewPoint(true,path,paramExt);
+        Path path = getPath();
+        Log.d("===进入上报传参==", new Gson().toJson(paramExt) + "==" + new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageViewPoint(true, path, paramExt);
 
     }
 
@@ -494,15 +500,16 @@ public class PaymentResultFragment extends BaseFragment {
     /**
      * 页面离开上报
      */
-    private long starTime=System.currentTimeMillis();
-    private void upEndEventPoint(){
-        ParamExt paramExt=new ParamExt();
+    private long starTime = System.currentTimeMillis();
+
+    private void upEndEventPoint() {
+        ParamExt paramExt = new ParamExt();
         paramExt.setStatus(status);
         paramExt.setPayment_method(payment_method);
         paramExt.setError(error);
-        Path path=getPath();
-        Log.d("===离开上报传参==",new Gson().toJson(paramExt)+"=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPageLeavePoint(path,paramExt);
+        Path path = getPath();
+        Log.d("===离开上报传参==", new Gson().toJson(paramExt) + "==" + new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageLeavePoint(path, paramExt);
     }
 
     /**
@@ -523,7 +530,7 @@ public class PaymentResultFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     //hideLoading();
-                    if(result!=null&&paySuccess && !StringUtil.isEmpty(result.getExpectArrivalTimeStr())){
+                    if (result != null && paySuccess && !StringUtil.isEmpty(result.getExpectArrivalTimeStr())) {
                         tv_delivery_desc.setVisibility(View.VISIBLE);
                         tv_delivery_desc.setText(result.getExpectArrivalTimeStr());
                     }
@@ -557,6 +564,7 @@ public class PaymentResultFragment extends BaseFragment {
     long themeRefId;
     int luckNum;
     String topPoster;
+
     private void lotteryThemeWrite() {
         Map<String, Object> options = new HashMap<>();
         String userId = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
@@ -568,7 +576,7 @@ public class PaymentResultFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     luckNum = result.getData().getLuckNum();
-                    if(luckNum > 0){
+                    if (luckNum > 0) {
                         themeRefId = result.getData().getThemeRefId();
                         topPoster = result.getData().getTopPoster();
                         List<LotteryListBean.LotteryAwardsPOList> lotteryAwardsPOList = result.getData().getLotteryAwardsPOList();
@@ -579,7 +587,7 @@ public class PaymentResultFragment extends BaseFragment {
                                 bgBitmap = resource;
                             }
                         });
-                        for(int i = 0; i<lotteryAwardsPOList.size(); i++){
+                        for (int i = 0; i < lotteryAwardsPOList.size(); i++) {
                             mStrs[i] = lotteryAwardsPOList.get(i).getAwardsRefName();
                             mImgs[i] = lotteryAwardsPOList.get(i).getAwardsPicUrl();
                             prizeId[i] = lotteryAwardsPOList.get(i).getId();
@@ -588,8 +596,8 @@ public class PaymentResultFragment extends BaseFragment {
                                 @Override
                                 public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                                     mImgsBitmap[finalI] = resource;
-                                    if(finalI == 5){
-                                        TurntablePopup turntablePopup = new TurntablePopup(PaymentResultFragment.this,getContext(),mStrs,mImgsBitmap,bgBitmap,themeRefId,luckNum,prizeId,topPoster);
+                                    if (finalI == 5) {
+                                        TurntablePopup turntablePopup = new TurntablePopup(PaymentResultFragment.this, getContext(), mStrs, mImgsBitmap, bgBitmap, themeRefId, luckNum, prizeId, topPoster);
                                         if (!turntablePopup.isShowing()) {
                                             turntablePopup.showPopupWindow();
                                         }
@@ -661,7 +669,7 @@ public class PaymentResultFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     hideLoading();
-                    if ("0".equals(result.getCode())&"true".equals(result.getData().getShowFlag())) {
+                    if ("0".equals(result.getCode()) & "true".equals(result.getData().getShowFlag())) {
                         //弹出领取红包
                         PromptReceiveRedEnvelopePopup promptReceiveRedEnvelopePopup = new PromptReceiveRedEnvelopePopup(getContext());
                         promptReceiveRedEnvelopePopup.showPopupWindow();
@@ -937,13 +945,14 @@ public class PaymentResultFragment extends BaseFragment {
     }
 
     private SpannableString getPrice(String price) {
-       return getPrice(price,18);
+        return getPrice(price, 18);
     }
-    private SpannableString getPrice(String price,int textSize) {
+
+    private SpannableString getPrice(String price, int textSize) {
         SpannableString spanColor = new SpannableString(price);
-        if(!StringUtil.isEmpty(price) && price.contains(".")){
+        if (!StringUtil.isEmpty(price) && price.contains(".")) {
             spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(textSize)), price.indexOf("¥") + 1, price.indexOf("."), 0);
-        }else {
+        } else {
             spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(textSize)), price.indexOf("¥") + 1, price.length(), 0);
         }
         return spanColor;
@@ -951,15 +960,15 @@ public class PaymentResultFragment extends BaseFragment {
 
     @Override
     public Path getPath() {
-        Path path=super.getPath();
-        path.pageUrl=getClass().getName(); // 页面路径
-        path.path= BuriedPointConstantPath.paidStatus; // 页面主路径
-        path.pageName="支付结果页"; // 页面名称
-        path.pageId=""; // 页面ID
-        path.referPageUrl=""+referPageUrl; // 前向页面路径
-        path.referPath=""+referPath; // 前向页面主路径
-        path.referPageName=""+referPageName; // 前向页面名称
-        path.referPageId=""+referPageId; // 前向页面ID
+        Path path = super.getPath();
+        path.pageUrl = getClass().getName(); // 页面路径
+        path.path = BuriedPointConstantPath.paidStatus; // 页面主路径
+        path.pageName = "支付结果页"; // 页面名称
+        path.pageId = ""; // 页面ID
+        path.referPageUrl = "" + referPageUrl; // 前向页面路径
+        path.referPath = "" + referPath; // 前向页面主路径
+        path.referPageName = "" + referPageName; // 前向页面名称
+        path.referPageId = "" + referPageId; // 前向页面ID
 
         return path;
     }
