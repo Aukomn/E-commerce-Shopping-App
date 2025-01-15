@@ -243,7 +243,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                         ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
                         ActivityInfo info = new ActivityInfo();
                         info.setActivity_id(getLinkPageId(bean.getLink()));
-                        info.setActivity_name(bean.getName());
+                        info.setActivity_name("");
                         info.setActivity_type("1");
                         activityInfos.add(info);
                         paramExt.setActivity_info(activityInfos);
