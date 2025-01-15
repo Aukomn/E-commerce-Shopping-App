@@ -22,6 +22,7 @@ public class MagicCubeDataBean {
     private int moveCount;
     private String airTitleColor;
     private int selectionMethod;
+    private int index;
 
     private LinkBean link;
 
@@ -159,5 +160,13 @@ public class MagicCubeDataBean {
 
     public void setLink(LinkBean link) {
         this.link = link;
+    }
+
+    public int getIndex() {
+        return index;
+    }
+
+    public void setIndex(int index) {
+        this.index = index;
     }
 }
