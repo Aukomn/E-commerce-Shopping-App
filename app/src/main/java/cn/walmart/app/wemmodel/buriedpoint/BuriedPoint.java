@@ -122,7 +122,7 @@ public class BuriedPoint {
         uuid = DeviceUtil.getDeviceId(App.getInstance());
 
         //        sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
-        sessionId=uuid+"_"+System.currentTimeMillis();
+        sessionId=uuid+"_"+BuriedPointUtil.sessionIdTime;
 
         if (ShareInfo.getInstance().getStoreIdTypeList() != null) {
             StoreIdTypeBean storeIdTypeBean;

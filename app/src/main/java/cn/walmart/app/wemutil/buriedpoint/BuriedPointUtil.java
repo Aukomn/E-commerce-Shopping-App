@@ -47,8 +47,10 @@ import okhttp3.Response;
 public class BuriedPointUtil {
 
     private static volatile BuriedPointUtil instance;
+    public static Long sessionIdTime;
 
     private BuriedPointUtil() {
+        sessionIdTime=System.currentTimeMillis();
     }
 
     public static BuriedPointUtil getInstance() {
@@ -61,6 +63,7 @@ public class BuriedPointUtil {
         }
         return instance;
     }
+
 
 
     private AlarmManager alarmManager;

@@ -55,8 +55,6 @@ public class MainActivity extends BaseActivity {
         setTheme(R.style.splashTheme_content);
         super.onCreate(savedInstanceState);
         handleIntent(false);
-        Log.i("aa----","aaa-----");
-
         initLaunchType();
     }
 
