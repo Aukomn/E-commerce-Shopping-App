@@ -422,8 +422,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                         case 2://右上
                             setImageUri(ivRightTop, beans.getScriptIconUrl(),item.isShowCorner());
                             break;
-                        case 4://价格前
-                            setImageUri(priceTag, beans.getScriptIconUrl(),true);
+                        case 4://价格前,此组件不显示
+                            //setImageUri(priceTag, beans.getScriptIconUrl(),true);
                             break;
                         case 3://名称前
                             if (!StringUtil.isEmpty(beans.getScriptIconUrl())) {
