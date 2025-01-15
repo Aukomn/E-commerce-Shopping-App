@@ -105,7 +105,7 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
             ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
             ActivityInfo info = new ActivityInfo();
             info.setActivity_id(getLinkPageId(item.getLink()));
-            info.setActivity_name(item.getName());
+            info.setActivity_name("");
             info.setActivity_type("1");
             activityInfos.add(info);
             paramExt.setActivity_info(activityInfos);

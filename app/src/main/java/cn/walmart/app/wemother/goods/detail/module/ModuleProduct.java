@@ -121,6 +121,12 @@ public class ModuleProduct {
         binding.tvGoodsLimit.setOnClickListener(v -> {
             ShowCallDialog(mRestricDesc);
         });
+
+        binding.ivGoodsLimitFlag.setOnClickListener(v -> {
+            ShowCallDialog(mRestricDesc);
+        });
+
+
     }
 
     public void showCouponBottomSheet() {

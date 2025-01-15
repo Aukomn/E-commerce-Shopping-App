@@ -20,9 +20,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
-import android.widget.CheckBox;
 import android.widget.CompoundButton;
-import android.widget.RadioGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -82,6 +80,7 @@ import cn.walmart.app.wemutil.NetworkUtils;
 import cn.walmart.app.wemutil.RSAEncryption;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
@@ -105,6 +104,9 @@ public class LoginActivity extends HyperBaseActivity {
     private String sourceType;
     private String sourceParameter;
     boolean isFirst = true;
+    Path path;
+    ParamExt paramExt;
+
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -316,6 +318,8 @@ public class LoginActivity extends HyperBaseActivity {
                     if (it != null) {
                         return Observable.just(it);
                     } else {
+                        getParamExt().setStatus("fail");
+                        addResult();
                         return Observable.error(new RuntimeException("未知错误"));
                     }
                 })
@@ -324,6 +328,7 @@ public class LoginActivity extends HyperBaseActivity {
                                 if (binding.groupRegister.getVisibility() == View.VISIBLE) {
                                     showToast("绑定成功");
                                 }
+
 
                                 if (!StringUtil.isEmpty((binding.editPhoneInviteCode.getText()).toString()) && !StringUtil.isEmpty(result.getData().getMessage())) {
                                     binding.editPhoneInviteCodeError.setVisibility(View.VISIBLE);
@@ -351,7 +356,8 @@ public class LoginActivity extends HyperBaseActivity {
                                 String isnew = result.getData().isNew() ? "yes" : "no";
                                 upLoginEventPoint("success", isnew, null, null);
                                 EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
-
+                                getParamExt().setStatus("success");
+                                addResult();
                             } else {
                                 assert result != null;
                                 if (result.getData() != null) {
@@ -368,6 +374,8 @@ public class LoginActivity extends HyperBaseActivity {
                                     loginFailureDialog.setCancelable(false);
                                     loginFailureDialog.show();
                                 }
+                                getParamExt().setStatus("fail");
+                                addResult();
                             }
                             hideLoading();
                         }, throwable -> {
@@ -375,6 +383,8 @@ public class LoginActivity extends HyperBaseActivity {
                             showToast(throwable.getMessage());
                             upLoginEventPoint("fail", null, null, throwable.getMessage());
                             hideLoading();
+                            getParamExt().setStatus("fail");
+                            addResult();
                         }
                 );
     }
@@ -414,17 +424,9 @@ public class LoginActivity extends HyperBaseActivity {
         } else {
             paramExt.setType("account");
         }
-        Path path = new Path();
-        path.pageUrl = getClass().getName(); // 页面路径
-        path.path = BuriedPointConstantPath.app_launch; // 页面主路径
-        path.pageName = "登录注册页"; // 页面名称
-        path.pageId = ""; // 页面ID
-        path.referPageUrl = ""; // 前向页面路径
-        path.referPath = ""; // 前向页面主路径
-        path.referPageName = ""; // 前向页面名称
-        path.referPageId = ""; // 前向页面ID
-        Log.d("===进入上报传参==", new Gson().toJson(paramExt) + "==" + new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPageViewPoint(true, path, paramExt);
+
+        Log.d("===进入上报传参==", new Gson().toJson(paramExt) + "==" + new Gson().toJson(getPath()));
+        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
 
 
     }
@@ -809,6 +811,35 @@ public class LoginActivity extends HyperBaseActivity {
         textView.setText(spannableString);
         textView.setMovementMethod(LinkMovementMethod.getInstance());
         textView.setHighlightColor(Color.TRANSPARENT);
+    }
+
+    private Path getPath() {
+        if (path == null) {
+            path = new Path();
+            path.pageUrl = getClass().getName(); // 页面路径
+            path.path = BuriedPointConstantPath.app_launch; // 页面主路径
+            path.pageName = "登录注册页"; // 页面名称
+            path.pageId = ""; // 页面ID
+            path.referPageUrl = ""; // 前向页面路径
+            path.referPath = ""; // 前向页面主路径
+            path.referPageName = ""; // 前向页面名称
+            path.referPageId = ""; // 前向页面ID
+        }
+
+        return path;
+    }
+
+
+    private void addResult() {
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.return_status, "return_login_status", getParamExt(), getPath());
+
+    }
+
+    private ParamExt getParamExt() {
+        if (paramExt == null) {
+            paramExt = new ParamExt();
+        }
+        return paramExt;
     }
 
 
