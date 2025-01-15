@@ -319,6 +319,15 @@ public class LoginActivity extends HyperBaseActivity {
                         return Observable.just(it);
                     } else {
                         getParamExt().setStatus("fail");
+                        String errorMsg = "";
+                        if (it.getCode().equals("10019")) {
+                            errorMsg = "验证码有误";
+                        } else if (it.getCode().equals("010205")) {
+                            errorMsg = "验证码已过期，请重新获取";
+                        } else if (it.getCode().equals("010736")) {
+                            errorMsg = "邀请码有误";
+                        }
+                        getParamExt().setError(errorMsg);
                         addResult();
                         return Observable.error(new RuntimeException("未知错误"));
                     }
@@ -416,13 +425,14 @@ public class LoginActivity extends HyperBaseActivity {
 //        }
         ParamExt paramExt = new ParamExt();
         paramExt.setStatus(status);
+        paramExt.setIs_first_time(is_first_time);
+        paramExt.setInvite_code(Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
         if (!TextUtils.isEmpty(unionLoginId)) {
             paramExt.setUnion_id(unionLoginId);
             paramExt.setOpen_id(open_id);
-            paramExt.setType("wechat");
-
+            paramExt.setType("微信登录：wechat");
         } else {
-            paramExt.setType("account");
+            paramExt.setType("账号登录：account");
         }
 
         Log.d("===进入上报传参==", new Gson().toJson(paramExt) + "==" + new Gson().toJson(getPath()));
@@ -732,7 +742,7 @@ public class LoginActivity extends HyperBaseActivity {
     private void showTipsDialog(int source) {
         Dialog dialog = new Dialog(this);
         dialog.setContentView(R.layout.dialog_layout);
-        Objects.requireNonNull(dialog.getWindow()).setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+        Objects.requireNonNull(dialog.getWindow()).setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
         params.width = WindowManager.LayoutParams.MATCH_PARENT;
         dialog.getWindow().setAttributes(params);

@@ -54,6 +54,7 @@ public class ParamExt {
 
     private String order_status;
     private String status;
+    private String is_first_time;
     private String payment_method;
     private String error;
     private String union_id;
@@ -105,6 +106,14 @@ public class ParamExt {
 
     public void setOpen_id(String open_id) {
         this.open_id = open_id;
+    }
+
+    public String getIs_first_time() {
+        return is_first_time;
+    }
+
+    public void setIs_first_time(String is_first_time) {
+        this.is_first_time = is_first_time;
     }
 
     public String getInvite_code() {
