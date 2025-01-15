@@ -108,7 +108,6 @@ import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.SoftKeyBoardListener;
-import cn.walmart.app.wemwidget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.business.BuyWidgetCart;
 import cn.walmart.app.wemwidget.popup.PromptCartWeightPopup;
 import cn.walmart.app.wemwidget.recyclerview.NoRecyclerView;
@@ -2225,7 +2224,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         }
                         getShopcarInfo();
                     }, throwable -> {
-                        DialogUtil.dismissYJGLoadingDialog();
+//                        DialogUtil.dismissYJGLoadingDialog();
                         ToastUtil.alertCenter(getContext(), throwable.getMessage());
                         // 修改失败重置数据
                         notifyDataSetChanged();
