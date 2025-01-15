@@ -2,6 +2,7 @@ package cn.walmart.app.wemother.search.fragment;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
+import android.os.Handler;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
@@ -722,9 +723,9 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 } else {
                     mAdapter.addData(data);
                 }
-                getVisiblePosition();
             }
             refreshLayout.finishLoadMore();
+            new Handler().postDelayed(() ->  getVisiblePosition(), 100);
         });
 
         viewModel.recommendedData.observe(getViewLifecycleOwner(), data -> {
@@ -740,6 +741,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             if (viewModel.isHaveNext) {
                 refreshLayout.finishLoadMore();
             }
+            new Handler().postDelayed(() ->  getVisiblePosition(), 100);
         });
 
         viewModel.defaultDelivery.observe(getViewLifecycleOwner(), data -> {
