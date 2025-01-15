@@ -227,7 +227,6 @@ public class ModuleProduct {
                     @Override
                     public void onPageSelected(int position) {
                         super.onPageSelected(position);
-                        Log.i("aa----", "---1111");
                         resetPlayer( adapter, position);
                     }
 

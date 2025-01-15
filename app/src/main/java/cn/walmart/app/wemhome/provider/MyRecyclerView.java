@@ -71,7 +71,6 @@ public class MyRecyclerView extends RecyclerView implements NestedScrollingParen
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
-        Log.i("bb----", "2222==");
         LinearLayoutManager linearLayoutManager = (LinearLayoutManager) getLayoutManager();
         int position = linearLayoutManager.findFirstVisibleItemPosition();
         if (findViewHolderForAdapterPosition(3).itemView!=null){

@@ -1721,7 +1721,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 checkBox.setChecked(checkNum == itemListBeanList.size());
             }
 //            int position = baseViewHolder.getBindingAdapterPosition();
-            int position = baseViewHolder.getAdapterPosition();
+            int position = baseViewHolder.getAdapterPosition()-1;
             cb_item_choice.setChecked(getAllCheckState(getData().size(), position, checkNum == itemListBeanList.size()));
 
             checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {

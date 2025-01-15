@@ -6,7 +6,6 @@ import android.graphics.drawable.Drawable;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.util.TypedValue;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
@@ -118,8 +117,6 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
                     if (actionId == EditorInfo.IME_ACTION_DONE) {
                         // 按下完成按钮，这里和上面imeOptions对应
                         try {
-                            Log.i("aa----","4444");
-
                             etInput.setText(etInput.getEditableText().toString());
                             etInput.clearFocus();
                         etInput.setFocusableInTouchMode(false);} catch (NullPointerException e) {
@@ -131,8 +128,6 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
                     } else {
                         etInput.clearFocus(); // 清除焦点
                         try {
-                            Log.i("aa----","5555");
-
                             etInput.setText(etInput.getText().toString());
                             etInput.setSelection(previousValue.length()); // 将光标移动到文本末尾
                         } catch (NullPointerException e) {
@@ -288,7 +283,6 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
                 } else {
                     inputValue += mStep;
                 }
-                Log.i("aa----","6666");
 
                 //正常添加
                 etInput.setText("" + inputValue);
@@ -323,7 +317,6 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
                 } else {
                     inputValue -= mStep;
                 }
-                Log.i("aa----","777");
 
                 etInput.setText(inputValue + "");
                 onNumberInput();
@@ -338,7 +331,6 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
     }
 
     private void update() {
-        Log.i("aa----","00000000=="+Math.min(Math.min(inputValue, mBuyMax), inventory));
         etInput.setText(Math.min(Math.min(inputValue, mBuyMax), inventory) + "");
     }
 
@@ -388,7 +380,6 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
         if (count < mBuyMin) {
             //手动输入
             inputValue = mBuyMin;
-            Log.i("aa----","11111");
 
             etInput.setText(inputValue + "");
             if (mOnChangeValueListener != null) {
@@ -420,8 +411,6 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
         } else {
             inputValue = Math.min(Math.min(mBuyMax, inventory), currentNumber);
         }
-        Log.i("aa----","2222=="+inputValue);
-
         etInput.setText(inputValue + "");
         return this;
     }
@@ -537,7 +526,6 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
         } catch (NumberFormatException e) {
             e.printStackTrace();
         }
-        Log.i("aa----","3333");
 
         etInput.setText(mBuyMin + "");
         return mBuyMin;
