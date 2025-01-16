@@ -418,7 +418,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         if (!TextUtils.isEmpty(tabTitle)){
             paramExt.setTab_1(tabTitle);
         }
-        paramExt.setUpc(bean.getId()+"");
+        paramExt.setUpc(bean.getCode());
         paramExt.setUpc_name(bean.getFirstName());
         paramExt.setUpc_index((index+1)+"");
         int upcType = 1;//上架

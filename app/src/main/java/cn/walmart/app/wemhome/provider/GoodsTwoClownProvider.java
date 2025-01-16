@@ -340,6 +340,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                 if (!TextUtils.isEmpty(data.getMpId())){
                     bean.setId(Long.parseLong(data.getMpId()));
                 }
+                bean.setCode(data.getCode());
                 bean.setFirstName(data.getMpName());
                 bean.setSecondName(data.getSubtitle());
                 if (data.getSellingPoints() != null && data.getSellingPoints().size()>0){
@@ -559,7 +560,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
         paramExt.setComponent_name(BuriedHomeComponent.module_name_recommend_goods);
         paramExt.setComponent_index(mPosition+1);
         paramExt.setComponent_title(componentName);
-        paramExt.setUpc(bean.getId()+"");
+        paramExt.setUpc(bean.getCode());
         paramExt.setUpc_name(bean.getFirstName());
         paramExt.setUpc_index((index+1)+"");
         int upcType = 1;//上架

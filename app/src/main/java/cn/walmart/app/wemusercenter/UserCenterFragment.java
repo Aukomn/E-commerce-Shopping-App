@@ -1544,6 +1544,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                 if (!TextUtils.isEmpty(data.getMpId())) {
                     bean.setId(Long.parseLong(data.getMpId()));
                 }
+                bean.setCode(data.getCode());
                 bean.setFirstName(data.getMpName());
                 bean.setSecondName(data.getSubtitle());
                 if (data.getSellingPoints() != null && data.getSellingPoints().size() > 0) {

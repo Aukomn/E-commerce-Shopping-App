@@ -629,6 +629,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 if (!TextUtils.isEmpty(data.getMpId())) {
                     bean.setId(Long.parseLong(data.getMpId()));
                 }
+                bean.setCode(data.getCode());
                 bean.setFirstName(data.getMpName());
                 bean.setSecondName(data.getSubtitle());
                 if (data.getSellingPoints() != null && data.getSellingPoints().size()>0){
@@ -865,7 +866,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         paramExt.setComponent_title(componentName);
         paramExt.setTab_1(tabs.get(curTabPos).getTitle());
         paramExt.setTab_1_index(curTabPos+1);
-        paramExt.setUpc(bean.getId()+"");
+        paramExt.setUpc(bean.getCode());
         paramExt.setUpc_name(bean.getFirstName());
         paramExt.setUpc_index((index+1)+"");
         int upcType = 1;//上架

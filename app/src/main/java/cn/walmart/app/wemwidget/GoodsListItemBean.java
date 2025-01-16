@@ -5,6 +5,7 @@ import java.util.List;
 
 public class GoodsListItemBean {
     private long id;
+    private String code;//upc编码
     private String firstName;
     private String secondName;
     private String pictureUrl;
@@ -35,6 +36,14 @@ public class GoodsListItemBean {
 
     public void setSpuId(String spuId) {
         this.spuId = spuId;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
     }
 
     public String getSpuName() {
