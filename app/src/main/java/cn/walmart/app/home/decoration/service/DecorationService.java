@@ -7,6 +7,8 @@ import com.chad.library.adapter4.BaseSingleItemAdapter;
 import java.util.ArrayList;
 import java.util.List;
 
+import cn.walmart.app.home.decoration.adapter.CategoryTabAdapter;
+import cn.walmart.app.home.decoration.adapter.HotPictureAdapter;
 import cn.walmart.app.home.decoration.adapter.MainNavigationAdapter;
 import cn.walmart.app.home.decoration.adapter.TwoColumnAdapter;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
@@ -27,6 +29,14 @@ public class DecorationService {
             case SERVICE_BANNER:
                 serviceType = ServiceType.SERVICE_BANNER;
                 serviceAdapter = new MainNavigationAdapter(ServiceType.SERVICE_BANNER.getItemType());
+                break;
+            case SERVICE_HEAT:
+                serviceType = ServiceType.SERVICE_HEAT;
+                serviceAdapter = new HotPictureAdapter(ServiceType.SERVICE_HEAT.getItemType());
+                break;
+            case SERVICE_TABS:
+                serviceType = ServiceType.SERVICE_TABS;
+                serviceAdapter = new CategoryTabAdapter(ServiceType.SERVICE_TABS.getItemType());
                 break;
         }
         initServiceData(list);

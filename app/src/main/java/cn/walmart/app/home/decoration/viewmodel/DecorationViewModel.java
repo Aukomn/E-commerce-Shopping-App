@@ -62,11 +62,14 @@ public class DecorationViewModel extends HyperBaseViewModel {
                         return Observable.empty();
                     }
                     PlatformPageMultiItem lastItem = list.get(list.size() - 1);
-                    boolean isSpecialType = lastItem.getServiceType() == ServiceType.SERVICE_TABS ||
-                            lastItem.getServiceType() == ServiceType.SERVICE_TWO_COLUMN;
+                    boolean isSpecialType = lastItem.getServiceType() == ServiceType.SERVICE_TABS || lastItem.getServiceType() == ServiceType.SERVICE_TWO_COLUMN;
                     if (isSpecialType) {
-                        List<PlatformPageMultiItem> mainList = list.subList(0, list.size() - 1);
-                        engineDecorationList.setValue(mainList);
+                        if(lastItem.getServiceType() == ServiceType.SERVICE_TABS){
+                            engineDecorationList.setValue(list);
+                        }else{
+                            List<PlatformPageMultiItem> mainList = list.subList(0, list.size() - 1);
+                            engineDecorationList.setValue(mainList);
+                        }
                         return Observable.just(lastItem);
                     } else {
                         engineDecorationList.setValue(list);

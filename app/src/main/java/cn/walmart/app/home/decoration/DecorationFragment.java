@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.chad.library.adapter4.loadState.LoadState;
 import com.chad.library.adapter4.loadState.trailing.TrailingLoadStateAdapter;
+import com.github.panpf.recycler.sticky.StickyItemDecorationExtensionsKt;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -22,7 +23,9 @@ import cn.walmart.app.databinding.FragmentDecorationBinding;
 import cn.walmart.app.home.decoration.adapter.HyperLoadMoreAdapter;
 import cn.walmart.app.home.decoration.engine.DecorationEngine;
 import cn.walmart.app.home.decoration.service.DecorationService;
+import cn.walmart.app.home.decoration.service.ServiceType;
 import cn.walmart.app.home.decoration.viewmodel.DecorationViewModel;
+import kotlin.Unit;
 
 public class DecorationFragment extends HyperBaseFragment {
 
@@ -103,7 +106,6 @@ public class DecorationFragment extends HyperBaseFragment {
 
             @Override
             public void onFailRetry() {
-                System.out.println("==========>onFailRetry");
             }
         });
         loadMoreAdapter.setAutoLoadMore(true);
@@ -111,6 +113,10 @@ public class DecorationFragment extends HyperBaseFragment {
         engine = new DecorationEngine(new DecorationService(), loadMoreAdapter);
         binding.recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, OrientationHelper.VERTICAL));
         binding.recyclerView.setAdapter(engine.getDecorationEngine());
+        StickyItemDecorationExtensionsKt.addStickyItemDecorationWithItemType(binding.recyclerView, new int[]{ServiceType.SERVICE_TABS.getItemType()},
+
+                builder -> Unit.INSTANCE
+        );
     }
 
     private void initData() {
