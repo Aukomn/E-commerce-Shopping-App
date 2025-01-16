@@ -116,14 +116,9 @@ public class OrderMsgFragment extends BaseMsgFragment {
     @Override
     public Path getPath() {
         Path path=super.getPath();
-        path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.orderMessage; // 页面主路径
         path.pageName=getString(R.string.msg_of_order); // 页面名称
         path.pageId=""; // 页面ID
-        path.referPageUrl=""+referPageUrl; // 前向页面路径
-        path.referPath=""+referPath; // 前向页面主路径
-        path.referPageName=""+referPageName; // 前向页面名称
-        path.referPageId=""+referPageId; // 前向页面ID
         return path;
     }
 }
