@@ -1,7 +1,5 @@
 package cn.walmart.app.base.fragment;
 
-import android.util.Log;
-
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
@@ -24,10 +22,7 @@ public class PathBaseFragment extends SupportFragment {
             path.referPageUrl = preFragment.getClass().getName();
             if (preFragment instanceof PathBaseFragment) {
                 PathBaseFragment pathBaseFragment = (PathBaseFragment) preFragment;
-
                 FragmentManager childFragmentManager = pathBaseFragment.getChildFragmentManager();
-                Log.i("aa----","pathBaseFragment"+pathBaseFragment);
-
                 List<Fragment> childFragments = childFragmentManager.getFragments();
                 for (Fragment childFragment : childFragments) {
                     if (childFragment.isVisible()) {

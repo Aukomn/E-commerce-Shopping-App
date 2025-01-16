@@ -175,17 +175,21 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         viewModel.fetchProductInfo(getGoodsId());
 
         viewModel.paramEXt.observeForever(paramExt -> {
-            boolean needSend= TextUtils.isEmpty(getParamExt().getUpc());
+            boolean needSend = TextUtils.isEmpty(getParamExt().getUpc());
             getParamExt().setUpc(paramExt.getUpc());
             getParamExt().setUpc_name(paramExt.getUpc_name());
-            getParamExt().setUpc_type(paramExt.getUpc_type());
             getParamExt().setUpc_biztype(paramExt.getUpc_biztype());
             getParamExt().setSpu_id(paramExt.getSpu_id());
             getParamExt().setSpu_name(paramExt.getSpu_name());
+
+
+            getParamExt().setUpc_type(paramExt.getUpc_type());
             getParamExt().setOriginal_price(paramExt.getOriginal_price());
             getParamExt().setCurrent_price(paramExt.getCurrent_price());
 
-            if (needSend){
+
+
+            if (needSend) {
                 BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), getParamExt());
             }
 
@@ -403,7 +407,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 
     @Override
     public Path getPath() {
-        Path path=super.getPath();
+        Path path = super.getPath();
         path.path = BuriedPointConstantPath.goodsDetail;
         path.pageId = getGoodsId();
         path.pageName = "商品详情页";

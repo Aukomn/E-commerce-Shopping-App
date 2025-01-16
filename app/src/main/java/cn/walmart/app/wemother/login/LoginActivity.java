@@ -63,6 +63,7 @@ import cn.walmart.app.wemmodel.event.AuthEvent;
 import cn.walmart.app.wemmodel.event.LoginSuccessEvent;
 import cn.walmart.app.wemmodel.event.MoneyCardEvent;
 import cn.walmart.app.wemmodel.event.UserEvent;
+import cn.walmart.app.wemmodel.event.UserInfoSavedEvent;
 import cn.walmart.app.wemother.login.bean.DeviceInfo;
 import cn.walmart.app.wemother.login.bean.EncryptionBean;
 import cn.walmart.app.wemother.login.bean.LoginResult;
@@ -106,6 +107,7 @@ public class LoginActivity extends HyperBaseActivity {
     boolean isFirst = true;
     Path path;
     ParamExt paramExt;
+    String isnew="";
 
 
     @Override
@@ -333,9 +335,9 @@ public class LoginActivity extends HyperBaseActivity {
                                 ClipboardManagerUtil.clearFirstClipboard(this);
                                 UserInfoBean userInfoBean = getUserInfoBean(phone);
                                 AccountHelper.getInstance().setUserInfo(userInfoBean);
-                                String isnew = result.getData().isNew() ? "yes" : "no";
-                                upLoginEventPoint("success", isnew, null, null);
+                                 isnew = result.getData().isNew() ? "yes" : "no";
                                 EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
+
                             } else {
                                 assert result != null;
 
@@ -478,6 +480,11 @@ public class LoginActivity extends HyperBaseActivity {
         EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGIN));
         setResult(Activity.RESULT_OK);
         finish();
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onUserInfoSaved(UserInfoSavedEvent event) {
+        upLoginEventPoint("success", isnew, null, null);
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -813,11 +820,6 @@ public class LoginActivity extends HyperBaseActivity {
         return path;
     }
 
-
-    private void addResult() {
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.return_status, "return_login_status", getParamExt(), getPath());
-
-    }
 
     private ParamExt getParamExt() {
         if (paramExt == null) {
