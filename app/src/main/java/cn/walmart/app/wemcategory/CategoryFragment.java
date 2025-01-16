@@ -637,7 +637,7 @@ public class CategoryFragment extends BaseFragment {
                 recommendService.setRequest_id(item.recommendService.requestId);
             }
 
-            ParamExt data = new ParamExt("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), item.deliveryType, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", item.spuId, item.spuName, item.strikeThroughPrice == null ? 0 : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax, getSortType(), recommendService, String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId() == 0 ? "recommendGoods" : secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
+            ParamExt data = new ParamExt("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position), item.deliveryType, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", item.spuId, item.spuName, item.strikeThroughPrice == null ? 0 : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax, getSortType(), recommendService, String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId() == 0 ? "recommendGoods" : secondaryBean.getId()), secondaryBean.getName(), threeBean.getId() == 0 ? null : String.valueOf(threeBean.getId()), threeBean.getName());
 
             BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_add_to_cart, BuriedPointConstant.name_add_to_cart, data, getPath());
 
@@ -661,7 +661,7 @@ public class CategoryFragment extends BaseFragment {
                 recommendService.setRequest_id(item.recommendService.requestId);
                 recommendService.setTrace_id(item.recommendService.traceId);
             }
-            ParamExt data = new ParamExt("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position + 1), item.deliveryType, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", item.spuId, item.spuName, item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax, getSortType(), recommendService, String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId() == 0 ? "recommendGoods" : secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
+            ParamExt data = new ParamExt("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position + 1), item.deliveryType, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", item.spuId, item.spuName, item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax, getSortType(), recommendService, String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId() == 0 ? "recommendGoods" : secondaryBean.getId()), secondaryBean.getName(), threeBean.getId() == 0 ? null : String.valueOf(threeBean.getId()), threeBean.getName());
 
             BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_trigger_sku_component, BuriedPointConstant.name_tap_sku_card, data, getPath());
 
@@ -928,7 +928,7 @@ public class CategoryFragment extends BaseFragment {
                     recommendService.setRequest_id(item.recommendService.requestId);
                     recommendService.setTrace_id(item.recommendService.traceId);
                 }
-                ParamExt data = new ParamExt("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position + 1), item.deliveryType, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", item.spuId, item.spuName, item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax, getSortType(), recommendService, String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId() == 0 ? "recommendGoods" : secondaryBean.getId()), secondaryBean.getName(), String.valueOf(threeBean.getId()), threeBean.getName());
+                ParamExt data = new ParamExt("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", String.valueOf(item.mpId), item.mpName, String.valueOf(position + 1), item.deliveryType, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", item.spuId, item.spuName, item.strikeThroughPrice == null ? null : item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax, getSortType(), recommendService, String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId() == 0 ? "recommendGoods" : secondaryBean.getId()), secondaryBean.getName(), threeBean.getId() == 0 ? null : String.valueOf(threeBean.getId()), threeBean.getName());
 
                 BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, data, getPath());
             }
@@ -1540,11 +1540,11 @@ public class CategoryFragment extends BaseFragment {
         String soryBy = "";
         if ((params.getSortBy() == null || params.getSortBy() == 0) && StringUtil.isEmpty(params.getField())) {
             soryBy = "综合";
-        } else if (params.getSortBy() == 1 && params.getSortBy().equals("saleNum")) {
+        } else if (params.getSortBy() == 1 && params.getField().equals("saleNum")) {
             soryBy = "销量";
-        } else if (params.getSortBy() == 1 && params.getSortBy().equals("price")) {
+        } else if (params.getSortBy() == 1 && params.getField().equals("price")) {
             soryBy = "价格-升序";
-        } else if (params.getSortBy() == 0 && params.getSortBy().equals("price")) {
+        } else if (params.getSortBy() == 0 && params.getField().equals("price")) {
             soryBy = "价格-降序";
         } else {
             soryBy = "";
