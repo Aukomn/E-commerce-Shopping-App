@@ -3,8 +3,11 @@ package cn.walmart.app.home.decoration.viewmodel;
 import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.Pair;
+import android.view.View;
 
 import androidx.lifecycle.MutableLiveData;
+
+import com.chad.library.adapter.base.BaseQuickAdapter;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -13,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import cn.walmart.app.R;
 import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
@@ -23,13 +27,18 @@ import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
+import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 import io.reactivex.Observable;
+import io.reactivex.ObservableSource;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
+import io.reactivex.functions.Function;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
 
@@ -377,5 +386,44 @@ public class DecorationViewModel extends HyperBaseViewModel {
                     }
                 });
     }
-
+    //优惠券列表
+    public Observable<List<CouponInfo.CouponItem>> requestCouponListData(String moduleId) {
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .getHomePageCoupons(moduleId, ShareInfo.getInstance().getPositioner(), 1, 20, 1)
+                .map(new ResultCodeTransformFunction<>())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .flatMap(result -> {
+                    if (result != null && result.getListObj() != null && result.getListObj().size() > 0) {
+                        return Observable.just(result.getListObj());
+                    } else {
+                        return Observable.just(Collections.emptyList());
+                    }
+                });
+    }
+    //领取优惠券
+    public void getCouponById(String couponId) {
+        Map<String, Object> options = new HashMap<>();
+        options.put("id", couponId);
+        options.put("activityPlatform", 1);
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .receiveCouponById(options)
+                .map(new ResultCodeTransformFunction<>())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    /*mFragment.showToast("领取成功");
+                    for (CouponInfo.CouponItem item : adapter.getData()) {
+                        if (couponId.equals(String.valueOf(item.getId()))) {
+                            item.setCouponStatus(result.getData().getCouponStatus());
+                            break;
+                        }
+                    }
+                    adapter.notifyDataSetChanged();*/
+                }, throwable -> {
+                    //"领取失败"
+                });
+    }
 }
