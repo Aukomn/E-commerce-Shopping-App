@@ -406,7 +406,7 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
     @NonNull
     @Override
     protected EngineViewHolder onCreateViewHolder(@NonNull Context context, @NonNull ViewGroup viewGroup, int viewType) {
-        return new EngineViewHolder(R.layout.wem_widget_goods_list_item, viewGroup);
+        return new EngineViewHolder(R.layout.wem_widgets_goods_list_item, viewGroup);
     }
 
 }
