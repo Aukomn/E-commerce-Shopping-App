@@ -172,10 +172,13 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                 path.pageName = "装修活动页";
                 path.pageId = BuriedPointUtil.getInstance().getContainerPageId();
                 path.referPageId = BuriedPointUtil.getInstance().getHomePageId();
+                path.pageUrl = "cn.walmart.app.wemhome.HomeContainerFragment";
+                path.referPageUrl="cn.walmart.app.wemhome.PlatformHomeFragment";
             }else {
                 path.path = BuriedPointConstantPath.homePage;
                 path.pageName = "首页";
                 path.pageId = BuriedPointUtil.getInstance().getHomePageId();
+                path.pageUrl = "cn.walmart.app.wemhome.PlatformHomeFragment";
             }
             //设置大金刚区数据
             if (row > 0 && bigList.size() > 0) {
