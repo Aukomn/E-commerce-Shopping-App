@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
-import com.google.gson.Gson;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +23,6 @@ import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.HorizontalGridLayoutDecoration;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
@@ -87,7 +85,9 @@ public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdap
                 paramExt.setComponent_name(BuriedHomeComponent.module_name_nav);
                 paramExt.setComponent_index(mPosition+1);
                 paramExt.setComponent_title(componentName);
-                paramExt.setElement_index(i);
+//                paramExt.setElement_index(i);
+                paramExt.setElement_index(holder.getLayoutPosition()*clown + i +1);
+
                 paramExt.setElement_name(bean.getName());
                 if (bean.getLink()!= null){
                     paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(bean.getLink()));

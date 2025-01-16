@@ -238,7 +238,10 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                     paramExt.setComponent_index(mPosition+1);
                     paramExt.setComponent_title(componentName);
                     //小金刚需要加上大金刚的总数量？
-                    paramExt.setElement_index(i);
+//                    paramExt.setElement_index(i);
+                    paramExt.setElement_index(bigList.size()+i+1);
+
+
                     paramExt.setElement_name(bean.getName());
                     if (bean.getLink()!= null){
                         paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(bean.getLink()));
