@@ -2386,7 +2386,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         if ("PAY_SUCCESS".equals(payStatus)) {
                             showToast(payResult);
                             startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
-                                    true, deliveryDesc,MainFragment.TAB_INDEX_CART,BuriedPointConstantPath.orderCreate,"订单结算页"));
+                                    true, deliveryDesc,walmartCheckoutBean, choiceOuterAppId,message,MainFragment.TAB_INDEX_CART,
+                                    BuriedPointConstantPath.orderCreate,"订单结算页"));
                         } else {
                             showToast(message);
                             startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
