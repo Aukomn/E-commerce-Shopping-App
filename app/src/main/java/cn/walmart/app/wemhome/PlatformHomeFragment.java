@@ -366,6 +366,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
+        LinkDataUtil.setReferPath(getPath());
         ImmersionBar.with(this).titleBar(R.id.titleBar).init();
         if (isHomeModel) {
             BuriedPointUtil.getInstance().addPageViewPoint(isFirst,getPath(), null);
@@ -1126,6 +1127,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                             getActivity().getWindow().setStatusBarColor(getActivity().getResources().getColor(R.color.white));
                         }
                     } else {
+                        LinkDataUtil.setReferPath(getPath());
                         BuriedPointUtil.getInstance().setHomePageId(String.valueOf(ReleasePageBeans.getId()));
                     }
                     //背景颜色
