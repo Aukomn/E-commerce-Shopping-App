@@ -3,11 +3,8 @@ package cn.walmart.app.home.decoration.viewmodel;
 import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.Pair;
-import android.view.View;
 
 import androidx.lifecycle.MutableLiveData;
-
-import com.chad.library.adapter.base.BaseQuickAdapter;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16,7 +13,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import cn.walmart.app.R;
 import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
@@ -29,16 +25,12 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 import io.reactivex.Observable;
-import io.reactivex.ObservableSource;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
-import io.reactivex.functions.Function;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
 
@@ -74,9 +66,9 @@ public class DecorationViewModel extends HyperBaseViewModel {
                     PlatformPageMultiItem lastItem = list.get(list.size() - 1);
                     boolean isSpecialType = lastItem.getServiceType() == ServiceType.SERVICE_TABS || lastItem.getServiceType() == ServiceType.SERVICE_TWO_COLUMN;
                     if (isSpecialType) {
-                        if(lastItem.getServiceType() == ServiceType.SERVICE_TABS){
+                        if (lastItem.getServiceType() == ServiceType.SERVICE_TABS) {
                             engineDecorationList.setValue(list);
-                        }else{
+                        } else {
                             List<PlatformPageMultiItem> mainList = list.subList(0, list.size() - 1);
                             engineDecorationList.setValue(mainList);
                         }
@@ -365,6 +357,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
         }
         return realPrice;
     }
+
     //橱窗商品
     private Observable<List<GoodModuleDataBean.ListObj>> requestDisplayWindowGoodsListData(long moduleId, String positioner, String groupKeys) {
         return RetrofitClient.getInstance()
@@ -386,6 +379,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
                     }
                 });
     }
+
     //优惠券列表
     public Observable<List<CouponInfo.CouponItem>> requestCouponListData(String moduleId) {
         return RetrofitClient.getInstance()
@@ -402,6 +396,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
                     }
                 });
     }
+
     //领取优惠券
     public void getCouponById(String couponId) {
         Map<String, Object> options = new HashMap<>();
