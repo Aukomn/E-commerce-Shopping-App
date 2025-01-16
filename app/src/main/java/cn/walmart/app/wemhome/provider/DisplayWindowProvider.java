@@ -374,11 +374,13 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             path.referPath = BuriedPointConstantPath.homePage;
             path.referPageName = "首页";
             path.pageName = "装修活动页";
+            path.pageId = BuriedPointUtil.getInstance().getContainerPageId();
+            path.referPageId = BuriedPointUtil.getInstance().getHomePageId();
         }else {
             path.path = BuriedPointConstantPath.homePage;
             path.pageName = "首页";
+            path.pageId = BuriedPointUtil.getInstance().getHomePageId();
         }
-        path.pageId = BuriedPointUtil.getInstance().getPageId();
         BuriedPointUtil.getInstance().addPoint(type,
                 type + "_" + BuriedHomeComponent.module_kitchen,
                 paramExt, path);

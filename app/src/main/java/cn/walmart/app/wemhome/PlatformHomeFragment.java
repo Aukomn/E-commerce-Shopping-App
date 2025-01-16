@@ -262,7 +262,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             isHomeModel = false;
             type = "2";
             id = getIntentId();
-            BuriedPointUtil.getInstance().setPageId(id);
+            BuriedPointUtil.getInstance().setContainerPageId(id);
         }
     }
 
@@ -1126,7 +1126,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                             getActivity().getWindow().setStatusBarColor(getActivity().getResources().getColor(R.color.white));
                         }
                     } else {
-                        BuriedPointUtil.getInstance().setPageId(String.valueOf(ReleasePageBeans.getId()));
+                        BuriedPointUtil.getInstance().setHomePageId(String.valueOf(ReleasePageBeans.getId()));
                     }
                     //背景颜色
                     String bgImg = ReleasePageBeans.getBgImg();
@@ -1829,16 +1829,15 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         if (isHomeModel){
             path.path = BuriedPointConstantPath.homePage;
             path.pageName = "首页";
-            path.pageId = BuriedPointUtil.getInstance().getPageId();
+            path.pageId = BuriedPointUtil.getInstance().getHomePageId();
         }else {
             path.path = BuriedPointConstantPath.decorate;
             path.pageName = "装修活动页";
-            path.pageId = id;
             path.referPath = BuriedPointConstantPath.homePage;
             path.referPageName = "首页";
+            path.pageId = BuriedPointUtil.getInstance().getContainerPageId();
+            path.referPageId = BuriedPointUtil.getInstance().getHomePageId();
         }
-//        path.pageId = getGoodsId();
-
         return path;
     }
 }
