@@ -87,7 +87,7 @@ import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.CenterSmoothScroller;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
-import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
+import cn.walmart.app.home.decoration.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemwidget.YJGLoadMoreView;
 import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
 import cn.walmart.app.wemwidget.recyclerview.InnerRecyclerView;

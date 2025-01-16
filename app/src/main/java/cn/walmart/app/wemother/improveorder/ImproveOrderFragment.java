@@ -488,7 +488,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 //                data.setComponent_name("商品搜索结果");
 //                data.setKeyword(mKeyword);
 //                data.setSearch_type("manual");
-//                data.setUpc(String.valueOf(item.mpId));
+//                data.setUpc(item.code);
 //                data.setUpc_name(item.mpName);
 //                data.setUpc_index(String.valueOf(position));
 //                data.setUpc_type(item.deliveryType);
