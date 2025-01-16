@@ -2,7 +2,6 @@ package cn.walmart.app.home.decoration.adapter;
 
 import android.content.Context;
 import android.graphics.Color;
-import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
@@ -10,8 +9,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatImageView;
 import androidx.recyclerview.widget.RecyclerView;
-
-import com.chad.library.adapter.base.BaseQuickAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,6 +44,9 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
         if (!StringUtil.isEmpty(pageBgColor)) {
             llTabs.setBackgroundColor(Color.parseColor(pageBgColor));
         }
+        ivTabArrow.setOnClickListener(v -> {
+            // TODO: 2025/1/16 显示首页顶部分栏
+        });
         //默认选中的tab项
         int defaultTab = templateVariableBean.getDefaultTab();
         List<TabsBean> tabs = templateVariableBean.getTabs();
@@ -63,13 +63,10 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
             allCate.add(threeColumnsTitle);
         }
         mCategoryAdapter = new CategoryTabItemAdapter(allCate);
-        mCategoryAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
-            @Override
-            public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-                smoothScrollToPos(i);
-                //refreshThreeColumns(tabsBean);
-                // TODO: 2025/1/16 DC Home  更新首页分栏和对应商品瀑布流
-            }
+        mCategoryAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
+            smoothScrollToPos(i);
+            //refreshThreeColumns(tabsBean);
+            // TODO: 2025/1/16 DC Home  更新首页分栏和对应商品瀑布流
         });
         rvCategoryFilter.setAdapter(mCategoryAdapter);
     }
