@@ -2,11 +2,13 @@ package cn.walmart.app.home.decoration.viewmodel;
 
 import android.text.TextUtils;
 import android.util.ArrayMap;
+import android.util.Pair;
 
 import androidx.lifecycle.MutableLiveData;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -20,6 +22,7 @@ import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
+import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
@@ -134,13 +137,19 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 .flatMap(result -> {
                     if (!result.getListObj().isEmpty()) {
                         String ids = String.join(",", result.getListObj().stream().map(GoodModuleDataBean.ListObj::getMpId).collect(Collectors.toList()));
-                        return requestProductPrice(ids, areaCode, position)
-                                .flatMap(its -> Observable.just(priceMapping(result, its.getData())));
+                        return Observable.zip(
+                                        requestProductPrice(ids, areaCode, position),
+                                        requestProductCartCount(ids, position),
+                                        (result1, result2) -> new Pair<>(result1.getData(), result2.getData())
+                                )
+                                .flatMap(it -> {
+                                    GoodModuleDataBean bean = priceMapping(result, it.first);
+                                    return Observable.just(goodsListItemMapping(bean.getListObj(), it.second));
+                                });
                     } else {
-                        return Observable.just(result);
+                        return Observable.just(Collections.emptyList());
                     }
-                })
-                .flatMap(result -> Observable.just(goodsListItemMapping(result.getListObj())));
+                });
     }
 
     private Observable<BaseReq<List<CategoryProductsPriceEntity>>> requestProductPrice(String ids, String areaCode, String position) {
@@ -151,7 +160,22 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread());
     }
 
-    private List<GoodsListItemBean> goodsListItemMapping(List<GoodModuleDataBean.ListObj> listObj) {
+    private Observable<BaseReq<Map<String, Integer>>> requestProductCartCount(String ids, String position) {
+        if (!AccountHelper.getInstance().isLogin()) {
+            BaseReq<Map<String, Integer>> req = new BaseReq<>();
+            req.setSuccess(true);
+            req.setCode("0");
+            req.setData(new HashMap<>());
+            return Observable.just(req);
+        }
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .getCartDetail(1, 1, position, ids)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io());
+    }
+
+    private List<GoodsListItemBean> goodsListItemMapping(List<GoodModuleDataBean.ListObj> listObj, Map<String, Integer> cartCountMap) {
         ArrayList<GoodsListItemBean> goodsList = new ArrayList<>();
         if (listObj != null) {
             for (int i = 0; i < listObj.size(); i++) {
@@ -182,6 +206,13 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 bean.setMoreStyle(data.getSpuflag() == 1);
                 bean.setShowNewCustomer("1400".equals(data.getHermesType()));
                 bean.setGoodsUnit(data.getUnit());
+
+                // 设置购物车数量
+                Integer cartCount = cartCountMap.get(data.getMpId());
+                if (cartCount != null) {
+                    bean.setAddNum(cartCount);
+                }
+
                 ArrayList<String> nameTags = new ArrayList<>();
                 ArrayList<String> priceTags = new ArrayList<>();
                 if (data.getScripts() != null) {
