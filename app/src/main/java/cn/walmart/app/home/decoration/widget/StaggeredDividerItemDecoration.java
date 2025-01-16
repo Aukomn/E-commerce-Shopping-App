@@ -1,4 +1,4 @@
-package cn.walmart.app.wemwidget;
+package cn.walmart.app.home.decoration.widget;
 
 import android.content.res.Resources;
 import android.graphics.Canvas;

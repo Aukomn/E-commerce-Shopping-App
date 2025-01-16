@@ -1,5 +1,6 @@
 package cn.walmart.app.home.decoration;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -25,6 +26,7 @@ import cn.walmart.app.home.decoration.engine.DecorationEngine;
 import cn.walmart.app.home.decoration.service.DecorationService;
 import cn.walmart.app.home.decoration.service.ServiceType;
 import cn.walmart.app.home.decoration.viewmodel.DecorationViewModel;
+import cn.walmart.app.home.decoration.widget.StaggeredDividerItemDecoration;
 import kotlin.Unit;
 
 public class DecorationFragment extends HyperBaseFragment {
@@ -96,7 +98,6 @@ public class DecorationFragment extends HyperBaseFragment {
     }
 
     private void initView() {
-
         HyperLoadMoreAdapter loadMoreAdapter = new HyperLoadMoreAdapter();
         loadMoreAdapter.setOnLoadMoreListener(new TrailingLoadStateAdapter.OnTrailingListener() {
             @Override
@@ -114,8 +115,13 @@ public class DecorationFragment extends HyperBaseFragment {
         binding.recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, OrientationHelper.VERTICAL));
         binding.recyclerView.setAdapter(engine.getDecorationEngine());
         StickyItemDecorationExtensionsKt.addStickyItemDecorationWithItemType(binding.recyclerView, new int[]{ServiceType.SERVICE_TABS.getItemType()},
-
-                builder -> Unit.INSTANCE
+                builder -> {
+                    builder.showInContainer(binding.mainStickyContainerLayout);
+                    return Unit.INSTANCE;
+                }
+        );
+        binding.recyclerView.addItemDecoration(
+                new StaggeredDividerItemDecoration(8, Color.TRANSPARENT)
         );
     }
 

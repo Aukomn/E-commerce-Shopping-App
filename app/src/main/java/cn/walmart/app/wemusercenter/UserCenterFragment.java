@@ -120,7 +120,7 @@ import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.RefBean;
-import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
+import cn.walmart.app.home.decoration.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
 import cn.walmart.app.wemwidget.indicator.MyRectangleIndicator;
 import cn.walmart.app.wemwidget.recyclerview.CategoryRefreshNextFooter;
