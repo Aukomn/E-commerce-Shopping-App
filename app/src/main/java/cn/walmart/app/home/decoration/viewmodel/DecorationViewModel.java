@@ -364,7 +364,6 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 .map(new ResultCodeTransformFunction<>())
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .doOnNext(result -> sequenceId = result.getSequenceId())
                 .flatMap(result -> {
                     if (!result.getListObj().isEmpty()) {
                         String ids = String.join(",", result.getListObj().stream().map(GoodModuleDataBean.ListObj::getMpId).collect(Collectors.toList()));
