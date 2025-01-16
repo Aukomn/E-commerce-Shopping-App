@@ -21,6 +21,7 @@ import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemutil.StringUtil;
@@ -354,6 +355,28 @@ public class DecorationViewModel extends HyperBaseViewModel {
             realPrice = Math.min(salePriceWithTax, Math.min(hermesPriceValue, memberPriceValue));
         }
         return realPrice;
+    }
+    //橱窗商品
+    private Observable<List<GoodModuleDataBean.ListObj>> requestDisplayWindowGoodsListData(long moduleId, String positioner, String groupKeys) {
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .getProductDisplayWindow(moduleId, positioner, groupKeys, 1, 100)
+                .map(new ResultCodeTransformFunction<>())
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .doOnNext(result -> sequenceId = result.getSequenceId())
+                .flatMap(result -> {
+                    if (!result.getListObj().isEmpty()) {
+                        String ids = String.join(",", result.getListObj().stream().map(GoodModuleDataBean.ListObj::getMpId).collect(Collectors.toList()));
+                        return requestProductPrice(ids, ShareInfo.getInstance().getAreaCode(), positioner)
+                                .flatMap(it -> {
+                                    GoodModuleDataBean bean = priceMapping(result, it.getData());
+                                    return Observable.just(bean.getListObj());
+                                });
+                    } else {
+                        return Observable.just(Collections.emptyList());
+                    }
+                });
     }
 
 }
