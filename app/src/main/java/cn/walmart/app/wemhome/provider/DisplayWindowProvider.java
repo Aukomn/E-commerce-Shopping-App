@@ -84,7 +84,6 @@ import io.reactivex.schedulers.Schedulers;
  */
 public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
     private final BaseFragment mFragment;
-
     private final List<Banner> bannerList = new ArrayList<>();
     private int mPosition;
     private String componentName = "橱窗";

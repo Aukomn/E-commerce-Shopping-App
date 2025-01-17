@@ -561,7 +561,6 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                 }
             }
         }
-
         UserCenterNoticeAdAdapter mBannerAdapter = new UserCenterNoticeAdAdapter(mFragment, pictureListBeans, new View.OnClickListener() {
             @Override
             public void onClick(View v) {

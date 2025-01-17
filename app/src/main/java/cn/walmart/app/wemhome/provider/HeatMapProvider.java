@@ -44,7 +44,7 @@ import cn.walmart.app.wemwidget.LinkBean;
  * 单图，动态点击区域
  */
 public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private final BaseFragment mFragment;
+    private BaseFragment mFragment;
     //背景色
     String pageBgColor;
     private boolean showChoice;

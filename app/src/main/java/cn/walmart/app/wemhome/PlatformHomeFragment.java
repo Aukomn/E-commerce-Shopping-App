@@ -63,6 +63,7 @@ import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
+import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 import com.scwang.smartrefresh.layout.listener.SimpleMultiPurposeListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -747,7 +748,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
 
         mRefreshLy.setEnableLoadMore(false);
         mRefreshLy.setDragRate(0.9f);
-
         mRefreshLy.setOnMultiPurposeListener(new SimpleMultiPurposeListener() {
             @Override
             public void onRefresh(@NonNull RefreshLayout refreshLayout) {

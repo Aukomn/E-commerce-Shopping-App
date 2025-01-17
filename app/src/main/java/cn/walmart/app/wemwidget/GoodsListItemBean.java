@@ -1,6 +1,8 @@
 package cn.walmart.app.wemwidget;
 
 import androidx.annotation.Nullable;
+
+
 import java.util.List;
 
 public class GoodsListItemBean {
@@ -222,7 +224,7 @@ public class GoodsListItemBean {
         isAddAction = addAction;
     }
 
-    public class GoodsCouponItemBean{
+    public class GoodsCouponItemBean {
         private long id;
         private int type;
         private String name;

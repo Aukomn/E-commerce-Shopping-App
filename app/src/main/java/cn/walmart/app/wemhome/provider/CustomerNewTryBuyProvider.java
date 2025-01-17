@@ -116,7 +116,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         mPageNum = 1;
         bindGoodsList(helper,item);
     }
-    private final List<Long> moduleIds = new ArrayList<>();
+    private List<Long> moduleIds = new ArrayList<>();
     private void bindGoodsList(BaseViewHolderExt helper, PlatformPageMultiItem item){
         //Log.e(TAG, moduleIds.toString()+"--bindGoodsList: --"+item.getModuleListBean().getId());
         //if (!moduleIds.contains(item.getModuleListBean().getId())){
