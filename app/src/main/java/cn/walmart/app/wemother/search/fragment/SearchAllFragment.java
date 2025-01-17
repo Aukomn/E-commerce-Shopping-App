@@ -1377,9 +1377,9 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         } else if (params.getSortBy() == 1 && params.getSortBy().equals("saleNum")) {
             soryBy = "销量";
         } else if (params.getSortBy() == 1 && params.getSortBy().equals("price")) {
-            soryBy = "价格-升序";
-        } else if (params.getSortBy() == 0 && params.getSortBy().equals("price")) {
             soryBy = "价格-降序";
+        } else if (params.getSortBy() == 0 && params.getSortBy().equals("price")) {
+            soryBy = "价格-升序";
         } else {
             soryBy = "";
         }
