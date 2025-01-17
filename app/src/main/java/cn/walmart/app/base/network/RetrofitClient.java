@@ -59,8 +59,6 @@ public class RetrofitClient {
                 .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
                 .client(mOkHttpClient)
                 .validateEagerly(BuildConfig.DEBUG);
-
-
     }
 
     public static RetrofitClient getInstance() {
