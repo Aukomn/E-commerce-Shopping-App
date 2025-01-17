@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -96,6 +97,8 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 
     private SkeletonScreen skeletonScreen;
 
+    private Handler handler;
+
     //骨架屏
     private void starShimmerLayout() {
 //        StatusTopBar(true);
@@ -181,18 +184,13 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             getParamExt().setUpc_biztype(paramExt.getUpc_biztype());
             getParamExt().setSpu_id(paramExt.getSpu_id());
             getParamExt().setSpu_name(paramExt.getSpu_name());
-
-
             getParamExt().setUpc_type(paramExt.getUpc_type());
             getParamExt().setOriginal_price(paramExt.getOriginal_price());
             getParamExt().setCurrent_price(paramExt.getCurrent_price());
 
-
-
             if (needSend) {
                 BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), getParamExt());
             }
-
         });
     }
 
@@ -394,6 +392,16 @@ public class GoodsDetailFragment extends HyperBaseFragment {
                 .statusBarDarkFont(true)
                 .init();
         GSYVideoManager.onResume();
+        handler = new Handler();
+
+        handler.postDelayed(() -> {
+            boolean needSend = TextUtils.isEmpty(getParamExt().getUpc());
+            if (needSend) {
+                BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), getParamExt());
+                getParamExt().setUpc("time");
+
+            }
+        }, 500);
 
     }
 
@@ -402,6 +410,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         super.onSupportInvisible();
         GSYVideoManager.onPause();
         isFirst = false;
+        handler = null;
         BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), getParamExt());
     }
 
@@ -409,7 +418,11 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     public Path getPath() {
         Path path = super.getPath();
         path.path = BuriedPointConstantPath.goodsDetail;
-        path.pageId = getGoodsId();
+        if (getParamExt().getSpu_id() != null) {
+            path.pageId = getParamExt().getSpu_id();
+        } else if (getParamExt().getUpc() != null) {
+            path.pageId = getParamExt().getUpc();
+        }
         path.pageName = "商品详情页";
 
         return path;
