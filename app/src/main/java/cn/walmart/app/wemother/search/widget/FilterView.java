@@ -21,16 +21,14 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.blankj.utilcode.util.KeyboardUtils;
 
-import java.sql.Array;
-import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import cn.walmart.app.R;
-import cn.walmart.app.wemcategory.data.FieldType;
 import cn.walmart.app.wemcategory.adapter.FilterDeliverAdapter;
-import cn.walmart.app.wemcategory.model.FilterEntity;
+import cn.walmart.app.wemcategory.data.FieldType;
 import cn.walmart.app.wemcategory.data.SortType;
+import cn.walmart.app.wemcategory.model.FilterEntity;
 import cn.walmart.app.wemother.improveorder.PriceFilterAdapter;
 
 public class FilterView extends LinearLayout {

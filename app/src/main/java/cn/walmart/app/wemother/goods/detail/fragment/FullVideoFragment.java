@@ -9,9 +9,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import com.shuyu.gsyvideoplayer.listener.GSYMediaPlayerListener;
-import com.shuyu.gsyvideoplayer.video.StandardGSYVideoPlayer;
-
 import cn.walmart.app.databinding.FragmentFullVideoBinding;
 
 public class FullVideoFragment extends Fragment {

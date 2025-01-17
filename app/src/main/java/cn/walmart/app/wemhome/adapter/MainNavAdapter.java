@@ -15,7 +15,6 @@ import androidx.annotation.NonNull;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
-import com.google.gson.Gson;
 
 import java.util.ArrayList;
 
@@ -28,7 +27,6 @@ import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 
 /**

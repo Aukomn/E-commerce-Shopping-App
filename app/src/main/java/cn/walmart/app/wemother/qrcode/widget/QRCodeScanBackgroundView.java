@@ -1,5 +1,7 @@
 package cn.walmart.app.wemother.qrcode.widget;
 
+import static cn.walmart.app.wemother.qrcode.fragment.QRCodeScanFragment.TYPE_OTHER;
+
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -23,8 +25,6 @@ import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.wemutil.SizeUtil;
 import cn.walmart.app.wemwidget.drawable.CornerBorderDrawable;
 import cn.walmart.app.wemwidget.drawable.LoadingDrawable;
-
-import static cn.walmart.app.wemother.qrcode.fragment.QRCodeScanFragment.TYPE_OTHER;
 
 //二维码扫码背景
 public class QRCodeScanBackgroundView extends FrameLayout {

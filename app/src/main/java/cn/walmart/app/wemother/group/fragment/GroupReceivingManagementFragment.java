@@ -10,16 +10,16 @@ import androidx.viewpager.widget.ViewPager;
 import com.flyco.tablayout.SlidingTabLayout;
 import com.flyco.tablayout.listener.OnTabSelectListener;
 import com.gyf.immersionbar.ImmersionBar;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.wemusercenter.usercenter.fragment.GroupReciverChildFragment;
-import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemusercenter.usercenter.fragment.GroupReciverChildFragment;
+import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 
 //联盛团收货管理
 public class GroupReceivingManagementFragment extends BaseFragment {

@@ -1,9 +1,9 @@
 package cn.walmart.app.wemother.search.helper;
 
-import cn.walmart.app.R;
-
 import java.util.HashMap;
 import java.util.Map;
+
+import cn.walmart.app.R;
 
 public class LabelHelper {
     private static final Map<String, Integer> labelMap = new HashMap<>();

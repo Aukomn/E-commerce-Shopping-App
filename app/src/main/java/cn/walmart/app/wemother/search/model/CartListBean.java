@@ -2,11 +2,11 @@ package cn.walmart.app.wemother.search.model;
 
 import androidx.annotation.DrawableRes;
 
-import cn.walmart.app.R;
-import cn.walmart.app.wemcart.model.CartAdSourceItemBean;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import cn.walmart.app.R;
+import cn.walmart.app.wemcart.model.CartAdSourceItemBean;
 
 public class CartListBean {
 

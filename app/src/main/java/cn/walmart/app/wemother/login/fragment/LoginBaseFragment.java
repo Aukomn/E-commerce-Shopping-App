@@ -6,10 +6,9 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.util.ArrayList;
 
 import cn.walmart.app.base.fragment.BaseFragment;
-
-import java.util.ArrayList;
 
 public class LoginBaseFragment extends BaseFragment {
 

@@ -8,7 +8,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import com.amap.api.maps2d.model.LatLng;
 import com.gyf.immersionbar.ImmersionBar;
 
 import org.greenrobot.eventbus.EventBus;
@@ -18,15 +17,11 @@ import org.greenrobot.eventbus.ThreadMode;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
-import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-
 import cn.walmart.app.databinding.FragmentOnlineOrderBinding;
-
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.event.OrderEvent;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
@@ -35,7 +30,6 @@ import cn.walmart.app.wemother.checkout.fragment.HomeCheckoutFragment;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemusercenter.usercenter.fragment.CancellationAccountFragment;
 import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
-import io.flutter.embedding.android.FlutterActivity;
 import me.yokeyword.fragmentation.ISupportFragment;
 
 public class OnlineOrderFragment extends BaseFragment {

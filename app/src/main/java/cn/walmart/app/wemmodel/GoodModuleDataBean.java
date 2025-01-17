@@ -8,7 +8,6 @@ import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemhome.bean.GoodsDistanceBean;
 import cn.walmart.app.wemhome.bean.PriceNewBean;
 import cn.walmart.app.wemother.shop.bean.DetailPriceBean;
-import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemwidget.RecommendService;
 
 public class GoodModuleDataBean {

@@ -13,17 +13,17 @@ import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
 
 import com.gyf.immersionbar.ImmersionBar;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
-import cn.walmart.app.wemutil.DateUtil;
 
 import java.util.HashMap;
 import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
+import cn.walmart.app.wemutil.DateUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 

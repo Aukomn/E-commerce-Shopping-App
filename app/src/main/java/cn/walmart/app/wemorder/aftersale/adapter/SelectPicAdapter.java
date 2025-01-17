@@ -25,7 +25,6 @@ import com.bumptech.glide.request.RequestOptions;
 import java.util.ArrayList;
 
 import cn.walmart.app.R;
-import cn.walmart.app.wemutil.GlideUtils;
 import cn.walmart.app.wemutil.ScreenUtils;
 
 public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.SelectPicHolder> {
