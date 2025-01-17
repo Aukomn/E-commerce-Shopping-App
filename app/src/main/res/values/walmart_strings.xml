@@ -3,7 +3,6 @@
     <string name="privacy_policy">隐私政策</string>
     <string name="choujiang_xieyi">抽奖协议</string>
     <string name="privacy_policy_update">隐私政策更新提示</string>
-    <string name="agree_and_continue">同意并继续使用</string>
     <string name="unagree_and_continue">不同意仅浏览</string>
     <string name="disagree">不同意</string>
     <string name="agree">同意</string>
@@ -16,9 +15,6 @@
     <string name="protocol_of_user_service">《用户服务协议》</string>
     <string name="protocol_of_sdk_get_personal_info">《SDK获取个人信息条款》</string>
     <string name="protocol_of_third_party_sharing">《第三方共享信息条款》</string>
-    <string name="protocol_privacy_policy_big_round1">《抽奖协议1》</string>
-    <string name="protocol_privacy_policy_big_round2">《抽奖协议2》</string>
-    <string name="protocol_privacy_policy_big_round3">《抽奖协议3》</string>
     <string name="protocol_of">%s</string>
     <string name="go_shopping">去选购商品</string>
 

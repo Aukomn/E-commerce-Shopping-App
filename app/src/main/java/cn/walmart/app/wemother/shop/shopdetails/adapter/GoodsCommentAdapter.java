@@ -271,7 +271,7 @@ public class GoodsCommentAdapter extends RecyclerView.Adapter<GoodsCommentAdapte
             ivCommentPicThree = itemView.findViewById(R.id.iv_comment_pic_three);
             ivCommentPicFour = itemView.findViewById(R.id.iv_comment_pic_four);
             tvAddComment = itemView.findViewById(R.id.tv_additional);
-            tvReply = itemView.findViewById(R.id.tv_reply);
+//            tvReply = itemView.findViewById(R.id.tv_reply);
             llAddCommontPicHolder = itemView.findViewById(R.id.ll_addcomment_pic_holder);
             cdAddCommentPicOne = itemView.findViewById(R.id.card_add_pic_one);
             cdAddCommentPicTwo = itemView.findViewById(R.id.card_addpic_two);
