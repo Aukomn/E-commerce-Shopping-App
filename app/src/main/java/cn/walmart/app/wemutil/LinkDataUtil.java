@@ -260,16 +260,16 @@ public class LinkDataUtil {
         }
         return path;
     }
-    public static String getLinkPageId(LinkBean bean){
+    public static String getLinkValue(LinkBean bean, String key){
         String id = "";
         switch (bean.getType()){
             case "1":
                 String data = bean.getData();
                 if (!TextUtils.isEmpty(data)) {
                     if (data.contains("/pages/activity/lucky-turntable")) {
-                        int hermesIdIndex = data.indexOf("hermesId=");
+                        int hermesIdIndex = data.indexOf(key+"=");
                         if (hermesIdIndex > 0){
-                            String hermesIdStr = data.substring(hermesIdIndex+9);
+                            String hermesIdStr = data.substring(hermesIdIndex+key.length()+1);
                             if (hermesIdStr.contains("&")){
                                 id = hermesIdStr.substring(0,hermesIdStr.indexOf("&"));
                             }else {

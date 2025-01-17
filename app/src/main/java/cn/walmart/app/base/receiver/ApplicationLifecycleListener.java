@@ -87,11 +87,14 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
         Timber.i("onActivityCreated：%s", activity.getClass().getSimpleName());
         activityStack.add(activity);
 
-        ParamExt paramExt=new ParamExt();
-        paramExt.setLaunch_type(from);
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_launch, BuriedPointConstant.app_launch, paramExt, null);
+        if (activeCount == 0) {
+            ParamExt paramExt=new ParamExt();
+            paramExt.setLaunch_type(from);
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_launch, BuriedPointConstant.app_launch, paramExt, null);
 
-        startTime=System.currentTimeMillis();
+            startTime=System.currentTimeMillis();
+        }
+
     }
 
     @Override
@@ -146,12 +149,14 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
             } else {
                 preActivity = null;
             }
+
+            ParamExt paramExt=new ParamExt();
+            paramExt.setStay_time(System.currentTimeMillis()-startTime);
+
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.exit_app, BuriedPointConstant.exit_app, paramExt, null);
+
         }
 
-        ParamExt paramExt=new ParamExt();
-        paramExt.setStay_time(System.currentTimeMillis()-startTime);
-
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.exit_app, BuriedPointConstant.exit_app, paramExt, null);
 
         BuriedPointUtil.getInstance().timeSend();
 

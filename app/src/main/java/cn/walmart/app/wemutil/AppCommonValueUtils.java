@@ -220,4 +220,8 @@ public class AppCommonValueUtils {
         return url+getImageUrl()+1300;
     }
 
+    public static String bigWebpImageUrl(String url){
+        return url+getImageWebpUrl()+1300;
+    }
+
 }

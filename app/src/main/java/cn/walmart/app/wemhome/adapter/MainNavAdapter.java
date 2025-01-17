@@ -1,7 +1,7 @@
 package cn.walmart.app.wemhome.adapter;
 
 import static cn.walmart.app.wemutil.DrawableUtil.setRadiusBackground;
-import static cn.walmart.app.wemutil.LinkDataUtil.getLinkPageId;
+import static cn.walmart.app.wemutil.LinkDataUtil.getLinkValue;
 
 import android.graphics.Color;
 import android.text.TextUtils;
@@ -96,14 +96,14 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
         paramExt.setElement_name(item.getName());
         if (item.getLink()!= null){
             paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(item.getLink()));
-            paramExt.setTarget_page_id(getLinkPageId(item.getLink()));
+            paramExt.setTarget_page_id(getLinkValue(item.getLink(),"hermesId"));
         }
         if (item.getLink() != null && "1".equals(item.getLink().getType())){//目前只有大转盘活动
             ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
             ActivityInfo info = new ActivityInfo();
-            info.setActivity_id(getLinkPageId(item.getLink()));
-            info.setActivity_name("");
-            info.setActivity_type("1");
+            info.setActivity_id(getLinkValue(item.getLink(),"hermesId"));
+            info.setActivity_name(getLinkValue(item.getLink(),"title"));
+            info.setActivity_type(getLinkValue(item.getLink(),"type"));
             activityInfos.add(info);
             paramExt.setActivity_info(activityInfos);
         }

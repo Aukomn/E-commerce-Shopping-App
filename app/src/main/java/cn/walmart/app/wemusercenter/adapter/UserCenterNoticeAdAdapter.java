@@ -47,7 +47,7 @@ public class UserCenterNoticeAdAdapter extends BannerAdapter<PictureListBean, Ba
 //                    .into(imageView);
 
 
-            holder.loadImage(R.id.iv_iamge, fragment.getContext(), AppCommonValueUtils.bigImageUrl(data.getImgSrc()));
+            holder.loadImage(R.id.iv_iamge, fragment.getContext(), AppCommonValueUtils.bigWebpImageUrl(data.getImgSrc()));
         }
         if (onClickListener != null) {
             imageView.setTag(data);

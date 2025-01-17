@@ -1,6 +1,6 @@
 package cn.walmart.app.wemhome.provider;
 
-import static cn.walmart.app.wemutil.LinkDataUtil.getLinkPageId;
+import static cn.walmart.app.wemutil.LinkDataUtil.getLinkValue;
 
 import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
@@ -352,13 +352,13 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         paramExt.setElement_name(title);
         if (linkBean != null) {
             paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(linkBean));
-            paramExt.setTarget_page_id(LinkDataUtil.getLinkPageId(linkBean));
+            paramExt.setTarget_page_id(LinkDataUtil.getLinkValue(linkBean,"hermesId"));
             if ("1".equals(linkBean.getType())){
                 ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
                 ActivityInfo info = new ActivityInfo();
-                info.setActivity_id(getLinkPageId(linkBean));
-                info.setActivity_name("");
-                info.setActivity_type("1");
+                info.setActivity_id(getLinkValue(linkBean,"hermesId"));
+                info.setActivity_name(getLinkValue(linkBean,"title"));
+                info.setActivity_type(getLinkValue(linkBean,"type"));
                 activityInfos.add(info);
                 paramExt.setActivity_info(activityInfos);
             }

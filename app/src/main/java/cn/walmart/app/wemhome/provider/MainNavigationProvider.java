@@ -1,7 +1,7 @@
 package cn.walmart.app.wemhome.provider;
 
 
-import static cn.walmart.app.wemutil.LinkDataUtil.getLinkPageId;
+import static cn.walmart.app.wemutil.LinkDataUtil.getLinkValue;
 
 import android.content.Context;
 import android.graphics.Color;
@@ -245,14 +245,14 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                     paramExt.setElement_name(bean.getName());
                     if (bean.getLink()!= null){
                         paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(bean.getLink()));
-                        paramExt.setTarget_page_id(LinkDataUtil.getLinkPageId(bean.getLink()));
+                        paramExt.setTarget_page_id(LinkDataUtil.getLinkValue(bean.getLink(),"hermesId"));
                     }
                     if (bean.getLink() != null && "1".equals(bean.getLink().getType())){
                         ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
                         ActivityInfo info = new ActivityInfo();
-                        info.setActivity_id(getLinkPageId(bean.getLink()));
-                        info.setActivity_name("");
-                        info.setActivity_type("1");
+                        info.setActivity_id(getLinkValue(bean.getLink(),"hermesId"));
+                        info.setActivity_name(getLinkValue(bean.getLink(),"title"));
+                        info.setActivity_type(getLinkValue(bean.getLink(),"type"));
                         activityInfos.add(info);
                         paramExt.setActivity_info(activityInfos);
                     }

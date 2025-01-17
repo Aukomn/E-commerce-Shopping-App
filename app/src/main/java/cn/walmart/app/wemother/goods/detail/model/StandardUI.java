@@ -245,4 +245,15 @@ public class StandardUI {
         return t -> seen.putIfAbsent(keyExtractor.apply(t), Boolean.TRUE) == null;
     }
 
+
+    public MerchantProductBean.GoodsSerial getCheckItem() {
+        if (secondary == null) {
+            return getDataBaseMainCheckItem(getCheckItem4List(main).getAttrValueId());
+        }
+        return getDataBaseCheckItem(
+                getCheckItem4List(main).getAttrValueId(),
+                getCheckItem4List(secondary).getAttrValueId()
+        );
+    }
+
 }
