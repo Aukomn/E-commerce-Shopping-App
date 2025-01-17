@@ -114,7 +114,9 @@ public class BuriedPoint {
         if (AccountHelper.getInstance().isLogin()) {
             if( AccountHelper.getInstance().getUserInfo().getData().getUserInfo()!=null){
                 userId = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
-//                hid = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
+                if (AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getId()!=null){
+                    hid = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getId();
+                }
             }
         }
 

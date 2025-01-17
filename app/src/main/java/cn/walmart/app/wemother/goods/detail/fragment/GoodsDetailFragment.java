@@ -46,6 +46,7 @@ import cn.walmart.app.wemother.goods.detail.widget.OnSimpleTabSelectedListener;
 import cn.walmart.app.wemother.goods.detail.widget.StandardBottomSheet;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.LoginActivity;
+import cn.walmart.app.wemother.shop.bean.MerchantProductBean;
 import cn.walmart.app.wemutil.AddToCartAnimator;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
@@ -330,8 +331,14 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         getParamExt().setComponent_id("product_details_add_to_cart");
         getParamExt().setComponent_name("商详页加车");
 
-//            getParamExt().setSpu_id(paramExt.getSpu_id());
-//            getParamExt().setSpu_name(paramExt.getSpu_name());
+        if (viewModel.standardUI.getValue() != null) {
+            MerchantProductBean.GoodsSerial goodsSerial = viewModel.standardUI.getValue().getCheckItem();
+            if (goodsSerial != null) {
+                getParamExt().setSpu_id(goodsSerial.spuId);
+                getParamExt().setSpu_name(goodsSerial.spuName);
+            }
+        }
+
 
         BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.name_add_to_cart, BuriedPointConstant.name_add_to_cart, getParamExt(), getPath());
 
