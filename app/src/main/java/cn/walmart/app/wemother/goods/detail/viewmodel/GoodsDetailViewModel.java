@@ -419,7 +419,11 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 bannerBean.isMainPicture = bean.merchantProdMediaList.get(i).isMainPicture;
                 bannerBean.clientType = bean.merchantProdMediaList.get(i).clientType;
                 bannerBean.isVideo = !TextUtils.isEmpty(bean.merchantProdMediaList.get(i).videoUrl);
-                list.add(bannerBean);
+                if (bannerBean.type == 7) {
+                    list.add(0, bannerBean);
+                } else {
+                    list.add(bannerBean);
+                }
             }
         }
         return list;
