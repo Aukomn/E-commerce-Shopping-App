@@ -40,7 +40,7 @@ public class GoodsControlVideo extends StandardGSYVideoPlayer {
         iv_sound.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
-                iv_sound.setImageResource(isNeedMute ? R.mipmap.icon_sound_off : R.mipmap.icon_sound_on);
+                iv_sound.setImageResource(isNeedMute ? R.mipmap.icon_sound_on : R.mipmap.icon_sound_off);
                 isNeedMute = !isNeedMute;
                 setNeedMute(isNeedMute);
             }
