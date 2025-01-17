@@ -185,10 +185,10 @@ public class AppCommonValueUtils {
         }
     }
     public static String getImageUrl(){
-        if (android.os.Build.VERSION.SDK_INT >=android.os.Build.VERSION_CODES.S){
+        if (android.os.Build.VERSION.SDK_INT >android.os.Build.VERSION_CODES.S){
             return "?eo-img.format=AVIF&eo-img.resize=w/";
         }else {
-            return"?eo-img.format=webp&eo-img.resize=w/";
+            return getImageWebpUrl();
         }
         //return"?eo-img.format=webp&eo-img.resize=w/";
     }
@@ -206,6 +206,18 @@ public class AppCommonValueUtils {
 
     public static String getImageUrl(String url,int width){
         return url+getImageWebpUrl()+getNearestEven(width);
+    }
+
+    public static String smallImageUrl(String url){
+        return url+getImageWebpUrl()+300;
+    }
+
+    public static String middleImageUrl(String url){
+        return url+getImageUrl()+600;
+    }
+
+    public static String bigImageUrl(String url){
+        return url+getImageUrl()+1300;
     }
 
 }

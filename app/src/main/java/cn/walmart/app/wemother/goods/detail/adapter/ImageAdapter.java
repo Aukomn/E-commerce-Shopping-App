@@ -13,7 +13,7 @@ import com.bumptech.glide.Glide;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 
 public class ImageAdapter extends RecyclerView.Adapter<ImageAdapter.ImageViewHolder> {
 
@@ -34,7 +34,7 @@ public class ImageAdapter extends RecyclerView.Adapter<ImageAdapter.ImageViewHol
     public void onBindViewHolder(@NonNull ImageViewHolder holder, int position) {
 
         Glide.with(holder.itemView.getContext())
-                .load(imageUrls.get(position) + "?eo-img.format=webp&eo-img.resize=w/" + ScreenUtil.getDisplayWidth())
+                .load(AppCommonValueUtils.smallImageUrl(imageUrls.get(position)))
                 .into(holder.photoView);
     }
 

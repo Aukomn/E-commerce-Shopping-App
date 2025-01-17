@@ -12,8 +12,8 @@ import com.chad.library.adapter.base.BaseViewHolder;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemcategory.model.CategoryEntity;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.GlideUtils;
-import cn.walmart.app.wemutil.ScreenUtils;
 
 
 public class PrimaryCategoryAdapter extends BaseQuickAdapter<CategoryEntity.CategoryList, BaseViewHolder> {
@@ -32,7 +32,7 @@ public class PrimaryCategoryAdapter extends BaseQuickAdapter<CategoryEntity.Cate
 //                .centerCrop()
 //                .into(imageView);
 
-        Glide.with(mContext).load(item.getPictureUrl() + "?eo-img.format=webp&eo-img.resize=w/" +  ScreenUtils.dp2px(48) )
+        Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(item.getPictureUrl()) )
                 .apply(new RequestOptions()
                         .apply(GlideUtils.circleCrop(12))
                         .error(R.drawable.wem_image_product_placeholder)

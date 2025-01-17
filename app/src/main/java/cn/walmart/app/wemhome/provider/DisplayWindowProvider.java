@@ -1,8 +1,5 @@
 package cn.walmart.app.wemhome.provider;
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getNearestEven;
 import static cn.walmart.app.wemutil.LinkDataUtil.getLinkPageId;
 
 import android.annotation.SuppressLint;
@@ -61,6 +58,7 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ActivityInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.MySpannableString;
@@ -457,7 +455,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 tvTitle.setText("");
 //                Glide.with(ivName).load(bean.getImg()).into(ivName);
                 int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.getScreenWidth() / 4;
-                Glide.with(mContext).load(getImageUrl(bean.getImg(), width))
+                Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(bean.getImg()))
                         .apply(new RequestOptions()
                                 .transform(transformation))
                         .into(ivName);
@@ -543,7 +541,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 ivName.setVisibility(View.VISIBLE);
                 tvTitle.setText("");
                 int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.getScreenWidth() / 2;
-                Glide.with(mContext).load(bean.getImg() + getImageWebpUrl() + width)
+                Glide.with(mContext).load(AppCommonValueUtils.middleImageUrl(bean.getImg()))
                         .apply(new RequestOptions()
                                 .transform(transformation))
                         .into(ivName);
@@ -677,7 +675,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         public void onBindView(BaseViewHolderExt holder, GoodModuleDataBean.ListObj data, int position, int size) {
             setTextPrice(holder.getView(R.id.tvValue), data.getPrice());
             RatioImageView imageView = holder.getView(R.id.ivImage);
-            Glide.with(mContext).load(data.getPicUrl() + getImageUrl() + getNearestEven(ScreenUtil.dp2px(78))).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView);
+            Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(data.getPicUrl())).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView);
             imageView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -736,8 +734,8 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             RatioImageView imageView2 = holder.getView(R.id.ivImage2);
             setTextPrice(holder.getView(R.id.tvValue1), data.getPrice1());
             setTextPrice(holder.getView(R.id.tvValue2), data.getPrice2());
-            Glide.with(mContext).load(data.getPicUrl1() + getImageUrl() + getNearestEven(ScreenUtil.dp2px(78))).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView1);
-            Glide.with(mContext).load(data.getPicUrl2() + getImageUrl() + getNearestEven(ScreenUtil.dp2px(78))).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView2);
+            Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(data.getPicUrl1())).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView1);
+            Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(data.getPicUrl2())).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView2);
             clItem.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {

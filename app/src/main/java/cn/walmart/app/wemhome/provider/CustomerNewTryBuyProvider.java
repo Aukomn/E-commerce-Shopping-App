@@ -1,6 +1,5 @@
 package cn.walmart.app.wemhome.provider;
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
 import static cn.walmart.app.wemutil.AppCommonValueUtils.getRealPirce;
 import static cn.walmart.app.wemutil.AppCommonValueUtils.setTextPriceNoUnit;
 
@@ -54,13 +53,13 @@ import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemhome.adapter.CmsHomeAdapter;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.PriceNewBean;
-import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.OtfUtil;
@@ -72,7 +71,6 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemwidget.HorizontalGridLayoutDecoration;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
-import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -367,9 +365,9 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             if (null != item.getPicUrl() && !"null".equals(item.getPicUrl())) {
                 if (item.getPicRadius() > 0) {
                     RequestOptions options = new RequestOptions().transform(new RoundedCorners(item.getPicRadius()));
-                    Glide.with(mContext).applyDefaultRequestOptions(options).load(item.getPicUrl() + getImageUrl() + width).override(width,width).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
+                    Glide.with(mContext).applyDefaultRequestOptions(options).load(AppCommonValueUtils.smallImageUrl(item.getPicUrl())).override(width,width).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
                 } else {
-                    Glide.with(mContext).load(item.getPicUrl() + getImageUrl() + width).override(width,width).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
+                    Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(item.getPicUrl())).override(width,width).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
                 }
             }
             ImageView ivAddCart = holder.getView(R.id.ivAddBack);

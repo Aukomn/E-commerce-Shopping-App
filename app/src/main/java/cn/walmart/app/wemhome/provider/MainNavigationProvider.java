@@ -1,7 +1,6 @@
 package cn.walmart.app.wemhome.provider;
 
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
 import static cn.walmart.app.wemutil.LinkDataUtil.getLinkPageId;
 
 import android.content.Context;
@@ -40,14 +39,15 @@ import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemmodel.buriedpoint.ActivityInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
-import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.GridItemDecoration;
 import cn.walmart.app.wemwidget.LinkBean;
@@ -99,7 +99,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
         if (bgStyle == 2) {
             String bgImg = data.getBgImg();
             int width = ivBg.getWidth() > 0 ? ivBg.getWidth() : ScreenUtils.getScreenWidth() - ScreenUtils.dp2px(16);
-            Glide.with(mContext).load(bgImg+ getImageWebpUrl() + width).into(ivBg);
+            Glide.with(mContext).load(AppCommonValueUtils.bigImageUrl(bgImg)).into(ivBg);
         } else {
             String bgColor = data.getBgColor();
             if (bgColor.contains("linear-gradient")) {

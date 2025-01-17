@@ -1,8 +1,6 @@
 package cn.walmart.app.wemhome;
 
 import static androidx.recyclerview.widget.RecyclerView.SCROLL_STATE_IDLE;
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
 import static cn.walmart.app.wemutil.PermissionsUtils.necessaryPermissions;
 
 import android.Manifest;
@@ -112,6 +110,7 @@ import cn.walmart.app.wemother.address.viewmodel.AddressViewModel;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.messagecenter.fragment.MessageCenterFragment;
 import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
@@ -119,7 +118,6 @@ import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.PreferenceUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
-import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
@@ -246,7 +244,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     private boolean isFirst;
 
 
-
     public static PlatformHomeFragment newInstance(String id) {
         Bundle args = new Bundle();
         PlatformHomeFragment fragment = new PlatformHomeFragment();
@@ -370,7 +367,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         LinkDataUtil.setReferPath(getPath());
         ImmersionBar.with(this).titleBar(R.id.titleBar).init();
         if (isHomeModel) {
-            BuriedPointUtil.getInstance().addPageViewPoint(isFirst,getPath(), null);
+            BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), null);
             setStatusBarColor();
             if (city_name_style_A != null && !StringUtil.isEmpty(ShareInfo.getInstance().getAddress())) {
                 city_name_style_A.setText(ShareInfo.getInstance().getAddress());
@@ -382,7 +379,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             }
             setRlNewLocationVisible();
         } else {
-            BuriedPointUtil.getInstance().addPageViewPoint(isFirst,getPath(), null);
+            BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), null);
             getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);//黑色
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                 getActivity().getWindow().setStatusBarColor(getActivity().getResources().getColor(R.color.white));
@@ -559,7 +556,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                 }
 
                 if (mContainerRV != null) {
-                    View v = mCmsHomeAdapter.getViewByPosition(mContainerRV,tabsIndex,R.id.rlTabs);
+                    View v = mCmsHomeAdapter.getViewByPosition(mContainerRV, tabsIndex, R.id.rlTabs);
                     /*LinearLayoutManager layoutManager = (LinearLayoutManager) mContainerRV.getLayoutManager();
                     View tabsIndexView = layoutManager.getChildAt(tabsIndex);*/
                     if (v != null) {
@@ -684,6 +681,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
         }
         initRecyclerView();
     }
+
     //骨架屏
     private void startSkeletonScreen() {
         StatusTopBar(true);
@@ -1093,9 +1091,9 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
      */
     @SuppressLint("CheckResult")
     private void getWidgetsInfo(boolean loading, String type, String id) {
-        if (isHomeModel){
+        if (isHomeModel) {
             BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.homePage);
-        }else {
+        } else {
             BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.decorate);
         }
         String cityCode = ShareInfo.getInstance().getCityCode();
@@ -1136,7 +1134,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                         bgHomeTop.setImageResource(R.color.color_transparent);
                     } else {
                         mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
-                        Glide.with(getContext()).load(bgImg+ getImageWebpUrl() + ScreenUtils.getScreenWidth()).into(bgHomeTop);
+                        Glide.with(getContext()).load(AppCommonValueUtils.bigImageUrl(bgImg)).into(bgHomeTop);
                     }
                     setTopViewStyle(false);
                     String bgColor = ReleasePageBeans.getBgColor();
@@ -1284,7 +1282,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             String backgroundImg = templateVariable.getBackgroundImg();
             if (!StringUtil.isEmpty(backgroundImg)) {
                 hasBackgroundImg = true;
-                Glide.with(this).asBitmap().load(backgroundImg+ getImageUrl() + ScreenUtils.getScreenWidth()).into(new SimpleTarget<Bitmap>() {
+                Glide.with(this).asBitmap().load( AppCommonValueUtils.bigImageUrl(backgroundImg)).into(new SimpleTarget<Bitmap>() {
                     @Override
                     public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                         int width = resource.getWidth();
@@ -1452,7 +1450,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                 RequestBuilder<Drawable> requestBuilder = Glide.with(mContext).load(cate.getPic());
                 if (cate.getWidth() > 0) {
                     ViewGroup.LayoutParams params = tabIcon.getLayoutParams();
-                    params.width = cate.getWidth() ;
+                    params.width = cate.getWidth();
 
                 } else {
                     requestBuilder.listener(new RequestListener<>() {
@@ -1470,7 +1468,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                             int imageViewHeight = params.height;
                             cate.setWidth((int) (imageViewHeight * aspectRatio));
 //                            tabs.get(i).setWidth(cate.getWidth());
-                            params.width = cate.getWidth() ;
+                            params.width = cate.getWidth();
                             return false;
                         }
                     });
@@ -1510,7 +1508,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             }
 
             if (!StringUtil.isEmpty(backgroundImg)) {
-                Glide.with(getContext()).asBitmap().load(backgroundImg+ getImageUrl() + ScreenUtils.getScreenWidth()).into(new SimpleTarget<Bitmap>() {
+                Glide.with(getContext()).asBitmap().load(AppCommonValueUtils.bigImageUrl(backgroundImg) ).into(new SimpleTarget<Bitmap>() {
                     @Override
                     public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                         Drawable drawable = new BitmapDrawable(resource);
@@ -1776,7 +1774,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(unreadMsgBaseReq -> {
-                    if(unreadMsgBaseReq.getCode().equals("770012")){
+                    if (unreadMsgBaseReq.getCode().equals("770012")) {
                         AccountHelper.getInstance().emptyLoginData();
                     }
                     if (unreadMsgBaseReq.isSuccess() && unreadMsgBaseReq.getData() != null) {
@@ -1827,13 +1825,13 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
 
     @Override
     public Path getPath() {
-        Path path=super.getPath();
-        if (isHomeModel){
+        Path path = super.getPath();
+        if (isHomeModel) {
             path.path = BuriedPointConstantPath.homePage;
             path.pageName = "首页";
             path.pageId = BuriedPointUtil.getInstance().getHomePageId();
             path.pageUrl = "cn.walmart.app.wemhome.PlatformHomeFragment";
-        }else {
+        } else {
             path.path = BuriedPointConstantPath.decorate;
             path.pageName = "装修活动页";
             path.referPath = BuriedPointConstantPath.homePage;
@@ -1841,7 +1839,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             path.pageId = BuriedPointUtil.getInstance().getContainerPageId();
             path.referPageId = BuriedPointUtil.getInstance().getHomePageId();
             path.pageUrl = "cn.walmart.app.wemhome.HomeContainerFragment";
-            path.referPageUrl="cn.walmart.app.wemhome.PlatformHomeFragment";
+            path.referPageUrl = "cn.walmart.app.wemhome.PlatformHomeFragment";
         }
         return path;
     }
