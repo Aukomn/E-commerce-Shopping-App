@@ -1,6 +1,5 @@
 package cn.walmart.app.wemhome.adapter;
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
 import static cn.walmart.app.wemutil.DrawableUtil.setRadiusBackground;
 import static cn.walmart.app.wemutil.LinkDataUtil.getLinkPageId;
 
@@ -15,7 +14,6 @@ import androidx.annotation.NonNull;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
-import com.google.gson.Gson;
 
 import java.util.ArrayList;
 
@@ -24,11 +22,10 @@ import cn.walmart.app.wemhome.bean.MainNavAdapterBean;
 import cn.walmart.app.wemmodel.buriedpoint.ActivityInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.LinkDataUtil;
-import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 
 /**
@@ -86,7 +83,7 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
         if (item.getIcon()!= null && item.getIcon().isEmpty()){
             Glide.with(mContext).load(mContext.getResources().getDrawable(R.drawable.wem_image_product_placeholder)).into(iv);
         }else {
-            Glide.with(mContext).load(item.getIcon() + getImageWebpUrl() + ScreenUtils.dp2px(50)).into(iv);
+            Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(item.getIcon())).into(iv);
         }
         //曝光埋点
         ParamExt paramExt = new ParamExt();

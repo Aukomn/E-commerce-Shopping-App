@@ -1,8 +1,6 @@
 package cn.walmart.app.wemhome.provider;
 
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
-
 import android.graphics.Bitmap;
 import android.graphics.Matrix;
 import android.text.TextUtils;
@@ -32,6 +30,7 @@ import cn.walmart.app.wemhome.bean.HeatMapDataBean;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
@@ -44,7 +43,7 @@ import cn.walmart.app.wemwidget.LinkBean;
  * 单图，动态点击区域
  */
 public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private final BaseFragment mFragment;
+    private BaseFragment mFragment;
     //背景色
     String pageBgColor;
     private boolean showChoice;
@@ -100,9 +99,9 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
             params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
             params2.height = itemWidth * height / width;
             imageView.setLayoutParams(params2);
-            Glide.with(mFragment).load(bgimgUrl + getImageWebpUrl() + itemWidth).centerCrop().into(imageView);
+            Glide.with(mFragment).load(AppCommonValueUtils.bigImageUrl(bgimgUrl)).centerCrop().into(imageView);
         }else {
-            Glide.with(mFragment).asBitmap().load(bgimgUrl + getImageWebpUrl() + itemWidth).into(new SimpleTarget<Bitmap>() {
+            Glide.with(mFragment).asBitmap().load(AppCommonValueUtils.bigImageUrl(bgimgUrl) ).into(new SimpleTarget<Bitmap>() {
                 @Override
                 public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                     int width = resource.getWidth();
@@ -111,7 +110,7 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
                     params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
                     params2.height = itemWidth * height / width;
                     imageView.setLayoutParams(params2);
-                    Glide.with(mFragment).load(bgimgUrl + getImageWebpUrl() + itemWidth).centerCrop().into(imageView);
+                    Glide.with(mFragment).load(AppCommonValueUtils.bigImageUrl(bgimgUrl)).centerCrop().into(imageView);
                 }
             });
         }

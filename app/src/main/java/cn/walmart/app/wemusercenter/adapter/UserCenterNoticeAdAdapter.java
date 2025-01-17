@@ -1,7 +1,5 @@
 package cn.walmart.app.wemusercenter.adapter;
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,15 +7,13 @@ import android.widget.ImageView;
 
 import androidx.fragment.app.Fragment;
 
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.request.RequestOptions;
 import com.youth.banner.adapter.BannerAdapter;
 
 import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemhome.bean.PictureListBean;
-import cn.walmart.app.wemutil.GlideUtils;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
@@ -51,7 +47,7 @@ public class UserCenterNoticeAdAdapter extends BannerAdapter<PictureListBean, Ba
 //                    .into(imageView);
 
 
-            holder.loadImage(R.id.iv_iamge, fragment.getContext(), data.getImgSrc() + getImageWebpUrl() + ScreenUtils.dp2px(screenWidth));
+            holder.loadImage(R.id.iv_iamge, fragment.getContext(), AppCommonValueUtils.bigImageUrl(data.getImgSrc()));
         }
         if (onClickListener != null) {
             imageView.setTag(data);

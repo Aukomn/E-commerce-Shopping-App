@@ -380,7 +380,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         }
 
         int width = imageView.getWidth() > 0 ? imageView.getWidth() : type == 1 ? ScreenUtils.dp2px(80) : ScreenUtils.dp2px(96);
-        Glide.with(mContext).load(item.picUrl + "?eo-img.format=" + format + "&eo-img.resize=w/" + width)
+        Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(item.picUrl))
                 .apply(new RequestOptions()
                         .transform(transformation)
                         .error(R.drawable.wem_image_product_placeholder)
@@ -422,7 +422,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         if (leftTag != null && leftTag.scriptIconUrl != null) {
             imageView.setVisibility(View.VISIBLE);
             int width = imageView.getWidth() > 0 ? imageView.getWidth() : ScreenUtils.dp2px(36);
-            Glide.with(mContext).load(leftTag.scriptIconUrl + "?eo-img.format=webp&eo-img.resize=w/" + width).centerInside().into(imageView);
+            Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(leftTag.scriptIconUrl)).centerInside().into(imageView);
         } else {
             imageView.setVisibility(View.GONE);
         }
@@ -482,7 +482,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         CategoryProductEntity.ScriptsDTO tag = findTag(item.scripts, 4);
         if (tag != null && tag.scriptIconUrl != null) {
             int width = imageView.getWidth() > 0 ? imageView.getWidth() : ScreenUtils.dp2px(36);
-            Glide.with(mContext).load(tag.scriptIconUrl + "?eo-img.format=webp&eo-img.resize=w/" + width).centerInside().into(imageView);
+            Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(tag.scriptIconUrl)).centerInside().into(imageView);
             imageView.setVisibility(View.VISIBLE);
             return;
         }

@@ -122,7 +122,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     TabAdapterStyle2 mAdapter;  //  tab页签对应adapter
 
     private BaseViewHolderExt mhelper;
-    private final BaseFragment mFragment;
+    private BaseFragment mFragment;
     CmsHomeAdapter cmsHomeAdapter;
     //页签挂件id
     long tabId;
