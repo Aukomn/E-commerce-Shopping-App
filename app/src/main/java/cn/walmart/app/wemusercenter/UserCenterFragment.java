@@ -1338,6 +1338,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
     public void onPositionerSuccess(AddressChangeSuccessEvent event) {
         if (event.getType() == AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS) {
             isPositionerSuccess = true;
+            sequenceId = "";
             smartRefreshLayout.setEnableLoadMore(true);
             mPageNum = 1;
             getUserCenterAdInfo();
@@ -1365,6 +1366,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
             getMoneySaveCardInfo(false);
         }
         mPageNum = 1;
+        sequenceId = "";
         getUserCenterAdInfo();
         refreshCarInfo();
 
