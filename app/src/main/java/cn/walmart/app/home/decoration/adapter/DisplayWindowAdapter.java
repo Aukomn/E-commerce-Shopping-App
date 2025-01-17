@@ -65,8 +65,10 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
     private List<Banner> bannerList;
     private int mPosition;
     private String componentName = "橱窗";
-    public DisplayWindowAdapter(int viewType,List<GoodModuleDataBean.ListObj> goodsList) {
+    public DisplayWindowAdapter(int viewType) {
         super(viewType);
+    }
+    public void setGoodsData(List<GoodModuleDataBean.ListObj> goodsList) {
         mGoodsList = goodsList;
     }
 

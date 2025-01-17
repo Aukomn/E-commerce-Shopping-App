@@ -53,8 +53,10 @@ import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerIte
 public class CouponWidgetAdapter extends DecorationSingleAdapter<PlatformPageMultiItem, EngineViewHolder> {
 
     private List<CouponInfo.CouponItem> mCouponList;
-    public CouponWidgetAdapter(int viewType,List<CouponInfo.CouponItem> dataList) {
+    public CouponWidgetAdapter(int viewType) {
         super(viewType);
+    }
+    public void setGoodsData(List<CouponInfo.CouponItem> dataList) {
         mCouponList = dataList;
     }
 

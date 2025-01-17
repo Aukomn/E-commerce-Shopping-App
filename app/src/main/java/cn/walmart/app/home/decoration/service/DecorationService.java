@@ -8,6 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.home.decoration.adapter.CategoryTabAdapter;
+import cn.walmart.app.home.decoration.adapter.CouponWidgetAdapter;
+import cn.walmart.app.home.decoration.adapter.CustomerNewTryBuyAdapter;
+import cn.walmart.app.home.decoration.adapter.DisplayWindowAdapter;
 import cn.walmart.app.home.decoration.adapter.HotPictureAdapter;
 import cn.walmart.app.home.decoration.adapter.MainNavigationAdapter;
 import cn.walmart.app.home.decoration.adapter.TwoColumnAdapter;
@@ -37,6 +40,18 @@ public class DecorationService {
             case SERVICE_TABS:
                 serviceType = ServiceType.SERVICE_TABS;
                 serviceAdapter = new CategoryTabAdapter(ServiceType.SERVICE_TABS.getItemType());
+                break;
+            case SERVICE_COUPON:
+                serviceType = ServiceType.SERVICE_COUPON;
+                serviceAdapter = new CouponWidgetAdapter(ServiceType.SERVICE_COUPON.getItemType());
+                break;
+            case SERVICE_WINDOW:
+                serviceType = ServiceType.SERVICE_WINDOW;
+                serviceAdapter = new DisplayWindowAdapter(ServiceType.SERVICE_WINDOW.getItemType());
+                break;
+            case SERVICE_NEW_TRY:
+                serviceType = ServiceType.SERVICE_NEW_TRY;
+                serviceAdapter = new CustomerNewTryBuyAdapter(ServiceType.SERVICE_NEW_TRY.getItemType());
                 break;
         }
         initServiceData(list);
