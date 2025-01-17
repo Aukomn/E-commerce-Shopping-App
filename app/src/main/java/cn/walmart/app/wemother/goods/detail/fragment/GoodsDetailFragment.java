@@ -307,13 +307,6 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             } else {
                 startActivity(new Intent(getContext(), LoginActivity.class));
             }
-            getParamExt().setComponent_id("product_details_add_to_cart");
-            getParamExt().setComponent_name("商详页加车");
-
-//            getParamExt().setSpu_id(paramExt.getSpu_id());
-//            getParamExt().setSpu_name(paramExt.getSpu_name());
-
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.name_add_to_cart, BuriedPointConstant.name_add_to_cart, getParamExt(), getPath());
 
         });
         binding.viewCartIcon.setOnClickListener(v -> {
@@ -334,6 +327,14 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onAddCartEvent(AddCartSuccessEvent event) {
         binding.viewCartIcon.startAnimation();
+        getParamExt().setComponent_id("product_details_add_to_cart");
+        getParamExt().setComponent_name("商详页加车");
+
+//            getParamExt().setSpu_id(paramExt.getSpu_id());
+//            getParamExt().setSpu_name(paramExt.getSpu_name());
+
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.name_add_to_cart, BuriedPointConstant.name_add_to_cart, getParamExt(), getPath());
+
         AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), binding.getRoot(), binding.viewCartIcon);
         addToCartAnimator.startAnimation(
                 binding.btnAddCart,
