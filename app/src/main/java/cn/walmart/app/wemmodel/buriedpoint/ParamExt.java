@@ -104,10 +104,10 @@ public class ParamExt {
         this.upc_biztype = upc_biztype;
         this.spu_id = spu_id;
         this.spu_name = spu_name;
-        if (original_price!=null){
+        if (original_price != null) {
             this.original_price = PriceUtils.zHuan2String2(String.valueOf(original_price));
         }
-        if (current_price!=null){
+        if (current_price != null) {
             this.current_price = PriceUtils.zHuan2String2(String.valueOf(current_price));
         }
         this.sort_method = sort_method;
@@ -266,7 +266,7 @@ public class ParamExt {
     }
 
     public void setOriginal_price(Double original_price) {
-        if (original_price!=null){
+        if (original_price != null && original_price != 0) {
             this.original_price = PriceUtils.zHuan2String2(String.valueOf(original_price));
         }
     }
@@ -280,7 +280,7 @@ public class ParamExt {
     }
 
     public void setCurrent_price(Double current_price) {
-        if (current_price!=null){
+        if (current_price != null && current_price != 0) {
             this.current_price = PriceUtils.zHuan2String2(String.valueOf(current_price));
         }
     }
