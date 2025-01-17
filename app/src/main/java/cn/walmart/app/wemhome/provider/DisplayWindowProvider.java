@@ -319,7 +319,6 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                     if (magicCubes.get(i).getDataList() != null && magicCubes.get(i).getDataList().size() > 0) {
                         MagicCubeDataBean magic = magicCubes.get(i).getDataList().get(0);
                         pointList.add(magic);
-                        addPoint(BuriedPointConstant.type_view, i, magic.getTitleName(), magic.getLink());
                     }
                 } else {
                     //移除橱窗
