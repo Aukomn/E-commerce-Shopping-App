@@ -50,7 +50,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
     private boolean isShowConner = true;
     private boolean isShowHer = true;
     private boolean isShowLinePrice = true;
-    private boolean isShowWindow = true;
+    private boolean isShowWindow = false;
     private String btnColor;
     private int layoutIndex;
     private String layoutName;
