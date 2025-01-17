@@ -30,6 +30,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.blankj.utilcode.util.ObjectUtils;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.request.RequestOptions;
 import com.bumptech.glide.request.target.CustomTarget;
@@ -556,7 +557,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             if (isShow) {
                 if (!StringUtil.isEmpty(uri)) {
                     iv.setVisibility(View.VISIBLE);
-                    Glide.with(mContext).load(uri).into(iv);
+                    Glide.with(mContext).load(uri).diskCacheStrategy(DiskCacheStrategy.ALL).into(iv);
                 } else {
                     iv.setVisibility(View.GONE);
                 }

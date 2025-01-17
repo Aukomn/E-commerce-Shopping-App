@@ -26,6 +26,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
@@ -384,11 +385,10 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
     }
 
     private void setImage(ImageView iv, String str) {
-        Glide.with(iv).clear(iv);
         if (TextUtils.isEmpty(str)) {
             iv.setVisibility(View.GONE);
         } else {
-            Glide.with(iv).load(str).into(iv);
+            Glide.with(iv).load(str).diskCacheStrategy(DiskCacheStrategy.ALL).into(iv);
             iv.setVisibility(View.VISIBLE);
         }
     }
