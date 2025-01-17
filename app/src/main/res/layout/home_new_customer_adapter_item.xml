@@ -49,7 +49,6 @@
                         android:id="@+id/ivIconTL"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_weight="4.5"
                         android:scaleType="fitCenter"
                         android:visibility="gone"
                         tools:visibility="visible"/>
@@ -68,7 +67,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="top|end"
-                        android:scaleType="fitXY"
+                        android:scaleType="fitCenter"
                         android:visibility="gone"
                         tools:visibility="visible"/>
                 </FrameLayout>

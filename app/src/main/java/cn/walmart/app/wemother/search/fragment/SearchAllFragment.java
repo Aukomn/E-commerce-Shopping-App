@@ -550,7 +550,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             data.setSpu_id(item.spuId);
             data.setSpu_name(item.spuName);
             data.setRecommend_service(recommendService);
-            data.setOriginal_price(item.strikeThroughPrice == null ? null : item.strikeThroughPrice);
+            data.setOriginal_price(item.strikeThroughPrice);
             data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
             BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_trigger_sku_component, BuriedPointConstant.name_tap_sku_card, data, getPath());
         });
@@ -592,7 +592,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 data.setSpu_id(item.spuId);
                 data.setSpu_name(item.spuName);
                 data.setRecommend_service(recommendService);
-                data.setOriginal_price(item.strikeThroughPrice == null ? null : item.strikeThroughPrice);
+                data.setOriginal_price(item.strikeThroughPrice);
                 data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
                 BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_add_to_cart, BuriedPointConstant.name_add_to_cart, data, getPath());
             });
@@ -725,7 +725,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 }
             }
             refreshLayout.finishLoadMore();
-            new Handler().postDelayed(() ->  getVisiblePosition(), 100);
+            new Handler().postDelayed(() -> getVisiblePosition(), 100);
         });
 
         viewModel.recommendedData.observe(getViewLifecycleOwner(), data -> {
@@ -741,7 +741,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             if (viewModel.isHaveNext) {
                 refreshLayout.finishLoadMore();
             }
-            new Handler().postDelayed(() ->  getVisiblePosition(), 100);
+            new Handler().postDelayed(() -> getVisiblePosition(), 100);
         });
 
         viewModel.defaultDelivery.observe(getViewLifecycleOwner(), data -> {
@@ -831,7 +831,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 data.setSpu_id(item.spuId);
                 data.setSpu_name(item.spuName);
                 data.setRecommend_service(recommendService);
-                data.setOriginal_price(item.strikeThroughPrice == null ? null : item.strikeThroughPrice);
+                data.setOriginal_price(item.strikeThroughPrice);
                 data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
                 BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, data, getPath());
             }

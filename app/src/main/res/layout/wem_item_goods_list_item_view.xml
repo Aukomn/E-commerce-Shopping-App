@@ -44,7 +44,7 @@
                 app:layout_constraintBottom_toBottomOf="@id/line">
                 <FrameLayout
                     android:layout_width="@dimen/dp_0"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_weight="4.5">
                     <ImageView
                         android:id="@+id/ivIconTL"
@@ -62,14 +62,14 @@
 
                 <FrameLayout
                     android:layout_width="@dimen/dp_0"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_weight="4.5">
                     <ImageView
                         android:id="@+id/ivIconTR"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="top|end"
-                        android:scaleType="fitXY"
+                        android:scaleType="fitCenter"
                         android:visibility="gone"
                         tools:visibility="visible"/>
                 </FrameLayout>
