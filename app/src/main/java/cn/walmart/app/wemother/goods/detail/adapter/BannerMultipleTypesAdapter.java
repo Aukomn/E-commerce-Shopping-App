@@ -16,7 +16,6 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemmodel.GoodsBannerBean;
-import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
 
 

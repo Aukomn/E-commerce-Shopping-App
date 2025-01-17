@@ -5,12 +5,13 @@ import android.graphics.Color;
 import androidx.annotation.NonNull;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import cn.walmart.app.R;
-import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import cn.walmart.app.R;
+import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * @author : 张海清

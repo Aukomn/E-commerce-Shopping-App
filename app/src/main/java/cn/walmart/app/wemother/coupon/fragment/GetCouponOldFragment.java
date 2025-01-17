@@ -11,13 +11,6 @@ import androidx.viewpager.widget.ViewPager;
 import com.flyco.tablayout.SlidingTabLayout;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.wemother.coupon.bean.GetCouponNumBean;
-import cn.walmart.app.wemutil.DialogUtil;
-import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -26,6 +19,13 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.wemother.coupon.bean.GetCouponNumBean;
+import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemwidget.adapter.QuickPagerAdapter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

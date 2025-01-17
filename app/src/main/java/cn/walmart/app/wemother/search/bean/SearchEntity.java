@@ -1,9 +1,9 @@
 package cn.walmart.app.wemother.search.bean;
 
-import cn.walmart.app.wemcategory.model.CategoryProductEntity;
-
 import java.io.Serializable;
 import java.util.List;
+
+import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 
 public class SearchEntity implements Serializable {
 

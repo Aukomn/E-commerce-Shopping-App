@@ -15,17 +15,17 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import com.gyf.immersionbar.ImmersionBar;
-import cn.walmart.app.wemutil.VerificationCodeView;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemutil.ToastUtil;
 
 import java.util.HashMap;
 import java.util.Map;
 
 import butterknife.BindView;
+import cn.walmart.app.R;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.VerificationCodeView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

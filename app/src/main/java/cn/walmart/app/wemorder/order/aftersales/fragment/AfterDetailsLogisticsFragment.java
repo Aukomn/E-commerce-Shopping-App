@@ -1,16 +1,13 @@
 package cn.walmart.app.wemorder.order.aftersales.fragment;
 
 import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CALL_PHONE;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
+
 import android.Manifest;
 import android.content.ClipData;
 import android.content.Context;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.text.Html;
-import android.text.Spanned;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
@@ -22,6 +19,7 @@ import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -52,7 +50,6 @@ import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.wemorder.order.aftersales.bean.OrderlogisticsBean;
 import cn.walmart.app.wemorder.orderbean.DeliveryPSListtBean;
 import cn.walmart.app.wemorder.orderbean.LogisticInfoDataBean;

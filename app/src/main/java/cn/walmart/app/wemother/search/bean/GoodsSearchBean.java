@@ -5,12 +5,12 @@ import android.os.Parcelable;
 
 import com.chad.library.adapter.base.entity.MultiItemEntity;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import cn.walmart.app.wemother.shop.bean.DetailPriceBean;
 import cn.walmart.app.wemother.shop.bean.TypeOfOperationBean;
 import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class GoodsSearchBean {
 

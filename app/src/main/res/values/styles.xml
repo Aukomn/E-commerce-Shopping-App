@@ -16,33 +16,6 @@
 
         <item name="android:textColorHint">#888E91</item>
     </style>
-    <style name="sobot_custom_dialog" parent="@android:style/Theme.Dialog">
-        <item name="android:windowFrame">@null</item>
-        <!-- Dialog的windowFrame框为无 -->
-        <item name="android:windowIsFloating">true</item>
-        <!-- 是否漂现在activity上 -->
-        <item name="android:windowIsTranslucent">true</item>
-        <!-- 是否半透明 -->
-        <item name="android:windowNoTitle">true</item>
-        <item name="android:background">@null</item>
-        <item name="android:windowBackground">@android:color/transparent</item>
-        <item name="android:windowContentOverlay">@null</item>
-        <!-- 去除黑色边框的关键设置项 -->
-        <item name="android:backgroundDimEnabled">true</item>
-        <!-- 屏幕背景是否变暗 -->
-        <item name="android:backgroundDimAmount">0.3</item>
-    </style>
-    <style name="AppTheme1" parent="Theme.AppCompat.Light.NoActionBar">
-        <!-- Customize your theme here. -->
-        <!--防止 Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK 白屏-->
-        <item name="android:windowDisablePreview">true</item>
-        <!--标题栏的颜色-->
-        <item name="colorPrimary">@color/black</item>
-        <!--状态栏的颜色-->
-        <item name="colorPrimaryDark">@color/white</item>
-        <!--默认的光标、选中的RadioButton颜色-->
-        <item name="colorAccent">@color/color_ff101b</item>
-    </style>
     <!--设置中间弹出PopupWindow的动画-->
     <style name="anim_popup_centerbar">
         <item name="android:windowEnterAnimation">@anim/popup_centerbar_in</item>
@@ -302,13 +275,6 @@
         <item name="android:windowExitAnimation">@anim/dialog_payview_out</item>
     </style>
 
-    <style name="bottomDialog" parent="@android:style/Theme.Dialog">
-        <item name="android:windowBackground">@android:color/transparent</item>
-        <item name="android:windowNoTitle">true</item>
-        <item name="android:windowFrame">@null</item>
-        <item name="android:windowIsFloating">true</item>
-    </style>
-
     <declare-styleable name="MaxHeightRecyclerView">
         <attr name="maxHeight" format="dimension" />
     </declare-styleable>
@@ -322,19 +288,9 @@
         <item name="android:windowIsFloating">true</item>
     </style>
 
-    <style name="DialogTheme.Sheet" parent="DialogTheme.Base">
-        <item name="android:backgroundDimEnabled">false</item>
-        <item name="android:windowAnimationStyle">@style/DialogSheetAnimation</item>
-    </style>
-
     <style name="DialogFadeAnimation">
         <item name="android:windowEnterAnimation">@android:anim/fade_in</item>
         <item name="android:windowExitAnimation">@android:anim/fade_out</item>
-    </style>
-
-    <style name="DialogSheetAnimation">
-        <item name="android:windowEnterAnimation">@anim/dialog_sheet_enter</item>
-        <item name="android:windowExitAnimation">@anim/dialog_sheet_exit</item>
     </style>
 
     <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">

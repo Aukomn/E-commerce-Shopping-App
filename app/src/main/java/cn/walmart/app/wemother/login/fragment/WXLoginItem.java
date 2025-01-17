@@ -21,12 +21,12 @@ import java.util.HashMap;
 import java.util.Map;
 
 import cn.walmart.app.R;
-import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.event.AuthEvent;
 import cn.walmart.app.wemmodel.event.LoginSuccessEvent;
 import cn.walmart.app.wemother.login.bean.WXAccessTokenBean;
+import cn.walmart.app.wemutil.constant.Constant;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

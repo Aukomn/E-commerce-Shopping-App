@@ -19,7 +19,6 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemmodel.viewmodel.PrivacyViewModel;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.ImageLoaderUtil;
-import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.dialog.PrivacyDialog;
 import cn.walmart.app.wemwidget.keyboad.KeyboardVisibilityObserver;

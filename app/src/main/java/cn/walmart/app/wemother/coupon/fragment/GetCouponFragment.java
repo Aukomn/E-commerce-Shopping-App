@@ -15,20 +15,20 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.wemother.coupon.adapters.CouponsItemNewAdapter;
-import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
-import cn.walmart.app.wemother.coupon.bean.GetCouponListBean;
-import cn.walmart.app.wemother.MyCouponFragment;
-import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
 import java.util.HashMap;
 import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemother.MyCouponFragment;
+import cn.walmart.app.wemother.coupon.adapters.CouponsItemNewAdapter;
+import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
+import cn.walmart.app.wemother.coupon.bean.GetCouponListBean;
+import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

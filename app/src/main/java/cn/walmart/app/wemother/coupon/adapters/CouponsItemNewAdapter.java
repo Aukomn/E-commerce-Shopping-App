@@ -11,14 +11,15 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import cn.walmart.app.R;
-import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
-import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
-import cn.walmart.app.wemutil.DateUtil;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import java.text.DecimalFormat;
 import java.util.List;
+
+import cn.walmart.app.R;
+import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
+import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
+import cn.walmart.app.wemutil.DateUtil;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 /**
  * @author : 李超

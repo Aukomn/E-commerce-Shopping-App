@@ -5,7 +5,6 @@ import android.os.Bundle;
 import androidx.annotation.LayoutRes;
 
 import cn.walmart.app.R;
-
 import me.yokeyword.fragmentation.SupportActivity;
 
 public class LoginMainActivity extends SupportActivity {

@@ -26,10 +26,9 @@ import java.util.Map;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
-import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.launcher.LauncherFragment;
+import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemother.login.bean.EncryptionBean;
-//import cn.walmart.app.utils.PushUtils;
 import cn.walmart.app.wemutil.RSAEncryption;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.dialog.PrivacyPolicyDialog;

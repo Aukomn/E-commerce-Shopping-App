@@ -1,10 +1,7 @@
 package cn.walmart.app.wemother.shop.shopdetails.adapter;
 
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
