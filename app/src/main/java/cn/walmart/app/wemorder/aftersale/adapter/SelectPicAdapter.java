@@ -1,7 +1,5 @@
 package cn.walmart.app.wemorder.aftersale.adapter;
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
-
 import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
 import android.text.TextUtils;
@@ -25,8 +23,6 @@ import com.bumptech.glide.request.RequestOptions;
 import java.util.ArrayList;
 
 import cn.walmart.app.R;
-import cn.walmart.app.wemutil.GlideUtils;
-import cn.walmart.app.wemutil.ScreenUtils;
 
 public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.SelectPicHolder> {
     ArrayList<String> localMedialist =new ArrayList<String>();
@@ -60,7 +56,7 @@ public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.Sele
                   holder.ctl_iv.setVisibility(View.VISIBLE);
                   holder.ly_def.setVisibility(View.GONE);
                   Transformation<Bitmap> transformation = new RoundedCorners(SizeUtils.dp2px(8));
-                  Glide.with(holder.itemView.getContext()).load(localMedia + getImageUrl() + ScreenUtils.dp2px(74))
+                  Glide.with(holder.itemView.getContext()).load(localMedia)
                           .apply(new RequestOptions()
                                   .transform(transformation)
                                   .placeholder(R.drawable.wem_image_product_placeholder))

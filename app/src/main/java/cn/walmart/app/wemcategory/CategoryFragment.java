@@ -201,6 +201,7 @@ public class CategoryFragment extends BaseFragment {
                 LinkBean linkBean = new LinkBean();
                 linkBean.setType("4");
                 linkBean.setData("购物车");
+                LinkDataUtil.setReferPath(getPath());
                 LinkDataUtil.setLinkClick((BaseFragment) getParentFragment(), linkBean);
             });
         });

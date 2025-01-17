@@ -567,6 +567,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
             public void onClick(View v) {
                 PictureListBean pictureEntity = (PictureListBean) v.getTag();
                 if (pictureEntity != null) {
+                    LinkDataUtil.setReferPath(getPath());
                     LinkDataUtil.setLinkClick((BaseFragment) getParentFragment(), pictureEntity.getLink());
                 }
             }
@@ -1314,7 +1315,9 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
             couponListAdapter.setOnItemChildClickListener((adapter, view, position) -> {
                 switch (view.getId()) {
                     case R.id.ll_coupon_item:
-                        ((SupportFragment) getParentFragment()).start(new MoneyCardFragment());
+                        MoneyCardFragment moneyCardFragment = new MoneyCardFragment();
+                        moneyCardFragment.setReferPath(getPath());
+                        ((SupportFragment) getParentFragment()).start(moneyCardFragment);
                         ticketRecycler.scrollToPosition(0);
                         break;
                 }

@@ -16,6 +16,7 @@ import com.chinapay.mobilepayment.global.ResultInfo;
 import com.chinapay.mobilepayment.utils.Utils;
 import com.huawei.hms.framework.common.NetworkUtil;
 import com.tencent.bugly.crashreport.CrashReport;
+import com.zhihu.matisse.Matisse;
 
 import org.greenrobot.eventbus.EventBus;
 import org.json.JSONException;
@@ -34,6 +35,8 @@ import cn.walmart.app.base.receiver.ApplicationLifecycleListener;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemmodel.event.PushEvent;
+import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
+import cn.walmart.app.wemorder.orderbean.LocalMedia;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.ClipboardManagerUtil;
 import cn.walmart.app.wemutil.JiGuangJumpHelper;
@@ -201,22 +204,22 @@ public class MainActivity extends BaseActivity {
         if (data == null || data.getExtras() == null) {
             return;
         }
-//        if (requestCode == Constant.CHOOSE_REQUEST) {
-//            ImageLocalMedia imageLocalMedia = new ImageLocalMedia(true);
-//            List<LocalMedia> localList = new ArrayList<>();
-//            mCurrentSelectedPath = Matisse.obtainPathResult(data);
-//            mCurrentSelecteduri = Matisse.obtainResult(data);
-//            Log.d("====回掉==", "=222=" + mCurrentSelecteduri.size());
-//            for (Uri uripath : mCurrentSelecteduri) {
-//                LocalMedia localMedia = new LocalMedia();
-//                localMedia.setUriPath(uripath);
-//                localMedia.setPath(uripath.getPath());
-//                localList.add(localMedia);
-//            }
-//            imageLocalMedia.setSelectList(localList);
-//            EventBus.getDefault().post(imageLocalMedia);
-//
-//        }
+        if (requestCode == Constant.CHOOSE_REQUEST) {
+            ImageLocalMedia imageLocalMedia = new ImageLocalMedia(true);
+            List<LocalMedia> localList = new ArrayList<>();
+            mCurrentSelectedPath = Matisse.obtainPathResult(data);
+            mCurrentSelecteduri = Matisse.obtainResult(data);
+            Log.d("====回掉==", "=222=" + mCurrentSelecteduri.size());
+            for (Uri uripath : mCurrentSelecteduri) {
+                LocalMedia localMedia = new LocalMedia();
+                localMedia.setUriPath(uripath);
+                localMedia.setPath(uripath.getPath());
+                localList.add(localMedia);
+            }
+            imageLocalMedia.setSelectList(localList);
+            EventBus.getDefault().post(imageLocalMedia);
+
+        }
 
         String pay_result = data.getExtras().getString("pay_result");
         if ("success".equalsIgnoreCase(pay_result)) {

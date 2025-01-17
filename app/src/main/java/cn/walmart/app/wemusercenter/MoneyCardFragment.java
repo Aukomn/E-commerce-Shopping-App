@@ -168,7 +168,7 @@ public class MoneyCardFragment extends BaseFragment {
     private MoneyCardDialogCard dialog;
     private BaseFragment mFragment;
     private boolean isFirst;
-
+    private Path referPath;
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_money_card;
@@ -874,7 +874,17 @@ public class MoneyCardFragment extends BaseFragment {
         Path path=super.getPath();
         path.path= BuriedPointConstantPath.moneySavingCard; // 页面主路径
         path.pageName="省钱卡详情页"; // 页面名称
-//        path.pageId=""; // 页面ID
-        return super.getPath();
+        path.pageUrl = "cn.walmart.app.wemusercenter.MoneyCardFragment";
+        if (referPath != null){
+            path.referPath = referPath.path;
+            path.referPageUrl = referPath.pageUrl;
+            path.referPageId = referPath.pageId;
+            path.referPageName = referPath.pageName;
+        }
+        return path;
+    }
+
+    public void setReferPath(Path path){
+        referPath = path;
     }
 }

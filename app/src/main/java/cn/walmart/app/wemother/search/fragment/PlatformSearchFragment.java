@@ -488,7 +488,7 @@ public class PlatformSearchFragment extends BaseFragment {
                 paramExt.setComponent_id("manual_word_search");
                 paramExt.setComponent_name("手动搜索");
                 paramExt.setKeyword(mKeywordET.getText().toString().trim());
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap__manual_word_search, paramExt, getPath());
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_manual_word_search, paramExt, getPath());
                 break;
         }
     }

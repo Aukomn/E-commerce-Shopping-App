@@ -15,10 +15,13 @@ import org.greenrobot.eventbus.ThreadMode;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.HomeContainerEvent;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 
 public class HomeContainerFragment extends BaseFragment {
-
+    private String pageId;
 
     public static HomeContainerFragment newInstance(String id) {
         HomeContainerFragment fragment = new HomeContainerFragment();
@@ -55,6 +58,7 @@ public class HomeContainerFragment extends BaseFragment {
         super.onLazyInitView(savedInstanceState);
         FragmentTransaction transaction = getChildFragmentManager().beginTransaction();
         assert getArguments() != null;
+        pageId = getArguments().getString("id");
         transaction.replace(R.id.fl_container, PlatformHomeFragment.newInstance(getArguments().getString("id")));
         transaction.commit();
     }
@@ -74,4 +78,13 @@ public class HomeContainerFragment extends BaseFragment {
         pop();
     }
 
+    @Override
+    public Path getPath() {
+        Path path=super.getPath();
+        path.path = BuriedPointConstantPath.decorate;
+        path.pageName = "装修活动页";
+        path.pageId = pageId;
+        path.pageUrl = "cn.walmart.app.wemhome.HomeContainerFragment";
+        return path;
+    }
 }

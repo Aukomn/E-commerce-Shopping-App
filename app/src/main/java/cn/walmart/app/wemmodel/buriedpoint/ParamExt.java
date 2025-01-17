@@ -2,6 +2,8 @@ package cn.walmart.app.wemmodel.buriedpoint;
 
 import java.util.List;
 
+import cn.walmart.app.wemutil.PriceUtils;
+
 public class ParamExt {
     private String component_id;
     private String component_name;
@@ -9,12 +11,10 @@ public class ParamExt {
     private String upc;
     private String upc_name;
     private String upc_index;
-    private Integer upc_type;
     private String upc_biztype;
     private String spu_id;
     private String spu_name;
-    private Double original_price;
-    private Double current_price;
+
     private String sort_method;
     private String cat_id_1;
     private String cat_name_1;
@@ -24,10 +24,8 @@ public class ParamExt {
     private String cat_name_3;
 
 
-    private Integer component_index;
     private String component_title;
     private String element_name;
-    private Integer element_index;
     private String target_path;
     private String target_page_id;
     private List<ActivityInfo> activity_info;
@@ -35,7 +33,6 @@ public class ParamExt {
 
 
     private String tab_1;
-    private Integer tab_1_index;
 
     private RecommendService recommend_service;
 
@@ -48,7 +45,6 @@ public class ParamExt {
 
     private String launch_type;
 
-    private Long stay_time;
 
     private String order_id;
 
@@ -66,6 +62,34 @@ public class ParamExt {
     private String freight_id;
     private String prize_level;
 
+
+//    private Integer element_index;
+//
+//    private Integer component_index;
+//
+//    private Integer tab_1_index;
+//
+//    private Long stay_time;
+//
+//    private Double original_price;
+//    private Double current_price;
+//private Integer upc_type;
+
+
+    private String upc_type;
+
+    private String element_index;
+
+    private String component_index;
+
+    private String tab_1_index;
+
+    private String stay_time;
+
+    private String original_price;
+    private String current_price;
+
+
     public ParamExt() {
     }
 
@@ -76,12 +100,16 @@ public class ParamExt {
         this.upc = upc;
         this.upc_name = upc_name;
         this.upc_index = upc_index;
-        this.upc_type = upc_type;
+        this.upc_type = String.valueOf(upc_type);
         this.upc_biztype = upc_biztype;
         this.spu_id = spu_id;
         this.spu_name = spu_name;
-        this.original_price = original_price;
-        this.current_price = current_price;
+        if (original_price!=null){
+            this.original_price = PriceUtils.zHuan2String2(String.valueOf(original_price));
+        }
+        if (current_price!=null){
+            this.current_price = PriceUtils.zHuan2String2(String.valueOf(current_price));
+        }
         this.sort_method = sort_method;
         this.recommend_service = recommend_service;
         this.cat_id_1 = cat_id_1;
@@ -197,11 +225,15 @@ public class ParamExt {
         this.upc_index = upc_index;
     }
 
-    public Integer getUpc_type() {
+    public String getUpc_type() {
         return upc_type;
     }
 
     public void setUpc_type(Integer upc_type) {
+        this.upc_type = String.valueOf(upc_type);
+    }
+
+    public void setUpc_type(String upc_type) {
         this.upc_type = upc_type;
     }
 
@@ -229,19 +261,31 @@ public class ParamExt {
         this.spu_name = spu_name;
     }
 
-    public Double getOriginal_price() {
+    public String getOriginal_price() {
         return original_price;
     }
 
     public void setOriginal_price(Double original_price) {
+        if (original_price!=null){
+            this.original_price = PriceUtils.zHuan2String2(String.valueOf(original_price));
+        }
+    }
+
+    public void setOriginal_price(String original_price) {
         this.original_price = original_price;
     }
 
-    public Double getCurrent_price() {
+    public String getCurrent_price() {
         return current_price;
     }
 
     public void setCurrent_price(Double current_price) {
+        if (current_price!=null){
+            this.current_price = PriceUtils.zHuan2String2(String.valueOf(current_price));
+        }
+    }
+
+    public void setCurrent_price(String current_price) {
         this.current_price = current_price;
     }
 
@@ -302,12 +346,12 @@ public class ParamExt {
         this.cat_name_3 = cat_name_3;
     }
 
-    public Integer getComponent_index() {
+    public String getComponent_index() {
         return component_index;
     }
 
     public void setComponent_index(Integer component_index) {
-        this.component_index = component_index;
+        this.component_index = String.valueOf(component_index);
     }
 
     public String getComponent_title() {
@@ -326,12 +370,12 @@ public class ParamExt {
         this.element_name = element_name;
     }
 
-    public Integer getElement_index() {
+    public String getElement_index() {
         return element_index;
     }
 
     public void setElement_index(Integer element_index) {
-        this.element_index = element_index;
+        this.element_index = String.valueOf(element_index);
     }
 
     public String getTarget_path() {
@@ -374,12 +418,12 @@ public class ParamExt {
         this.tab_1 = tab_1;
     }
 
-    public Integer getTab_1_index() {
+    public String getTab_1_index() {
         return tab_1_index;
     }
 
     public void setTab_1_index(Integer tab_1_index) {
-        this.tab_1_index = tab_1_index;
+        this.tab_1_index = String.valueOf(tab_1_index);
     }
 
     public RecommendService getRecommend_service() {
@@ -430,12 +474,13 @@ public class ParamExt {
         this.launch_type = launch_type;
     }
 
-    public Long getStay_time() {
+    public String getStay_time() {
         return stay_time;
     }
 
+
     public void setStay_time(Long stay_time) {
-        this.stay_time = stay_time;
+        this.stay_time = String.valueOf(stay_time);
     }
 
     public String getOrder_id() {

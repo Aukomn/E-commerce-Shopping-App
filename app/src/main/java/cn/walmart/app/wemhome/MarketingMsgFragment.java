@@ -82,6 +82,7 @@ public class MarketingMsgFragment extends BaseMsgFragment {
                 String orderId2 = orderData2[1];
                 linkBean.setData(item.t.h5Url+"?hermesId="+orderId2);
                 linkBean.setType("1");
+                LinkDataUtil.setReferPath(getPath());
                 LinkDataUtil.setLinkClick(MarketingMsgFragment.this, linkBean);
 
                 break;

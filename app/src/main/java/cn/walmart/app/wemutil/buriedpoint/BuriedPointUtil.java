@@ -340,7 +340,7 @@ public class BuriedPointUtil {
     private boolean isErrorPoint(BuriedPoint buriedPoint) {
         if (buriedPoint.paramExt != null
                 && buriedPoint.paramExt.getStay_time() != null
-                && buriedPoint.paramExt.getStay_time() == 0) {
+                && buriedPoint.paramExt.getStay_time().equals("0")) {
             return true;
         }
         return false;
