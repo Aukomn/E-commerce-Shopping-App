@@ -1222,12 +1222,12 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
         tvCardNum.setTypeface(OtfUtil.getBogleBold());
         boolean isLogin = AccountHelper.getInstance().isLogin();
         //开卡状态 0.未开过卡 1.未过期  2.即将过期（7天内） 3.已过期30天内  4.已过期30天以上
+        int cardStatus = cardBean.getCardStatus();
         if (!isLogin) {
             mTvMoneyCard.setTextColor(getResources().getColor(R.color.white));
             mTvMoneyCard.setText("注册即送超值省钱卡 每月可用" + cardBean.getCouponTotalNum() + "张券");
             mTvMoneyCard.setBackground(null);
         } else {
-            int cardStatus = cardBean.getCardStatus();
             int isSave = cardBean.getIsSave();//是否省钱 1.已省  0：未省
             switch (cardStatus) {
                 case 0:
@@ -1278,12 +1278,15 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                     break;
             }
         }
-        if (cardBean.getCurrentDetail() != null && cardBean.getCurrentDetail().getInterests() != null) {
-            bindBuyCouponAction(cardBean.getCurrentDetail().getInterests());
-        } else if (cardBean.getToApplyDetail() != null && cardBean.getToApplyDetail().getInterests() != null) {
-            bindBuyCouponAction(cardBean.getToApplyDetail().getInterests());
+        if (cardStatus == 0 || cardStatus == 3 || cardStatus == 4){
+            if (cardBean.getToApplyDetail() != null && cardBean.getToApplyDetail().getInterests() != null) {
+                bindBuyCouponAction(cardBean.getToApplyDetail().getInterests());
+            }
+        }else {
+            if (cardBean.getCurrentDetail() != null && cardBean.getCurrentDetail().getInterests() != null) {
+                bindBuyCouponAction(cardBean.getCurrentDetail().getInterests());
+            }
         }
-
     }
 
     /**
