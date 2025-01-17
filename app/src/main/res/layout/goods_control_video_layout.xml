@@ -64,7 +64,7 @@
         android:layout_marginBottom="@dimen/dp_7"
         android:contentDescription="@string/app_name"
         android:padding="@dimen/dp_5"
-        android:src="@mipmap/icon_sound_off"
+        android:src="@mipmap/icon_sound_on"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

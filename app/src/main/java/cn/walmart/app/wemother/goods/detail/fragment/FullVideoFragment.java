@@ -111,7 +111,8 @@ public class FullVideoFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        binding.player.start();
+//        binding.player.start();
+        binding.player.startPlayLogic();
     }
 
     @Override

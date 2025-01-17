@@ -99,9 +99,9 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
             params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
             params2.height = itemWidth * height / width;
             imageView.setLayoutParams(params2);
-            Glide.with(mFragment).load(AppCommonValueUtils.bigImageUrl(bgimgUrl)).centerCrop().into(imageView);
+            Glide.with(mFragment).load(AppCommonValueUtils.bigWebpImageUrl(bgimgUrl)).centerCrop().into(imageView);
         }else {
-            Glide.with(mFragment).asBitmap().load(AppCommonValueUtils.bigImageUrl(bgimgUrl) ).into(new SimpleTarget<Bitmap>() {
+            Glide.with(mFragment).asBitmap().load(AppCommonValueUtils.bigWebpImageUrl(bgimgUrl) ).into(new SimpleTarget<Bitmap>() {
                 @Override
                 public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                     int width = resource.getWidth();
@@ -110,7 +110,7 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
                     params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
                     params2.height = itemWidth * height / width;
                     imageView.setLayoutParams(params2);
-                    Glide.with(mFragment).load(AppCommonValueUtils.bigImageUrl(bgimgUrl)).centerCrop().into(imageView);
+                    Glide.with(mFragment).load(AppCommonValueUtils.bigWebpImageUrl(bgimgUrl)).centerCrop().into(imageView);
                 }
             });
         }

@@ -719,7 +719,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         Path path = super.getPath();
         path.pageUrl = getClass().getName();
         path.path = BuriedPointConstantPath.couponGoods;
-        path.pageId = StringUtil.isEmpty(storeId) ? promotionId : storeId;
+        path.pageId = StringUtil.isEmpty(promotionId) ? storeId : promotionId;
         path.pageName = "凑单页";
         return path;
     }
