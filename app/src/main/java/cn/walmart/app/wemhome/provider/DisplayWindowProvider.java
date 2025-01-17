@@ -319,7 +319,6 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                     if (magicCubes.get(i).getDataList() != null && magicCubes.get(i).getDataList().size() > 0) {
                         MagicCubeDataBean magic = magicCubes.get(i).getDataList().get(0);
                         pointList.add(magic);
-                        addPoint(BuriedPointConstant.type_view, i, magic.getTitleName(), magic.getLink());
                     }
                 } else {
                     //移除橱窗
@@ -541,7 +540,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 ivName.setVisibility(View.VISIBLE);
                 tvTitle.setText("");
                 int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.getScreenWidth() / 2;
-                Glide.with(mContext).load(AppCommonValueUtils.middleImageUrl(bean.getImg()))
+                Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(bean.getImg()))
                         .apply(new RequestOptions()
                                 .transform(transformation))
                         .into(ivName);
