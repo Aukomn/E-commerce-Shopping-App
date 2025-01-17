@@ -149,14 +149,6 @@ public class CategoryFragment extends BaseFragment {
     }
 
     @Override
-    public void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        ParamExt paramExt = new ParamExt();
-        paramExt.setFrom(showBack ? "categoryTab" : "element");//用户点击底部tab进入分类页：categoryTab，从资源位进入分类页：element
-        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
-    }
-
-    @Override
     public void onLazyInitView(Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
         if (showBack) {
@@ -1129,7 +1121,7 @@ public class CategoryFragment extends BaseFragment {
         }
 
         ParamExt paramExt = new ParamExt();
-        paramExt.setFrom(showBack ? "categoryTab" : "element");//用户点击底部tab进入分类页：categoryTab，从资源位进入分类页：element
+        paramExt.setFrom(showBack ? "element" : "categoryTab");//用户点击底部tab进入分类页：categoryTab，从资源位进入分类页：element
         BuriedPointUtil.getInstance().addPageViewPoint(false, getPath(), paramExt);
     }
 
@@ -1147,7 +1139,7 @@ public class CategoryFragment extends BaseFragment {
         super.onSupportInvisible();
 
         ParamExt paramExt = new ParamExt();
-        paramExt.setFrom(showBack ? "categoryTab" : "element");//用户点击底部tab进入分类页：categoryTab，从资源位进入分类页：element
+        paramExt.setFrom(showBack ? "element" : "categoryTab");//用户点击底部tab进入分类页：categoryTab，从资源位进入分类页：element
         BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), paramExt);
     }
 
