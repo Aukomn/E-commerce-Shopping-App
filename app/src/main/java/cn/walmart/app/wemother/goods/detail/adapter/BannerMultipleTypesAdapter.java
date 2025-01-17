@@ -1,13 +1,18 @@
 package cn.walmart.app.wemother.goods.detail.adapter;
 
 import android.content.Context;
+import android.graphics.drawable.Drawable;
 import android.util.SparseArray;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.request.target.CustomTarget;
+import com.bumptech.glide.request.transition.Transition;
 import com.youth.banner.adapter.BannerAdapter;
 import com.youth.banner.util.BannerUtils;
 
@@ -24,12 +29,14 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
     private final SparseArray<RecyclerView.ViewHolder> vHMap = new SparseArray<>();
     private final List<GoodsBannerBean> list;
     private final OnVideoClickListener fullWindowsListener;
+    private boolean isMiddle;
 
-    public BannerMultipleTypesAdapter(Context context, List<GoodsBannerBean> list, OnVideoClickListener fullWindowsListener) {
+    public BannerMultipleTypesAdapter(Context context, List<GoodsBannerBean> list, OnVideoClickListener fullWindowsListener, boolean isMiddle) {
         super(list);
         this.list = list;
         this.context = context;
         this.fullWindowsListener = fullWindowsListener;
+        this.isMiddle = isMiddle;
     }
 
     @Override
@@ -60,12 +67,40 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
             vHMap.append(position, videoHolder);
         } else {
             BannerImageHolder imageHolder = (BannerImageHolder) holder;
-            Glide.with(imageHolder.imageView)
-                    .load(AppCommonValueUtils.bigImageUrl(data.pictureUrl))
-                    .placeholder(R.drawable.ic_goods_detail_default_svg)
-                    .error(R.drawable.ic_goods_detail_default_svg)
-                    .centerCrop()
-                    .into(imageHolder.imageView);
+            if (position == 0) {
+                Glide.with(imageHolder.imageView)
+                        .load(isMiddle?AppCommonValueUtils.middleImageUrl(data.pictureUrl):AppCommonValueUtils.smallImageUrl(data.pictureUrl))
+                        .placeholder(R.drawable.ic_goods_detail_default_svg)
+                        .error(R.drawable.ic_goods_detail_default_svg)
+                        .centerCrop()
+                        .into(new CustomTarget<Drawable>() {
+                            @Override
+                            public void onResourceReady(@NonNull Drawable resource, @Nullable Transition<? super Drawable> transition) {
+                                imageHolder.imageView.setImageDrawable(resource);
+                                Glide.with(imageHolder.imageView)
+                                        .load(AppCommonValueUtils.bigImageUrl(data.pictureUrl))
+                                        .error(R.drawable.ic_goods_detail_default_svg)
+                                        .centerCrop()
+                                        .into(imageHolder.imageView);
+                            }
+
+                            @Override
+                            public void onLoadCleared(@Nullable Drawable placeholder) {
+
+                            }
+                        });
+
+
+                ;
+            } else {
+                Glide.with(imageHolder.imageView)
+                        .load(AppCommonValueUtils.bigImageUrl(data.pictureUrl))
+                        .placeholder(R.drawable.ic_goods_detail_default_svg)
+                        .error(R.drawable.ic_goods_detail_default_svg)
+                        .centerCrop()
+                        .into(imageHolder.imageView);
+            }
+
 
             vHMap.append(position, imageHolder);
         }

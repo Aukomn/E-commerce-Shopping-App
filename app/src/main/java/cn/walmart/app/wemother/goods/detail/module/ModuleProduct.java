@@ -51,6 +51,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.LayoutStandardImageItemBinding;
 import cn.walmart.app.databinding.ModuleProductBinding;
+import cn.walmart.app.wemhome.PlatformHomeFragment;
 import cn.walmart.app.wemmodel.GoodsBannerBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.goods.detail.adapter.BannerMultipleTypesAdapter;
@@ -67,6 +68,7 @@ import cn.walmart.app.wemother.goods.detail.widget.ImageNumIndicator;
 import cn.walmart.app.wemother.goods.detail.widget.StandardBottomSheet;
 import cn.walmart.app.wemother.goods.detail.widget.VideoNumIndicator;
 import cn.walmart.app.wemother.shop.bean.MerchantProductBean;
+import cn.walmart.app.wemusercenter.UserCenterFragment;
 import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.MoneyTextUtils;
@@ -76,6 +78,7 @@ import cn.walmart.app.wemutil.ThreadUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.listener.OnSimplePageChangeListener;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
+import me.yokeyword.fragmentation.ISupportFragment;
 
 public class ModuleProduct {
 
@@ -200,10 +203,14 @@ public class ModuleProduct {
             }
 
             maxPictureCount += videoCount;
-
+            ISupportFragment iSupportFragment= fragment.getPreFragment();
+            boolean isMiddle=false;
+            if (iSupportFragment instanceof PlatformHomeFragment || iSupportFragment instanceof UserCenterFragment){
+                isMiddle=true;
+            }
             Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
             List<GoodsBannerBean> goodsBannerBeanList = list.stream().limit(maxPictureCount).collect(Collectors.toList());
-            BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list, this::videoFullWindows);
+            BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list, this::videoFullWindows,isMiddle);
             banner.setAdapter(adapter);
 
 
