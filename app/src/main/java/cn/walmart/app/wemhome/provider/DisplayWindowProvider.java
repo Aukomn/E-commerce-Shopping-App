@@ -540,7 +540,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 ivName.setVisibility(View.VISIBLE);
                 tvTitle.setText("");
                 int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.getScreenWidth() / 2;
-                Glide.with(mContext).load(AppCommonValueUtils.middleImageUrl(bean.getImg()))
+                Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(bean.getImg()))
                         .apply(new RequestOptions()
                                 .transform(transformation))
                         .into(ivName);
