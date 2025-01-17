@@ -98,7 +98,7 @@ public class MarketingMsgFragment extends BaseMsgFragment {
     public Path getPath() {
         Path path=super.getPath();
         path.path= BuriedPointConstantPath.campaignMessage; // 页面主路径
-        path.pageName=getString(R.string.msg_of_order); // 页面名称
+        path.pageName="营销活动"; // 页面名称
         path.pageId=""; // 页面ID
         return path;
     }
