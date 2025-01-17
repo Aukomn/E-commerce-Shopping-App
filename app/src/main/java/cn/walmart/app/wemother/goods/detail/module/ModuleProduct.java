@@ -42,6 +42,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -201,8 +202,19 @@ public class ModuleProduct {
             maxPictureCount += videoCount;
 
             Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
-            BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list.stream().limit(maxPictureCount).collect(Collectors.toList()), this::videoFullWindows);
+            List<GoodsBannerBean> goodsBannerBeanList = list.stream().limit(maxPictureCount).collect(Collectors.toList());
+            BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list, this::videoFullWindows);
             banner.setAdapter(adapter);
+
+
+            for (GoodsBannerBean goodsBannerBean : goodsBannerBeanList) {
+                if (goodsBannerBean.type != 7) {
+                    Glide.with(fragment.getContext())
+                            .load(AppCommonValueUtils.bigImageUrl(goodsBannerBean.pictureUrl))
+                            .preload();
+                }
+            }
+
 
             banner.removeIndicator();
             if (videoCount > 0) {
@@ -227,14 +239,14 @@ public class ModuleProduct {
                     @Override
                     public void onPageSelected(int position) {
                         super.onPageSelected(position);
-                        resetPlayer( adapter, position);
+                        resetPlayer(adapter, position);
                     }
 
                     @Override
                     public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
                         super.onPageScrolled(position, positionOffset, positionOffsetPixels);
                         if (isFirst && position == 0) {
-                            resetPlayer( adapter, position);
+                            resetPlayer(adapter, position);
                         }
 
                     }

@@ -86,6 +86,12 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
     public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
         Timber.i("onActivityCreated：%s", activity.getClass().getSimpleName());
         activityStack.add(activity);
+
+        ParamExt paramExt=new ParamExt();
+        paramExt.setLaunch_type(from);
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_launch, BuriedPointConstant.app_launch, paramExt, null);
+
+        startTime=System.currentTimeMillis();
     }
 
     @Override
@@ -108,14 +114,6 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
 
         Timber.d("PreActivity:" + preActivity);
         Timber.d("CurrActivity:" + currActivity);
-
-
-        ParamExt paramExt=new ParamExt();
-        paramExt.setLaunch_type(from);
-
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_launch, BuriedPointConstant.app_launch, paramExt, null);
-
-        startTime=System.currentTimeMillis();
 
     }
 

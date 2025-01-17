@@ -210,6 +210,7 @@ public class App extends Application {
     private void installPoint() {
         String version = CacheUtil.loadPrefsString(this, Constant.prefs.KEY_APP_VERSION, "");
         if (TextUtils.isEmpty(version)) {
+            CacheUtil.savePrefs(this, Constant.prefs.KEY_APP_VERSION, AppUtil.getAppVersionName(this));
             ParamExt paramExt=new ParamExt();
             paramExt.setInstall_type("first");
             BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_install
