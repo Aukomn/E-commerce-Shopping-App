@@ -87,7 +87,7 @@ public class RetrofitClient {
         if (Constant.Env.QA.equals(BuildConfig.FLAVOR)){
             path="https://aloha-qa.walmartmobile.cn/";
         }else {
-            path="https://aloha.walmartmobile.cn/";
+//            path="https://aloha.walmartmobile.cn/";
         }
 
         MediaType mediaType = MediaType.get("application/json; charset=utf-8");
