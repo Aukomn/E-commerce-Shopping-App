@@ -530,29 +530,31 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             if (item == null || item.mpId == null) {
                 return;
             }
-            GoodsDetailFragment.startFragment(this, String.valueOf(item.mpId));
-            RecommendService recommendService = new RecommendService();
-            if (item.recommendService != null) {
-                recommendService.setAlg_id(item.recommendService.algId);
-                recommendService.setRequest_id(item.recommendService.requestId);
-                recommendService.setTrace_id(item.recommendService.traceId);
+            if (item.isRecommendedType == 0) {
+                GoodsDetailFragment.startFragment(this, String.valueOf(item.mpId));
+                RecommendService recommendService = new RecommendService();
+                if (item.recommendService != null) {
+                    recommendService.setAlg_id(item.recommendService.algId);
+                    recommendService.setRequest_id(item.recommendService.requestId);
+                    recommendService.setTrace_id(item.recommendService.traceId);
+                }
+                ParamExt data = new ParamExt();
+                data.setComponent_id("search_goods_result");
+                data.setComponent_name("商品搜索结果");
+                data.setKeyword(mKeyword);
+                data.setSearch_type(searchType);//manual
+                data.setUpc(item.code);
+                data.setUpc_name(item.mpName);
+                data.setUpc_index(String.valueOf(position + 1));
+                data.setUpc_type(item.deliveryType);
+                data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
+                data.setSpu_id(item.spuId);
+                data.setSpu_name(item.spuName);
+                data.setRecommend_service(recommendService);
+                data.setOriginal_price(item.strikeThroughPrice);
+                data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_trigger_sku_component, BuriedPointConstant.name_tap_sku_card, data, getPath());
             }
-            ParamExt data = new ParamExt();
-            data.setComponent_id("search_goods_result");
-            data.setComponent_name("商品搜索结果");
-            data.setKeyword(mKeyword);
-            data.setSearch_type(searchType);//manual
-            data.setUpc(item.code);
-            data.setUpc_name(item.mpName);
-            data.setUpc_index(String.valueOf(position + 1));
-            data.setUpc_type(item.deliveryType);
-            data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
-            data.setSpu_id(item.spuId);
-            data.setSpu_name(item.spuName);
-            data.setRecommend_service(recommendService);
-            data.setOriginal_price(item.strikeThroughPrice);
-            data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_trigger_sku_component, BuriedPointConstant.name_tap_sku_card, data, getPath());
         });
         mAdapter.setOnAddShoppingListener((item, position) -> {
             AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
@@ -572,29 +574,30 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                         () -> detailsViewModel.addCart(SearchAllFragment.this, params),
                         AddToCartAnimator.TYPE_SEARCH
                 );
-
-                RecommendService recommendService = new RecommendService();
-                if (item.recommendService != null) {
-                    recommendService.setAlg_id(item.recommendService.algId);
-                    recommendService.setRequest_id(item.recommendService.requestId);
-                    recommendService.setTrace_id(item.recommendService.traceId);
+                if (item.isRecommendedType == 0) {
+                    RecommendService recommendService = new RecommendService();
+                    if (item.recommendService != null) {
+                        recommendService.setAlg_id(item.recommendService.algId);
+                        recommendService.setRequest_id(item.recommendService.requestId);
+                        recommendService.setTrace_id(item.recommendService.traceId);
+                    }
+                    ParamExt data = new ParamExt();
+                    data.setComponent_id("search_goods_result");
+                    data.setComponent_name("商品搜索结果");
+                    data.setKeyword(mKeyword);
+                    data.setSearch_type(searchType);
+                    data.setUpc(item.code);
+                    data.setUpc_name(item.mpName);
+                    data.setUpc_index(String.valueOf(position + 1));
+                    data.setUpc_type(item.deliveryType);
+                    data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
+                    data.setSpu_id(item.spuId);
+                    data.setSpu_name(item.spuName);
+                    data.setRecommend_service(recommendService);
+                    data.setOriginal_price(item.strikeThroughPrice);
+                    data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
+                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_add_to_cart, BuriedPointConstant.name_add_to_cart, data, getPath());
                 }
-                ParamExt data = new ParamExt();
-                data.setComponent_id("search_goods_result");
-                data.setComponent_name("商品搜索结果");
-                data.setKeyword(mKeyword);
-                data.setSearch_type(searchType);
-                data.setUpc(item.code);
-                data.setUpc_name(item.mpName);
-                data.setUpc_index(String.valueOf(position + 1));
-                data.setUpc_type(item.deliveryType);
-                data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
-                data.setSpu_id(item.spuId);
-                data.setSpu_name(item.spuName);
-                data.setRecommend_service(recommendService);
-                data.setOriginal_price(item.strikeThroughPrice);
-                data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_add_to_cart, BuriedPointConstant.name_add_to_cart, data, getPath());
             });
         });
 
@@ -741,7 +744,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             if (viewModel.isHaveNext) {
                 refreshLayout.finishLoadMore();
             }
-            new Handler().postDelayed(() -> getVisiblePosition(), 100);
+//            new Handler().postDelayed(() -> getVisiblePosition(), 100);
         });
 
         viewModel.defaultDelivery.observe(getViewLifecycleOwner(), data -> {
@@ -811,29 +814,30 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         if (firstVisibleItemPosition > -1 && firstVisibleItemPosition < lastVisibleItemPosition && lastVisibleItemPosition < mAdapter.getItemCount()) {
             for (int position = firstVisibleItemPosition; position < lastVisibleItemPosition; position++) {
                 CategoryProductEntity item = mAdapter.getItem(position);
-
-                RecommendService recommendService = new RecommendService();
-                if (item.recommendService != null) {
-                    recommendService.setAlg_id(item.recommendService.algId);
-                    recommendService.setRequest_id(item.recommendService.requestId);
-                    recommendService.setTrace_id(item.recommendService.traceId);
+                if (item.isRecommendedType == 0) {
+                    RecommendService recommendService = new RecommendService();
+                    if (item.recommendService != null) {
+                        recommendService.setAlg_id(item.recommendService.algId);
+                        recommendService.setRequest_id(item.recommendService.requestId);
+                        recommendService.setTrace_id(item.recommendService.traceId);
+                    }
+                    ParamExt data = new ParamExt();
+                    data.setComponent_id("search_goods_result");
+                    data.setComponent_name("商品搜索结果");
+                    data.setKeyword(mKeyword);
+                    data.setSearch_type(searchType);//"manual"
+                    data.setUpc(item.code);
+                    data.setUpc_name(item.mpName);
+                    data.setUpc_index(String.valueOf(position + 1));
+                    data.setUpc_type(item.deliveryType);
+                    data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
+                    data.setSpu_id(item.spuId);
+                    data.setSpu_name(item.spuName);
+                    data.setRecommend_service(recommendService);
+                    data.setOriginal_price(item.strikeThroughPrice);
+                    data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
+                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, data, getPath());
                 }
-                ParamExt data = new ParamExt();
-                data.setComponent_id("search_goods_result");
-                data.setComponent_name("商品搜索结果");
-                data.setKeyword(mKeyword);
-                data.setSearch_type(searchType);//"manual"
-                data.setUpc(item.code);
-                data.setUpc_name(item.mpName);
-                data.setUpc_index(String.valueOf(position + 1));
-                data.setUpc_type(item.deliveryType);
-                data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
-                data.setSpu_id(item.spuId);
-                data.setSpu_name(item.spuName);
-                data.setRecommend_service(recommendService);
-                data.setOriginal_price(item.strikeThroughPrice);
-                data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, data, getPath());
             }
         }
     }

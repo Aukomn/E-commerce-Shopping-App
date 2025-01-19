@@ -25,6 +25,7 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public String subtitle;
     public String picUrl;
     public Integer type;
+    public Integer isRecommendedType;
     public Long brandId;
     public String brandName;
     public Long categoryId;

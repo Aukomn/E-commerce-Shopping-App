@@ -435,13 +435,13 @@ public class CategoryFragment extends BaseFragment {
             threeCategoryAdapter.setNewData(null);
             mViewModel.getNextLevelCateList(CategoryFragment.this, id);
 
-            ParamExt paramExt = new ParamExt();
-            paramExt.setComponent_id("category1");
-            paramExt.setComponent_name("一级分类");
-            paramExt.setCat_id_1(String.valueOf(id));
-            paramExt.setCat_name_1(primaryCategoryAdapter.getItem(position).getName());
-
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category1, paramExt, getPath());
+//            ParamExt paramExt = new ParamExt();
+//            paramExt.setComponent_id("category1");
+//            paramExt.setComponent_name("一级分类");
+//            paramExt.setCat_id_1(String.valueOf(id));
+//            paramExt.setCat_name_1(primaryCategoryAdapter.getItem(position).getName());
+//
+//            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category1, paramExt, getPath());
         });
     }
 
@@ -491,15 +491,15 @@ public class CategoryFragment extends BaseFragment {
 
                 BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
 
-                ParamExt paramExt = new ParamExt();
-                paramExt.setComponent_id("category2");
-                paramExt.setComponent_name("二级分类");
-                paramExt.setCat_id_1(String.valueOf(primaryCategoryAdapter.getItem(position).getId()));
-                paramExt.setCat_name_1(primaryCategoryAdapter.getItem(position).getName());
-                paramExt.setCat_id_2(String.valueOf(id == 0 ? "recommendGoods" : id));
-                paramExt.setCat_name_2(secondaryCategoryAdapter.getItem(position).getName());
-
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category2, paramExt, getPath());
+//                ParamExt paramExt = new ParamExt();
+//                paramExt.setComponent_id("category2");
+//                paramExt.setComponent_name("二级分类");
+//                paramExt.setCat_id_1(String.valueOf(primaryCategoryAdapter.getItem(position).getId()));
+//                paramExt.setCat_name_1(primaryCategoryAdapter.getItem(position).getName());
+//                paramExt.setCat_id_2(String.valueOf(id == 0 ? "recommendGoods" : id));
+//                paramExt.setCat_name_2(secondaryCategoryAdapter.getItem(position).getName());
+//
+//                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category2, paramExt, getPath());
                 return;
             }
 
@@ -549,17 +549,17 @@ public class CategoryFragment extends BaseFragment {
             BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
 
 
-            ParamExt paramExt = new ParamExt();
-            paramExt.setComponent_id("category3");
-            paramExt.setComponent_name("三级分类");
-            paramExt.setCat_id_1(String.valueOf(primaryCategoryAdapter.getItem(position).getId()));
-            paramExt.setCat_name_1(primaryCategoryAdapter.getItem(position).getName());
-            paramExt.setCat_id_2(String.valueOf(secondaryCategoryAdapter.getItem(position).getId()));
-            paramExt.setCat_name_2(secondaryCategoryAdapter.getItem(position).getName());
-            paramExt.setCat_id_2(String.valueOf(id));
-            paramExt.setCat_name_3(threeCategoryAdapter.getItem(position).getName());
-
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category3, paramExt, getPath());
+//            ParamExt paramExt = new ParamExt();
+//            paramExt.setComponent_id("category3");
+//            paramExt.setComponent_name("三级分类");
+//            paramExt.setCat_id_1(String.valueOf(primaryCategoryAdapter.getItem(position).getId()));
+//            paramExt.setCat_name_1(primaryCategoryAdapter.getItem(position).getName());
+//            paramExt.setCat_id_2(String.valueOf(secondaryCategoryAdapter.getItem(position).getId()));
+//            paramExt.setCat_name_2(secondaryCategoryAdapter.getItem(position).getName());
+//            paramExt.setCat_id_2(String.valueOf(id));
+//            paramExt.setCat_name_3(threeCategoryAdapter.getItem(position).getName());
+//
+//            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category3, paramExt, getPath());
         });
     }
 

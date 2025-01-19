@@ -151,8 +151,14 @@ public class SearchViewModel extends BaseViewModel {
                         }
 
                         if (isRecommended) {
+                            for (CategoryProductEntity item : list) {
+                                item.isRecommendedType = 1;
+                            }
                             recommendedData.setValue(list);
                         } else {
+                            for (CategoryProductEntity item : list) {
+                                item.isRecommendedType = 0;
+                            }
                             searchData.setValue(list);
                         }
                         if (isRecommended) {
