@@ -91,6 +91,8 @@ public class CategoryFragment extends BaseFragment {
     private String categoryCode = "";
     private boolean showBack = false;
     private boolean isPositionerSuccess = false;
+
+    private boolean isOnSupportVisible = false;
     private final CategoryProductReq params = new CategoryProductReq();
 
     private PrimaryCategoryAdapter primaryCategoryAdapter;
@@ -921,7 +923,7 @@ public class CategoryFragment extends BaseFragment {
                     recommendService.setRequest_id(item.recommendService.requestId);
                     recommendService.setTrace_id(item.recommendService.traceId);
                 }
-                ParamExt data = new ParamExt("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", item.code, item.mpName, String.valueOf(position + 1), item.deliveryType, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", item.spuId, item.spuName, item.strikeThroughPrice , (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax, getSortType(), recommendService, String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId() == 0 ? "recommendGoods" : secondaryBean.getId()), secondaryBean.getName(), threeBean.getId() == 0 ? null : String.valueOf(threeBean.getId()), threeBean.getName());
+                ParamExt data = new ParamExt("categoryGoods", "分类页商品", showBack ? "element" : "categoryTab", item.code, item.mpName, String.valueOf(position + 1), item.deliveryType, item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "", item.spuId, item.spuName, item.strikeThroughPrice, (item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax, getSortType(), recommendService, String.valueOf(primaryBean.getId()), primaryBean.getName(), String.valueOf(secondaryBean.getId() == 0 ? "recommendGoods" : secondaryBean.getId()), secondaryBean.getName(), threeBean.getId() == 0 ? null : String.valueOf(threeBean.getId()), threeBean.getName());
 
                 BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, data, getPath());
             }
@@ -1105,6 +1107,7 @@ public class CategoryFragment extends BaseFragment {
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
+        isOnSupportVisible = true;
         ImmersionBar.with(this)
                 .titleBar(R.id.ll_top)
                 .autoDarkModeEnable(true)
@@ -1137,7 +1140,7 @@ public class CategoryFragment extends BaseFragment {
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
-
+        isOnSupportVisible = false;
         ParamExt paramExt = new ParamExt();
         paramExt.setFrom(showBack ? "element" : "categoryTab");//用户点击底部tab进入分类页：categoryTab，从资源位进入分类页：element
         BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), paramExt);
@@ -1338,7 +1341,9 @@ public class CategoryFragment extends BaseFragment {
                 productAdapter.setNewData(data);
                 binding.llDefault.setVisibility(View.GONE);
             }
-            getVisiblePosition();
+            if (isOnSupportVisible) {
+                getVisiblePosition();
+            }
         });
 
         mViewModel.refreshOrLoadMore.observe(getViewLifecycleOwner(), aBoolean -> {

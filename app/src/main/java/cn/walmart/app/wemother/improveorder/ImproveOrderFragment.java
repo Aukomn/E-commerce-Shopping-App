@@ -227,7 +227,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                     paramExtCouponList.addAll(new Gson().fromJson(paramExtCoupons, new TypeToken<List<ParamExtCoupon>>() {
                     }.getType()));
                 }
-                if (StringUtil.isEmpty(storeId)) {
+                if (promotionType.equals("1000")) {
                     if (paramExtCouponList == null || paramExtCouponList.isEmpty()) {
                         ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
                         paramExtCoupon.setCoupon_id(promotionId);
@@ -719,7 +719,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         Path path = super.getPath();
         path.pageUrl = getClass().getName();
         path.path = BuriedPointConstantPath.couponGoods;
-        path.pageId = StringUtil.isEmpty(promotionId) ? storeId : promotionId;
+        path.pageId = improveType.equals("11") ? freight_id : StringUtil.isEmpty(promotionId) ? storeId : promotionId;
         path.pageName = "凑单页";
         return path;
     }
