@@ -208,8 +208,11 @@ public class AppCommonValueUtils {
         return url+getImageWebpUrl()+getNearestEven(width);
     }
 
-    public static String smallImageUrl(String url){
+    public static String smallWebpImageUrl(String url){
         return url+getImageWebpUrl()+300;
+    }
+    public static String smallImageUrl(String url){
+        return url+getImageUrl()+300;
     }
 
     public static String middleImageUrl(String url){

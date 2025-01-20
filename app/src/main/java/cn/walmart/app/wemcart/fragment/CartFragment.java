@@ -1768,7 +1768,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             TextView goods_des = baseViewHolder.getView(R.id.goods_des);
             TextView status = baseViewHolder.getView(R.id.tv_invalid_status);
 
-            Glide.with(getContext()).load(AppCommonValueUtils.smallImageUrl(bean.getPicUrl())).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(pic);
+            Glide.with(getContext()).load(AppCommonValueUtils.smallWebpImageUrl(bean.getPicUrl())).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(pic);
             if (!TextUtils.isEmpty(bean.getChineseName())) {
                 goods_des.setText(bean.getChineseName());
             }
@@ -1978,7 +1978,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                 }
             });
-            Glide.with(getContext()).load(AppCommonValueUtils.smallImageUrl(itemListBean.getPicUrl()))
+            Glide.with(getContext()).load(AppCommonValueUtils.smallWebpImageUrl(itemListBean.getPicUrl()))
                     .placeholder(R.mipmap.ic_defualt_picture)
                     .error(R.mipmap.ic_defualt_picture)
                     .into(pic);

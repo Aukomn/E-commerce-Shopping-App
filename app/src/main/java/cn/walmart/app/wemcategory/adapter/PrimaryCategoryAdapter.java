@@ -32,7 +32,7 @@ public class PrimaryCategoryAdapter extends BaseQuickAdapter<CategoryEntity.Cate
 //                .centerCrop()
 //                .into(imageView);
 
-        Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(item.getPictureUrl()) )
+        Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(item.getPictureUrl()) )
                 .apply(new RequestOptions()
                         .apply(GlideUtils.circleCrop(12))
                         .error(R.drawable.wem_image_product_placeholder)

@@ -448,7 +448,7 @@ public class ModuleProduct {
                         binding.getRoot().setBackground(null);
                     }
                     Glide.with(binding.ivImage)
-                            .load(AppCommonValueUtils.smallImageUrl(item.getImage()))
+                            .load(AppCommonValueUtils.smallWebpImageUrl(item.getImage()))
                             .placeholder(R.drawable.ic_goods_detail_default_svg)
                             .error(R.drawable.ic_goods_detail_default_svg)
                             .transform(new RoundedCorners((int) (4 * binding.ivImage.getResources().getDisplayMetrics().density)))

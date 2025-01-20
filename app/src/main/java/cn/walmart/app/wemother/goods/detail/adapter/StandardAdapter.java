@@ -66,7 +66,7 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
                         attrItemBinding.ivStandard.setVisibility(TextUtils.isEmpty(item.getImage()) ? View.GONE : View.VISIBLE);
                         if (!TextUtils.isEmpty(item.getImage())) {
                             Glide.with(attrItemBinding.ivStandard)
-                                    .load(AppCommonValueUtils.smallImageUrl(item.getImage()))
+                                    .load(AppCommonValueUtils.smallWebpImageUrl(item.getImage()))
                                     .circleCrop()
                                     .into(attrItemBinding.ivStandard);
                             attrItemBinding.rlItem.setPadding(
