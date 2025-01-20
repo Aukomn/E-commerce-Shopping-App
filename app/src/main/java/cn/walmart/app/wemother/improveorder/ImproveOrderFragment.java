@@ -246,11 +246,13 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         }
 
 
-        ParamExt paramExt = new ParamExt();
-        paramExt.setCoupon(paramExtCouponList);
-        paramExt.setActivity_info(activityInfoList);
-        paramExt.setFreight_id(freight_id);
-        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
+//        ParamExt paramExt = new ParamExt();
+//        paramExt.setCoupon(paramExtCouponList);
+//        if (paramExtCouponList==null || paramExtCouponList.isEmpty()){
+//            paramExt.setActivity_info(activityInfoList);
+//        }
+//        paramExt.setFreight_id(freight_id);
+//        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
 
     }
 
@@ -269,7 +271,10 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 
         ParamExt paramExt = new ParamExt();
         paramExt.setCoupon(paramExtCouponList);
-        paramExt.setActivity_info(activityInfoList);
+        if (paramExtCouponList==null || paramExtCouponList.isEmpty()){
+            paramExt.setActivity_info(activityInfoList);
+        }
+//        paramExt.setActivity_info(activityInfoList);
         paramExt.setFreight_id(freight_id);
         BuriedPointUtil.getInstance().addPageViewPoint(false, getPath(), paramExt);
 

@@ -163,8 +163,6 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
                 preActivity = null;
             }
 
-
-
         }
 
 
