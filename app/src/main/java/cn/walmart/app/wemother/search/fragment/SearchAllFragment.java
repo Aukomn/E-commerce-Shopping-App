@@ -814,7 +814,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         if (firstVisibleItemPosition > -1 && firstVisibleItemPosition < lastVisibleItemPosition && lastVisibleItemPosition < mAdapter.getItemCount()) {
             for (int position = firstVisibleItemPosition; position < lastVisibleItemPosition; position++) {
                 CategoryProductEntity item = mAdapter.getItem(position);
-                if (item.isRecommendedType == 0) {
+                if (item != null && item.isRecommendedType != null && item.isRecommendedType == 0) {
                     RecommendService recommendService = new RecommendService();
                     if (item.recommendService != null) {
                         recommendService.setAlg_id(item.recommendService.algId);

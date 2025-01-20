@@ -1,18 +1,13 @@
 package cn.walmart.app.wemother.goods.detail.adapter;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
 import android.util.SparseArray;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.request.target.CustomTarget;
-import com.bumptech.glide.request.transition.Transition;
 import com.youth.banner.adapter.BannerAdapter;
 import com.youth.banner.util.BannerUtils;
 
@@ -68,27 +63,16 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
         } else {
             BannerImageHolder imageHolder = (BannerImageHolder) holder;
             if (position == 0) {
+
                 Glide.with(imageHolder.imageView)
-                        .load(isMiddle?AppCommonValueUtils.middleImageUrl(data.pictureUrl):AppCommonValueUtils.smallWebpImageUrl(data.pictureUrl))
-                        .placeholder(R.drawable.ic_goods_detail_default_svg)
+                        .load(AppCommonValueUtils.bigImageUrl(data.pictureUrl))
                         .error(R.drawable.ic_goods_detail_default_svg)
                         .centerCrop()
-                        .into(new CustomTarget<Drawable>() {
-                            @Override
-                            public void onResourceReady(@NonNull Drawable resource, @Nullable Transition<? super Drawable> transition) {
-                                imageHolder.imageView.setImageDrawable(resource);
-                                Glide.with(imageHolder.imageView)
-                                        .load(AppCommonValueUtils.bigImageUrl(data.pictureUrl))
-                                        .error(R.drawable.ic_goods_detail_default_svg)
-                                        .centerCrop()
-                                        .into(imageHolder.imageView);
-                            }
+                        .thumbnail(Glide.with(imageHolder.imageView)
+                                .load(isMiddle?AppCommonValueUtils.middleImageUrl(data.pictureUrl):AppCommonValueUtils.smallImageUrl(data.pictureUrl))
+                        ) // 加载缩略图
+                        .into(imageHolder.imageView);
 
-                            @Override
-                            public void onLoadCleared(@Nullable Drawable placeholder) {
-
-                            }
-                        });
 
 
                 ;

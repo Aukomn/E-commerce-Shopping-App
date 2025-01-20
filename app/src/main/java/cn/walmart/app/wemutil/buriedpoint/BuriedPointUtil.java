@@ -280,6 +280,8 @@ public class BuriedPointUtil {
                 BuriedPoint buriedPoint;
                 while ((line = reader.readLine()) != null) {
                     buriedPoint = gson.fromJson(line, BuriedPoint.class);
+                    Log.e("aa----", "读取: " + gson.toJson(buriedPoint));
+
                     pointList.add(buriedPoint);
                 }
                 reader.close();
