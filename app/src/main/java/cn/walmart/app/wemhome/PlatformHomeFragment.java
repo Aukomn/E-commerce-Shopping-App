@@ -1404,18 +1404,20 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             }
         }
         Log.e("plaframHome", "position--defaultTab--" + defaultTab);
-        mTabAdapter = new TabAdapterStyle2(mAllCateS);
-        if (rv_category_filter.getItemDecorationCount() == 0) {
-            rv_category_filter.addItemDecoration(new VerticalDividerItemDecoration.Builder(getContext())
-                    .colorResId(R.color.color_transparent)
-                    .sizeResId(R.dimen.dp_3)
-                    .build());
+        if (mTabAdapter == null){
+            mTabAdapter = new TabAdapterStyle2(mAllCateS);
+            if (rv_category_filter.getItemDecorationCount() == 0) {
+                rv_category_filter.addItemDecoration(new VerticalDividerItemDecoration.Builder(getContext())
+                        .colorResId(R.color.color_transparent)
+                        .sizeResId(R.dimen.dp_3)
+                        .build());
+            }
+            String tabBackColor = tabTVB.getBackgroundColor();
+            if (!StringUtil.isEmpty(tabBackColor)) {
+                layoutCategoryFilter.setBackgroundColor(Color.parseColor(tabBackColor));
+            }
+            rv_category_filter.setAdapter(mTabAdapter);
         }
-        String tabBackColor = tabTVB.getBackgroundColor();
-        if (!StringUtil.isEmpty(tabBackColor)) {
-            layoutCategoryFilter.setBackgroundColor(Color.parseColor(tabBackColor));
-        }
-        rv_category_filter.setAdapter(mTabAdapter);
     }
 
     public class TabAdapterStyle2 extends BaseQuickAdapter<ThreeColumnsTitle, BaseViewHolderExt> {

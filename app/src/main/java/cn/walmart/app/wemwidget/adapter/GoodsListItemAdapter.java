@@ -63,10 +63,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         int screenWidth = ScreenUtils.getScreenWidthNew();
         itemWidth = (screenWidth - DisplayUtil.dip2px(App.getInstance(), 24)) / 2;
     }
-    public GoodsListItemAdapter(boolean isShowConner,boolean isShowHer,boolean isShowLinePrice,String btnColor) {
-        super(R.layout.wem_item_goods_list_item_view);
-        int screenWidth = ScreenUtils.getScreenWidthNew();
-        itemWidth = (screenWidth - DisplayUtil.dip2px(App.getInstance(), 24)) / 2;
+    public void setItemShowTabs(boolean isShowConner, boolean isShowHer, boolean isShowLinePrice, String btnColor){
         this.isShowConner = isShowConner;
         this.isShowHer = isShowHer;
         this.isShowLinePrice = isShowLinePrice;

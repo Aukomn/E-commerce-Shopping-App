@@ -436,6 +436,10 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         mPageNum = 1;
         canLoadMore = false;
         smoothScrollToPos(index);
+        TemplateVariableBean temp = tabs.get(curTabPos).getModules().get(0).getTemplateVariable();
+        if (temp != null){
+            mGoodsListAdapter.setItemShowTabs(temp.isShowCorner(),temp.isShowHermesLabel(),temp.isShowLinePrice(),temp.getBuyButtonColor());
+        }
         /*showHermesLabel = tabs.get(index).getModules().get(0).getTemplateVariable().isShowHermesLabel();
         showCorner = tabs.get(index).getModules().get(0).getTemplateVariable().isShowCorner();
         showLinePrice = tabs.get(index).getModules().get(0).getTemplateVariable().isShowLinePrice();*/
@@ -733,10 +737,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
         if (mGoodsListAdapter == null) {
             mCatList.clear();
+            mGoodsListAdapter = new GoodsListItemAdapter();
             if (temp != null){
-                mGoodsListAdapter = new GoodsListItemAdapter(temp.isShowCorner(),temp.isShowHermesLabel(),temp.isShowLinePrice(),temp.getBuyButtonColor());
-            }else {
-                mGoodsListAdapter = new GoodsListItemAdapter();
+                mGoodsListAdapter.setItemShowTabs(temp.isShowCorner(),temp.isShowHermesLabel(),temp.isShowLinePrice(),temp.getBuyButtonColor());
             }
             mGoodsListAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
                 @Override

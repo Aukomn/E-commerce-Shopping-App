@@ -436,10 +436,9 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
 
         if (mGoodsListAdapter == null){
             mCatList.clear();
+            mGoodsListAdapter = new GoodsListItemAdapter();
             if (temp != null){
-                mGoodsListAdapter = new GoodsListItemAdapter(temp.isShowCorner(),temp.isShowHermesLabel(),temp.isShowLinePrice(),temp.getBuyButtonColor());
-            }else {
-                mGoodsListAdapter = new GoodsListItemAdapter();
+                mGoodsListAdapter.setItemShowTabs(temp.isShowCorner(),temp.isShowHermesLabel(),temp.isShowLinePrice(),temp.getBuyButtonColor());
             }
             mGoodsListAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
                 @Override
