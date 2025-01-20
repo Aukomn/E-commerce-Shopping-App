@@ -151,8 +151,9 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
             background(activity);
 
             ParamExt paramExt=new ParamExt();
-            totalTime+=System.currentTimeMillis()-startTime;
-            paramExt.setStay_time(totalTime);
+            long time=System.currentTimeMillis()-startTime;
+            totalTime+=time;
+            paramExt.setStay_time(time);
             BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.exit_app, BuriedPointConstant.exit_app, paramExt, null);
 
 
