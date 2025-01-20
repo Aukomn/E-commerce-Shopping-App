@@ -84,11 +84,12 @@ public class RetrofitClient {
 
         String path;
 
-//        if (Constant.Env.QA.equals(BuildConfig.FLAVOR)){
+       if (Constant.Env.QA.equals(BuildConfig.FLAVOR)){
             path="https://aloha-qa.walmartmobile.cn/";
-//        }else {
-//            path="https://aloha.walmartmobile.cn/";
-//        }
+       }else {
+           // path="https://aloha.walmartmobile.cn/";
+		   path="";
+       }
 
         MediaType mediaType = MediaType.get("application/json; charset=utf-8");
         String json = new Gson().toJson(options);
