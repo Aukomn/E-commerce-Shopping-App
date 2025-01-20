@@ -530,8 +530,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             if (item == null || item.mpId == null) {
                 return;
             }
+            GoodsDetailFragment.startFragment(this, String.valueOf(item.mpId));
             if (item.isRecommendedType == 0) {
-                GoodsDetailFragment.startFragment(this, String.valueOf(item.mpId));
                 RecommendService recommendService = new RecommendService();
                 if (item.recommendService != null) {
                     recommendService.setAlg_id(item.recommendService.algId);
