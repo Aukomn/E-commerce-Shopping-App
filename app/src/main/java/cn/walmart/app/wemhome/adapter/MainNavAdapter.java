@@ -83,7 +83,7 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
         if (item.getIcon()!= null && item.getIcon().isEmpty()){
             Glide.with(mContext).load(mContext.getResources().getDrawable(R.drawable.wem_image_product_placeholder)).into(iv);
         }else {
-            Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(item.getIcon())).into(iv);
+            Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(item.getIcon())).into(iv);
         }
         //曝光埋点
         ParamExt paramExt = new ParamExt();

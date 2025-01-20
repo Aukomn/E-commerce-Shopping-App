@@ -34,7 +34,7 @@ public class ImageAdapter extends RecyclerView.Adapter<ImageAdapter.ImageViewHol
     public void onBindViewHolder(@NonNull ImageViewHolder holder, int position) {
 
         Glide.with(holder.itemView.getContext())
-                .load(AppCommonValueUtils.smallImageUrl(imageUrls.get(position)))
+                .load(AppCommonValueUtils.smallWebpImageUrl(imageUrls.get(position)))
                 .into(holder.photoView);
     }
 

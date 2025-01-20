@@ -69,7 +69,7 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
             BannerImageHolder imageHolder = (BannerImageHolder) holder;
             if (position == 0) {
                 Glide.with(imageHolder.imageView)
-                        .load(isMiddle?AppCommonValueUtils.middleImageUrl(data.pictureUrl):AppCommonValueUtils.smallImageUrl(data.pictureUrl))
+                        .load(isMiddle?AppCommonValueUtils.middleImageUrl(data.pictureUrl):AppCommonValueUtils.smallWebpImageUrl(data.pictureUrl))
                         .placeholder(R.drawable.ic_goods_detail_default_svg)
                         .error(R.drawable.ic_goods_detail_default_svg)
                         .centerCrop()
