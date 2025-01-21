@@ -155,7 +155,7 @@ public class BuriedPoint {
             pageUrl = path.pageUrl;
             this.path = path.path;
             pageName = path.pageName;
-            pageId = path.pageId;
+            pageId = path.pageId==null?"":path.pageId;
             referPageUrl = path.referPageUrl==null?"":path.referPageUrl;
             referPath = path.referPath==null?"":path.referPath;
             referPageName = path.referPageName==null?"":path.referPageName;
