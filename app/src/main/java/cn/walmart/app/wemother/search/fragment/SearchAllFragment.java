@@ -239,9 +239,9 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         params.firstPage();
         params.setKeyword(mKeyword);
 
-        ParamExt paramExt = new ParamExt();
-        paramExt.setKeyword(mKeyword);
-        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
+//        ParamExt paramExt = new ParamExt();
+//        paramExt.setKeyword(mKeyword);
+//        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
     }
 
     @Override

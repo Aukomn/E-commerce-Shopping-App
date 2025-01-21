@@ -8,6 +8,8 @@ import android.os.Bundle;
 import androidx.annotation.CheckResult;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import com.trello.rxlifecycle3.LifecycleProvider;
 import com.trello.rxlifecycle3.LifecycleTransformer;
@@ -15,6 +17,11 @@ import com.trello.rxlifecycle3.RxLifecycle;
 import com.trello.rxlifecycle3.android.ActivityEvent;
 import com.trello.rxlifecycle3.android.RxLifecycleAndroid;
 
+import java.util.List;
+
+import cn.walmart.app.base.App;
+import cn.walmart.app.base.fragment.PathBaseFragment;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.ToastUtil;
@@ -125,6 +132,44 @@ public abstract class HyperBaseActivity extends SupportActivity implements Lifec
             resources.updateConfiguration(configuration, resources.getDisplayMetrics());
         }
         return resources;
+    }
+
+
+    public Path getPath() {
+        if (!App.getInstance().getActivityStack().isEmpty()) {
+            FragmentManager fragmentManager = ((SupportActivity) App.getInstance().getActivityStack().get(0)).getSupportFragmentManager();
+
+            if (fragmentManager != null) {
+
+                int last = fragmentManager.getFragments().size();
+
+                Fragment fragment = fragmentManager.getFragments().get(last - 1);
+
+                if (fragment instanceof PathBaseFragment) {
+                    Path path=new Path();
+
+                    PathBaseFragment pathBaseFragment = (PathBaseFragment) fragment;
+                    FragmentManager childFragmentManager = pathBaseFragment.getChildFragmentManager();
+                    List<Fragment> childFragments = childFragmentManager.getFragments();
+                    for (Fragment childFragment : childFragments) {
+                        if (childFragment.isVisible()) {
+                            if (childFragment instanceof PathBaseFragment){
+                                pathBaseFragment= (PathBaseFragment) childFragment;
+                            }
+                            break;
+                        }
+                    }
+                    path.referPath = pathBaseFragment.getPath().path;
+                    path.referPageUrl = pathBaseFragment.getPath().pageUrl;
+                    path.referPageId = pathBaseFragment.getPath().pageId;
+                    path.referPageName = pathBaseFragment.getPath().pageName;
+                    return path;
+                }
+            }
+
+        }
+        return null;
+
     }
 
 }
