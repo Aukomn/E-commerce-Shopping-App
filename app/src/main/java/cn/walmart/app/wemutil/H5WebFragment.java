@@ -410,7 +410,7 @@ public class H5WebFragment extends BaseFragment {
                         break;
                     case JsRO.TYPE_SEND_ACTIVITYINFO:
                         JSONObject data = result.getData().getJSONObject("prize_level");
-                        prize_level = data.getString("prize_level");
+                        prize_level = String.valueOf(data.getInt("prize_level"));
                         if (activityInfoList != null && activityInfoList.size() > 0) {
                             activityInfoList.clear();
                         }
@@ -929,7 +929,9 @@ public class H5WebFragment extends BaseFragment {
         Path path = super.getPath();
         path.pageUrl = getClass().getName();
         path.path = BuriedPointConstantPath.bigwheel;
-        path.pageId = "";
+        if (activityInfoList!=null&&!activityInfoList.isEmpty()){
+            path.pageId=activityInfoList.get(0).getActivity_id();
+        }
         path.pageName = "大转盘活动页";
         return path;
     }

@@ -378,9 +378,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      * 进入页面上报
      */
     private void upStarEventPoint() {
-        if (getPreFragment() != null) {
-            referPageUrl = getPreFragment().getClass().getName();
-        }
         Path path = getPath();
         Log.d("===进入上报传参==", "==" + new Gson().toJson(path));
         BuriedPointUtil.getInstance().addPageViewPoint(true, path, null);
@@ -2304,10 +2301,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         path.path = BuriedPointConstantPath.cart; // 页面主路径
         path.pageName = "购物车"; // 页面名称
         path.pageId = ""; // 页面ID
-        path.referPageUrl = "" + referPageUrl; // 前向页面路径
-        path.referPath = "" + referPath; // 前向页面主路径
-        path.referPageName = "" + referPageName; // 前向页面名称
-        path.referPageId = "" + referPageId; // 前向页面ID
         return path;
     }
 }
