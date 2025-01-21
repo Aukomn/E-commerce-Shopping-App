@@ -182,10 +182,14 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 
         viewModel.paramEXt.observeForever(paramExt -> {
             boolean needSend = TextUtils.isEmpty(getParamExt().getUpc());
-            getParamExt().setUpc(paramExt.getUpc());
+            if (!TextUtils.isEmpty(paramExt.getUpc())){
+                getParamExt().setUpc(paramExt.getUpc());
+            }
             getParamExt().setUpc_name(paramExt.getUpc_name());
             getParamExt().setUpc_biztype(paramExt.getUpc_biztype());
-            getParamExt().setSpu_id(paramExt.getSpu_id());
+            if (!TextUtils.isEmpty(paramExt.getSpu_id())){
+                getParamExt().setSpu_id(paramExt.getSpu_id());
+            }
             getParamExt().setSpu_name(paramExt.getSpu_name());
             getParamExt().setUpc_type(paramExt.getUpc_type());
             getParamExt().setOriginal_price(paramExt.getOriginal_price());
@@ -408,7 +412,15 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         handler.postDelayed(() -> {
             if (!hasAdd) {
                 hasAdd=true;
-                BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), getParamExt());
+                Path path=getPath();
+                ParamExt paramExt1=getParamExt();
+                if (getParamExt().getSpu_id() != null) {
+                    path.pageId = getParamExt().getSpu_id();
+                } else if (getParamExt().getUpc() != null) {
+                    path.pageId = getParamExt().getUpc();
+                }
+
+                BuriedPointUtil.getInstance().addPageViewPoint(isFirst, path, paramExt1);
             }
         }, 500);
 

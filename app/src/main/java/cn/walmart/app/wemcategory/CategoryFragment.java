@@ -394,7 +394,7 @@ public class CategoryFragment extends BaseFragment {
                 paramExt.setCat_id_1(String.valueOf(id));
                 paramExt.setCat_name_1(primaryCategoryAdapter.getItem(position).getName());
 
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category1, paramExt, getPath());
+//                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category1, paramExt, getPath());
             });
         });
 
@@ -517,7 +517,7 @@ public class CategoryFragment extends BaseFragment {
             paramExt.setCat_id_2(String.valueOf(secondaryCategoryAdapter.getItem(position).getId() == 0 ? "recommendGoods" : secondaryCategoryAdapter.getItem(position).getId()));
             paramExt.setCat_name_2(secondaryCategoryAdapter.getItem(position).getName());
 
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category2, paramExt, getPath());
+//            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category2, paramExt, getPath());
         });
     }
 
