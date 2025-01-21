@@ -42,7 +42,7 @@ import io.reactivex.schedulers.Schedulers;
 public class CategoryViewModel extends BaseViewModel {
     public final MutableLiveData<CategoryEntity> categoryData = new MutableLiveData<>();
     public final MutableLiveData<SecondaryCategoryEntity> secondaryCategory = new MutableLiveData<>();
-    public final MutableLiveData<List<CategoryProductEntity>> categoryProduct = new MutableLiveData<>(new ArrayList<>());
+    public final MutableLiveData<List<CategoryProductEntity>> categoryProduct = new MutableLiveData<>();
     public final MutableLiveData<Boolean> refreshOrLoadMore = new MutableLiveData<>();
     public final MutableLiveData<String> cartCount = new MutableLiveData<String>();
 

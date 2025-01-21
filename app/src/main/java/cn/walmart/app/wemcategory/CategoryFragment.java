@@ -152,10 +152,10 @@ public class CategoryFragment extends BaseFragment {
 
     @Override
     public void onLazyInitView(Bundle savedInstanceState) {
-        super.onLazyInitView(savedInstanceState);
+        super.onLazyInitView(savedInstanceState);/*
         if (showBack) {
             starShimmerLayout(relaViewlayout);
-        }
+        }*/
 
     }
 
@@ -181,6 +181,8 @@ public class CategoryFragment extends BaseFragment {
 //                    }
 //                },2000);
 //            }
+        }else {
+            starShimmerLayout(relaViewlayout);
         }
         Log.d("===分类==", "==" + skeletonScreen);
 
@@ -576,9 +578,9 @@ public class CategoryFragment extends BaseFragment {
                         .build()
         );
         binding.rvProduct.setItemAnimator(null);
-        productAdapter.setEmptyView(R.layout.view_empty_list, binding.rvProduct);
-        productAdapter.getEmptyView().findViewById(R.id.noDataLayout).setVisibility(View.VISIBLE);
-        productAdapter.getEmptyView().findViewById(R.id.empty_hint_tv2).setVisibility(View.GONE);
+        //productAdapter.setEmptyView(R.layout.view_empty_list, binding.rvProduct);
+        //productAdapter.getEmptyView().findViewById(R.id.noDataLayout).setVisibility(View.VISIBLE);
+        //productAdapter.getEmptyView().findViewById(R.id.empty_hint_tv2).setVisibility(View.GONE);
 
         productAdapter.bindToRecyclerView(binding.rvProduct);
 
@@ -1333,11 +1335,14 @@ public class CategoryFragment extends BaseFragment {
                 binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
             }
             if (data == null || data.isEmpty()) {
+                Log.e("category", "onActivityCreated: --null");
                 productAdapter.getData().clear();
                 productAdapter.notifyDataSetChanged();
                 binding.refreshLayout.finishRefresh();
                 binding.refreshLayout.finishLoadMore();
+                binding.llDefault.setVisibility(View.VISIBLE);
             } else {
+                Log.e("category", "onActivityCreated: --"+data.size());
                 productAdapter.setNewData(data);
                 binding.llDefault.setVisibility(View.GONE);
             }
