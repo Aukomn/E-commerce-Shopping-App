@@ -753,6 +753,9 @@ public class H5WebFragment extends BaseFragment {
         if (url.contains("/pages/activity/lucky-turntable")) {
             ly_title_bar.setVisibility(View.VISIBLE);
         }
+        if (viewModel != null){
+            viewModel = null;
+        }
     }
 
     public static Map<String, Object> getMapForJson(String jsonStr) {
@@ -874,7 +877,7 @@ public class H5WebFragment extends BaseFragment {
     private static PrivacyViewModel viewModel;
 
     private void showBigRound(String data, BaseFragment fragment) {
-        if (viewModel == null) {
+        //if (viewModel == null) {
             viewModel = new ViewModelProvider(fragment).get(PrivacyViewModel.class);
             viewModel.bigRoundLiveData.observe(fragment.getViewLifecycleOwner(), pair -> {
                 String url = pair.first;
@@ -917,7 +920,7 @@ public class H5WebFragment extends BaseFragment {
 
                 }
             });
-        }
+        //}
         viewModel.getBigRoundPrivacy(fragment, data);
 
     }
