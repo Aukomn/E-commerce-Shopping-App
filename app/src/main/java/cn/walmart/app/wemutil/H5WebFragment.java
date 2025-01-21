@@ -421,7 +421,8 @@ public class H5WebFragment extends BaseFragment {
                         showBigRound(url, H5WebFragment.this);
                         break;
                     case JsRO.TYPE_SEND_ACTIVITYINFO:
-                        JSONObject data = result.getData().getJSONObject("prize_level");
+                        //JSONObject data = result.getData().getJSONObject("prize_level");
+                        JSONObject data = new JSONObject(result.getData(),new String[]{"prize_level","activity_info"});
                         prize_level = String.valueOf(data.getInt("prize_level"));
                         if (activityInfoList != null && activityInfoList.size() > 0) {
                             activityInfoList.clear();
