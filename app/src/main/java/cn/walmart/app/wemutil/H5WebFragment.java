@@ -410,7 +410,7 @@ public class H5WebFragment extends BaseFragment {
                         break;
                     case JsRO.TYPE_SEND_ACTIVITYINFO:
                         JSONObject data = result.getData().getJSONObject("prize_level");
-                        prize_level = data.getString("prize_level");
+                        prize_level = String.valueOf(data.getInt("prize_level"));
                         if (activityInfoList != null && activityInfoList.size() > 0) {
                             activityInfoList.clear();
                         }
@@ -753,6 +753,9 @@ public class H5WebFragment extends BaseFragment {
         if (url.contains("/pages/activity/lucky-turntable")) {
             ly_title_bar.setVisibility(View.VISIBLE);
         }
+        if (viewModel != null){
+            viewModel = null;
+        }
     }
 
     public static Map<String, Object> getMapForJson(String jsonStr) {
@@ -874,7 +877,7 @@ public class H5WebFragment extends BaseFragment {
     private static PrivacyViewModel viewModel;
 
     private void showBigRound(String data, BaseFragment fragment) {
-        if (viewModel == null) {
+        //if (viewModel == null) {
             viewModel = new ViewModelProvider(fragment).get(PrivacyViewModel.class);
             viewModel.bigRoundLiveData.observe(fragment.getViewLifecycleOwner(), pair -> {
                 String url = pair.first;
@@ -917,7 +920,7 @@ public class H5WebFragment extends BaseFragment {
 
                 }
             });
-        }
+        //}
         viewModel.getBigRoundPrivacy(fragment, data);
 
     }
@@ -926,7 +929,9 @@ public class H5WebFragment extends BaseFragment {
         Path path = super.getPath();
         path.pageUrl = getClass().getName();
         path.path = BuriedPointConstantPath.bigwheel;
-        path.pageId = "";
+        if (activityInfoList!=null&&!activityInfoList.isEmpty()){
+            path.pageId=activityInfoList.get(0).getActivity_id();
+        }
         path.pageName = "大转盘活动页";
         return path;
     }

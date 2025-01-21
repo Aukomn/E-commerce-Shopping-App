@@ -52,12 +52,12 @@ public class WidgetsGoodsCommonsHelper {
      * 有加车动效的方法,不需要判断是否是新人价
      */
     @SuppressLint("CheckResult")
-    public void addCartNew(String mpId, int[] rlAddLocation,String hermesType) {
+    public void addCartNew(String mpId, int[] rlAddLocation,String hermesType,boolean isShowToast) {
         //获取itemType:新人价8,普通0
         if( "1400".equals(hermesType)){
-            addCartNow(mpId,8,rlAddLocation);
+            addCartNow(mpId,8,rlAddLocation,isShowToast);
         }else {
-            addCartNow(mpId,0,rlAddLocation);
+            addCartNow(mpId,0,rlAddLocation,isShowToast);
         }
     }
 
@@ -79,9 +79,9 @@ public class WidgetsGoodsCommonsHelper {
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
                         CategoryProductsPriceEntity productsPrice = result.getData().get(0);
                         if( productsPrice.hermesType != null && "1400".equals(String.valueOf(productsPrice.hermesType))){
-                            addCartNow(mpId,8,rlAddLocation);
+                            addCartNow(mpId,8,rlAddLocation,true);
                         }else {
-                            addCartNow(mpId,0,rlAddLocation);
+                            addCartNow(mpId,0,rlAddLocation,true);
                         }
 
                     }else {
@@ -96,7 +96,7 @@ public class WidgetsGoodsCommonsHelper {
     /**
      * 加车
      */
-    private void addCartNow(String mpId,int itemType,int[] rlAddLocation){
+    private void addCartNow(String mpId,int itemType,int[] rlAddLocation,boolean isShowToast){
         AddCartReq params = AddCartReq.getParams();
         AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(
                 itemType, 1, mpId
@@ -113,7 +113,7 @@ public class WidgetsGoodsCommonsHelper {
                 .subscribe(result -> {
                     //mFragment.hideLoading();
                     if (result.isSuccess()) {
-                        if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
+                        if (isShowToast && "HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
                             mFragment.showToast("成功加入购物车");
                         }
                         CartNumberEvent event = new CartNumberEvent();

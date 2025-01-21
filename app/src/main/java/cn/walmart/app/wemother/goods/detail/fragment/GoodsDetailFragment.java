@@ -63,6 +63,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     private int smoothScrollPosition = -1;
     private boolean isFirst = true;
     private ParamExt paramExt = new ParamExt();
+    private boolean hasUpc;
 
     public static void startFragment(SupportFragment supportFragment, String goodsId) {
         GoodsDetailFragment fragment = new GoodsDetailFragment();
@@ -98,6 +99,8 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     private SkeletonScreen skeletonScreen;
 
     private Handler handler;
+
+    private boolean hasAdd;
 
     //骨架屏
     private void starShimmerLayout() {
@@ -188,7 +191,8 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             getParamExt().setOriginal_price(paramExt.getOriginal_price());
             getParamExt().setCurrent_price(paramExt.getCurrent_price());
 
-            if (needSend) {
+            if (needSend&&!hasAdd) {
+                hasAdd=true;
                 BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), getParamExt());
             }
         });
@@ -402,11 +406,9 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         handler = new Handler();
 
         handler.postDelayed(() -> {
-            boolean needSend = TextUtils.isEmpty(getParamExt().getUpc());
-            if (needSend) {
+            if (!hasAdd) {
+                hasAdd=true;
                 BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), getParamExt());
-                getParamExt().setUpc("time");
-
             }
         }, 500);
 

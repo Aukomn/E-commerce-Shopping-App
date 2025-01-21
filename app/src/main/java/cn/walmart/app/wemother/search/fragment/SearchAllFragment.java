@@ -239,9 +239,9 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         params.firstPage();
         params.setKeyword(mKeyword);
 
-        ParamExt paramExt = new ParamExt();
-        paramExt.setKeyword(mKeyword);
-        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
+//        ParamExt paramExt = new ParamExt();
+//        paramExt.setKeyword(mKeyword);
+//        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
     }
 
     @Override
@@ -519,6 +519,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 ////                        .marginResId(R.dimen.dp_100, R.dimen.dp_0)
 //                        .build()
 //        );
+        recyclerView.setItemAnimator(null);
         float density = getResources().getDisplayMetrics().density;
         float marginLeft = 100 * density;
         float lineHeight = 0.5f * density;

@@ -523,6 +523,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                 }
                 llLocationAddress.setAlpha(titleAlpha);
                 mSearchBarLy_style_A.setAlpha(1f - titleAlpha);
+                bgHomeTop.setAlpha(titleAlpha);
                 searchLayoutParams.topMargin = (int) searchLayoutNewTopMargin;
                 searchLayoutParams.width = (int) searchLayoutNewWidth;
                 ly_search_style_A.setLayoutParams(searchLayoutParams);
