@@ -195,6 +195,13 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             getParamExt().setOriginal_price(paramExt.getOriginal_price());
             getParamExt().setCurrent_price(paramExt.getCurrent_price());
 
+
+            if (!TextUtils.isEmpty(getParamExt().getSpu_id())) {
+                getPath().pageId = getParamExt().getSpu_id();
+            } else if ( !TextUtils.isEmpty(getParamExt().getUpc())) {
+                getPath().pageId = getParamExt().getUpc();
+            }
+
             if (needSend&&!hasAdd) {
                 hasAdd=true;
                 BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), getParamExt());
@@ -412,15 +419,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         handler.postDelayed(() -> {
             if (!hasAdd) {
                 hasAdd=true;
-                Path path=getPath();
-                ParamExt paramExt1=getParamExt();
-                if (getParamExt().getSpu_id() != null) {
-                    path.pageId = getParamExt().getSpu_id();
-                } else if (getParamExt().getUpc() != null) {
-                    path.pageId = getParamExt().getUpc();
-                }
-
-                BuriedPointUtil.getInstance().addPageViewPoint(isFirst, path, paramExt1);
+                BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), null);
             }
         }, 500);
 
@@ -439,9 +438,9 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     public Path getPath() {
         Path path = super.getPath();
         path.path = BuriedPointConstantPath.goodsDetail;
-        if (getParamExt().getSpu_id() != null) {
+        if (!TextUtils.isEmpty(getParamExt().getSpu_id())) {
             path.pageId = getParamExt().getSpu_id();
-        } else if (getParamExt().getUpc() != null) {
+        } else if ( !TextUtils.isEmpty(getParamExt().getUpc())) {
             path.pageId = getParamExt().getUpc();
         }
         path.pageName = "商品详情页";
