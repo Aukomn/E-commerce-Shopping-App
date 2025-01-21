@@ -641,7 +641,7 @@ public class CategoryFragment extends BaseFragment {
         }));
 
         productAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
-            isPositionerSuccess = true;
+            //isPositionerSuccess = true;
 
             CategoryProductEntity item = (CategoryProductEntity) baseQuickAdapter.getItem(position);
             CategoryEntity.CategoryList primaryBean = primaryCategoryAdapter.getData().get(firstIndex);
@@ -1335,14 +1335,12 @@ public class CategoryFragment extends BaseFragment {
                 binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
             }
             if (data == null || data.isEmpty()) {
-                Log.e("category", "onActivityCreated: --null");
                 productAdapter.getData().clear();
                 productAdapter.notifyDataSetChanged();
                 binding.refreshLayout.finishRefresh();
                 binding.refreshLayout.finishLoadMore();
                 binding.llDefault.setVisibility(View.VISIBLE);
             } else {
-                Log.e("category", "onActivityCreated: --"+data.size());
                 productAdapter.setNewData(data);
                 binding.llDefault.setVisibility(View.GONE);
             }
