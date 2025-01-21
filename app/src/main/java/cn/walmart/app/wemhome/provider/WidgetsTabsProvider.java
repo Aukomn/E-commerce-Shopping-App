@@ -756,7 +756,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                 WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                                 int[] rlAddLocation = new int[2];
                                 view.getLocationOnScreen(rlAddLocation);
-                                widgetsGoodsCommonsHelper.addCartNew(String.valueOf(bean.getId()), rlAddLocation, bean.isShowNewCustomer() ? "1400" : "");
+                                widgetsGoodsCommonsHelper.addCartNew(String.valueOf(bean.getId()), rlAddLocation, bean.isShowNewCustomer() ? "1400" : "",false);
                             } else {
                                 // 暂时使用 Activity 跳转（Fragment）
                                 final Activity activity = App.getInstance().getTopActivity();
