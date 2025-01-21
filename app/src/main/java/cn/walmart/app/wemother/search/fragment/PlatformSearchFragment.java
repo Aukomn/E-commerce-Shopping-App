@@ -380,6 +380,7 @@ public class PlatformSearchFragment extends BaseFragment {
                 if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                     search_type = "manual";//手动搜索：manual，联想词搜索：sugword，底纹词搜索：shadow，最近搜索：latest，热门搜索：hot，跳转搜索：skip
                     doSearch(mKeywordET.getText().toString().trim());
+                    manualWordSearch();
                     return true;
                 }
                 return false;
@@ -484,11 +485,7 @@ public class PlatformSearchFragment extends BaseFragment {
             case R.id.tv_search:
                 search_type = "manual";//手动搜索：manual，联想词搜索：sugword，底纹词搜索：shadow，最近搜索：latest，热门搜索：hot，跳转搜索：skip
                 doSearch(mKeywordET.getText().toString().trim());
-                ParamExt paramExt = new ParamExt();
-                paramExt.setComponent_id("manual_word_search");
-                paramExt.setComponent_name("手动搜索");
-                paramExt.setKeyword(mKeywordET.getText().toString().trim());
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_manual_word_search, paramExt, getPath());
+                manualWordSearch();
                 break;
         }
     }
@@ -907,6 +904,16 @@ public class PlatformSearchFragment extends BaseFragment {
         path.pageId = "";
         path.pageName = "搜索发现页";
         return path;
+    }
+
+    private void manualWordSearch(){
+
+        ParamExt paramExt = new ParamExt();
+        paramExt.setComponent_id("manual_word_search");
+        paramExt.setComponent_name("手动搜索");
+        paramExt.setKeyword(mKeywordET.getText().toString().trim());
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_manual_word_search, paramExt, getPath());
+
     }
 
 }

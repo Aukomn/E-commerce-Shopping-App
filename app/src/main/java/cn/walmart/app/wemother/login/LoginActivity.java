@@ -804,17 +804,17 @@ public class LoginActivity extends HyperBaseActivity {
         textView.setHighlightColor(Color.TRANSPARENT);
     }
 
-    private Path getPath() {
+    @Override
+    public Path getPath() {
         if (path == null) {
-            path = new Path();
+            path=super.getPath();
+            if (path==null){
+                path = new Path();
+            }
             path.pageUrl = getClass().getName(); // 页面路径
             path.path = BuriedPointConstantPath.app_launch; // 页面主路径
             path.pageName = "登录注册页"; // 页面名称
             path.pageId = ""; // 页面ID
-            path.referPageUrl = ""; // 前向页面路径
-            path.referPath = ""; // 前向页面主路径
-            path.referPageName = ""; // 前向页面名称
-            path.referPageId = ""; // 前向页面ID
         }
 
         return path;
