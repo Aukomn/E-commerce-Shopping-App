@@ -182,14 +182,25 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 
         viewModel.paramEXt.observeForever(paramExt -> {
             boolean needSend = TextUtils.isEmpty(getParamExt().getUpc());
-            getParamExt().setUpc(paramExt.getUpc());
+            if (!TextUtils.isEmpty(paramExt.getUpc())){
+                getParamExt().setUpc(paramExt.getUpc());
+            }
             getParamExt().setUpc_name(paramExt.getUpc_name());
             getParamExt().setUpc_biztype(paramExt.getUpc_biztype());
-            getParamExt().setSpu_id(paramExt.getSpu_id());
+            if (!TextUtils.isEmpty(paramExt.getSpu_id())){
+                getParamExt().setSpu_id(paramExt.getSpu_id());
+            }
             getParamExt().setSpu_name(paramExt.getSpu_name());
             getParamExt().setUpc_type(paramExt.getUpc_type());
             getParamExt().setOriginal_price(paramExt.getOriginal_price());
             getParamExt().setCurrent_price(paramExt.getCurrent_price());
+
+
+            if (!TextUtils.isEmpty(getParamExt().getSpu_id())) {
+                getPath().pageId = getParamExt().getSpu_id();
+            } else if ( !TextUtils.isEmpty(getParamExt().getUpc())) {
+                getPath().pageId = getParamExt().getUpc();
+            }
 
             if (needSend&&!hasAdd) {
                 hasAdd=true;
@@ -408,7 +419,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         handler.postDelayed(() -> {
             if (!hasAdd) {
                 hasAdd=true;
-                BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), getParamExt());
+                BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), null);
             }
         }, 500);
 
@@ -427,9 +438,9 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     public Path getPath() {
         Path path = super.getPath();
         path.path = BuriedPointConstantPath.goodsDetail;
-        if (getParamExt().getSpu_id() != null) {
+        if (!TextUtils.isEmpty(getParamExt().getSpu_id())) {
             path.pageId = getParamExt().getSpu_id();
-        } else if (getParamExt().getUpc() != null) {
+        } else if ( !TextUtils.isEmpty(getParamExt().getUpc())) {
             path.pageId = getParamExt().getUpc();
         }
         path.pageName = "商品详情页";

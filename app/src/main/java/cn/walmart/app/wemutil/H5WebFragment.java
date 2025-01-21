@@ -1,5 +1,7 @@
 package cn.walmart.app.wemutil;
 
+import static cn.walmart.app.wemutil.LinkDataUtil.getLinkValue;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Dialog;
@@ -88,6 +90,7 @@ import cn.walmart.app.wemother.pay.PaymentHelper;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
+import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.MyWebView;
 import cn.walmart.app.wemwidget.dialog.AskDialog;
 import cn.walmart.app.wemwidget.dialog.PrivacyBigRoundDialog;
@@ -146,6 +149,15 @@ public class H5WebFragment extends BaseFragment {
             ly_title_bar.setVisibility(View.GONE);
 
             ParamExt paramExt = new ParamExt();
+            activityInfoList.clear();
+            ActivityInfo info = new ActivityInfo();
+            LinkBean linkBean = new LinkBean();
+            linkBean.setType("1");
+            linkBean.setData(url);
+            info.setActivity_id(getLinkValue(linkBean,"hermesId"));
+            info.setActivity_name(getLinkValue(linkBean,"title"));
+            info.setActivity_type(getLinkValue(linkBean,"type"));
+            activityInfoList.add(info);
             paramExt.setActivity_info(activityInfoList);
             paramExt.setPrize_level(StringUtil.isEmpty(prize_level) ? "" : prize_level);
             BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
@@ -409,7 +421,8 @@ public class H5WebFragment extends BaseFragment {
                         showBigRound(url, H5WebFragment.this);
                         break;
                     case JsRO.TYPE_SEND_ACTIVITYINFO:
-                        JSONObject data = result.getData().getJSONObject("prize_level");
+                        //JSONObject data = result.getData().getJSONObject("prize_level");
+                        JSONObject data = new JSONObject(result.getData(),new String[]{"prize_level","activity_info"});
                         prize_level = String.valueOf(data.getInt("prize_level"));
                         if (activityInfoList != null && activityInfoList.size() > 0) {
                             activityInfoList.clear();

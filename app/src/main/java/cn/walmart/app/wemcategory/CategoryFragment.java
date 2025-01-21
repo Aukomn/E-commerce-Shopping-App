@@ -152,10 +152,10 @@ public class CategoryFragment extends BaseFragment {
 
     @Override
     public void onLazyInitView(Bundle savedInstanceState) {
-        super.onLazyInitView(savedInstanceState);
+        super.onLazyInitView(savedInstanceState);/*
         if (showBack) {
             starShimmerLayout(relaViewlayout);
-        }
+        }*/
 
     }
 
@@ -181,6 +181,8 @@ public class CategoryFragment extends BaseFragment {
 //                    }
 //                },2000);
 //            }
+        }else {
+            starShimmerLayout(relaViewlayout);
         }
         Log.d("===分类==", "==" + skeletonScreen);
 
@@ -394,7 +396,7 @@ public class CategoryFragment extends BaseFragment {
                 paramExt.setCat_id_1(String.valueOf(id));
                 paramExt.setCat_name_1(primaryCategoryAdapter.getItem(position).getName());
 
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category1, paramExt, getPath());
+//                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category1, paramExt, getPath());
             });
         });
 
@@ -517,7 +519,7 @@ public class CategoryFragment extends BaseFragment {
             paramExt.setCat_id_2(String.valueOf(secondaryCategoryAdapter.getItem(position).getId() == 0 ? "recommendGoods" : secondaryCategoryAdapter.getItem(position).getId()));
             paramExt.setCat_name_2(secondaryCategoryAdapter.getItem(position).getName());
 
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category2, paramExt, getPath());
+//            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap, BuriedPointConstant.name_tap_category2, paramExt, getPath());
         });
     }
 
@@ -576,9 +578,9 @@ public class CategoryFragment extends BaseFragment {
                         .build()
         );
         binding.rvProduct.setItemAnimator(null);
-        productAdapter.setEmptyView(R.layout.view_empty_list, binding.rvProduct);
-        productAdapter.getEmptyView().findViewById(R.id.noDataLayout).setVisibility(View.VISIBLE);
-        productAdapter.getEmptyView().findViewById(R.id.empty_hint_tv2).setVisibility(View.GONE);
+        //productAdapter.setEmptyView(R.layout.view_empty_list, binding.rvProduct);
+        //productAdapter.getEmptyView().findViewById(R.id.noDataLayout).setVisibility(View.VISIBLE);
+        //productAdapter.getEmptyView().findViewById(R.id.empty_hint_tv2).setVisibility(View.GONE);
 
         productAdapter.bindToRecyclerView(binding.rvProduct);
 
@@ -639,7 +641,7 @@ public class CategoryFragment extends BaseFragment {
         }));
 
         productAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
-            isPositionerSuccess = true;
+            //isPositionerSuccess = true;
 
             CategoryProductEntity item = (CategoryProductEntity) baseQuickAdapter.getItem(position);
             CategoryEntity.CategoryList primaryBean = primaryCategoryAdapter.getData().get(firstIndex);
@@ -1337,6 +1339,7 @@ public class CategoryFragment extends BaseFragment {
                 productAdapter.notifyDataSetChanged();
                 binding.refreshLayout.finishRefresh();
                 binding.refreshLayout.finishLoadMore();
+                binding.llDefault.setVisibility(View.VISIBLE);
             } else {
                 productAdapter.setNewData(data);
                 binding.llDefault.setVisibility(View.GONE);
