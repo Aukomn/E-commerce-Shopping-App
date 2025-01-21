@@ -21,6 +21,7 @@ public class CouponTag {
     private Integer isInterestCard;
     private Float useLimit;
     private String interestCardTag;
+    private String firstLevelTagDesc;
 
     public Integer getCouponStatus() {
         return couponStatus;
@@ -172,5 +173,13 @@ public class CouponTag {
 
     public void setUseLimit(Float useLimit) {
         this.useLimit = useLimit;
+    }
+
+    public String getFirstLevelTagDesc() {
+        return firstLevelTagDesc;
+    }
+
+    public void setFirstLevelTagDesc(String firstLevelTagDesc) {
+        this.firstLevelTagDesc = firstLevelTagDesc;
     }
 }

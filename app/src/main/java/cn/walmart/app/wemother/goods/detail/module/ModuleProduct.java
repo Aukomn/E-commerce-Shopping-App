@@ -414,7 +414,7 @@ public class ModuleProduct {
                             params.setFlexShrink(0);
                             View view = fragment.getLayoutInflater().inflate(R.layout.promotions_tag_view, binding.flCouponLayout, false);
                             TextView text = view.findViewById(R.id.promotions_text);
-                            text.setText(respCouponTag.getOptionTagList().get(i).getTagDesc());
+                            text.setText(respCouponTag.getOptionTagList().get(i).getFirstLevelTagDesc());
                             if (binding.flCouponLayout.getChildCount() > 0) {
                                 params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_6));
                             }
