@@ -240,7 +240,7 @@ public class ModuleProduct {
                 });
                 banner.setOnBannerListener((data, position) -> {
                     ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
-                    startToImageActivity(new ArrayList<>(newList.stream().limit(maxPictureCount).filter(it -> it.type != 7).collect(Collectors.toList())), position);
+                    startToImageActivity(new ArrayList<>(newList.stream().limit(maxPictureCount).filter(it -> it.type != 7).collect(Collectors.toList())), position-pictureStart);
                 });
                 banner.addOnPageChangeListener(new OnSimplePageChangeListener() {
                     @Override
