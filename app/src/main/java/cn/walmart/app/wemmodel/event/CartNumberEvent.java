@@ -8,6 +8,7 @@ package cn.walmart.app.wemmodel.event;
  */
 public class CartNumberEvent extends BaseEvent {
     private int num;
+    private String ids;
     private int[] startLocation;
 
     public int getNum() {
@@ -24,5 +25,13 @@ public class CartNumberEvent extends BaseEvent {
 
     public void setStartLocation(int[] startLocation) {
         this.startLocation = startLocation;
+    }
+
+    public String getIds() {
+        return ids;
+    }
+
+    public void setIds(String ids) {
+        this.ids = ids;
     }
 }

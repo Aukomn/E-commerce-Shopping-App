@@ -399,7 +399,9 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 .flatMap(it -> getCartItem(goodsId).doOnNext(cartItemCount::setValue))
                 .subscribe(result -> {
                     EventBus.getDefault().post(new AddCartSuccessEvent());
-                    EventBus.getDefault().post(new CartNumberEvent());
+                    CartNumberEvent cartNumberEvent = new CartNumberEvent();
+                    cartNumberEvent.setIds(goodsId);
+                    EventBus.getDefault().post(cartNumberEvent);
 //                    dismissLoading();
                 }, throwable -> {
                     showToast(throwable.getMessage());
