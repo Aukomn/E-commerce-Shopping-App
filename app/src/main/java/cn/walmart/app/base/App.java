@@ -24,6 +24,8 @@ import com.scwang.smartrefresh.layout.api.RefreshHeader;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.footer.ClassicsFooter;
 
+import java.util.LinkedList;
+
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
 import cn.walmart.app.base.receiver.ApplicationLifecycleListener;
@@ -62,6 +64,10 @@ public class App extends Application {
 
     public Activity getTopActivity() {
         return mListener.getTopActivity();
+    }
+
+    public LinkedList<Activity> getActivityStack(){
+        return mListener.getActivityStack();
     }
 
     /**

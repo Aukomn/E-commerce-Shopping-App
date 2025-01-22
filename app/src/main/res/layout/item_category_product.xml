@@ -35,7 +35,7 @@
             android:paddingLeft="@dimen/dp_4"
             android:paddingRight="@dimen/dp_4"
             android:textColor="@color/white"
-            android:textSize="@dimen/sp_10"
+            android:textSize="@dimen/dp_10"
             android:visibility="gone"
             tools:text="99"
             tools:visibility="visible" />
@@ -112,7 +112,7 @@
                 android:gravity="center"
                 android:text="@string/replenishing"
                 android:textColor="@color/white"
-                android:textSize="@dimen/sp_12"
+                android:textSize="@dimen/dp_12"
                 android:visibility="gone"
                 tools:visibility="visible" />
         </RelativeLayout>
@@ -130,7 +130,7 @@
                 android:ellipsize="end"
                 android:maxLines="2"
                 android:textColor="@color/color_111314"
-                android:textSize="@dimen/sp_14"
+                android:textSize="@dimen/dp_14"
                 tools:text="云南阳光玫瑰青提 约450g/盒（单果8g起）云南阳光玫瑰青提 约450g/盒（单果8g起）" />
 
             <TextView
@@ -141,7 +141,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textColor="@color/color_888E91"
-                android:textSize="@dimen/sp_12"
+                android:textSize="@dimen/dp_12"
                 tools:text="自带玫瑰清香 清爽脆甜" />
 
             <LinearLayout
@@ -163,7 +163,7 @@
                     android:visibility="gone"
                     tools:background="@drawable/bg_line_7f0071dc_r3"
                     tools:text="@string/fast_delivery"
-                    tools:textSize="@dimen/sp_11"
+                    tools:textSize="@dimen/dp_11"
                     tools:visibility="visible" />
 
                 <LinearLayout
@@ -188,7 +188,7 @@
                         android:layout_height="@dimen/dp_16"
                         android:paddingEnd="@dimen/dp_3"
                         android:textColor="@color/color_0A3C66"
-                        android:textSize="@dimen/sp_11"
+                        android:textSize="@dimen/dp_11"
                         tools:text="满69元减5元" />
                 </LinearLayout>
 
@@ -210,7 +210,7 @@
                         android:paddingRight="@dimen/dp_2"
                         android:text="@string/coupon"
                         android:textColor="@color/white"
-                        android:textSize="@dimen/sp_11" />
+                        android:textSize="@dimen/dp_11" />
 
                     <TextView
                         android:id="@+id/coupon_tv"
@@ -223,7 +223,7 @@
                         android:paddingLeft="@dimen/dp_4"
                         android:paddingRight="@dimen/dp_4"
                         android:textColor="@color/red"
-                        android:textSize="@dimen/sp_11"
+                        android:textSize="@dimen/dp_11"
                         tools:text="满100元减5元" />
                 </LinearLayout>
 
@@ -239,7 +239,7 @@
                     android:paddingLeft="@dimen/dp_4"
                     android:paddingRight="@dimen/dp_4"
                     android:textColor="@color/red"
-                    android:textSize="@dimen/sp_11"
+                    android:textSize="@dimen/dp_11"
                     android:visibility="gone"
                     tools:text="满100元减5元"
                     tools:visibility="visible" />
@@ -277,7 +277,7 @@
                         android:gravity="center"
                         android:paddingHorizontal="@dimen/dp_2"
                         android:textColor="#ffffffff"
-                        android:textSize="11sp"
+                        android:textSize="@dimen/dp_11"
                         />
                     <TextView
                         android:id="@+id/tvCouponName1"
@@ -288,7 +288,7 @@
                         android:textColor="#ff0a3c66"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:textSize="11sp"
+                        android:textSize="@dimen/dp_11"
                         tools:text="满29元减5元"/>
                 </LinearLayout>
                 <LinearLayout
@@ -309,7 +309,7 @@
                         android:gravity="center"
                         android:paddingHorizontal="@dimen/dp_2"
                         android:textColor="#ffffffff"
-                        android:textSize="11sp"
+                        android:textSize="@dimen/dp_11"
                         />
 
                     <TextView
@@ -319,7 +319,7 @@
                         android:gravity="center"
                         android:paddingEnd="@dimen/dp_4"
                         android:textColor="#ffed220b"
-                        android:textSize="11sp"
+                        android:textSize="@dimen/dp_11"
                         android:ellipsize="end"
                         android:maxLines="1"
                         tools:text ="满29元减5元"/>
@@ -342,7 +342,7 @@
                         android:gravity="center"
                         android:paddingHorizontal="@dimen/dp_2"
                         android:textColor="#ffffffff"
-                        android:textSize="11sp" />
+                        android:textSize="@dimen/dp_11" />
                     <TextView
                         android:id="@+id/tvCouponName3"
                         android:layout_width="wrap_content"
@@ -395,7 +395,7 @@
                     android:layout_marginStart="@dimen/dp_2"
                     android:layout_marginTop="@dimen/dp_5"
                     android:textColor="@color/color_afb4b6"
-                    android:textSize="@dimen/sp_12"
+                    android:textSize="@dimen/dp_12"
                     android:visibility="gone"
                     tools:text="￥25.69" />
             </LinearLayout>

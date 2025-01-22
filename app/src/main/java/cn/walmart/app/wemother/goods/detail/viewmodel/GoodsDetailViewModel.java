@@ -24,6 +24,7 @@ import cn.walmart.app.wemmodel.GoodsBannerBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.event.AddCartSuccessEvent;
+import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 import cn.walmart.app.wemother.goods.detail.model.EvaluateTag;
 import cn.walmart.app.wemother.goods.detail.model.GoodsDelivery;
@@ -398,6 +399,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 .flatMap(it -> getCartItem(goodsId).doOnNext(cartItemCount::setValue))
                 .subscribe(result -> {
                     EventBus.getDefault().post(new AddCartSuccessEvent());
+                    EventBus.getDefault().post(new CartNumberEvent());
 //                    dismissLoading();
                 }, throwable -> {
                     showToast(throwable.getMessage());
