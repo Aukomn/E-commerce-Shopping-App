@@ -199,6 +199,8 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             ivPriceTag.setVisibility(View.GONE);
         }
         String price = PriceUtils.zHuan2(item.getPrice());
+        String unit = "";
+        String strikePrice = "";
         MySpannableString mySpan = new MySpannableString(mContext, price);
         if (price.contains(".")) {
             mySpan.first(price.substring(price.indexOf("."))).size(16);
@@ -206,23 +208,20 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         tvPrice.setTypeface(OtfUtil.getBogleBold());
         tvPrice.setText(mySpan);
         if (!TextUtils.isEmpty(item.getGoodsUnit())) {
-            setText(tvGoodsUnit, "/" + item.getGoodsUnit());
-            setText(tvGoodsUnit2, "/" + item.getGoodsUnit());
-        } else {
-            setText(tvGoodsUnit, "");
-            setText(tvGoodsUnit2, "");
+            unit = "/" +item.getGoodsUnit();
         }
+        setText(tvGoodsUnit,  unit);
+        setText(tvGoodsUnit2, unit);
         if (0 < item.getStrikePrice()) {
-            setText(tvStickPrice, "￥"+PriceUtils.zHuan2(item.getStrikePrice()));
-            setText(tvStickPrice2, "￥"+PriceUtils.zHuan2(item.getStrikePrice()));
-        } else {
-            setText(tvStickPrice, "");
-            setText(tvStickPrice2, "");
+            strikePrice = "￥"+ PriceUtils.zHuan2(item.getStrikePrice());
         }
+        setText(tvStickPrice,  strikePrice);
+        setText(tvStickPrice2, strikePrice);
         tvStickPrice.setPaintFlags(tvStickPrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         tvStickPrice2.setPaintFlags(tvStickPrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         if (!TextUtils.isEmpty(price)) {
             float priceW = tvPrice.getPaint().measureText(price);
+            //如果价格等超过一行，就换行显示
             if (ivPriceTag.getVisibility() == View.VISIBLE){
                 if (priceW > itemWidth / 2){
                     tvStickPrice.setVisibility(View.GONE);
@@ -234,7 +233,10 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
                     tvGoodsUnit2.setVisibility(View.GONE);
                 }
             }else {
-                if (priceW > itemWidth / 4 *3){
+                float w = tvPrice.getPaint().measureText(price)
+                        + tvGoodsUnit.getPaint().measureText(unit)
+                        + tvStickPrice.getPaint().measureText(strikePrice);
+                if (w > itemWidth / 5 * 4){
                     tvStickPrice.setVisibility(View.GONE);
                     tvStickPrice2.setVisibility(View.VISIBLE);
                     tvGoodsUnit.setVisibility(View.GONE);
