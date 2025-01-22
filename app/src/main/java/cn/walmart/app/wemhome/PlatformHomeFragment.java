@@ -701,10 +701,13 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     private void hideSkeletonScreen() {
         if (skeletonScreen != null) {
             skeletonScreen.hide();
+            if (ly_search_bar_style_A != null) {
+                ly_search_bar_style_A.setVisibility(View.VISIBLE);
+            }
             new Handler().postDelayed(new Runnable() {
                 @Override
                 public void run() {
-                    if (ly_search_bar_style_A != null) {
+                    if (ly_search_bar_style_A != null && ly_search_bar_style_A.getVisibility() != View.VISIBLE) {
                         ly_search_bar_style_A.setVisibility(View.VISIBLE);
                     }
                 }
