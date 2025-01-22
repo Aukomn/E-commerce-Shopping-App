@@ -227,21 +227,13 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                     paramExtCouponList.addAll(new Gson().fromJson(paramExtCoupons, new TypeToken<List<ParamExtCoupon>>() {
                     }.getType()));
                 }
-//                if (promotionType.equals("1000")) {
-//                    if (paramExtCouponList == null || paramExtCouponList.isEmpty()) {
-//                        ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
-//                        paramExtCoupon.setCoupon_id(promotionId);
-//                        paramExtCoupon.setCoupon_name(promotionName);
-//                        paramExtCoupon.setStatus(promotionType);
-//                        paramExtCouponList.add(paramExtCoupon);
-//                    }
-//                } else {
+                if (promotionType.equals("1000")) {
                     ActivityInfo activityInfo = new ActivityInfo();
                     activityInfo.setActivity_id(promotionId);
                     activityInfo.setActivity_name(promotionName);
                     activityInfo.setActivity_type(promotionType);
                     activityInfoList.add(activityInfo);
-//                }
+                }
                 break;
         }
 
@@ -269,15 +261,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             searchViewModel.refreshCartItemsTagCount(this, mAdapter.getData());
         }
 
-        ParamExt paramExt = new ParamExt();
-        if (paramExtCouponList==null || paramExtCouponList.isEmpty()){
-            paramExt.setActivity_info(activityInfoList);
-        }else {
-            paramExt.setCoupon(paramExtCouponList);
-        }
-//        paramExt.setActivity_info(activityInfoList);
-        paramExt.setFreight_id(freight_id);
-        BuriedPointUtil.getInstance().addPageViewPoint(false, getPath(), paramExt);
+        BuriedPointUtil.getInstance().addPageViewPoint(false, getPath(), getParamExt());
 
     }
 
@@ -285,15 +269,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     public void onSupportInvisible() {
         super.onSupportInvisible();
 
-        ParamExt paramExt = new ParamExt();
-        if (paramExtCouponList==null || paramExtCouponList.isEmpty()){
-            paramExt.setActivity_info(activityInfoList);
-        }else {
-            paramExt.setCoupon(paramExtCouponList);
-        }
-//        paramExt.setActivity_info(activityInfoList);
-        paramExt.setFreight_id(freight_id);
-        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), paramExt);
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), getParamExt());
     }
 
     @Override
@@ -732,5 +708,25 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         path.pageId = improveType.equals("11") ? freight_id : StringUtil.isEmpty(promotionId) ? storeId : promotionId;
         path.pageName = "凑单页";
         return path;
+    }
+
+    private ParamExt getParamExt() {
+
+        ParamExt paramExt = new ParamExt();
+
+        switch (improveType) {
+            case "11":
+                paramExt.setFreight_id(freight_id);
+                break;
+            case "8":
+                if (promotionType.equals("1000")) {
+                    paramExt.setActivity_info(activityInfoList);
+                } else {
+                    paramExt.setCoupon(paramExtCouponList);
+                }
+                break;
+        }
+
+        return paramExt;
     }
 }

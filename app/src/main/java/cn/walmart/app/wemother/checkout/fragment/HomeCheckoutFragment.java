@@ -2859,7 +2859,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         Path path=super.getPath();
         path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.orderCreate; // 页面主路径
-        path.pageName="订单确认结算"; // 页面名称
+        path.pageName="结算页"; // 页面名称
         path.pageId=""; // 页面ID
         path.referPageUrl=""+referPageUrl; // 前向页面路径
         path.referPath=""+referPath; // 前向页面主路径
