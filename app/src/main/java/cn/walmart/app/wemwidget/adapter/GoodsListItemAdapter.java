@@ -10,6 +10,7 @@ import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.style.ImageSpan;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -21,8 +22,12 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.DataSource;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.CustomTarget;
+import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
@@ -150,8 +155,8 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
 //        } else {
 //            Glide.with(mContext).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
 //        }
-        setImage(ivIconTL, item.getIconTL());//左上角标
-        setImage(ivIconTR, item.getIconTR());//右上角标
+        setImage2(ivIconTL, item.getIconTL());//左上角标
+        setImage2(ivIconTR, item.getIconTR());//右上角标
         ivIconBL.setVisibility(item.isMoreStyle() ? View.VISIBLE : View.GONE);//左下，多款可选
         setGoodsTitle(tvTitle, item);//名称
         setText(tvSecondTitle, item.getSellingPoints());//描述
@@ -382,8 +387,41 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         if (TextUtils.isEmpty(str)) {
             iv.setVisibility(View.GONE);
         } else {
-            Glide.with(iv).load(str).diskCacheStrategy(DiskCacheStrategy.ALL).into(iv);
+            Glide.with(iv).load(str).diskCacheStrategy(DiskCacheStrategy.ALL).centerInside().into(iv);
             iv.setVisibility(View.VISIBLE);
+        }
+    }
+    private void setImage2(ImageView iv, String str) {
+        if (TextUtils.isEmpty(str)) {
+            iv.setVisibility(View.GONE);
+        } else {
+            Glide.with(iv).load(str).diskCacheStrategy(DiskCacheStrategy.ALL).centerInside().into(iv);
+            iv.setVisibility(View.VISIBLE);
+        }
+        if (TextUtils.isEmpty(str)) {
+            iv.setVisibility(View.GONE);
+        } else {
+            iv.setVisibility(View.VISIBLE);
+            Glide.with(mContext).load(str)
+                    .placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder)
+                    .addListener(new RequestListener<Drawable>() {
+                        @Override
+                        public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
+                            return false;
+                        }
+
+                        @Override
+                        public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
+                            int width = resource.getIntrinsicWidth();
+                            int height = resource.getIntrinsicHeight();
+                            //Log.e(TAG, "onResourceReady: "+width+"---"+height );
+                            ViewGroup.LayoutParams lp = iv.getLayoutParams();
+                            lp.width = width/2;
+                            lp.height = height/2;
+                            iv.setLayoutParams(lp);
+                            return false;
+                        }
+                    }).into(iv);
         }
     }
 
