@@ -227,21 +227,21 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                     paramExtCouponList.addAll(new Gson().fromJson(paramExtCoupons, new TypeToken<List<ParamExtCoupon>>() {
                     }.getType()));
                 }
-                if (promotionType.equals("1000")) {
-                    if (paramExtCouponList == null || paramExtCouponList.isEmpty()) {
-                        ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
-                        paramExtCoupon.setCoupon_id(promotionId);
-                        paramExtCoupon.setCoupon_name(promotionName);
-                        paramExtCoupon.setStatus(promotionType);
-                        paramExtCouponList.add(paramExtCoupon);
-                    }
-                } else {
+//                if (promotionType.equals("1000")) {
+//                    if (paramExtCouponList == null || paramExtCouponList.isEmpty()) {
+//                        ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
+//                        paramExtCoupon.setCoupon_id(promotionId);
+//                        paramExtCoupon.setCoupon_name(promotionName);
+//                        paramExtCoupon.setStatus(promotionType);
+//                        paramExtCouponList.add(paramExtCoupon);
+//                    }
+//                } else {
                     ActivityInfo activityInfo = new ActivityInfo();
                     activityInfo.setActivity_id(promotionId);
                     activityInfo.setActivity_name(promotionName);
                     activityInfo.setActivity_type(promotionType);
                     activityInfoList.add(activityInfo);
-                }
+//                }
                 break;
         }
 
@@ -270,9 +270,10 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         }
 
         ParamExt paramExt = new ParamExt();
-        paramExt.setCoupon(paramExtCouponList);
         if (paramExtCouponList==null || paramExtCouponList.isEmpty()){
             paramExt.setActivity_info(activityInfoList);
+        }else {
+            paramExt.setCoupon(paramExtCouponList);
         }
 //        paramExt.setActivity_info(activityInfoList);
         paramExt.setFreight_id(freight_id);
@@ -285,9 +286,10 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         super.onSupportInvisible();
 
         ParamExt paramExt = new ParamExt();
-        paramExt.setCoupon(paramExtCouponList);
         if (paramExtCouponList==null || paramExtCouponList.isEmpty()){
             paramExt.setActivity_info(activityInfoList);
+        }else {
+            paramExt.setCoupon(paramExtCouponList);
         }
 //        paramExt.setActivity_info(activityInfoList);
         paramExt.setFreight_id(freight_id);
