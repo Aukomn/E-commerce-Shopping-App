@@ -448,7 +448,7 @@ public class H5WebFragment extends BaseFragment {
         paramExtCoupons.add(paramExtCoupon);
         String strParamExtCoupon = new Gson().toJson(paramExtCoupons);
 
-        start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType, "", strParamExtCoupon));
+        start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType, "", strParamExtCoupon,null));
     }
 
     private void getUT(String callback) {
