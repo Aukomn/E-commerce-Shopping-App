@@ -1138,7 +1138,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                         bgHomeTop.setImageResource(R.color.color_transparent);
                     } else {
                         mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
-                        Glide.with(getContext()).load(AppCommonValueUtils.bigImageUrl(bgImg)).into(bgHomeTop);
+                        Glide.with(getContext()).load(AppCommonValueUtils.bigWebpImageUrl(bgImg)).into(bgHomeTop);
                     }
                     setTopViewStyle(false);
                     String bgColor = ReleasePageBeans.getBgColor();
