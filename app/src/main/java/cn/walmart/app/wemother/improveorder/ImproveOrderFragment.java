@@ -70,6 +70,9 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private static final String EXTRA_PARAMEXTCOUPONS = "EXTRA_PARAMEXTCOUPONS";//8必传
     private static final String EXTRA_PROMOTION_FREIGHT_ID = "EXTRA_PROMOTION_FREIGHT_ID";//8必传
 
+    private static final String EXTRA_PROMOTION_SUP_TYPE = "EXTRA_PROMOTION_SUP_TYPE";//8必传
+
+
     // start(ImproveOrderFragment.newInstanceDeliverFee("storeId", "运费凑单标签", "运费凑单描述", long[]三级CateIds));
     // start(ImproveOrderFragment.newInstancePromotion("promotionId", "promotionType", "优惠标签", "优惠描述"));
     public static ImproveOrderFragment newInstanceTest() {
@@ -116,7 +119,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     }
 
 
-    public static ImproveOrderFragment newInstancePromotion(String promotionId, String promotionType, String promotionName, String paramExtCoupons) {
+    public static ImproveOrderFragment newInstancePromotion(String promotionId, String promotionType, String promotionName, String paramExtCoupons,String supType) {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "8");
@@ -124,12 +127,13 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         bundle.putString(EXTRA_PROMOTION_TYPE, promotionType);
         bundle.putString(EXTRA_PROMOTION_NAME, promotionName);
         bundle.putString(EXTRA_PARAMEXTCOUPONS, paramExtCoupons);
+        bundle.putString(EXTRA_PROMOTION_SUP_TYPE, supType);
 
         fragment.setArguments(bundle);
         return fragment;
     }
 
-    public static ImproveOrderFragment newInstancePromotionWithStoreId(String promotionId, String promotionType, String storeId, String promotionName) {
+    public static ImproveOrderFragment newInstancePromotionWithStoreId(String promotionId, String promotionType, String storeId, String promotionName,String supType) {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "8");
@@ -137,6 +141,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         bundle.putString(EXTRA_PROMOTION_ID, promotionId);
         bundle.putString(EXTRA_PROMOTION_TYPE, promotionType);
         bundle.putString(EXTRA_PROMOTION_NAME, promotionName);
+        bundle.putString(EXTRA_PROMOTION_SUP_TYPE, supType);
+
         fragment.setArguments(bundle);
         return fragment;
     }
@@ -195,6 +201,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private LinearLayoutManager linearLayoutManager;
     private boolean isStartReadyLoad = false;
 
+    private String supType;
+
     @Override
     public void onCreate(@Nullable @org.jetbrains.annotations.Nullable Bundle
                                  savedInstanceState) {
@@ -220,6 +228,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 paramExtCoupons = getArguments().getString(EXTRA_PARAMEXTCOUPONS);
                 params.setPromotionId(promotionId);
                 params.setPromotionType(promotionType);
+                supType = getArguments().getString(EXTRA_PROMOTION_SUP_TYPE);
                 if (!StringUtil.isEmpty(paramExtCoupons)) {
                     if (paramExtCouponList != null && !paramExtCouponList.isEmpty()) {
                         paramExtCouponList.clear();
@@ -228,18 +237,10 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                     }.getType()));
                 }
                 if (promotionType.equals("1000")) {
-                    if (paramExtCouponList == null || paramExtCouponList.isEmpty()) {
-                        ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
-                        paramExtCoupon.setCoupon_id(promotionId);
-                        paramExtCoupon.setCoupon_name(promotionName);
-                        paramExtCoupon.setStatus(promotionType);
-                        paramExtCouponList.add(paramExtCoupon);
-                    }
-                } else {
                     ActivityInfo activityInfo = new ActivityInfo();
                     activityInfo.setActivity_id(promotionId);
                     activityInfo.setActivity_name(promotionName);
-                    activityInfo.setActivity_type(promotionType);
+                    activityInfo.setActivity_type(supType);
                     activityInfoList.add(activityInfo);
                 }
                 break;
@@ -269,14 +270,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             searchViewModel.refreshCartItemsTagCount(this, mAdapter.getData());
         }
 
-        ParamExt paramExt = new ParamExt();
-        paramExt.setCoupon(paramExtCouponList);
-        if (paramExtCouponList==null || paramExtCouponList.isEmpty()){
-            paramExt.setActivity_info(activityInfoList);
-        }
-//        paramExt.setActivity_info(activityInfoList);
-        paramExt.setFreight_id(freight_id);
-        BuriedPointUtil.getInstance().addPageViewPoint(false, getPath(), paramExt);
+        BuriedPointUtil.getInstance().addPageViewPoint(false, getPath(), getParamExt());
 
     }
 
@@ -284,14 +278,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     public void onSupportInvisible() {
         super.onSupportInvisible();
 
-        ParamExt paramExt = new ParamExt();
-        paramExt.setCoupon(paramExtCouponList);
-        if (paramExtCouponList==null || paramExtCouponList.isEmpty()){
-            paramExt.setActivity_info(activityInfoList);
-        }
-//        paramExt.setActivity_info(activityInfoList);
-        paramExt.setFreight_id(freight_id);
-        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), paramExt);
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), getParamExt());
     }
 
     @Override
@@ -730,5 +717,25 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         path.pageId = improveType.equals("11") ? freight_id : StringUtil.isEmpty(promotionId) ? storeId : promotionId;
         path.pageName = "凑单页";
         return path;
+    }
+
+    private ParamExt getParamExt() {
+
+        ParamExt paramExt = new ParamExt();
+
+        switch (improveType) {
+            case "11":
+                paramExt.setFreight_id(freight_id);
+                break;
+            case "8":
+                if (promotionType.equals("1000")) {
+                    paramExt.setActivity_info(activityInfoList);
+                } else {
+                    paramExt.setCoupon(paramExtCouponList);
+                }
+                break;
+        }
+
+        return paramExt;
     }
 }

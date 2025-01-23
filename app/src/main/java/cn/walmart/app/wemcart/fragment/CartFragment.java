@@ -1240,7 +1240,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 @Override
                                 public void onClick(View v) {
                                     ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
-                                            hermesBean.getHermesId(), hermesBean.getType() + "", hermesBean.getTagName(),paramExtCoupon));
+                                            hermesBean.getHermesId(), hermesBean.getType() + "", hermesBean.getTagName(),paramExtCoupon,String.valueOf(hermesBean.getSubType())));
 
                                 }
                             });
@@ -1248,7 +1248,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 @Override
                                 public void onClick(View v) {
                                     ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
-                                            hermesBean.getHermesId(), hermesBean.getType() + "", hermesBean.getTagName(),paramExtCoupon));
+                                            hermesBean.getHermesId(), hermesBean.getType() + "", hermesBean.getTagName(),paramExtCoupon,String.valueOf(hermesBean.getSubType())));
                                 }
                             });
                         } else {
@@ -1908,7 +1908,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     }
                     NewCartBean.CartStoreListBean.CartStoreHermesListBean.HermesListBean bean = hermesListBean.get(baseViewHolder.getAdapterPosition());
                     ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotionWithStoreId(
-                            "" + bean.getHermesId(), bean.getType() + "", storeId, bean.getTagName()
+                            "" + bean.getHermesId(), bean.getType() + "", storeId, bean.getTagName(),String.valueOf(bean.getSubType())
                     ));
                 }
             });

@@ -32,6 +32,7 @@ import cn.walmart.app.wemother.goods.detail.model.StandardStepView;
 import cn.walmart.app.wemother.goods.detail.model.StandardUI;
 import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.wemutil.AmountUtil;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
 public class StandardBottomSheet extends BottomSheetDialogFragment {
@@ -135,7 +136,8 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
             if (bottomSheet != null) {
                 CoordinatorLayout.LayoutParams params = (CoordinatorLayout.LayoutParams) bottomSheet.getLayoutParams();
                 params.width = FrameLayout.LayoutParams.MATCH_PARENT;
-                params.height = getResources().getDimensionPixelSize(R.dimen.dp_730);
+                //params.height = getResources().getDimensionPixelSize(R.dimen.dp_730);
+                params.height = ScreenUtils.getScreenHeight() / 5 * 4;
                 bottomSheet.setLayoutParams(params);
                 BottomSheetBehavior<FrameLayout> bottomSheetBehavior = BottomSheetBehavior.from(bottomSheet);
                 bottomSheetBehavior.setPeekHeight(getResources().getDimensionPixelSize(R.dimen.dp_730));

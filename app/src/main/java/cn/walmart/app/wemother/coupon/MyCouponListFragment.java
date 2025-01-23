@@ -108,7 +108,7 @@ public class MyCouponListFragment extends BaseFragment {
                 String strParamExtCoupon = new Gson().toJson(paramExtCoupons);
 
                 ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
-                        canUseCouponList.getHermesId() + "", canUseCouponList.getType() + "", canUseCouponList.getTitle(), strParamExtCoupon));
+                        canUseCouponList.getHermesId() + "", canUseCouponList.getType() + "", canUseCouponList.getTitle(), strParamExtCoupon,String.valueOf(canUseCouponList.getSubType())));
             } else if (view.getId() == R.id.viewclick12) {
                 MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
                 if (canUseCouponList.getCouponUsageStatus() == 10) {
