@@ -36,7 +36,7 @@ public class BuriedPoint {
     String model=""; // 手机型号
 
     // SDK信息
-    String sdkVersion = "1.0.0"; // sdk版本
+    String sdkVersion = "1.0.1"; // sdk版本
 
     //用户标识
     public String userId=""; // hyper app 用户注册帐号(uid)
