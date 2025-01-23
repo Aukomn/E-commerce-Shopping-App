@@ -134,7 +134,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                                         String.valueOf(couponTag.getId()),
                                         String.valueOf(couponTag.getType()),
                                         couponTag.getTitle(),
-                                        strParamExtCoupon)
+                                        strParamExtCoupon,String.valueOf(couponTag.getSubType()))
                                 );
                     }
                 });
@@ -270,7 +270,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                                             String.valueOf(couponTag.getId()),
                                             String.valueOf(couponTag.getType()),
                                             couponTag.getTitle(),
-                                            strParamExtCoupon)
+                                            strParamExtCoupon,String.valueOf(couponTag.getSubType()))
                                     );
                         }
                     }

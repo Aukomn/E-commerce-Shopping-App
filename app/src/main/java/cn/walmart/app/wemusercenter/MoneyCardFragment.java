@@ -269,7 +269,7 @@ public class MoneyCardFragment extends BaseFragment {
                         paramExtCoupons.add(paramExtCoupon);
                         String strParamExtCoupon = new Gson().toJson(paramExtCoupons);
 
-                        mFragment.start(ImproveOrderFragment.newInstancePromotion(bean.getHermesId(), String.valueOf(bean.getHermesType()),bean.getHermesTitle(), strParamExtCoupon));
+                        mFragment.start(ImproveOrderFragment.newInstancePromotion(bean.getHermesId(), String.valueOf(bean.getHermesType()),bean.getHermesTitle(), strParamExtCoupon,null));
 
                     }
                 }
