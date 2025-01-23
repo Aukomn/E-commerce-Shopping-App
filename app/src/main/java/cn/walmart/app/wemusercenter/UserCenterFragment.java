@@ -334,11 +334,22 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
 //                serviceDialog.show();
                 break;
             case R.id.clCardView:
-                ((SupportFragment) getParentFragment()).start(new MoneyCardFragment());
-                ticketRecycler.scrollToPosition(0);
+                goToMoneyCardPage();
                 break;
 
         }
+    }
+    private long mLastTouchTime;
+    private void goToMoneyCardPage(){
+        MoneyCardFragment moneyCardFragment = new MoneyCardFragment();
+        moneyCardFragment.setReferPath(getPath());
+        long time = System.currentTimeMillis();
+        if(time - mLastTouchTime < 2000){
+            return;
+        }
+        mLastTouchTime = time;
+        ((SupportFragment) getParentFragment()).start(moneyCardFragment);
+        ticketRecycler.scrollToPosition(0);
     }
 
     @Override
@@ -1317,10 +1328,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
             couponListAdapter.setOnItemChildClickListener((adapter, view, position) -> {
                 switch (view.getId()) {
                     case R.id.ll_coupon_item:
-                        MoneyCardFragment moneyCardFragment = new MoneyCardFragment();
-                        moneyCardFragment.setReferPath(getPath());
-                        ((SupportFragment) getParentFragment()).start(moneyCardFragment);
-                        ticketRecycler.scrollToPosition(0);
+                        goToMoneyCardPage();
                         break;
                 }
             });

@@ -1,5 +1,6 @@
 package cn.walmart.app.wemcategory;
 
+import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
@@ -48,6 +49,7 @@ import cn.walmart.app.wemcategory.model.SecondaryCategoryEntity;
 import cn.walmart.app.wemcategory.view.CategoryPopup;
 import cn.walmart.app.wemcategory.viewmodel.CategoryViewModel;
 import cn.walmart.app.wemmodel.AddCartReq;
+import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
@@ -67,6 +69,7 @@ import cn.walmart.app.wemother.search.fragment.SearchViewModel;
 import cn.walmart.app.wemother.search.widget.FilterView;
 import cn.walmart.app.wemutil.AddToCartAnimator;
 import cn.walmart.app.wemutil.LinkDataUtil;
+import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
@@ -641,7 +644,7 @@ public class CategoryFragment extends BaseFragment {
         }));
 
         productAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
-            //isPositionerSuccess = true;
+            isPositionerSuccess = true;
 
             CategoryProductEntity item = (CategoryProductEntity) baseQuickAdapter.getItem(position);
             CategoryEntity.CategoryList primaryBean = primaryCategoryAdapter.getData().get(firstIndex);
@@ -1355,6 +1358,22 @@ public class CategoryFragment extends BaseFragment {
                 binding.refreshLayout.finishLoadMore();
             }
         });
+        mViewModel.cartGoodsCount.observe(getViewLifecycleOwner(),map->{
+            if (productAdapter != null && productAdapter.getData() != null && productAdapter.getData().size() > 0){
+                for (int i = 0; i < productAdapter.getData().size(); i++) {
+                    CategoryProductEntity entity = productAdapter.getData().get(i);
+                    String key = String.valueOf(entity.mpId);
+                    if (map.containsKey(key)) {
+                        if (map.get(key) != null) {
+                            if (map.get(key).intValue() != entity.quantityInCart) {
+                                entity.quantityInCart = map.get(key).intValue();
+                                productAdapter.notifyItemChanged(i);
+                            }
+                        }
+                    }
+                }
+            }
+        });
 
         detailsViewModel = new ViewModelProvider(this).get(GoodsDetailsViewModel.class);
 
@@ -1552,5 +1571,24 @@ public class CategoryFragment extends BaseFragment {
         }
         return soryBy;
     }
+    @SuppressLint("NewApi")
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onCartNumberEvent(CartNumberEvent event) {
+        String ids = "";
+        if (!TextUtils.isEmpty(event.getIds())){
+            ids = event.getIds();
+        }else {
+            if (productAdapter != null && productAdapter.getData() != null && productAdapter.getData().size() > 0){
+                for (CategoryProductEntity entity : productAdapter.getData()){
+                    if (TextUtils.isEmpty(ids)){
+                        ids += entity.mpId;
+                    }else {
+                        ids += ","+entity.mpId;
+                    }
 
+                }
+            }
+        }
+        mViewModel.getGoodsCount(this,ids);
+    }
 }

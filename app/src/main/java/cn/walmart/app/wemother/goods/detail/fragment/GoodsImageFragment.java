@@ -74,7 +74,9 @@ public class GoodsImageFragment extends HyperBaseFragment {
             @Override
             public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
                 super.onPageScrolled(position, positionOffset, positionOffsetPixels);
-                binding.tvToolbarTitle.setText(String.format(Locale.getDefault(), "%d / %d", position + 1, Objects.requireNonNull(getImages()).size()));
+                if (binding!=null){
+                    binding.tvToolbarTitle.setText(String.format(Locale.getDefault(), "%d / %d", position + 1, Objects.requireNonNull(getImages()).size()));
+                }
             }
         });
     }

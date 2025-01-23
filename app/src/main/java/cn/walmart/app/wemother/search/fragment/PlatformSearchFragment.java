@@ -201,9 +201,9 @@ public class PlatformSearchFragment extends BaseFragment {
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        ParamExt paramExt = new ParamExt();
-        paramExt.setIs_newly_open("true");
-        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
+//        ParamExt paramExt = new ParamExt();
+//        paramExt.setIs_newly_open("true");
+//        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
     }
 
     @Override

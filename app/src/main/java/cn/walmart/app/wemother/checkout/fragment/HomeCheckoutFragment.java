@@ -2370,7 +2370,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                             showToast("未安装云闪付APP");
                             startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
                                     false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, "",MainFragment.TAB_INDEX_CART,
-                                    BuriedPointConstantPath.orderCreate,"订单结算页"));
+                                    BuriedPointConstantPath.orderCreate,"结算页"));
                         }
                     } else if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterAppId)) {
                         JSONObject jsonObject = JSONObject.parseObject(result);
@@ -2387,12 +2387,12 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                             showToast(payResult);
                             startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
                                     true, deliveryDesc,walmartCheckoutBean, choiceOuterAppId,message,MainFragment.TAB_INDEX_CART,
-                                    BuriedPointConstantPath.orderCreate,"订单结算页"));
+                                    BuriedPointConstantPath.orderCreate,"结算页"));
                         } else {
                             showToast(message);
                             startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
                                     false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, message,MainFragment.TAB_INDEX_CART,
-                                    BuriedPointConstantPath.orderCreate,"订单结算页"));
+                                    BuriedPointConstantPath.orderCreate,"结算页"));
                         }
                     }
                 }, throwable -> {
@@ -2481,21 +2481,21 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     showToast("支付成功");
                     startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
                             true, deliveryDesc,walmartCheckoutBean, choiceOuterAppId, "",MainFragment.TAB_INDEX_CART,
-                            BuriedPointConstantPath.orderCreate,"订单结算页"));
+                            BuriedPointConstantPath.orderCreate,"结算页"));
                     break;
                 case PayEvent.TYPE_PAY_FAIL:
                     //cancelOrder();
                     showToast("支付失败");
                     startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
                             false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, "",MainFragment.TAB_INDEX_CART,
-                            BuriedPointConstantPath.orderCreate,"订单结算页"));
+                            BuriedPointConstantPath.orderCreate,"结算页"));
                     break;
                 case PayEvent.TYPE_PAY_CANCEL:
 //                    EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_MINE));
 //                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false), MainFragment.class, false);
                     startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
                             false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, PayEvent.PAY_CANCEL_MESSAGE,MainFragment.TAB_INDEX_CART,
-                            BuriedPointConstantPath.orderCreate,"订单结算页"));
+                            BuriedPointConstantPath.orderCreate,"结算页"));
                     showToast("支付取消");
                     break;
             }
@@ -2859,7 +2859,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         Path path=super.getPath();
         path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.orderCreate; // 页面主路径
-        path.pageName="订单确认结算"; // 页面名称
+        path.pageName="结算页"; // 页面名称
         path.pageId=""; // 页面ID
         path.referPageUrl=""+referPageUrl; // 前向页面路径
         path.referPath=""+referPath; // 前向页面主路径

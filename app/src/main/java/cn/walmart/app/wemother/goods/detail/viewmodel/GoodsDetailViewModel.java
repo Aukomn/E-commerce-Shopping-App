@@ -2,6 +2,7 @@ package cn.walmart.app.wemother.goods.detail.viewmodel;
 
 import android.text.TextUtils;
 import android.util.ArrayMap;
+import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
@@ -69,6 +70,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
 
 
     public void fetchProductInfo(String productId) {
+        Log.i("aa------","productId=="+productId);
         Disposable subscribe = Observable
                 .zip(
                         getProductDetails(productId).doOnNext(it -> init.setValue(true)).doOnNext(it -> {
@@ -79,6 +81,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             goodsFeature.setValue(mappingFeature(it.getData()));
 
                             paramExtModel.setUpc_name(it.getData().productInfoVO.chineseName);
+                            Log.i("aa------","Upc_name=="+it.getData().productInfoVO.chineseName);
 
 
                         }),
@@ -107,6 +110,8 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                     }
                     productVO.setValue(it.getFirst().productVO);
 
+                    Log.i("aa------","Upc=="+it.getFirst().productVO.code);
+
                     paramExtModel.setUpc(it.getFirst().productVO.code);
 
                     Double hermesPrice=it.getFirst().productVO.hermesPrice;
@@ -120,6 +125,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                         MerchantProductBean.GoodsSerial goodsSerial = it.getFirst().serialList.get(0);
                         paramExtModel.setSpu_id(goodsSerial.spuId);
                         paramExtModel.setSpu_name(goodsSerial.spuName);
+
                     }
 
 
@@ -399,7 +405,9 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 .flatMap(it -> getCartItem(goodsId).doOnNext(cartItemCount::setValue))
                 .subscribe(result -> {
                     EventBus.getDefault().post(new AddCartSuccessEvent());
-                    EventBus.getDefault().post(new CartNumberEvent());
+                    CartNumberEvent cartNumberEvent = new CartNumberEvent();
+                    cartNumberEvent.setIds(goodsId);
+                    EventBus.getDefault().post(cartNumberEvent);
 //                    dismissLoading();
                 }, throwable -> {
                     showToast(throwable.getMessage());

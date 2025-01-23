@@ -701,10 +701,13 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     private void hideSkeletonScreen() {
         if (skeletonScreen != null) {
             skeletonScreen.hide();
+            if (ly_search_bar_style_A != null) {
+                ly_search_bar_style_A.setVisibility(View.VISIBLE);
+            }
             new Handler().postDelayed(new Runnable() {
                 @Override
                 public void run() {
-                    if (ly_search_bar_style_A != null) {
+                    if (ly_search_bar_style_A != null && ly_search_bar_style_A.getVisibility() != View.VISIBLE) {
                         ly_search_bar_style_A.setVisibility(View.VISIBLE);
                     }
                 }
@@ -1135,7 +1138,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
                         bgHomeTop.setImageResource(R.color.color_transparent);
                     } else {
                         mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
-                        Glide.with(getContext()).load(AppCommonValueUtils.bigImageUrl(bgImg)).into(bgHomeTop);
+                        Glide.with(getContext()).load(AppCommonValueUtils.bigWebpImageUrl(bgImg)).into(bgHomeTop);
                     }
                     setTopViewStyle(false);
                     String bgColor = ReleasePageBeans.getBgColor();
