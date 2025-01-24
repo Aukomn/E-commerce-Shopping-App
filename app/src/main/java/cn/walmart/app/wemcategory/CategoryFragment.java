@@ -184,7 +184,7 @@ public class CategoryFragment extends BaseFragment {
 //                    }
 //                },2000);
 //            }
-        }else {
+        } else {
             starShimmerLayout(relaViewlayout);
         }
         Log.d("===分类==", "==" + skeletonScreen);
@@ -1560,11 +1560,11 @@ public class CategoryFragment extends BaseFragment {
         String soryBy = "";
         if ((params.getSortBy() == null || params.getSortBy() == 0) && StringUtil.isEmpty(params.getField())) {
             soryBy = "综合";
-        } else if (params.getSortBy() == 1 && params.getField().equals("saleNum")) {
+        } else if (params.getSortBy() == 1 && "saleNum".equals(params.getField())) {
             soryBy = "销量";
-        } else if (params.getSortBy() == 1 && params.getField().equals("price")) {
+        } else if (params.getSortBy() == 1 && "price".equals(params.getField())) {
             soryBy = "价格-降序";
-        } else if (params.getSortBy() == 0 && params.getField().equals("price")) {
+        } else if (params.getSortBy() == 0 && "price".equals(params.getField())) {
             soryBy = "价格-升序";
         } else {
             soryBy = "";

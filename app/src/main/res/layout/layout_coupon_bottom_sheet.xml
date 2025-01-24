@@ -3,7 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="730dp"
+    android:layout_height="wrap_content"
+    android:maxHeight="730dp"
     android:background="@drawable/bg_f3f5f6_top_r12">
 
     <TextView

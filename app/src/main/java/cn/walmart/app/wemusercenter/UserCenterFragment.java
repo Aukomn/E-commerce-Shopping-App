@@ -318,7 +318,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
             case R.id.ly_card:
                 if (AccountHelper.getInstance().isLogin()) {
                     new PromptNewPopup(getContext())
-                            .setContent("请前往【微信小程序-沃尔玛卡包】管理或绑定礼品卡")
+                            .setContent("请到【微信小程序-沃尔玛卡包】管理或绑定")
                             .setRightText("我知道了")
                             .showPopupWindow();
                 } else {

@@ -102,6 +102,7 @@ import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.MoneyTextUtils;
 import cn.walmart.app.wemutil.PriceTextUtil;
 import cn.walmart.app.wemutil.PriceUtils;
+import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
@@ -372,6 +373,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 }
             }
         });
+
     }
 
     /**
@@ -1173,6 +1175,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         RelativeLayout ticket_rlNew = head_chooseaftersales.findViewById(R.id.ticket_rlNew);
                         TextView ticket_typeNew = head_chooseaftersales.findViewById(R.id.ticket_typeNew);
                         TextView tv_cart_coupon_titleNew = head_chooseaftersales.findViewById(R.id.tv_cart_coupon_titleNew);
+
+                        int maxWidth= (int) (ScreenUtil.getDisplayWidth()*0.66f);
+                        tv_cart_coupon_title.setMaxWidth(maxWidth);
+                        tv_cart_coupon_titleNew.setMaxWidth(maxWidth);
+
                         ImageView couon_decNew = head_chooseaftersales.findViewById(R.id.couon_decNew);
                         TextView buy_coupon_cartNew = head_chooseaftersales.findViewById(R.id.buy_coupon_cartNew);
                         couon_decNew.setOnClickListener(new View.OnClickListener() {
@@ -1214,7 +1221,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 ticket_typeNew.setText(!TextUtils.isEmpty(hermesBean.getTagName()) ? hermesBean.getTagName() : "");
                                 tv_cart_coupon_title.setText(!TextUtils.isEmpty(hermesBean.getTips()) ? hermesBean.getTips() : "");
                                 tv_cart_coupon_titleNew.setText(!TextUtils.isEmpty(hermesBean.getTips()) ? hermesBean.getTips() : "");
-
 
                             } else {
                                 ticket_rl.setVisibility(View.GONE);

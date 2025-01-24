@@ -72,9 +72,9 @@ public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdap
 
             MainNavAdapter mAdapter = null;
             if (clown > 4) {
-                mAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav2,0,mPosition,componentName,path);
+                mAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav2,holder.getLayoutPosition()*clown,mPosition,componentName,path);
             } else {
-                mAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav,0,mPosition,componentName,path);
+                mAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav,holder.getLayoutPosition()*clown,mPosition,componentName,path);
             }
             childList.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(12f), space));
             mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {

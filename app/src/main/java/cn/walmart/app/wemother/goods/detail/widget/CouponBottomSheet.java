@@ -146,6 +146,16 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                 binding.groupLayoutPromotions.setVisibility(View.GONE);
             }
 
+            if (!it.isEmpty()&&it.get(0).getCouponTagList().isEmpty()) {
+                binding.tvGoodsCouponCoupon.setVisibility(View.GONE);
+            }else {
+                binding.tvGoodsCouponCoupon.setVisibility(View.VISIBLE);
+                height();
+
+            }
+
+
+
 
         });
         adapter = new BaseQuickAdapter<>(R.layout.layout_goods_coupon_item, viewModel.couponTag.getValue().get(0).getCouponTagList()) {
@@ -284,6 +294,10 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
     @Override
     public void onStart() {
         super.onStart();
+
+    }
+
+    private void height(){
         if (getDialog() != null) {
             FrameLayout bottomSheet = getDialog().findViewById(com.google.android.material.R.id.design_bottom_sheet);
             if (bottomSheet != null) {
