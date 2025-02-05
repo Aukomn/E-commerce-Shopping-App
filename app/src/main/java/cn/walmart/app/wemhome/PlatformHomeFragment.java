@@ -196,8 +196,6 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     ConstraintLayout clPlatformHomeTop;
     @BindView(R.id.search_sv_view)
     AnimationNestedScrollView search_sv_view;
-    @BindView(R.id.rl_addresstop)
-    RelativeLayout rl_addresstop;
     @BindView(R.id.load_more_load_end_view)
     View load_more_load_end_view;
 
@@ -430,8 +428,8 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
      */
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPositionerSuccess(AddressChangeSuccessEvent event) {
-        hideSkeletonScreen();
         if (!isHomeModel) return;
+        hideSkeletonScreen();
         switch (event.getType()) {
             case AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS:
                 //修改地址成功
@@ -607,8 +605,8 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
         EventBus.getDefault().register(this);
-        startSkeletonScreen();
         if (isHomeModel) {
+            startSkeletonScreen();
             getView().findViewById(R.id.rlPageTitle).setVisibility(View.GONE);
             mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
             mAddressViewModel.addressInfosLiveData.observe(this, new Observer<List<AddressListItem>>() {
@@ -672,6 +670,7 @@ public class PlatformHomeFragment extends BaseFragment implements EasyPermission
             }
         } else {
             if (getView() == null) return;
+            getView().findViewById(R.id.ly_search_bar_style_A).setVisibility(View.VISIBLE);
             getView().findViewById(R.id.ly_search_style_A).setVisibility(View.GONE);
             getView().findViewById(R.id.ly_location_style_A).setVisibility(View.GONE);
             getView().findViewById(R.id.ly_message_style_A).setVisibility(View.GONE);
