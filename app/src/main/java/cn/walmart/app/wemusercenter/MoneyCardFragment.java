@@ -564,11 +564,11 @@ public class MoneyCardFragment extends BaseFragment {
         } else {//status 1，2，3
             ivBg.setImageResource(R.mipmap.bg_money_card_top);
             groupCardHave.setVisibility(View.VISIBLE);
-            tvMoneyCardSlogan.setText("本月还有 " + cardBean.getCanUsedCouponNum() + " 张券可用");
             //顶部优惠券总信息
             String totalMoney = floatToString(cardBean.getTotalMoney());
             String orderMoney = floatToString(cardBean.getOrderMoney());
             if (status == 3) {
+                tvMoneyCardSlogan.setText("超值券包 多用多省");
                 tvHave1.setText("本月最高可省");
                 if (totalMoney.contains(".")) {
                     MySpannableString total = new MySpannableString(getContext(), totalMoney).first(totalMoney.substring(totalMoney.indexOf("."))).size(20);
@@ -577,6 +577,7 @@ public class MoneyCardFragment extends BaseFragment {
                     tvHaveValue.setText(totalMoney);
                 }
             } else {
+                tvMoneyCardSlogan.setText("本月还有 " + cardBean.getCanUsedCouponNum() + " 张券可用");
                 if (cardBean.getOrderMoney() > 0) {
                     tvHave1.setText("本月累计已省");
                     if (orderMoney.contains(".")) {
