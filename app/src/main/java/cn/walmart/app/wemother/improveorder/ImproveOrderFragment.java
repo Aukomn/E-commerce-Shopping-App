@@ -680,7 +680,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     }
 
     private void resetAndGetImproveData() {
-        mAdapter.setNewData(new ArrayList<>());
+//        mAdapter.setNewData(new ArrayList<>());
         noDataLayout.setVisibility(View.GONE);
         improveViewModel.getImproveData(ImproveOrderFragment.this, params, storeId, true);
     }

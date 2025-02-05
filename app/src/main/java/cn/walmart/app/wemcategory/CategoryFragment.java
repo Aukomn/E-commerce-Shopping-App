@@ -219,10 +219,11 @@ public class CategoryFragment extends BaseFragment {
 
         // 急速達
         binding.filterDeliverType.setOnClickListener(v -> {
+            mViewModel.isNewProduct = 1;
+            mViewModel.isHaveNext = 0;
             binding.filterView.clear();
             binding.sortSaleNumNameCheckBox.setChecked(false);
             binding.filterPriceNameCheckBox.setChecked(false);
-
             int defaultDeliverCode;
             if (searchViewModel.defaultDelivery.getValue() == null) {
                 defaultDeliverCode = 1;
@@ -242,6 +243,8 @@ public class CategoryFragment extends BaseFragment {
 
         // 排序
         binding.sortSaleNum.setOnClickListener(v -> {
+            mViewModel.isNewProduct = 1;
+            mViewModel.isHaveNext = 0;
             binding.sortSaleNumNameCheckBox.setChecked(true);
             binding.filterPriceNameCheckBox.setChecked(false);
             String text = binding.sortSaleNumName.getText().toString();
@@ -295,6 +298,8 @@ public class CategoryFragment extends BaseFragment {
 
         // 价格区间
         binding.filterPrice.setOnClickListener(v -> {
+            mViewModel.isNewProduct = 1;
+            mViewModel.isHaveNext = 0;
             binding.sortSaleNumNameCheckBox.setChecked(false);
             binding.filterPriceNameCheckBox.setChecked(true);
             binding.filterView.showImprovePriceView(FilterView.FROM_CATEGORY, params.getPriceRange(), (closeClick, name, priceRange) -> {
@@ -391,6 +396,8 @@ public class CategoryFragment extends BaseFragment {
                 threeCategoryAdapter.setNewData(null);
                 mViewModel.getNextLevelCateList(CategoryFragment.this, id);
 
+                new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition( 0), 500);
+
                 BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
 
                 ParamExt paramExt = new ParamExt();
@@ -421,7 +428,6 @@ public class CategoryFragment extends BaseFragment {
         primaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
-            linearLayoutManager.scrollToPosition(0);
             //获取分类刷新筛选标签
             setSelectTagNewStatue();
             //  刷新二级分类列表、三级分类列表 、 商品列表数据
@@ -442,6 +448,7 @@ public class CategoryFragment extends BaseFragment {
             threeCategoryAdapter.setNewData(null);
             mViewModel.getNextLevelCateList(CategoryFragment.this, id);
 
+            new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition( 0), 500);
 //            ParamExt paramExt = new ParamExt();
 //            paramExt.setComponent_id("category1");
 //            paramExt.setComponent_name("一级分类");
@@ -460,7 +467,6 @@ public class CategoryFragment extends BaseFragment {
         binding.rvSecondaryCategory.setAdapter(secondaryCategoryAdapter);
         secondaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
-            linearLayoutManager.scrollToPosition(0);
             //获取分类刷新筛选标签
             setSelectTagNewStatue();
             mViewModel.isNewProduct = 1;
@@ -511,6 +517,8 @@ public class CategoryFragment extends BaseFragment {
             }
 
             setThreeCategoryData(children);
+
+            new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition( 0), 500);
             BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
 
 
@@ -539,7 +547,6 @@ public class CategoryFragment extends BaseFragment {
         binding.rvThreeCategory.setAdapter(threeCategoryAdapter);
         threeCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
-            linearLayoutManager.scrollToPosition(0);
             mViewModel.isNewProduct = 1;
             mViewModel.isHaveNext = 0;
             mViewModel.sequenceId = "";
@@ -553,6 +560,8 @@ public class CategoryFragment extends BaseFragment {
             params.setThirdFrontCateIds(String.valueOf(id));
             getProducts();
 
+
+            new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition( 0), 500);
             BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
 
 
@@ -1342,7 +1351,6 @@ public class CategoryFragment extends BaseFragment {
                 productAdapter.notifyDataSetChanged();
                 binding.refreshLayout.finishRefresh();
                 binding.refreshLayout.finishLoadMore();
-                binding.llDefault.setVisibility(View.VISIBLE);
             } else {
                 productAdapter.setNewData(data);
                 binding.llDefault.setVisibility(View.GONE);
