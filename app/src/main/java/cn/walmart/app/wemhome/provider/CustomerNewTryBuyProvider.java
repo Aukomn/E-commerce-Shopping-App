@@ -22,6 +22,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -112,25 +113,28 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         }
         pageBgColor = item.getModuleListBean().getPageBgColor();
         mPageNum = 1;
-        bindGoodsList(helper,item);
+        bindGoodsList(helper, item);
     }
+
     private List<Long> moduleIds = new ArrayList<>();
-    private void bindGoodsList(BaseViewHolderExt helper, PlatformPageMultiItem item){
+
+    private void bindGoodsList(BaseViewHolderExt helper, PlatformPageMultiItem item) {
         //Log.e(TAG, moduleIds.toString()+"--bindGoodsList: --"+item.getModuleListBean().getId());
         //if (!moduleIds.contains(item.getModuleListBean().getId())){
 //            Log.e(TAG, "--bindGoodsList: --"+item.getModuleListBean().getId());
-            moduleIds.add(item.getModuleListBean().getId());
-            TemplateVariableBean templateVariableBean = item.getModuleListBean().getTemplateVariable();
-            setProviderTitle(helper,templateVariableBean);
-            getGoods(helper,item,templateVariableBean.getRowNum());
+        moduleIds.add(item.getModuleListBean().getId());
+        TemplateVariableBean templateVariableBean = item.getModuleListBean().getTemplateVariable();
+        setProviderTitle(helper, templateVariableBean);
+        getGoods(helper, item, templateVariableBean.getRowNum());
         //}
     }
-    public void setMultiItem(BaseViewHolderExt helper, int row,List<GoodModuleDataBean.ListObj> listObj) {
+
+    public void setMultiItem(BaseViewHolderExt helper, int row, List<GoodModuleDataBean.ListObj> listObj) {
         RecyclerView mRecyclerView = helper.getView(R.id.rvList);
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(mContext,row,RecyclerView.HORIZONTAL,false);
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(mContext, row, RecyclerView.HORIZONTAL, false);
         mRecyclerView.setLayoutManager(gridLayoutManager);
         if (mRecyclerView.getItemDecorationCount() == 0) {
-            mRecyclerView.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(12f), ScreenUtil.dp2px(4f),row));
+            mRecyclerView.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(12f), ScreenUtil.dp2px(4f), row));
         }
         /*mRecyclerView.setLayoutManager(new NoScrollLayoutManager(mContext));
         List<List<GoodModuleDataBean.ListObj>> goodListList = new ArrayList<>();
@@ -161,11 +165,11 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         if (helper == null || templateVariableBean == null) return;
         LinearLayout ll_shop_list_bg = helper.getView(R.id.ll_shop_list_bg);
         try {
-            int bgMarginTop = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getMarginTop()))? "0":templateVariableBean.getMarginTop());
-            int bgMarginBottom = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getMarginBottom()))? "0":templateVariableBean.getMarginBottom());
-            int bgMarginHor = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getPageMargin()))? "0":templateVariableBean.getPageMargin());//左右边距
-            ll_shop_list_bg.setPadding(0,ScreenUtil.dp2px(bgMarginTop),0,ScreenUtil.dp2px(bgMarginBottom));
-        }catch (Exception e){
+            int bgMarginTop = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getMarginTop())) ? "0" : templateVariableBean.getMarginTop());
+            int bgMarginBottom = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getMarginBottom())) ? "0" : templateVariableBean.getMarginBottom());
+            int bgMarginHor = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getPageMargin())) ? "0" : templateVariableBean.getPageMargin());//左右边距
+            ll_shop_list_bg.setPadding(0, ScreenUtil.dp2px(bgMarginTop), 0, ScreenUtil.dp2px(bgMarginBottom));
+        } catch (Exception e) {
             e.printStackTrace();
         }
         boolean isShowTitle = templateVariableBean.getShowTitle();//是否显示标题
@@ -244,7 +248,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                         }
                     } else {
                         //获取价格再一起显示
-                        getGoodsPrice(helper,result.getListObj(), multiItem.getModuleListBean().getTemplateVariable(),multiItem.getModuleListBean().getId());
+                        getGoodsPrice(helper, result.getListObj(), multiItem.getModuleListBean().getTemplateVariable(), multiItem.getModuleListBean().getId());
                     }
                 }, throwable -> {
                     if (mPageNum == 1) {
@@ -264,7 +268,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
      * @param list
      */
     @SuppressLint("CheckResult")
-    private void getGoodsPrice(BaseViewHolderExt helper,List<GoodModuleDataBean.ListObj> list, TemplateVariableBean temp,long moduleId) {
+    private void getGoodsPrice(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> list, TemplateVariableBean temp, long moduleId) {
         StringBuffer sb = new StringBuffer();
         for (int i = 0; i < list.size(); i++) {
             if (i == list.size() - 1) {
@@ -313,14 +317,14 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                                 }
 
                             }
-                            CustomerNewTryBuyProvider.this.setMultiItem(helper, temp.getRowNum(),list);
+                            CustomerNewTryBuyProvider.this.setMultiItem(helper, temp.getRowNum(), list);
                         }
                     }, throwable -> {
-                        CustomerNewTryBuyProvider.this.setMultiItem(helper,temp.getRowNum(),list);
+                        CustomerNewTryBuyProvider.this.setMultiItem(helper, temp.getRowNum(), list);
                         Timber.e(throwable, throwable.getMessage());
                     });
         }
-        if (moduleIds.contains(moduleId)){
+        if (moduleIds.contains(moduleId)) {
             moduleIds.remove(moduleId);
         }
     }
@@ -330,7 +334,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
      */
     public class CustomerNewListAdapter extends BaseQuickAdapter<List<GoodModuleDataBean.ListObj>, BaseViewHolder> {
         public CustomerNewListAdapter(List<List<GoodModuleDataBean.ListObj>> data) {
-            super(R.layout.wem_item_main_nav_list,data);
+            super(R.layout.wem_item_main_nav_list, data);
         }
 
         @Override
@@ -359,9 +363,12 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
 
         @Override
         protected void convert(@NonNull BaseViewHolderExt holder, GoodModuleDataBean.ListObj item) {
+            CardView itemView = holder.getView(R.id.cv_new_customer_card);
+            if (item.getItemRadius() > 0) {
+                itemView.setRadius(ScreenUtils.dp2px(item.getItemRadius()));
+            }
             ImageView imageView = holder.getView(R.id.ivPicture);
-
-           int width= DisplayUtil.dip2px(mContext,104);
+            int width = DisplayUtil.dip2px(mContext, 104);
             if (null != item.getPicUrl() && !"null".equals(item.getPicUrl())) {
                 if (item.getPicRadius() > 0) {
                     RequestOptions options = new RequestOptions().transform(new RoundedCorners(item.getPicRadius()));
@@ -416,10 +423,10 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 for (GoodModuleDataBean.ListObj.ScriptBean beans : scriptBeans) {
                     switch (beans.getDisplayType()) {
                         case 1://左上
-                            setImageUri(ivLeftTop, beans.getScriptIconUrl(),item.isShowCorner());
+                            setImageUri(ivLeftTop, beans.getScriptIconUrl(), item.isShowCorner());
                             break;
                         case 2://右上
-                            setImageUri(ivRightTop, beans.getScriptIconUrl(),item.isShowCorner());
+                            setImageUri(ivRightTop, beans.getScriptIconUrl(), item.isShowCorner());
                             break;
                         case 4://价格前,此组件不显示
                             //setImageUri(priceTag, beans.getScriptIconUrl(),true);
@@ -506,7 +513,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             }
             //标签
             if (item.isShowHermesLabel()) {
-                setDeliveryAndCouponLayout(holder,item);
+                setDeliveryAndCouponLayout(holder, item);
             }
             //新人尝鲜价没有，极速达业态标签
             /*ImageView tv_send_type_new = holder.getView(R.id.tv_send_type_new);
@@ -539,7 +546,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     int[] location = new int[2];
                     holder.getView(R.id.rlAdd).getLocationOnScreen(location);
                     //增加加购动效需点击位置
-                    widgetsGoodsCommonsHelper.addCartNew(item.getMpId(), location, item.getHermesType(),true);
+                    widgetsGoodsCommonsHelper.addCartNew(item.getMpId(), location, item.getHermesType(), true);
                 }
             });
             TextView tvPrice2 = holder.getView(R.id.tv_new_customer_go_shopping_target_price);
@@ -551,7 +558,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             }
         }
 
-        private void setImageUri(ImageView iv, String uri,boolean isShow) {
+        private void setImageUri(ImageView iv, String uri, boolean isShow) {
             if (isShow) {
                 if (!StringUtil.isEmpty(uri)) {
                     iv.setVisibility(View.VISIBLE);
@@ -609,10 +616,10 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             GoodsListItemBean.GoodsCouponItemBean coupon = couponList.get(1);
             w2 = setCouponView(coupon, holder.getView(R.id.llCoupon2), holder.getView(R.id.tvCouponHead2), holder.getView(R.id.tvCouponName2));
         }
-        if ( w1 + w2 > itemWidth- ScreenUtils.dp2px(10)) {
+        if (w1 + w2 > itemWidth - ScreenUtils.dp2px(10)) {
             holder.getView(R.id.llCoupon2).setVisibility(View.GONE);
         }
-        if ( w1 > itemWidth- ScreenUtils.dp2px(10)) {
+        if (w1 > itemWidth - ScreenUtils.dp2px(10)) {
             holder.getView(R.id.llCoupon1).setVisibility(View.GONE);
         }
 
