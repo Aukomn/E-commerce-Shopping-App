@@ -118,10 +118,10 @@ public class AboutFragment extends BaseFragment {
                                 return;
                             }
                             Intent intent;
-                            if(1005==protocolId){
-                                 intent = new Intent(getActivity(), AptitudeActivity.class);
-                            }else{
-                                 intent = new Intent(getActivity(), ProtocolDetailActivity.class);
+                            if (1005 == protocolId || 1006 == protocolId) {
+                                intent = new Intent(getActivity(), AptitudeActivity.class);
+                            } else {
+                                intent = new Intent(getActivity(), ProtocolDetailActivity.class);
                             }
                             intent.putExtra("detail", result.get(0));
                             startActivity(intent);
