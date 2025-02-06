@@ -1164,7 +1164,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                         }
                     }
                 }, throwable -> {
-                    ToastUtil.alertCenter(mFragment.requireContext(), throwable.getMessage());
+//                    ToastUtil.alertCenter(mFragment.requireContext(), throwable.getMessage());
                 });
     }
 
