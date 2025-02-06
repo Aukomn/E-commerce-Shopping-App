@@ -367,7 +367,6 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     }
                     params.setPriceRange(priceRange);
                     if (name.equals("全部")) {
-                        name = "价格区间";
                         tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
                     } else {
                         tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
@@ -721,13 +720,13 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         });
 
         viewModel.searchData.observe(getViewLifecycleOwner(), data -> {
-            if (!ObjectUtils.isEmpty(data)) {
+//            if (!ObjectUtils.isEmpty(data)) {
                 if (params.getPageNum() == 1) {
                     mAdapter.setNewData(data);
                 } else {
                     mAdapter.addData(data);
                 }
-            }
+//            }
             refreshLayout.finishLoadMore();
             new Handler().postDelayed(() -> getVisiblePosition(), 100);
         });
@@ -1144,9 +1143,9 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
     private void resetDataAndMode() {
         searchMode = true;
-        mAdapter.setNewData(new ArrayList<>());
-        viewModel.searchData.setValue(new ArrayList<>());
-        viewModel.recommendedData.setValue(new ArrayList<>());
+//        mAdapter.setNewData(new ArrayList<>());
+//        viewModel.searchData.setValue(new ArrayList<>());
+//        viewModel.recommendedData.setValue(new ArrayList<>());
         noDataLayout.setVisibility(View.GONE);
     }
 
