@@ -110,6 +110,8 @@ public class ProtocolDetailActivity extends AppCompatActivity {
         mViewBinding.titleTv.setText(detail.getTitle());
         mViewBinding.detailWb.loadData(detail.getContent(), "text/html; charset=utf-8", "UTF-8");
         mViewBinding.backIv.setOnClickListener(v -> finish());
+        mViewBinding.detailWb.getSettings().setSupportMultipleWindows(true);
+        mViewBinding.detailWb.setScrollBarStyle(View.SCROLLBARS_OUTSIDE_OVERLAY); //设置滚动条样式
     }
 
 }
