@@ -400,7 +400,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             iv.setVisibility(View.GONE);
         } else {
             iv.setVisibility(View.VISIBLE);
-            Glide.with(mContext).load(str)
+            Glide.with(mContext).load(str).diskCacheStrategy(DiskCacheStrategy.ALL)
                     .placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder)
                     .addListener(new RequestListener<Drawable>() {
                         @Override
@@ -413,6 +413,12 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
                             int width = resource.getIntrinsicWidth();
                             int height = resource.getIntrinsicHeight();
                             //Log.e(TAG, "onResourceReady: "+width+"---"+height );
+                            if (width < 280){
+                                width = 280;
+                            }
+                            if (height < 280){
+                                height = 280;
+                            }
                             ViewGroup.LayoutParams lp = iv.getLayoutParams();
                             lp.width = width/2;
                             lp.height = height/2;
