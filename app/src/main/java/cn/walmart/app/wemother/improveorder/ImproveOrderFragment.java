@@ -295,6 +295,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         refreshLayout.setOnLoadMoreListener(this);
 //监听滑动的距离，判断"滑动到顶部"的按钮是否显示
         //列表布局和橱窗布局的判断方法不同
+        recyclerView.setItemAnimator(null);
         recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
 
             private int firstVisibleItemPosition;
