@@ -154,9 +154,9 @@ public class H5WebFragment extends BaseFragment {
             LinkBean linkBean = new LinkBean();
             linkBean.setType("1");
             linkBean.setData(url);
-            info.setActivity_id(getLinkValue(linkBean,"hermesId"));
-            info.setActivity_name(getLinkValue(linkBean,"title"));
-            info.setActivity_type(getLinkValue(linkBean,"type"));
+            info.setActivity_id(getLinkValue(linkBean, "hermesId"));
+            info.setActivity_name(getLinkValue(linkBean, "title"));
+            info.setActivity_type(getLinkValue(linkBean, "type"));
             activityInfoList.add(info);
             paramExt.setActivity_info(activityInfoList);
             paramExt.setPrize_level(StringUtil.isEmpty(prize_level) ? "" : prize_level);
@@ -422,7 +422,7 @@ public class H5WebFragment extends BaseFragment {
                         break;
                     case JsRO.TYPE_SEND_ACTIVITYINFO:
                         //JSONObject data = result.getData().getJSONObject("prize_level");
-                        JSONObject data = new JSONObject(result.getData(),new String[]{"prize_level","activity_info"});
+                        JSONObject data = new JSONObject(result.getData(), new String[]{"prize_level", "activity_info"});
                         prize_level = String.valueOf(data.getInt("prize_level"));
                         if (activityInfoList != null && activityInfoList.size() > 0) {
                             activityInfoList.clear();
@@ -448,7 +448,7 @@ public class H5WebFragment extends BaseFragment {
         paramExtCoupons.add(paramExtCoupon);
         String strParamExtCoupon = new Gson().toJson(paramExtCoupons);
 
-        start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType, "", strParamExtCoupon,null));
+        start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType, "", strParamExtCoupon, null));
     }
 
     private void getUT(String callback) {
@@ -766,7 +766,7 @@ public class H5WebFragment extends BaseFragment {
         if (url.contains("/pages/activity/lucky-turntable")) {
             ly_title_bar.setVisibility(View.VISIBLE);
         }
-        if (viewModel != null){
+        if (viewModel != null) {
             viewModel = null;
         }
     }
@@ -889,8 +889,16 @@ public class H5WebFragment extends BaseFragment {
 
     private static PrivacyViewModel viewModel;
 
+    @Override
+    public void onStop() {
+        super.onStop();
+        if (viewModel != null) {
+            viewModel = null;
+        }
+    }
+
     private void showBigRound(String data, BaseFragment fragment) {
-        //if (viewModel == null) {
+        if (viewModel == null) {
             viewModel = new ViewModelProvider(fragment).get(PrivacyViewModel.class);
             viewModel.bigRoundLiveData.observe(fragment.getViewLifecycleOwner(), pair -> {
                 String url = pair.first;
@@ -933,7 +941,7 @@ public class H5WebFragment extends BaseFragment {
 
                 }
             });
-        //}
+        }
         viewModel.getBigRoundPrivacy(fragment, data);
 
     }
@@ -942,8 +950,8 @@ public class H5WebFragment extends BaseFragment {
         Path path = super.getPath();
         path.pageUrl = getClass().getName();
         path.path = BuriedPointConstantPath.bigwheel;
-        if (activityInfoList!=null&&!activityInfoList.isEmpty()){
-            path.pageId=activityInfoList.get(0).getActivity_id();
+        if (activityInfoList != null && !activityInfoList.isEmpty()) {
+            path.pageId = activityInfoList.get(0).getActivity_id();
         }
         path.pageName = "大转盘活动页";
         return path;
