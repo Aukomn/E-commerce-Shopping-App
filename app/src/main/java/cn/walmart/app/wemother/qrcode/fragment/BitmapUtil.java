@@ -49,7 +49,7 @@ public class BitmapUtil {
 
         options.inSampleSize = scale;
         options.inJustDecodeBounds = false;//读取图片内容
-        options.inPreferredConfig = Bitmap.Config.RGB_565; //根据情况进行修改
+        options.inPreferredConfig = Bitmap.Config.ARGB_8888; //根据情况进行修改
         Bitmap bitmap = null;
         try {
             bitmap = readBitmapData(context, uri, options);

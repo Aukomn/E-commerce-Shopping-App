@@ -1,5 +1,6 @@
 package cn.walmart.app.wemorder.allorder;
 
+import static cn.walmart.app.wemother.qrcode.fragment.BitmapUtil.decodeUri;
 import static cn.walmart.app.wemutil.PermissionsUtils.CarmPermissions;
 import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CAMERA;
 
@@ -1471,8 +1472,9 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                     @Override
                     public Observable<GetUrlPicBean> apply(Uri uri) throws Exception {
 
-                        final InputStream inputStream = getContext().getContentResolver().openInputStream(uri);
-                        Bitmap bm = BitmapFactory.decodeStream(inputStream);
+                        /*final InputStream inputStream = getContext().getContentResolver().openInputStream(uri);
+                        Bitmap bm = BitmapFactory.decodeStream(inputStream);*/
+                        Bitmap bm = decodeUri(requireContext(),uri,800,800);
                         String urlType = "";
                         if(uri != null && uri.toString().contains(".")){
                             urlType = uri.toString().substring(uri.toString().lastIndexOf("."));
