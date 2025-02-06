@@ -189,6 +189,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="门店地址"
+                android:textStyle="bold"
                 android:textColor="@color/color_111314"
                 android:textSize="12dp" />
             <TextView
