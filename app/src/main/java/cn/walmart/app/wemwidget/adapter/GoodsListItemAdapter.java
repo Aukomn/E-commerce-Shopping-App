@@ -7,6 +7,7 @@ import android.graphics.PorterDuff;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.style.ImageSpan;
@@ -99,12 +100,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         LinearLayout llCoupon2 = holder.getView(R.id.llCoupon2);
         TextView tvCouponHead2 = holder.getView(R.id.tvCouponHead2);
         TextView tvCouponName2 = holder.getView(R.id.tvCouponName2);
-        ImageView ivPriceTag = holder.getView(R.id.ivPriceTag);
         TextView tvPrice = holder.getView(R.id.tvPrice);
-        TextView tvStickPrice = holder.getView(R.id.tvStickPrice);
-        TextView tvStickPrice2 = holder.getView(R.id.tvStickPrice2);
-        TextView tvGoodsUnit = holder.getView(R.id.tvGoodsUnit);
-        TextView tvGoodsUnit2 = holder.getView(R.id.tvGoodsUnit2);
         ImageView ivAddBtn = holder.getView(R.id.ivAddBtn);
 //        Glide.with(ivPic).clear(ivPic);
 //        if (!TextUtils.isEmpty(item.getPictureUrl())) {
@@ -198,29 +194,31 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             llCoupon1.setVisibility(View.GONE);
             llCoupon2.setVisibility(View.GONE);
         }
+        String priceTag = "";
         if (item.getPriceTags() != null && item.getPriceTags().size() > 0) {
-            setImage(ivPriceTag, item.getPriceTags().get(0));
-        } else {
-            ivPriceTag.setVisibility(View.GONE);
+            //setImage(ivPriceTag, item.getPriceTags().get(0));
+            priceTag = item.getPriceTags().get(0);
         }
+
         String price = PriceUtils.zHuan2(item.getPrice());
         String unit = "";
         String strikePrice = "";
-        MySpannableString mySpan = new MySpannableString(mContext, price);
+        /*MySpannableString mySpan = new MySpannableString(mContext, price);
         if (price.contains(".")) {
             mySpan.first(price.substring(price.indexOf("."))).size(16);
         }
         tvPrice.setTypeface(OtfUtil.getBogleBold());
-        tvPrice.setText(mySpan);
+        tvPrice.setText(mySpan);*/
         if (!TextUtils.isEmpty(item.getGoodsUnit())) {
             unit = "/" +item.getGoodsUnit();
         }
-        setText(tvGoodsUnit,  unit);
-        setText(tvGoodsUnit2, unit);
+        /*setText(tvGoodsUnit,  unit);
+        setText(tvGoodsUnit2, unit);*/
         if (0 < item.getStrikePrice()) {
-            strikePrice = "￥"+ PriceUtils.zHuan2(item.getStrikePrice());
+            strikePrice = PriceUtils.zHuan2(item.getStrikePrice());
         }
-        setText(tvStickPrice,  strikePrice);
+        tvPrice.setText(createPriceSpan(priceTag,price,unit,strikePrice));
+        /*setText(tvStickPrice,  strikePrice);
         setText(tvStickPrice2, strikePrice);
         tvStickPrice.setPaintFlags(tvStickPrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         tvStickPrice2.setPaintFlags(tvStickPrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
@@ -254,7 +252,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
         }else {
             tvStickPrice2.setVisibility(View.GONE);
             tvGoodsUnit2.setVisibility(View.GONE);
-        }
+        }*/
         if (item.getStockNum() > 0) {
             ivAddBtn.setAlpha(1f);
             holder.setGone(R.id.tvNoStock, false);
@@ -479,5 +477,52 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
 
         BuriedPointUtil.getInstance().addPoint("expose_sku_component", "view_sku_card",
                 paramExt,mPath);
+    }
+
+    private SpannableStringBuilder createPriceSpan(String icon,String price,String unit,String stickPrice){
+        SpannableStringBuilder builder = new SpannableStringBuilder();
+        if (!TextUtils.isEmpty(icon)){
+            Glide.with(mContext)
+                    .asBitmap()
+                    .load(icon)
+                    .into(new CustomTarget<Bitmap>() {
+                        @Override
+                        public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
+                            BitmapDrawable drawable = new BitmapDrawable(mContext.getResources(), resource);
+                            int h = drawable.getIntrinsicHeight();
+                            int w = drawable.getIntrinsicWidth() * ( ScreenUtils.dp2px(22) / h);
+                            drawable.setBounds(0, 0, w, ScreenUtils.dp2px(22));
+                            ImageSpan imageSpan = new ImageSpan(drawable, ImageSpan.ALIGN_BASELINE);
+                            SpannableString imageSpannable = new SpannableString(" ");
+                            imageSpannable.setSpan(imageSpan, 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                            builder.append(imageSpannable);
+                        }
+
+                        @Override
+                        public void onLoadCleared(@Nullable Drawable placeholder) {
+                        }
+                    });
+        }
+        if (!TextUtils.isEmpty(price)){
+            MySpannableString mySpan = new MySpannableString(mContext, "￥"+price);
+            mySpan.size(24).bold().textColor(R.color.color_ff1621);
+            mySpan.first("￥").size(16);
+            if (price.contains(".")) {
+                mySpan.first(price.substring(price.indexOf("."))).size(16);
+            }
+            mySpan.font("fonts/Bogle-Bold_576244641.otf");
+            builder.append(mySpan);
+        }
+        if (!TextUtils.isEmpty(unit)){
+            MySpannableString mySpan = new MySpannableString(mContext, " "+unit);
+            mySpan.size(14).textColor(R.color.color_c9cdcf);
+            builder.append(mySpan);
+        }
+        if (!TextUtils.isEmpty(stickPrice)){
+            MySpannableString mySpan = new MySpannableString(mContext, " "+stickPrice);
+            mySpan.size(12).textColor(R.color.color_999999).strikethrough();
+            builder.append(mySpan);
+        }
+        return builder;
     }
 }
