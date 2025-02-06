@@ -47,7 +47,7 @@ public class PrivacyEmptyFragment extends BaseFragment {
         viewModel.termsLiveData.observe(getViewLifecycleOwner(), entryTerms -> {
             Log.d("===main==",LauncherFragment.isNeedShow(getContext(),entryTerms)+"==isNeedShow=="+new Gson().toJson(entryTerms));
 
-            if (null == entryTerms || entryTerms.size() == 0) {
+            if (null == entryTerms || entryTerms.isEmpty()) {
                 viewModel.getPrivacy(this);
                 return;
             }
@@ -80,11 +80,7 @@ public class PrivacyEmptyFragment extends BaseFragment {
     }
 
     //同意隐私后，再初始化第三方sdk
-    public void initThirdPartySDK() {
-//        JCollectionAuth.setAuth(App.getInstance(), true);
-//        JCollectionAuth.enableAutoWakeup(App.getInstance(), false);
-//        JPushInterface.init(App.getInstance());
-//        JPushInterface.setDebugMode(BuildConfig.DEBUG);
+    private void initThirdPartySDK() {
         PushManager.getInstance().preInit(App.getInstance());
         PushManager.getInstance().initialize(App.getInstance());
 

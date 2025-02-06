@@ -80,12 +80,9 @@ public abstract class BaseMsgFragment extends BaseFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        mViewBinding.backIv.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                pop();
-                mViewModel.getMsgPage(BaseMsgFragment.this, 1, getMsgType());
-            }
+        mViewBinding.backIv.setOnClickListener(v -> {
+            pop();
+            mViewModel.getMsgPage(BaseMsgFragment.this, 1, getMsgType());
         });
 
         mViewBinding.titleTv.setText(getPageTitle());
