@@ -9,12 +9,14 @@ import android.widget.Button;
 import android.widget.EditText;
 
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemother.login.bean.LoginResult;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.dialog.AlertController;
 
 import java.util.HashMap;
@@ -77,7 +79,7 @@ public class BindEntityCardsPopup extends BasePopupWindow {
             @Override
             public void afterTextChanged(Editable s) {
                 bind_button.setEnabled(!StringUtil.isEmpty(s) && s.length() >= 6);
-                if(!StringUtil.isEmpty(s) && s.length() >= 6){
+                if (!StringUtil.isEmpty(s) && s.length() >= 6) {
                     AppUtil.hideSoftInputMethod(getContext(), number_text);
                 }
             }
@@ -96,7 +98,7 @@ public class BindEntityCardsPopup extends BasePopupWindow {
                     dismiss();
                     break;
                 case R.id.call_customer_service:
-                    AlertController controller = AlertController.buildAlert(getContext(), "是否拨打 400-079-2999" , "取消", "拨打");
+                    AlertController controller = AlertController.buildAlert(getContext(), "是否拨打 " + Constant.service.HOT_LINE, "取消", "拨打");
                     controller.setOnItemClickListener(new AlertController.OnItemClickListener() {
                         @Override
                         public void onItemClick(AlertController controller, int index) {
@@ -116,8 +118,8 @@ public class BindEntityCardsPopup extends BasePopupWindow {
 
     public void bindCard() {
         Map<String, Object> options = new HashMap<>();
-        options.put("cid",cid);
-        options.put("memberCardNo",number_text.getText().toString());
+        options.put("cid", cid);
+        options.put("memberCardNo", number_text.getText().toString());
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .memberCardBinding(options)
@@ -126,11 +128,11 @@ public class BindEntityCardsPopup extends BasePopupWindow {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(loginResult -> {
                     mFragment.hideLoading();
-                    if(loginResult.getSuccess()){
+                    if (loginResult.getSuccess()) {
                         mFragment.showToast("绑定成功");
                         this.mListener.onBindSuccess(loginResult);
                         dismiss();
-                    }else {
+                    } else {
                         mFragment.showToast("绑定失败");
                     }
 
