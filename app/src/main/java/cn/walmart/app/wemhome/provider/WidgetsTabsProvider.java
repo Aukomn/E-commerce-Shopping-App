@@ -482,8 +482,10 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                             canLoadMore = result.isHasMore();
                             if (mPageNum == 1 && mGoodsListAdapter != null) {
                                 mGoodsListAdapter.setNewData(null);
-                                mGoodsListAdapter.setEmptyView(R.layout.view_empty_list, recommendGoodsRV);
-                                mGoodsListAdapter.getEmptyView().findViewById(R.id.noDataLayout).setVisibility(View.VISIBLE);
+                                if (!canLoadMore){
+                                    mGoodsListAdapter.setEmptyView(R.layout.view_empty_list, recommendGoodsRV);
+                                    mGoodsListAdapter.getEmptyView().findViewById(R.id.noDataLayout).setVisibility(View.VISIBLE);
+                                }
                             }
                             if (canLoadMore){
                                 mPageNum++;

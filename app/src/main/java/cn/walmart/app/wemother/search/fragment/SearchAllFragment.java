@@ -325,7 +325,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 }
                 resetDataAndMode();
                 params.firstPage();
-                search(true);
+                search(false);
                 break;
             case R.id.sort_saleNum:
                 cb_sort_saleNum.setChecked(true);
@@ -354,7 +354,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     params.setSortBy(sortType);
                     resetDataAndMode();
                     params.firstPage();
-                    search(true);
+                    search(false);
                 });
                 break;
             case R.id.filter_price:
@@ -377,7 +377,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     resetDataAndMode();
                     params.firstPage();
                     params.setPriceRange(priceRange);
-                    search(true);
+                    search(false);
                 });
                 break;
             default:

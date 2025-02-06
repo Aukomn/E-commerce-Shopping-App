@@ -176,8 +176,6 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
 
     @SuppressLint("CheckResult")
     public void getSmsCode() {
-
-        countDown();
         Map<String, Object> options = new HashMap<>();
         options.put("scene", 3);
 
@@ -188,8 +186,9 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     if (result.isSuccessful()) {
+                        countDown();
                     } else {
-                        ToastUtil.alertDefault(context, result.getMsg());
+                        ToastUtil.alertDefault(context, result.getErrorMessage());
                     }
                     Log.i("注销 获取验证码", result.isSuccessful() + "");
 
