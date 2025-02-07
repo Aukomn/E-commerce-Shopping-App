@@ -427,6 +427,7 @@ public class CategoryFragment extends BaseFragment {
 
         primaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
+            binding.refreshLayout.setEnableAutoLoadMore(false);
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
             //获取分类刷新筛选标签
             setSelectTagNewStatue();
@@ -466,6 +467,7 @@ public class CategoryFragment extends BaseFragment {
         binding.rvSecondaryCategory.setItemAnimator(null);
         binding.rvSecondaryCategory.setAdapter(secondaryCategoryAdapter);
         secondaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
+            binding.refreshLayout.setEnableAutoLoadMore(false);
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
             //获取分类刷新筛选标签
             setSelectTagNewStatue();
@@ -546,6 +548,7 @@ public class CategoryFragment extends BaseFragment {
         binding.rvThreeCategory.setItemAnimator(null);
         binding.rvThreeCategory.setAdapter(threeCategoryAdapter);
         threeCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
+            binding.refreshLayout.setEnableAutoLoadMore(false);
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
             mViewModel.isNewProduct = 1;
             mViewModel.isHaveNext = 0;
@@ -682,8 +685,8 @@ public class CategoryFragment extends BaseFragment {
             @Override
             public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
                 if (mViewModel.isHaveNext == 1) {
+                    binding.refreshLayout.setEnableAutoLoadMore(true);
                     binding.refreshLayout.setRefreshFooter(new CategoryRefreshNextFooter(getContext()));
-
                     mViewModel.isNewProduct = 0;
 
                     params.nextPage();
@@ -710,7 +713,9 @@ public class CategoryFragment extends BaseFragment {
                     getProducts();
                     return;
                 }
+                new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition( 0), 500);
                 BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
+                binding.refreshLayout.setEnableAutoLoadMore(false);
                 binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
                 params.setSequenceId("");
                 params.firstPage();
@@ -731,6 +736,8 @@ public class CategoryFragment extends BaseFragment {
                         params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
                         params.setThirdFrontCateIds(String.valueOf(id));
                         getProducts();
+
+                        new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition( 0), 500);
                         return;
                     }
 
@@ -1342,8 +1349,10 @@ public class CategoryFragment extends BaseFragment {
 
         mViewModel.categoryProduct.observe(getViewLifecycleOwner(), data -> {
             if (mViewModel.isHaveNext == 1) {
+                binding.refreshLayout.setEnableAutoLoadMore(true);
                 binding.refreshLayout.setRefreshFooter(new CategoryRefreshNextFooter(getContext()));
             } else {
+                binding.refreshLayout.setEnableAutoLoadMore(false);
                 binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
             }
             if (data == null || data.isEmpty()) {

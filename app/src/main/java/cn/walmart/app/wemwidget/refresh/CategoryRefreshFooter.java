@@ -18,6 +18,7 @@ import com.scwang.smartrefresh.layout.constant.SpinnerStyle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
 import cn.walmart.app.R;
 
 public class CategoryRefreshFooter extends LinearLayout implements RefreshFooter {
@@ -54,7 +55,7 @@ public class CategoryRefreshFooter extends LinearLayout implements RefreshFooter
      */
     @Override
     public boolean setNoMoreData(boolean noMoreData) {
-        Log.i("zm123","setNoMoreData mNoMoreData"+mNoMoreData+" noMoreData:"+noMoreData);
+        Log.i("zm123", "setNoMoreData mNoMoreData" + mNoMoreData + " noMoreData:" + noMoreData);
         if (mNoMoreData != noMoreData) {
             mNoMoreData = noMoreData;
             if (noMoreData) {
@@ -126,27 +127,22 @@ public class CategoryRefreshFooter extends LinearLayout implements RefreshFooter
     @Override
     public void onStateChanged(@NonNull RefreshLayout refreshLayout, @NonNull RefreshState oldState, @NonNull RefreshState newState) {
         if (mNoMoreData) return;
-        Log.i("a-- newState"," newState="+newState);
+        Log.i("a-- newState", " newState=" + newState);
         switch (newState) {
             case PullUpToLoad:
                 mTextView.setText("上拉 至下一分类");
                 Glide.with(getContext()).load(R.mipmap.icon_double_arrow_up).fitCenter().into(iv_refresh);
                 break;
 
+            case ReleaseToLoad:
+                mTextView.setText("释放 至下一分类");
+                Glide.with(getContext()).load(R.mipmap.icon_double_arrow_down).fitCenter().into(iv_refresh);
+                break;
             case Loading:
             case LoadReleased:
                 mTextView.setText("释放 至下一分类");
                 Glide.with(getContext()).load(R.mipmap.icon_double_arrow_down).fitCenter().into(iv_refresh);
                 break;
-            case ReleaseToLoad:
-                mTextView.setText("释放 至下一分类");
-                Glide.with(getContext()).load(R.mipmap.icon_double_arrow_down).fitCenter().into(iv_refresh);
-                break;
-            case Refreshing:
-                mTextView.setText("释放 至上一分类");
-                Glide.with(getContext()).load(R.mipmap.icon_double_arrow_down).fitCenter().into(iv_refresh);
-                break;
-
         }
     }
 }
