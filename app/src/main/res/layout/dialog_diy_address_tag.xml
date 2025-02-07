@@ -30,7 +30,7 @@
                 android:background="#F3F5F6"
                 android:drawablePadding="@dimen/dp_16"
                 android:gravity="center_vertical"
-                android:hint="自定义标签 (最多6个中文字符)"
+                android:hint="自定义标签 (最多输入6个字)"
                 android:imeOptions="actionSearch"
                 android:maxLines="1"
                 android:maxLength="10"
