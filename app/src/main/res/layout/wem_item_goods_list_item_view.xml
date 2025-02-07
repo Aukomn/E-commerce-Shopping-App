@@ -251,7 +251,7 @@
                 android:gravity="bottom"
                 android:textColor="@color/color_ff1621"
                 android:textSize="24dp"
-                tools:text="58888888888888888888888888888888888888888888888880.00" />
+                tools:text="5880.00" />
         </LinearLayout>
 
         <ImageView
