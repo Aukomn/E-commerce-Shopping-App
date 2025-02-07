@@ -1131,7 +1131,7 @@ public class CategoryFragment extends BaseFragment {
         if (isPositionerSuccess) {
             isPositionerSuccess = false;
         } else {
-            mViewModel.getCateList(this);
+//            mViewModel.getCateList(this);
             if (AccountHelper.getInstance().isLogin()) {
                 mViewModel.updateCartCount();
             }
@@ -1347,10 +1347,12 @@ public class CategoryFragment extends BaseFragment {
                 binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
             }
             if (data == null || data.isEmpty()) {
-                productAdapter.getData().clear();
+                productAdapter.setNewData(null);
                 productAdapter.notifyDataSetChanged();
                 binding.refreshLayout.finishRefresh();
                 binding.refreshLayout.finishLoadMore();
+                productAdapter.setEmptyView(R.layout.view_empty_list, binding.rvProduct);
+                productAdapter.getEmptyView().findViewById(R.id.noDataLayout).setVisibility(View.VISIBLE);
             } else {
                 productAdapter.setNewData(data);
                 binding.llDefault.setVisibility(View.GONE);
