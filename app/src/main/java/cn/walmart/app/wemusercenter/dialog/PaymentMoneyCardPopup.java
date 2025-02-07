@@ -38,6 +38,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.event.MainTabSelectEvent;
 import cn.walmart.app.wemmodel.event.PayEvent;
+import cn.walmart.app.wemutil.MySpannableString;
 import cn.walmart.app.wemwidget.popup.PaymentTipsPopup;
 import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
 import cn.walmart.app.wemorder.order.platform.bean2.PayGatewayListBean;
@@ -87,7 +88,7 @@ public class PaymentMoneyCardPopup extends BasePopupWindow {
 
 
    RechargeChannelItemAdapter mRechargeChannelItemAdapter;
-    String orderAmount;
+    double orderAmount;
 
     View.OnClickListener onClickListener = v -> {
         switch (v.getId()) {
@@ -140,11 +141,11 @@ public class PaymentMoneyCardPopup extends BasePopupWindow {
                 if (onPaymentListener != null) {
                     onPaymentListener.onPaymentSuccess();
                 }
-                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, true, null));
+                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", true, null));
                 ToastUtil.alert(getContext(), "支付成功");
                 break;
             case PayEvent.TYPE_PAY_FAIL:
-                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, false, null));
+                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", false, null));
 
                 ToastUtil.alert(getContext(), "支付失败");
                 break;
@@ -155,7 +156,7 @@ public class PaymentMoneyCardPopup extends BasePopupWindow {
                 break;
         }
     }
-    public PaymentMoneyCardPopup(Context context, PayGatewayListBean paymentChannelVO, BaseFragment fragment, String orderCode, String orderAmount) {
+    public PaymentMoneyCardPopup(Context context, PayGatewayListBean paymentChannelVO, BaseFragment fragment, String orderCode, double orderAmount) {
         super(context);
         mFragment = fragment;
         this.orderCode = orderCode;
@@ -201,7 +202,15 @@ public class PaymentMoneyCardPopup extends BasePopupWindow {
         mPaymentAmountTV.setTypeface(OtfUtil.getBogleBold());
         TextView unit = findViewById(R.id.tvUnit);
         unit.setTypeface(OtfUtil.getBogleBold());
-        mPaymentAmountTV.setText(String.format("%s", PriceUtils.formatPrice(orderAmount,false)));
+        PriceUtils.zHuan2(orderAmount);
+        String price = String.format("%s", PriceUtils.formatPrice(orderAmount,false));
+        if (price.contains(".")){
+            MySpannableString mySpan = new MySpannableString(getContext(),price);
+            mySpan.first(price.substring(price.indexOf("."))).size(18);
+            mPaymentAmountTV.setText(mySpan);
+        }else {
+            mPaymentAmountTV.setText(price);
+        }
 
         RecyclerView mChannelListRV = findViewById(R.id.rvPayStyle);
         mChannelListRV.setLayoutManager(new LinearLayoutManager(getContext(),LinearLayoutManager.VERTICAL,false));
@@ -238,7 +247,7 @@ public class PaymentMoneyCardPopup extends BasePopupWindow {
                     cb_item_choice.setClickable(false);
                 } else if(item.getWftGiftCardStatus() == 1){
                     double wftGiftCardBalanceTotal = item.getWftGiftCardBalanceTotal();
-                    if(wftGiftCardBalanceTotal >= Double.parseDouble(orderAmount)){
+                    if(wftGiftCardBalanceTotal >= orderAmount){
                         cb_item_choice.setEnabled(true);
                         cb_item_choice.setClickable(true);
                     } else {
@@ -362,13 +371,13 @@ public class PaymentMoneyCardPopup extends BasePopupWindow {
                             if("PAY_SUCCESS".equals(payStatus)){
                                 if(mFragment!=null){
                                     mFragment.showToast(payResult);
-                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, true, null));
+                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", true, null));
 
                                 }
                             } else {
                                 if(mFragment!=null) {
                                     mFragment.showToast(payResult);
-                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount, false, null));
+                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", false, null));
                                 }
                             }
                         } else {

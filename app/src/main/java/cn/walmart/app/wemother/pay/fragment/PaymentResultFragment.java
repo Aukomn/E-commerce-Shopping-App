@@ -337,10 +337,10 @@ public class PaymentResultFragment extends BaseFragment {
         return R.layout.fragment_payment_result;
     }
 
-    @Override
+    /*@Override
     public boolean onBackPressedSupport() {
         return true;
-    }
+    }*/
 
     @Override
     public void onSupportVisible() {
