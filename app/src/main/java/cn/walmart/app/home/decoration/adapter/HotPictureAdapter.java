@@ -34,7 +34,9 @@ import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.LinkBean;
-
+/**
+ * 热图组件
+ */
 public class HotPictureAdapter extends DecorationSingleAdapter<PlatformPageMultiItem, EngineViewHolder> {
 
     public HotPictureAdapter(int viewType) {

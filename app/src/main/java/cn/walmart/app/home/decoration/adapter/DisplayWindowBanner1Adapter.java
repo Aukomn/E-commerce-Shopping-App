@@ -22,7 +22,9 @@ import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.RatioImageView;
-
+/**
+ * 橱窗组件的子adapter--单个商品的bannerAdapter
+ */
 class DisplayWindowBanner1Adapter extends BannerAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> {
     private MagicCubeDataBean magicCubeDataBean = null;
     private int index;

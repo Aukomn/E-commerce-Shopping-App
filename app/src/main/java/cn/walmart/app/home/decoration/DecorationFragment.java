@@ -102,7 +102,7 @@ public class DecorationFragment extends HyperBaseFragment {
         loadMoreAdapter.setOnLoadMoreListener(new TrailingLoadStateAdapter.OnTrailingListener() {
             @Override
             public void onLoad() {
-                viewModel.loadMainListData("440304", "20056-1-2.37883,20270-3-10.082261");
+                //viewModel.loadMainListData("440304", "20056-1-2.37883,20270-3-10.082261");
             }
 
             @Override
@@ -126,7 +126,7 @@ public class DecorationFragment extends HyperBaseFragment {
     }
 
     private void initData() {
-        viewModel.initDecorationPage(getTypeParams(), getIdParams(), "440300", "440304", 22.544073, 114.011912, "20056-1-2.37883,20270-3-10.082261");
+        //viewModel.initDecorationPage(getTypeParams(), getIdParams(), "440300", "440304", 22.544073, 114.011912, "20056-1-2.37883,20270-3-10.082261");
     }
 
     @Override

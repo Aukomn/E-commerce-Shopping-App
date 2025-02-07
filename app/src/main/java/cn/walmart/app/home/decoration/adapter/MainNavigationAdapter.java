@@ -51,7 +51,9 @@ import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.GridItemDecoration;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
-
+/**
+ * 金刚区组件
+ */
 public class MainNavigationAdapter extends DecorationSingleAdapter<PlatformPageMultiItem, EngineViewHolder> {
     private BaseFragment mFragment;
     private int mPosition;

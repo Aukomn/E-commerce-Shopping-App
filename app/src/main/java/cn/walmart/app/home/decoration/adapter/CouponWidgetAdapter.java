@@ -50,6 +50,9 @@ import cn.walmart.app.wemwidget.NoScrollLayoutManager;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.GridItemDecoration;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
+/**
+ * 优惠券组件
+ */
 public class CouponWidgetAdapter extends DecorationSingleAdapter<PlatformPageMultiItem, EngineViewHolder> {
 
     private List<CouponInfo.CouponItem> mCouponList;

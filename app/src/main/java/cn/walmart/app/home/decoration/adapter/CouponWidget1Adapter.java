@@ -20,6 +20,9 @@ import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
+/**
+ * 优惠券组件的的子adapter--一行单个的优惠券adapter
+ */
 public class CouponWidget1Adapter extends BaseQuickAdapter<CouponInfo.CouponItem, BaseViewHolderExt>  {
     public CouponWidget1Adapter(@Nullable List<CouponInfo.CouponItem> data) {
         super(R.layout.fragment_new_user_single_coupon_item,data);

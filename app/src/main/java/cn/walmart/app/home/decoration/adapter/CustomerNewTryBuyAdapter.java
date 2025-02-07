@@ -31,6 +31,9 @@ import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.HorizontalGridLayoutDecoration;
 import cn.walmart.app.wemwidget.LinkBean;
 
+/**
+ * 新人尝鲜价组件
+ */
 public class CustomerNewTryBuyAdapter extends DecorationSingleAdapter<PlatformPageMultiItem, EngineViewHolder> {
     private RecyclerView rvList;
     private CustomerNewTryBuyGoodsAdapter mGoodsAdapter;

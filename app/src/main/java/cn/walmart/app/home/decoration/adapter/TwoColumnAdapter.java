@@ -45,7 +45,9 @@ import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
-
+/**
+ * 商品瀑布流组件
+ */
 public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, EngineViewHolder> {
 
     private int itemWidth;

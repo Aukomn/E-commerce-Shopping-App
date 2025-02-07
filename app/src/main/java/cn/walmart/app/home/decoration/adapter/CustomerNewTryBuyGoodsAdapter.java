@@ -45,6 +45,9 @@ import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 
+/**
+ * 新人尝鲜价的子adapter--商品列表
+ */
 public class CustomerNewTryBuyGoodsAdapter extends BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> {
     public CustomerNewTryBuyGoodsAdapter(@Nullable List<GoodModuleDataBean.ListObj> data) {
         super(R.layout.home_new_customer_adapter_item, data);

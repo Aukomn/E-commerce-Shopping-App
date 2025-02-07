@@ -26,7 +26,9 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemutil.StringUtil;
-
+/**
+ * 页签组件的子adapter
+ */
 public class CategoryTabItemAdapter extends BaseQuickAdapter<ThreeColumnsTitle, BaseViewHolder> {
     public CategoryTabItemAdapter(@Nullable List<ThreeColumnsTitle> data) {
         super(R.layout.wem_widgets_tab_item, data);

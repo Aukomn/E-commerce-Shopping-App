@@ -60,6 +60,9 @@ import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.LinkBean;
 
+/**
+ * 橱窗组件
+ */
 public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMultiItem, EngineViewHolder> {
     private List<GoodModuleDataBean.ListObj> mGoodsList;
     private List<Banner> bannerList;

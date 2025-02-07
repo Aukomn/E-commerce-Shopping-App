@@ -24,7 +24,9 @@ import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.CenterSmoothScroller;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
-
+/**
+ * 页签组件
+ */
 public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMultiItem, EngineViewHolder> {
     private RecyclerView rvCategoryFilter;
     private CategoryTabItemAdapter mCategoryAdapter;
