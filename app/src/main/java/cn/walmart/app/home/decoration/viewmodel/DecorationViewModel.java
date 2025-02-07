@@ -1,5 +1,6 @@
 package cn.walmart.app.home.decoration.viewmodel;
 
+import android.annotation.SuppressLint;
 import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.Pair;
@@ -16,6 +17,7 @@ import java.util.stream.Collectors;
 import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.home.decoration.service.DecorationService;
 import cn.walmart.app.home.decoration.service.ServiceType;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
@@ -31,9 +33,11 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
+import io.reactivex.internal.functions.Functions;
+import io.reactivex.plugins.RxJavaPlugins;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
-
+@SuppressLint("CheckResult")
 public class DecorationViewModel extends HyperBaseViewModel {
 
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListInit = new MutableLiveData<>();
@@ -45,6 +49,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
     private String sequenceId = "";
 
     public void initDecorationPage(String type, String id, String cityCode, String areaCode, double longitude, double latitude, String position) {
+        RxJavaPlugins.setErrorHandler(Functions.emptyConsumer());
         Disposable subscribe = requestDecorationData(type, id, cityCode, areaCode, longitude, latitude, position)
                 .map(result -> {
                     if (result.getModuleList().isEmpty()) {
@@ -359,41 +364,73 @@ public class DecorationViewModel extends HyperBaseViewModel {
     }
 
     //橱窗商品
-    private Observable<List<GoodModuleDataBean.ListObj>> requestDisplayWindowGoodsListData(long moduleId, String positioner, String groupKeys) {
-        return RetrofitClient.getInstance()
+    public void requestDisplayWindowGoodsListData(DecorationService service, long moduleId, String groupKeys) {
+        //String position = ShareInfo.getInstance().getPositioner();
+        String position = "20056-1-2.328533%2C20270-3-10.131548";
+        RetrofitClient.getInstance()
                 .getNewApiService()
-                .getProductDisplayWindow(moduleId, positioner, groupKeys, 1, 100)
+                .getProductDisplayWindow(moduleId, position, groupKeys, 1, 100)
                 .map(new ResultCodeTransformFunction<>())
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .flatMap(result -> {
                     if (!result.getListObj().isEmpty()) {
                         String ids = String.join(",", result.getListObj().stream().map(GoodModuleDataBean.ListObj::getMpId).collect(Collectors.toList()));
-                        return requestProductPrice(ids, ShareInfo.getInstance().getAreaCode(), positioner)
+                        return requestProductPrice(ids, ShareInfo.getInstance().getAreaCode(), position)
                                 .flatMap(it -> {
                                     GoodModuleDataBean bean = priceMapping(result, it.getData());
                                     return Observable.just(bean.getListObj());
                                 });
                     } else {
-                        return Observable.just(Collections.emptyList());
+                        return null;
                     }
+                }).subscribe(result->{
+                    service.setWindowAdapterData(result);
                 });
     }
-
-    //优惠券列表
-    public Observable<List<CouponInfo.CouponItem>> requestCouponListData(String moduleId) {
-        return RetrofitClient.getInstance()
+    //新人尝鲜价的商品
+    public void requestNewTryGoodsListData(DecorationService service, long moduleId) {
+        //String position = ShareInfo.getInstance().getPositioner();
+        String position = "20056-1-2.328533%2C20270-3-10.131548";
+        RetrofitClient.getInstance()
                 .getNewApiService()
-                .getHomePageCoupons(moduleId, ShareInfo.getInstance().getPositioner(), 1, 20, 1)
+                .getProductNewCustomer(moduleId, position, 1, 100)
+                .map(new ResultCodeTransformFunction<>())
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .flatMap(result -> {
+                    if (!result.getListObj().isEmpty()) {
+                        String ids = String.join(",", result.getListObj().stream().map(GoodModuleDataBean.ListObj::getMpId).collect(Collectors.toList()));
+                        return requestProductPrice(ids, ShareInfo.getInstance().getAreaCode(), position)
+                                .flatMap(it -> {
+                                    GoodModuleDataBean bean = priceMapping(result, it.getData());
+                                    return Observable.just(bean.getListObj());
+                                });
+                    } else {
+                        return null;
+                    }
+                }).subscribe(result->{
+                    service.setNewTryAdapterData(result);
+                });
+    }
+    //优惠券列表
+    public void requestCouponListData(DecorationService service, String moduleId) {
+        //String position = ShareInfo.getInstance().getPositioner();
+        String position = "20056-1-2.328533%2C20270-3-10.131548";
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getHomePageCoupons(moduleId, position, 1, 20, 1)
                 .map(new ResultCodeTransformFunction<>())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
-                .flatMap(result -> {
-                    if (result != null && result.getListObj() != null && result.getListObj().size() > 0) {
-                        return Observable.just(result.getListObj());
+                .subscribe(result->{
+                    if (result != null) {
+                        service.setCouponAdapterData(result.getListObj());
                     } else {
-                        return Observable.just(Collections.emptyList());
+                        service.setCouponAdapterData(null);
                     }
+                },throwable -> {
+
                 });
     }
 

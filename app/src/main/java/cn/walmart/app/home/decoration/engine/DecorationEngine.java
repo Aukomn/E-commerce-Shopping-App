@@ -62,6 +62,9 @@ public class DecorationEngine {
     public List<DecorationService> findItemService(ServiceType serviceType) {
         return itemService.stream().filter(it -> it.getServiceType() == serviceType).collect(Collectors.toList());
     }
+    public DecorationService findItemService(int index) {
+        return itemService.get(index);
+    }
 
     public void setLoadState(LoadState loadState) {
         engineHelper.setTrailingLoadState(loadState);

@@ -73,10 +73,12 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
     }
     public void setGoodsData(List<GoodModuleDataBean.ListObj> goodsList) {
         mGoodsList = goodsList;
+        notifyDataSetChanged();
     }
 
     @Override
     protected void onBindViewHolder(@NonNull EngineViewHolder holder, @Nullable PlatformPageMultiItem item) {
+        Log.e("Decora-window", "onBindViewHolder: "+holder.getLayoutPosition());
         if (mGoodsList != null && mGoodsList.size() > 4){//最少需要4个商品
             ReleasePageBean.ModuleListBean module = item.getModuleListBean();
             TemplateVariableBean temp = module.getTemplateVariable();

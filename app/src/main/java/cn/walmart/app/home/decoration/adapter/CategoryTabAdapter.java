@@ -67,6 +67,7 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
         mCategoryAdapter = new CategoryTabItemAdapter(allCate);
         mCategoryAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             smoothScrollToPos(i);
+            setSelectTab(allCate.get(i).getTitle());
             //refreshThreeColumns(tabsBean);
             // TODO: 2025/1/16 DC Home  更新首页分栏和对应商品瀑布流
         });

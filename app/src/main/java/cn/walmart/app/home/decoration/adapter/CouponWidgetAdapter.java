@@ -10,6 +10,7 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.view.MotionEvent;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -61,12 +62,13 @@ public class CouponWidgetAdapter extends DecorationSingleAdapter<PlatformPageMul
     }
     public void setGoodsData(List<CouponInfo.CouponItem> dataList) {
         mCouponList = dataList;
+        notifyDataSetChanged();
     }
 
     @Override
     protected void onBindViewHolder(@NonNull EngineViewHolder holder, @Nullable PlatformPageMultiItem item) {
+        LinearLayout llItem = holder.getView(R.id.llItem);
         if (mCouponList != null && mCouponList.size() > 0){
-            LinearLayout llItem = holder.getView(R.id.llItem);
             RecyclerView rvCoupon = holder.getView(R.id.rvCoupon);
             ReleasePageBean.ModuleListBean module = item.getModuleListBean();
             TemplateVariableBean temp = module.getTemplateVariable();
@@ -127,6 +129,8 @@ public class CouponWidgetAdapter extends DecorationSingleAdapter<PlatformPageMul
                         .build());
                 rvCoupon.setAdapter(mAdapter);
             }
+        }else {
+            llItem.setVisibility(View.GONE);
         }
     }
 

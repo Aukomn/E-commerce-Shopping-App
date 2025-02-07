@@ -1,6 +1,12 @@
 package cn.walmart.app.home.decoration.service;
 
 
+import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_COUPON;
+import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_NEW_TRY;
+import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_TABS;
+import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_TWO_COLUMN;
+import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_WINDOW;
+
 import com.chad.library.adapter4.BaseQuickAdapter;
 import com.chad.library.adapter4.BaseSingleItemAdapter;
 
@@ -17,6 +23,8 @@ import cn.walmart.app.home.decoration.adapter.TwoColumnAdapter;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
 import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
+import cn.walmart.app.wemmodel.GoodModuleDataBean;
+import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 
 public class DecorationService {
 
@@ -24,7 +32,7 @@ public class DecorationService {
     private ServiceType serviceType;
 
     public DecorationService() {
-        serviceAdapter = new TwoColumnAdapter(ServiceType.SERVICE_TWO_COLUMN.getItemType());
+        serviceAdapter = new TwoColumnAdapter(SERVICE_TWO_COLUMN.getItemType());
     }
 
     public DecorationService(ServiceType type, List<? extends EngineEntity> list) {
@@ -38,20 +46,20 @@ public class DecorationService {
                 serviceAdapter = new HotPictureAdapter(ServiceType.SERVICE_HEAT.getItemType());
                 break;
             case SERVICE_TABS:
-                serviceType = ServiceType.SERVICE_TABS;
-                serviceAdapter = new CategoryTabAdapter(ServiceType.SERVICE_TABS.getItemType());
+                serviceType = SERVICE_TABS;
+                serviceAdapter = new CategoryTabAdapter(SERVICE_TABS.getItemType());
                 break;
             case SERVICE_COUPON:
-                serviceType = ServiceType.SERVICE_COUPON;
-                serviceAdapter = new CouponWidgetAdapter(ServiceType.SERVICE_COUPON.getItemType());
+                serviceType = SERVICE_COUPON;
+                serviceAdapter = new CouponWidgetAdapter(SERVICE_COUPON.getItemType());
                 break;
             case SERVICE_WINDOW:
-                serviceType = ServiceType.SERVICE_WINDOW;
-                serviceAdapter = new DisplayWindowAdapter(ServiceType.SERVICE_WINDOW.getItemType());
+                serviceType = SERVICE_WINDOW;
+                serviceAdapter = new DisplayWindowAdapter(SERVICE_WINDOW.getItemType());
                 break;
             case SERVICE_NEW_TRY:
-                serviceType = ServiceType.SERVICE_NEW_TRY;
-                serviceAdapter = new CustomerNewTryBuyAdapter(ServiceType.SERVICE_NEW_TRY.getItemType());
+                serviceType = SERVICE_NEW_TRY;
+                serviceAdapter = new CustomerNewTryBuyAdapter(SERVICE_NEW_TRY.getItemType());
                 break;
         }
         initServiceData(list);
@@ -92,6 +100,31 @@ public class DecorationService {
 
     public BaseQuickAdapter<?, ?> getAdapter() {
         return serviceAdapter;
+    }
+    public void setTabsAdapterData(String title){
+        if (serviceType == SERVICE_TABS){
+            ((CategoryTabAdapter)serviceAdapter).setSelectTab(title);
+        }
+    }
+    public void setCouponAdapterData(List<CouponInfo.CouponItem> dataList){
+        if (serviceType == SERVICE_COUPON){
+            ((CouponWidgetAdapter)serviceAdapter).setGoodsData(dataList);
+        }
+    }
+    public void setWindowAdapterData(List<GoodModuleDataBean.ListObj> goodsList){
+        if (serviceType == SERVICE_WINDOW){
+            ((DisplayWindowAdapter)serviceAdapter).setGoodsData(goodsList);
+        }
+    }
+    public void setNewTryAdapterData(List<GoodModuleDataBean.ListObj> goodsList){
+        if (serviceType == SERVICE_NEW_TRY){
+            ((CustomerNewTryBuyAdapter)serviceAdapter).setGoodsData(goodsList);
+        }
+    }
+    public void setGoodsNewData(List<? extends EngineEntity> list){
+        if (serviceType == SERVICE_TWO_COLUMN){
+            initServiceData(list);
+        }
     }
 
 }
