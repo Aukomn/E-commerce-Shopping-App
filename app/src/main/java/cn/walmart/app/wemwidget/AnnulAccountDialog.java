@@ -138,7 +138,7 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
         imm.showSoftInput(editText, InputMethodManager.SHOW_IMPLICIT);
         editText.setFocusable(true);
         editText.requestFocus();
-        imm.showSoftInput(editText,0);
+        imm.showSoftInput(editText, 0);
     }
 
 
@@ -188,13 +188,16 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
                     if (result.isSuccessful()) {
                         countDown();
                     } else {
+//                        if (result.code == 10021) {
+                        countDownTimerButton.setStartTimerFlag(false);
+//                        }
                         ToastUtil.alertDefault(context, result.getErrorMessage());
                     }
                     Log.i("注销 获取验证码", result.isSuccessful() + "");
 
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
-                    ToastUtil.alertDefault(context, throwable.getMessage());
+//                    ToastUtil.alertDefault(context, throwable.getMessage());
                 });
 
     }
@@ -217,7 +220,7 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
                         tv_code_error.setVisibility(View.GONE);
                         return RetrofitClient.getInstance().getNewApiService().logOffAdd().subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS).observeOn(AndroidSchedulers.mainThread());
                     } else {
-                        if ("010019".equals(registerResponse.getCode())||"010018".equals(registerResponse.getCode())) {
+                        if ("010019".equals(registerResponse.getCode()) || "010018".equals(registerResponse.getCode())) {
                             //010205注销账号时输入已过期的验证码
 //                        ed_annul.setError("验证码错误");
                             tv_code_error.setVisibility(View.VISIBLE);
@@ -268,7 +271,7 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
                     Timber.e(throwable, throwable.getMessage());
                     tv_code_error.setVisibility(View.GONE);
 //                    L.e("YAN",!TextUtils.isEmpty(throwable.getMessage()) ? throwable.getMessage() : "注销失败");
-                    ToastUtil.alertDefault(context,  "注销失败");
+                    ToastUtil.alertDefault(context, "注销失败");
 //                    ToastUtil.alert(context, throwable.getMessage());
                 });
 

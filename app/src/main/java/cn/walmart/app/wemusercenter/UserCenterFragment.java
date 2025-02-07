@@ -114,6 +114,7 @@ import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemwidget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
@@ -1163,7 +1164,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                         }
                     }
                 }, throwable -> {
-                    ToastUtil.alertCenter(mFragment.requireContext(), throwable.getMessage());
+//                    ToastUtil.alertCenter(mFragment.requireContext(), throwable.getMessage());
                 });
     }
 
@@ -1674,7 +1675,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
     @Override
     public void onPermissionsGranted(int requestCode, @NonNull List<String> perms) {
         Log.e("onPermissions", "onPermissionsGranted requestCode=" + requestCode);
-        AppUtil.makeSafePhoneCall(getContext(), "400-079-2999");
+        AppUtil.makeSafePhoneCall(getContext(), Constant.service.HOT_LINE);
     }
 
     @Override
@@ -1694,7 +1695,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                     @Override
                     public void onPermissionGranted(PermissionGrantedResponse response) {
                         super.onPermissionGranted(response);
-                        AppUtil.makeSafePhoneCall(getContext(), "400-079-2999");
+                        AppUtil.makeSafePhoneCall(getContext(), Constant.service.HOT_LINE);
                     }
                 }, snackbarOnDeniedPermissionListener))
                 .check();

@@ -99,6 +99,7 @@ import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.DialogUtil;
+import cn.walmart.app.wemutil.FastClickUtils;
 import cn.walmart.app.wemutil.MoneyTextUtils;
 import cn.walmart.app.wemutil.PriceTextUtil;
 import cn.walmart.app.wemutil.PriceUtils;
@@ -500,7 +501,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         .showPopupWindow();
                 break;
             case R.id.ll_cart_locate:
-                ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
+                if (FastClickUtils.isCanClick()) {
+                    ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
+                }
                 break;
             case R.id.show_more_invalid:
                 if (show_more_invalid.getText().toString().contains("查看更多")) {
@@ -1052,8 +1055,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 .withRightClick(v -> {
                     notLocationDialog.dismiss();
                     assert getParentFragment() != null;
-                    ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
-
+                    if (FastClickUtils.isCanClick()) {
+                        ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
+                    }
                 }).withLeftClick(v -> {
                     if (notLocationDialog != null) {
                         notLocationDialog.dismiss();

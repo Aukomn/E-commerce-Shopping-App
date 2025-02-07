@@ -392,7 +392,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
                     @Override
                     public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
-                        if (resourceReadyListener != null && (getItemCount() - holder.getLayoutPosition() == 4)) {
+                        if (resourceReadyListener != null && (getItemCount() - holder.getLayoutPosition() == 3)) {
                             resourceReadyListener.onResourceReady(holder.getLayoutPosition());
                         }
                         return false;

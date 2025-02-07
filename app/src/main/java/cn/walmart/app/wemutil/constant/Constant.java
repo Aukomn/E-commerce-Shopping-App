@@ -27,7 +27,7 @@ public interface Constant {
     }
 
     interface service {
-        String HOT_LINE = "400-079-2999";
+        String HOT_LINE = "400-830-1366";
     }
 
     static boolean isOnline() {

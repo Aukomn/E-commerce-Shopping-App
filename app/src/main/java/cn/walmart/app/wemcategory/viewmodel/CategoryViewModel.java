@@ -77,7 +77,7 @@ public class CategoryViewModel extends BaseViewModel {
                     hideLoading();
                     categoryData.setValue(result.getData());
                 }, throwable -> {
-                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+//                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     hideLoading();
                 });
     }
@@ -122,7 +122,7 @@ public class CategoryViewModel extends BaseViewModel {
                     }
 
                 }, throwable -> {
-                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+//                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     hideLoading();
                     secondaryCategory.postValue(null);
                 });
@@ -175,7 +175,7 @@ public class CategoryViewModel extends BaseViewModel {
                     }
 
                 }, throwable -> {
-                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+//                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     hideLoading();
                     categoryProduct.postValue(null);
                 });
@@ -261,7 +261,7 @@ public class CategoryViewModel extends BaseViewModel {
             hideLoading();
 
         }, throwable -> {
-            ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+//            ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
             hideLoading();
             categoryProduct.setValue(list);
             refreshOrLoadMore.setValue(true);

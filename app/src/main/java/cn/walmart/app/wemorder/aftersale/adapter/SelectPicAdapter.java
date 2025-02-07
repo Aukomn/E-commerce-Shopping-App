@@ -53,14 +53,14 @@ public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.Sele
                  holder.ctl_iv.setVisibility(View.GONE);
                  holder.ly_def.setVisibility(View.VISIBLE);
               }else {
-                  holder.ctl_iv.setVisibility(View.VISIBLE);
-                  holder.ly_def.setVisibility(View.GONE);
                   Transformation<Bitmap> transformation = new RoundedCorners(SizeUtils.dp2px(8));
                   Glide.with(holder.itemView.getContext()).load(localMedia)
                           .apply(new RequestOptions()
                                   .transform(transformation)
-                                  .placeholder(R.drawable.wem_image_product_placeholder))
+                                  .error(R.drawable.wem_image_product_placeholder))
                           .into(holder.iv);
+                  holder.ly_def.setVisibility(View.GONE);
+                  holder.ctl_iv.setVisibility(View.VISIBLE);
               }
 
               holder.itemView.setOnClickListener(new View.OnClickListener() {
