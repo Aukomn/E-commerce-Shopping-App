@@ -619,6 +619,7 @@ public class ModuleProduct {
             isFirst = false;
 
             BannerVideoHolder videoHolder = (BannerVideoHolder) viewHolder;
+            videoHolder.player.setmIfCurrentIsFullscreen(false);
             if (NetworkUtils.isWifiConnected()) {
                 if (videoHolder.player.isNeedMute) {
                     videoHolder.player.stop();
