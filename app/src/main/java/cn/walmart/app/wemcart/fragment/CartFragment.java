@@ -911,7 +911,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     @SuppressLint("CheckResult")
     public void doChoiceAll(int isALL, boolean check) {
         Log.e("编辑 - 全选 | 反选", "isDelChecked" + isDelChecked);
-//        DialogUtil.showYJGLoadingDialog(getContext());
+        DialogUtil.showYJGLoadingDialog(getContext());
 
         Map<String, Object> options = new HashMap<>();
 
@@ -2098,6 +2098,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             cb_all_cart_type_choice.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
+                    DialogUtil.showYJGLoadingDialog(getContext());
                     boolean isChecked = cb_all_cart_type_choice.isChecked();
                     if (isChecked) {
                         checkedList.add(itemListBean.getItemId());
@@ -2229,7 +2230,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         // 修改商品数量
         @SuppressLint("CheckResult")
         private void updateGoodNum(ItemNumList productList, int num) {
-//            DialogUtil.showYJGLoadingDialog(getContext());
+            DialogUtil.showYJGLoadingDialog(getContext());
 
             Map<String, Object> options = new HashMap<>();
             ShareInfo info = ShareInfo.getInstance();
@@ -2303,7 +2304,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribeOn(Schedulers.io())
                     .subscribe(o -> {
-                        DialogUtil.dismissYJGLoadingDialog();
+//                        DialogUtil.dismissYJGLoadingDialog();
                         // 刷新购物车列表
                         getShopcarInfo();
                     }, throwable -> {
