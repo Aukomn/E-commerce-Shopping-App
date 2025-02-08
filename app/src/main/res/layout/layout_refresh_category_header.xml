@@ -17,7 +17,7 @@
             android:id="@+id/iv_refresh"
             android:layout_width="@dimen/dp_14"
             android:layout_height="@dimen/dp_14"
-            android:src="@mipmap/icon_double_arrow_up"
+            android:src="@mipmap/icon_double_arrow_down"
             app:layout_srlBackgroundColor="@color/color_white"
             app:layout_srlSpinnerStyle="Scale" />
 

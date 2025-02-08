@@ -516,7 +516,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             if (price.contains(".")) {
                 mySpan.first(price.substring(price.indexOf("."))).size(16);
             }
-            mySpan.font("fonts/Bogle-Bold_576244641.otf");
+            mySpan.fontLocal(OtfUtil.getBogleBold());
             builder.append(mySpan);
         }
         if (!TextUtils.isEmpty(unit)){

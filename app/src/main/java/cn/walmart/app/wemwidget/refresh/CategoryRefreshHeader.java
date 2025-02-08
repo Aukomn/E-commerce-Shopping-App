@@ -8,6 +8,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import com.bumptech.glide.Glide;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.constant.RefreshState;
 import com.scwang.smartrefresh.layout.constant.SpinnerStyle;
@@ -56,15 +57,15 @@ public class CategoryRefreshHeader extends RefreshHeader {
             case PullDownToRefresh:
                 mRefreshStateTV.setText("下拉 至上一分类");
 
-//                Glide.with(getContext()).load(R.mipmap.gif_loading).fitCenter().into(mRefreshGifIV);
+                Glide.with(getContext()).load(R.mipmap.icon_double_arrow_down).fitCenter().into(mRefreshGifIV);
                 break;
             case Refreshing:
                 mRefreshStateTV.setText("释放 至上一分类");
-//                Glide.with(getContext()).load(R.mipmap.gif_loading).fitCenter().into(mRefreshGifIV);
+                Glide.with(getContext()).load(R.mipmap.icon_double_arrow_up).fitCenter().into(mRefreshGifIV);
                 break;
             case ReleaseToRefresh:
                 mRefreshStateTV.setText("释放 至上一分类");
-//                Glide.with(getContext()).load(R.mipmap.gif_loading).fitCenter().into(mRefreshGifIV);
+                Glide.with(getContext()).load(R.mipmap.icon_double_arrow_up).fitCenter().into(mRefreshGifIV);
                 break;
         }
     }

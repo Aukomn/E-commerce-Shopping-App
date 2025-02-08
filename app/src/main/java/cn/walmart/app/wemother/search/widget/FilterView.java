@@ -54,8 +54,6 @@ public class FilterView extends LinearLayout {
         removeAllViews();
     }
 
-    private String adapterName;
-    private String adapterPriceRange;
     @Deprecated
     public void showPriceView(int priceSortBy, String priceRange, FilterSortAndPriceCallback callback) {
         clear();
@@ -293,16 +291,11 @@ public class FilterView extends LinearLayout {
                 adapter.notifyItemChanged(i);
             }
             PriceFilterAdapter.PriceRangeChoice priceRangeChoice = adapter.getItem(position);
-            adapterName = priceRangeChoice.name;
-            adapterPriceRange = priceRangeChoice.priceRange;
-//            callback.callback(false, priceRangeChoice.name, priceRangeChoice.priceRange);
-
-            etLow.setText("");
-            etHigh.setText("");
+            callback.callback(false, priceRangeChoice.name, priceRangeChoice.priceRange);
             etLow.clearFocus();
             etHigh.clearFocus();
             currentTab = "clear";
-//            clear();
+            clear();
         });
 
         TextView btnReset = findViewById(R.id.btn_reset);
@@ -349,7 +342,7 @@ public class FilterView extends LinearLayout {
         TextView btnDone = findViewById(R.id.btn_done);
         btnDone.setOnClickListener(v -> {
             if (inputError(etLow, etHigh)) {
-                callback.callback(false, adapterName, adapterPriceRange);
+                callback.callback(true, null, null);
             } else {
                 callback.callback(false, "自定义区间", getPriceRange(etLow, etHigh));
             }

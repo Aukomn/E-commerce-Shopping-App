@@ -186,6 +186,16 @@ public class MySpannableString extends SpannableString {
         return this;
     }
     /**
+     * 字体样式，可以设置本地字体库
+     */
+    public MySpannableString fontLocal(Typeface typeface){
+        for (Pair<Integer,Integer> range : rangeList) {
+            CustomTypefaceSpan sp = new CustomTypefaceSpan(typeface);
+            setSpan(sp, range.getFirst(), range.getSecond(), spanMode);
+        }
+        return this;
+    }
+    /**
      * 给target字串添加删除线
      */
     public MySpannableString strikethrough(){
