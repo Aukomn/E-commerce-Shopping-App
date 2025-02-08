@@ -1180,7 +1180,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         TextView ticket_typeNew = head_chooseaftersales.findViewById(R.id.ticket_typeNew);
                         TextView tv_cart_coupon_titleNew = head_chooseaftersales.findViewById(R.id.tv_cart_coupon_titleNew);
 
-                        int maxWidth= (int) (ScreenUtil.getDisplayWidth()*0.66f);
+                        int maxWidth = (int) (ScreenUtil.getDisplayWidth() * 0.66f);
                         tv_cart_coupon_title.setMaxWidth(maxWidth);
                         tv_cart_coupon_titleNew.setMaxWidth(maxWidth);
 
@@ -1232,19 +1232,19 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                             }
                             List<ParamExtCoupon> paramExtCoupons = new ArrayList<>();
-                            for (NewCartBean.HermesBean mHermesBean: result.getHermesList()) {
+                            for (NewCartBean.HermesBean mHermesBean : result.getHermesList()) {
                                 ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
                                 paramExtCoupon.setStatus("2");
                                 paramExtCoupon.setCoupon_id(mHermesBean.getHermesId());
                                 paramExtCoupon.setCoupon_name(mHermesBean.getHermesTitle());
                                 paramExtCoupons.add(paramExtCoupon);
                             }
-                           String paramExtCoupon = new Gson().toJson(paramExtCoupons);
+                            String paramExtCoupon = new Gson().toJson(paramExtCoupons);
                             buy_coupon_cart.setOnClickListener(new View.OnClickListener() {
                                 @Override
                                 public void onClick(View v) {
                                     ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
-                                            hermesBean.getHermesId(), hermesBean.getType() + "", hermesBean.getTagName(),paramExtCoupon,String.valueOf(hermesBean.getSubType())));
+                                            hermesBean.getHermesId(), hermesBean.getType() + "", hermesBean.getTagName(), paramExtCoupon, String.valueOf(hermesBean.getSubType())));
 
                                 }
                             });
@@ -1252,7 +1252,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 @Override
                                 public void onClick(View v) {
                                     ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
-                                            hermesBean.getHermesId(), hermesBean.getType() + "", hermesBean.getTagName(),paramExtCoupon,String.valueOf(hermesBean.getSubType())));
+                                            hermesBean.getHermesId(), hermesBean.getType() + "", hermesBean.getTagName(), paramExtCoupon, String.valueOf(hermesBean.getSubType())));
                                 }
                             });
                         } else {
@@ -1335,7 +1335,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
             int firstVisiblePosition = 0;
             while (scrollY > positionHeight[firstVisiblePosition]) {
-                if (firstVisiblePosition<3){
+                if (firstVisiblePosition < 3) {
                     firstVisiblePosition++;
                 }
             }
@@ -1343,16 +1343,16 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             itemView = rvListOne.findViewHolderForAdapterPosition(firstVisiblePosition).itemView;
 
             View moveView = itemView.findViewById(R.id.rl_store_type);
-            View tv_over_weight=itemView.findViewById(R.id.tv_over_weight);
+            View tv_over_weight = itemView.findViewById(R.id.tv_over_weight);
 
-            if(moveView!=null){
+            if (moveView != null) {
                 moveView.bringToFront();
                 if (firstVisiblePosition > 0) {
 
                     if (scrollY - positionHeight[firstVisiblePosition - 1] < layoutParams.topMargin) {
-                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1]-tv_over_weight.getHeight());
+                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - tv_over_weight.getHeight());
                     } else {
-                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - layoutParams.topMargin-tv_over_weight.getHeight());
+                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - layoutParams.topMargin - tv_over_weight.getHeight());
                     }
 
                 } else {
@@ -1742,7 +1742,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 checkBox.setChecked(checkNum == itemListBeanList.size());
             }
 //            int position = baseViewHolder.getBindingAdapterPosition();
-            int position = baseViewHolder.getAdapterPosition()-1;
+            int position = baseViewHolder.getAdapterPosition() - 1;
             cb_item_choice.setChecked(getAllCheckState(getData().size(), position, checkNum == itemListBeanList.size()));
 
             checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
@@ -1912,7 +1912,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     }
                     NewCartBean.CartStoreListBean.CartStoreHermesListBean.HermesListBean bean = hermesListBean.get(baseViewHolder.getAdapterPosition());
                     ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotionWithStoreId(
-                            "" + bean.getHermesId(), bean.getType() + "", storeId, bean.getTagName(),String.valueOf(bean.getSubType())
+                            "" + bean.getHermesId(), bean.getType() + "", storeId, bean.getTagName(), String.valueOf(bean.getSubType())
                     ));
                 }
             });
