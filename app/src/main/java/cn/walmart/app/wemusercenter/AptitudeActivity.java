@@ -32,6 +32,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemmodel.EntryTerm;
+import cn.walmart.app.wemutil.ScreenUtils;
 
 public class AptitudeActivity extends AppCompatActivity {
     private ProtocolAdapter protocolAdapter;
@@ -115,7 +116,7 @@ public class AptitudeActivity extends AppCompatActivity {
                         @Override
                         public void run() {
                             ViewGroup.LayoutParams lp = detailWb.getLayoutParams();
-                            lp.height = (int) (height * AptitudeActivity.this.getResources().getDisplayMetrics().density);
+                            lp.height = (int) (height * AptitudeActivity.this.getResources().getDisplayMetrics().density)+ ScreenUtils.dp2px(12);
                             detailWb.setLayoutParams(lp);
                         }
                     });
