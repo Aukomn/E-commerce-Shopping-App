@@ -489,6 +489,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                             }
                             if (canLoadMore){
                                 mPageNum++;
+                                load();
                             }
                             return;
                         }
@@ -623,7 +624,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         }
     }
 
-    private void setMultiItem2(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj,TemplateVariableBean temp) {
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void setMultiItem2(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj, TemplateVariableBean temp) {
         if (isGetGoods) {
             return;
         }
@@ -833,6 +835,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             }
             mGoodsListAdapter.loadMoreEnd(true);
             endView.setVisibility(View.GONE);
+            if (mGoodsListAdapter.getData().size() < 2){
+                load();
+            }
         } else {
             mGoodsListAdapter.loadMoreEnd(true);
             if (isLastWidgets){
