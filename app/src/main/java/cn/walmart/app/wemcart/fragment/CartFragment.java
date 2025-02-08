@@ -1194,12 +1194,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             }
                         });
                         firstItemAdapter.addHeaderView(head_chooseaftersales);
-                        int[] positionHeight = new int[4];
-                        move(scroll.getScrollY(), positionHeight);
+                        int[] positionHeight = new int[5];
+                        move(scroll.getScrollY(), scroll.getScrollY(),positionHeight);
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                             scroll.setOnScrollChangeListener((View.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
                                 if (mList.size() > 0) {
-                                    move(scrollY, positionHeight);
+                                    move(scrollY,oldScrollY, positionHeight);
                                 }
                             });
                         }
@@ -1316,7 +1316,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 });
     }
 
-    private void move(int scrollY, int[] positionHeight) {
+    private void move(int scrollY, int oldScrollY,int[] positionHeight) {
 
         RecyclerView.ViewHolder holder = rvListOne.findViewHolderForAdapterPosition(0);
         if (holder != null) {
@@ -1335,40 +1335,59 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
             int firstVisiblePosition = 0;
             while (scrollY > positionHeight[firstVisiblePosition]) {
-                if (firstVisiblePosition < 3) {
+                if (firstVisiblePosition < positionHeight.length - 1) {
                     firstVisiblePosition++;
                 }
             }
 
-            itemView = rvListOne.findViewHolderForAdapterPosition(firstVisiblePosition).itemView;
+            if (firstVisiblePosition > 0) {
 
-            View moveView = itemView.findViewById(R.id.rl_store_type);
-            View tv_over_weight = itemView.findViewById(R.id.tv_over_weight);
+                itemView = rvListOne.findViewHolderForAdapterPosition(firstVisiblePosition).itemView;
 
-            if (moveView != null) {
-                moveView.bringToFront();
-                if (firstVisiblePosition > 0) {
+                View moveView = itemView.findViewById(R.id.rl_store_type);
+                View tv_over_weight = itemView.findViewById(R.id.tv_over_weight);
 
-                    if (scrollY - positionHeight[firstVisiblePosition - 1] < layoutParams.topMargin) {
-                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - tv_over_weight.getHeight());
+                if (moveView != null) {
+                    moveView.bringToFront();
+                    if (firstVisiblePosition > 0) {
+
+
+                        if (scrollY - positionHeight[firstVisiblePosition - 1] < layoutParams.topMargin) {
+                            moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - tv_over_weight.getHeight());
+                        } else {
+                            moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - layoutParams.topMargin - tv_over_weight.getHeight()-ScreenUtil.dp2px(8));
+                        }
+
+                        if (oldScrollY>scrollY){
+                            resetView(firstVisiblePosition+1);
+                        }
                     } else {
-                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - layoutParams.topMargin - tv_over_weight.getHeight());
-                    }
 
-                } else {
+                        if (scrollY < layoutParams.topMargin) {
+                            Log.d("===滑动==", scrollY + "=11=" + layoutParams.topMargin);
 
-                    if (scrollY < layoutParams.topMargin) {
-                        Log.d("===滑动==", scrollY + "=11=" + layoutParams.topMargin);
+                            moveView.setTranslationY(scrollY);
+                        } else {
+                            moveView.setTranslationY(scrollY - layoutParams.topMargin);
 
-                        moveView.setTranslationY(scrollY);
-                    } else {
-                        moveView.setTranslationY(scrollY - layoutParams.topMargin);
-
-                        Log.d("===滑动==", scrollY + "=22=" + layoutParams.topMargin);
+                            Log.d("===滑动==", scrollY + "=22=" + layoutParams.topMargin);
+                        }
                     }
                 }
+            } else {
+                resetView(1);
             }
 
+        }
+    }
+
+    private void resetView(int position){
+        try {
+            View itemView = rvListOne.findViewHolderForAdapterPosition(position).itemView;
+            View moveView = itemView.findViewById(R.id.rl_store_type);
+            moveView.bringToFront();
+            moveView.setTranslationY(0);
+        } catch (Exception e) {
         }
     }
 
