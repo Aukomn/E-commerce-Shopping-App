@@ -456,7 +456,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         return fragment;
     }
 
-    public static HomeCheckoutFragment newInstance(WalmartCheckoutBean checkoutBean,String referPath,String referPageName) {
+    public static HomeCheckoutFragment newInstance(WalmartCheckoutBean checkoutBean, String referPath, String referPageName) {
         Bundle bundle = new Bundle();
         Log.i("从购物车加载", "checkoutBean===" + JSONObject.toJSONString(checkoutBean));
         bundle.putParcelable(EXTRA_CHECKOUT_BEAN, checkoutBean);
@@ -488,9 +488,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         _mActivity.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
-        if(_mActivity instanceof BaseActivity){
-             keyboardListener=new KeyboardListener(((BaseActivity)_mActivity).getmRootView());
-             keyboardListener.setOnKeyboardListener(new KeyboardListener.OnKeyboardListener() {
+        if (_mActivity instanceof BaseActivity) {
+            keyboardListener = new KeyboardListener(((BaseActivity) _mActivity).getmRootView());
+            keyboardListener.setOnKeyboardListener(new KeyboardListener.OnKeyboardListener() {
                 @Override
                 public void onKeyboardShown() {
 
@@ -504,10 +504,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         if (!StringUtil.isEmpty(reMake)) {
                             remarkUpdate();
                         } else {
-                            if(reMakeEditText!=null&&reMakeEditText.getText()!=null){
-                                var text=reMakeEditText.getText().toString();
-                                if(!TextUtils.isEmpty(text)) {
-                                    reMake=text;
+                            if (reMakeEditText != null && reMakeEditText.getText() != null) {
+                                var text = reMakeEditText.getText().toString();
+                                if (!TextUtils.isEmpty(text)) {
+                                    reMake = text;
                                     remarkUpdate();
                                     return;
                                 }
@@ -527,7 +527,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     @Override
     public void onDestroy() {
         super.onDestroy();
-        if(keyboardListener!=null){
+        if (keyboardListener != null) {
             keyboardListener.release();
         }
     }
@@ -616,7 +616,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             public void onItemRemark(WalmartCheckoutBean item, String remark, EditText editText) {
                 orderId = item.getOrderId();
                 reMake = remark;
-                reMakeEditText=editText;
+                reMakeEditText = editText;
             }
         });
 
@@ -668,16 +668,17 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             CheckStore();
         }
     }
+
     /**
      * 进入页面上报
      */
-    private void upStarEventPoint(){
-        if(getPreFragment()!=null){
-            referPageUrl=getPreFragment().getClass().getName();
+    private void upStarEventPoint() {
+        if (getPreFragment() != null) {
+            referPageUrl = getPreFragment().getClass().getName();
         }
-        Path path=getPath();
-        Log.d("===进入上报传参==","=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPageViewPoint(true,path,null);
+        Path path = getPath();
+        Log.d("===进入上报传参==", "==" + new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageViewPoint(true, path, null);
     }
 
 
@@ -691,11 +692,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     /**
      * 页面离开上报
      */
-    private void upEndEventPoint(){
+    private void upEndEventPoint() {
 
-        Path path=getPath();
-        Log.d("===离开上报传参==","=="+new Gson().toJson(path));
-        BuriedPointUtil.getInstance().addPageLeavePoint(path,null);
+        Path path = getPath();
+        Log.d("===离开上报传参==", "==" + new Gson().toJson(path));
+        BuriedPointUtil.getInstance().addPageLeavePoint(path, null);
     }
 
     /**
@@ -713,14 +714,14 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         });
     }
 
-    private void  scrollToBottom(){
+    private void scrollToBottom() {
         // 获取NestedScrollView中第一个子视图的总高度
         int totalHeight = ns_view.getChildAt(0).getMeasuredHeight();
-       // 获取NestedScrollView自身的高度
+        // 获取NestedScrollView自身的高度
         int scrollViewHeight = ns_view.getHeight();
-       // 计算需要滚动的距离
+        // 计算需要滚动的距离
         int scrollY = totalHeight - scrollViewHeight;
-       // 使用smoothScrollTo方法平滑滚动到底部
+        // 使用smoothScrollTo方法平滑滚动到底部
         ns_view.smoothScrollTo(0, scrollY);
     }
 
@@ -845,7 +846,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 }
                 if (ll_exchange_goods_describe.getVisibility() == View.VISIBLE && !cb_checkbox_exchange_goods.isChecked()) {
                     hideSelectPayModePopup();
-                   // ns_view.smoothScrollTo(0, ns_view.getBottom());
+                    // ns_view.smoothScrollTo(0, ns_view.getBottom());
                     scrollToBottom();
                     // 延时300毫秒后显示弹窗
                     new Handler().postDelayed(new Runnable() {
@@ -1338,10 +1339,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 //优惠券：
                 couponLayout.setData(discountAmount, isBestCoupon, bestCouponList.size());
             }
-            if(walmartCheckoutBean.getCouponShare()>0){
+            if (walmartCheckoutBean.getCouponShare() > 0) {
                 llCoupon.setVisibility(View.VISIBLE);
                 tv_coupon_price2.setText("-￥" + PriceUtils.zHuan22(walmartCheckoutBean.getCouponShare()));
-            }else{
+            } else {
                 llCoupon.setVisibility(View.GONE);
             }
             llContainer.setVisibility(View.VISIBLE);
@@ -2134,9 +2135,14 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         if (paymentChannelVOList == null) {
             return;
         }
+        PaymentChannelVO choiceOuterChannel = null;
+        if (mRechargeChannelItemAdapter.getChoiceOuterChannel() != null) {
+            choiceOuterChannel = getChoiceOuterChannel(mRechargeChannelItemAdapter.getChoiceOuterChannel());
+        } else if (mRechargeChannelItemPopupAdapter.getChoiceOuterChannel() != null) {
+            choiceOuterChannel = getChoiceOuterChannel(mRechargeChannelItemPopupAdapter.getChoiceOuterChannel());
+        }
 
-
-        if (mRechargeChannelItemAdapter.getChoiceOuterChannel() == null && mRechargeChannelItemPopupAdapter.getChoiceOuterChannel() == null) {
+        if (choiceOuterChannel == null) {
             //默认勾选第一个
             if (paymentChannelList.size() > 0) {
                 paymentChannelList.get(0).setChoice(true);
@@ -2147,6 +2153,17 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
         /*mRechargeChannelItemAdapter.setNewData(paymentChannelList);
         mRechargeChannelItemPopupAdapter.setNewData(paymentChannelList);*/
+    }
+
+    private PaymentChannelVO getChoiceOuterChannel(PaymentChannelVO choiceOuterChannel) {
+        for (PaymentChannelVO item : paymentChannelList) {
+            if (choiceOuterChannel.getApp_display_name().equals(item.getApp_display_name())) {
+
+                return item;
+            }
+        }
+
+        return null;
     }
 
     public class RechargeChannelItemAdapter extends BaseQuickAdapter<PaymentChannelVO, BaseViewHolderExt> {
@@ -2374,8 +2391,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         } else {
                             showToast("未安装云闪付APP");
                             startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
-                                    false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, "",MainFragment.TAB_INDEX_CART,
-                                    BuriedPointConstantPath.orderCreate,"结算页"));
+                                    false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, "", MainFragment.TAB_INDEX_CART,
+                                    BuriedPointConstantPath.orderCreate, "结算页"));
                         }
                     } else if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterAppId)) {
                         JSONObject jsonObject = JSONObject.parseObject(result);
@@ -2391,13 +2408,13 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         if ("PAY_SUCCESS".equals(payStatus)) {
                             showToast(payResult);
                             startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
-                                    true, deliveryDesc,walmartCheckoutBean, choiceOuterAppId,message,MainFragment.TAB_INDEX_CART,
-                                    BuriedPointConstantPath.orderCreate,"结算页"));
+                                    true, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, message, MainFragment.TAB_INDEX_CART,
+                                    BuriedPointConstantPath.orderCreate, "结算页"));
                         } else {
                             showToast(message);
                             startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
-                                    false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, message,MainFragment.TAB_INDEX_CART,
-                                    BuriedPointConstantPath.orderCreate,"结算页"));
+                                    false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, message, MainFragment.TAB_INDEX_CART,
+                                    BuriedPointConstantPath.orderCreate, "结算页"));
                         }
                     }
                 }, throwable -> {
@@ -2485,22 +2502,22 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 case PayEvent.TYPE_PAY_SUCCESS:
                     showToast("支付成功");
                     startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
-                            true, deliveryDesc,walmartCheckoutBean, choiceOuterAppId, "",MainFragment.TAB_INDEX_CART,
-                            BuriedPointConstantPath.orderCreate,"结算页"));
+                            true, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, "", MainFragment.TAB_INDEX_CART,
+                            BuriedPointConstantPath.orderCreate, "结算页"));
                     break;
                 case PayEvent.TYPE_PAY_FAIL:
                     //cancelOrder();
                     showToast("支付失败");
                     startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
-                            false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, "",MainFragment.TAB_INDEX_CART,
-                            BuriedPointConstantPath.orderCreate,"结算页"));
+                            false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, "", MainFragment.TAB_INDEX_CART,
+                            BuriedPointConstantPath.orderCreate, "结算页"));
                     break;
                 case PayEvent.TYPE_PAY_CANCEL:
 //                    EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_MINE));
 //                    startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false), MainFragment.class, false);
                     startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount + "",
-                            false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, PayEvent.PAY_CANCEL_MESSAGE,MainFragment.TAB_INDEX_CART,
-                            BuriedPointConstantPath.orderCreate,"结算页"));
+                            false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, PayEvent.PAY_CANCEL_MESSAGE, MainFragment.TAB_INDEX_CART,
+                            BuriedPointConstantPath.orderCreate, "结算页"));
                     showToast("支付取消");
                     break;
             }
@@ -2861,15 +2878,15 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     @Override
     public Path getPath() {
-        Path path=super.getPath();
-        path.pageUrl=getClass().getName(); // 页面路径
-        path.path= BuriedPointConstantPath.orderCreate; // 页面主路径
-        path.pageName="结算页"; // 页面名称
-        path.pageId=""; // 页面ID
-        path.referPageUrl=""+referPageUrl; // 前向页面路径
-        path.referPath=""+referPath; // 前向页面主路径
-        path.referPageName=""+referPageName; // 前向页面名称
-        path.referPageId=""+referPageId; // 前向页面ID
+        Path path = super.getPath();
+        path.pageUrl = getClass().getName(); // 页面路径
+        path.path = BuriedPointConstantPath.orderCreate; // 页面主路径
+        path.pageName = "结算页"; // 页面名称
+        path.pageId = ""; // 页面ID
+        path.referPageUrl = "" + referPageUrl; // 前向页面路径
+        path.referPath = "" + referPath; // 前向页面主路径
+        path.referPageName = "" + referPageName; // 前向页面名称
+        path.referPageId = "" + referPageId; // 前向页面ID
         return path;
     }
 }

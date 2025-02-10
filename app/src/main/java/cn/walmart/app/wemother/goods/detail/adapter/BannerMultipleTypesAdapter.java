@@ -63,13 +63,12 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
         } else {
             BannerImageHolder imageHolder = (BannerImageHolder) holder;
             if (position == 0) {
-
                 Glide.with(imageHolder.imageView)
-                        .load(AppCommonValueUtils.bigImageUrl(data.pictureUrl))
+                        .load(data.url1300x1300)
                         .error(R.drawable.ic_goods_detail_default_svg)
                         .centerCrop()
                         .thumbnail(Glide.with(imageHolder.imageView)
-                                .load(isMiddle?AppCommonValueUtils.middleImageUrl(data.pictureUrl):AppCommonValueUtils.smallImageUrl(data.pictureUrl))
+                                .load(isMiddle?data.url600x600:data.url300x300)
                         ) // 加载缩略图
                         .into(imageHolder.imageView);
 
