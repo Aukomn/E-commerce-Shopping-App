@@ -94,6 +94,7 @@ import cn.walmart.app.wemother.login.bean.UserInfoBean;
 import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
 import cn.walmart.app.wemusercenter.about.fragment.AboutFragment;
 import cn.walmart.app.wemusercenter.about.fragment.CardRechargeFragment;
+import cn.walmart.app.wemusercenter.adapter.UserCenterGoodsItemAdapter;
 import cn.walmart.app.wemusercenter.adapter.UserCenterNoticeAdAdapter;
 import cn.walmart.app.wemusercenter.adapter.UserMoneyCardListAdapter;
 import cn.walmart.app.wemusercenter.dialog.CallServiceTipsPopup;
@@ -122,7 +123,6 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.RefBean;
 import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
-import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
 import cn.walmart.app.wemwidget.indicator.MyRectangleIndicator;
 import cn.walmart.app.wemwidget.recyclerview.CategoryRefreshNextFooter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -231,7 +231,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
     private final HashMap<String, Boolean> flagCartFlagMap = new LinkedHashMap<>();
     private int round = 0;//轮询次数
 
-    private GoodsListItemAdapter mGoodsListAdapter;
+    private UserCenterGoodsItemAdapter mGoodsListAdapter;
     private StaggeredGridLayoutManager layoutManager;
     CmsHomeAdapter cmsHomeAdapter;
     private boolean canLoadMore;
@@ -405,7 +405,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
 
     private void initRecycler() {
         mCatList.clear();
-        mGoodsListAdapter = new GoodsListItemAdapter();
+        mGoodsListAdapter = new UserCenterGoodsItemAdapter();
         mGoodsListAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
             @Override
             public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {

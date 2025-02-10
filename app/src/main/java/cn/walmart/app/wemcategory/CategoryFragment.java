@@ -147,6 +147,7 @@ public class CategoryFragment extends BaseFragment {
         skeletonScreen = Skeleton.bind(view)
                 .load(R.layout.layout_fenlei_layout_skeleton)
                 .angle(0)
+                .shimmer(false)
                 .duration(1200)
                 .color(R.color.color_F3F5F6)
                 .show();
