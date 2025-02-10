@@ -63,7 +63,9 @@ public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdap
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(subWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
                 holder.itemView.setLayoutParams(lp);
             }else {
-                space = (screenW - ScreenUtil.dp2px(40f) - (clown * ScreenUtil.dp2px(56f))) / (clown-1);
+                if (clown > 1){
+                    space = (screenW - ScreenUtil.dp2px(40f) - (clown * ScreenUtil.dp2px(56f))) / (clown-1);
+                }
                 int subWidth = ScreenUtil.dp2px(56f) * clown + ScreenUtil.dp2px(24f) + (space * (clown - 1));
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(subWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
                 holder.itemView.setLayoutParams(lp);
