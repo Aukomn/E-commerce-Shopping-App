@@ -38,7 +38,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="4dp"
             android:textColor="#111314"
-            android:textSize="14sp"
+            android:textSize="14dp"
             android:textStyle="bold"
             app:layout_goneMarginStart="0dp" />
     </RelativeLayout>

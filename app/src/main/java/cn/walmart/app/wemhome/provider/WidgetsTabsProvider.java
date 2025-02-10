@@ -390,12 +390,12 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             for (int i = 0; i < allCate.size(); i++) {
                 final ThreeColumnsTitle cateInfo = allCate.get(i);
                 String title = cateInfo.getTitle();
-                if (cate.getTitle().equals(title)) {
+                if (cate.getTitle().equals(title) && cate.getPic().equals(cateInfo.getPic())) {
                     cmsHomeAdapter.setDefaultTab(i);
-                    cateInfo.setCheck(true);
                     if (i == curTabPos) {
                         return;
                     }
+                    cateInfo.setCheck(true);
                     switchTab(i);
                     long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
                     LogUtils.d(TAG, "moduleId==" + moduleId);
@@ -489,6 +489,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                             }
                             if (canLoadMore){
                                 mPageNum++;
+                                load();
                             }
                             return;
                         }
@@ -623,7 +624,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         }
     }
 
-    private void setMultiItem2(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj,TemplateVariableBean temp) {
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void setMultiItem2(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj, TemplateVariableBean temp) {
         if (isGetGoods) {
             return;
         }
@@ -833,6 +835,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             }
             mGoodsListAdapter.loadMoreEnd(true);
             endView.setVisibility(View.GONE);
+            if (mGoodsListAdapter.getData().size() < 2){
+                load();
+            }
         } else {
             mGoodsListAdapter.loadMoreEnd(true);
             if (isLastWidgets){

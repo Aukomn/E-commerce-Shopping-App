@@ -518,7 +518,7 @@ public class MoneyCardFragment extends BaseFragment {
     private void showPaymentPopup(List<PayGatewayListBean.PayGatewayList> payWayList, String sessionId,String orderCode,double needPaymentAmount) {
         PayGatewayListBean bean = new PayGatewayListBean();
         bean.setPayGatewayList(payWayList);
-        PaymentMoneyCardPopup mPaymentPopup = new PaymentMoneyCardPopup(getContext(), bean,MoneyCardFragment.this, orderCode, needPaymentAmount + "");
+        PaymentMoneyCardPopup mPaymentPopup = new PaymentMoneyCardPopup(getContext(), bean,MoneyCardFragment.this, orderCode, needPaymentAmount);
         if (!TextUtils.isEmpty(sessionId)){
             mPaymentPopup.setSessionId(sessionId);
         }
