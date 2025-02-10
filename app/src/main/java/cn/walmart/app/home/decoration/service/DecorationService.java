@@ -19,16 +19,20 @@ import cn.walmart.app.home.decoration.adapter.CustomerNewTryBuyAdapter;
 import cn.walmart.app.home.decoration.adapter.DisplayWindowAdapter;
 import cn.walmart.app.home.decoration.adapter.HotPictureAdapter;
 import cn.walmart.app.home.decoration.adapter.MainNavigationAdapter;
+import cn.walmart.app.home.decoration.adapter.MainNavigationHandler;
 import cn.walmart.app.home.decoration.adapter.TwoColumnAdapter;
+import cn.walmart.app.home.decoration.base.DecorationHandler;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
 import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
+import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 
 public class DecorationService {
 
     private BaseQuickAdapter<?, ?> serviceAdapter;
+    private DecorationHandler<?> serviceHandler;
     private ServiceType serviceType;
 
     public DecorationService() {
@@ -40,6 +44,7 @@ public class DecorationService {
             case SERVICE_BANNER:
                 serviceType = ServiceType.SERVICE_BANNER;
                 serviceAdapter = new MainNavigationAdapter(ServiceType.SERVICE_BANNER.getItemType());
+                serviceHandler = new MainNavigationHandler((BaseQuickAdapter<PlatformPageMultiItem, ?>) serviceAdapter);
                 break;
             case SERVICE_HEAT:
                 serviceType = ServiceType.SERVICE_HEAT;
