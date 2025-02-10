@@ -50,6 +50,7 @@ import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.MoneyTextUtils;
 import cn.walmart.app.wemutil.PriceTextUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemwidget.view.textview.FixedImageTextHelper;
 
@@ -379,7 +380,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         }
 
         int width = imageView.getWidth() > 0 ? imageView.getWidth() : type == 1 ? ScreenUtils.dp2px(80) : ScreenUtils.dp2px(96);
-        Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(item.picUrl))
+        Glide.with(mContext).load(StringUtil.isEmpty(item.url300x300) ? AppCommonValueUtils.smallWebpImageUrl(item.picUrl) : item.url300x300)
                 .apply(new RequestOptions()
                         .transform(transformation)
                         .error(R.drawable.wem_image_product_placeholder)
