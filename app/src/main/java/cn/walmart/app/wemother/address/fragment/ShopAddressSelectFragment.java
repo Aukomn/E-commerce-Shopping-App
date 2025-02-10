@@ -439,8 +439,10 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         if (addressInfo != null && addressInfo.deliveryAddressInfo != null) {
             ll_delivery_info.setVisibility(View.VISIBLE);
             tv_address_name.setText(addressInfo.deliveryAddressInfo.userName);
-            String phoneNumber = addressInfo.deliveryAddressInfo.mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
-            tv_address_mobile.setText(phoneNumber);
+            if (!TextUtils.isEmpty(addressInfo.deliveryAddressInfo.mobile)){
+                String phoneNumber = addressInfo.deliveryAddressInfo.mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+                tv_address_mobile.setText(phoneNumber);
+            }
         } else {
             ll_delivery_info.setVisibility(View.GONE);
         }
@@ -749,10 +751,11 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             }
             spannableStringBuilder.append(detail);
             mAddressTextView.setText(spannableStringBuilder);
-
-            String phoneNumber = item.getMobile().replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+            if (!TextUtils.isEmpty(item.getMobile())){
+                String phoneNumber = item.getMobile().replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+                helper.setText(R.id.mobile, phoneNumber);
+            }
             helper.setText(R.id.name, item.getUserName())
-                    .setText(R.id.mobile, phoneNumber)
                     .addOnClickListener(R.id.edit);
         }
 
