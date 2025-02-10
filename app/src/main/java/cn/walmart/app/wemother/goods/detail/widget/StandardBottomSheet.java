@@ -3,10 +3,13 @@ package cn.walmart.app.wemother.goods.detail.widget;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.Switch;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -53,7 +56,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
         binding = LayoutStandardBottomSheetBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
-
+    private float startY = 0f;
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -84,6 +87,24 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
                         .size(getResources().getDimensionPixelSize(R.dimen.dp_24))
                         .build()
         );
+        binding.ivImageView.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                if (event.getAction() == MotionEvent.ACTION_DOWN){
+                    startY = event.getY();
+                    return true;
+                }else if(event.getAction() == MotionEvent.ACTION_MOVE){
+                    float h = startY - event.getY();
+                    Log.e("motion", "onTouch: "+h );
+                    if (h > 15){//
+                        binding.motionLayout.transitionToEnd();
+                    }
+                    return true;
+                }
+                    return true;
+
+            }
+        });
 
         viewModel.productVO.observe(this, it -> {
             if (it.canSale != null && it.canSale == 0) {
@@ -137,10 +158,11 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
                 CoordinatorLayout.LayoutParams params = (CoordinatorLayout.LayoutParams) bottomSheet.getLayoutParams();
                 params.width = FrameLayout.LayoutParams.MATCH_PARENT;
                 //params.height = getResources().getDimensionPixelSize(R.dimen.dp_730);
-                params.height = ScreenUtils.getScreenHeight() / 5 * 4;
+                int height = ScreenUtils.getScreenHeight() / 8 * 7;
+                params.height = height;
                 bottomSheet.setLayoutParams(params);
                 BottomSheetBehavior<FrameLayout> bottomSheetBehavior = BottomSheetBehavior.from(bottomSheet);
-                bottomSheetBehavior.setPeekHeight(getResources().getDimensionPixelSize(R.dimen.dp_730));
+                bottomSheetBehavior.setPeekHeight(height);
                 bottomSheet.setBackgroundResource(R.drawable.bg_ffffff_top_r12);
             }
             if (getDialog().getWindow() != null) {

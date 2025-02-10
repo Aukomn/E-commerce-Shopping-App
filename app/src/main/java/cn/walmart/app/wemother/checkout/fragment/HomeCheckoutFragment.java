@@ -2134,12 +2134,17 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         if (paymentChannelVOList == null) {
             return;
         }
-        //默认勾选第一个
-        if (paymentChannelList.size() > 0) {
-            paymentChannelList.get(0).setChoice(true);
-            refreshSelectedPayment(paymentChannelList.get(0));
-            refreshSelectedPopupPayment(paymentChannelList.get(0));
+
+
+        if (mRechargeChannelItemAdapter.getChoiceOuterChannel() == null && mRechargeChannelItemPopupAdapter.getChoiceOuterChannel() == null) {
+            //默认勾选第一个
+            if (paymentChannelList.size() > 0) {
+                paymentChannelList.get(0).setChoice(true);
+                refreshSelectedPayment(paymentChannelList.get(0));
+                refreshSelectedPopupPayment(paymentChannelList.get(0));
+            }
         }
+
         /*mRechargeChannelItemAdapter.setNewData(paymentChannelList);
         mRechargeChannelItemPopupAdapter.setNewData(paymentChannelList);*/
     }

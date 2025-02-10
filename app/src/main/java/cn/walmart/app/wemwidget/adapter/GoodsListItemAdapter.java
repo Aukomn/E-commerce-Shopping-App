@@ -194,30 +194,7 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             llCoupon1.setVisibility(View.GONE);
             llCoupon2.setVisibility(View.GONE);
         }
-        String priceTag = "";
-        if (item.getPriceTags() != null && item.getPriceTags().size() > 0) {
-            //setImage(ivPriceTag, item.getPriceTags().get(0));
-            priceTag = item.getPriceTags().get(0);
-        }
-
-        String price = PriceUtils.zHuan2(item.getPrice());
-        String unit = "";
-        String strikePrice = "";
-        /*MySpannableString mySpan = new MySpannableString(mContext, price);
-        if (price.contains(".")) {
-            mySpan.first(price.substring(price.indexOf("."))).size(16);
-        }
-        tvPrice.setTypeface(OtfUtil.getBogleBold());
-        tvPrice.setText(mySpan);*/
-        if (!TextUtils.isEmpty(item.getGoodsUnit())) {
-            unit = "/" +item.getGoodsUnit();
-        }
-        /*setText(tvGoodsUnit,  unit);
-        setText(tvGoodsUnit2, unit);*/
-        if (0 < item.getStrikePrice()) {
-            strikePrice = PriceUtils.zHuan2(item.getStrikePrice());
-        }
-        tvPrice.setText(createPriceSpan(priceTag,price,unit,strikePrice));
+        createPriceSpan(item,tvPrice);
         /*setText(tvStickPrice,  strikePrice);
         setText(tvStickPrice2, strikePrice);
         tvStickPrice.setPaintFlags(tvStickPrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
@@ -485,9 +462,24 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
                 paramExt,mPath);
     }
 
-    private SpannableStringBuilder createPriceSpan(String icon,String price,String unit,String stickPrice){
+    private void createPriceSpan(GoodsListItemBean item,TextView tvPrice){
+        String icon = "";
+        if (item.getPriceTags() != null && item.getPriceTags().size() > 0) {
+            icon = item.getPriceTags().get(0);
+        }
+        String price = PriceUtils.zHuan2(item.getPrice());
+        String unit = "";
+        if (!TextUtils.isEmpty(item.getGoodsUnit())) {
+            unit = "/" +item.getGoodsUnit();
+        }
+        String stickPrice = "";
+        if (0 < item.getStrikePrice()) {
+            stickPrice = PriceUtils.zHuan2(item.getStrikePrice());
+        }
         SpannableStringBuilder builder = new SpannableStringBuilder();
         if (!TextUtils.isEmpty(icon)){
+            String finalUnit = unit;
+            String finalStickPrice = stickPrice;
             Glide.with(mContext)
                     .asBitmap()
                     .load(icon)
@@ -496,21 +488,28 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
                         public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
                             BitmapDrawable drawable = new BitmapDrawable(mContext.getResources(), resource);
                             int h = drawable.getIntrinsicHeight();
-                            int w = drawable.getIntrinsicWidth() * ( ScreenUtils.dp2px(22) / h);
-                            drawable.setBounds(0, 0, w, ScreenUtils.dp2px(22));
+                            int w = drawable.getIntrinsicWidth() * ( ScreenUtils.dp2px(18) / h);
+                            drawable.setBounds(0, 0, w, ScreenUtils.dp2px(18));
                             ImageSpan imageSpan = new ImageSpan(drawable, ImageSpan.ALIGN_BASELINE);
                             SpannableString imageSpannable = new SpannableString(" ");
                             imageSpannable.setSpan(imageSpan, 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                             builder.append(imageSpannable);
+                            createPriceTxtSpan(builder,price, finalUnit, finalStickPrice);
+                            tvPrice.setText(builder);
                         }
 
                         @Override
                         public void onLoadCleared(@Nullable Drawable placeholder) {
                         }
                     });
+        }else {
+            createPriceTxtSpan(builder,price, unit, stickPrice);
+            tvPrice.setText(builder);
         }
-        if (!TextUtils.isEmpty(price)){
-            MySpannableString mySpan = new MySpannableString(mContext, "￥"+price);
+    }
+    private void createPriceTxtSpan(SpannableStringBuilder builder,String price,String unit,String stickPrice) {
+        if (!TextUtils.isEmpty(price)) {
+            MySpannableString mySpan = new MySpannableString(mContext, "￥" + price);
             mySpan.size(24).bold().textColor(R.color.color_ff1621);
             mySpan.first("￥").size(16);
             if (price.contains(".")) {
@@ -519,16 +518,15 @@ public class GoodsListItemAdapter extends BaseQuickAdapter<GoodsListItemBean, Ba
             mySpan.fontLocal(OtfUtil.getBogleBold());
             builder.append(mySpan);
         }
-        if (!TextUtils.isEmpty(unit)){
-            MySpannableString mySpan = new MySpannableString(mContext, " "+unit);
+        if (!TextUtils.isEmpty(unit)) {
+            MySpannableString mySpan = new MySpannableString(mContext, " " + unit);
             mySpan.size(14).textColor(R.color.color_c9cdcf);
             builder.append(mySpan);
         }
-        if (!TextUtils.isEmpty(stickPrice)){
-            MySpannableString mySpan = new MySpannableString(mContext, " "+stickPrice);
+        if (!TextUtils.isEmpty(stickPrice)) {
+            MySpannableString mySpan = new MySpannableString(mContext, " " + stickPrice);
             mySpan.size(12).textColor(R.color.color_999999).strikethrough();
             builder.append(mySpan);
         }
-        return builder;
     }
 }

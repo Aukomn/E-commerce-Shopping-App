@@ -82,21 +82,20 @@ public class RetrofitClient {
 
     public void sendBuriedPoint(Map<String, Object> options,Callback responseCallback){
 
-        String path;
+        // String path;
+       // if (Constant.Env.QA.equals(BuildConfig.FLAVOR)){
+       //      path="https://aloha-qa.walmartmobile.cn/";
+       // }else {
+       //     path="https://aloha.walmartmobile.cn/";
+       // }
 
-//        if (Constant.Env.QA.equals(BuildConfig.FLAVOR)){
-            path="https://aloha-qa.walmartmobile.cn/";
-//        }else {
-//            path="https://aloha.walmartmobile.cn/";
-//        }
-
-        MediaType mediaType = MediaType.get("application/json; charset=utf-8");
-        String json = new Gson().toJson(options);
-        RequestBody body = RequestBody.create(mediaType, json);
-        Request request = new Request.Builder()
-                .url(path+"monitor-service/buriedPoint/v3/saveBuriedPointList")
-                .post(body)
-                .build();
-        mOkHttpClient.newCall(request).enqueue(responseCallback);
+       //  MediaType mediaType = MediaType.get("application/json; charset=utf-8");
+       //  String json = new Gson().toJson(options);
+       //  RequestBody body = RequestBody.create(mediaType, json);
+       //  Request request = new Request.Builder()
+       //          .url(path+"monitor-service/buriedPoint/v3/saveBuriedPointList")
+       //          .post(body)
+       //          .build();
+       //  mOkHttpClient.newCall(request).enqueue(responseCallback);
     }
 }
