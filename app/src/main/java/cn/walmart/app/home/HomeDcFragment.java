@@ -1,8 +1,14 @@
 package cn.walmart.app.home;
 
+import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.provider.Settings;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,14 +16,22 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.motion.widget.MotionLayout;
+import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.azhon.appupdate.config.UpdateConfiguration;
 import com.azhon.appupdate.manager.DownloadManager;
+import com.azhon.appupdate.utils.LogUtil;
 import com.gyf.immersionbar.ImmersionBar;
+
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -26,19 +40,44 @@ import cn.walmart.app.databinding.FragmentHomeDcBinding;
 import cn.walmart.app.home.decoration.DecorationWidget;
 import cn.walmart.app.home.decoration.listener.MotionLayoutTransitionListener;
 import cn.walmart.app.home.viewmodel.HomeDcViewModel;
+import cn.walmart.app.shimmerlayout.Skeleton;
+import cn.walmart.app.shimmerlayout.SkeletonScreen;
+import cn.walmart.app.wemhome.MsgCentreFragment;
 import cn.walmart.app.wemhome.bean.HomePopupADListBean;
+import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
+import cn.walmart.app.wemmodel.event.CartNumberEvent;
+import cn.walmart.app.wemother.LocationManager;
+import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
+import cn.walmart.app.wemother.address.model.AddressListItem;
+import cn.walmart.app.wemother.address.viewmodel.AddressViewModel;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
+import cn.walmart.app.wemutil.LogUtils;
+import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.PreferenceUtil;
 import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.LinkBean;
+import cn.walmart.app.wemwidget.popup.CommonPopup;
 import cn.walmart.app.wemwidget.popup.HomeAdPopup;
+import me.yokeyword.fragmentation.SupportFragment;
+import pub.devrel.easypermissions.EasyPermissions;
 
-public class HomeDcFragment extends HyperBaseFragment {
+public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions.PermissionCallbacks{
 
     private FragmentHomeDcBinding binding;
     private HomeDcViewModel viewModel;
+    private AddressViewModel mAddressViewModel;
     private DecorationWidget decorationWidget;
+    private static final int REQUEST_CODE_OPEN_GPS = 2;//之后写到公共配置里
+    //手动点击关闭定位提醒
+    private static final String MANUAL_CLOSE_LOCATION_KEY = "manualCloseLocation";
 
     @Nullable
     @Override
@@ -49,6 +88,9 @@ public class HomeDcFragment extends HyperBaseFragment {
 
     @Override
     protected void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
+        if (!EventBus.getDefault().isRegistered(this)){
+            EventBus.getDefault().register(this);
+        }
         initViewModel();
         initView();
         initContainer();
@@ -58,6 +100,32 @@ public class HomeDcFragment extends HyperBaseFragment {
     private void initViewModel() {
         viewModel = new ViewModelProvider(this).get(HomeDcViewModel.class);
         initBaseViewModel(viewModel);
+        mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
+        mAddressViewModel.addressInfosLiveData.observe(this, new Observer<List<AddressListItem>>() {
+            @Override
+            public void onChanged(List<AddressListItem> infos) {
+                if (AccountHelper.getInstance().isLogin()) {
+                    if (infos != null && infos.isEmpty()) {//地址为空
+                        showNoAddressLocationPopup(1, LocationManager.getInstance().locationAndGpsEnable());
+                    }
+                }
+            }
+        });
+        mAddressViewModel.callAddressChangeLiveData.observe(this, new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean success) {
+                ShareInfo.getInstance().setPositionerInited(true);
+                if (success == null) return;
+                if (!success) {
+                    showToast("更换地址失败，请稍后再试");
+                    binding.tvLocationName.setText("地址获取失败");
+                    return;
+                }
+                if (AccountHelper.getInstance().isLogin()) {
+                    EventBus.getDefault().post(new CartNumberEvent());
+                }
+            }
+        });
 
         viewModel.adInfoMaterial.observe(this, materialContent -> {
             showAdPopup(materialContent);
@@ -65,9 +133,11 @@ public class HomeDcFragment extends HyperBaseFragment {
         viewModel.deliveryTime.observe(this, time -> {
             if (TextUtils.isEmpty(time)) {
                 //不显示送达时间
+                binding.tvDeliveryTime.setVisibility(View.GONE);
             } else {
                 //显示送达时间
-                //tvDeliveryTime.setText(time);
+                binding.tvDeliveryTime.setText(time);
+                binding.tvDeliveryTime.setVisibility(View.VISIBLE);
             }
         });
         viewModel.unReadMsgCount.observe(this, count -> {
@@ -105,6 +175,18 @@ public class HomeDcFragment extends HyperBaseFragment {
                         .init();
             }
         });
+        binding.tvLocationName.setOnClickListener(v -> {
+            ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
+        });
+        binding.flSearchLayout.setOnClickListener(v -> {
+            ((SupportFragment) getParentFragment()).start(PlatformSearchFragment.newInstance("platformHome"));
+        });
+        binding.ivLocationMessage.setOnClickListener(v -> {
+            //跳转到消息中心
+            AccountHelper.getInstance().doLoginIfNeed(null, (currentFragment) -> {
+                ((SupportFragment) getParentFragment()).start(new MsgCentreFragment());
+            });
+        });
     }
 
     private void initContainer() {
@@ -115,17 +197,18 @@ public class HomeDcFragment extends HyperBaseFragment {
     }
 
     private void initData() {
-//        viewModel.updateAPKData();
-//        new Handler().postDelayed(new Runnable() {
-//            @Override
-//            public void run() {
-//                if (isNeedShowADPop()) {
-//                    viewModel.getAdPopWidgetsInfo();
-//                }
-//            }
-//        }, 3000);
-//        viewModel.requestDeliveryTime();
-//        viewModel.requestUnreadMsgCount();
+        startLocationByEnable();
+        viewModel.updateAPKData();
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (isNeedShowADPop()) {
+                    viewModel.getAdPopWidgetsInfo();
+                }
+            }
+        }, 3000);
+        viewModel.requestDeliveryTime();
+        viewModel.requestUnreadMsgCount();
     }
 
     @Override
@@ -142,8 +225,21 @@ public class HomeDcFragment extends HyperBaseFragment {
         super.onDestroyView();
         decorationWidget.onDestroyView();
         binding = null;
+        if (EventBus.getDefault().isRegistered(this)){
+            EventBus.getDefault().unregister(this);
+        }
+    }
+    /**
+     * 获取/切换地址后，才可以请求首页组件和送达时间
+     */
+    private void requestHomeData() {
+        decorationWidget.onRefreshView();
     }
 
+    /**
+     * 是否需要展示广告弹窗
+     * @return
+     */
     private boolean isNeedShowADPop() {
         long latestTimeStamp = PreferenceUtil.getLong(getContext(), PreferenceUtil.KEY_AD_LATEST_SHOW, -1);
         if (latestTimeStamp > 0) {
@@ -155,6 +251,9 @@ public class HomeDcFragment extends HyperBaseFragment {
         return true;
     }
 
+    /**
+     * 展示广告弹窗
+     */
     private void showAdPopup(HomePopupADListBean.AdInfo.AdMaterial.MaterialContent materialContent) {
         HomePopupADListBean.AdInfo.AdMaterial.MaterialContent.Picture picture = null;
         if (materialContent != null && materialContent.getPicture() != null) {
@@ -182,6 +281,9 @@ public class HomeDcFragment extends HyperBaseFragment {
         }
     }
 
+    /**
+     * 更新APK
+     */
     private void updateAPK(String url, String describe, boolean forcedUpgrade, String versionCode) {
         //forcedUpgrade = true;//测试用，让它强制更新
         final int netVersion = StringUtil.parseInt(versionCode.replace(".", ""));
@@ -220,4 +322,176 @@ public class HomeDcFragment extends HyperBaseFragment {
                 .download();
     }
 
+    /**
+     * 获取定位权限提示弹窗
+     */
+    private void locationDialog() {
+        PermissionsUtils.getInstance(this, new PermissionsUtils.OnPermissionListener() {
+            @Override
+            public void isResult(boolean isSuccess) {
+                if (isSuccess) {
+                    if (isGpsOPen(getContext())) {
+                        startLocationByEnable();
+                    } else {
+                        Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                        startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+                    }
+                }
+            }
+        }).showPermissionDialog(PermissionsUtils.PERMISSION_LOCATION);
+    }
+
+    private void showNoAddressLocationPopup(int source, boolean isOpenLocation) {
+        //每天弹一次
+        String noAddressPopRecordKey = "noAddressPopRecord";
+        long noAddressPopRecordDate = PreferenceUtil.getLong(getContext(), noAddressPopRecordKey, 0);
+        if (DateUtil.isToday(noAddressPopRecordDate)) return;
+        PreferenceUtil.putLong(getContext(), noAddressPopRecordKey, System.currentTimeMillis());
+        CommonPopup commonPopup = new CommonPopup(getContext());
+        commonPopup.setTitle("未找到您的收货地址");
+        commonPopup.setContent(isOpenLocation ? "建议您新增收货地址\n便于我们更准确地为您展示商品" : "建议您开启定位或新增收货地址\n便于我们更准确地为您展示商品");
+        commonPopup.setCloseListener(new CommonPopup.OnCloseListener() {
+            @Override
+            public void close() {
+
+            }
+        });
+        View.OnClickListener onClickListener = v -> AccountHelper.getInstance().doLoginIfNeed(null, (currentFragment) -> {
+            binding.tvLocationName.performClick();
+        });
+        if (!isOpenLocation) {
+            commonPopup.setTopText("开启定位").withTopClick(v -> locationDialog());
+            commonPopup.setBottomText("新增收货地址")
+                    .withBottomClick(onClickListener)
+                    .showPopupWindow();
+            //rl_new_location.setVisibility(View.GONE);
+            PreferenceUtil.putLong(getContext(), MANUAL_CLOSE_LOCATION_KEY, System.currentTimeMillis());
+        } else {
+            commonPopup.setTopText("新增收货地址").withTopClick(onClickListener);
+        }
+        commonPopup.showPopupWindow();
+    }
+
+    public void startLocationByEnable() {
+        //定位权限开启后,重新获取地址
+        if (ShareInfo.getInstance().hasAddress() && !ShareInfo.getInstance().isDefaultLocation()) {
+            //有非默认地址
+            LocationManager.getInstance().startLocation(false, new LocationManager.LocationPermissionHandler() {
+                @Override
+                public Fragment getFragment() {
+                    return null;
+                }
+            });
+            return;
+        }
+        homePageLocation(false);
+    }
+    public void homePageLocation(boolean reqAddress) {
+        binding.tvLocationName.setText("获取地址中...");
+        mAddressViewModel.initAddress(2, this, LocationManager.getInstance().locationAndGpsEnable());
+    }
+
+    @Override
+    public void onPermissionsGranted(int requestCode, @NonNull List<String> perms) {
+        if (isGpsOPen(getContext())) {
+            startLocationByEnable();
+        } else {
+            Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+            startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+        }
+    }
+
+    @Override
+    public void onPermissionsDenied(int requestCode, @NonNull List<String> perms) {
+        if (!isGpsOPen(getContext())) {
+            Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+            startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+        } else {
+            Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            intent.setData(Uri.parse("package:" + getContext().getPackageName()));
+            startActivity(intent);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        EasyPermissions.onRequestPermissionsResult(requestCode, permissions, grantResults, this);
+    }
+    /**
+     * 判断GPS是否开启，GPS或者AGPS开启一个就认为是开启的
+     *
+     * @param context
+     * @return true 表示开启
+     */
+    public boolean isGpsOPen(Context context) {
+        try {
+            android.location.LocationManager locationManager = (android.location.LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
+            return locationManager.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER);
+        } catch (Exception e) {
+            LogUtil.e("isGpsOPen", e.toString());
+        }
+        return false;
+    }
+
+    @Override
+    public Path getPath() {
+        Path path = super.getPath();
+        /*if (isHomeModel){
+            path.path = BuriedPointConstantPath.homePage;
+            path.pageName = "首页";
+            path.pageId = BuriedPointUtil.getInstance().getPageId();
+        }else {
+            path.path = BuriedPointConstantPath.decorate;
+            path.pageName = "装修活动页";
+            path.pageId = id;
+            path.referPath = BuriedPointConstantPath.homePage;
+            path.referPageName = "首页";
+        }*/
+
+        return path;
+    }
+    private SkeletonScreen skeletonScreen;//骨架屏
+    /**
+     * 骨架屏初始化
+     */
+    private void startSkeletonScreen() {
+        skeletonScreen = Skeleton.bind(binding.motionLayout)
+                .load(R.layout.layout_home_layout_skeleton)
+                .shimmer(false)
+                .angle(1)
+                .duration(1200)
+                .color(R.color.color_F3F5F6)
+                .show();
+    }
+
+    /**
+     * 关闭骨架屏
+     */
+    private void hideSkeletonScreen() {
+        if (skeletonScreen != null) {
+            skeletonScreen.hide();
+        }
+    }
+    /**
+     * 更改店铺事件触发
+     */
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onPositionerSuccess(AddressChangeSuccessEvent event) {
+        hideSkeletonScreen();
+        switch (event.getType()) {
+            case AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS:
+                //修改地址成功
+                Log.v("结算页", "修改地址成功");
+                binding.tvLocationName.setText(R.string.str_locating);
+                ShareInfo info = ShareInfo.getInstance();
+                if (binding.tvLocationName != null) {
+                    binding.tvLocationName.setText(info.getAddress());
+                }
+                //setRlNewLocationVisible();
+                if (isVisible()) {
+                    requestHomeData();
+                }
+                break;
+        }
+    }
 }

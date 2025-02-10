@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.OrientationHelper;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
+import com.amap.api.maps2d.model.LatLng;
 import com.chad.library.adapter4.loadState.LoadState;
 import com.chad.library.adapter4.loadState.trailing.TrailingLoadStateAdapter;
 import com.github.panpf.recycler.sticky.StickyItemDecorationExtensionsKt;
@@ -23,6 +24,7 @@ import cn.walmart.app.home.decoration.service.ServiceType;
 import cn.walmart.app.home.decoration.viewmodel.DecorationViewModel;
 import cn.walmart.app.home.decoration.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
+import cn.walmart.app.wemmodel.ShareInfo;
 import kotlin.Unit;
 
 public class DecorationWidget {
@@ -43,6 +45,9 @@ public class DecorationWidget {
         initArguments();
         initViewModel();
         initView();
+        initData();
+    }
+    public void onRefreshView() {
         initData();
     }
 
@@ -124,7 +129,21 @@ public class DecorationWidget {
     }
 
     private void initData() {
-        viewModel.initDecorationPage(getTypeParams(), getIdParams(), "440300", "440304", 114.012133, 22.544656, "20056-1-2.328533%2C20270-3-10.131548");
+        //下列参数应该是动态获取的
+        /*String cityCode = "440300";
+        String areaCode = "440304";
+        String position = "20056-1-2.328533%2C20270-3-10.131548";*/
+        String cityCode = ShareInfo.getInstance().getCityCode();
+        LatLng latLng = ShareInfo.getInstance().getLatLng();
+        String areaCode = ShareInfo.getInstance().getAreaCode();
+        String positioner = ShareInfo.getInstance().getPositioner();
+        double longitude = 114.012133;
+        double latitude = 22.544656;
+        if (latLng != null){
+             longitude = latLng.longitude;
+             latitude = latLng.latitude;
+        }
+        viewModel.initDecorationPage(getTypeParams(), getIdParams(), cityCode, areaCode, longitude, latitude, positioner);
     }
 
     public void onDestroyView() {

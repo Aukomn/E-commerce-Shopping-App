@@ -80,9 +80,37 @@
         android:text="东方繁华路5号"
         android:textColor="@android:color/white"
         android:textSize="16sp"
+        android:maxWidth="180dp"
+        android:maxLines="1"
+        android:ellipsize="end"
         app:layout_constraintBottom_toBottomOf="@id/iv_location_icon"
         app:layout_constraintStart_toEndOf="@id/iv_location_icon"
         app:layout_constraintTop_toTopOf="@id/iv_location_icon" />
+    <TextView
+        android:id="@+id/tv_delivery_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:background="@drawable/shape_1a000000_r4_a2"
+        android:paddingHorizontal="@dimen/dp_4"
+        android:paddingVertical="@dimen/dp_1"
+        android:textColor="@color/color_white"
+        android:textSize="@dimen/sp_10"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="@id/tv_location_name"
+        app:layout_constraintBottom_toBottomOf="@id/tv_location_name"
+        app:layout_constraintStart_toEndOf="@id/tv_location_name"/>
+
+    <ImageView
+        android:id="@+id/iv_down_icon_style_A"
+        android:layout_width="10dp"
+        android:layout_height="12dp"
+        android:layout_gravity="center"
+        android:layout_marginStart="@dimen/dp_4"
+        android:src="@mipmap/arrow_down_white"
+        app:layout_constraintTop_toTopOf="@id/tv_location_name"
+        app:layout_constraintBottom_toBottomOf="@id/tv_location_name"
+        app:layout_constraintStart_toEndOf="@id/tv_delivery_time"/>
 
     <FrameLayout
         android:id="@+id/fl_search_layout"
