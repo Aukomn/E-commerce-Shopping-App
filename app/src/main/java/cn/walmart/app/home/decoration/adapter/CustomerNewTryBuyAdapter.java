@@ -35,20 +35,20 @@ import cn.walmart.app.wemwidget.LinkBean;
  * 新人尝鲜价组件
  */
 public class CustomerNewTryBuyAdapter extends DecorationSingleAdapter<PlatformPageMultiItem, EngineViewHolder> {
+
     private RecyclerView rvList;
     private CustomerNewTryBuyGoodsAdapter mGoodsAdapter;
-    private List<GoodModuleDataBean.ListObj> mGoodsList;
 
     public CustomerNewTryBuyAdapter(int viewType) {
         super(viewType);
     }
-    public void setGoodsData(List<GoodModuleDataBean.ListObj> goodsList) {
-        mGoodsList = goodsList;
-    }
 
     @Override
     protected void onBindViewHolder(@NonNull EngineViewHolder holder, @Nullable PlatformPageMultiItem item) {
-        if (mGoodsList != null && mGoodsList.size() > 0){
+        if (item != null && !item.getEngineList().isEmpty() ){
+
+            List<GoodModuleDataBean.ListObj> mGoodsList = (List<GoodModuleDataBean.ListObj>) item.getEngineList();
+
             LinearLayout llTabs = holder.getView(R.id.llTabs);
             rvList = holder.getView(R.id.rvList);
             ReleasePageBean.ModuleListBean module = item.getModuleListBean();

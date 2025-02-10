@@ -64,22 +64,22 @@ import cn.walmart.app.wemwidget.LinkBean;
  * 橱窗组件
  */
 public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMultiItem, EngineViewHolder> {
-    private List<GoodModuleDataBean.ListObj> mGoodsList;
+
     private List<Banner> bannerList;
     private int mPosition;
     private String componentName = "橱窗";
     public DisplayWindowAdapter(int viewType) {
         super(viewType);
     }
-    public void setGoodsData(List<GoodModuleDataBean.ListObj> goodsList) {
-        mGoodsList = goodsList;
-        notifyDataSetChanged();
-    }
+
 
     @Override
     protected void onBindViewHolder(@NonNull EngineViewHolder holder, @Nullable PlatformPageMultiItem item) {
-        Log.e("Decora-window", "onBindViewHolder: "+holder.getLayoutPosition());
-        if (mGoodsList != null && mGoodsList.size() > 4){//最少需要4个商品
+
+        if (item != null && !item.getEngineList().isEmpty() && item.getEngineList().size() > 4){
+
+            List<GoodModuleDataBean.ListObj> mGoodsList = (List<GoodModuleDataBean.ListObj>) item.getEngineList();
+
             ReleasePageBean.ModuleListBean module = item.getModuleListBean();
             TemplateVariableBean temp = module.getTemplateVariable();
             int moduleType = temp.getStyle();

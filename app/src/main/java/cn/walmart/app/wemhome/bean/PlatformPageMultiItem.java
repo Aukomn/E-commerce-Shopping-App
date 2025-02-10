@@ -1,5 +1,7 @@
 package cn.walmart.app.wemhome.bean;
 
+import java.util.List;
+
 import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
 import cn.walmart.app.home.decoration.service.ServiceType;
 
@@ -17,6 +19,8 @@ public class PlatformPageMultiItem implements EngineEntity {
     private ServiceType serviceType;
 
     private ReleasePageBean.ModuleListBean module;
+
+    private List<? extends EngineEntity> engineList;
 
     public PlatformPageMultiItem(ServiceType serviceType, ReleasePageBean.ModuleListBean module) {
         this.serviceType = serviceType;
@@ -42,6 +46,14 @@ public class PlatformPageMultiItem implements EngineEntity {
 
     public ServiceType getServiceType() {
         return serviceType;
+    }
+
+    public List<? extends EngineEntity> getEngineList() {
+        return engineList;
+    }
+
+    public void setEngineList(List<? extends EngineEntity> engineList) {
+        this.engineList = engineList;
     }
 
     public int getCmsPageType() {

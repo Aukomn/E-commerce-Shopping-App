@@ -25,8 +25,6 @@ import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
 import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
 import cn.walmart.app.home.decoration.viewmodel.DecorationViewModel;
-import cn.walmart.app.wemmodel.GoodModuleDataBean;
-import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 
 public class DecorationService {
 
@@ -41,7 +39,6 @@ public class DecorationService {
         switch (type) {
             case SERVICE_BANNER:
                 serviceType = ServiceType.SERVICE_BANNER;
-                //serviceAdapter = new MainNavigationAdapter(ServiceType.SERVICE_BANNER.getItemType());
                 serviceAdapter = new MainNavigationHandler(fragment,viewModel).build();
                 break;
             case SERVICE_HEAT:
@@ -104,30 +101,6 @@ public class DecorationService {
     public BaseQuickAdapter<?, ?> getAdapter() {
         return serviceAdapter;
     }
-    public void setTabsAdapterData(String title){
-        if (serviceType == SERVICE_TABS){
-            ((CategoryTabAdapter)serviceAdapter).setSelectTab(title);
-        }
-    }
-    public void setCouponAdapterData(List<CouponInfo.CouponItem> dataList){
-        if (serviceType == SERVICE_COUPON){
-            ((CouponWidgetAdapter)serviceAdapter).setGoodsData(dataList);
-        }
-    }
-    public void setWindowAdapterData(List<GoodModuleDataBean.ListObj> goodsList){
-        if (serviceType == SERVICE_WINDOW){
-            ((DisplayWindowAdapter)serviceAdapter).setGoodsData(goodsList);
-        }
-    }
-    public void setNewTryAdapterData(List<GoodModuleDataBean.ListObj> goodsList){
-        if (serviceType == SERVICE_NEW_TRY){
-            ((CustomerNewTryBuyAdapter)serviceAdapter).setGoodsData(goodsList);
-        }
-    }
-    public void setGoodsNewData(List<? extends EngineEntity> list){
-        if (serviceType == SERVICE_TWO_COLUMN){
-            initServiceData(list);
-        }
-    }
+
 
 }

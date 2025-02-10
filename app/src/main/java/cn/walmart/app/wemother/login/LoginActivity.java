@@ -694,7 +694,7 @@ public class LoginActivity extends HyperBaseActivity {
             return new Gson().toJson(
                     new DeviceInfo(ip, DeviceUtil.getModel(), "", DeviceUtil.getAndroidOsVersion(), "Android",
                             TimeZone.getDefault().getID(), sourceType, sourceParameter,
-                            DeviceUtil.getModel(), DeviceUtil.getBrand(),
+                            DeviceUtil.getAndroidOsVersion(), DeviceUtil.getBrand(),
                             ""
                     )
             );
@@ -703,7 +703,7 @@ public class LoginActivity extends HyperBaseActivity {
             return new Gson().toJson(
                     new DeviceInfo(ip, DeviceUtil.getModel(), "", DeviceUtil.getAndroidOsVersion(), "Android",
                             TimeZone.getDefault().getID(), sourceType, sourceParameter,
-                            DeviceUtil.getModel(), DeviceUtil.getBrand(),
+                            DeviceUtil.getAndroidOsVersion(), DeviceUtil.getBrand(),
                             (StringUtil.isEmpty(shareInfo.getProvinceName()) ? "" : shareInfo.getProvinceName()) +
                                     (StringUtil.isEmpty(shareInfo.getCityName()) ? "" : shareInfo.getCityName()) +
                                     (StringUtil.isEmpty(shareInfo.getAreaName()) ? "" : shareInfo.getAreaName()) +

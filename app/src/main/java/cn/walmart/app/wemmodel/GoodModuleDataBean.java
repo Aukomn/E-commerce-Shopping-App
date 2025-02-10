@@ -4,6 +4,7 @@ import androidx.annotation.Nullable;
 
 import java.util.List;
 
+import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemhome.bean.GoodsDistanceBean;
 import cn.walmart.app.wemhome.bean.PriceNewBean;
@@ -143,7 +144,7 @@ public class GoodModuleDataBean {
 
     }
 
-    public static class ListObj {
+    public static class ListObj implements EngineEntity {
         // 优惠券和省钱卡, 这个才加券的标记
         public List<CategoryProductsPriceEntity.CouponTag> couponTagList;
         // 只有满减

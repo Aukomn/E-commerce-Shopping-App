@@ -5,14 +5,11 @@ import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Color;
-import android.graphics.Matrix;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
@@ -20,19 +17,15 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.alibaba.fastjson.JSON;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
-import cn.walmart.app.wemhome.bean.HeatMapCoordinate;
-import cn.walmart.app.wemhome.bean.HeatMapDataBean;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
@@ -41,12 +34,9 @@ import cn.walmart.app.wemorder.allorder.NoScrollGridLayoutManager;
 import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 import cn.walmart.app.wemutil.BitmapUtils;
 import cn.walmart.app.wemutil.ColorUtil;
-import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.GridItemDecoration;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
@@ -60,15 +50,14 @@ public class CouponWidgetAdapter extends DecorationSingleAdapter<PlatformPageMul
     public CouponWidgetAdapter(int viewType) {
         super(viewType);
     }
-    public void setGoodsData(List<CouponInfo.CouponItem> dataList) {
-        mCouponList = dataList;
-        notifyDataSetChanged();
-    }
 
     @Override
     protected void onBindViewHolder(@NonNull EngineViewHolder holder, @Nullable PlatformPageMultiItem item) {
         LinearLayout llItem = holder.getView(R.id.llItem);
-        if (mCouponList != null && mCouponList.size() > 0){
+        if (item!=null && !item.getEngineList().isEmpty()){
+
+            List<CouponInfo.CouponItem> mCouponList = (List<CouponInfo.CouponItem>) item.getEngineList();
+
             RecyclerView rvCoupon = holder.getView(R.id.rvCoupon);
             ReleasePageBean.ModuleListBean module = item.getModuleListBean();
             TemplateVariableBean temp = module.getTemplateVariable();
