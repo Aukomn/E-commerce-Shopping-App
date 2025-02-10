@@ -369,14 +369,24 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             }
             ImageView imageView = holder.getView(R.id.ivPicture);
             int width = DisplayUtil.dip2px(mContext, 104);
-            if (null != item.getPicUrl() && !"null".equals(item.getPicUrl())) {
-                if (item.getPicRadius() > 0) {
-                    RequestOptions options = new RequestOptions().transform(new RoundedCorners(item.getPicRadius()));
-                    Glide.with(mContext).applyDefaultRequestOptions(options).load(AppCommonValueUtils.smallImageUrl(item.getPicUrl())).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
-                } else {
-                    Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(item.getPicUrl())).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
-                }
+            String goodsUrl = "";
+            if (!TextUtils.isEmpty(item.getUrl300x300())){
+                goodsUrl = item.getUrl300x300();
+            }else if (!TextUtils.isEmpty(item.getUrl600x600())){
+                goodsUrl = item.getUrl600x600();
+            }else if (!TextUtils.isEmpty(item.getUrl1300x1300())){
+                goodsUrl = item.getUrl1300x1300();
+            }else {
+                goodsUrl = item.getPicUrl();
             }
+
+            if (item.getPicRadius() > 0) {
+                RequestOptions options = new RequestOptions().transform(new RoundedCorners(item.getPicRadius()));
+                Glide.with(mContext).applyDefaultRequestOptions(options).load(AppCommonValueUtils.smallImageUrl(goodsUrl)).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
+            } else {
+                Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(goodsUrl)).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
+            }
+
             ImageView ivAddCart = holder.getView(R.id.ivAddBack);
             if (!TextUtils.isEmpty(item.getAddButtonColor())) {
                 ivAddCart.setColorFilter(Color.parseColor(item.getAddButtonColor()), PorterDuff.Mode.SRC_IN);

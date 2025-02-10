@@ -347,7 +347,17 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                     bean.setSellingPoints(data.getSellingPoints().get(0));
                 }
                 bean.setDeliveryType(data.getDeliveryType());
-                bean.setPictureUrl(data.getPicUrl());
+                String goodsUrl = "";
+                if (!TextUtils.isEmpty(data.getUrl300x300())){
+                    goodsUrl = data.getUrl300x300();
+                }else if (!TextUtils.isEmpty(data.getUrl600x600())){
+                    goodsUrl = data.getUrl600x600();
+                }else if (!TextUtils.isEmpty(data.getUrl1300x1300())){
+                    goodsUrl = data.getUrl1300x1300();
+                }else {
+                    goodsUrl = data.getPicUrl();
+                }
+                bean.setPictureUrl(goodsUrl);
                 if (!TextUtils.isEmpty(data.getPrice())){
                     bean.setPrice(Double.parseDouble(data.getPrice()));
                 }
