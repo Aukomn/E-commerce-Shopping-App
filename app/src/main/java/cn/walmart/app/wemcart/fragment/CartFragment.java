@@ -911,7 +911,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     @SuppressLint("CheckResult")
     public void doChoiceAll(int isALL, boolean check) {
         Log.e("编辑 - 全选 | 反选", "isDelChecked" + isDelChecked);
-//        DialogUtil.showYJGLoadingDialog(getContext());
+        DialogUtil.showYJGLoadingDialog(getContext());
 
         Map<String, Object> options = new HashMap<>();
 
@@ -1180,7 +1180,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         TextView ticket_typeNew = head_chooseaftersales.findViewById(R.id.ticket_typeNew);
                         TextView tv_cart_coupon_titleNew = head_chooseaftersales.findViewById(R.id.tv_cart_coupon_titleNew);
 
-                        int maxWidth= (int) (ScreenUtil.getDisplayWidth()*0.66f);
+                        int maxWidth = (int) (ScreenUtil.getDisplayWidth() * 0.66f);
                         tv_cart_coupon_title.setMaxWidth(maxWidth);
                         tv_cart_coupon_titleNew.setMaxWidth(maxWidth);
 
@@ -1194,12 +1194,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             }
                         });
                         firstItemAdapter.addHeaderView(head_chooseaftersales);
-                        int[] positionHeight = new int[4];
-                        move(scroll.getScrollY(), positionHeight);
+                        int[] positionHeight = new int[5];
+                        move(scroll.getScrollY(), scroll.getScrollY(),positionHeight);
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                             scroll.setOnScrollChangeListener((View.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
                                 if (mList.size() > 0) {
-                                    move(scrollY, positionHeight);
+                                    move(scrollY,oldScrollY, positionHeight);
                                 }
                             });
                         }
@@ -1232,19 +1232,19 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                             }
                             List<ParamExtCoupon> paramExtCoupons = new ArrayList<>();
-                            for (NewCartBean.HermesBean mHermesBean: result.getHermesList()) {
+                            for (NewCartBean.HermesBean mHermesBean : result.getHermesList()) {
                                 ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
                                 paramExtCoupon.setStatus("2");
                                 paramExtCoupon.setCoupon_id(mHermesBean.getHermesId());
                                 paramExtCoupon.setCoupon_name(mHermesBean.getHermesTitle());
                                 paramExtCoupons.add(paramExtCoupon);
                             }
-                           String paramExtCoupon = new Gson().toJson(paramExtCoupons);
+                            String paramExtCoupon = new Gson().toJson(paramExtCoupons);
                             buy_coupon_cart.setOnClickListener(new View.OnClickListener() {
                                 @Override
                                 public void onClick(View v) {
                                     ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
-                                            hermesBean.getHermesId(), hermesBean.getType() + "", hermesBean.getTagName(),paramExtCoupon,String.valueOf(hermesBean.getSubType())));
+                                            hermesBean.getHermesId(), hermesBean.getType() + "", hermesBean.getTagName(), paramExtCoupon, String.valueOf(hermesBean.getSubType())));
 
                                 }
                             });
@@ -1252,7 +1252,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 @Override
                                 public void onClick(View v) {
                                     ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
-                                            hermesBean.getHermesId(), hermesBean.getType() + "", hermesBean.getTagName(),paramExtCoupon,String.valueOf(hermesBean.getSubType())));
+                                            hermesBean.getHermesId(), hermesBean.getType() + "", hermesBean.getTagName(), paramExtCoupon, String.valueOf(hermesBean.getSubType())));
                                 }
                             });
                         } else {
@@ -1316,7 +1316,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 });
     }
 
-    private void move(int scrollY, int[] positionHeight) {
+    private void move(int scrollY, int oldScrollY,int[] positionHeight) {
 
         RecyclerView.ViewHolder holder = rvListOne.findViewHolderForAdapterPosition(0);
         if (holder != null) {
@@ -1335,40 +1335,59 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
             int firstVisiblePosition = 0;
             while (scrollY > positionHeight[firstVisiblePosition]) {
-                if (firstVisiblePosition<3){
+                if (firstVisiblePosition < positionHeight.length - 1) {
                     firstVisiblePosition++;
                 }
             }
 
-            itemView = rvListOne.findViewHolderForAdapterPosition(firstVisiblePosition).itemView;
+            if (firstVisiblePosition > 0) {
 
-            View moveView = itemView.findViewById(R.id.rl_store_type);
-            View tv_over_weight=itemView.findViewById(R.id.tv_over_weight);
+                itemView = rvListOne.findViewHolderForAdapterPosition(firstVisiblePosition).itemView;
 
-            if(moveView!=null){
-                moveView.bringToFront();
-                if (firstVisiblePosition > 0) {
+                View moveView = itemView.findViewById(R.id.rl_store_type);
+                View tv_over_weight = itemView.findViewById(R.id.tv_over_weight);
 
-                    if (scrollY - positionHeight[firstVisiblePosition - 1] < layoutParams.topMargin) {
-                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1]-tv_over_weight.getHeight());
+                if (moveView != null) {
+                    moveView.bringToFront();
+                    if (firstVisiblePosition > 0) {
+
+
+                        if (scrollY - positionHeight[firstVisiblePosition - 1] < layoutParams.topMargin) {
+                            moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - tv_over_weight.getHeight());
+                        } else {
+                            moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - layoutParams.topMargin - tv_over_weight.getHeight()-ScreenUtil.dp2px(8));
+                        }
+
+                        if (oldScrollY>scrollY){
+                            resetView(firstVisiblePosition+1);
+                        }
                     } else {
-                        moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - layoutParams.topMargin-tv_over_weight.getHeight());
-                    }
 
-                } else {
+                        if (scrollY < layoutParams.topMargin) {
+                            Log.d("===滑动==", scrollY + "=11=" + layoutParams.topMargin);
 
-                    if (scrollY < layoutParams.topMargin) {
-                        Log.d("===滑动==", scrollY + "=11=" + layoutParams.topMargin);
+                            moveView.setTranslationY(scrollY);
+                        } else {
+                            moveView.setTranslationY(scrollY - layoutParams.topMargin);
 
-                        moveView.setTranslationY(scrollY);
-                    } else {
-                        moveView.setTranslationY(scrollY - layoutParams.topMargin);
-
-                        Log.d("===滑动==", scrollY + "=22=" + layoutParams.topMargin);
+                            Log.d("===滑动==", scrollY + "=22=" + layoutParams.topMargin);
+                        }
                     }
                 }
+            } else {
+                resetView(1);
             }
 
+        }
+    }
+
+    private void resetView(int position){
+        try {
+            View itemView = rvListOne.findViewHolderForAdapterPosition(position).itemView;
+            View moveView = itemView.findViewById(R.id.rl_store_type);
+            moveView.bringToFront();
+            moveView.setTranslationY(0);
+        } catch (Exception e) {
         }
     }
 
@@ -1742,7 +1761,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 checkBox.setChecked(checkNum == itemListBeanList.size());
             }
 //            int position = baseViewHolder.getBindingAdapterPosition();
-            int position = baseViewHolder.getAdapterPosition()-1;
+            int position = baseViewHolder.getAdapterPosition() - 1;
             cb_item_choice.setChecked(getAllCheckState(getData().size(), position, checkNum == itemListBeanList.size()));
 
             checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
@@ -1912,7 +1931,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     }
                     NewCartBean.CartStoreListBean.CartStoreHermesListBean.HermesListBean bean = hermesListBean.get(baseViewHolder.getAdapterPosition());
                     ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotionWithStoreId(
-                            "" + bean.getHermesId(), bean.getType() + "", storeId, bean.getTagName(),String.valueOf(bean.getSubType())
+                            "" + bean.getHermesId(), bean.getType() + "", storeId, bean.getTagName(), String.valueOf(bean.getSubType())
                     ));
                 }
             });
@@ -2079,6 +2098,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             cb_all_cart_type_choice.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
+                    DialogUtil.showYJGLoadingDialog(getContext());
                     boolean isChecked = cb_all_cart_type_choice.isChecked();
                     if (isChecked) {
                         checkedList.add(itemListBean.getItemId());
@@ -2210,7 +2230,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         // 修改商品数量
         @SuppressLint("CheckResult")
         private void updateGoodNum(ItemNumList productList, int num) {
-//            DialogUtil.showYJGLoadingDialog(getContext());
+            DialogUtil.showYJGLoadingDialog(getContext());
 
             Map<String, Object> options = new HashMap<>();
             ShareInfo info = ShareInfo.getInstance();
@@ -2284,7 +2304,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribeOn(Schedulers.io())
                     .subscribe(o -> {
-                        DialogUtil.dismissYJGLoadingDialog();
+//                        DialogUtil.dismissYJGLoadingDialog();
                         // 刷新购物车列表
                         getShopcarInfo();
                     }, throwable -> {

@@ -41,6 +41,7 @@ public class FullVideoFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        binding.player.setmIfCurrentIsFullscreen(true);
         binding.player.setUp(getVideoUrl(), true, null);
         binding.player.startPlayLogic();
         //视频放大 业务逻辑实现 暂时未写完

@@ -396,7 +396,7 @@ public class CategoryFragment extends BaseFragment {
                 threeCategoryAdapter.setNewData(null);
                 mViewModel.getNextLevelCateList(CategoryFragment.this, id);
 
-                new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition( 0), 500);
+                new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition(0), 500);
 
                 BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
 
@@ -449,7 +449,7 @@ public class CategoryFragment extends BaseFragment {
             threeCategoryAdapter.setNewData(null);
             mViewModel.getNextLevelCateList(CategoryFragment.this, id);
 
-            new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition( 0), 500);
+            new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition(0), 500);
 //            ParamExt paramExt = new ParamExt();
 //            paramExt.setComponent_id("category1");
 //            paramExt.setComponent_name("一级分类");
@@ -520,7 +520,7 @@ public class CategoryFragment extends BaseFragment {
 
             setThreeCategoryData(children);
 
-            new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition( 0), 500);
+            new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition(0), 500);
             BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
 
 
@@ -564,7 +564,7 @@ public class CategoryFragment extends BaseFragment {
             getProducts();
 
 
-            new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition( 0), 500);
+            new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition(0), 500);
             BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
 
 
@@ -713,7 +713,7 @@ public class CategoryFragment extends BaseFragment {
                     getProducts();
                     return;
                 }
-                new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition( 0), 500);
+                new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition(0), 500);
                 BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
                 binding.refreshLayout.setEnableAutoLoadMore(false);
                 binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
@@ -737,7 +737,7 @@ public class CategoryFragment extends BaseFragment {
                         params.setThirdFrontCateIds(String.valueOf(id));
                         getProducts();
 
-                        new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition( 0), 500);
+                        new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition(0), 500);
                         return;
                     }
 
@@ -1138,7 +1138,9 @@ public class CategoryFragment extends BaseFragment {
         if (isPositionerSuccess) {
             isPositionerSuccess = false;
         } else {
-//            mViewModel.getCateList(this);
+            if (showBack) {
+                mViewModel.getCateList(this);
+            }
             if (AccountHelper.getInstance().isLogin()) {
                 mViewModel.updateCartCount();
             }
@@ -1377,8 +1379,8 @@ public class CategoryFragment extends BaseFragment {
                 binding.refreshLayout.finishLoadMore();
             }
         });
-        mViewModel.cartGoodsCount.observe(getViewLifecycleOwner(),map->{
-            if (productAdapter != null && productAdapter.getData() != null && productAdapter.getData().size() > 0){
+        mViewModel.cartGoodsCount.observe(getViewLifecycleOwner(), map -> {
+            if (productAdapter != null && productAdapter.getData() != null && productAdapter.getData().size() > 0) {
                 for (int i = 0; i < productAdapter.getData().size(); i++) {
                     CategoryProductEntity entity = productAdapter.getData().get(i);
                     String key = String.valueOf(entity.mpId);
@@ -1438,6 +1440,7 @@ public class CategoryFragment extends BaseFragment {
             getProducts();
         }
         threeCategoryAdapter.setNewData(data);
+        updateThreeData();
     }
 
     private void updateFirstData() {
@@ -1590,24 +1593,25 @@ public class CategoryFragment extends BaseFragment {
         }
         return soryBy;
     }
+
     @SuppressLint("NewApi")
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onCartNumberEvent(CartNumberEvent event) {
         String ids = "";
-        if (!TextUtils.isEmpty(event.getIds())){
+        if (!TextUtils.isEmpty(event.getIds())) {
             ids = event.getIds();
-        }else {
-            if (productAdapter != null && productAdapter.getData() != null && productAdapter.getData().size() > 0){
-                for (CategoryProductEntity entity : productAdapter.getData()){
-                    if (TextUtils.isEmpty(ids)){
+        } else {
+            if (productAdapter != null && productAdapter.getData() != null && productAdapter.getData().size() > 0) {
+                for (CategoryProductEntity entity : productAdapter.getData()) {
+                    if (TextUtils.isEmpty(ids)) {
                         ids += entity.mpId;
-                    }else {
-                        ids += ","+entity.mpId;
+                    } else {
+                        ids += "," + entity.mpId;
                     }
 
                 }
             }
         }
-        mViewModel.getGoodsCount(this,ids);
+        mViewModel.getGoodsCount(this, ids);
     }
 }
