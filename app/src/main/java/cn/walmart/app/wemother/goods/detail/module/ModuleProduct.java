@@ -185,8 +185,10 @@ public class ModuleProduct {
         viewModel.bannerList.observe(fragment, list -> {
             int videoCount = 0;
 
+            list= new ArrayList<>(list.stream().filter(it -> it.type != 8).collect(Collectors.toList()));
+
             for (int i = 0; i < list.size(); i++) {
-                if (list.get(i).type == 7) {
+                if (list.get(i).type == 7 || list.get(i).type == 4) {
                     videoCount++;
                     if (videoStart < 0) {
                         videoStart = i;
@@ -215,7 +217,7 @@ public class ModuleProduct {
 
 
             for (GoodsBannerBean goodsBannerBean : goodsBannerBeanList) {
-                if (goodsBannerBean.type != 7) {
+                if (goodsBannerBean.type != 7 && goodsBannerBean.type != 4) {
                     Glide.with(fragment.getContext())
                             .load(AppCommonValueUtils.bigImageUrl(goodsBannerBean.pictureUrl))
                             .preload();
