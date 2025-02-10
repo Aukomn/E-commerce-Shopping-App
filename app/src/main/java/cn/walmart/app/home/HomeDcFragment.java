@@ -9,6 +9,7 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.constraintlayout.motion.widget.MotionLayout;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.azhon.appupdate.config.UpdateConfiguration;
@@ -23,6 +24,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentHomeDcBinding;
 import cn.walmart.app.home.decoration.DecorationWidget;
+import cn.walmart.app.home.decoration.listener.MotionLayoutTransitionListener;
 import cn.walmart.app.home.viewmodel.HomeDcViewModel;
 import cn.walmart.app.wemhome.bean.HomePopupADListBean;
 import cn.walmart.app.wemutil.AppUtil;
@@ -94,6 +96,15 @@ public class HomeDcFragment extends HyperBaseFragment {
 
     private void initView() {
         decorationWidget = new DecorationWidget(this, binding.decorationWidget);
+        binding.motionLayout.setTransitionListener(new MotionLayoutTransitionListener() {
+            @Override
+            public void onTransitionCompleted(MotionLayout motionLayout, int currentId) {
+                ImmersionBar.with(HomeDcFragment.this)
+                        .titleBar(binding.flTitleBar)
+                        .statusBarDarkFont(currentId == R.id.end)
+                        .init();
+            }
+        });
     }
 
     private void initContainer() {

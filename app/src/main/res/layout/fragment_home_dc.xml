@@ -18,6 +18,17 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <View
+        android:id="@+id/view_background"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:alpha="0"
+        android:background="@android:color/white"
+        app:layout_constraintBottom_toTopOf="@id/decoration_widget"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <FrameLayout
         android:id="@+id/fl_title_bar"
         android:layout_width="match_parent"
@@ -34,6 +45,18 @@
         android:layout_marginTop="10dp"
         android:contentDescription="@string/app_name"
         android:src="@drawable/home_location_default"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/fl_title_bar" />
+
+    <ImageView
+        android:id="@+id/iv_location_icon_black"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="10dp"
+        android:alpha="0"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/home_location_black"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/fl_title_bar" />
 
@@ -61,68 +84,75 @@
         app:layout_constraintStart_toEndOf="@id/iv_location_icon"
         app:layout_constraintTop_toTopOf="@id/iv_location_icon" />
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/cl_search_layout"
+    <FrameLayout
+        android:id="@+id/fl_search_layout"
         android:layout_width="0dp"
         android:layout_height="36dp"
         android:layout_marginStart="12dp"
         android:layout_marginTop="10dp"
         android:layout_marginEnd="12dp"
         android:background="@drawable/bg_ffffff_r100"
-        android:paddingStart="0dp"
-        android:paddingEnd="2dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/iv_location_icon">
+        app:layout_constraintTop_toBottomOf="@id/iv_location_icon" />
 
-        <ImageView
-            android:id="@+id/iv_search_icon"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_marginStart="12dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="8dp"
-            android:contentDescription="@string/app_name"
-            android:src="@drawable/home_search_default"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintDimensionRatio="h,1:1"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+    <FrameLayout
+        android:id="@+id/fl_search_layout_round"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:alpha="0"
+        android:background="@drawable/bg_0787f3_round_r45"
+        app:layout_constraintBottom_toBottomOf="@id/fl_search_layout"
+        app:layout_constraintEnd_toEndOf="@id/fl_search_layout"
+        app:layout_constraintStart_toStartOf="@id/fl_search_layout"
+        app:layout_constraintTop_toTopOf="@id/fl_search_layout" />
 
-        <TextView
-            android:id="@+id/tv_search_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:text="秋月梨礼盒59.99/2.4kg"
-            android:textColor="#888E91"
-            android:textSize="14sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@id/iv_search_icon"
-            app:layout_constraintTop_toTopOf="parent" />
+    <ImageView
+        android:id="@+id/iv_search_icon"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="12dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/home_search_default"
+        app:layout_constraintBottom_toBottomOf="@id/fl_search_layout"
+        app:layout_constraintDimensionRatio="h,1:1"
+        app:layout_constraintStart_toStartOf="@id/fl_search_layout"
+        app:layout_constraintTop_toTopOf="@id/fl_search_layout" />
 
-        <TextView
-            android:id="@+id/tv_search_button"
-            android:layout_width="64dp"
-            android:layout_height="32dp"
-            android:background="@drawable/bg_0787f3_r45"
-            android:gravity="center"
-            android:text="搜索"
-            android:textColor="@android:color/white"
-            android:textSize="13sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+    <TextView
+        android:id="@+id/tv_search_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:text="秋月梨礼盒59.99/2.4kg"
+        android:textColor="#888E91"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@id/iv_search_icon"
+        app:layout_constraintStart_toEndOf="@id/iv_search_icon"
+        app:layout_constraintTop_toTopOf="@id/iv_search_icon" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    <TextView
+        android:id="@+id/tv_search_button"
+        android:layout_width="64dp"
+        android:layout_height="32dp"
+        android:layout_marginEnd="2dp"
+        android:background="@drawable/bg_0787f3_r45"
+        android:gravity="center"
+        android:text="搜索"
+        android:textColor="@android:color/white"
+        android:textSize="13sp"
+        app:layout_constraintBottom_toBottomOf="@id/fl_search_layout"
+        app:layout_constraintEnd_toEndOf="@id/fl_search_layout"
+        app:layout_constraintTop_toTopOf="@id/fl_search_layout" />
 
     <include
         android:id="@+id/decoration_widget"
         layout="@layout/decoration_widget_layout"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_marginTop="10dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cl_search_layout" />
+        app:layout_constraintTop_toBottomOf="@id/fl_search_layout" />
 
 </androidx.constraintlayout.motion.widget.MotionLayout>
