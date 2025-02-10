@@ -88,7 +88,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
     }
 
     @Override
-    protected void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
+    public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
         if (!EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().register(this);
         }

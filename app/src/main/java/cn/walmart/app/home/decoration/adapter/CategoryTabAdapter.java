@@ -70,6 +70,7 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
             setSelectTab(allCate.get(i).getTitle());
             //refreshThreeColumns(tabsBean);
             // TODO: 2025/1/16 DC Home  更新首页分栏和对应商品瀑布流
+            addClickEvent(view,allCate.get(i),i);
         });
         rvCategoryFilter.setAdapter(mCategoryAdapter);
     }

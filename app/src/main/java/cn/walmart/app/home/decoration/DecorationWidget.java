@@ -82,7 +82,7 @@ public class DecorationWidget {
                     .map(new Function<PlatformPageMultiItem, DecorationService>() {
                         @Override
                         public DecorationService apply(PlatformPageMultiItem item) {
-                            DecorationService decorationService = new DecorationService(item.getServiceType(), List.of(item));
+                            DecorationService decorationService = new DecorationService(item.getServiceType(), List.of(item),fragment,viewModel);
                             if (item.getServiceType() == ServiceType.SERVICE_COUPON){//优惠券
                                 viewModel.requestCouponListData(decorationService,String.valueOf(item.getModuleListBean().getId()));
                             }else if (item.getServiceType() == ServiceType.SERVICE_WINDOW){//橱窗

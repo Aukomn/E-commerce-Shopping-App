@@ -93,7 +93,7 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
     }
 
     @Override
-    protected void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
+    public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
         initArguments();
         initViewModel();
         initView();

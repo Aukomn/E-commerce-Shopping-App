@@ -13,38 +13,36 @@ import com.chad.library.adapter4.BaseSingleItemAdapter;
 import java.util.ArrayList;
 import java.util.List;
 
+import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.home.decoration.adapter.CategoryTabAdapter;
 import cn.walmart.app.home.decoration.adapter.CouponWidgetAdapter;
 import cn.walmart.app.home.decoration.adapter.CustomerNewTryBuyAdapter;
 import cn.walmart.app.home.decoration.adapter.DisplayWindowAdapter;
 import cn.walmart.app.home.decoration.adapter.HotPictureAdapter;
-import cn.walmart.app.home.decoration.adapter.MainNavigationAdapter;
 import cn.walmart.app.home.decoration.adapter.MainNavigationHandler;
 import cn.walmart.app.home.decoration.adapter.TwoColumnAdapter;
-import cn.walmart.app.home.decoration.base.DecorationHandler;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
 import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
-import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
+import cn.walmart.app.home.decoration.viewmodel.DecorationViewModel;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 
 public class DecorationService {
 
     private BaseQuickAdapter<?, ?> serviceAdapter;
-    private DecorationHandler<?> serviceHandler;
     private ServiceType serviceType;
 
     public DecorationService() {
         serviceAdapter = new TwoColumnAdapter(SERVICE_TWO_COLUMN.getItemType());
     }
 
-    public DecorationService(ServiceType type, List<? extends EngineEntity> list) {
+    public DecorationService(ServiceType type, List<? extends EngineEntity> list, HyperBaseFragment fragment, DecorationViewModel viewModel) {
         switch (type) {
             case SERVICE_BANNER:
                 serviceType = ServiceType.SERVICE_BANNER;
-                serviceAdapter = new MainNavigationAdapter(ServiceType.SERVICE_BANNER.getItemType());
-                serviceHandler = new MainNavigationHandler((BaseQuickAdapter<PlatformPageMultiItem, ?>) serviceAdapter);
+                //serviceAdapter = new MainNavigationAdapter(ServiceType.SERVICE_BANNER.getItemType());
+                serviceAdapter = new MainNavigationHandler(fragment,viewModel).build();
                 break;
             case SERVICE_HEAT:
                 serviceType = ServiceType.SERVICE_HEAT;

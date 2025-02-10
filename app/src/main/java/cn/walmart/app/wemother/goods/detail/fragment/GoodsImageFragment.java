@@ -44,7 +44,7 @@ public class GoodsImageFragment extends HyperBaseFragment {
     }
 
     @Override
-    protected void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
+    public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
         initArguments();
         initView();
         initListener();

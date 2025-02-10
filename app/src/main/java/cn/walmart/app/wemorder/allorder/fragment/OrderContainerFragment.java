@@ -62,7 +62,7 @@ public class OrderContainerFragment extends HyperBaseFragment {
     }
 
     @Override
-    protected void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
+    public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
         mBinding.ivGoback.setOnClickListener(v -> pop());
 
         final List<Fragment> pages = new ArrayList<>();

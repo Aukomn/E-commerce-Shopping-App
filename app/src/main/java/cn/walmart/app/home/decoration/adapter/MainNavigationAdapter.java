@@ -30,6 +30,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.home.decoration.base.DecorationBaseInterFace;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
 import cn.walmart.app.wemhome.adapter.MainNavAdapter;
@@ -243,8 +244,8 @@ public class MainNavigationAdapter extends DecorationSingleAdapter<PlatformPageM
                 BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap,
                         BuriedPointConstant.type_tap + "_" + BuriedHomeComponent.module_nav,
                         paramExt, getPointPath(mFragment));
-                //点击跳转
-                LinkDataUtil.setLinkClick(mFragment, bean.getLink());
+
+                addClickEvent(view,bean.getLink(),i);
             });
             rvSmall.setAdapter(smallAdapter);
             smallAdapter.setNewData(smallList);
