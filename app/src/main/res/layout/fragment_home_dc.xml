@@ -20,14 +20,16 @@
 
     <View
         android:id="@+id/view_background"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
         android:alpha="0"
         android:background="@android:color/white"
-        app:layout_constraintBottom_toTopOf="@id/decoration_widget"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintBottom_toBottomOf="@id/iv_background_top"
+        app:layout_constraintEnd_toEndOf="@id/iv_background_top"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="@id/iv_background_top"
+        app:layout_constraintTop_toTopOf="@id/iv_background_top"
+        app:layout_constraintVertical_bias="0.0" />
 
     <FrameLayout
         android:id="@+id/fl_title_bar"
@@ -77,40 +79,43 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="2dp"
-        android:text="东方繁华路5号"
-        android:textColor="@android:color/white"
-        android:textSize="16sp"
+        android:ellipsize="end"
         android:maxWidth="180dp"
         android:maxLines="1"
-        android:ellipsize="end"
+        android:text="@string/home_location_default_name"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="@id/iv_location_icon"
         app:layout_constraintStart_toEndOf="@id/iv_location_icon"
         app:layout_constraintTop_toTopOf="@id/iv_location_icon" />
+
     <TextView
         android:id="@+id/tv_delivery_time"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_vertical"
+        android:layout_marginStart="2dp"
         android:background="@drawable/shape_1a000000_r4_a2"
         android:paddingHorizontal="@dimen/dp_4"
         android:paddingVertical="@dimen/dp_1"
         android:textColor="@color/color_white"
         android:textSize="@dimen/sp_10"
         android:visibility="gone"
-        app:layout_constraintTop_toTopOf="@id/tv_location_name"
         app:layout_constraintBottom_toBottomOf="@id/tv_location_name"
-        app:layout_constraintStart_toEndOf="@id/tv_location_name"/>
+        app:layout_constraintStart_toEndOf="@id/tv_location_name"
+        app:layout_constraintTop_toTopOf="@id/tv_location_name" />
 
     <ImageView
-        android:id="@+id/iv_down_icon_style_A"
+        android:id="@+id/iv_delivery_arrow_down"
         android:layout_width="10dp"
         android:layout_height="12dp"
         android:layout_gravity="center"
         android:layout_marginStart="@dimen/dp_4"
-        android:src="@mipmap/arrow_down_white"
-        app:layout_constraintTop_toTopOf="@id/tv_location_name"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/home_arrow_down"
         app:layout_constraintBottom_toBottomOf="@id/tv_location_name"
-        app:layout_constraintStart_toEndOf="@id/tv_delivery_time"/>
+        app:layout_constraintStart_toEndOf="@id/tv_delivery_time"
+        app:layout_constraintTop_toTopOf="@id/tv_location_name" />
 
     <FrameLayout
         android:id="@+id/fl_search_layout"
@@ -152,7 +157,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="6dp"
-        android:text="秋月梨礼盒59.99/2.4kg"
+        android:text="@string/home_search_default_title"
         android:textColor="#888E91"
         android:textSize="14sp"
         app:layout_constraintBottom_toBottomOf="@id/iv_search_icon"
@@ -166,7 +171,7 @@
         android:layout_marginEnd="2dp"
         android:background="@drawable/bg_0787f3_r45"
         android:gravity="center"
-        android:text="搜索"
+        android:text="@string/home_search"
         android:textColor="@android:color/white"
         android:textSize="13sp"
         app:layout_constraintBottom_toBottomOf="@id/fl_search_layout"

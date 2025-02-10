@@ -38,7 +38,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentHomeDcBinding;
 import cn.walmart.app.home.decoration.DecorationWidget;
-import cn.walmart.app.home.decoration.listener.MotionLayoutTransitionListener;
+import cn.walmart.app.home.listener.MotionLayoutTransitionListener;
 import cn.walmart.app.home.viewmodel.HomeDcViewModel;
 import cn.walmart.app.shimmerlayout.Skeleton;
 import cn.walmart.app.shimmerlayout.SkeletonScreen;
@@ -57,24 +57,25 @@ import cn.walmart.app.wemother.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
-import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.PreferenceUtil;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.popup.CommonPopup;
 import cn.walmart.app.wemwidget.popup.HomeAdPopup;
 import me.yokeyword.fragmentation.SupportFragment;
 import pub.devrel.easypermissions.EasyPermissions;
 
-public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions.PermissionCallbacks{
+public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions.PermissionCallbacks {
 
     private FragmentHomeDcBinding binding;
     private HomeDcViewModel viewModel;
-    private AddressViewModel mAddressViewModel;
     private DecorationWidget decorationWidget;
+
+    private boolean statusBarDarkFont = false;
+
+
+    private AddressViewModel mAddressViewModel;
     private static final int REQUEST_CODE_OPEN_GPS = 2;//之后写到公共配置里
     //手动点击关闭定位提醒
     private static final String MANUAL_CLOSE_LOCATION_KEY = "manualCloseLocation";
@@ -88,7 +89,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
 
     @Override
     protected void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
-        if (!EventBus.getDefault().isRegistered(this)){
+        if (!EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().register(this);
         }
         initViewModel();
@@ -173,6 +174,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                         .titleBar(binding.flTitleBar)
                         .statusBarDarkFont(currentId == R.id.end)
                         .init();
+                statusBarDarkFont = currentId == R.id.end;
             }
         });
         binding.tvLocationName.setOnClickListener(v -> {
@@ -216,7 +218,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
         super.onSupportVisible();
         ImmersionBar.with(this)
                 .titleBar(binding.flTitleBar)
-                .statusBarDarkFont(false)
+                .statusBarDarkFont(statusBarDarkFont)
                 .init();
     }
 
@@ -225,10 +227,11 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
         super.onDestroyView();
         decorationWidget.onDestroyView();
         binding = null;
-        if (EventBus.getDefault().isRegistered(this)){
+        if (EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().unregister(this);
         }
     }
+
     /**
      * 获取/切换地址后，才可以请求首页组件和送达时间
      */
@@ -238,6 +241,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
 
     /**
      * 是否需要展示广告弹窗
+     *
      * @return
      */
     private boolean isNeedShowADPop() {
@@ -386,6 +390,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
         }
         homePageLocation(false);
     }
+
     public void homePageLocation(boolean reqAddress) {
         binding.tvLocationName.setText("获取地址中...");
         mAddressViewModel.initAddress(2, this, LocationManager.getInstance().locationAndGpsEnable());
@@ -417,6 +422,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         EasyPermissions.onRequestPermissionsResult(requestCode, permissions, grantResults, this);
     }
+
     /**
      * 判断GPS是否开启，GPS或者AGPS开启一个就认为是开启的
      *
@@ -450,7 +456,9 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
 
         return path;
     }
+
     private SkeletonScreen skeletonScreen;//骨架屏
+
     /**
      * 骨架屏初始化
      */
@@ -472,6 +480,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
             skeletonScreen.hide();
         }
     }
+
     /**
      * 更改店铺事件触发
      */

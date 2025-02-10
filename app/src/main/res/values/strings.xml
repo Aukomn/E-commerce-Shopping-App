@@ -132,4 +132,9 @@
         仅供参考。具体成交价格可能因商品参加活动、优惠券等发生变化，最终成交价格以订单结算页为准。</string>
     <string name="already_best_coupon_group">已选最佳优惠组合</string>
     <string name="already_best_coupon">已选最佳优惠</string>
+
+    <string name="home_search">搜索</string>
+    <string name="home_search_default_title">秋月梨礼盒59.99/2.4kg</string>
+    <string name="home_location_default_name">印力中心</string>
+
 </resources>

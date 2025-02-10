@@ -1,4 +1,4 @@
-package cn.walmart.app.home.decoration.listener;
+package cn.walmart.app.home.listener;
 
 import androidx.constraintlayout.motion.widget.MotionLayout;
 
