@@ -77,6 +77,7 @@ import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment
 import cn.walmart.app.wemutil.AddToCartAnimator;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
+import cn.walmart.app.wemutil.KeyboardUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
@@ -242,6 +243,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 //        ParamExt paramExt = new ParamExt();
 //        paramExt.setKeyword(mKeyword);
 //        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
+        KeyboardUtils.hideSoftKeyboard(getActivity());
     }
 
     @Override
