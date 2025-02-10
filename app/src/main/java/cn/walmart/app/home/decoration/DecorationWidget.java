@@ -97,7 +97,7 @@ public class DecorationWidget {
         });
         loadMoreAdapter.setAutoLoadMore(true);
         loadMoreAdapter.setPreloadSize(20);
-        engine = new DecorationEngine(new DecorationService(), loadMoreAdapter);
+        engine = new DecorationEngine(new DecorationService(fragment,viewModel), loadMoreAdapter);
         binding.recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, OrientationHelper.VERTICAL));
         binding.recyclerView.setAdapter(engine.getDecorationEngine());
         StickyItemDecorationExtensionsKt.addStickyItemDecorationWithItemType(binding.recyclerView, new int[]{ServiceType.SERVICE_TABS.getItemType()},

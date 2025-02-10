@@ -42,17 +42,8 @@ public class CouponWidget2Adapter extends BaseQuickAdapter<CouponInfo.CouponItem
                 .setText(R.id.tv_coupon_limit, String.format(mContext.getString(R.string.coupon_title), listObj.getUseLimit()))
                 .setText(R.id.tv_sub_title, listObj.getCustomSubTitle())
                 .setVisible(R.id.tv_sub_title, !StringUtil.isEmpty(listObj.getCustomSubTitle()))
-                .setText(R.id.tv_coupon_tag, listObj.getCustomTitle())
-//                        .setGone(R.id.tv_coupon_tag,!StringUtil.isEmpty(listObj.getCustomTitle()))
-                .setOnClickListener(R.id.tv_coupon_receive, v -> {
-                    // TODO: 2025/1/16 点击事件
-                    /*if (listObj.getCouponStatus() == 1) {  //  去领取
-                        getCouponIfLogin1(String.valueOf(listObj.getId()), rowCouponNum, this);
-                    } else if (listObj.getCouponStatus() == 2) {  //  去使用
-                        toCouponGoods(listObj.getId() + "", listObj.getType() + "",
-                                listObj.getTitle(), listObj.getDescZh());
-                    }*/
-                });
+                .setText(R.id.tv_coupon_tag, listObj.getCustomTitle());
+        baseViewHolderExt.addOnClickListener(R.id.tv_coupon_receive);
         baseViewHolderExt.getView(R.id.tv_coupon_tag).setVisibility(StringUtil.isEmpty(listObj.getCustomTitle())
                 ? View.INVISIBLE : View.VISIBLE);
     }

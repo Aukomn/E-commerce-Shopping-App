@@ -52,13 +52,15 @@ class DisplayWindowBanner1Adapter extends BannerAdapter<GoodModuleDataBean.ListO
         setTextPrice(holder.getView(R.id.tvValue), data.getPrice());
         RatioImageView imageView = holder.getView(R.id.ivImage);
         Glide.with(mContext).load(data.getPicUrl() + getImageUrl() + getNearestEven(ScreenUtil.dp2px(78))).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView);
-        imageView.setOnClickListener(v -> {
+        /*imageView.setOnClickListener(v -> {
             if (magicCubeDataBean != null) {
                 // TODO: 2025/1/16
 //                addPoint(BuriedPointConstant.type_tap, index, magicCubeDataBean.getTitleName(), magicCubeDataBean.getLink());
 //                LinkDataUtil.setLinkClick(mFragment, magicCubeDataBean.getLink());
             }
-        });
+        });*/
+        imageView.setClickable(false);
+        //holder.addOnClickListener(R.id.ivImage);
     }
 
     private void setTextPrice(TextView tv, String price) {

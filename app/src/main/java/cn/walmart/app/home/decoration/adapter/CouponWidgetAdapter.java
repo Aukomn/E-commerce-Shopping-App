@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
+import com.chad.library.adapter.base.BaseQuickAdapter;
 
 import java.util.List;
 
@@ -47,6 +48,7 @@ import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerIte
 public class CouponWidgetAdapter extends DecorationSingleAdapter<PlatformPageMultiItem, EngineViewHolder> {
 
     private List<CouponInfo.CouponItem> mCouponList;
+
     public CouponWidgetAdapter(int viewType) {
         super(viewType);
     }
@@ -54,7 +56,7 @@ public class CouponWidgetAdapter extends DecorationSingleAdapter<PlatformPageMul
     @Override
     protected void onBindViewHolder(@NonNull EngineViewHolder holder, @Nullable PlatformPageMultiItem item) {
         LinearLayout llItem = holder.getView(R.id.llItem);
-        if (item!=null && !item.getEngineList().isEmpty()){
+        if (item != null && !item.getEngineList().isEmpty()) {
 
             List<CouponInfo.CouponItem> mCouponList = (List<CouponInfo.CouponItem>) item.getEngineList();
 
@@ -74,7 +76,7 @@ public class CouponWidgetAdapter extends DecorationSingleAdapter<PlatformPageMul
             } else if (mBgStyle == 2 && !TextUtils.isEmpty(temp.getBgImg())) {
                 Glide.with(getContext())
                         .asBitmap()
-                        .load(temp.getBgImg()+getImageWebpUrl()+ ScreenUtils.getScreenWidth())
+                        .load(temp.getBgImg() + getImageWebpUrl() + ScreenUtils.getScreenWidth())
                         .into(new SimpleTarget<Bitmap>() {
                             @Override
                             public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
@@ -91,14 +93,14 @@ public class CouponWidgetAdapter extends DecorationSingleAdapter<PlatformPageMul
             int bgMarginBottom = Integer.parseInt((TextUtils.isEmpty(temp.getMarginBottom())) ? "0" : temp.getMarginBottom());
             int bgMarginHor = Integer.parseInt((TextUtils.isEmpty(temp.getPageMargin())) ? "0" : temp.getPageMargin());//左右边距
             llItem.setPadding(0, ScreenUtil.dp2px(bgMarginTop), 0, ScreenUtil.dp2px(bgMarginBottom));
-            
+
             int column = module.getTemplateVariable().getRowCouponNum();
             if (rvCoupon.getItemDecorationCount() > 0) {
                 for (int i = 0; i < rvCoupon.getItemDecorationCount() - 1; i++) {
                     rvCoupon.removeItemDecorationAt(i);
                 }
             }
-            if (column == 1){
+            if (column == 1) {
                 CouponWidget1Adapter mAdapter = new CouponWidget1Adapter(mCouponList);
                 if (rvCoupon.getItemDecorationCount() == 0) {
                     rvCoupon.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
@@ -108,17 +110,31 @@ public class CouponWidgetAdapter extends DecorationSingleAdapter<PlatformPageMul
                 }
                 rvCoupon.setLayoutManager(new NoScrollLayoutManager(getContext(), LinearLayoutManager.VERTICAL,
                         false));
+                mAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
+                    @Override
+                    public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+                        CouponInfo.CouponItem item = mAdapter.getData().get(i);
+                        addClickEvent(view,item,i);
+                    }
+                });
                 rvCoupon.setAdapter(mAdapter);
-            }else {
+            } else {
                 CouponWidget2Adapter mAdapter = new CouponWidget2Adapter(mCouponList);
                 rvCoupon.setLayoutManager(new NoScrollGridLayoutManager(getContext(), 2));
                 rvCoupon.addItemDecoration(new GridItemDecoration.Builder(getContext())
                         .size(DisplayUtil.dip2px(getContext(), 3.5f))
                         .color(R.color.color_transparent)
                         .build());
+                mAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
+                    @Override
+                    public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+                        CouponInfo.CouponItem item = mAdapter.getData().get(i);
+                        addClickEvent(view,item,i);
+                    }
+                });
                 rvCoupon.setAdapter(mAdapter);
             }
-        }else {
+        } else {
             llItem.setVisibility(View.GONE);
         }
     }

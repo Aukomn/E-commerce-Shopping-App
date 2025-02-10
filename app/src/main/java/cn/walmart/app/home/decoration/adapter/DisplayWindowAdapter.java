@@ -283,6 +283,7 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
             banner.setUserInputEnabled(false);
             DisplayWindowBanner1Adapter bannerItemAdapter = new DisplayWindowBanner1Adapter(getContext(),goodList, bean, index);
             banner.setAdapter(bannerItemAdapter);
+            banner.setClickable(false);
             if (isScroll) {
                 bannerList.add(banner);
             }
@@ -291,8 +292,7 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
         v.setOnClickListener(v1 -> {
             if (finalBean != null) {
                 addPoint(BuriedPointConstant.type_tap, index, finalBean.getTitleName(), finalBean.getLink());
-                // TODO: 2025/1/16  点击事件
-                //LinkDataUtil.setLinkClick(mFragment, finalBean.getLink());
+                addClickEvent(v1,finalBean.getLink(),0);
             }
         });
         return v;
@@ -418,8 +418,7 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
         v.setOnClickListener(v1 -> {
             if (finalBean != null) {
                 addPoint(BuriedPointConstant.type_tap, index, finalBean.getTitleName(), finalBean.getLink());
-                // TODO: 2025/1/16 点击事件
-                //LinkDataUtil.setLinkClick(mFragment, finalBean.getLink());
+                addClickEvent(v1,finalBean.getLink(),0);
             }
         });
         return v;

@@ -172,7 +172,9 @@ public class MainNavigationAdapter extends DecorationSingleAdapter<PlatformPageM
             MainNavigationListAdapter listAdapter = new MainNavigationListAdapter(clo, new MainNavigationListAdapter.MainNavOnClick() {
                 @Override
                 public void onClick(MainNavAdapterBean bean) {
-                    LinkDataUtil.setLinkClick(mFragment, bean.getLink());
+                    //LinkDataUtil.setLinkClick(mFragment, bean.getLink());
+                    //todo 暂时传这些参数
+                    addClickEvent(null,bean.getLink(),0);
                 }
             }, mPosition, componentName, getPointPath(mFragment));
             rvBig.setLayoutManager(new NoScrollLayoutManager(getContext()));

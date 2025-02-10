@@ -45,16 +45,8 @@ public class CouponWidget1Adapter extends BaseQuickAdapter<CouponInfo.CouponItem
                 .setText(R.id.tv_coupon_tag, listObj.getCustomTitle())
                 .setGone(R.id.tv_coupon_tag, !StringUtil.isEmpty(listObj.getCustomTitle()))
                 .setText(R.id.tv_start_end_date, DateUtil.timestampToDate(listObj.getStartTime())
-                        + "-" + DateUtil.timestampToDate(listObj.getEndTime()))
-                .setOnClickListener(R.id.tv_coupon_receive, v -> {
-                    // TODO: 2025/1/16 点击
-                    /*if (listObj.getCouponStatus() == 1) {  //  去领取
-                        getCouponIfLogin1(String.valueOf(listObj.getId()), rowCouponNum, this);
-                    } else if (listObj.getCouponStatus() == 2) {  //  去使用
-                        toCouponGoods(listObj.getId() + "", listObj.getType() + "",
-                                listObj.getTitle(), listObj.getDescZh());
-                    }*/
-                });
+                        + "-" + DateUtil.timestampToDate(listObj.getEndTime()));
+        baseViewHolderExt.addOnClickListener(R.id.tv_coupon_receive);
     }
     private SpannableString getPrice(String price) {
         SpannableString spanStr = new SpannableString(price);

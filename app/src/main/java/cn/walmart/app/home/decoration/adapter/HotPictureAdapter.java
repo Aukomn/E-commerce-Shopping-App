@@ -132,6 +132,7 @@ public class HotPictureAdapter extends DecorationSingleAdapter<PlatformPageMulti
         if (link != null) {
             // TODO: 2025/1/16 点击跳转
             //LinkDataUtil.setLinkClick(mFragment,link);
+            addClickEvent(null,link,0);
         }
 
     }

@@ -223,13 +223,11 @@ public class CustomerNewTryBuyGoodsAdapter extends BaseQuickAdapter<GoodModuleDa
         }
         setTextPriceNoUnit(mContext, tvPrice, realPrice, 18, 13);
 
-        holder.setOnClickListener(R.id.ll_new_customer_item, v -> {
-            // TODO: 2025/1/17  点击
-            /*WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-            widgetsGoodsCommonsHelper.clickItem(item.getMpId());*/
+        /*holder.setOnClickListener(R.id.ll_new_customer_item, v -> {
+            *//*WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
+            widgetsGoodsCommonsHelper.clickItem(item.getMpId());*//*
         }).setOnClickListener(R.id.rlAdd, v -> {
-            // TODO: 2025/1/17 加车
-            /*if (!AccountHelper.getInstance().isLogin()) {
+            *//*if (!AccountHelper.getInstance().isLogin()) {
                 // 登录/注册
                 AccountHelper.getInstance().doLoginIfNeed(mFragment, null);
             } else {
@@ -238,8 +236,8 @@ public class CustomerNewTryBuyGoodsAdapter extends BaseQuickAdapter<GoodModuleDa
                 holder.getView(R.id.rlAdd).getLocationOnScreen(location);
                 //增加加购动效需点击位置
                 widgetsGoodsCommonsHelper.addCartNew(item.getMpId(), location, item.getHermesType());
-            }*/
-        });
+            }*//*
+        });*/
         TextView tvPrice2 = holder.getView(R.id.tv_new_customer_go_shopping_target_price);
         if (item.isShowLinePrice() && item.getStrikeThroughPrice() != null && !item.getStrikeThroughPrice().isEmpty()) {
             tvPrice2.setVisibility(View.VISIBLE);
@@ -247,6 +245,7 @@ public class CustomerNewTryBuyGoodsAdapter extends BaseQuickAdapter<GoodModuleDa
         } else {
             tvPrice2.setVisibility(View.GONE);
         }
+        holder.addOnClickListener(R.id.rlAdd,R.id.ll_new_customer_item);
     }
 
     private void setImageUri(ImageView iv, String uri,boolean isShow) {

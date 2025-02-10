@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.chad.library.adapter.base.BaseQuickAdapter;
 
 import java.util.List;
 
@@ -65,6 +66,13 @@ public class CustomerNewTryBuyAdapter extends DecorationSingleAdapter<PlatformPa
                 rvList.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(12f), ScreenUtil.dp2px(4f),row));
             }
             mGoodsAdapter = new CustomerNewTryBuyGoodsAdapter(mGoodsList);
+            mGoodsAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
+                @Override
+                public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+                    GoodModuleDataBean.ListObj item = mGoodsAdapter.getData().get(i);
+                    addClickEvent(view,item,i);
+                }
+            });
             rvList.setAdapter(mGoodsAdapter);
         }
     }
@@ -112,8 +120,7 @@ public class CustomerNewTryBuyAdapter extends DecorationSingleAdapter<PlatformPa
                 tvMore.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-                        // TODO: 2025/1/17 跳转
-                        //LinkDataUtil.setLinkClick(mFragment, linkBean);
+                        addClickEvent(v,linkBean,0);
                     }
                 });
                 tvMore.setVisibility(View.VISIBLE);

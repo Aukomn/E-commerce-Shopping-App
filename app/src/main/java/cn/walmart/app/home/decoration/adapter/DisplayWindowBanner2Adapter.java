@@ -58,13 +58,15 @@ class DisplayWindowBanner2Adapter extends BannerAdapter<DisplayWindowBannerDataB
         setTextPrice(holder.getView(R.id.tvValue2), data.getPrice2());
         Glide.with(mContext).load(data.getPicUrl1() + getImageUrl() + getNearestEven(ScreenUtil.dp2px(78))).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView1);
         Glide.with(mContext).load(data.getPicUrl2() + getImageUrl() + getNearestEven(ScreenUtil.dp2px(78))).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView2);
-        clItem.setOnClickListener(v -> {
+        /*clItem.setOnClickListener(v -> {
             if (magicCubeDataBean != null) {
                 // TODO: 2025/1/16
 //                addPoint(BuriedPointConstant.type_tap, index, magicCubeDataBean.getTitleName(), magicCubeDataBean.getLink());
 //                LinkDataUtil.setLinkClick(mFragment, magicCubeDataBean.getLink());
             }
         });
+        holder.addOnClickListener(R.id.clItem);*/
+        clItem.setClickable(false);
     }
 
     private void setTextPrice(TextView tv, String price) {

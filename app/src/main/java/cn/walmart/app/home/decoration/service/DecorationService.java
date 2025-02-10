@@ -1,7 +1,9 @@
 package cn.walmart.app.home.decoration.service;
 
 
+import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_BANNER;
 import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_COUPON;
+import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_HEAT;
 import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_NEW_TRY;
 import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_TABS;
 import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_TWO_COLUMN;
@@ -14,13 +16,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.base.fragment.HyperBaseFragment;
-import cn.walmart.app.home.decoration.adapter.CategoryTabAdapter;
-import cn.walmart.app.home.decoration.adapter.CouponWidgetAdapter;
-import cn.walmart.app.home.decoration.adapter.CustomerNewTryBuyAdapter;
-import cn.walmart.app.home.decoration.adapter.DisplayWindowAdapter;
-import cn.walmart.app.home.decoration.adapter.HotPictureAdapter;
+import cn.walmart.app.home.decoration.adapter.CategoryTabHandler;
+import cn.walmart.app.home.decoration.adapter.CouponWidgetHandler;
+import cn.walmart.app.home.decoration.adapter.CustomerNewTryBuyHandler;
+import cn.walmart.app.home.decoration.adapter.DisplayWindowHandler;
+import cn.walmart.app.home.decoration.adapter.HotPictureHandler;
 import cn.walmart.app.home.decoration.adapter.MainNavigationHandler;
 import cn.walmart.app.home.decoration.adapter.TwoColumnAdapter;
+import cn.walmart.app.home.decoration.adapter.TwoColumnHandler;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
 import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
@@ -31,35 +34,35 @@ public class DecorationService {
     private BaseQuickAdapter<?, ?> serviceAdapter;
     private ServiceType serviceType;
 
-    public DecorationService() {
-        serviceAdapter = new TwoColumnAdapter(SERVICE_TWO_COLUMN.getItemType());
+    public DecorationService(HyperBaseFragment fragment, DecorationViewModel viewModel) {
+        serviceAdapter = new TwoColumnHandler(fragment,viewModel).build();
     }
 
     public DecorationService(ServiceType type, List<? extends EngineEntity> list, HyperBaseFragment fragment, DecorationViewModel viewModel) {
         switch (type) {
             case SERVICE_BANNER:
-                serviceType = ServiceType.SERVICE_BANNER;
+                serviceType = SERVICE_BANNER;
                 serviceAdapter = new MainNavigationHandler(fragment,viewModel).build();
                 break;
             case SERVICE_HEAT:
-                serviceType = ServiceType.SERVICE_HEAT;
-                serviceAdapter = new HotPictureAdapter(ServiceType.SERVICE_HEAT.getItemType());
+                serviceType = SERVICE_HEAT;
+                serviceAdapter = new HotPictureHandler(fragment,viewModel).build();
                 break;
             case SERVICE_TABS:
                 serviceType = SERVICE_TABS;
-                serviceAdapter = new CategoryTabAdapter(SERVICE_TABS.getItemType());
+                serviceAdapter = new CategoryTabHandler(fragment,viewModel).build();
                 break;
             case SERVICE_COUPON:
                 serviceType = SERVICE_COUPON;
-                serviceAdapter = new CouponWidgetAdapter(SERVICE_COUPON.getItemType());
+                serviceAdapter = new CouponWidgetHandler(fragment,viewModel).build();
                 break;
             case SERVICE_WINDOW:
                 serviceType = SERVICE_WINDOW;
-                serviceAdapter = new DisplayWindowAdapter(SERVICE_WINDOW.getItemType());
+                serviceAdapter = new DisplayWindowHandler(fragment,viewModel).build();
                 break;
             case SERVICE_NEW_TRY:
                 serviceType = SERVICE_NEW_TRY;
-                serviceAdapter = new CustomerNewTryBuyAdapter(SERVICE_NEW_TRY.getItemType());
+                serviceAdapter = new CustomerNewTryBuyHandler(fragment,viewModel).build();
                 break;
         }
         initServiceData(list);

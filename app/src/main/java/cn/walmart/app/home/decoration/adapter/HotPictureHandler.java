@@ -9,6 +9,8 @@ import cn.walmart.app.home.decoration.base.DecorationBaseInterFace;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.service.ServiceType;
 import cn.walmart.app.home.decoration.viewmodel.DecorationViewModel;
+import cn.walmart.app.wemutil.LinkDataUtil;
+import cn.walmart.app.wemwidget.LinkBean;
 
 public class HotPictureHandler {
     private BaseQuickAdapter<?, ?> serviceAdapter;
@@ -29,7 +31,7 @@ public class HotPictureHandler {
             @Override
             public void setClickListener(View view, Object item, int position) {
                 //点击跳转
-                //LinkDataUtil.setLinkClick(mFragment, (LinkBean) item);
+                LinkDataUtil.setLinkClick(mFragment, (LinkBean) item);
             }
 
             @Override

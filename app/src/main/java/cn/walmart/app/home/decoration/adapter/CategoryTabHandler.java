@@ -30,7 +30,7 @@ public class CategoryTabHandler {
         adapter.setLister(new DecorationBaseInterFace() {
             @Override
             public void setClickListener(View view, Object item, int position) {
-                //点击跳转
+                //todo 点击刷新对应的商品瀑布流
                 //LinkDataUtil.setLinkClick(mFragment, (LinkBean) item);
             }
 
