@@ -25,7 +25,6 @@ import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
-import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
@@ -33,7 +32,7 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
-import io.reactivex.internal.functions.Functions;
+import io.reactivex.functions.Consumer;
 import io.reactivex.plugins.RxJavaPlugins;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -48,8 +47,17 @@ public class DecorationViewModel extends HyperBaseViewModel {
     private String moduleId;
     private String sequenceId = "";
 
+    public DecorationViewModel(){
+        RxJavaPlugins.setErrorHandler(new Consumer<Throwable>() {
+            @Override
+            public void accept(Throwable throwable) throws Exception {
+                throwable.printStackTrace();
+            }
+        });
+    }
+
     public void initDecorationPage(String type, String id, String cityCode, String areaCode, double longitude, double latitude, String position) {
-        RxJavaPlugins.setErrorHandler(Functions.emptyConsumer());
+
         Disposable subscribe = requestDecorationData(type, id, cityCode, areaCode, longitude, latitude, position)
                 .map(result -> {
                     if (result.getModuleList().isEmpty()) {

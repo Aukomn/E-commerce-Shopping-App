@@ -2,20 +2,18 @@ package cn.walmart.app.home;
 
 import android.graphics.Color;
 import android.os.Bundle;
-import android.os.Handler;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.azhon.appupdate.config.UpdateConfiguration;
 import com.azhon.appupdate.manager.DownloadManager;
+import com.gyf.immersionbar.ImmersionBar;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -24,10 +22,9 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentHomeDcBinding;
-import cn.walmart.app.home.decoration.DecorationFragment;
+import cn.walmart.app.home.decoration.DecorationWidget;
 import cn.walmart.app.home.viewmodel.HomeDcViewModel;
 import cn.walmart.app.wemhome.bean.HomePopupADListBean;
-import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.PreferenceUtil;
@@ -39,6 +36,7 @@ public class HomeDcFragment extends HyperBaseFragment {
 
     private FragmentHomeDcBinding binding;
     private HomeDcViewModel viewModel;
+    private DecorationWidget decorationWidget;
 
     @Nullable
     @Override
@@ -62,7 +60,7 @@ public class HomeDcFragment extends HyperBaseFragment {
         viewModel.adInfoMaterial.observe(this, materialContent -> {
             showAdPopup(materialContent);
         });
-        viewModel.deliveryTime.observe(this,time->{
+        viewModel.deliveryTime.observe(this, time -> {
             if (TextUtils.isEmpty(time)) {
                 //不显示送达时间
             } else {
@@ -70,24 +68,24 @@ public class HomeDcFragment extends HyperBaseFragment {
                 //tvDeliveryTime.setText(time);
             }
         });
-        viewModel.unReadMsgCount.observe(this,count->{
+        viewModel.unReadMsgCount.observe(this, count -> {
             if (count > 0) {
                 //badgeValueTextView.setVisibility(View.VISIBLE);
                 //badgeValueTextView.setText(String.valueOf(count), TextView.BufferType.NORMAL);
-            }else {
+            } else {
                 //badgeValueTextView.setVisibility(View.GONE);
             }
         });
-        viewModel.upgradeBean.observe(this,result->{
+        viewModel.upgradeBean.observe(this, result -> {
             //更新标志位(0:不更新,1:更新)
             //result.getData().updateFlag = 1;//测试用，让它更新
             if (result.updateFlag != 0) {
                 if (AppUtil.getAppVersionName(getContext()).equals(result.versionCode)) {
                     return;
                 }
-                if (result.isGetDesc){
+                if (result.isGetDesc) {
                     viewModel.getUpdateApkInfo(result);
-                }else {
+                } else {
                     updateAPK(result.obtainUrl, result.describe, result.updateType == 2, result.versionCode);
                 }
             }
@@ -95,30 +93,43 @@ public class HomeDcFragment extends HyperBaseFragment {
     }
 
     private void initView() {
-
+        decorationWidget = new DecorationWidget(this, binding.decorationWidget);
     }
 
     private void initContainer() {
-        loadRootFragment(binding.container.getId(), DecorationFragment.newInstance("1", null));
+        Bundle args = new Bundle();
+        args.putString("type", "1");
+        setArguments(args);
+        decorationWidget.onCreatedView();
     }
 
     private void initData() {
-        viewModel.updateAPKData();
-        new Handler().postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                if (isNeedShowADPop()) {
-                    viewModel.getAdPopWidgetsInfo();
-                }
-            }
-        }, 3000);
-        viewModel.requestDeliveryTime();
-        viewModel.requestUnreadMsgCount();
+//        viewModel.updateAPKData();
+//        new Handler().postDelayed(new Runnable() {
+//            @Override
+//            public void run() {
+//                if (isNeedShowADPop()) {
+//                    viewModel.getAdPopWidgetsInfo();
+//                }
+//            }
+//        }, 3000);
+//        viewModel.requestDeliveryTime();
+//        viewModel.requestUnreadMsgCount();
+    }
+
+    @Override
+    public void onSupportVisible() {
+        super.onSupportVisible();
+        ImmersionBar.with(this)
+                .titleBar(binding.flTitleBar)
+                .statusBarDarkFont(false)
+                .init();
     }
 
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        decorationWidget.onDestroyView();
         binding = null;
     }
 
@@ -133,7 +144,7 @@ public class HomeDcFragment extends HyperBaseFragment {
         return true;
     }
 
-    private void showAdPopup(HomePopupADListBean.AdInfo.AdMaterial.MaterialContent materialContent){
+    private void showAdPopup(HomePopupADListBean.AdInfo.AdMaterial.MaterialContent materialContent) {
         HomePopupADListBean.AdInfo.AdMaterial.MaterialContent.Picture picture = null;
         if (materialContent != null && materialContent.getPicture() != null) {
             picture = materialContent.getPicture();
