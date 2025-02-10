@@ -36,6 +36,7 @@ import io.reactivex.Observable;
 import io.reactivex.subjects.BehaviorSubject;
 
 public abstract class BaseFragment extends PathBaseFragment implements LifecycleProvider<FragmentEvent> {
+
     public String referPageUrl;
     public String referPath;
     public String referPageName;
@@ -54,7 +55,6 @@ public abstract class BaseFragment extends PathBaseFragment implements Lifecycle
     }
 
     public void showToast(CharSequence charSequence) {
-        //getContext()可能为空，接口回调慢时候，接口没有解绑处理
         ToastUtil.alertCenter(_mActivity, charSequence);
     }
 
@@ -94,11 +94,6 @@ public abstract class BaseFragment extends PathBaseFragment implements Lifecycle
         onLazyInitViewExt(savedInstanceState);
     }
 
-    /**
-     * 处理 fragment 动画切换同时加载视图卡顿问题
-     *
-     * @param savedInstanceState
-     */
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
 
     }
@@ -153,7 +148,6 @@ public abstract class BaseFragment extends PathBaseFragment implements Lifecycle
             referPageId=getArguments().getString("referPageId");
 
         }
-
         return mRootView;
     }
 
@@ -196,10 +190,7 @@ public abstract class BaseFragment extends PathBaseFragment implements Lifecycle
         if (mUnbinder != null) {
             mUnbinder.unbind();
         }
-
         hideSoftInput();
-
-        // TODO 暂时处理，待调整
         EventBus.getDefault().unregister(this);
     }
 
@@ -215,6 +206,7 @@ public abstract class BaseFragment extends PathBaseFragment implements Lifecycle
         lifecycleSubject.onNext(FragmentEvent.DETACH);
         super.onDetach();
     }
+
     public static boolean checkStoragePermission(Context context) {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.CALL_PHONE)
                 != PackageManager.PERMISSION_GRANTED) {
@@ -222,6 +214,7 @@ public abstract class BaseFragment extends PathBaseFragment implements Lifecycle
         }
         return ContextCompat.checkSelfPermission(context, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED;
     }
+
     public void StatusTopBar(boolean isShow) {
         if(isShow){
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -253,6 +246,7 @@ public abstract class BaseFragment extends PathBaseFragment implements Lifecycle
         }
 
     }
+
     public void setTittle(boolean isTitle){
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
 //            getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);//白色

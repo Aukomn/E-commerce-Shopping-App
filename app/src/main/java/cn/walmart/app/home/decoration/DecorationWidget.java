@@ -43,7 +43,6 @@ public class DecorationWidget {
         initArguments();
         initViewModel();
         initView();
-        initData();
     }
 
     public void onRefreshView() {
