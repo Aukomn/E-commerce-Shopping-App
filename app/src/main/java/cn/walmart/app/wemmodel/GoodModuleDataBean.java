@@ -243,6 +243,30 @@ public class GoodModuleDataBean {
         private String spuName;
         private RecommendService recommendService;
 
+        public String getUrl300x300() {
+            return url300x300;
+        }
+
+        public void setUrl300x300(String url300x300) {
+            this.url300x300 = url300x300;
+        }
+
+        public String getUrl600x600() {
+            return url600x600;
+        }
+
+        public void setUrl600x600(String url600x600) {
+            this.url600x600 = url600x600;
+        }
+
+        public String getUrl1300x1300() {
+            return url1300x1300;
+        }
+
+        public void setUrl1300x1300(String url1300x1300) {
+            this.url1300x1300 = url1300x1300;
+        }
+
         public String getSpuId() {
             return spuId;
         }
@@ -826,29 +850,6 @@ public class GoodModuleDataBean {
             return picUrl;
         }
 
-        public String getUrl300x300() {
-            return url300x300;
-        }
-
-        public void setUrl300x300(String url300x300) {
-            this.url300x300 = url300x300;
-        }
-
-        public String getUrl600x600() {
-            return url600x600;
-        }
-
-        public void setUrl600x600(String url600x600) {
-            this.url600x600 = url600x600;
-        }
-
-        public String getUrl1300x1300() {
-            return url1300x1300;
-        }
-
-        public void setUrl1300x1300(String url1300x1300) {
-            this.url1300x1300 = url1300x1300;
-        }
 
         public void setPlayTime(String playTime) {
             this.playTime = playTime;
