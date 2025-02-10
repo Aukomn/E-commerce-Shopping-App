@@ -237,7 +237,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
     private boolean canLoadMore;
     private CallServiceTipsPopup placementLocationTipsPopup;
 
-    private boolean isFirst=true;
+    private boolean isFirst = true;
 
     @OnClick({R.id.iv_message,
             R.id.my_orderbt, R.id.ly_pre_payment, R.id.clCardView,
@@ -340,12 +340,14 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
 
         }
     }
+
     private long mLastTouchTime;
-    private void goToMoneyCardPage(){
+
+    private void goToMoneyCardPage() {
         MoneyCardFragment moneyCardFragment = new MoneyCardFragment();
         moneyCardFragment.setReferPath(getPath());
         long time = System.currentTimeMillis();
-        if(time - mLastTouchTime < 2000){
+        if (time - mLastTouchTime < 2000) {
             return;
         }
         mLastTouchTime = time;
@@ -418,7 +420,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                             WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper((BaseFragment) getParentFragment());
                             int[] rlAddLocation = new int[2];
                             view.getLocationOnScreen(rlAddLocation);
-                            widgetsGoodsCommonsHelper.addCartNew(String.valueOf(bean.getId()), rlAddLocation, bean.isShowNewCustomer() ? "1400" : "",false);
+                            widgetsGoodsCommonsHelper.addCartNew(String.valueOf(bean.getId()), rlAddLocation, bean.isShowNewCustomer() ? "1400" : "", false);
                         } else {
                             // 暂时使用 Activity 跳转（Fragment）
                             final Activity activity = App.getInstance().getTopActivity();
@@ -549,18 +551,18 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
 //                                if (jsonLinkObject.has("ref") && !StringUtil.isEmpty(jsonLinkObject.getString("ref")) && !jsonLinkObject.getString("ref").equals("[]")) {//后台返回ref 有时候是""
 //                                    pictureListBeans.add(gson.fromJson(pic, PictureListBean.class));
 //                                } else {
-                                    PictureListBean item = new PictureListBean();
-                                    LinkBean linkBean = new LinkBean();
-                                    item.setImgSrc(jsonObject.has("imgSrc") ? jsonObject.getString("imgSrc") : "");
-                                    linkBean.setData(jsonLinkObject.has("data") ? jsonLinkObject.getString("data") : "");
-                                    linkBean.setType(jsonLinkObject.has("type") ? jsonLinkObject.getString("type") : "");
-                                    List<RefBean> ref = new ArrayList<>();
-                                    if (jsonLinkObject.has("ref") && !StringUtil.isEmpty(jsonLinkObject.getString("ref")) && !jsonLinkObject.getString("ref").equals("[]")) {
-                                        ref =  JSON.parseArray(jsonLinkObject.getString("ref"),RefBean.class);
-                                    }
-                                    linkBean.setRef(ref);
-                                    item.setLink(linkBean);
-                                    pictureListBeans.add(item);
+                                PictureListBean item = new PictureListBean();
+                                LinkBean linkBean = new LinkBean();
+                                item.setImgSrc(jsonObject.has("imgSrc") ? jsonObject.getString("imgSrc") : "");
+                                linkBean.setData(jsonLinkObject.has("data") ? jsonLinkObject.getString("data") : "");
+                                linkBean.setType(jsonLinkObject.has("type") ? jsonLinkObject.getString("type") : "");
+                                List<RefBean> ref = new ArrayList<>();
+                                if (jsonLinkObject.has("ref") && !StringUtil.isEmpty(jsonLinkObject.getString("ref")) && !jsonLinkObject.getString("ref").equals("[]")) {
+                                    ref = JSON.parseArray(jsonLinkObject.getString("ref"), RefBean.class);
+                                }
+                                linkBean.setRef(ref);
+                                item.setLink(linkBean);
+                                pictureListBeans.add(item);
 //                                }
                             }
                         }
@@ -617,7 +619,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
      */
     private void startOrdersIfLogin(int type, boolean isGroup) {
         AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-            ((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false,"个人中心"));
+            ((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false, "个人中心"));
 //            ((SupportFragment) getParentFragment()).start(OrderContainerFragment.newInstance(type, isGroup, false));
         });
         /*((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));*/
@@ -1140,7 +1142,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                         LogUtils.d(TAG, "getGoodsCount empty");
                         return;
                     }
-                    if(result.getCode().equals("770012")){
+                    if (result.getCode().equals("770012")) {
                         AccountHelper.getInstance().emptyLoginData();
                     }
                     Map<String, Integer> cartCountMap = result.getData();
@@ -1290,11 +1292,11 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                     break;
             }
         }
-        if (cardStatus == 0 || cardStatus == 3 || cardStatus == 4){
+        if (cardStatus == 0 || cardStatus == 3 || cardStatus == 4) {
             if (cardBean.getToApplyDetail() != null && cardBean.getToApplyDetail().getInterests() != null) {
                 bindBuyCouponAction(cardBean.getToApplyDetail().getInterests());
             }
-        }else {
+        } else {
             if (cardBean.getCurrentDetail() != null && cardBean.getCurrentDetail().getInterests() != null) {
                 bindBuyCouponAction(cardBean.getCurrentDetail().getInterests());
             }
@@ -1457,13 +1459,13 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
         getMoneySaveCardInfo(true);
 
 
-        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,getPath(),null);
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), null);
 
     }
 
     @Override
     public Path getPath() {
-        Path path=super.getPath();
+        Path path = super.getPath();
         path.pageUrl = getClass().getName();
         path.path = BuriedPointConstantPath.userCenter;
         path.pageName = "我的";
@@ -1475,8 +1477,8 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
     public void onSupportInvisible() {
         super.onSupportInvisible();
         isOnlyRefreshGoodsCount = true;
-        isFirst=false;
-        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(),null);
+        isFirst = false;
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), null);
 
     }
 
@@ -1567,7 +1569,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                     bean.setSellingPoints(data.getSellingPoints().get(0));
                 }
                 bean.setDeliveryType(data.getDeliveryType());
-                bean.setPictureUrl(data.getPicUrl());
+                bean.setPictureUrl(StringUtil.isEmpty(data.getUrl300x300()) ? StringUtil.isEmpty(data.getUrl600x600()) ? data.getPicUrl() : data.getUrl600x600() : data.getUrl300x300());
                 if (!TextUtils.isEmpty(data.getPrice())) {
                     bean.setPrice(Double.parseDouble(data.getPrice()));
                 }
