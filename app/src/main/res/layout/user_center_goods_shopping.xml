@@ -14,6 +14,6 @@
             android:overScrollMode="never"
             android:nestedScrollingEnabled="false"
             app:layoutManager="androidx.recyclerview.widget.StaggeredGridLayoutManager"
-            tools:listitem="@layout/fragment_new_home_goods_two_columns_item3" />
+            tools:listitem="@layout/wem_item_goods_list_item_view" />
 
 </LinearLayout>
