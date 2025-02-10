@@ -36,7 +36,7 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
 
     @Override
     public RecyclerView.ViewHolder onCreateHolder(ViewGroup parent, int viewType) {
-        if (viewType == 7) {
+        if (viewType == 7 || viewType == 4) {
             return new BannerVideoHolder(BannerUtils.getView(parent, R.layout.banner_video));
         }
         return new BannerImageHolder(BannerUtils.getView(parent, R.layout.banner_image));
@@ -49,7 +49,7 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
 
     @Override
     public void onBindView(RecyclerView.ViewHolder holder, GoodsBannerBean data, int position, int size) {
-        if (holder.getItemViewType() == 7) {
+        if (holder.getItemViewType() == 7 || holder.getItemViewType() == 4) {
             BannerVideoHolder videoHolder = (BannerVideoHolder) holder;
             videoHolder.player.setUp(data.pictureUrl, true, null);
 
@@ -68,10 +68,9 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
                         .error(R.drawable.ic_goods_detail_default_svg)
                         .centerCrop()
                         .thumbnail(Glide.with(imageHolder.imageView)
-                                .load(isMiddle?data.url600x600:data.url300x300)
+                                .load(isMiddle ? data.url600x600 : data.url300x300)
                         ) // 加载缩略图
                         .into(imageHolder.imageView);
-
 
 
                 ;
