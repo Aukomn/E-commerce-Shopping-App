@@ -107,8 +107,6 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
         TextView tvGoodsUnit = holder.getView(R.id.tvGoodsUnit);
         TextView tvGoodsUnit2 = holder.getView(R.id.tvGoodsUnit2);
         ImageView ivAddBtn = holder.getView(R.id.ivAddBtn);
-        ViewGroup.LayoutParams params = ivPic.getLayoutParams();
-        ivPic.setLayoutParams(params);
         Glide.with(getContext()).load(item.getPictureUrl() + getImageUrl() + getNearestEven(itemWidth))
                 .centerCrop()
                 .placeholder(R.drawable.wem_image_product_placeholder)
