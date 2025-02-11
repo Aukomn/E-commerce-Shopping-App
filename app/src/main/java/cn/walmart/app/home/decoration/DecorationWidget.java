@@ -87,7 +87,12 @@ public class DecorationWidget {
 
         viewModel.engineDecorationList.observe(fragment, decoration -> {
             engine.registerDecorationService(decoration.stream()
-                    .map(it -> new DecorationService(it.getServiceType(), List.of(it), fragment, viewModel))
+                    .map(it -> {
+                        if (it.getServiceType() == ServiceType.SERVICE_TWO_COLUMN) {
+                            return new DecorationService(it.getServiceType(), it.getEngineList(), fragment, viewModel);
+                        }
+                        return new DecorationService(it.getServiceType(), List.of(it), fragment, viewModel);
+                    })
                     .collect(Collectors.toList())
             );
         });

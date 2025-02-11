@@ -105,6 +105,11 @@ public class DecorationViewModel extends HyperBaseViewModel {
                                                 return Observable.just(it);
                                             });
                                 }
+                                if (it.getServiceType() == ServiceType.SERVICE_TWO_COLUMN) {
+                                    // TODO 需要配合
+                                    it.setEngineList(Collections.emptyList());
+                                    return Observable.just(it);
+                                }
                                 return Observable.just(it);
                             })
                             .toList()
@@ -149,6 +154,12 @@ public class DecorationViewModel extends HyperBaseViewModel {
                             engineMainListPagination.setValue(fetchPagination());
                         }
                 );
+    }
+
+    public void loadNewMainListData(String moduleId, String areaCode, String position) {
+        fetchPagination().init();
+        fetchPagination().moduleId = moduleId;
+        loadMainListData(areaCode, position);
     }
 
     public void loadMainListData(String areaCode, String position) {
