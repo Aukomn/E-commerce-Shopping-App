@@ -2,9 +2,9 @@
 <com.scwang.smart.refresh.layout.SmartRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/refreshLayout"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="0dp">
 
-    <com.scwang.smart.refresh.header.ClassicsHeader
+    <cn.walmart.app.home.decoration.widget.HomeDcRefreshHeader
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
@@ -16,7 +16,8 @@
             android:id="@+id/recyclerView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:overScrollMode="never" />
+            android:overScrollMode="never"
+            android:paddingHorizontal="4dp" />
 
         <FrameLayout
             android:id="@+id/mainStickyContainerLayout"

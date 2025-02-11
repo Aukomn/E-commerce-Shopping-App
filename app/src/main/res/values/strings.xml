@@ -136,5 +136,7 @@
     <string name="home_search">搜索</string>
     <string name="home_search_default_title">秋月梨礼盒59.99/2.4kg</string>
     <string name="home_location_default_name">印力中心</string>
+    <string name="home_not_more">没有更多内容了</string>
+    <string name="home_load_more_retry">加载失败,请点击重试!</string>
 
 </resources>

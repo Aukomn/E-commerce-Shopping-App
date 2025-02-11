@@ -145,6 +145,8 @@ public class DecorationViewModel extends HyperBaseViewModel {
                         throwable -> {
                             Timber.e(throwable);
                             showToast(throwable.getMessage());
+                            fetchPagination().throwable = throwable;
+                            engineMainListPagination.setValue(fetchPagination());
                         }
                 );
     }
@@ -153,12 +155,18 @@ public class DecorationViewModel extends HyperBaseViewModel {
         Disposable subscribe = requestMainListData(areaCode, position)
                 .subscribe(
                         result -> {
-                            engineMainListLoad.setValue(result);
+                            if (fetchPagination().pageNum == 2) {
+                                engineMainListInit.setValue(result);
+                            } else {
+                                engineMainListLoad.setValue(result);
+                            }
                             engineMainListPagination.setValue(fetchPagination());
                         },
                         throwable -> {
                             Timber.e(throwable);
                             showToast(throwable.getMessage());
+                            fetchPagination().throwable = throwable;
+                            engineMainListPagination.setValue(fetchPagination());
                         }
                 );
     }

@@ -7,6 +7,7 @@ public class Pagination {
     public String moduleId;
     public String sequenceId;
     public boolean hasMore;
+    public Throwable throwable;
 
     public Pagination() {
         init();
@@ -17,6 +18,7 @@ public class Pagination {
         hasMore = true;
         moduleId = "";
         sequenceId = "";
+        throwable = null;
     }
 
 }

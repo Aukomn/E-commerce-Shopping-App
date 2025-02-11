@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import cn.walmart.app.home.decoration.adapter.HyperLoadMoreAdapter;
+import cn.walmart.app.home.decoration.base.HyperLoadMoreAdapter;
 import cn.walmart.app.home.decoration.service.DecorationService;
 import cn.walmart.app.home.decoration.service.ServiceType;
 

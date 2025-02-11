@@ -2,6 +2,7 @@ package cn.walmart.app.home.decoration;
 
 import android.graphics.Color;
 
+import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.OrientationHelper;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
@@ -16,7 +17,7 @@ import java.util.stream.Collectors;
 
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.DecorationWidgetLayoutBinding;
-import cn.walmart.app.home.decoration.adapter.HyperLoadMoreAdapter;
+import cn.walmart.app.home.decoration.base.HyperLoadMoreAdapter;
 import cn.walmart.app.home.decoration.engine.DecorationEngine;
 import cn.walmart.app.home.decoration.service.DecorationService;
 import cn.walmart.app.home.decoration.service.ServiceType;
@@ -43,6 +44,7 @@ public class DecorationWidget {
         initArguments();
         initViewModel();
         initView();
+        initData();
     }
 
     public void onRefreshView() {
@@ -50,7 +52,9 @@ public class DecorationWidget {
     }
 
     private void initArguments() {
-        if (getTypeParams() == null) fragment.pop();
+        if (getTypeParams() == null) {
+            fragment.showToast("参数传递错误,缺少type!");
+        }
     }
 
     private String getTypeParams() {
@@ -74,7 +78,11 @@ public class DecorationWidget {
         });
 
         viewModel.engineMainListPagination.observe(fragment, pagination -> {
-            engine.setLoadState(new LoadState.NotLoading(!pagination.hasMore));
+            if (pagination.throwable != null) {
+                engine.setLoadState(new LoadState.Error(pagination.throwable));
+            } else {
+                engine.setLoadState(new LoadState.NotLoading(!pagination.hasMore));
+            }
         });
 
         viewModel.engineDecorationList.observe(fragment, decoration -> {
@@ -86,6 +94,22 @@ public class DecorationWidget {
     }
 
     private void initView() {
+        engine = new DecorationEngine(new DecorationService(fragment, viewModel), getHyperLoadMoreAdapter());
+        binding.recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, OrientationHelper.VERTICAL));
+        binding.recyclerView.setAdapter(engine.getDecorationEngine());
+        binding.recyclerView.addItemDecoration(
+                new StaggeredDividerItemDecoration(8, Color.TRANSPARENT)
+        );
+        StickyItemDecorationExtensionsKt.addStickyItemDecorationWithItemType(binding.recyclerView, new int[]{ServiceType.SERVICE_TABS.getItemType()},
+                builder -> {
+                    builder.showInContainer(binding.mainStickyContainerLayout);
+                    return Unit.INSTANCE;
+                }
+        );
+    }
+
+    @NonNull
+    private HyperLoadMoreAdapter getHyperLoadMoreAdapter() {
         HyperLoadMoreAdapter loadMoreAdapter = new HyperLoadMoreAdapter();
         loadMoreAdapter.setOnLoadMoreListener(new TrailingLoadStateAdapter.OnTrailingListener() {
             @Override
@@ -95,22 +119,13 @@ public class DecorationWidget {
 
             @Override
             public void onFailRetry() {
+                viewModel.fetchPagination().throwable = null;
+                viewModel.loadMainListData(ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner());
             }
         });
         loadMoreAdapter.setAutoLoadMore(true);
         loadMoreAdapter.setPreloadSize(20);
-        engine = new DecorationEngine(new DecorationService(fragment, viewModel), loadMoreAdapter);
-        binding.recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, OrientationHelper.VERTICAL));
-        binding.recyclerView.setAdapter(engine.getDecorationEngine());
-        StickyItemDecorationExtensionsKt.addStickyItemDecorationWithItemType(binding.recyclerView, new int[]{ServiceType.SERVICE_TABS.getItemType()},
-                builder -> {
-                    builder.showInContainer(binding.mainStickyContainerLayout);
-                    return Unit.INSTANCE;
-                }
-        );
-        binding.recyclerView.addItemDecoration(
-                new StaggeredDividerItemDecoration(8, Color.TRANSPARENT)
-        );
+        return loadMoreAdapter;
     }
 
     private void initData() {
