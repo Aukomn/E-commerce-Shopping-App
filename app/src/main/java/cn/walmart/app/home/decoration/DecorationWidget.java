@@ -97,9 +97,7 @@ public class DecorationWidget {
         engine = new DecorationEngine(new DecorationService(fragment, viewModel), getHyperLoadMoreAdapter());
         binding.recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, OrientationHelper.VERTICAL));
         binding.recyclerView.setAdapter(engine.getDecorationEngine());
-        binding.recyclerView.addItemDecoration(
-                new StaggeredDividerItemDecoration(8, Color.TRANSPARENT)
-        );
+        binding.recyclerView.addItemDecoration(new StaggeredDividerItemDecoration(8, Color.TRANSPARENT));
         StickyItemDecorationExtensionsKt.addStickyItemDecorationWithItemType(binding.recyclerView, new int[]{ServiceType.SERVICE_TABS.getItemType()},
                 builder -> {
                     builder.showInContainer(binding.mainStickyContainerLayout);
