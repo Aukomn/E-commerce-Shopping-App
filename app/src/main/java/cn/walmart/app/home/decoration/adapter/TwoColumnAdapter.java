@@ -34,6 +34,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.home.decoration.base.DecorationQuickAdapter;
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
+import cn.walmart.app.home.decoration.utils.IOThreadUtil;
 import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
@@ -232,7 +233,7 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
         //曝光埋点
         if (isShowWindow) {
             // TODO DC HOME
-//            addPoint(holder.getLayoutPosition(), item);
+            IOThreadUtil.runIOThread(() -> addPoint(holder.getLayoutPosition(), item));
         }
     }
 

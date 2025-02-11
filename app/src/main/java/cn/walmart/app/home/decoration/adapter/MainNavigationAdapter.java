@@ -30,9 +30,9 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.home.decoration.base.DecorationBaseInterFace;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
+import cn.walmart.app.home.decoration.utils.IOThreadUtil;
 import cn.walmart.app.wemhome.adapter.MainNavAdapter;
 import cn.walmart.app.wemhome.adapter.MainNavigationListAdapter;
 import cn.walmart.app.wemhome.bean.ListBean;
@@ -243,9 +243,10 @@ public class MainNavigationAdapter extends DecorationSingleAdapter<PlatformPageM
                     paramExt.setActivity_info(activityInfos);
                 }
 
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap,
+                IOThreadUtil.runIOThread(() ->
+                        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_tap,
                         BuriedPointConstant.type_tap + "_" + BuriedHomeComponent.module_nav,
-                        paramExt, getPointPath(mFragment));
+                        paramExt, getPointPath(mFragment)));
 
                 addClickEvent(view,bean.getLink(),i);
             });

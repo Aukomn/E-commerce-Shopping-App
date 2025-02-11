@@ -40,6 +40,7 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
+import cn.walmart.app.home.decoration.utils.IOThreadUtil;
 import cn.walmart.app.wemhome.bean.DisplayWindowBannerDataBean;
 import cn.walmart.app.wemhome.bean.MagicCubeDataBean;
 import cn.walmart.app.wemhome.bean.MagicCubesBean;
@@ -196,7 +197,8 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
                             if (magicCubes.get(i).getDataList() != null && magicCubes.get(i).getDataList().size() > 0) {
                                 MagicCubeDataBean magic = magicCubes.get(i).getDataList().get(0);
                                 pointList.add(magic);
-                                addPoint(BuriedPointConstant.type_view, i, magic.getTitleName(), magic.getLink());
+                                int finalI = i;
+                                IOThreadUtil.runIOThread(() -> addPoint(BuriedPointConstant.type_view, finalI, magic.getTitleName(), magic.getLink()));
                             }
                         } else {
                             //移除橱窗
@@ -208,7 +210,7 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
                 mPosition = holder.getLayoutPosition();
                 componentName = temp.getCustomName();
                 for (MagicCubeDataBean magic : pointList){
-                    addPoint(BuriedPointConstant.type_view, magic.getIndex(), magic.getTitleName(), magic.getLink());
+                    IOThreadUtil.runIOThread(() -> addPoint(BuriedPointConstant.type_view, magic.getIndex(), magic.getTitleName(), magic.getLink()));
                 }
                 for (Banner b : bannerList) {
                     b.isAutoLoop(true);
@@ -291,7 +293,7 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
         MagicCubeDataBean finalBean = bean;
         v.setOnClickListener(v1 -> {
             if (finalBean != null) {
-                addPoint(BuriedPointConstant.type_tap, index, finalBean.getTitleName(), finalBean.getLink());
+                IOThreadUtil.runIOThread(() -> addPoint(BuriedPointConstant.type_tap, index, finalBean.getTitleName(), finalBean.getLink()));
                 addClickEvent(v1,finalBean.getLink(),0);
             }
         });
@@ -417,7 +419,7 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
         MagicCubeDataBean finalBean = bean;
         v.setOnClickListener(v1 -> {
             if (finalBean != null) {
-                addPoint(BuriedPointConstant.type_tap, index, finalBean.getTitleName(), finalBean.getLink());
+                IOThreadUtil.runIOThread(() -> addPoint(BuriedPointConstant.type_tap, index, finalBean.getTitleName(), finalBean.getLink()));
                 addClickEvent(v1,finalBean.getLink(),0);
             }
         });
