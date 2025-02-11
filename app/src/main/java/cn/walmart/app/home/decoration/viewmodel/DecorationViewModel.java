@@ -16,6 +16,7 @@ import java.util.stream.Collectors;
 import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.home.decoration.entity.Pagination;
 import cn.walmart.app.home.decoration.service.ServiceType;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
@@ -38,13 +39,10 @@ import timber.log.Timber;
 
 public class DecorationViewModel extends HyperBaseViewModel {
 
+    public final MutableLiveData<Pagination> engineMainListPagination = new MutableLiveData<>();
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListInit = new MutableLiveData<>();
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListLoad = new MutableLiveData<>();
     public final MutableLiveData<List<PlatformPageMultiItem>> engineDecorationList = new MutableLiveData<>();
-
-    private int pageNum = 2;
-    private String moduleId;
-    private String sequenceId = "";
 
     public DecorationViewModel() {
         RxJavaPlugins.setErrorHandler(new Consumer<Throwable>() {
@@ -53,6 +51,13 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 throwable.printStackTrace();
             }
         });
+    }
+
+    public Pagination fetchPagination() {
+        if (engineMainListPagination.getValue() == null) {
+            engineMainListPagination.setValue(new Pagination());
+        }
+        return engineMainListPagination.getValue();
     }
 
     public void initDecorationPage(String type, String id, String cityCode, String areaCode, double longitude, double latitude, String position) {
@@ -74,9 +79,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
                         engineDecorationList.setValue(list);
                         return Observable.empty();
                     }
-                    list.forEach(it -> {
-                        it.setEngineList(List.of(it));
-                    });
+                    list.forEach(it -> it.setEngineList(List.of(it)));
                     return Observable.fromIterable(list)
                             .concatMap(it -> {
                                 if (it.getServiceType() == ServiceType.SERVICE_COUPON) {
@@ -128,34 +131,34 @@ public class DecorationViewModel extends HyperBaseViewModel {
                         List<GoodsListItemBean> emptyList = Collections.emptyList();
                         return Observable.just(emptyList);
                     }
-                    moduleId = String.valueOf(item.getModuleListBean().getId());
+                    fetchPagination().moduleId = String.valueOf(item.getModuleListBean().getId());
                     if (item.getServiceType() == ServiceType.SERVICE_TABS) {
-                        moduleId = String.valueOf(item.getModuleListBean().getTemplateVariable().getTabs().get(0).getModules().get(0).getId());
+                        fetchPagination().moduleId = String.valueOf(item.getModuleListBean().getTemplateVariable().getTabs().get(0).getModules().get(0).getId());
                     }
-                    return requestMainListData(moduleId, areaCode, position, 1, 20);
+                    return requestMainListData(areaCode, position);
                 })
                 .subscribe(
                         result -> {
                             engineMainListInit.setValue(result);
+                            engineMainListPagination.setValue(fetchPagination());
                         },
                         throwable -> {
                             Timber.e(throwable);
                             showToast(throwable.getMessage());
-                            throwable.printStackTrace();
                         }
                 );
     }
 
     public void loadMainListData(String areaCode, String position) {
-        Disposable subscribe = requestMainListData(moduleId, areaCode, position, pageNum++, 20)
+        Disposable subscribe = requestMainListData(areaCode, position)
                 .subscribe(
                         result -> {
                             engineMainListLoad.setValue(result);
+                            engineMainListPagination.setValue(fetchPagination());
                         },
                         throwable -> {
                             Timber.e(throwable);
                             showToast(throwable.getMessage());
-                            throwable.printStackTrace();
                         }
                 );
     }
@@ -169,13 +172,13 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 .doOnNext(it -> BuriedPointUtil.getInstance().setPageId(String.valueOf(it.getId())));
     }
 
-    private Observable<List<GoodsListItemBean>> requestMainListData(String moduleId, String areaCode, String position, int currentPage, int pageSize) {
+    private Observable<List<GoodsListItemBean>> requestMainListData(String areaCode, String position) {
         Map<String, Object> params = new ArrayMap<>();
-        params.put("sequenceId", sequenceId);
-        params.put("moduleId", moduleId);
+        params.put("sequenceId", fetchPagination().sequenceId);
+        params.put("moduleId", fetchPagination().moduleId);
         params.put("positioner", position);
-        params.put("currentPage", currentPage);
-        params.put("itemsPerPage", pageSize);
+        params.put("currentPage", fetchPagination().pageNum);
+        params.put("itemsPerPage", fetchPagination().pageSize);
         params.put("preview", "0");
         return RetrofitClient.getInstance()
                 .getNewApiService()
@@ -183,7 +186,9 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 .map(new ResultCodeTransformFunction<>())
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .doOnNext(result -> sequenceId = result.getSequenceId())
+                .doOnNext(result -> fetchPagination().sequenceId = result.getSequenceId())
+                .doOnNext(result -> fetchPagination().hasMore = result.isHasMore())
+                .doOnNext(result -> fetchPagination().pageNum++)
                 .flatMap(result -> {
                     if (!result.getListObj().isEmpty()) {
                         String ids = String.join(",", result.getListObj().stream().map(GoodModuleDataBean.ListObj::getMpId).collect(Collectors.toList()));

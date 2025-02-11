@@ -1,23 +1,17 @@
 package cn.walmart.app.home.decoration.adapter;
 
-import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_NEW_TRY;
 import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_TWO_COLUMN;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.view.View;
-
-import androidx.annotation.NonNull;
 
 import com.chad.library.adapter4.BaseQuickAdapter;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
-import cn.walmart.app.home.decoration.base.DecorationBaseInterFace;
-import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
+import cn.walmart.app.home.decoration.utils.IOThreadUtil;
 import cn.walmart.app.home.decoration.viewmodel.DecorationViewModel;
-import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
@@ -25,14 +19,13 @@ import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
-import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
-import cn.walmart.app.wemwidget.LinkBean;
 
 public class TwoColumnHandler {
+
     private TwoColumnAdapter serviceAdapter;
     private HyperBaseFragment mFragment;
     private DecorationViewModel mViewModel;
@@ -47,7 +40,7 @@ public class TwoColumnHandler {
         serviceAdapter = new TwoColumnAdapter(SERVICE_TWO_COLUMN.getItemType());
         serviceAdapter.addOnItemChildClickListener(R.id.llGoodsItemView, (baseQuickAdapter, view, i) -> {
             GoodsListItemBean bean = serviceAdapter.getItem(i);
-            addPoint("tap",i,bean);
+            IOThreadUtil.runIOThread(() -> addPoint("tap",i,bean));
             WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
             widgetsGoodsCommonsHelper.clickItem(String.valueOf(bean.getId()));
         });
@@ -55,7 +48,7 @@ public class TwoColumnHandler {
             GoodsListItemBean bean = serviceAdapter.getItem(i);
             if (bean.getStockNum() > 0) {
                 if (AccountHelper.getInstance().isLogin()) {
-                    addPoint("add",i,bean);
+                    IOThreadUtil.runIOThread(() -> addPoint("add",i,bean));
                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                     int[] rlAddLocation = new int[2];
                     view.getLocationOnScreen(rlAddLocation);
@@ -131,8 +124,8 @@ public class TwoColumnHandler {
             path.pageName = "首页";
         }
         path.pageId = BuriedPointUtil.getInstance().getPageId();
-        BuriedPointUtil.getInstance().addPoint(eventType, eventName,
-                paramExt,path);
+
+        BuriedPointUtil.getInstance().addPoint(eventType, eventName,paramExt,path);
     }
 
 }

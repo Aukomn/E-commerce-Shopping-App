@@ -67,12 +67,14 @@ public class DecorationWidget {
 
         viewModel.engineMainListInit.observe(fragment, mainList -> {
             engine.getMainService().initServiceData(mainList);
-            engine.setLoadState(new LoadState.NotLoading(false));
         });
 
-        viewModel.engineMainListLoad.observe(fragment, mainList -> {
-            engine.getMainService().loadServiceData(mainList);
-            engine.setLoadState(new LoadState.NotLoading(false));
+        viewModel.engineMainListLoad.observe(fragment, loadList -> {
+            engine.getMainService().loadServiceData(loadList);
+        });
+
+        viewModel.engineMainListPagination.observe(fragment, pagination -> {
+            engine.setLoadState(new LoadState.NotLoading(!pagination.hasMore));
         });
 
         viewModel.engineDecorationList.observe(fragment, decoration -> {
@@ -97,7 +99,7 @@ public class DecorationWidget {
         });
         loadMoreAdapter.setAutoLoadMore(true);
         loadMoreAdapter.setPreloadSize(20);
-        engine = new DecorationEngine(new DecorationService(fragment,viewModel), loadMoreAdapter);
+        engine = new DecorationEngine(new DecorationService(fragment, viewModel), loadMoreAdapter);
         binding.recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, OrientationHelper.VERTICAL));
         binding.recyclerView.setAdapter(engine.getDecorationEngine());
         StickyItemDecorationExtensionsKt.addStickyItemDecorationWithItemType(binding.recyclerView, new int[]{ServiceType.SERVICE_TABS.getItemType()},
