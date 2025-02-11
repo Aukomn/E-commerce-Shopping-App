@@ -365,32 +365,40 @@ public class AddressEditFragment extends BaseFragment {
                 mMaleTextView.setSelected(true);
                 mFemaleTextView.setSelected(false);
             }
-
-            if (!StringUtil.isEmpty(mAddressInfo.detailAddress)) {
-                String[] addressArr = mAddressInfo.detailAddress.split(" ");
-                if (addressArr.length >= 3) {
-                    if (et_address_title != null) {
-                        et_address_title.setText(addressArr[1]);
-                    }
-                    mAddressDetailET.setText(addressArr[2]);
-                } else if (addressArr.length == 2) {
-                    String addressDetail = addressArr[0];
-                    if (!StringUtil.isEmpty(addressDetail)) {
+            if (!StringUtil.isEmpty(mAddressInfo.exactAddress)) {
+                if (et_address_title != null) {
+                    et_address_title.setText(mAddressInfo.detailAddress.replace(mAddressInfo.exactAddress,""));
+                }
+                if (mAddressDetailET != null) {
+                    mAddressDetailET.setText(mAddressInfo.exactAddress);
+                }
+            }else {
+                if (!StringUtil.isEmpty(mAddressInfo.detailAddress)) {
+                    String[] addressArr = mAddressInfo.detailAddress.split(" ");
+                    if (addressArr.length >= 3) {
                         if (et_address_title != null) {
-                            et_address_title.setText(addressDetail);
+                            et_address_title.setText(addressArr[1]);
                         }
-                    }
-                    String addressDetailHao = addressArr[1];
-                    if (!StringUtil.isEmpty(addressDetailHao)) {
-                        if (mAddressDetailET != null) {
-                            mAddressDetailET.setText(addressDetailHao);
+                        mAddressDetailET.setText(addressArr[2]);
+                    } else if (addressArr.length == 2) {
+                        String addressDetail = addressArr[0];
+                        if (!StringUtil.isEmpty(addressDetail)) {
+                            if (et_address_title != null) {
+                                et_address_title.setText(addressDetail);
+                            }
                         }
-                    }
-                } else if (addressArr.length == 1) {
-                    String addressDetail = addressArr[0];
-                    if (!StringUtil.isEmpty(addressDetail)) {
-                        if (et_address_title != null) {
-                            et_address_title.setText(addressDetail);
+                        String addressDetailHao = addressArr[1];
+                        if (!StringUtil.isEmpty(addressDetailHao)) {
+                            if (mAddressDetailET != null) {
+                                mAddressDetailET.setText(addressDetailHao);
+                            }
+                        }
+                    } else if (addressArr.length == 1) {
+                        String addressDetail = addressArr[0];
+                        if (!StringUtil.isEmpty(addressDetail)) {
+                            if (et_address_title != null) {
+                                et_address_title.setText(addressDetail);
+                            }
                         }
                     }
                 }
@@ -713,6 +721,7 @@ public class AddressEditFragment extends BaseFragment {
         //如果重新选了定位
         if (mAutoAddressBean != null) {
             mAddressInfo.detailAddress = mAutoAddressBean.getTitle() + " " + mAddressDetailET.getText().toString().replaceAll(" ", "");
+            mAddressInfo.exactAddress = mAddressDetailET.getText().toString().replaceAll(" ", "");
             mAddressInfo.latitude = mAutoAddressBean.getLatLng().latitude;
             mAddressInfo.longitude = mAutoAddressBean.getLatLng().longitude;
             mAddressInfo.provinceName = mAutoAddressBean.getProvinceName();
