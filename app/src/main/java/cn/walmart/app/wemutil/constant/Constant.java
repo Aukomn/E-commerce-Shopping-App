@@ -170,7 +170,7 @@ public interface Constant {
         interface tencent {
             String AP_I = "wxbb30c30e6704ff16";
 
-            String SECRET = "abc3afaa8b6a682e17f599d85781a338";
+            String ST = "abc3afaa8b6a682e17f599d85781a338";
 
             String MINI = "gh_2bdd4e3d12f4";
         }

@@ -121,7 +121,7 @@ public class WXLoginItem extends LinearLayout implements View.OnClickListener {
     public void getToken(String code) {
         String url = "https://api.weixin.qq.com/sns/oauth2/access_token?appid="
                 + Constant.sdk.tencent.AP_I
-                + "&secret=" + Constant.sdk.tencent.SECRET
+                + "&secret=" + Constant.sdk.tencent.ST
                 + "&code=" + code + "&grant_type=authorization_code";
         RetrofitClient.getInstance()
                 .getNewApiService()
