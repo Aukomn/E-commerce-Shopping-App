@@ -566,7 +566,7 @@ public class H5WebFragment extends BaseFragment {
     }
 
     private void sharePic(String picData, String type) {
-        IWXAPI api = WXAPIFactory.createWXAPI(getContext(), Constant.sdk.tencent.WE_CHAT_APP_ID);
+        IWXAPI api = WXAPIFactory.createWXAPI(getContext(), Constant.sdk.tencent.AP_I);
         if (!api.isWXAppInstalled()) {
             showToast("请先安装微信客户端");
             return;

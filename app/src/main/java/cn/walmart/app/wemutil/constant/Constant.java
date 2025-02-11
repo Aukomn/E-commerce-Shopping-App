@@ -168,53 +168,16 @@ public interface Constant {
 
     interface sdk {
         interface tencent {
-            String WE_CHAT_APP_ID = "wxbb30c30e6704ff16";
+            String AP_I = "wxbb30c30e6704ff16";
 
-            String WE_CHAT_APPSECRET = "abc3afaa8b6a682e17f599d85781a338";
+            String ST = "abc3afaa8b6a682e17f599d85781a338";
 
-            String MINI_APP_ID = "gh_2bdd4e3d12f4";
-        }
-
-        interface bank {
-            String CMB_APP_ID = "0791630127";
+            String MINI = "gh_2bdd4e3d12f4";
         }
 
         interface dx {
-            String APP_ID = "bbc8f84a0e63e8f94d2fd6cc9d93d124";
+            String DX_CAPTCHA = "bbc8f84a0e63e8f94d2fd6cc9d93d124";
         }
-
-        //一键登录
-        interface oneKey {
-            String APP_ID_OL = "1a678199abaad63e3da19a28692718ea";
-        }
-    }
-
-    /**
-     * 智齿客服api
-     */
-    interface SobotApi {
-        //默认SaaS平台域名为:https://api.sobot.com
-        //String API_HOST = "https://api.sobot.com";
-
-        //腾讯云服务
-        String API_HOST = "https://www.soboten.com";
-
-        // 平台Id  必填 请联系对应的客服申请
-        String PLATFORM_UNION_CODE = "1071";
-
-        // 平台标识 秘钥 请联系对应的客服申请
-        String PLATFORM_SECRET_KEY = "r2fk403U0V17";
-
-        //APP_KEY
-        String APP_KEY = "3a74867af5f84a969b134c99e37756f5";
-
-        //预设技能组编号
-        String GROUP_ID = "0f778f84335d4f51ad5f19ee7c1842c8";
-        //预设技能组名称，选填
-        String GROUP_NAME = "平台客服";
-
-        //1仅机器人 2仅人工 3机器人优先 4人工优先
-        int SERVICE_MODE = 2;
     }
 
     interface cz {

@@ -2,8 +2,9 @@ package cn.walmart.app.wemother.goods.detail.widget;
 
 import android.content.Intent;
 import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.Spannable;
 import android.text.SpannableString;
@@ -11,6 +12,8 @@ import android.text.style.ImageSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
@@ -134,7 +137,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                                         String.valueOf(couponTag.getId()),
                                         String.valueOf(couponTag.getType()),
                                         couponTag.getTitle(),
-                                        strParamExtCoupon,String.valueOf(couponTag.getSubType()))
+                                        strParamExtCoupon, String.valueOf(couponTag.getSubType()))
                                 );
                     }
                 });
@@ -146,15 +149,13 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                 binding.groupLayoutPromotions.setVisibility(View.GONE);
             }
 
-            if (!it.isEmpty()&&it.get(0).getCouponTagList().isEmpty()) {
+            if (!it.isEmpty() && it.get(0).getCouponTagList().isEmpty()) {
                 binding.tvGoodsCouponCoupon.setVisibility(View.GONE);
-            }else {
+            } else {
                 binding.tvGoodsCouponCoupon.setVisibility(View.VISIBLE);
                 height();
 
             }
-
-
 
 
         });
@@ -270,7 +271,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                             List<ParamExtCoupon> paramExtCoupons = new ArrayList<>();
                             ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
                             paramExtCoupon.setStatus("2");
-                            paramExtCoupon.setCoupon_id(couponTag.getId()+"");
+                            paramExtCoupon.setCoupon_id(couponTag.getId() + "");
                             paramExtCoupon.setCoupon_name(couponTag.getTitle());
                             paramExtCoupons.add(paramExtCoupon);
                             String strParamExtCoupon = new Gson().toJson(paramExtCoupons);
@@ -280,7 +281,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                                             String.valueOf(couponTag.getId()),
                                             String.valueOf(couponTag.getType()),
                                             couponTag.getTitle(),
-                                            strParamExtCoupon,String.valueOf(couponTag.getSubType()))
+                                            strParamExtCoupon, String.valueOf(couponTag.getSubType()))
                                     );
                         }
                     }
@@ -297,7 +298,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
 
     }
 
-    private void height(){
+    private void height() {
         if (getDialog() != null) {
             FrameLayout bottomSheet = getDialog().findViewById(com.google.android.material.R.id.design_bottom_sheet);
             if (bottomSheet != null) {
@@ -310,7 +311,31 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                 bottomSheet.setBackgroundResource(R.drawable.bg_ffffff_top_r12);
             }
             if (getDialog().getWindow() != null) {
-                getDialog().getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                GradientDrawable gradientDrawable = new GradientDrawable(
+                        GradientDrawable.Orientation.TOP_BOTTOM, // 渐变方向，从顶部到底部
+                        new int[]{Color.TRANSPARENT, Color.WHITE} // 渐变颜色数组
+                );
+                getDialog().getWindow().setBackgroundDrawable(gradientDrawable);
+//                getDialog().getWindow().setBackgroundDrawable(new ColorDrawable(Color.WHITE));
+
+                Window window = getDialog().getWindow();
+
+                if (window != null) {
+                    // The status bar should always be transparent because of the window animation.
+                    window.setStatusBarColor(0);
+
+                    window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+                        // It can be transparent for API 23 and above because we will handle switching the status
+                        // bar icons to light or dark as appropriate. For API 21 and API 22 we just set the
+                        // translucent status bar.
+                        window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+                    }
+
+                    int edgeToEdgeFlags =
+                            View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
+                    window.getDecorView().setSystemUiVisibility(edgeToEdgeFlags);
+                }
             }
         }
     }

@@ -2,7 +2,6 @@ package cn.walmart.app.wemutil;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 import com.tencent.mm.opensdk.modelmsg.WXImageObject;
@@ -13,7 +12,6 @@ import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import java.io.ByteArrayOutputStream;
 
 import cn.walmart.app.BuildConfig;
-import cn.walmart.app.R;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.popup.ShareNavPopup;
 
@@ -50,7 +48,7 @@ public class ShareWXHelper {
         WXMiniProgramObject miniProgramObj = new WXMiniProgramObject();
         miniProgramObj.webpageUrl = shareUrl; // 兼容低版本的网页链接
         miniProgramObj.miniprogramType = BuildConfig.DEBUG ? WXMiniProgramObject.MINIPROGRAM_TYPE_PREVIEW : WXMiniProgramObject.MINIPTOGRAM_TYPE_RELEASE;// 正式版:0，测试版:1，体验版:2
-        miniProgramObj.userName = Constant.sdk.tencent.MINI_APP_ID; // 小程序原始id
+        miniProgramObj.userName = Constant.sdk.tencent.MINI; // 小程序原始id
         miniProgramObj.path = String.format("/pages/goods/pages/index?mpid=%s&shareCode=%s", goodsId,shareCode);
         // 小程序页面路径；对于小游戏，可以只传入 query 部分，来实现传参效果，如：传入 "?foo=bar"
 
@@ -69,7 +67,7 @@ public class ShareWXHelper {
         req.message = msg;
         req.scene = SendMessageToWX.Req.WXSceneSession;
 
-        WXAPIFactory.createWXAPI(mContext, Constant.sdk.tencent.WE_CHAT_APP_ID).sendReq(req);
+        WXAPIFactory.createWXAPI(mContext, Constant.sdk.tencent.AP_I).sendReq(req);
     }
 
 
@@ -95,7 +93,7 @@ public class ShareWXHelper {
             //正式版
             miniProgramObj.miniprogramType = WXMiniProgramObject.MINIPTOGRAM_TYPE_RELEASE;// 正式版:0，测试版:1，体验版:2
         }
-        miniProgramObj.userName = Constant.sdk.tencent.MINI_APP_ID; // 小程序原始id
+        miniProgramObj.userName = Constant.sdk.tencent.MINI; // 小程序原始id
 
         if (shareType == ShareNavPopup.TYPE_TUAN) {
             miniProgramObj.path = String.format(Constant.web.URL_GROUP_INDEX, hermesId, shareCode);
@@ -128,7 +126,7 @@ public class ShareWXHelper {
         req.message = msg;
         req.scene = SendMessageToWX.Req.WXSceneSession;
 
-        WXAPIFactory.createWXAPI(mContext, Constant.sdk.tencent.WE_CHAT_APP_ID).sendReq(req);
+        WXAPIFactory.createWXAPI(mContext, Constant.sdk.tencent.AP_I).sendReq(req);
     }
 
     /**
@@ -145,7 +143,7 @@ public class ShareWXHelper {
         WXMiniProgramObject miniProgramObj = new WXMiniProgramObject();
         miniProgramObj.webpageUrl = shareUrl; // 兼容低版本的网页链接
         miniProgramObj.miniprogramType = BuildConfig.DEBUG ? WXMiniProgramObject.MINIPROGRAM_TYPE_PREVIEW : WXMiniProgramObject.MINIPTOGRAM_TYPE_RELEASE;// 正式版:0，测试版:1，体验版:2
-        miniProgramObj.userName = Constant.sdk.tencent.MINI_APP_ID; // 小程序原始id
+        miniProgramObj.userName = Constant.sdk.tencent.MINI; // 小程序原始id
         miniProgramObj.path = shareUrl;
         // 小程序页面路径；对于小游戏，可以只传入 query 部分，来实现传参效果，如：传入 "?foo=bar"
 
@@ -162,7 +160,7 @@ public class ShareWXHelper {
         req.message = msg;
         req.scene = SendMessageToWX.Req.WXSceneSession;
 
-        WXAPIFactory.createWXAPI(mContext, Constant.sdk.tencent.WE_CHAT_APP_ID).sendReq(req);
+        WXAPIFactory.createWXAPI(mContext, Constant.sdk.tencent.AP_I).sendReq(req);
     }
     public void shareMimiProgramShopAndRedBackageActive(Context mContext, Bitmap resource, String title, String description, String shareUrl,String orderCode) {
         WXMiniProgramObject miniProgramObj = new WXMiniProgramObject();
@@ -176,7 +174,7 @@ public class ShareWXHelper {
 
         miniProgramObj.webpageUrl = shareUrl; // 兼容低版本的网页链接
         miniProgramObj.miniprogramType = BuildConfig.DEBUG ? WXMiniProgramObject.MINIPROGRAM_TYPE_PREVIEW : WXMiniProgramObject.MINIPTOGRAM_TYPE_RELEASE;// 正式版:0，测试版:1，体验版:2
-        miniProgramObj.userName = Constant.sdk.tencent.MINI_APP_ID; // 小程序原始id
+        miniProgramObj.userName = Constant.sdk.tencent.MINI; // 小程序原始id
         miniProgramObj.path = String.format("/pages/redPacket/pages/index/index?orderCode=%s", orderCode);
         // 小程序页面路径；对于小游戏，可以只传入 query 部分，来实现传参效果，如：传入 "?foo=bar"
 
@@ -193,7 +191,7 @@ public class ShareWXHelper {
         req.message = msg;
         req.scene = SendMessageToWX.Req.WXSceneSession;
 
-        WXAPIFactory.createWXAPI(mContext, Constant.sdk.tencent.WE_CHAT_APP_ID).sendReq(req);
+        WXAPIFactory.createWXAPI(mContext, Constant.sdk.tencent.AP_I).sendReq(req);
     }
 
 
@@ -233,7 +231,7 @@ public class ShareWXHelper {
         req.scene = targetScene;
         // req.userOpenId = getOpenId();
         // 调用api接口，发送数据到微信
-        WXAPIFactory.createWXAPI(mContext, Constant.sdk.tencent.WE_CHAT_APP_ID).sendReq(req);
+        WXAPIFactory.createWXAPI(mContext, Constant.sdk.tencent.AP_I).sendReq(req);
     }
 
     public byte[] bmpToByteArray(final Bitmap bmp, final boolean needRecycle, boolean needCompress, String urlType) {

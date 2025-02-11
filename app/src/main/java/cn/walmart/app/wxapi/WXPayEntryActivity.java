@@ -30,7 +30,7 @@ public class WXPayEntryActivity extends Activity implements IWXAPIEventHandler{
 			setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
 		}
 
-    	api = WXAPIFactory.createWXAPI(this, Constant.sdk.tencent.WE_CHAT_APP_ID);
+    	api = WXAPIFactory.createWXAPI(this, Constant.sdk.tencent.AP_I);
         api.handleIntent(getIntent(), this);
     }
 

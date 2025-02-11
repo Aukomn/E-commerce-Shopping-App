@@ -40,7 +40,7 @@ public class CaptchaDialog extends Dialog {
      * 初始化界面控件
      */
     private void initView() {
-        dxCaptcha.init(Constant.sdk.dx.APP_ID);
+        dxCaptcha.init(Constant.sdk.dx.DX_CAPTCHA);
         dxCaptcha.startToLoad(mListener,"success", "fail");
     }
 
