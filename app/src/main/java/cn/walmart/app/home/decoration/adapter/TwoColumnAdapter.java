@@ -45,6 +45,7 @@ import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
+
 /**
  * 商品瀑布流组件
  */
@@ -107,10 +108,9 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
         TextView tvGoodsUnit2 = holder.getView(R.id.tvGoodsUnit2);
         ImageView ivAddBtn = holder.getView(R.id.ivAddBtn);
         ViewGroup.LayoutParams params = ivPic.getLayoutParams();
-        params.width = itemWidth;
-        params.height = itemWidth;
         ivPic.setLayoutParams(params);
         Glide.with(getContext()).load(item.getPictureUrl() + getImageUrl() + getNearestEven(itemWidth))
+                .centerCrop()
                 .placeholder(R.drawable.wem_image_product_placeholder)
                 .error(R.drawable.wem_image_product_placeholder).into(ivPic);
         setImage(ivIconTL, item.getIconTL());//左上角标
