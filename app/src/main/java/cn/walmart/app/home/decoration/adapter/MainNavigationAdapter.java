@@ -44,7 +44,6 @@ import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
-import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
@@ -76,10 +75,11 @@ public class MainNavigationAdapter extends DecorationSingleAdapter<PlatformPageM
         if (data.getList() != null && !data.getList().isEmpty()) {
             rlMainNav.setVisibility(View.VISIBLE);
             //获取整体主题样式
-            int bgMarginHor = Integer.parseInt(data.getPageMargin());//左右边距
-            int bgMarginTop = Integer.parseInt((TextUtils.isEmpty(data.getMarginTop())) ? "0" : data.getMarginTop());
-            int bgMarginBottom = Integer.parseInt((TextUtils.isEmpty(data.getMarginBottom())) ? "0" : data.getMarginBottom());
-            rlMainNav.setPadding(0, ScreenUtil.dp2px(bgMarginTop), 0, ScreenUtil.dp2px(bgMarginBottom));
+            //  TODO 移除头部padding
+//            int bgMarginHor = Integer.parseInt(data.getPageMargin());//左右边距
+//            int bgMarginTop = Integer.parseInt((TextUtils.isEmpty(data.getMarginTop())) ? "0" : data.getMarginTop());
+//            int bgMarginBottom = Integer.parseInt((TextUtils.isEmpty(data.getMarginBottom())) ? "0" : data.getMarginBottom());
+//            rlMainNav.setPadding(0, ScreenUtil.dp2px(bgMarginTop), 0, ScreenUtil.dp2px(bgMarginBottom));
             int bgStyle = data.getBgStyle();
             if (bgStyle == 2) {
                 String bgImg = data.getBgImg();

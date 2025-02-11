@@ -28,4 +28,5 @@
         android:layout_gravity="center_vertical"
         android:paddingHorizontal="@dimen/dp_12"
         android:src="@mipmap/tab_arrow" />
+
 </LinearLayout>

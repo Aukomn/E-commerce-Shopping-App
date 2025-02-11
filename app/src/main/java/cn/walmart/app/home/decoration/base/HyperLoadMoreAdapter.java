@@ -17,6 +17,10 @@ import cn.walmart.app.home.decoration.engine.EngineViewHolder;
 
 public class HyperLoadMoreAdapter extends TrailingLoadStateAdapter<EngineViewHolder> {
 
+    public HyperLoadMoreAdapter() {
+        setHasStableIds(true);
+    }
+
     @NonNull
     @Override
     public EngineViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, @NonNull LoadState loadState) {
@@ -65,4 +69,8 @@ public class HyperLoadMoreAdapter extends TrailingLoadStateAdapter<EngineViewHol
         AdapterUtilsKt.asStaggeredGridFullSpan(holder);
     }
 
+    @Override
+    public long getItemId(int position) {
+        return -1;
+    }
 }

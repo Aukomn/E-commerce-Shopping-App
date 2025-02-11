@@ -10,16 +10,20 @@ import java.util.List;
 
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
 import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
-import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 
 public abstract class DecorationSingleAdapter<T extends EngineEntity, VH extends EngineViewHolder> extends BaseSingleItemAdapter<T, VH> {
 
     private final int viewType;
+    private final long randomId;
+
     private DecorationBaseInterFace lister;
 
     public DecorationSingleAdapter(int viewType) {
         this.viewType = viewType;
+        randomId = (long) (Math.random() * 1000000);
+        setHasStableIds(true);
     }
+
     public void setLister(DecorationBaseInterFace lister){
         this.lister = lister;
     }
@@ -43,6 +47,11 @@ public abstract class DecorationSingleAdapter<T extends EngineEntity, VH extends
     @Override
     public boolean isFullSpanItem(int itemType) {
         return true;
+    }
+
+    @Override
+    public long getItemId(int position) {
+        return viewType + randomId + position;
     }
 
 }

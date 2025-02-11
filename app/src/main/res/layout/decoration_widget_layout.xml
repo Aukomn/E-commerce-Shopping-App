@@ -20,10 +20,17 @@
             android:paddingHorizontal="4dp" />
 
         <FrameLayout
-            android:id="@+id/mainStickyContainerLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingHorizontal="8dp" />
+            android:background="#f3f5f6">
+
+            <FrameLayout
+                android:id="@+id/mainStickyContainerLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="8dp" />
+
+        </FrameLayout>
 
     </FrameLayout>
 

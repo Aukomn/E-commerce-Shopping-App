@@ -1,14 +1,6 @@
 package cn.walmart.app.home.decoration.service;
 
 
-import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_BANNER;
-import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_COUPON;
-import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_HEAT;
-import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_NEW_TRY;
-import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_TABS;
-import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_TWO_COLUMN;
-import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_WINDOW;
-
 import com.chad.library.adapter4.BaseQuickAdapter;
 import com.chad.library.adapter4.BaseSingleItemAdapter;
 
@@ -38,33 +30,27 @@ public class DecorationService {
     }
 
     public DecorationService(ServiceType type, List<? extends EngineEntity> list, HyperBaseFragment fragment, DecorationViewModel viewModel) {
+        serviceType = type;
         switch (type) {
             case SERVICE_BANNER:
-                serviceType = SERVICE_BANNER;
                 serviceAdapter = new MainNavigationHandler(fragment, viewModel).build();
                 break;
             case SERVICE_HEAT:
-                serviceType = SERVICE_HEAT;
                 serviceAdapter = new HotPictureHandler(fragment, viewModel).build();
                 break;
             case SERVICE_TABS:
-                serviceType = SERVICE_TABS;
                 serviceAdapter = new CategoryTabHandler(fragment, viewModel).build();
                 break;
             case SERVICE_COUPON:
-                serviceType = SERVICE_COUPON;
                 serviceAdapter = new CouponWidgetHandler(fragment, viewModel).build();
                 break;
             case SERVICE_WINDOW:
-                serviceType = SERVICE_WINDOW;
                 serviceAdapter = new DisplayWindowHandler(fragment, viewModel).build();
                 break;
             case SERVICE_NEW_TRY:
-                serviceType = SERVICE_NEW_TRY;
                 serviceAdapter = new CustomerNewTryBuyHandler(fragment, viewModel).build();
                 break;
             case SERVICE_TWO_COLUMN:
-                serviceType = SERVICE_TWO_COLUMN;
                 serviceAdapter = new TwoColumnHandler(fragment, viewModel).build();
                 break;
         }

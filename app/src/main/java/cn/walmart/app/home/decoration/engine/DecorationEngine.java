@@ -17,8 +17,8 @@ public class DecorationEngine {
 
     private QuickAdapterHelper engineHelper;
 
-    private DecorationService mainService;
-    private List<DecorationService> itemService;
+    private final DecorationService mainService;
+    private final List<DecorationService> itemService;
 
     public DecorationEngine(DecorationService service, HyperLoadMoreAdapter hyperLoadMoreAdapter) {
         mainService = service;
@@ -29,7 +29,11 @@ public class DecorationEngine {
     private void initDecorationEngine(HyperLoadMoreAdapter hyperLoadMoreAdapter) {
         engineHelper = new QuickAdapterHelper.Builder(mainService.getAdapter())
                 .setTrailingLoadStateAdapter(hyperLoadMoreAdapter)
-                .setConfig(new ConcatAdapter.Config.Builder().setIsolateViewTypes(true).build())
+                .setConfig(new ConcatAdapter.Config.Builder()
+                        .setIsolateViewTypes(true)
+                        .setStableIdMode(ConcatAdapter.Config.StableIdMode.ISOLATED_STABLE_IDS)
+                        .build()
+                )
                 .build();
     }
 
@@ -62,6 +66,7 @@ public class DecorationEngine {
     public List<DecorationService> findItemService(ServiceType serviceType) {
         return itemService.stream().filter(it -> it.getServiceType() == serviceType).collect(Collectors.toList());
     }
+
     public DecorationService findItemService(int index) {
         return itemService.get(index);
     }
@@ -72,6 +77,10 @@ public class DecorationEngine {
 
     public ConcatAdapter getDecorationEngine() {
         return engineHelper.getAdapter();
+    }
+
+    public void clearAllService() {
+        engineHelper.clearBeforeAdapters();
     }
 
 }

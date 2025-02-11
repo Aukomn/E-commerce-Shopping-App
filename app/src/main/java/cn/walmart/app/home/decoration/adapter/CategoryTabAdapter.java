@@ -24,10 +24,12 @@ import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.CenterSmoothScroller;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
+
 /**
  * 页签组件
  */
 public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMultiItem, EngineViewHolder> {
+
     private RecyclerView rvCategoryFilter;
     private CategoryTabItemAdapter mCategoryAdapter;
 
@@ -64,6 +66,7 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
             threeColumnsTitle.setPic(tabs.get(i).getPic());
             allCate.add(threeColumnsTitle);
         }
+
         mCategoryAdapter = new CategoryTabItemAdapter(allCate);
         mCategoryAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             smoothScrollToPos(i);
@@ -71,10 +74,11 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
             templateVariableBean.setDefaultTab(i);
             //refreshThreeColumns(tabsBean);
             // TODO: 2025/1/16 DC Home  更新首页分栏和对应商品瀑布流
-            addClickEvent(view,tabs.get(i).getModules().get(0).getId(),i);
+            addClickEvent(view, tabs.get(i).getModules().get(0).getId(), i);
         });
-        smoothScrollToPos(defaultTab);
         rvCategoryFilter.setAdapter(mCategoryAdapter);
+        smoothScrollToPos(defaultTab);
+
     }
 
     private void smoothScrollToPos(int pos) {
@@ -90,16 +94,19 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
 
     //改变选中的tab
     public void setSelectTab(String title) {
-        if (rvCategoryFilter != null && mCategoryAdapter != null && mCategoryAdapter.getData() != null) {
+        if (rvCategoryFilter != null && mCategoryAdapter != null) {
             for (int i = 0; i < mCategoryAdapter.getData().size(); i++) {
                 ThreeColumnsTitle tab = mCategoryAdapter.getData().get(i);
+                if (tab.getCheck() && !title.equals(tab.getTitle())) {
+                    tab.setCheck(false);
+                    mCategoryAdapter.notifyItemChanged(i);
+                }
                 if (title.equals(tab.getTitle())) {
                     tab.setCheck(true);
-                } else {
-                    tab.setCheck(false);
+                    mCategoryAdapter.notifyItemChanged(i);
                 }
             }
-            mCategoryAdapter.notifyDataSetChanged();
+
         }
     }
 

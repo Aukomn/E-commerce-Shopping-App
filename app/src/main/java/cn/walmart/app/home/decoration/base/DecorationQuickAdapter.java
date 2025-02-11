@@ -14,12 +14,22 @@ public abstract class DecorationQuickAdapter<T extends EngineEntity, VH extends 
 
     private final int viewType;
 
+    private final long randomId;
+
     public DecorationQuickAdapter(int viewType) {
         this.viewType = viewType;
+        randomId = (long) (Math.random() * 10000000);
+        setHasStableIds(true);
     }
 
     @Override
     protected int getItemViewType(int position, @NonNull List<? extends T> list) {
         return viewType;
     }
+
+    @Override
+    public long getItemId(int position) {
+        return viewType + randomId + position;
+    }
+
 }
