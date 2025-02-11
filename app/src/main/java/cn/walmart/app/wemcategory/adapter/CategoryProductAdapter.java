@@ -380,7 +380,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         }
 
         int width = imageView.getWidth() > 0 ? imageView.getWidth() : type == 1 ? ScreenUtils.dp2px(80) : ScreenUtils.dp2px(96);
-        Glide.with(mContext).load(StringUtil.isEmpty(item.url300x300) ? AppCommonValueUtils.smallWebpImageUrl(item.picUrl) : item.url300x300)
+        Glide.with(mContext).load(StringUtil.isEmpty(item.url300) ? AppCommonValueUtils.smallWebpImageUrl(item.picUrl) : item.url300)
                 .apply(new RequestOptions()
                         .transform(transformation)
                         .error(R.drawable.wem_image_product_placeholder)

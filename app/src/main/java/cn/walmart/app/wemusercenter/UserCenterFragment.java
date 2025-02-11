@@ -1569,7 +1569,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                     bean.setSellingPoints(data.getSellingPoints().get(0));
                 }
                 bean.setDeliveryType(data.getDeliveryType());
-                bean.setPictureUrl(StringUtil.isEmpty(data.getUrl300x300()) ? StringUtil.isEmpty(data.getUrl600x600()) ? data.getPicUrl() : data.getUrl600x600() : data.getUrl300x300());
+                bean.setPictureUrl(StringUtil.isEmpty(data.getUrl300()) ? StringUtil.isEmpty(data.getUrl600()) ? data.getPicUrl() : data.getUrl600() : data.getUrl300());
                 if (!TextUtils.isEmpty(data.getPrice())) {
                     bean.setPrice(Double.parseDouble(data.getPrice()));
                 }
