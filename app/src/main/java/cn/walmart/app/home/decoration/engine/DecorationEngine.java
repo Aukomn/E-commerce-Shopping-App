@@ -30,7 +30,7 @@ public class DecorationEngine {
         engineHelper = new QuickAdapterHelper.Builder(mainService.getAdapter())
                 .setTrailingLoadStateAdapter(hyperLoadMoreAdapter)
                 .setConfig(new ConcatAdapter.Config.Builder()
-                        .setIsolateViewTypes(true)
+                        .setIsolateViewTypes(false)
                         .setStableIdMode(ConcatAdapter.Config.StableIdMode.ISOLATED_STABLE_IDS)
                         .build()
                 )
