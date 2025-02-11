@@ -27,6 +27,7 @@ public class AddressInfo implements Parcelable {
     public String address;
     //详情地址
     public String detailAddress;
+    public String exactAddress;
 
     //经纬度
     public double latitude;
@@ -81,6 +82,7 @@ public class AddressInfo implements Parcelable {
         addressInfo.userName = info.getUserName();
         addressInfo.address = info.getDetailAddress();
         addressInfo.detailAddress = info.getDetailAddress();
+        addressInfo.exactAddress = info.getExactAddress();
         addressInfo.mobile = info.getMobile();
         addressInfo.isDefault = info.getIsDefault();
         addressInfo.latitude = info.getLatitude();
