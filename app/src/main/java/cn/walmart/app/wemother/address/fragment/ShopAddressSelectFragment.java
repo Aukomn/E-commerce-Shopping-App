@@ -750,10 +750,12 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             spannableStringBuilder.append(detail);
             mAddressTextView.setText(spannableStringBuilder);
 
-            String phoneNumber = item.getMobile().replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
-            helper.setText(R.id.name, item.getUserName())
-                    .setText(R.id.mobile, phoneNumber)
-                    .addOnClickListener(R.id.edit);
+            if (item.getMobile()!=null){
+                String phoneNumber = item.getMobile().replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+                helper.setText(R.id.name, item.getUserName())
+                        .setText(R.id.mobile, phoneNumber)
+                        .addOnClickListener(R.id.edit);
+            }
         }
 
         private String getShortDetailAddress(String detailAddress) {

@@ -1,15 +1,17 @@
 package cn.walmart.app.wemother.goods.detail.widget;
 
 import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
-import android.widget.Switch;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -166,7 +168,31 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
                 bottomSheet.setBackgroundResource(R.drawable.bg_ffffff_top_r12);
             }
             if (getDialog().getWindow() != null) {
-                getDialog().getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                GradientDrawable gradientDrawable = new GradientDrawable(
+                        GradientDrawable.Orientation.TOP_BOTTOM, // 渐变方向，从顶部到底部
+                        new int[]{Color.TRANSPARENT, Color.WHITE} // 渐变颜色数组
+                );
+                getDialog().getWindow().setBackgroundDrawable(gradientDrawable);
+//                getDialog().getWindow().setBackgroundDrawable(new ColorDrawable(Color.WHITE));
+
+                Window window = getDialog().getWindow();
+
+                if (window != null) {
+                    // The status bar should always be transparent because of the window animation.
+                    window.setStatusBarColor(0);
+
+                    window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+                        // It can be transparent for API 23 and above because we will handle switching the status
+                        // bar icons to light or dark as appropriate. For API 21 and API 22 we just set the
+                        // translucent status bar.
+                        window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+                    }
+
+                    int edgeToEdgeFlags =
+                            View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
+                    window.getDecorView().setSystemUiVisibility(edgeToEdgeFlags);
+                }
             }
         }
     }
