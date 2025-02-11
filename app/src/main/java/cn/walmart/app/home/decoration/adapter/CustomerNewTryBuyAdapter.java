@@ -50,7 +50,7 @@ public class CustomerNewTryBuyAdapter extends DecorationSingleAdapter<PlatformPa
 
             List<GoodModuleDataBean.ListObj> mGoodsList = (List<GoodModuleDataBean.ListObj>) item.getEngineList();
 
-            LinearLayout llTabs = holder.getView(R.id.llTabs);
+            LinearLayout llTabs = holder.getView(R.id.ll_shop_list_bg);
             rvList = holder.getView(R.id.rvList);
             ReleasePageBean.ModuleListBean module = item.getModuleListBean();
             TemplateVariableBean templateVariableBean = module.getTemplateVariable();

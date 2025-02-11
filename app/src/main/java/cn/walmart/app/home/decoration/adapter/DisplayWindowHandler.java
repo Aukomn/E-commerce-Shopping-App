@@ -1,12 +1,12 @@
 package cn.walmart.app.home.decoration.adapter;
 
-import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_COUPON;
 import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_WINDOW;
 
 import android.view.View;
 
 import com.chad.library.adapter4.BaseQuickAdapter;
 
+import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.home.decoration.base.DecorationBaseInterFace;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
@@ -32,7 +32,7 @@ public class DisplayWindowHandler {
         adapter.setLister(new DecorationBaseInterFace() {
             @Override
             public void setClickListener(View view, Object item, int position) {
-                LinkDataUtil.setLinkClick(mFragment, (LinkBean) item);
+                LinkDataUtil.setLinkClick((BaseFragment) mFragment.getParentFragment(), (LinkBean) item);
             }
 
             @Override
