@@ -21,7 +21,6 @@ import cn.walmart.app.home.decoration.base.HyperLoadMoreAdapter;
 import cn.walmart.app.home.decoration.engine.DecorationEngine;
 import cn.walmart.app.home.decoration.service.DecorationService;
 import cn.walmart.app.home.decoration.service.ServiceType;
-import cn.walmart.app.home.decoration.viewmodel.DecorationViewModel;
 import cn.walmart.app.home.decoration.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemmodel.ShareInfo;
 import kotlin.Unit;

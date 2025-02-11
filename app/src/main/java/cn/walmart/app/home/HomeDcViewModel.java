@@ -1,15 +1,10 @@
-package cn.walmart.app.home.viewmodel;
+package cn.walmart.app.home;
 
 import android.annotation.SuppressLint;
-import android.graphics.Color;
 import android.text.TextUtils;
 
 import androidx.lifecycle.MutableLiveData;
 
-import com.trello.rxlifecycle3.android.FragmentEvent;
-
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemhome.bean.HomePopupADListBean;
@@ -17,12 +12,7 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.UpgradeBean;
 import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.DateUtil;
-import cn.walmart.app.wemutil.LinkDataUtil;
-import cn.walmart.app.wemutil.PreferenceUtil;
-import cn.walmart.app.wemwidget.LinkBean;
-import cn.walmart.app.wemwidget.popup.HomeAdPopup;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;

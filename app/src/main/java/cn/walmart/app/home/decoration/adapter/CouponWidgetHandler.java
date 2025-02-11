@@ -1,7 +1,6 @@
 package cn.walmart.app.home.decoration.adapter;
 
 import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_COUPON;
-import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_TABS;
 
 import android.view.View;
 
@@ -14,7 +13,7 @@ import java.util.List;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.home.decoration.base.DecorationBaseInterFace;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
-import cn.walmart.app.home.decoration.viewmodel.DecorationViewModel;
+import cn.walmart.app.home.decoration.DecorationViewModel;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExtCoupon;
 import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;

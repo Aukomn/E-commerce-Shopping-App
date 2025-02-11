@@ -10,7 +10,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.home.decoration.base.DecorationBaseInterFace;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
-import cn.walmart.app.home.decoration.viewmodel.DecorationViewModel;
+import cn.walmart.app.home.decoration.DecorationViewModel;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemother.login.AccountHelper;

@@ -8,7 +8,7 @@ import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.home.decoration.base.DecorationBaseInterFace;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.service.ServiceType;
-import cn.walmart.app.home.decoration.viewmodel.DecorationViewModel;
+import cn.walmart.app.home.decoration.DecorationViewModel;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemwidget.LinkBean;
 

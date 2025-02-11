@@ -18,7 +18,7 @@ import cn.walmart.app.home.decoration.adapter.TwoColumnHandler;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
 import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
-import cn.walmart.app.home.decoration.viewmodel.DecorationViewModel;
+import cn.walmart.app.home.decoration.DecorationViewModel;
 
 public class DecorationService {
 

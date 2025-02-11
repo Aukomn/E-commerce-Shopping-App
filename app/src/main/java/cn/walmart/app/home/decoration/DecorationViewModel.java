@@ -1,4 +1,4 @@
-package cn.walmart.app.home.decoration.viewmodel;
+package cn.walmart.app.home.decoration;
 
 import android.text.TextUtils;
 import android.util.ArrayMap;
