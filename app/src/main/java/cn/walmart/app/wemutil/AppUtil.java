@@ -608,7 +608,7 @@ public class AppUtil {
      * @return
      */
     public static boolean isWxAppInstalledAndSupported(Context context) {
-        IWXAPI wxApi = WXAPIFactory.createWXAPI(context, Constant.sdk.tencent.WE_CHAT_APP_ID);
+        IWXAPI wxApi = WXAPIFactory.createWXAPI(context, Constant.sdk.tencent.AP_I);
 
         boolean bIsWXAppInstalledAndSupported = wxApi.isWXAppInstalled();
         if (!bIsWXAppInstalledAndSupported) {

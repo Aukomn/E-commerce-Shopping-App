@@ -95,7 +95,7 @@ public class WXLoginItem extends LinearLayout implements View.OnClickListener {
     }
 
     private void weixinLogin() {
-        IWXAPI api = WXAPIFactory.createWXAPI(mFragment.getContext(), Constant.sdk.tencent.WE_CHAT_APP_ID);
+        IWXAPI api = WXAPIFactory.createWXAPI(mFragment.getContext(), Constant.sdk.tencent.AP_I);
         SendAuth.Req req = new SendAuth.Req();
         req.scope = "snsapi_userinfo";
         req.state = mFragment.getString(R.string.app_name) + "微信登录";
@@ -120,8 +120,8 @@ public class WXLoginItem extends LinearLayout implements View.OnClickListener {
     @SuppressLint("CheckResult")
     public void getToken(String code) {
         String url = "https://api.weixin.qq.com/sns/oauth2/access_token?appid="
-                + Constant.sdk.tencent.WE_CHAT_APP_ID
-                + "&secret=" + Constant.sdk.tencent.WE_CHAT_APPSECRET
+                + Constant.sdk.tencent.AP_I
+                + "&secret=" + Constant.sdk.tencent.SECRET
                 + "&code=" + code + "&grant_type=authorization_code";
         RetrofitClient.getInstance()
                 .getNewApiService()

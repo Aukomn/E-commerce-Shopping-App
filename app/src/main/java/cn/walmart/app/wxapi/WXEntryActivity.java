@@ -39,7 +39,7 @@ public class WXEntryActivity extends Activity implements IWXAPIEventHandler {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        api = WXAPIFactory.createWXAPI(this, Constant.sdk.tencent.WE_CHAT_APP_ID);
+        api = WXAPIFactory.createWXAPI(this, Constant.sdk.tencent.AP_I);
         api.handleIntent(getIntent(), this);
         //微信分享后，需要finish掉回调界面（没走下面的onResp）
         //原本 extends 的第三方分享WechatHandlerActivity类，在他的onCreate有finish()

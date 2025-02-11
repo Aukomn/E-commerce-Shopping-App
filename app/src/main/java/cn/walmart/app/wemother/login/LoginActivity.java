@@ -268,7 +268,7 @@ public class LoginActivity extends HyperBaseActivity {
             showTipsDialog(1);
             return;
         }
-        IWXAPI api = WXAPIFactory.createWXAPI(this, Constant.sdk.tencent.WE_CHAT_APP_ID);
+        IWXAPI api = WXAPIFactory.createWXAPI(this, Constant.sdk.tencent.AP_I);
         if (!api.isWXAppInstalled()) {
             showToast("请先安装微信客户端");
             return;
@@ -634,8 +634,8 @@ public class LoginActivity extends HyperBaseActivity {
 
     public Observable<WXAccessTokenBean> getToken(String code) {
         String url = "https://api.weixin.qq.com/sns/oauth2/access_token?appid="
-                + Constant.sdk.tencent.WE_CHAT_APP_ID
-                + "&secret=" + Constant.sdk.tencent.WE_CHAT_APPSECRET
+                + Constant.sdk.tencent.AP_I
+                + "&secret=" + Constant.sdk.tencent.SECRET
                 + "&code=" + code + "&grant_type=authorization_code";
         return RetrofitClient.getInstance()
                 .getNewApiService()

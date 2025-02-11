@@ -168,15 +168,15 @@ public interface Constant {
 
     interface sdk {
         interface tencent {
-            String WE_CHAT_APP_ID = "wxbb30c30e6704ff16";
+            String AP_I = "wxbb30c30e6704ff16";
 
-            String WE_CHAT_APPSECRET = "abc3afaa8b6a682e17f599d85781a338";
+            String SECRET = "abc3afaa8b6a682e17f599d85781a338";
 
-            String MINI_APP_ID = "gh_2bdd4e3d12f4";
+            String MINI = "gh_2bdd4e3d12f4";
         }
 
         interface dx {
-            String APP_ID = "bbc8f84a0e63e8f94d2fd6cc9d93d124";
+            String DX_CAPTCHA = "bbc8f84a0e63e8f94d2fd6cc9d93d124";
         }
     }
 
