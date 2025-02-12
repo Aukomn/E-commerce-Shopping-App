@@ -102,13 +102,13 @@ public class MyCouponListFragment extends BaseFragment {
                 List<ParamExtCoupon> paramExtCoupons = new ArrayList<>();
                 ParamExtCoupon paramExtCoupon = new ParamExtCoupon();
                 paramExtCoupon.setStatus("2");
-                paramExtCoupon.setCoupon_id(canUseCouponList.getHermesId()+"");
+                paramExtCoupon.setCoupon_id(canUseCouponList.getHermesId() + "");
                 paramExtCoupon.setCoupon_name(canUseCouponList.getTitle());
                 paramExtCoupons.add(paramExtCoupon);
                 String strParamExtCoupon = new Gson().toJson(paramExtCoupons);
 
                 ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
-                        canUseCouponList.getHermesId() + "", canUseCouponList.getType() + "", canUseCouponList.getTitle(), strParamExtCoupon));
+                        canUseCouponList.getHermesId() + "", canUseCouponList.getType() + "", canUseCouponList.getTitle(), strParamExtCoupon, String.valueOf(canUseCouponList.getSubType())));
             } else if (view.getId() == R.id.viewclick12) {
                 MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
                 if (canUseCouponList.getCouponUsageStatus() == 10) {
@@ -135,7 +135,6 @@ public class MyCouponListFragment extends BaseFragment {
             @Override
             public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
                 if (isHasNext) {
-                    mCurPageNum += 1;
                     getCouponListByType(false);
                 }
             }
@@ -180,7 +179,7 @@ public class MyCouponListFragment extends BaseFragment {
     private void setPageData(MyCouponItemBean resultBean) {
         if (resultBean != null) {
             List<MyCouponItemBean.DataDTO> dataDTOs = resultBean.getData();
-            if (dataDTOs == null || dataDTOs.isEmpty() || dataDTOs.size() < 10) {
+            if (mCurPageNum >= resultBean.getNextpage()) {
                 isHasNext = false;
             } else {
                 isHasNext = true;
@@ -199,6 +198,8 @@ public class MyCouponListFragment extends BaseFragment {
             if (!isHasNext) {
                 mRefreshLy.setEnableLoadMore(false);
                 couponsItemAdapter.addFooterView(LayoutInflater.from(requireContext()).inflate(R.layout.footer_no_more, null));
+            }else{
+                mCurPageNum = resultBean.getNextpage();
             }
         }
 

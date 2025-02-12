@@ -110,8 +110,8 @@
                         android:id="@+id/recyclerEvaluate"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:scrollbars="none"
                         android:nestedScrollingEnabled="false"
+                        android:scrollbars="none"
                         tools:itemCount="1"
                         tools:listitem="@layout/recy_shoppinglist_item_layout" />
                 </LinearLayout>

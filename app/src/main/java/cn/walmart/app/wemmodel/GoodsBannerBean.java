@@ -16,6 +16,10 @@ public class GoodsBannerBean implements Parcelable {
     public Long itemId;
     public Integer clientType;
     public Boolean isVideo;
+    public String compressPictureUrl;
+    public String url300;
+    public String url600;
+    public String url1300;
 
 
     @Override
@@ -36,6 +40,12 @@ public class GoodsBannerBean implements Parcelable {
         dest.writeValue(this.itemId);
         dest.writeValue(this.clientType);
         dest.writeValue(this.isVideo);
+
+        dest.writeString(this.compressPictureUrl);
+        dest.writeString(this.url300);
+        dest.writeString(this.url600);
+        dest.writeString(this.url1300);
+
     }
 
     public void readFromParcel(Parcel source) {
@@ -50,6 +60,12 @@ public class GoodsBannerBean implements Parcelable {
         this.itemId = (Long) source.readValue(Long.class.getClassLoader());
         this.clientType = (Integer) source.readValue(Integer.class.getClassLoader());
         this.isVideo = (Boolean) source.readValue(Boolean.class.getClassLoader());
+
+        this.compressPictureUrl = source.readString();
+        this.url300 = source.readString();
+        this.url600 = source.readString();
+        this.url1300 = source.readString();
+
     }
 
     public GoodsBannerBean() {
@@ -67,6 +83,11 @@ public class GoodsBannerBean implements Parcelable {
         this.itemId = (Long) in.readValue(Long.class.getClassLoader());
         this.clientType = (Integer) in.readValue(Integer.class.getClassLoader());
         this.isVideo = (Boolean) in.readValue(Boolean.class.getClassLoader());
+
+        this.compressPictureUrl = in.readString();
+        this.url300 = in.readString();
+        this.url600 = in.readString();
+        this.url1300 = in.readString();
     }
 
     public static final Parcelable.Creator<GoodsBannerBean> CREATOR = new Parcelable.Creator<GoodsBannerBean>() {

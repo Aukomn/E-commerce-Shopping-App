@@ -24,7 +24,6 @@ import androidx.core.content.ContextCompat;
 import androidx.core.widget.TextViewCompat;
 
 import com.blankj.utilcode.util.CollectionUtils;
-import com.blankj.utilcode.util.ConvertUtils;
 import com.blankj.utilcode.util.SizeUtils;
 import com.blankj.utilcode.util.SpanUtils;
 import com.bumptech.glide.Glide;
@@ -51,6 +50,7 @@ import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.MoneyTextUtils;
 import cn.walmart.app.wemutil.PriceTextUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
+import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemwidget.view.textview.FixedImageTextHelper;
 
@@ -380,7 +380,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         }
 
         int width = imageView.getWidth() > 0 ? imageView.getWidth() : type == 1 ? ScreenUtils.dp2px(80) : ScreenUtils.dp2px(96);
-        Glide.with(mContext).load(item.picUrl + "?eo-img.format=" + format + "&eo-img.resize=w/" + width)
+        Glide.with(mContext).load(StringUtil.isEmpty(item.url300) ? AppCommonValueUtils.smallWebpImageUrl(item.picUrl) : item.url300)
                 .apply(new RequestOptions()
                         .transform(transformation)
                         .error(R.drawable.wem_image_product_placeholder)
@@ -393,7 +393,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
                     @Override
                     public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
-                        if (resourceReadyListener != null && (getItemCount() - holder.getLayoutPosition() == 4)) {
+                        if (resourceReadyListener != null && (getItemCount() - holder.getLayoutPosition() == 3)) {
                             resourceReadyListener.onResourceReady(holder.getLayoutPosition());
                         }
                         return false;
@@ -422,7 +422,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         if (leftTag != null && leftTag.scriptIconUrl != null) {
             imageView.setVisibility(View.VISIBLE);
             int width = imageView.getWidth() > 0 ? imageView.getWidth() : ScreenUtils.dp2px(36);
-            Glide.with(mContext).load(leftTag.scriptIconUrl + "?eo-img.format=webp&eo-img.resize=w/" + width).centerInside().into(imageView);
+            Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(leftTag.scriptIconUrl)).centerInside().into(imageView);
         } else {
             imageView.setVisibility(View.GONE);
         }
@@ -437,7 +437,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         if (tag == null || TextUtils.isEmpty(tag.scriptIconUrl)) {
             textView.setText(name);
         } else {
-            new FixedImageTextHelper(textView, ConvertUtils.dp2px(30)).insertNetworkImage(tag.scriptIconUrl, name);
+            new FixedImageTextHelper(textView, ScreenUtils.dp2px(30)).insertNetworkImage(tag.scriptIconUrl, name);
         }
     }
 
@@ -482,7 +482,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         CategoryProductEntity.ScriptsDTO tag = findTag(item.scripts, 4);
         if (tag != null && tag.scriptIconUrl != null) {
             int width = imageView.getWidth() > 0 ? imageView.getWidth() : ScreenUtils.dp2px(36);
-            Glide.with(mContext).load(tag.scriptIconUrl + "?eo-img.format=webp&eo-img.resize=w/" + width).centerInside().into(imageView);
+            Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(tag.scriptIconUrl)).centerInside().into(imageView);
             imageView.setVisibility(View.VISIBLE);
             return;
         }
@@ -508,7 +508,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         SpanUtils spanUtils = SpanUtils.with(textView);
 
         spanUtils.append(mContext.getString(R.string.price_unit))
-                .setFontSize(ConvertUtils.sp2px(12))
+                .setFontSize(ScreenUtils.dp2px(12))
                 .setTypeface(mPriceTypeface)
                 .setForegroundColor(TEXT_RED)
                 .setBold();
@@ -516,7 +516,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         String firstPrice = String.valueOf(firstPriceDouble);
         String[] prices = firstPrice.split("\\.");
         spanUtils.append(prices[0])
-                .setFontSize(ConvertUtils.sp2px(20))
+                .setFontSize(ScreenUtils.dp2px(20))
                 .setTypeface(mPriceTypeface)
                 .setForegroundColor(TEXT_RED)
                 .setBold();
@@ -524,12 +524,12 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         if (prices.length == 2) {
             if (!"0".equals(prices[1]) && !"00".equals(prices[1])) {
                 spanUtils.append(".")
-                        .setFontSize(ConvertUtils.sp2px(12))
+                        .setFontSize(ScreenUtils.dp2px(12))
                         .setTypeface(mPriceTypeface)
                         .setForegroundColor(TEXT_RED)
                         .setBold()
                         .append(prices[1])
-                        .setFontSize(ConvertUtils.sp2px(12))
+                        .setFontSize(ScreenUtils.dp2px(12))
                         .setTypeface(mPriceTypeface)
                         .setForegroundColor(TEXT_RED)
                         .setBold();
@@ -537,23 +537,23 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         }
 
         if (item.unit != null) {
-            spanUtils.appendSpace(ConvertUtils.dp2px(2))
+            spanUtils.appendSpace(ScreenUtils.dp2px(2))
                     .append("/")
-                    .setFontSize(ConvertUtils.sp2px(12))
+                    .setFontSize(ScreenUtils.dp2px(12))
                     .setForegroundColor(TEXT_GRAY)
-                    .appendSpace(ConvertUtils.dp2px(2))
+                    .appendSpace(ScreenUtils.dp2px(2))
                     .append(item.unit)
-                    .setFontSize(ConvertUtils.sp2px(10))
+                    .setFontSize(ScreenUtils.dp2px(10))
                     .setForegroundColor(TEXT_GRAY);
         }
         if (item.strikeThroughPrice != null) {
-            spanUtils.appendSpace(ConvertUtils.dp2px(2))
+            spanUtils.appendSpace(ScreenUtils.dp2px(2))
                     .append(mContext.getString(R.string.price_unit))
-                    .setFontSize(ConvertUtils.sp2px(12))
+                    .setFontSize(ScreenUtils.dp2px(12))
                     .setForegroundColor(TEXT_GRAY)
                     .setStrikethrough()
                     .append(PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(item.strikeThroughPrice), true))
-                    .setFontSize(ConvertUtils.sp2px(12))
+                    .setFontSize(ScreenUtils.dp2px(12))
                     .setForegroundColor(TEXT_GRAY)
                     .setStrikethrough();
         }

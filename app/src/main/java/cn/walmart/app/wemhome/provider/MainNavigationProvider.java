@@ -1,8 +1,7 @@
 package cn.walmart.app.wemhome.provider;
 
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
-import static cn.walmart.app.wemutil.LinkDataUtil.getLinkPageId;
+import static cn.walmart.app.wemutil.LinkDataUtil.getLinkValue;
 
 import android.content.Context;
 import android.graphics.Color;
@@ -40,6 +39,7 @@ import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemmodel.buriedpoint.ActivityInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
@@ -99,7 +99,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
         if (bgStyle == 2) {
             String bgImg = data.getBgImg();
             int width = ivBg.getWidth() > 0 ? ivBg.getWidth() : ScreenUtils.getScreenWidth() - ScreenUtils.dp2px(16);
-            Glide.with(mContext).load(bgImg+ getImageWebpUrl() + width).into(ivBg);
+            Glide.with(mContext).load(AppCommonValueUtils.bigImageUrl(bgImg)).into(ivBg);
         } else {
             String bgColor = data.getBgColor();
             if (bgColor.contains("linear-gradient")) {
@@ -170,11 +170,16 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                 path.referPath = BuriedPointConstantPath.homePage;
                 path.referPageName = "首页";
                 path.pageName = "装修活动页";
+                path.pageId = BuriedPointUtil.getInstance().getContainerPageId();
+                path.referPageId = BuriedPointUtil.getInstance().getHomePageId();
+                path.pageUrl = "cn.walmart.app.wemhome.HomeContainerFragment";
+                path.referPageUrl="cn.walmart.app.wemhome.PlatformHomeFragment";
             }else {
                 path.path = BuriedPointConstantPath.homePage;
                 path.pageName = "首页";
+                path.pageId = BuriedPointUtil.getInstance().getHomePageId();
+                path.pageUrl = "cn.walmart.app.wemhome.PlatformHomeFragment";
             }
-            path.pageId = BuriedPointUtil.getInstance().getPageId();
             //设置大金刚区数据
             if (row > 0 && bigList.size() > 0) {
                 int clo = ((bigList.size() - 1) / row) + 1;//每行显示的最大数量
@@ -233,18 +238,21 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                     paramExt.setComponent_index(mPosition+1);
                     paramExt.setComponent_title(componentName);
                     //小金刚需要加上大金刚的总数量？
-                    paramExt.setElement_index(i);
+//                    paramExt.setElement_index(i);
+                    paramExt.setElement_index(bigList.size()+i+1);
+
+
                     paramExt.setElement_name(bean.getName());
                     if (bean.getLink()!= null){
                         paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(bean.getLink()));
-                        paramExt.setTarget_page_id(LinkDataUtil.getLinkPageId(bean.getLink()));
+                        paramExt.setTarget_page_id(LinkDataUtil.getLinkValue(bean.getLink(),"hermesId"));
                     }
                     if (bean.getLink() != null && "1".equals(bean.getLink().getType())){
                         ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
                         ActivityInfo info = new ActivityInfo();
-                        info.setActivity_id(getLinkPageId(bean.getLink()));
-                        info.setActivity_name("");
-                        info.setActivity_type("1");
+                        info.setActivity_id(getLinkValue(bean.getLink(),"hermesId"));
+                        info.setActivity_name(getLinkValue(bean.getLink(),"title"));
+                        info.setActivity_type(getLinkValue(bean.getLink(),"type"));
                         activityInfos.add(info);
                         paramExt.setActivity_info(activityInfos);
                     }

@@ -94,6 +94,9 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
     @BindView(R.id.tvCouponName3)
     TextView tvCouponName1;
 
+    @BindView(R.id.view)
+    View view;
+
     private String hermesId;
     private String couponId;
     private String couponType;
@@ -162,6 +165,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
+                    view.setVisibility(View.GONE);
                     hideLoading();
                     if (result.getCode().equals("0")) {
                         item = result.getData();

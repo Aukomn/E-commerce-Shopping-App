@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.Application;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 
 import androidx.annotation.Nullable;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
@@ -48,6 +49,7 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
 
 
     private long startTime;
+    private long totalTime;
 
     public static String from=BuriedPointConstant.desktop;
 
@@ -86,6 +88,16 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
     public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
         Timber.i("onActivityCreated：%s", activity.getClass().getSimpleName());
         activityStack.add(activity);
+
+        if (activeCount == 0) {
+            ParamExt paramExt=new ParamExt();
+            paramExt.setLaunch_type(from);
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_launch, BuriedPointConstant.app_launch, paramExt, null);
+        }
+
+        Log.i("aa----","create");
+
+
     }
 
     @Override
@@ -93,12 +105,15 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
         Timber.i("onActivityStarted：%s", activity.getClass().getSimpleName());
 
         activeCount++;
+
+        if (activeCount == 1) {
+            startTime=System.currentTimeMillis();
+        }
     }
 
     @Override
     public void onActivityResumed(Activity activity) {
         Timber.i("onActivityResumed：%s", activity.getClass().getSimpleName());
-
         if (isBackground) {
             isBackground = false;
             foreground(activity);
@@ -108,14 +123,6 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
 
         Timber.d("PreActivity:" + preActivity);
         Timber.d("CurrActivity:" + currActivity);
-
-
-        ParamExt paramExt=new ParamExt();
-        paramExt.setLaunch_type(from);
-
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_launch, BuriedPointConstant.app_launch, paramExt, null);
-
-        startTime=System.currentTimeMillis();
 
     }
 
@@ -143,17 +150,21 @@ public class ApplicationLifecycleListener implements Application.ActivityLifecyc
             isBackground = true;
             background(activity);
 
+            ParamExt paramExt=new ParamExt();
+            long time=System.currentTimeMillis()-startTime;
+            totalTime+=time;
+            paramExt.setStay_time(time);
+            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.exit_app, BuriedPointConstant.exit_app, paramExt, null);
+
+
             if (activityStack.size() > 1) {// 切换到后台, 重新调整 preActivity 索引
                 preActivity = activityStack.get(activityStack.size() - 2);
             } else {
                 preActivity = null;
             }
+
         }
 
-        ParamExt paramExt=new ParamExt();
-        paramExt.setStay_time(System.currentTimeMillis()-startTime);
-
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.exit_app, BuriedPointConstant.exit_app, paramExt, null);
 
         BuriedPointUtil.getInstance().timeSend();
 

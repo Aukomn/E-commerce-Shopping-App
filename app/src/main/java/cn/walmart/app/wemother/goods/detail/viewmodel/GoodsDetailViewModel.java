@@ -2,6 +2,7 @@ package cn.walmart.app.wemother.goods.detail.viewmodel;
 
 import android.text.TextUtils;
 import android.util.ArrayMap;
+import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
@@ -24,6 +25,7 @@ import cn.walmart.app.wemmodel.GoodsBannerBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.event.AddCartSuccessEvent;
+import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 import cn.walmart.app.wemother.goods.detail.model.EvaluateTag;
 import cn.walmart.app.wemother.goods.detail.model.GoodsDelivery;
@@ -68,6 +70,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
 
 
     public void fetchProductInfo(String productId) {
+        Log.i("aa------","productId=="+productId);
         Disposable subscribe = Observable
                 .zip(
                         getProductDetails(productId).doOnNext(it -> init.setValue(true)).doOnNext(it -> {
@@ -78,6 +81,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             goodsFeature.setValue(mappingFeature(it.getData()));
 
                             paramExtModel.setUpc_name(it.getData().productInfoVO.chineseName);
+                            Log.i("aa------","Upc_name=="+it.getData().productInfoVO.chineseName);
 
 
                         }),
@@ -106,6 +110,8 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                     }
                     productVO.setValue(it.getFirst().productVO);
 
+                    Log.i("aa------","Upc=="+it.getFirst().productVO.code);
+
                     paramExtModel.setUpc(it.getFirst().productVO.code);
 
                     Double hermesPrice=it.getFirst().productVO.hermesPrice;
@@ -119,6 +125,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                         MerchantProductBean.GoodsSerial goodsSerial = it.getFirst().serialList.get(0);
                         paramExtModel.setSpu_id(goodsSerial.spuId);
                         paramExtModel.setSpu_name(goodsSerial.spuName);
+
                     }
 
 
@@ -154,8 +161,8 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                             serial.marketPrice = priceEntity.marketPrice;
                                             serial.hermesPrice = priceEntity.hermesPrice;
                                             serial.stockNum = priceEntity.stockNum.intValue();
-                                            serial.spuId=priceEntity.spuId;
-                                            serial.spuName=priceEntity.spuName;
+//                                            serial.spuId=priceEntity.spuId;
+//                                            serial.spuName=priceEntity.spuName;
                                         });
                                         try {
                                             StandardUI standardUI = new StandardUI();
@@ -398,6 +405,9 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 .flatMap(it -> getCartItem(goodsId).doOnNext(cartItemCount::setValue))
                 .subscribe(result -> {
                     EventBus.getDefault().post(new AddCartSuccessEvent());
+                    CartNumberEvent cartNumberEvent = new CartNumberEvent();
+                    cartNumberEvent.setIds(goodsId);
+                    EventBus.getDefault().post(cartNumberEvent);
 //                    dismissLoading();
                 }, throwable -> {
                     showToast(throwable.getMessage());
@@ -419,7 +429,11 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 bannerBean.isMainPicture = bean.merchantProdMediaList.get(i).isMainPicture;
                 bannerBean.clientType = bean.merchantProdMediaList.get(i).clientType;
                 bannerBean.isVideo = !TextUtils.isEmpty(bean.merchantProdMediaList.get(i).videoUrl);
-                list.add(bannerBean);
+                if (bannerBean.type == 7) {
+                    list.add(0, bannerBean);
+                } else {
+                    list.add(bannerBean);
+                }
             }
         }
         return list;

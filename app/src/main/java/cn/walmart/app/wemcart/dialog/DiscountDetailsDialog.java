@@ -23,14 +23,14 @@ import cn.walmart.app.wemcart.bean.NewCartBean;
 import cn.walmart.app.wemutil.MoneyTextUtils;
 import cn.walmart.app.wemwidget.AppBaseContainer;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-import cn.walmart.app.wemwidget.dialog.NewBaseDialog;
+import cn.walmart.app.wemwidget.dialog.NewBaseBottomDialog;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
 
 /**
  * ClassName: DiscountDetailsDialog
  * Description: 优惠明细
  */
-public class DiscountDetailsDialog extends NewBaseDialog {
+public class DiscountDetailsDialog extends NewBaseBottomDialog {
     private UpdateCallBack callBack;
     private RecyclerView recyclerView;
     private TextView total_price_tv;
@@ -93,6 +93,10 @@ public class DiscountDetailsDialog extends NewBaseDialog {
         WindowManager.LayoutParams params = window.getAttributes();
         params.width = WindowManager.LayoutParams.MATCH_PARENT;
         params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+//
+//        int edgeToEdgeFlags =
+//                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
+//        window.getDecorView().setSystemUiVisibility(edgeToEdgeFlags);
     }
 
 

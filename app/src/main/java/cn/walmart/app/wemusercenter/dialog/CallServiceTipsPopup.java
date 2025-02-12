@@ -2,13 +2,9 @@ package cn.walmart.app.wemusercenter.dialog;
 
 import static com.blankj.utilcode.util.SnackbarUtils.getView;
 
-import static cn.walmart.app.wemutil.ContextUtil.getActivity;
 import static cn.walmart.app.wemutil.PermissionsUtils.callPermissions;
-import static cn.walmart.app.wemutil.PermissionsUtils.necessaryPermissions;
 
 import android.Manifest;
-import android.content.Intent;
-import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
@@ -27,6 +23,7 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.constant.Constant;
 import pub.devrel.easypermissions.EasyPermissions;
 import razerdp.basepopup.BasePopupWindow;
 
@@ -34,6 +31,7 @@ import razerdp.basepopup.BasePopupWindow;
 public class CallServiceTipsPopup extends BasePopupWindow implements EasyPermissions.PermissionCallbacks {
 
     private Fragment context;
+    public TextView tv_call_phone;
 
     public CallServiceTipsPopup(Fragment context) {
         super(context);
@@ -47,21 +45,18 @@ public class CallServiceTipsPopup extends BasePopupWindow implements EasyPermiss
         return createPopupById(R.layout.dialog_service);
     }
 
-    private void initView() {
-        TextView tv_call_phone = findViewById(R.id.tv_call_phone);
+    protected void initView() {
+         tv_call_phone = findViewById(R.id.tv_call_phone);
         TextView cancel = findViewById(R.id.cancel);
-
-
         cancel.setOnClickListener(view -> dismiss());
-
         tv_call_phone.setOnClickListener(v -> {
 
             if (callEnable()) {
-                AppUtil.makeSafePhoneCall(getContext(), "400-079-2999");
+                AppUtil.makeSafePhoneCall(getContext(), Constant.service.HOT_LINE);
             } else {
                 PermissionsUtils.getInstance((context), isSuccess -> {
                     if (isSuccess) {
-                        AppUtil.makeSafePhoneCall(getContext(), "400-079-2999");
+                        AppUtil.makeSafePhoneCall(getContext(), Constant.service.HOT_LINE);
                     }
                 }).showPermissionDialog(PermissionsUtils.PERMISSION_CALL_PHONE);
             }
@@ -106,7 +101,7 @@ public class CallServiceTipsPopup extends BasePopupWindow implements EasyPermiss
     @Override
     public void onPermissionsGranted(int requestCode, @NonNull List<String> perms) {
         Log.e("onPermissions", "CallServiceTipsPopuponPermissionsGranted requestCode=" + requestCode);
-        AppUtil.makeSafePhoneCall(getContext(), "400-079-2999");
+        AppUtil.makeSafePhoneCall(getContext(), Constant.service.HOT_LINE);
     }
 
     @Override
@@ -124,7 +119,7 @@ public class CallServiceTipsPopup extends BasePopupWindow implements EasyPermiss
                     @Override
                     public void onPermissionGranted(PermissionGrantedResponse response) {
                         super.onPermissionGranted(response);
-                        AppUtil.makeSafePhoneCall(getContext(), "400-079-2999");
+                        AppUtil.makeSafePhoneCall(getContext(), Constant.service.HOT_LINE);
                     }
                 }, snackbarOnDeniedPermissionListener))
                 .check();

@@ -7,6 +7,7 @@ public class ResultCode<T> {
     public int code;
 
     private String message;
+    private String errorMessage;
 
     @SerializedName(value = "data", alternate = {"data"})
     public T data;
@@ -29,6 +30,14 @@ public class ResultCode<T> {
 
     public void setMsg(String message) {
         this.message = message;
+    }
+
+    public String getErrorMessage() {
+        return errorMessage;
+    }
+
+    public void setErrorMessage(String errorMessage) {
+        this.errorMessage = errorMessage;
     }
 
     public T getData() {

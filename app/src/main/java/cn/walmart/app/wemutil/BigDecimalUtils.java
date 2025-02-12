@@ -237,13 +237,13 @@ public class BigDecimalUtils {
             DecimalFormat myformat = new DecimalFormat();
             if (text.contains(".")) {
                 if (text.length() > 6) {
-                    myformat.applyPattern("###,###,##0.##");
+                    myformat.applyPattern("########0.##");
                 } else {
                     myformat.applyPattern("##0.##");
                 }
             } else {
                 if (text.length() > 3) {
-                    myformat.applyPattern("###,###,##0");
+                    myformat.applyPattern("########0");
                 } else {
                     return text;
                 }
@@ -260,7 +260,7 @@ public class BigDecimalUtils {
             BigDecimal bigDecimal = new BigDecimal(text);
             DecimalFormat myformat = new DecimalFormat();
             if (text.length() > 6) {
-                myformat.applyPattern("###,###,##0.00");
+                myformat.applyPattern("########0.00");
             } else {
                 myformat.applyPattern("##0.00");
             }
@@ -284,7 +284,7 @@ public class BigDecimalUtils {
             BigDecimal bigDecimal = new BigDecimal(text);
             DecimalFormat myformat = new DecimalFormat();
             if (text.length() > 6) {
-                myformat.applyPattern("###,###,##0.00");
+                myformat.applyPattern("########0.00");
             } else {
                 myformat.applyPattern("##0.00");
             }
@@ -309,7 +309,7 @@ public class BigDecimalUtils {
             BigDecimal bigDecimal = new BigDecimal(text);
             DecimalFormat myformat = new DecimalFormat();
             if (text.length() > 6) {
-                myformat.applyPattern("###,###,##0.00");
+                myformat.applyPattern("########0.00");
             } else {
                 myformat.applyPattern("##0.00");
             }
@@ -338,13 +338,13 @@ public class BigDecimalUtils {
             DecimalFormat myformat = new DecimalFormat();
             if (text.contains(".")) {
                 if (text.length() > 6) {
-                    myformat.applyPattern("###,###,##0.##");
+                    myformat.applyPattern("########0.##");
                 } else {
                     myformat.applyPattern("##0.##");
                 }
             } else {
                 if (text.length() > 3) {
-                    myformat.applyPattern("###,###,##0");
+                    myformat.applyPattern("########0");
                 } else {
                     return replace(text);
                 }

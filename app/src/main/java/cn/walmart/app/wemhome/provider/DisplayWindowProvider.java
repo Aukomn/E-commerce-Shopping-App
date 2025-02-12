@@ -1,9 +1,6 @@
 package cn.walmart.app.wemhome.provider;
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getNearestEven;
-import static cn.walmart.app.wemutil.LinkDataUtil.getLinkPageId;
+import static cn.walmart.app.wemutil.LinkDataUtil.getLinkValue;
 
 import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
@@ -40,9 +37,14 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.youth.banner.Banner;
 import com.youth.banner.adapter.BannerAdapter;
 
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -61,6 +63,8 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ActivityInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemmodel.event.BuriedPointEvent;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.MySpannableString;
@@ -84,8 +88,9 @@ import io.reactivex.schedulers.Schedulers;
  */
 public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
     private final BaseFragment mFragment;
-
     private final List<Banner> bannerList = new ArrayList<>();
+    private Map<Integer,View> childViews = new HashMap<>();
+    private ArrayList<MagicCubeDataBean> pointList = new ArrayList<>();
     private int mPosition;
     private String componentName = "橱窗";
 
@@ -107,6 +112,9 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
     public void convert(@NonNull BaseViewHolderExt holder, PlatformPageMultiItem item, int position) {
         ReleasePageBean.ModuleListBean moduleListBean = item.getModuleListBean();
         TemplateVariableBean templateVariableBean = moduleListBean.getTemplateVariable();
+        if (!EventBus.getDefault().isRegistered(this)){
+            EventBus.getDefault().register(this);
+        }
         if (CmsHomeAdapter.isHttp) {//避免removeItem的时候，接口重复请求
             if (templateVariableBean.getMagicCubes() != null) {
                 //int space8 = ScreenUtil.dp2px(16);
@@ -241,7 +249,8 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         llProvider.removeAllViews();
         //处理数据，大区，数据必须是双的，每个区必须满足最低商品数量，否则整个橱窗组件不显示
         //动态添加view
-        ArrayList<MagicCubeDataBean> pointList = new ArrayList<>();
+        pointList.clear();
+        childViews.clear();
         for (int i = 0; i < map.size(); i++) {
             int pageML = 8;
             int pageMR = 8;
@@ -263,15 +272,18 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 if (goodsSize >= 2) {
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
                     lp.setMargins(pageML, 0, pageMR, 0);
+                    View view = null;
                     if (goodsSize % 2 == 0) {
-                        llProvider.addView(setWindowView2(magicCubes.get(i), moduleData, radiusStyle, radius, i), lp);
+                        view = setWindowView2(magicCubes.get(i), moduleData, radiusStyle, radius, i);
                     } else {//单数,移除最后一个
-                        llProvider.addView(setWindowView2(magicCubes.get(i), moduleData.subList(0, goodsSize - 1), radiusStyle, radius, i), lp);
+                        view = setWindowView2(magicCubes.get(i), moduleData.subList(0, goodsSize - 1), radiusStyle, radius, i);
                     }
+                    llProvider.addView(view, lp);
                     if (magicCubes.get(i).getDataList() != null && magicCubes.get(i).getDataList().size() > 0) {
                         MagicCubeDataBean magic = magicCubes.get(i).getDataList().get(0);
                         magic.setIndex(i);
                         pointList.add(magic);
+                        childViews.put(i,view);
                     }
                 } else {
                     //移除橱窗
@@ -283,15 +295,18 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                     if (goodsSize >= 2) {
                         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
                         lp.setMargins(pageML, 0, pageMR, 0);
+                        View view = null;
                         if (goodsSize % 2 == 0) {
-                            llProvider.addView(setWindowView2(magicCubes.get(i), moduleData, radiusStyle, radius, i), lp);
+                            view = setWindowView2(magicCubes.get(i), moduleData, radiusStyle, radius, i);
                         } else {//单数,移除最后一个
-                            llProvider.addView(setWindowView2(magicCubes.get(i), moduleData.subList(0, goodsSize - 1), radiusStyle, radius, i), lp);
+                            view = setWindowView2(magicCubes.get(i), moduleData.subList(0, goodsSize - 1), radiusStyle, radius, i);
                         }
+                        llProvider.addView(view, lp);
                         if (magicCubes.get(i).getDataList() != null && magicCubes.get(i).getDataList().size() > 0) {
                             MagicCubeDataBean magic = magicCubes.get(i).getDataList().get(0);
                             magic.setIndex(i);
                             pointList.add(magic);
+                            childViews.put(i,view);
                         }
                     } else {
                         //移除橱窗
@@ -302,11 +317,13 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                     if (goodsSize > 0) {
                         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
                         lp.setMargins(pageML, 0, pageMR, 0);
-                        llProvider.addView(setWindowView1(magicCubes.get(i), moduleData, radiusStyle, radius, i), lp);
+                        View view = setWindowView1(magicCubes.get(i), moduleData, radiusStyle, radius, i);
+                        llProvider.addView(view, lp);
                         if (magicCubes.get(i).getDataList() != null && magicCubes.get(i).getDataList().size() > 0) {
                             MagicCubeDataBean magic = magicCubes.get(i).getDataList().get(0);
                             magic.setIndex(i);
                             pointList.add(magic);
+                            childViews.put(i,view);
                         }
                     } else {
                         //移除橱窗
@@ -318,11 +335,13 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 if (goodsSize > 0) {
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
                     lp.setMargins(pageML, 0, pageMR, 0);
-                    llProvider.addView(setWindowView1(magicCubes.get(i), moduleData, radiusStyle, radius, i), lp);
+                    View view = setWindowView1(magicCubes.get(i), moduleData, radiusStyle, radius, i);
+                    llProvider.addView(view, lp);
                     if (magicCubes.get(i).getDataList() != null && magicCubes.get(i).getDataList().size() > 0) {
                         MagicCubeDataBean magic = magicCubes.get(i).getDataList().get(0);
+                        magic.setIndex(i);
                         pointList.add(magic);
-                        addPoint(BuriedPointConstant.type_view, i, magic.getTitleName(), magic.getLink());
+                        childViews.put(i,view);
                     }
                 } else {
                     //移除橱窗
@@ -334,14 +353,37 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         mPosition = position;
         componentName = templateVariableBean.getCustomName();
         for (MagicCubeDataBean magic : pointList){
-            addPoint(BuriedPointConstant.type_view, magic.getIndex(), magic.getTitleName(), magic.getLink());
+            View v = childViews.get(magic.getIndex());
+            if (v != null){
+                int[] location = new int[2];
+                v.getLocationOnScreen(location);
+                if (location[1]>0 && location[1] < ScreenUtils.getScreenHeight()){
+                    addPoint(BuriedPointConstant.type_view, magic.getIndex(), magic.getTitleName(), magic.getLink());
+                    childViews.remove(magic.getIndex());
+                }
+            }
         }
         for (Banner b : bannerList) {
             b.isAutoLoop(true);
             b.start();
         }
     }
-
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void getWindowView(BuriedPointEvent event){
+        if (event.pointType == 0){
+            for (MagicCubeDataBean magic : pointList){
+                View v = childViews.get(magic.getIndex());
+                if (v != null){
+                    int[] location = new int[2];
+                    v.getLocationOnScreen(location);
+                    if (location[1]>0 && location[1] < ScreenUtils.getScreenHeight()){
+                        addPoint(BuriedPointConstant.type_view, magic.getIndex(), magic.getTitleName(), magic.getLink());
+                        childViews.remove(magic.getIndex());
+                    }
+                }
+            }
+        }
+    }
     /**
      * 添加埋点
      */
@@ -355,13 +397,13 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         paramExt.setElement_name(title);
         if (linkBean != null) {
             paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(linkBean));
-            paramExt.setTarget_page_id(LinkDataUtil.getLinkPageId(linkBean));
+            paramExt.setTarget_page_id(LinkDataUtil.getLinkValue(linkBean,"hermesId"));
             if ("1".equals(linkBean.getType())){
                 ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
                 ActivityInfo info = new ActivityInfo();
-                info.setActivity_id(getLinkPageId(linkBean));
-                info.setActivity_name("");
-                info.setActivity_type("1");
+                info.setActivity_id(getLinkValue(linkBean,"hermesId"));
+                info.setActivity_name(getLinkValue(linkBean,"title"));
+                info.setActivity_type(getLinkValue(linkBean,"type"));
                 activityInfos.add(info);
                 paramExt.setActivity_info(activityInfos);
             }
@@ -374,11 +416,16 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             path.referPath = BuriedPointConstantPath.homePage;
             path.referPageName = "首页";
             path.pageName = "装修活动页";
+            path.pageId = BuriedPointUtil.getInstance().getContainerPageId();
+            path.referPageId = BuriedPointUtil.getInstance().getHomePageId();
+            path.pageUrl = "cn.walmart.app.wemhome.HomeContainerFragment";
+            path.referPageUrl="cn.walmart.app.wemhome.PlatformHomeFragment";
         }else {
             path.path = BuriedPointConstantPath.homePage;
             path.pageName = "首页";
+            path.pageId = BuriedPointUtil.getInstance().getHomePageId();
+            path.pageUrl = "cn.walmart.app.wemhome.PlatformHomeFragment";
         }
-        path.pageId = BuriedPointUtil.getInstance().getPageId();
         BuriedPointUtil.getInstance().addPoint(type,
                 type + "_" + BuriedHomeComponent.module_kitchen,
                 paramExt, path);
@@ -453,7 +500,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 tvTitle.setText("");
 //                Glide.with(ivName).load(bean.getImg()).into(ivName);
                 int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.getScreenWidth() / 4;
-                Glide.with(mContext).load(getImageUrl(bean.getImg(), width))
+                Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(bean.getImg()))
                         .apply(new RequestOptions()
                                 .transform(transformation))
                         .into(ivName);
@@ -539,7 +586,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 ivName.setVisibility(View.VISIBLE);
                 tvTitle.setText("");
                 int width = ivName.getWidth() > 0 ? ivName.getWidth() : ScreenUtils.getScreenWidth() / 2;
-                Glide.with(mContext).load(bean.getImg() + getImageWebpUrl() + width)
+                Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(bean.getImg()))
                         .apply(new RequestOptions()
                                 .transform(transformation))
                         .into(ivName);
@@ -673,7 +720,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         public void onBindView(BaseViewHolderExt holder, GoodModuleDataBean.ListObj data, int position, int size) {
             setTextPrice(holder.getView(R.id.tvValue), data.getPrice());
             RatioImageView imageView = holder.getView(R.id.ivImage);
-            Glide.with(mContext).load(data.getPicUrl() + getImageUrl() + getNearestEven(ScreenUtil.dp2px(78))).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView);
+            Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(data.getPicUrl())).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView);
             imageView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -732,8 +779,8 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             RatioImageView imageView2 = holder.getView(R.id.ivImage2);
             setTextPrice(holder.getView(R.id.tvValue1), data.getPrice1());
             setTextPrice(holder.getView(R.id.tvValue2), data.getPrice2());
-            Glide.with(mContext).load(data.getPicUrl1() + getImageUrl() + getNearestEven(ScreenUtil.dp2px(78))).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView1);
-            Glide.with(mContext).load(data.getPicUrl2() + getImageUrl() + getNearestEven(ScreenUtil.dp2px(78))).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView2);
+            Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(data.getPicUrl1())).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView1);
+            Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(data.getPicUrl2())).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView2);
             clItem.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {

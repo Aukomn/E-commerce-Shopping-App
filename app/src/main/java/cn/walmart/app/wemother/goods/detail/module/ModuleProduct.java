@@ -42,6 +42,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -50,6 +51,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.LayoutStandardImageItemBinding;
 import cn.walmart.app.databinding.ModuleProductBinding;
+import cn.walmart.app.wemhome.PlatformHomeFragment;
 import cn.walmart.app.wemmodel.GoodsBannerBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.goods.detail.adapter.BannerMultipleTypesAdapter;
@@ -66,15 +68,17 @@ import cn.walmart.app.wemother.goods.detail.widget.ImageNumIndicator;
 import cn.walmart.app.wemother.goods.detail.widget.StandardBottomSheet;
 import cn.walmart.app.wemother.goods.detail.widget.VideoNumIndicator;
 import cn.walmart.app.wemother.shop.bean.MerchantProductBean;
+import cn.walmart.app.wemusercenter.UserCenterFragment;
 import cn.walmart.app.wemutil.AmountUtil;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.MoneyTextUtils;
 import cn.walmart.app.wemutil.PriceTextUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
-import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.ThreadUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.listener.OnSimplePageChangeListener;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
+import me.yokeyword.fragmentation.ISupportFragment;
 
 public class ModuleProduct {
 
@@ -181,8 +185,10 @@ public class ModuleProduct {
         viewModel.bannerList.observe(fragment, list -> {
             int videoCount = 0;
 
+            list= new ArrayList<>(list.stream().filter(it -> it.type != 8).collect(Collectors.toList()));
+
             for (int i = 0; i < list.size(); i++) {
-                if (list.get(i).type == 7) {
+                if (list.get(i).type == 7 || list.get(i).type == 4) {
                     videoCount++;
                     if (videoStart < 0) {
                         videoStart = i;
@@ -199,10 +205,25 @@ public class ModuleProduct {
             }
 
             maxPictureCount += videoCount;
-
+            ISupportFragment iSupportFragment = fragment.getPreFragment();
+            boolean isMiddle = false;
+            if (iSupportFragment instanceof PlatformHomeFragment || iSupportFragment instanceof UserCenterFragment) {
+                isMiddle = true;
+            }
             Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
-            BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list.stream().limit(maxPictureCount).collect(Collectors.toList()), this::videoFullWindows);
+            List<GoodsBannerBean> goodsBannerBeanList = list.stream().limit(maxPictureCount).collect(Collectors.toList());
+            BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list, this::videoFullWindows, isMiddle);
             banner.setAdapter(adapter);
+
+
+            for (GoodsBannerBean goodsBannerBean : goodsBannerBeanList) {
+                if (goodsBannerBean.type != 7 && goodsBannerBean.type != 4) {
+                    Glide.with(fragment.getContext())
+                            .load(goodsBannerBean.url1300)
+                            .preload();
+                }
+            }
+
 
             banner.removeIndicator();
             if (videoCount > 0) {
@@ -221,20 +242,20 @@ public class ModuleProduct {
                 });
                 banner.setOnBannerListener((data, position) -> {
                     ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
-                    startToImageActivity(new ArrayList<>(newList.stream().limit(maxPictureCount).filter(it -> it.type != 7).collect(Collectors.toList())), position);
+                    startToImageActivity(new ArrayList<>(newList.stream().limit(maxPictureCount).filter(it -> it.type != 7).collect(Collectors.toList())), position - pictureStart);
                 });
                 banner.addOnPageChangeListener(new OnSimplePageChangeListener() {
                     @Override
                     public void onPageSelected(int position) {
                         super.onPageSelected(position);
-                        resetPlayer( adapter, position);
+                        resetPlayer(adapter, position);
                     }
 
                     @Override
                     public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
                         super.onPageScrolled(position, positionOffset, positionOffsetPixels);
                         if (isFirst && position == 0) {
-                            resetPlayer( adapter, position);
+                            resetPlayer(adapter, position);
                         }
 
                     }
@@ -395,7 +416,7 @@ public class ModuleProduct {
                             params.setFlexShrink(0);
                             View view = fragment.getLayoutInflater().inflate(R.layout.promotions_tag_view, binding.flCouponLayout, false);
                             TextView text = view.findViewById(R.id.promotions_text);
-                            text.setText(respCouponTag.getOptionTagList().get(i).getTagDesc());
+                            text.setText(respCouponTag.getOptionTagList().get(i).getFirstLevelTagDesc());
                             if (binding.flCouponLayout.getChildCount() > 0) {
                                 params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_6));
                             }
@@ -419,6 +440,27 @@ public class ModuleProduct {
             if (it == null) return;
             binding.groupStandard.setVisibility(View.VISIBLE);
             binding.tvGoodsStandardSelect.setText(String.format(Locale.getDefault(), "%d款可选", it.main.getList().size()));
+
+            LinearLayoutManager linearLayoutManager= (LinearLayoutManager) binding.recycler.getLayoutManager();
+            int firstVisibleItemPosition = linearLayoutManager.findFirstVisibleItemPosition();
+            View firstVisibleView = linearLayoutManager.findViewByPosition(firstVisibleItemPosition);
+            int topOffset;
+            if (firstVisibleView != null) {
+                topOffset = firstVisibleView.getTop();
+            } else {
+                topOffset = 0;
+            }
+
+            int width = 0;
+            Paint paint = new Paint();
+            paint.setTextSize(binding.tvGoodsStandardTips.getTextSize());
+            float textWidth = paint.measureText(binding.tvGoodsStandardTips.getText().toString());
+            width = (int) ((ScreenUtil.getDisplayWidth() - ScreenUtil.dp2px(22 + 8 + 8 + 5 * 8 + 5 * 2)-textWidth) / 5.8f);
+
+
+            binding.recycler.getLayoutParams().height = width;
+
+            int finalWidth = width;
             BaseQuickAdapter<Standard, BaseViewHolder> adapter = new BaseQuickAdapter<>(R.layout.layout_standard_image_item, it.main.getList()) {
                 @Override
                 protected void convert(@NonNull BaseViewHolder baseViewHolder, Standard item) {
@@ -428,8 +470,13 @@ public class ModuleProduct {
                     } else {
                         binding.getRoot().setBackground(null);
                     }
+
+                    binding.ivImage.getLayoutParams().width = finalWidth;
+                    binding.ivImage.getLayoutParams().height = finalWidth;
+
+
                     Glide.with(binding.ivImage)
-                            .load(item.getImage() + "?eo-img.format=webp&eo-img.resize=w/" + ScreenUtils.dp2px(42))
+                            .load(AppCommonValueUtils.smallWebpImageUrl(item.getImage()))
                             .placeholder(R.drawable.ic_goods_detail_default_svg)
                             .error(R.drawable.ic_goods_detail_default_svg)
                             .transform(new RoundedCorners((int) (4 * binding.ivImage.getResources().getDisplayMetrics().density)))
@@ -437,6 +484,9 @@ public class ModuleProduct {
                 }
             };
             binding.recycler.setAdapter(adapter);
+
+            binding.recycler.post(() -> linearLayoutManager.scrollToPositionWithOffset(firstVisibleItemPosition, topOffset));
+
             adapter.setOnItemClickListener((baseQuickAdapter, view, position) -> {
                 if (viewModel.standardUI.getValue() == null) return;
                 Standard item = ((Standard) baseQuickAdapter.getData().get(position));
@@ -520,7 +570,7 @@ public class ModuleProduct {
     }
 
     private void startToImageActivity(ArrayList<GoodsBannerBean> list, int index) {
-        fragment.start(GoodsImageFragment.newInstance(new ArrayList<>(list.stream().map(it -> it.pictureUrl).limit(maxPictureCount).collect(Collectors.toList())), index));
+        fragment.start(GoodsImageFragment.newInstance(new ArrayList<>(list.stream().map(it -> it.url1300).limit(maxPictureCount).collect(Collectors.toList())), index));
     }
 
 
@@ -600,6 +650,7 @@ public class ModuleProduct {
             isFirst = false;
 
             BannerVideoHolder videoHolder = (BannerVideoHolder) viewHolder;
+            videoHolder.player.setmIfCurrentIsFullscreen(false);
             if (NetworkUtils.isWifiConnected()) {
                 if (videoHolder.player.isNeedMute) {
                     videoHolder.player.stop();

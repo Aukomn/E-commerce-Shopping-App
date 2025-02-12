@@ -1,5 +1,6 @@
 package cn.walmart.app.wemorder.aftersale;
 
+import static cn.walmart.app.wemother.qrcode.fragment.BitmapUtil.decodeUri;
 import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CAMERA;
 
 import android.Manifest;
@@ -10,7 +11,6 @@ import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
@@ -62,7 +62,6 @@ import org.greenrobot.eventbus.ThreadMode;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -428,7 +427,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
                                 .imageEngine(new NewGlideEngine())
                                 .showSingleMediaType(true)
                                 .originalEnable(true)
-                                .maxOriginalSize(1)
+//                                .maxOriginalSize(2)
                                 .autoHideToolbarOnSingleTap(true)
                                 .forResult(Constant.CHOOSE_REQUEST);
                     }else {
@@ -461,7 +460,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
                                                             .imageEngine(new NewGlideEngine())
                                                             .showSingleMediaType(true)
                                                             .originalEnable(true)
-                                                            .maxOriginalSize(1)
+//                                                            .maxOriginalSize(2)
                                                             .autoHideToolbarOnSingleTap(true)
                                                             .forResult(Constant.CHOOSE_REQUEST);
 //
@@ -955,9 +954,9 @@ private List<Uri> mCurrentSelecteduri = new ArrayList<>();//图片集合
                 .flatMap(new Function<Uri, Observable<GetUrlPicBean>>() {
                     @Override
                     public Observable<GetUrlPicBean> apply(Uri uri) throws Exception {
-
-                        final InputStream inputStream = getContext().getContentResolver().openInputStream(uri);
-                        Bitmap bm = BitmapFactory.decodeStream(inputStream);
+                        //final InputStream inputStream = getContext().getContentResolver().openInputStream(uri);
+                        Bitmap bm = decodeUri(requireContext(),uri,800,800);
+                        //Bitmap bm = BitmapFactory.decodeStream(inputStream);
                         String urlType = "";
                         if (uri != null && uri.toString().contains(".")) {
                             urlType = uri.toString().substring(uri.toString().lastIndexOf("."));
@@ -966,11 +965,8 @@ private List<Uri> mCurrentSelecteduri = new ArrayList<>();//图片集合
                         final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
 
                         String str = "data:image/png;base64," + photoBase64;
-                        Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
-
                         HashMap<String, String> map = new HashMap<>();
                         map.put("file", str);
-                        Log.v("accv", "photoBase64==" + photoBase64);
                         return RetrofitClient.getInstance().getNewApiService()
                                 .putStringWithForm(map)
                                 .map(new ResultCodeTransformFunction<>());
@@ -1113,7 +1109,7 @@ private List<Uri> mCurrentSelecteduri = new ArrayList<>();//图片集合
                     .imageEngine(new NewGlideEngine())
                     .showSingleMediaType(true)
                     .originalEnable(true)
-                    .maxOriginalSize(1)
+//                    .maxOriginalSize(2)
                     .autoHideToolbarOnSingleTap(true)
                     .forResult(Constant.CHOOSE_REQUEST);
         }

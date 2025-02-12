@@ -15,6 +15,7 @@ import cn.walmart.app.wemcategory.CategoryBackFragment;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemhome.MsgCentreFragment;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemorder.allorder.fragment.OrderFragment;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
@@ -32,8 +33,10 @@ import cn.walmart.app.wemwidget.RefBean;
  * link跳转动作处理(全局通用)
  */
 public class LinkDataUtil {
-
-
+    private static Path referPath;
+    public static void setReferPath(Path path){
+        referPath = path;
+    }
     public static void setLinkClick(BaseFragment mFragment, LinkBean bean) {
         if (bean == null || bean.getType() == null) return;
         //1:外链 2商品详情 3:搜索 4:站内页 5:搜索 6:营销页 7: null 8：加车商品
@@ -178,7 +181,9 @@ public class LinkDataUtil {
                 mFragment.start(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false, false,"个人中心"));
                 break;
             case "我的钱包":
-                mFragment.start(new MoneyCardFragment());
+                MoneyCardFragment moneyCardFragment = new MoneyCardFragment();
+                moneyCardFragment.setReferPath(referPath);
+                mFragment.start(moneyCardFragment);
                 break;
         }
     }
@@ -255,16 +260,16 @@ public class LinkDataUtil {
         }
         return path;
     }
-    public static String getLinkPageId(LinkBean bean){
+    public static String getLinkValue(LinkBean bean, String key){
         String id = "";
         switch (bean.getType()){
             case "1":
                 String data = bean.getData();
                 if (!TextUtils.isEmpty(data)) {
                     if (data.contains("/pages/activity/lucky-turntable")) {
-                        int hermesIdIndex = data.indexOf("hermesId=");
+                        int hermesIdIndex = data.indexOf(key+"=");
                         if (hermesIdIndex > 0){
-                            String hermesIdStr = data.substring(hermesIdIndex+9);
+                            String hermesIdStr = data.substring(hermesIdIndex+key.length()+1);
                             if (hermesIdStr.contains("&")){
                                 id = hermesIdStr.substring(0,hermesIdStr.indexOf("&"));
                             }else {

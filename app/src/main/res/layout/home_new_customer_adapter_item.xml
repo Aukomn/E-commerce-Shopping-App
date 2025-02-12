@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:clipChildren="false"
         app:cardBackgroundColor="@color/color_white"
-        app:cardCornerRadius="@dimen/dp_12"
+        app:cardCornerRadius="@dimen/dp_8"
         app:cardElevation="@dimen/dp_0"
         app:cardUseCompatPadding="false">
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -49,7 +49,6 @@
                         android:id="@+id/ivIconTL"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_weight="4.5"
                         android:scaleType="fitCenter"
                         android:visibility="gone"
                         tools:visibility="visible"/>
@@ -68,7 +67,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="top|end"
-                        android:scaleType="fitXY"
+                        android:scaleType="fitCenter"
                         android:visibility="gone"
                         tools:visibility="visible"/>
                 </FrameLayout>
@@ -132,15 +131,15 @@
         <TextView
             android:id="@+id/tvGoodsName"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/dp_36"
             android:ellipsize="end"
             android:lines="2"
             android:maxLines="2"
             android:singleLine="false"
             android:textColor="#000000"
-            android:textSize="@dimen/sp_12"
+            android:textSize="@dimen/dp_12"
             android:textStyle="bold"
-            tools:text="新疆库尔香梨单果120g" />
+            tools:text="新疆库尔香梨单果305g" />
 
         <ImageView
             android:id="@+id/iv_new_customer_notice_flag"
@@ -365,7 +364,7 @@
                     android:layout_height="wrap_content"
                     android:text="¥"
                     android:textColor="#ED220B"
-                    android:textSize="@dimen/sp_12"
+                    android:textSize="@dimen/dp_12"
                     android:textStyle="bold" />
 
                 <TextView
@@ -373,7 +372,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="#ED220B"
-                    android:textSize="@dimen/sp_18"
+                    android:textSize="@dimen/dp_18"
                     android:textStyle="bold"
                     tools:text="36.9" />
 

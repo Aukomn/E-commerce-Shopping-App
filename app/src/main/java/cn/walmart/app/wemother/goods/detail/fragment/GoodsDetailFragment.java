@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -16,6 +17,7 @@ import androidx.core.widget.NestedScrollView;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.tabs.TabLayout;
+import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.shuyu.gsyvideoplayer.GSYVideoManager;
 
@@ -62,6 +64,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     private int smoothScrollPosition = -1;
     private boolean isFirst = true;
     private ParamExt paramExt = new ParamExt();
+    private boolean hasUpc;
 
     public static void startFragment(SupportFragment supportFragment, String goodsId) {
         GoodsDetailFragment fragment = new GoodsDetailFragment();
@@ -96,13 +99,17 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 
     private SkeletonScreen skeletonScreen;
 
+    private Handler handler;
+
+    private boolean hasAdd;
+
     //骨架屏
     private void starShimmerLayout() {
 //        StatusTopBar(true);
         skeletonScreen = Skeleton.bind(binding.nestedScrollView)
                 .load(R.layout.layout_goodsdetail_layout_skeleton)
-                .angle(1)
-                .shimmer(true)
+                .angle(0)
+                .shimmer(false)
                 .duration(1200)
                 .color(R.color.color_F3F5F6)
                 .show();
@@ -175,20 +182,24 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         viewModel.fetchProductInfo(getGoodsId());
 
         viewModel.paramEXt.observeForever(paramExt -> {
-            boolean needSend= TextUtils.isEmpty(getParamExt().getUpc());
-            getParamExt().setUpc(paramExt.getUpc());
+            boolean needSend = TextUtils.isEmpty(getParamExt().getUpc());
+            if (!TextUtils.isEmpty(paramExt.getUpc())) {
+                getParamExt().setUpc(paramExt.getUpc());
+            }
             getParamExt().setUpc_name(paramExt.getUpc_name());
-            getParamExt().setUpc_type(paramExt.getUpc_type());
             getParamExt().setUpc_biztype(paramExt.getUpc_biztype());
-            getParamExt().setSpu_id(paramExt.getSpu_id());
+            if (!TextUtils.isEmpty(paramExt.getSpu_id())) {
+                getParamExt().setSpu_id(paramExt.getSpu_id());
+            }
             getParamExt().setSpu_name(paramExt.getSpu_name());
+            getParamExt().setUpc_type(paramExt.getUpc_type());
             getParamExt().setOriginal_price(paramExt.getOriginal_price());
             getParamExt().setCurrent_price(paramExt.getCurrent_price());
 
-            if (needSend){
-                BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), getParamExt());
+            if (needSend && !hasAdd) {
+                hasAdd = true;
+                BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), getNewParamExt());
             }
-
         });
     }
 
@@ -305,13 +316,6 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             } else {
                 startActivity(new Intent(getContext(), LoginActivity.class));
             }
-            getParamExt().setComponent_id("product_details_add_to_cart");
-            getParamExt().setComponent_name("商详页加车");
-
-//            getParamExt().setSpu_id(paramExt.getSpu_id());
-//            getParamExt().setSpu_name(paramExt.getSpu_name());
-
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.name_add_to_cart, BuriedPointConstant.name_add_to_cart, getParamExt(), getPath());
 
         });
         binding.viewCartIcon.setOnClickListener(v -> {
@@ -332,6 +336,21 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onAddCartEvent(AddCartSuccessEvent event) {
         binding.viewCartIcon.startAnimation();
+        ParamExt paramExt1= getNewParamExt();
+        paramExt1.setComponent_id("product_details_add_to_cart");
+        paramExt1.setComponent_name("商详页加车");
+
+//        if (viewModel.standardUI.getValue() != null) {
+//            MerchantProductBean.GoodsSerial goodsSerial = viewModel.standardUI.getValue().getCheckItem();
+//            if (goodsSerial != null) {
+//                getParamExt().setSpu_id(goodsSerial.spuId);
+//                getParamExt().setSpu_name(goodsSerial.spuName);
+//            }
+//        }
+
+
+        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.name_add_to_cart, BuriedPointConstant.name_add_to_cart, paramExt1, getPath());
+
         AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), binding.getRoot(), binding.viewCartIcon);
         addToCartAnimator.startAnimation(
                 binding.btnAddCart,
@@ -390,6 +409,14 @@ public class GoodsDetailFragment extends HyperBaseFragment {
                 .statusBarDarkFont(true)
                 .init();
         GSYVideoManager.onResume();
+        handler = new Handler();
+
+        handler.postDelayed(() -> {
+            if (!hasAdd) {
+                hasAdd = true;
+                BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), null);
+            }
+        }, 500);
 
     }
 
@@ -398,14 +425,19 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         super.onSupportInvisible();
         GSYVideoManager.onPause();
         isFirst = false;
-        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), getParamExt());
+        handler = null;
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), getNewParamExt());
     }
 
     @Override
     public Path getPath() {
-        Path path=super.getPath();
+        Path path = super.getPath();
         path.path = BuriedPointConstantPath.goodsDetail;
-        path.pageId = getGoodsId();
+        if (!TextUtils.isEmpty(getParamExt().getSpu_id())) {
+            path.pageId = getParamExt().getSpu_id();
+        } else if (!TextUtils.isEmpty(getParamExt().getUpc())) {
+            path.pageId = getParamExt().getUpc();
+        }
         path.pageName = "商品详情页";
 
         return path;
@@ -417,6 +449,11 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             paramExt = new ParamExt();
         }
         return paramExt;
+    }
+
+    private ParamExt getNewParamExt() {
+        Gson gson = new Gson();
+        return gson.fromJson(gson.toJson(getParamExt()), ParamExt.class);
     }
 
 

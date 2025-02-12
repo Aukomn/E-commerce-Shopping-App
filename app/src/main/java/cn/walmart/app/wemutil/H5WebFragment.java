@@ -1,5 +1,7 @@
 package cn.walmart.app.wemutil;
 
+import static cn.walmart.app.wemutil.LinkDataUtil.getLinkValue;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Dialog;
@@ -88,6 +90,7 @@ import cn.walmart.app.wemother.pay.PaymentHelper;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
+import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.MyWebView;
 import cn.walmart.app.wemwidget.dialog.AskDialog;
 import cn.walmart.app.wemwidget.dialog.PrivacyBigRoundDialog;
@@ -146,6 +149,15 @@ public class H5WebFragment extends BaseFragment {
             ly_title_bar.setVisibility(View.GONE);
 
             ParamExt paramExt = new ParamExt();
+            activityInfoList.clear();
+            ActivityInfo info = new ActivityInfo();
+            LinkBean linkBean = new LinkBean();
+            linkBean.setType("1");
+            linkBean.setData(url);
+            info.setActivity_id(getLinkValue(linkBean, "hermesId"));
+            info.setActivity_name(getLinkValue(linkBean, "title"));
+            info.setActivity_type(getLinkValue(linkBean, "type"));
+            activityInfoList.add(info);
             paramExt.setActivity_info(activityInfoList);
             paramExt.setPrize_level(StringUtil.isEmpty(prize_level) ? "" : prize_level);
             BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
@@ -409,8 +421,9 @@ public class H5WebFragment extends BaseFragment {
                         showBigRound(url, H5WebFragment.this);
                         break;
                     case JsRO.TYPE_SEND_ACTIVITYINFO:
-                        JSONObject data = result.getData().getJSONObject("prize_level");
-                        prize_level = data.getString("prize_level");
+                        //JSONObject data = result.getData().getJSONObject("prize_level");
+                        JSONObject data = new JSONObject(result.getData(), new String[]{"prize_level", "activity_info"});
+                        prize_level = String.valueOf(data.getInt("prize_level"));
                         if (activityInfoList != null && activityInfoList.size() > 0) {
                             activityInfoList.clear();
                         }
@@ -435,7 +448,7 @@ public class H5WebFragment extends BaseFragment {
         paramExtCoupons.add(paramExtCoupon);
         String strParamExtCoupon = new Gson().toJson(paramExtCoupons);
 
-        start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType, "", strParamExtCoupon));
+        start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType, "", strParamExtCoupon, null));
     }
 
     private void getUT(String callback) {
@@ -553,7 +566,7 @@ public class H5WebFragment extends BaseFragment {
     }
 
     private void sharePic(String picData, String type) {
-        IWXAPI api = WXAPIFactory.createWXAPI(getContext(), Constant.sdk.tencent.WE_CHAT_APP_ID);
+        IWXAPI api = WXAPIFactory.createWXAPI(getContext(), Constant.sdk.tencent.AP_I);
         if (!api.isWXAppInstalled()) {
             showToast("请先安装微信客户端");
             return;
@@ -753,6 +766,9 @@ public class H5WebFragment extends BaseFragment {
         if (url.contains("/pages/activity/lucky-turntable")) {
             ly_title_bar.setVisibility(View.VISIBLE);
         }
+        if (viewModel != null) {
+            viewModel = null;
+        }
     }
 
     public static Map<String, Object> getMapForJson(String jsonStr) {
@@ -873,6 +889,14 @@ public class H5WebFragment extends BaseFragment {
 
     private static PrivacyViewModel viewModel;
 
+    @Override
+    public void onStop() {
+        super.onStop();
+        if (viewModel != null) {
+            viewModel = null;
+        }
+    }
+
     private void showBigRound(String data, BaseFragment fragment) {
         if (viewModel == null) {
             viewModel = new ViewModelProvider(fragment).get(PrivacyViewModel.class);
@@ -926,7 +950,9 @@ public class H5WebFragment extends BaseFragment {
         Path path = super.getPath();
         path.pageUrl = getClass().getName();
         path.path = BuriedPointConstantPath.bigwheel;
-        path.pageId = "";
+        if (activityInfoList != null && !activityInfoList.isEmpty()) {
+            path.pageId = activityInfoList.get(0).getActivity_id();
+        }
         path.pageName = "大转盘活动页";
         return path;
     }

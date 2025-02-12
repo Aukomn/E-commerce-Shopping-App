@@ -340,13 +340,24 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                 if (!TextUtils.isEmpty(data.getMpId())){
                     bean.setId(Long.parseLong(data.getMpId()));
                 }
+                bean.setCode(data.getCode());
                 bean.setFirstName(data.getMpName());
                 bean.setSecondName(data.getSubtitle());
                 if (data.getSellingPoints() != null && data.getSellingPoints().size()>0){
                     bean.setSellingPoints(data.getSellingPoints().get(0));
                 }
                 bean.setDeliveryType(data.getDeliveryType());
-                bean.setPictureUrl(data.getPicUrl());
+                String goodsUrl = "";
+                if (!TextUtils.isEmpty(data.getUrl300x300())){
+                    goodsUrl = data.getUrl300x300();
+                }else if (!TextUtils.isEmpty(data.getUrl600x600())){
+                    goodsUrl = data.getUrl600x600();
+                }else if (!TextUtils.isEmpty(data.getUrl1300x1300())){
+                    goodsUrl = data.getUrl1300x1300();
+                }else {
+                    goodsUrl = data.getPicUrl();
+                }
+                bean.setPictureUrl(goodsUrl);
                 if (!TextUtils.isEmpty(data.getPrice())){
                     bean.setPrice(Double.parseDouble(data.getPrice()));
                 }
@@ -435,10 +446,9 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
 
         if (mGoodsListAdapter == null){
             mCatList.clear();
+            mGoodsListAdapter = new GoodsListItemAdapter();
             if (temp != null){
-                mGoodsListAdapter = new GoodsListItemAdapter(temp.isShowCorner(),temp.isShowHermesLabel(),temp.isShowLinePrice(),temp.getBuyButtonColor());
-            }else {
-                mGoodsListAdapter = new GoodsListItemAdapter();
+                mGoodsListAdapter.setItemShowTabs(temp.isShowCorner(),temp.isShowHermesLabel(),temp.isShowLinePrice(),temp.getBuyButtonColor());
             }
             mGoodsListAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
                 @Override
@@ -454,7 +464,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
                             WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                             int[] rlAddLocation = new int[2];
                             view.getLocationOnScreen(rlAddLocation);
-                            widgetsGoodsCommonsHelper.addCartNew(String.valueOf(bean.getId()), rlAddLocation, bean.isShowNewCustomer() ?"1400":"");
+                            widgetsGoodsCommonsHelper.addCartNew(String.valueOf(bean.getId()), rlAddLocation, bean.isShowNewCustomer() ?"1400":"",false);
                         } else {
                             // 暂时使用 Activity 跳转（Fragment）
                             final Activity activity = App.getInstance().getTopActivity();
@@ -492,11 +502,16 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
             path.referPath = BuriedPointConstantPath.homePage;
             path.referPageName = "首页";
             path.pageName = "装修活动页";
+            path.pageId = BuriedPointUtil.getInstance().getContainerPageId();
+            path.referPageId = BuriedPointUtil.getInstance().getHomePageId();
+            path.pageUrl = "cn.walmart.app.wemhome.HomeContainerFragment";
+            path.referPageUrl="cn.walmart.app.wemhome.PlatformHomeFragment";
         }else {
             path.path = BuriedPointConstantPath.homePage;
             path.pageName = "首页";
+            path.pageId = BuriedPointUtil.getInstance().getHomePageId();
+            path.pageUrl = "cn.walmart.app.wemhome.PlatformHomeFragment";
         }
-        path.pageId = BuriedPointUtil.getInstance().getPageId();
         int[] location = new int[2];
         recommendGoodsRV.getLocationOnScreen(location);
         mGoodsListAdapter.setBuriedPointData(mPosition,componentName,-1,"", path,location[1] < ScreenUtils.getScreenHeight());
@@ -559,7 +574,7 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
         paramExt.setComponent_name(BuriedHomeComponent.module_name_recommend_goods);
         paramExt.setComponent_index(mPosition+1);
         paramExt.setComponent_title(componentName);
-        paramExt.setUpc(bean.getId()+"");
+        paramExt.setUpc(bean.getCode());
         paramExt.setUpc_name(bean.getFirstName());
         paramExt.setUpc_index((index+1)+"");
         int upcType = 1;//上架
@@ -572,8 +587,12 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
         paramExt.setUpc_biztype(bean.getDeliveryType()+"");
         paramExt.setSpu_id(bean.getSpuId());
         paramExt.setSpu_name(bean.getSpuName());
-        paramExt.setOriginal_price(bean.getStrikePrice());
-        paramExt.setCurrent_price(bean.getPrice());
+        if (bean.getStrikePrice() > 0){
+            paramExt.setOriginal_price(bean.getStrikePrice());
+        }
+        if (bean.getPrice() > 0){
+            paramExt.setCurrent_price(bean.getPrice());
+        }
         if (bean.getRecommendService() != null){
             RecommendService rs = new RecommendService();
             rs.setRequest_id(bean.getRecommendService().getRequestId());
@@ -600,11 +619,17 @@ public class GoodsTwoClownProvider extends BaseItemProvider<PlatformPageMultiIte
             path.referPath = BuriedPointConstantPath.homePage;
             path.referPageName = "首页";
             path.pageName = "装修活动页";
+            path.pageId = BuriedPointUtil.getInstance().getContainerPageId();
+            path.referPageId = BuriedPointUtil.getInstance().getHomePageId();
+            path.pageUrl = "cn.walmart.app.wemhome.HomeContainerFragment";
+            path.referPageUrl="cn.walmart.app.wemhome.PlatformHomeFragment";
         }else {
             path.path = BuriedPointConstantPath.homePage;
             path.pageName = "首页";
+            path.pageId = BuriedPointUtil.getInstance().getHomePageId();
+            path.pageUrl = "cn.walmart.app.wemhome.PlatformHomeFragment";
+            path.pageUrl = "cn.walmart.app.wemhome.PlatformHomeFragment";
         }
-        path.pageId = BuriedPointUtil.getInstance().getPageId();
         BuriedPointUtil.getInstance().addPoint(eventType, eventName,
                 paramExt,path);
     }

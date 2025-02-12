@@ -63,6 +63,7 @@ import cn.walmart.app.wemmodel.event.AuthEvent;
 import cn.walmart.app.wemmodel.event.LoginSuccessEvent;
 import cn.walmart.app.wemmodel.event.MoneyCardEvent;
 import cn.walmart.app.wemmodel.event.UserEvent;
+import cn.walmart.app.wemmodel.event.UserInfoSavedEvent;
 import cn.walmart.app.wemother.login.bean.DeviceInfo;
 import cn.walmart.app.wemother.login.bean.EncryptionBean;
 import cn.walmart.app.wemother.login.bean.LoginResult;
@@ -106,6 +107,7 @@ public class LoginActivity extends HyperBaseActivity {
     boolean isFirst = true;
     Path path;
     ParamExt paramExt;
+    String isnew="";
 
 
     @Override
@@ -266,7 +268,7 @@ public class LoginActivity extends HyperBaseActivity {
             showTipsDialog(1);
             return;
         }
-        IWXAPI api = WXAPIFactory.createWXAPI(this, Constant.sdk.tencent.WE_CHAT_APP_ID);
+        IWXAPI api = WXAPIFactory.createWXAPI(this, Constant.sdk.tencent.AP_I);
         if (!api.isWXAppInstalled()) {
             showToast("请先安装微信客户端");
             return;
@@ -333,9 +335,9 @@ public class LoginActivity extends HyperBaseActivity {
                                 ClipboardManagerUtil.clearFirstClipboard(this);
                                 UserInfoBean userInfoBean = getUserInfoBean(phone);
                                 AccountHelper.getInstance().setUserInfo(userInfoBean);
-                                String isnew = result.getData().isNew() ? "yes" : "no";
-                                upLoginEventPoint("success", isnew, null, null);
+                                 isnew = result.getData().isNew() ? "yes" : "no";
                                 EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
+
                             } else {
                                 assert result != null;
 
@@ -478,6 +480,11 @@ public class LoginActivity extends HyperBaseActivity {
         EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGIN));
         setResult(Activity.RESULT_OK);
         finish();
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onUserInfoSaved(UserInfoSavedEvent event) {
+        upLoginEventPoint("success", isnew, null, null);
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -627,8 +634,8 @@ public class LoginActivity extends HyperBaseActivity {
 
     public Observable<WXAccessTokenBean> getToken(String code) {
         String url = "https://api.weixin.qq.com/sns/oauth2/access_token?appid="
-                + Constant.sdk.tencent.WE_CHAT_APP_ID
-                + "&secret=" + Constant.sdk.tencent.WE_CHAT_APPSECRET
+                + Constant.sdk.tencent.AP_I
+                + "&secret=" + Constant.sdk.tencent.ST
                 + "&code=" + code + "&grant_type=authorization_code";
         return RetrofitClient.getInstance()
                 .getNewApiService()
@@ -797,27 +804,22 @@ public class LoginActivity extends HyperBaseActivity {
         textView.setHighlightColor(Color.TRANSPARENT);
     }
 
-    private Path getPath() {
+    @Override
+    public Path getPath() {
         if (path == null) {
-            path = new Path();
+            path=super.getPath();
+            if (path==null){
+                path = new Path();
+            }
             path.pageUrl = getClass().getName(); // 页面路径
             path.path = BuriedPointConstantPath.app_launch; // 页面主路径
             path.pageName = "登录注册页"; // 页面名称
             path.pageId = ""; // 页面ID
-            path.referPageUrl = ""; // 前向页面路径
-            path.referPath = ""; // 前向页面主路径
-            path.referPageName = ""; // 前向页面名称
-            path.referPageId = ""; // 前向页面ID
         }
 
         return path;
     }
 
-
-    private void addResult() {
-        BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.return_status, "return_login_status", getParamExt(), getPath());
-
-    }
 
     private ParamExt getParamExt() {
         if (paramExt == null) {

@@ -23,6 +23,7 @@ import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemcategory.model.CategoryEntity;
 import cn.walmart.app.wemcategory.model.CategoryProductEntity;
@@ -31,8 +32,10 @@ import cn.walmart.app.wemcategory.data.CategoryProductResp;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemcategory.model.SecondaryCategoryEntity;
 import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemwidget.GoodsListItemBean;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -42,9 +45,10 @@ import io.reactivex.schedulers.Schedulers;
 public class CategoryViewModel extends BaseViewModel {
     public final MutableLiveData<CategoryEntity> categoryData = new MutableLiveData<>();
     public final MutableLiveData<SecondaryCategoryEntity> secondaryCategory = new MutableLiveData<>();
-    public final MutableLiveData<List<CategoryProductEntity>> categoryProduct = new MutableLiveData<>(new ArrayList<>());
+    public final MutableLiveData<List<CategoryProductEntity>> categoryProduct = new MutableLiveData<>();
     public final MutableLiveData<Boolean> refreshOrLoadMore = new MutableLiveData<>();
     public final MutableLiveData<String> cartCount = new MutableLiveData<String>();
+    public final MutableLiveData<Map<String,Integer>> cartGoodsCount = new MutableLiveData();
 
     // #0无数据  1有数据，可翻页
     public int isHaveNext = 0;
@@ -73,7 +77,7 @@ public class CategoryViewModel extends BaseViewModel {
                     hideLoading();
                     categoryData.setValue(result.getData());
                 }, throwable -> {
-                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+//                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     hideLoading();
                 });
     }
@@ -118,7 +122,7 @@ public class CategoryViewModel extends BaseViewModel {
                     }
 
                 }, throwable -> {
-                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+//                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     hideLoading();
                     secondaryCategory.postValue(null);
                 });
@@ -171,7 +175,7 @@ public class CategoryViewModel extends BaseViewModel {
                     }
 
                 }, throwable -> {
-                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+//                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     hideLoading();
                     categoryProduct.postValue(null);
                 });
@@ -257,7 +261,7 @@ public class CategoryViewModel extends BaseViewModel {
             hideLoading();
 
         }, throwable -> {
-            ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+//            ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
             hideLoading();
             categoryProduct.setValue(list);
             refreshOrLoadMore.setValue(true);
@@ -397,5 +401,34 @@ public class CategoryViewModel extends BaseViewModel {
                     Log.e("goods", "getCartCount--" + throwable.getMessage());
                 });
 
+    }
+    @SuppressLint("CheckResult")
+    public void getGoodsCount(BaseFragment context,String ids) {
+        if (!AccountHelper.getInstance().isLogin()){
+            return;
+        }
+        String storePositions = ShareInfo.getInstance().getPositioner();
+        try {
+            RetrofitClient.getInstance()
+                    .getNewApiService()
+                    .getCartDetail(1, 1, storePositions, ids)
+                    .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribeOn(Schedulers.io())
+                    .subscribe(result -> {
+                        if (result == null || result.getData() == null) {
+                            LogUtils.d("分类页", "getGoodsCount empty");
+                            return;
+                        }
+                        if (result.isSuccess()){
+                            Map<String, Integer> cartCountMap = result.getData();
+                            cartGoodsCount.postValue(cartCountMap);
+                        }
+                    }, throwable -> {
+                        Log.e("分类页", "获取购物车加购数量失败");
+                    });
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

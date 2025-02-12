@@ -168,7 +168,7 @@ public class MoneyCardFragment extends BaseFragment {
     private MoneyCardDialogCard dialog;
     private BaseFragment mFragment;
     private boolean isFirst;
-
+    private Path referPath;
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_money_card;
@@ -269,7 +269,7 @@ public class MoneyCardFragment extends BaseFragment {
                         paramExtCoupons.add(paramExtCoupon);
                         String strParamExtCoupon = new Gson().toJson(paramExtCoupons);
 
-                        mFragment.start(ImproveOrderFragment.newInstancePromotion(bean.getHermesId(), String.valueOf(bean.getHermesType()),bean.getHermesTitle(), strParamExtCoupon));
+                        mFragment.start(ImproveOrderFragment.newInstancePromotion(bean.getHermesId(), String.valueOf(bean.getHermesType()),bean.getHermesTitle(), strParamExtCoupon,null));
 
                     }
                 }
@@ -518,7 +518,7 @@ public class MoneyCardFragment extends BaseFragment {
     private void showPaymentPopup(List<PayGatewayListBean.PayGatewayList> payWayList, String sessionId,String orderCode,double needPaymentAmount) {
         PayGatewayListBean bean = new PayGatewayListBean();
         bean.setPayGatewayList(payWayList);
-        PaymentMoneyCardPopup mPaymentPopup = new PaymentMoneyCardPopup(getContext(), bean,MoneyCardFragment.this, orderCode, needPaymentAmount + "");
+        PaymentMoneyCardPopup mPaymentPopup = new PaymentMoneyCardPopup(getContext(), bean,MoneyCardFragment.this, orderCode, needPaymentAmount);
         if (!TextUtils.isEmpty(sessionId)){
             mPaymentPopup.setSessionId(sessionId);
         }
@@ -564,11 +564,11 @@ public class MoneyCardFragment extends BaseFragment {
         } else {//status 1，2，3
             ivBg.setImageResource(R.mipmap.bg_money_card_top);
             groupCardHave.setVisibility(View.VISIBLE);
-            tvMoneyCardSlogan.setText("本月还有 " + cardBean.getCanUsedCouponNum() + " 张券可用");
             //顶部优惠券总信息
             String totalMoney = floatToString(cardBean.getTotalMoney());
             String orderMoney = floatToString(cardBean.getOrderMoney());
             if (status == 3) {
+                tvMoneyCardSlogan.setText("超值券包 多用多省");
                 tvHave1.setText("本月最高可省");
                 if (totalMoney.contains(".")) {
                     MySpannableString total = new MySpannableString(getContext(), totalMoney).first(totalMoney.substring(totalMoney.indexOf("."))).size(20);
@@ -577,6 +577,7 @@ public class MoneyCardFragment extends BaseFragment {
                     tvHaveValue.setText(totalMoney);
                 }
             } else {
+                tvMoneyCardSlogan.setText("本月还有 " + cardBean.getCanUsedCouponNum() + " 张券可用");
                 if (cardBean.getOrderMoney() > 0) {
                     tvHave1.setText("本月累计已省");
                     if (orderMoney.contains(".")) {
@@ -874,7 +875,17 @@ public class MoneyCardFragment extends BaseFragment {
         Path path=super.getPath();
         path.path= BuriedPointConstantPath.moneySavingCard; // 页面主路径
         path.pageName="省钱卡详情页"; // 页面名称
-//        path.pageId=""; // 页面ID
-        return super.getPath();
+        path.pageUrl = "cn.walmart.app.wemusercenter.MoneyCardFragment";
+        if (referPath != null){
+            path.referPath = referPath.path;
+            path.referPageUrl = referPath.pageUrl;
+            path.referPageId = referPath.pageId;
+            path.referPageName = referPath.pageName;
+        }
+        return path;
+    }
+
+    public void setReferPath(Path path){
+        referPath = path;
     }
 }

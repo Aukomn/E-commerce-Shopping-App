@@ -198,7 +198,7 @@ public class ImproveViewModel extends BaseViewModel {
                     }
                     params.lastPage();
                 }, throwable -> {
-                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+//                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     if (isLoading) {
                         hideLoading();
                     }

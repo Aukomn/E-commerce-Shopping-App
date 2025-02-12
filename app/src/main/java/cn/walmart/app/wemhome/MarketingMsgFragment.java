@@ -82,6 +82,7 @@ public class MarketingMsgFragment extends BaseMsgFragment {
                 String orderId2 = orderData2[1];
                 linkBean.setData(item.t.h5Url+"?hermesId="+orderId2);
                 linkBean.setType("1");
+                LinkDataUtil.setReferPath(getPath());
                 LinkDataUtil.setLinkClick(MarketingMsgFragment.this, linkBean);
 
                 break;
@@ -96,14 +97,9 @@ public class MarketingMsgFragment extends BaseMsgFragment {
     @Override
     public Path getPath() {
         Path path=super.getPath();
-        path.pageUrl=getClass().getName(); // 页面路径
         path.path= BuriedPointConstantPath.campaignMessage; // 页面主路径
-        path.pageName=getString(R.string.msg_of_order); // 页面名称
+        path.pageName="营销活动"; // 页面名称
         path.pageId=""; // 页面ID
-        path.referPageUrl=""+referPageUrl; // 前向页面路径
-        path.referPath=""+referPath; // 前向页面主路径
-        path.referPageName=""+referPageName; // 前向页面名称
-        path.referPageId=""+referPageId; // 前向页面ID
         return path;
     }
 }

@@ -1,12 +1,13 @@
 package cn.walmart.app.wemwidget;
 
 import androidx.annotation.Nullable;
+
+
 import java.util.List;
 
-import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
-
-public class GoodsListItemBean implements EngineEntity {
+public class GoodsListItemBean {
     private long id;
+    private String code;//upc编码
     private String firstName;
     private String secondName;
     private String pictureUrl;
@@ -37,6 +38,14 @@ public class GoodsListItemBean implements EngineEntity {
 
     public void setSpuId(String spuId) {
         this.spuId = spuId;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
     }
 
     public String getSpuName() {
@@ -215,7 +224,7 @@ public class GoodsListItemBean implements EngineEntity {
         isAddAction = addAction;
     }
 
-    public static class GoodsCouponItemBean{
+    public class GoodsCouponItemBean {
         private long id;
         private int type;
         private String name;

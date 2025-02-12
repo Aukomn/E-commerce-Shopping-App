@@ -1,8 +1,7 @@
 package cn.walmart.app.wemhome.adapter;
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
 import static cn.walmart.app.wemutil.DrawableUtil.setRadiusBackground;
-import static cn.walmart.app.wemutil.LinkDataUtil.getLinkPageId;
+import static cn.walmart.app.wemutil.LinkDataUtil.getLinkValue;
 
 import android.graphics.Color;
 import android.text.TextUtils;
@@ -23,8 +22,8 @@ import cn.walmart.app.wemhome.bean.MainNavAdapterBean;
 import cn.walmart.app.wemmodel.buriedpoint.ActivityInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.LinkDataUtil;
-import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
@@ -84,7 +83,7 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
         if (item.getIcon()!= null && item.getIcon().isEmpty()){
             Glide.with(mContext).load(mContext.getResources().getDrawable(R.drawable.wem_image_product_placeholder)).into(iv);
         }else {
-            Glide.with(mContext).load(item.getIcon() + getImageWebpUrl() + ScreenUtils.dp2px(50)).into(iv);
+            Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(item.getIcon())).into(iv);
         }
         //曝光埋点
         ParamExt paramExt = new ParamExt();
@@ -97,14 +96,14 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
         paramExt.setElement_name(item.getName());
         if (item.getLink()!= null){
             paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(item.getLink()));
-            paramExt.setTarget_page_id(getLinkPageId(item.getLink()));
+            paramExt.setTarget_page_id(getLinkValue(item.getLink(),"hermesId"));
         }
         if (item.getLink() != null && "1".equals(item.getLink().getType())){//目前只有大转盘活动
             ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
             ActivityInfo info = new ActivityInfo();
-            info.setActivity_id(getLinkPageId(item.getLink()));
-            info.setActivity_name("");
-            info.setActivity_type("1");
+            info.setActivity_id(getLinkValue(item.getLink(),"hermesId"));
+            info.setActivity_name(getLinkValue(item.getLink(),"title"));
+            info.setActivity_type(getLinkValue(item.getLink(),"type"));
             activityInfos.add(info);
             paramExt.setActivity_info(activityInfos);
         }

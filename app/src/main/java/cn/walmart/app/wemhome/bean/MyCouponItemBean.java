@@ -10,6 +10,7 @@ public class MyCouponItemBean {
     private List<DataDTO> data;
     private int total;
     private int totalPages;
+    private int nextpage;
     private boolean success;
 
     public String getCode() {
@@ -50,6 +51,14 @@ public class MyCouponItemBean {
 
     public void setTotalPages(int totalPages) {
         this.totalPages = totalPages;
+    }
+
+    public int getNextpage() {
+        return nextpage;
+    }
+
+    public void setNextpage(int nextpage) {
+        this.nextpage = nextpage;
     }
 
     public boolean isSuccess() {

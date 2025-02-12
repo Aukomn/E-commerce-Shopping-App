@@ -1,6 +1,6 @@
 package cn.walmart.app.wemhome.adapter;
 
-import static cn.walmart.app.wemutil.LinkDataUtil.getLinkPageId;
+import static cn.walmart.app.wemutil.LinkDataUtil.getLinkValue;
 
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -63,7 +63,9 @@ public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdap
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(subWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
                 holder.itemView.setLayoutParams(lp);
             }else {
-                space = (screenW - ScreenUtil.dp2px(40f) - (clown * ScreenUtil.dp2px(56f))) / (clown-1);
+                if (clown > 1){
+                    space = (screenW - ScreenUtil.dp2px(40f) - (clown * ScreenUtil.dp2px(56f))) / (clown-1);
+                }
                 int subWidth = ScreenUtil.dp2px(56f) * clown + ScreenUtil.dp2px(24f) + (space * (clown - 1));
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(subWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
                 holder.itemView.setLayoutParams(lp);
@@ -72,9 +74,9 @@ public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdap
 
             MainNavAdapter mAdapter = null;
             if (clown > 4) {
-                mAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav2,0,mPosition,componentName,path);
+                mAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav2,holder.getLayoutPosition()*clown,mPosition,componentName,path);
             } else {
-                mAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav,0,mPosition,componentName,path);
+                mAdapter = new MainNavAdapter(R.layout.wem_item_widgets_main_nav,holder.getLayoutPosition()*clown,mPosition,componentName,path);
             }
             childList.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(12f), space));
             mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
@@ -85,18 +87,20 @@ public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdap
                 paramExt.setComponent_name(BuriedHomeComponent.module_name_nav);
                 paramExt.setComponent_index(mPosition+1);
                 paramExt.setComponent_title(componentName);
-                paramExt.setElement_index(i);
+//                paramExt.setElement_index(i);
+                paramExt.setElement_index(holder.getLayoutPosition()*clown + i +1);
+
                 paramExt.setElement_name(bean.getName());
                 if (bean.getLink()!= null){
                     paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(bean.getLink()));
-                    paramExt.setTarget_page_id(LinkDataUtil.getLinkPageId(bean.getLink()));
+                    paramExt.setTarget_page_id(LinkDataUtil.getLinkValue(bean.getLink(),"hermesId"));
                 }
                 if (bean.getLink() != null && "1".equals(bean.getLink().getType())){
                     ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
                     ActivityInfo info = new ActivityInfo();
-                    info.setActivity_id(getLinkPageId(bean.getLink()));
-                    info.setActivity_name("");
-                    info.setActivity_type("1");
+                    info.setActivity_id(getLinkValue(bean.getLink(),"hermesId"));
+                    info.setActivity_name(getLinkValue(bean.getLink(),"title"));
+                    info.setActivity_type(getLinkValue(bean.getLink(),"type"));
                     activityInfos.add(info);
                     paramExt.setActivity_info(activityInfos);
                 }

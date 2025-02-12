@@ -105,8 +105,8 @@ public class DiyAddressTagDialog extends Dialog {
                     String substring = content.substring(0, 6);
                     et_content.setText(substring);
                     et_content.setSelection(substring.length());
-                    errorTv.setText("最多展示6个字符");
-                    errorTv.setVisibility(View.VISIBLE);
+                    /*errorTv.setText("最多展示6个字符");
+                    errorTv.setVisibility(View.VISIBLE);*/
                 } else {
                     if (!TextUtils.isEmpty(content) && !m.matches()) {
                         errorTv.setText("不可含特殊字符，请重新输入");

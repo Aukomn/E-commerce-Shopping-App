@@ -180,8 +180,8 @@
                             android:layout_marginLeft="@dimen/dp_4"
                             android:layout_toRightOf="@+id/ticket_type"
                             android:text=""
-
-
+                            android:maxLines="1"
+                            android:ellipsize="end"
                             android:textColor="@color/main_tv_color"
                             android:textSize="12sp" />
 

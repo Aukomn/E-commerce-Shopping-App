@@ -405,12 +405,16 @@ public class FileUtil {
     public static byte[] bmpToByteArray(final Bitmap bmp, String urlType) {
         ByteArrayOutputStream output = new ByteArrayOutputStream();
 
+//        int maxSize=512000;
+        int maxSize=2097152;
+
+
         //图片压缩到500kb
         if(!StringUtil.isEmpty(urlType) && ".jpg".equals(urlType)){
             bmp.compress(Bitmap.CompressFormat.JPEG, 100, output);
 
             int options = 100;
-            while (output.toByteArray().length > 512000 && options != 0) {
+            while (output.toByteArray().length > maxSize && options != 0) {
                 output.reset(); //清空output
                 bmp.compress(Bitmap.CompressFormat.JPEG, options, output);//这里压缩options%，把压缩后的数据存放到output中
                 options -= 10;
@@ -420,7 +424,7 @@ public class FileUtil {
             bmp.compress(Bitmap.CompressFormat.PNG, 100, output);
 
             int options = 100;
-            while (output.toByteArray().length > 512000 && options != 0) {
+            while (output.toByteArray().length > maxSize && options != 0) {
                 output.reset(); //清空output
                 bmp.compress(Bitmap.CompressFormat.JPEG, options, output);//这里压缩options%，把压缩后的数据存放到output中
                 options -= 10;

@@ -24,6 +24,8 @@ import com.scwang.smartrefresh.layout.api.RefreshHeader;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.footer.ClassicsFooter;
 
+import java.util.LinkedList;
+
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
 import cn.walmart.app.base.receiver.ApplicationLifecycleListener;
@@ -62,6 +64,10 @@ public class App extends Application {
 
     public Activity getTopActivity() {
         return mListener.getTopActivity();
+    }
+
+    public LinkedList<Activity> getActivityStack(){
+        return mListener.getActivityStack();
     }
 
     /**
@@ -210,6 +216,7 @@ public class App extends Application {
     private void installPoint() {
         String version = CacheUtil.loadPrefsString(this, Constant.prefs.KEY_APP_VERSION, "");
         if (TextUtils.isEmpty(version)) {
+            CacheUtil.savePrefs(this, Constant.prefs.KEY_APP_VERSION, AppUtil.getAppVersionName(this));
             ParamExt paramExt=new ParamExt();
             paramExt.setInstall_type("first");
             BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.app_install
@@ -225,5 +232,4 @@ public class App extends Application {
                     , paramExt, null);
         }
     }
-
 }

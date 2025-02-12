@@ -15,6 +15,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
@@ -121,7 +122,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
     TextView tv_freight;
     View view_lineXX;
     private String ShStoreId;
-    private ConstraintLayout ll_tuikuanYY,ll_tuikuanSM;
+    private LinearLayout ll_tuikuanYY,ll_tuikuanSM;
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_aftersaledetails;
@@ -386,7 +387,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     if (orderdetailreturnBean.getData().getType() == 1) {
                                         ctl_address.setVisibility(View.GONE);
                                     }
-                                    if(orderdetailreturnBean.getData().getType()!=1&& !orderdetailreturnBean.getData().getReturnReason().equals("3009")){
+                                    if(orderdetailreturnBean.getData().getType()!=1&& !"3009".equals(orderdetailreturnBean.getData().getReturnReason())){
                                         Log.d("===ctl_apply==","=="+orderdetailreturnBean.getData().getIsCancel());
                                         if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getIsCancel())&&orderdetailreturnBean.getData().getIsCancel().equals("1")){
                                             ctl_apply.setVisibility(View.GONE);

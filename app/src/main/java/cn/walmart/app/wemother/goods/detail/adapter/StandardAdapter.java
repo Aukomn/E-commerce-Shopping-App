@@ -30,6 +30,7 @@ import cn.walmart.app.wemother.goods.detail.model.StandardStepView;
 import cn.walmart.app.wemother.goods.detail.model.StandardUI;
 import cn.walmart.app.wemother.goods.detail.model.StandardView;
 import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsDetailViewModel;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.ThreadUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.listener.OnSimpleTextWatcher;
@@ -65,7 +66,7 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
                         attrItemBinding.ivStandard.setVisibility(TextUtils.isEmpty(item.getImage()) ? View.GONE : View.VISIBLE);
                         if (!TextUtils.isEmpty(item.getImage())) {
                             Glide.with(attrItemBinding.ivStandard)
-                                    .load(item.getImage())
+                                    .load(AppCommonValueUtils.smallWebpImageUrl(item.getImage()))
                                     .circleCrop()
                                     .into(attrItemBinding.ivStandard);
                             attrItemBinding.rlItem.setPadding(

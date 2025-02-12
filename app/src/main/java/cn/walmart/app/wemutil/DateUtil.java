@@ -310,7 +310,7 @@ public class DateUtil {
             Long min = ((diff / (60 * 1000)) - day * 24 * 60 - hour * 60); //以分钟为单位取整
             Long second = (diff / 1000 - day * 24 * 60 * 60 - hour * 60 * 60 - min * 60);//秒
 
-            return "仅剩" + String.format(Locale.getDefault(), "%02d:%02d:%02d", hour, min, second);
+            return String.format(Locale.getDefault(), "%02d:%02d:%02d", hour, min, second) + "后过期";
         } catch (ParseException e) {
             e.printStackTrace();
         }

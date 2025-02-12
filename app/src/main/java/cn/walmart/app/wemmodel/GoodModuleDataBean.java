@@ -185,6 +185,12 @@ public class GoodModuleDataBean {
         private String mpsId;
         private String pcDetailUrl;
         private String picUrl;
+        private String url300x300;
+        private String url300;
+        private String url600x600;
+        private String url600;
+        private String url1300x1300;
+        private String url1300;
         private String playTime;
         private int positiveRate;
         private String price;
@@ -240,6 +246,54 @@ public class GoodModuleDataBean {
         private String spuId;
         private String spuName;
         private RecommendService recommendService;
+
+        public String getUrl300x300() {
+            return url300x300;
+        }
+
+        public void setUrl300x300(String url300x300) {
+            this.url300x300 = url300x300;
+        }
+
+        public String getUrl600x600() {
+            return url600x600;
+        }
+
+        public void setUrl600x600(String url600x600) {
+            this.url600x600 = url600x600;
+        }
+
+        public String getUrl1300x1300() {
+            return url1300x1300;
+        }
+
+        public void setUrl1300x1300(String url1300x1300) {
+            this.url1300x1300 = url1300x1300;
+        }
+
+        public String getUrl300() {
+            return url300;
+        }
+
+        public void setUrl300(String url300) {
+            this.url300 = url300;
+        }
+
+        public String getUrl600() {
+            return url600;
+        }
+
+        public void setUrl600(String url600) {
+            this.url600 = url600;
+        }
+
+        public String getUrl1300() {
+            return url1300;
+        }
+
+        public void setUrl1300(String url1300) {
+            this.url1300 = url1300;
+        }
 
         public String getSpuId() {
             return spuId;
@@ -823,6 +877,7 @@ public class GoodModuleDataBean {
         public String getPicUrl() {
             return picUrl;
         }
+
 
         public void setPlayTime(String playTime) {
             this.playTime = playTime;

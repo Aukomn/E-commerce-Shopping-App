@@ -47,7 +47,7 @@ public class BuriedPointConstant {
     public static final String name_add_to_cart = "add_to_cart";
 
     // 手动点击搜索 name
-    public static final String name_tap__manual_word_search = "tap__manual_word_search";
+    public static final String name_tap_manual_word_search = "tap_manual_word_search";
     // 联想词曝光 name
     public static final String name_view_sugword_search = "view_sugword_search";
     // 联想词点击 name

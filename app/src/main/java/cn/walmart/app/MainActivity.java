@@ -15,7 +15,9 @@ import androidx.annotation.Nullable;
 import com.chinapay.mobilepayment.global.ResultInfo;
 import com.chinapay.mobilepayment.utils.Utils;
 import com.huawei.hms.framework.common.NetworkUtil;
+import com.igexin.sdk.PushManager;
 import com.tencent.bugly.crashreport.CrashReport;
+import com.zhihu.matisse.Matisse;
 
 import org.greenrobot.eventbus.EventBus;
 import org.json.JSONException;
@@ -34,6 +36,8 @@ import cn.walmart.app.base.receiver.ApplicationLifecycleListener;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemmodel.event.PushEvent;
+import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
+import cn.walmart.app.wemorder.orderbean.LocalMedia;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.ClipboardManagerUtil;
 import cn.walmart.app.wemutil.JiGuangJumpHelper;
@@ -108,9 +112,12 @@ public class MainActivity extends BaseActivity {
         /*String registrationID = JPushInterface.getRegistrationID(this);
         Log.d("极光推送registrationID", registrationID);*/
 //        JPushInterface.setBadgeNumber(this, 0);
-        // 只有在测试环境才打开bugly
-        CrashReport.initCrashReport(this, "2fcd91acd3", true);
-
+        // bugly区分QA和生产环境
+        if (Constant.Env.QA.equals(BuildConfig.FLAVOR)){
+            CrashReport.initCrashReport(this, "2fcd91acd3", true);
+        }else {
+            CrashReport.initCrashReport(this, "4b4bf6c189", true);
+        }
     }
 
     @Override
@@ -189,6 +196,13 @@ public class MainActivity extends BaseActivity {
             final String messageId = getIntent().getStringExtra(PushAction.PUSH_ONLINE_MSG_ID_KEY);
 
             EventBus.getDefault().postSticky(new PushEvent(payload, taskId, messageId));
+
+            int badgeNum = CacheUtil.loadPrefsInt(this, Constant.prefs.KEY_APP_BADGENUM, 0);
+            if (badgeNum > 0) {
+                badgeNum -= 1;
+                CacheUtil.savePrefs(this, Constant.prefs.KEY_APP_BADGENUM, badgeNum);
+                PushManager.getInstance().setBadgeNum(this, badgeNum);
+            }
         }
     }
 
@@ -201,22 +215,22 @@ public class MainActivity extends BaseActivity {
         if (data == null || data.getExtras() == null) {
             return;
         }
-//        if (requestCode == Constant.CHOOSE_REQUEST) {
-//            ImageLocalMedia imageLocalMedia = new ImageLocalMedia(true);
-//            List<LocalMedia> localList = new ArrayList<>();
-//            mCurrentSelectedPath = Matisse.obtainPathResult(data);
-//            mCurrentSelecteduri = Matisse.obtainResult(data);
-//            Log.d("====回掉==", "=222=" + mCurrentSelecteduri.size());
-//            for (Uri uripath : mCurrentSelecteduri) {
-//                LocalMedia localMedia = new LocalMedia();
-//                localMedia.setUriPath(uripath);
-//                localMedia.setPath(uripath.getPath());
-//                localList.add(localMedia);
-//            }
-//            imageLocalMedia.setSelectList(localList);
-//            EventBus.getDefault().post(imageLocalMedia);
-//
-//        }
+        if (requestCode == Constant.CHOOSE_REQUEST) {
+            ImageLocalMedia imageLocalMedia = new ImageLocalMedia(true);
+            List<LocalMedia> localList = new ArrayList<>();
+            mCurrentSelectedPath = Matisse.obtainPathResult(data);
+            mCurrentSelecteduri = Matisse.obtainResult(data);
+            Log.d("====回掉==", "=222=" + mCurrentSelecteduri.size());
+            for (Uri uripath : mCurrentSelecteduri) {
+                LocalMedia localMedia = new LocalMedia();
+                localMedia.setUriPath(uripath);
+                localMedia.setPath(uripath.getPath());
+                localList.add(localMedia);
+            }
+            imageLocalMedia.setSelectList(localList);
+            EventBus.getDefault().post(imageLocalMedia);
+
+        }
 
         String pay_result = data.getExtras().getString("pay_result");
         if ("success".equalsIgnoreCase(pay_result)) {

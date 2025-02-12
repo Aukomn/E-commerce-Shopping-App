@@ -93,7 +93,10 @@ public class DeviceUtil {
     public static String getDeviceId(Context context) {
         String deviceIdKey = "deviceIdKey";
         @SuppressLint("HardwareIds")
-        String deviceId = Settings.Secure.getString(context.getContentResolver(), Settings.Secure.ANDROID_ID);
+        String deviceId = "";
+        if (context != null && context.getContentResolver() != null) {
+            deviceId = Settings.Secure.getString(context.getContentResolver(), Settings.Secure.ANDROID_ID);
+        }
         if (TextUtils.isEmpty(deviceId)) {
             SharedPreferences sp = context.getSharedPreferences("SHARE_NAME", Context.MODE_PRIVATE);
             deviceId = sp.getString(deviceIdKey, "");

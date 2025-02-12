@@ -122,7 +122,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     TabAdapterStyle2 mAdapter;  //  tab页签对应adapter
 
     private BaseViewHolderExt mhelper;
-    private final BaseFragment mFragment;
+    private BaseFragment mFragment;
     CmsHomeAdapter cmsHomeAdapter;
     //页签挂件id
     long tabId;
@@ -390,12 +390,12 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             for (int i = 0; i < allCate.size(); i++) {
                 final ThreeColumnsTitle cateInfo = allCate.get(i);
                 String title = cateInfo.getTitle();
-                if (cate.getTitle().equals(title)) {
+                if (cate.getTitle().equals(title) && cate.getPic().equals(cateInfo.getPic())) {
                     cmsHomeAdapter.setDefaultTab(i);
-                    cateInfo.setCheck(true);
                     if (i == curTabPos) {
                         return;
                     }
+                    cateInfo.setCheck(true);
                     switchTab(i);
                     long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
                     LogUtils.d(TAG, "moduleId==" + moduleId);
@@ -436,6 +436,10 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         mPageNum = 1;
         canLoadMore = false;
         smoothScrollToPos(index);
+        TemplateVariableBean temp = tabs.get(curTabPos).getModules().get(0).getTemplateVariable();
+        if (temp != null){
+            mGoodsListAdapter.setItemShowTabs(temp.isShowCorner(),temp.isShowHermesLabel(),temp.isShowLinePrice(),temp.getBuyButtonColor());
+        }
         /*showHermesLabel = tabs.get(index).getModules().get(0).getTemplateVariable().isShowHermesLabel();
         showCorner = tabs.get(index).getModules().get(0).getTemplateVariable().isShowCorner();
         showLinePrice = tabs.get(index).getModules().get(0).getTemplateVariable().isShowLinePrice();*/
@@ -478,11 +482,14 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                             canLoadMore = result.isHasMore();
                             if (mPageNum == 1 && mGoodsListAdapter != null) {
                                 mGoodsListAdapter.setNewData(null);
-                                mGoodsListAdapter.setEmptyView(R.layout.view_empty_list, recommendGoodsRV);
-                                mGoodsListAdapter.getEmptyView().findViewById(R.id.noDataLayout).setVisibility(View.VISIBLE);
+                                if (!canLoadMore){
+                                    mGoodsListAdapter.setEmptyView(R.layout.view_empty_list, recommendGoodsRV);
+                                    mGoodsListAdapter.getEmptyView().findViewById(R.id.noDataLayout).setVisibility(View.VISIBLE);
+                                }
                             }
                             if (canLoadMore){
                                 mPageNum++;
+                                load();
                             }
                             return;
                         }
@@ -617,7 +624,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         }
     }
 
-    private void setMultiItem2(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj,TemplateVariableBean temp) {
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void setMultiItem2(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj, TemplateVariableBean temp) {
         if (isGetGoods) {
             return;
         }
@@ -629,13 +637,24 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 if (!TextUtils.isEmpty(data.getMpId())) {
                     bean.setId(Long.parseLong(data.getMpId()));
                 }
+                bean.setCode(data.getCode());
                 bean.setFirstName(data.getMpName());
                 bean.setSecondName(data.getSubtitle());
                 if (data.getSellingPoints() != null && data.getSellingPoints().size()>0){
                     bean.setSellingPoints(data.getSellingPoints().get(0));
                 }
                 bean.setDeliveryType(data.getDeliveryType());
-                bean.setPictureUrl(data.getPicUrl());
+                String goodsUrl = "";
+                if (!TextUtils.isEmpty(data.getUrl300x300())){
+                    goodsUrl = data.getUrl300x300();
+                }else if (!TextUtils.isEmpty(data.getUrl600x600())){
+                    goodsUrl = data.getUrl600x600();
+                }else if (!TextUtils.isEmpty(data.getUrl1300x1300())){
+                    goodsUrl = data.getUrl1300x1300();
+                }else {
+                    goodsUrl = data.getPicUrl();
+                }
+                bean.setPictureUrl(goodsUrl);
                 if (!TextUtils.isEmpty(data.getPrice())) {
                     bean.setPrice(Double.parseDouble(data.getPrice()));
                 }
@@ -732,10 +751,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
         if (mGoodsListAdapter == null) {
             mCatList.clear();
+            mGoodsListAdapter = new GoodsListItemAdapter();
             if (temp != null){
-                mGoodsListAdapter = new GoodsListItemAdapter(temp.isShowCorner(),temp.isShowHermesLabel(),temp.isShowLinePrice(),temp.getBuyButtonColor());
-            }else {
-                mGoodsListAdapter = new GoodsListItemAdapter();
+                mGoodsListAdapter.setItemShowTabs(temp.isShowCorner(),temp.isShowHermesLabel(),temp.isShowLinePrice(),temp.getBuyButtonColor());
             }
             mGoodsListAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
                 @Override
@@ -752,7 +770,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                 WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                                 int[] rlAddLocation = new int[2];
                                 view.getLocationOnScreen(rlAddLocation);
-                                widgetsGoodsCommonsHelper.addCartNew(String.valueOf(bean.getId()), rlAddLocation, bean.isShowNewCustomer() ? "1400" : "");
+                                widgetsGoodsCommonsHelper.addCartNew(String.valueOf(bean.getId()), rlAddLocation, bean.isShowNewCustomer() ? "1400" : "",false);
                             } else {
                                 // 暂时使用 Activity 跳转（Fragment）
                                 final Activity activity = App.getInstance().getTopActivity();
@@ -798,11 +816,13 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             path.referPath = BuriedPointConstantPath.homePage;
             path.referPageName = "首页";
             path.pageName = "装修活动页";
+            path.pageId = BuriedPointUtil.getInstance().getContainerPageId();
+            path.referPageId = BuriedPointUtil.getInstance().getHomePageId();
         }else {
             path.path = BuriedPointConstantPath.homePage;
             path.pageName = "首页";
+            path.pageId = BuriedPointUtil.getInstance().getHomePageId();
         }
-        path.pageId = BuriedPointUtil.getInstance().getPageId();
         int[] location = new int[2];
         recommendGoodsRV.getLocationOnScreen(location);
         mGoodsListAdapter.setBuriedPointData(mPosition,componentName,curTabPos,tabs.get(curTabPos).getTitle(), path,location[1] < ScreenUtils.getScreenHeight());
@@ -825,6 +845,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             }
             mGoodsListAdapter.loadMoreEnd(true);
             endView.setVisibility(View.GONE);
+            if (mGoodsListAdapter.getData().size() < 2){
+                load();
+            }
         } else {
             mGoodsListAdapter.loadMoreEnd(true);
             if (isLastWidgets){
@@ -865,7 +888,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         paramExt.setComponent_title(componentName);
         paramExt.setTab_1(tabs.get(curTabPos).getTitle());
         paramExt.setTab_1_index(curTabPos+1);
-        paramExt.setUpc(bean.getId()+"");
+        paramExt.setUpc(bean.getCode());
         paramExt.setUpc_name(bean.getFirstName());
         paramExt.setUpc_index((index+1)+"");
         int upcType = 1;//上架
@@ -878,8 +901,12 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         paramExt.setUpc_biztype(bean.getDeliveryType()+"");
         paramExt.setSpu_id(bean.getSpuId());
         paramExt.setSpu_name(bean.getSpuName());
-        paramExt.setOriginal_price(bean.getStrikePrice());
-        paramExt.setCurrent_price(bean.getPrice());
+        if (bean.getStrikePrice() > 0){
+            paramExt.setOriginal_price(bean.getStrikePrice());
+        }
+        if (bean.getPrice() > 0){
+            paramExt.setCurrent_price(bean.getPrice());
+        }
         if (bean.getRecommendService() != null){
             RecommendService rs = new RecommendService();
             rs.setRequest_id(bean.getRecommendService().getRequestId());
@@ -906,11 +933,15 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             path.referPath = BuriedPointConstantPath.homePage;
             path.referPageName = "首页";
             path.pageName = "装修活动页";
+            path.pageId = BuriedPointUtil.getInstance().getContainerPageId();
+            path.referPageId = BuriedPointUtil.getInstance().getHomePageId();
+            path.pageUrl = "cn.walmart.app.wemhome.HomeContainerFragment";
+            path.referPageUrl="cn.walmart.app.wemhome.PlatformHomeFragment";
         }else {
             path.path = BuriedPointConstantPath.homePage;
             path.pageName = "首页";
+            path.pageId = BuriedPointUtil.getInstance().getHomePageId();
         }
-        path.pageId = BuriedPointUtil.getInstance().getPageId();
         BuriedPointUtil.getInstance().addPoint(eventType, eventName,
                 paramExt,path);
     }

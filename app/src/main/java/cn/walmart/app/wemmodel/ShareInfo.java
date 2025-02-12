@@ -168,7 +168,10 @@ public class ShareInfo {
     public String getAddress(boolean needDetailAddress) {
         if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
             String detail = mAddressInfo.deliveryAddressInfo.detailAddress;
-            if (detail != null) {
+            if (!needDetailAddress){
+                detail = mAddressInfo.deliveryAddressInfo.detailAddress.replace(mAddressInfo.deliveryAddressInfo.exactAddressNew,"");
+            }
+            /*if (detail != null) {
                 String[] arrs = detail.split(" ");
                 if (arrs.length >= 3) {
                     if (needDetailAddress) {
@@ -183,7 +186,7 @@ public class ShareInfo {
                         detail = arrs[0];
                     }
                 }
-            }
+            }*/
             return TextUtils.isEmpty(detail) ? "未获取到地址" : detail;
         } else if (mLocationAddressInfo != null) {
             return mLocationAddressInfo.address;

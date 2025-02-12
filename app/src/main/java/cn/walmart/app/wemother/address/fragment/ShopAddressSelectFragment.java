@@ -439,8 +439,10 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         if (addressInfo != null && addressInfo.deliveryAddressInfo != null) {
             ll_delivery_info.setVisibility(View.VISIBLE);
             tv_address_name.setText(addressInfo.deliveryAddressInfo.userName);
-            String phoneNumber = addressInfo.deliveryAddressInfo.mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
-            tv_address_mobile.setText(phoneNumber);
+            if (!TextUtils.isEmpty(addressInfo.deliveryAddressInfo.mobile)){
+                String phoneNumber = addressInfo.deliveryAddressInfo.mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+                tv_address_mobile.setText(phoneNumber);
+            }
         } else {
             ll_delivery_info.setVisibility(View.GONE);
         }
@@ -718,18 +720,20 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             TextView mAddressTextView = helper.getView(R.id.address);
             String detail = "";
             if (!TextUtils.isEmpty(item.getDetailAddress())) {
-                detail = getShortDetailAddress(item.getDetailAddress());
+                /*detail = getShortDetailAddress(item.getDetailAddress());
                 if (TextUtils.isEmpty(detail) && !TextUtils.isEmpty(item.getExactAddress())) {
                     detail = getShortDetailAddress(item.getExactAddress());
                 }
                 if (TextUtils.isEmpty(detail)) {
                     detail = item.getDetailAddress();
-                }
+                }*/
+                detail = item.getDetailAddress();
             } else if (!TextUtils.isEmpty(item.getExactAddress())) {
-                detail = getShortDetailAddress(item.getExactAddress());
+                /*detail = getShortDetailAddress(item.getExactAddress());
                 if (TextUtils.isEmpty(detail)) {
                     detail = item.getExactAddress();
-                }
+                }*/
+                detail = item.getExactAddress();
             }
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
             if (item.getIsDefault() == 1) {
@@ -749,10 +753,11 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             }
             spannableStringBuilder.append(detail);
             mAddressTextView.setText(spannableStringBuilder);
-
-            String phoneNumber = item.getMobile().replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+            if (!TextUtils.isEmpty(item.getMobile())){
+                String phoneNumber = item.getMobile().replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+                helper.setText(R.id.mobile, phoneNumber);
+            }
             helper.setText(R.id.name, item.getUserName())
-                    .setText(R.id.mobile, phoneNumber)
                     .addOnClickListener(R.id.edit);
         }
 

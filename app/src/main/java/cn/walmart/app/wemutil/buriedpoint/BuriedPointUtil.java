@@ -81,8 +81,8 @@ public class BuriedPointUtil {
     private final HashMap<String, HashSet<String>> history = new HashMap<>();
 
     private long pageViewTime = 0;//浏览页面开始时间毫秒数
-    private String pageId = "";//仅首页使用，page_id
-    private String referPageId = "";//仅首页使用，referPage_id
+    private String homePageId = "";//首页pageId
+    private String containerPageId = "";//营销页pageId
 
     private final Gson gson = new Gson();
 
@@ -280,6 +280,8 @@ public class BuriedPointUtil {
                 BuriedPoint buriedPoint;
                 while ((line = reader.readLine()) != null) {
                     buriedPoint = gson.fromJson(line, BuriedPoint.class);
+                    Log.e("aa----", "读取: " + gson.toJson(buriedPoint));
+
                     pointList.add(buriedPoint);
                 }
                 reader.close();
@@ -340,7 +342,7 @@ public class BuriedPointUtil {
     private boolean isErrorPoint(BuriedPoint buriedPoint) {
         if (buriedPoint.paramExt != null
                 && buriedPoint.paramExt.getStay_time() != null
-                && buriedPoint.paramExt.getStay_time() == 0) {
+                && buriedPoint.paramExt.getStay_time().equals("0")) {
             return true;
         }
         return false;
@@ -449,19 +451,19 @@ public class BuriedPointUtil {
         }
     }
 
-    public String getPageId() {
-        return pageId;
+    public String getHomePageId() {
+        return homePageId;
     }
 
-    public void setPageId(String pageId) {
-        this.pageId = pageId;
+    public void setHomePageId(String homePageId) {
+        this.homePageId = homePageId;
     }
 
-    public String getReferPageId() {
-        return referPageId;
+    public String getContainerPageId() {
+        return containerPageId;
     }
 
-    public void setReferPageId(String referPageId) {
-        this.referPageId = referPageId;
+    public void setContainerPageId(String containerPageId) {
+        this.containerPageId = containerPageId;
     }
 }

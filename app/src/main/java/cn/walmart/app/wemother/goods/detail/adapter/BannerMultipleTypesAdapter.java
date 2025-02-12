@@ -1,7 +1,6 @@
 package cn.walmart.app.wemother.goods.detail.adapter;
 
 import android.content.Context;
-import android.os.Build;
 import android.util.SparseArray;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -16,7 +15,6 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemmodel.GoodsBannerBean;
-import cn.walmart.app.wemutil.ScreenUtils;
 
 
 public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, RecyclerView.ViewHolder> {
@@ -25,17 +23,19 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
     private final SparseArray<RecyclerView.ViewHolder> vHMap = new SparseArray<>();
     private final List<GoodsBannerBean> list;
     private final OnVideoClickListener fullWindowsListener;
+    private boolean isMiddle;
 
-    public BannerMultipleTypesAdapter(Context context, List<GoodsBannerBean> list, OnVideoClickListener fullWindowsListener) {
+    public BannerMultipleTypesAdapter(Context context, List<GoodsBannerBean> list, OnVideoClickListener fullWindowsListener, boolean isMiddle) {
         super(list);
         this.list = list;
         this.context = context;
         this.fullWindowsListener = fullWindowsListener;
+        this.isMiddle = isMiddle;
     }
 
     @Override
     public RecyclerView.ViewHolder onCreateHolder(ViewGroup parent, int viewType) {
-        if (viewType == 7) {
+        if (viewType == 7 || viewType == 4) {
             return new BannerVideoHolder(BannerUtils.getView(parent, R.layout.banner_video));
         }
         return new BannerImageHolder(BannerUtils.getView(parent, R.layout.banner_image));
@@ -48,31 +48,40 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
 
     @Override
     public void onBindView(RecyclerView.ViewHolder holder, GoodsBannerBean data, int position, int size) {
-        if (holder.getItemViewType() == 7) {
+        if (holder.getItemViewType() == 7 || holder.getItemViewType() == 4) {
             BannerVideoHolder videoHolder = (BannerVideoHolder) holder;
-            videoHolder.player.setUp(data.pictureUrl, true, null);
+            videoHolder.player.setUp(data.url1300, true, null);
 
             ImageView imageView = new ImageView(context);
-            Glide.with(imageView).load(data.pictureUrl).centerCrop().into(imageView);
+            Glide.with(imageView).load(data.url1300).centerCrop().into(imageView);
             videoHolder.player.setThumbImageView(imageView);
             imageView.setOnClickListener(v -> {
                 fullWindowsListener.click(data.pictureUrl);
             });
             vHMap.append(position, videoHolder);
         } else {
-            String format;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                format = "AVIF";
-            } else {
-                format = "webp";
-            }
             BannerImageHolder imageHolder = (BannerImageHolder) holder;
-            Glide.with(imageHolder.imageView)
-                    .load(data.pictureUrl+"?eo-img.format=" + format + "&eo-img.resize=w/" + ScreenUtils.getScreenWidthNew())
-                    .placeholder(R.drawable.ic_goods_detail_default_svg)
-                    .error(R.drawable.ic_goods_detail_default_svg)
-                    .centerCrop()
-                    .into(imageHolder.imageView);
+            if (position == 0) {
+                Glide.with(imageHolder.imageView)
+                        .load(data.url1300)
+                        .error(R.drawable.ic_goods_detail_default_svg)
+                        .centerCrop()
+                        .thumbnail(Glide.with(imageHolder.imageView)
+                                .load(isMiddle ? data.url600 : data.url300)
+                        ) // 加载缩略图
+                        .into(imageHolder.imageView);
+
+
+                ;
+            } else {
+                Glide.with(imageHolder.imageView)
+                        .load(data.url1300)
+                        .placeholder(R.drawable.ic_goods_detail_default_svg)
+                        .error(R.drawable.ic_goods_detail_default_svg)
+                        .centerCrop()
+                        .into(imageHolder.imageView);
+            }
+
 
             vHMap.append(position, imageHolder);
         }

@@ -94,6 +94,7 @@ import cn.walmart.app.wemother.login.bean.UserInfoBean;
 import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
 import cn.walmart.app.wemusercenter.about.fragment.AboutFragment;
 import cn.walmart.app.wemusercenter.about.fragment.CardRechargeFragment;
+import cn.walmart.app.wemusercenter.adapter.UserCenterGoodsItemAdapter;
 import cn.walmart.app.wemusercenter.adapter.UserCenterNoticeAdAdapter;
 import cn.walmart.app.wemusercenter.adapter.UserMoneyCardListAdapter;
 import cn.walmart.app.wemusercenter.dialog.CallServiceTipsPopup;
@@ -114,14 +115,14 @@ import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemwidget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.RefBean;
-import cn.walmart.app.home.decoration.widget.StaggeredDividerItemDecoration;
-import cn.walmart.app.wemwidget.adapter.GoodsListItemAdapter;
+import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemwidget.indicator.MyRectangleIndicator;
 import cn.walmart.app.wemwidget.recyclerview.CategoryRefreshNextFooter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -230,13 +231,13 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
     private final HashMap<String, Boolean> flagCartFlagMap = new LinkedHashMap<>();
     private int round = 0;//轮询次数
 
-    private GoodsListItemAdapter mGoodsListAdapter;
+    private UserCenterGoodsItemAdapter mGoodsListAdapter;
     private StaggeredGridLayoutManager layoutManager;
     CmsHomeAdapter cmsHomeAdapter;
     private boolean canLoadMore;
     private CallServiceTipsPopup placementLocationTipsPopup;
 
-    private boolean isFirst=true;
+    private boolean isFirst = true;
 
     @OnClick({R.id.iv_message,
             R.id.my_orderbt, R.id.ly_pre_payment, R.id.clCardView,
@@ -318,7 +319,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
             case R.id.ly_card:
                 if (AccountHelper.getInstance().isLogin()) {
                     new PromptNewPopup(getContext())
-                            .setContent("请前往【微信小程序-沃尔玛卡包】管理或绑定礼品卡")
+                            .setContent("请到【微信小程序-沃尔玛卡包】管理或绑定")
                             .setRightText("我知道了")
                             .showPopupWindow();
                 } else {
@@ -334,11 +335,24 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
 //                serviceDialog.show();
                 break;
             case R.id.clCardView:
-                ((SupportFragment) getParentFragment()).start(new MoneyCardFragment());
-                ticketRecycler.scrollToPosition(0);
+                goToMoneyCardPage();
                 break;
 
         }
+    }
+
+    private long mLastTouchTime;
+
+    private void goToMoneyCardPage() {
+        MoneyCardFragment moneyCardFragment = new MoneyCardFragment();
+        moneyCardFragment.setReferPath(getPath());
+        long time = System.currentTimeMillis();
+        if (time - mLastTouchTime < 2000) {
+            return;
+        }
+        mLastTouchTime = time;
+        ((SupportFragment) getParentFragment()).start(moneyCardFragment);
+        ticketRecycler.scrollToPosition(0);
     }
 
     @Override
@@ -391,7 +405,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
 
     private void initRecycler() {
         mCatList.clear();
-        mGoodsListAdapter = new GoodsListItemAdapter();
+        mGoodsListAdapter = new UserCenterGoodsItemAdapter();
         mGoodsListAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
             @Override
             public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
@@ -406,7 +420,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                             WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper((BaseFragment) getParentFragment());
                             int[] rlAddLocation = new int[2];
                             view.getLocationOnScreen(rlAddLocation);
-                            widgetsGoodsCommonsHelper.addCartNew(String.valueOf(bean.getId()), rlAddLocation, bean.isShowNewCustomer() ? "1400" : "");
+                            widgetsGoodsCommonsHelper.addCartNew(String.valueOf(bean.getId()), rlAddLocation, bean.isShowNewCustomer() ? "1400" : "", false);
                         } else {
                             // 暂时使用 Activity 跳转（Fragment）
                             final Activity activity = App.getInstance().getTopActivity();
@@ -537,18 +551,18 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
 //                                if (jsonLinkObject.has("ref") && !StringUtil.isEmpty(jsonLinkObject.getString("ref")) && !jsonLinkObject.getString("ref").equals("[]")) {//后台返回ref 有时候是""
 //                                    pictureListBeans.add(gson.fromJson(pic, PictureListBean.class));
 //                                } else {
-                                    PictureListBean item = new PictureListBean();
-                                    LinkBean linkBean = new LinkBean();
-                                    item.setImgSrc(jsonObject.has("imgSrc") ? jsonObject.getString("imgSrc") : "");
-                                    linkBean.setData(jsonLinkObject.has("data") ? jsonLinkObject.getString("data") : "");
-                                    linkBean.setType(jsonLinkObject.has("type") ? jsonLinkObject.getString("type") : "");
-                                    List<RefBean> ref = new ArrayList<>();
-                                    if (jsonLinkObject.has("ref") && !StringUtil.isEmpty(jsonLinkObject.getString("ref")) && !jsonLinkObject.getString("ref").equals("[]")) {
-                                        ref =  JSON.parseArray(jsonLinkObject.getString("ref"),RefBean.class);
-                                    }
-                                    linkBean.setRef(ref);
-                                    item.setLink(linkBean);
-                                    pictureListBeans.add(item);
+                                PictureListBean item = new PictureListBean();
+                                LinkBean linkBean = new LinkBean();
+                                item.setImgSrc(jsonObject.has("imgSrc") ? jsonObject.getString("imgSrc") : "");
+                                linkBean.setData(jsonLinkObject.has("data") ? jsonLinkObject.getString("data") : "");
+                                linkBean.setType(jsonLinkObject.has("type") ? jsonLinkObject.getString("type") : "");
+                                List<RefBean> ref = new ArrayList<>();
+                                if (jsonLinkObject.has("ref") && !StringUtil.isEmpty(jsonLinkObject.getString("ref")) && !jsonLinkObject.getString("ref").equals("[]")) {
+                                    ref = JSON.parseArray(jsonLinkObject.getString("ref"), RefBean.class);
+                                }
+                                linkBean.setRef(ref);
+                                item.setLink(linkBean);
+                                pictureListBeans.add(item);
 //                                }
                             }
                         }
@@ -561,12 +575,12 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                 }
             }
         }
-
         UserCenterNoticeAdAdapter mBannerAdapter = new UserCenterNoticeAdAdapter(mFragment, pictureListBeans, new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 PictureListBean pictureEntity = (PictureListBean) v.getTag();
                 if (pictureEntity != null) {
+                    LinkDataUtil.setReferPath(getPath());
                     LinkDataUtil.setLinkClick((BaseFragment) getParentFragment(), pictureEntity.getLink());
                 }
             }
@@ -605,7 +619,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
      */
     private void startOrdersIfLogin(int type, boolean isGroup) {
         AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-            ((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false,"个人中心"));
+            ((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false, "个人中心"));
 //            ((SupportFragment) getParentFragment()).start(OrderContainerFragment.newInstance(type, isGroup, false));
         });
         /*((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));*/
@@ -1128,7 +1142,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                         LogUtils.d(TAG, "getGoodsCount empty");
                         return;
                     }
-                    if(result.getCode().equals("770012")){
+                    if (result.getCode().equals("770012")) {
                         AccountHelper.getInstance().emptyLoginData();
                     }
                     Map<String, Integer> cartCountMap = result.getData();
@@ -1152,7 +1166,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                         }
                     }
                 }, throwable -> {
-                    ToastUtil.alertCenter(mFragment.requireContext(), throwable.getMessage());
+//                    ToastUtil.alertCenter(mFragment.requireContext(), throwable.getMessage());
                 });
     }
 
@@ -1222,12 +1236,12 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
         tvCardNum.setTypeface(OtfUtil.getBogleBold());
         boolean isLogin = AccountHelper.getInstance().isLogin();
         //开卡状态 0.未开过卡 1.未过期  2.即将过期（7天内） 3.已过期30天内  4.已过期30天以上
+        int cardStatus = cardBean.getCardStatus();
         if (!isLogin) {
             mTvMoneyCard.setTextColor(getResources().getColor(R.color.white));
             mTvMoneyCard.setText("注册即送超值省钱卡 每月可用" + cardBean.getCouponTotalNum() + "张券");
             mTvMoneyCard.setBackground(null);
         } else {
-            int cardStatus = cardBean.getCardStatus();
             int isSave = cardBean.getIsSave();//是否省钱 1.已省  0：未省
             switch (cardStatus) {
                 case 0:
@@ -1278,12 +1292,15 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                     break;
             }
         }
-        if (cardBean.getCurrentDetail() != null && cardBean.getCurrentDetail().getInterests() != null) {
-            bindBuyCouponAction(cardBean.getCurrentDetail().getInterests());
-        } else if (cardBean.getToApplyDetail() != null && cardBean.getToApplyDetail().getInterests() != null) {
-            bindBuyCouponAction(cardBean.getToApplyDetail().getInterests());
+        if (cardStatus == 0 || cardStatus == 3 || cardStatus == 4) {
+            if (cardBean.getToApplyDetail() != null && cardBean.getToApplyDetail().getInterests() != null) {
+                bindBuyCouponAction(cardBean.getToApplyDetail().getInterests());
+            }
+        } else {
+            if (cardBean.getCurrentDetail() != null && cardBean.getCurrentDetail().getInterests() != null) {
+                bindBuyCouponAction(cardBean.getCurrentDetail().getInterests());
+            }
         }
-
     }
 
     /**
@@ -1314,8 +1331,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
             couponListAdapter.setOnItemChildClickListener((adapter, view, position) -> {
                 switch (view.getId()) {
                     case R.id.ll_coupon_item:
-                        ((SupportFragment) getParentFragment()).start(new MoneyCardFragment());
-                        ticketRecycler.scrollToPosition(0);
+                        goToMoneyCardPage();
                         break;
                 }
             });
@@ -1335,6 +1351,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
     public void onPositionerSuccess(AddressChangeSuccessEvent event) {
         if (event.getType() == AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS) {
             isPositionerSuccess = true;
+            sequenceId = "";
             smartRefreshLayout.setEnableLoadMore(true);
             mPageNum = 1;
             getUserCenterAdInfo();
@@ -1362,6 +1379,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
             getMoneySaveCardInfo(false);
         }
         mPageNum = 1;
+        sequenceId = "";
         getUserCenterAdInfo();
         refreshCarInfo();
 
@@ -1441,13 +1459,13 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
         getMoneySaveCardInfo(true);
 
 
-        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,getPath(),null);
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), null);
 
     }
 
     @Override
     public Path getPath() {
-        Path path=super.getPath();
+        Path path = super.getPath();
         path.pageUrl = getClass().getName();
         path.path = BuriedPointConstantPath.userCenter;
         path.pageName = "我的";
@@ -1459,8 +1477,8 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
     public void onSupportInvisible() {
         super.onSupportInvisible();
         isOnlyRefreshGoodsCount = true;
-        isFirst=false;
-        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(),null);
+        isFirst = false;
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), null);
 
     }
 
@@ -1544,13 +1562,14 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                 if (!TextUtils.isEmpty(data.getMpId())) {
                     bean.setId(Long.parseLong(data.getMpId()));
                 }
+                bean.setCode(data.getCode());
                 bean.setFirstName(data.getMpName());
                 bean.setSecondName(data.getSubtitle());
                 if (data.getSellingPoints() != null && data.getSellingPoints().size() > 0) {
                     bean.setSellingPoints(data.getSellingPoints().get(0));
                 }
                 bean.setDeliveryType(data.getDeliveryType());
-                bean.setPictureUrl(data.getPicUrl());
+                bean.setPictureUrl(StringUtil.isEmpty(data.getUrl300()) ? StringUtil.isEmpty(data.getUrl600()) ? data.getPicUrl() : data.getUrl600() : data.getUrl300());
                 if (!TextUtils.isEmpty(data.getPrice())) {
                     bean.setPrice(Double.parseDouble(data.getPrice()));
                 }
@@ -1599,7 +1618,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                     boolean isHavaCard = false;
                     for (CategoryProductsPriceEntity.CouponTag coupon : data.getCouponTagList()) {
                         if (count > 0) {
-                            GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean.GoodsCouponItemBean();
+                            GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
                             if (coupon.isInterestCard == 1) {
                                 isHavaCard = true;
                                 option.setType(1);
@@ -1620,7 +1639,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                     count = 2 - couponList.size();
                     for (CategoryProductsPriceEntity.OptionTag optionTag : data.optionTagList) {
                         if (count > 0) {
-                            GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean.GoodsCouponItemBean();
+                            GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
                             option.setType(3);
                             option.setId(optionTag.id);
                             option.setDesc(optionTag.tagDesc);
@@ -1658,7 +1677,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
     @Override
     public void onPermissionsGranted(int requestCode, @NonNull List<String> perms) {
         Log.e("onPermissions", "onPermissionsGranted requestCode=" + requestCode);
-        AppUtil.makeSafePhoneCall(getContext(), "400-079-2999");
+        AppUtil.makeSafePhoneCall(getContext(), Constant.service.HOT_LINE);
     }
 
     @Override
@@ -1678,7 +1697,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                     @Override
                     public void onPermissionGranted(PermissionGrantedResponse response) {
                         super.onPermissionGranted(response);
-                        AppUtil.makeSafePhoneCall(getContext(), "400-079-2999");
+                        AppUtil.makeSafePhoneCall(getContext(), Constant.service.HOT_LINE);
                     }
                 }, snackbarOnDeniedPermissionListener))
                 .check();

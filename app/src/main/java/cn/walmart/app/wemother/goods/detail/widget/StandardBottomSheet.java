@@ -1,11 +1,16 @@
 package cn.walmart.app.wemother.goods.detail.widget;
 
 import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
@@ -32,6 +37,7 @@ import cn.walmart.app.wemother.goods.detail.model.StandardStepView;
 import cn.walmart.app.wemother.goods.detail.model.StandardUI;
 import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.wemutil.AmountUtil;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
 public class StandardBottomSheet extends BottomSheetDialogFragment {
@@ -52,7 +58,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
         binding = LayoutStandardBottomSheetBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
-
+    private float startY = 0f;
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -83,6 +89,24 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
                         .size(getResources().getDimensionPixelSize(R.dimen.dp_24))
                         .build()
         );
+        binding.ivImageView.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                if (event.getAction() == MotionEvent.ACTION_DOWN){
+                    startY = event.getY();
+                    return true;
+                }else if(event.getAction() == MotionEvent.ACTION_MOVE){
+                    float h = startY - event.getY();
+                    Log.e("motion", "onTouch: "+h );
+                    if (h > 15){//
+                        binding.motionLayout.transitionToEnd();
+                    }
+                    return true;
+                }
+                    return true;
+
+            }
+        });
 
         viewModel.productVO.observe(this, it -> {
             if (it.canSale != null && it.canSale == 0) {
@@ -135,14 +159,40 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
             if (bottomSheet != null) {
                 CoordinatorLayout.LayoutParams params = (CoordinatorLayout.LayoutParams) bottomSheet.getLayoutParams();
                 params.width = FrameLayout.LayoutParams.MATCH_PARENT;
-                params.height = getResources().getDimensionPixelSize(R.dimen.dp_730);
+                //params.height = getResources().getDimensionPixelSize(R.dimen.dp_730);
+                int height = ScreenUtils.getScreenHeight() / 8 * 7;
+                params.height = height;
                 bottomSheet.setLayoutParams(params);
                 BottomSheetBehavior<FrameLayout> bottomSheetBehavior = BottomSheetBehavior.from(bottomSheet);
-                bottomSheetBehavior.setPeekHeight(getResources().getDimensionPixelSize(R.dimen.dp_730));
+                bottomSheetBehavior.setPeekHeight(height);
                 bottomSheet.setBackgroundResource(R.drawable.bg_ffffff_top_r12);
             }
             if (getDialog().getWindow() != null) {
-                getDialog().getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                GradientDrawable gradientDrawable = new GradientDrawable(
+                        GradientDrawable.Orientation.TOP_BOTTOM, // 渐变方向，从顶部到底部
+                        new int[]{Color.TRANSPARENT, Color.WHITE} // 渐变颜色数组
+                );
+                getDialog().getWindow().setBackgroundDrawable(gradientDrawable);
+//                getDialog().getWindow().setBackgroundDrawable(new ColorDrawable(Color.WHITE));
+
+                Window window = getDialog().getWindow();
+
+                if (window != null) {
+                    // The status bar should always be transparent because of the window animation.
+                    window.setStatusBarColor(0);
+
+                    window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+                        // It can be transparent for API 23 and above because we will handle switching the status
+                        // bar icons to light or dark as appropriate. For API 21 and API 22 we just set the
+                        // translucent status bar.
+                        window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+                    }
+
+                    int edgeToEdgeFlags =
+                            View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
+                    window.getDecorView().setSystemUiVisibility(edgeToEdgeFlags);
+                }
             }
         }
     }

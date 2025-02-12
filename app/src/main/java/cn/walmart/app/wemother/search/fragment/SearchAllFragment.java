@@ -77,6 +77,7 @@ import cn.walmart.app.wemother.shop.shopdetails.fragment.HomeShopDetailsFragment
 import cn.walmart.app.wemutil.AddToCartAnimator;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
+import cn.walmart.app.wemutil.KeyboardUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
@@ -239,9 +240,10 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         params.firstPage();
         params.setKeyword(mKeyword);
 
-        ParamExt paramExt = new ParamExt();
-        paramExt.setKeyword(mKeyword);
-        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
+//        ParamExt paramExt = new ParamExt();
+//        paramExt.setKeyword(mKeyword);
+//        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), paramExt);
+        KeyboardUtils.hideSoftKeyboard(getActivity());
     }
 
     @Override
@@ -367,7 +369,6 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     }
                     params.setPriceRange(priceRange);
                     if (name.equals("全部")) {
-                        name = "价格区间";
                         tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
                     } else {
                         tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
@@ -519,6 +520,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 ////                        .marginResId(R.dimen.dp_100, R.dimen.dp_0)
 //                        .build()
 //        );
+        recyclerView.setItemAnimator(null);
         float density = getResources().getDisplayMetrics().density;
         float marginLeft = 100 * density;
         float lineHeight = 0.5f * density;
@@ -531,28 +533,30 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 return;
             }
             GoodsDetailFragment.startFragment(this, String.valueOf(item.mpId));
-            RecommendService recommendService = new RecommendService();
-            if (item.recommendService != null) {
-                recommendService.setAlg_id(item.recommendService.algId);
-                recommendService.setRequest_id(item.recommendService.requestId);
-                recommendService.setTrace_id(item.recommendService.traceId);
+            if (item.isRecommendedType == 0) {
+                RecommendService recommendService = new RecommendService();
+                if (item.recommendService != null) {
+                    recommendService.setAlg_id(item.recommendService.algId);
+                    recommendService.setRequest_id(item.recommendService.requestId);
+                    recommendService.setTrace_id(item.recommendService.traceId);
+                }
+                ParamExt data = new ParamExt();
+                data.setComponent_id("search_goods_result");
+                data.setComponent_name("商品搜索结果");
+                data.setKeyword(mKeyword);
+                data.setSearch_type(searchType);//manual
+                data.setUpc(item.code);
+                data.setUpc_name(item.mpName);
+                data.setUpc_index(String.valueOf(position + 1));
+                data.setUpc_type(item.deliveryType);
+                data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
+                data.setSpu_id(item.spuId);
+                data.setSpu_name(item.spuName);
+                data.setRecommend_service(recommendService);
+                data.setOriginal_price(item.strikeThroughPrice);
+                data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
+                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_trigger_sku_component, BuriedPointConstant.name_tap_sku_card, data, getPath());
             }
-            ParamExt data = new ParamExt();
-            data.setComponent_id("search_goods_result");
-            data.setComponent_name("商品搜索结果");
-            data.setKeyword(mKeyword);
-            data.setSearch_type(searchType);//manual
-            data.setUpc(item.code);
-            data.setUpc_name(item.mpName);
-            data.setUpc_index(String.valueOf(position + 1));
-            data.setUpc_type(item.deliveryType);
-            data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
-            data.setSpu_id(item.spuId);
-            data.setSpu_name(item.spuName);
-            data.setRecommend_service(recommendService);
-            data.setOriginal_price(item.strikeThroughPrice == null ? null : item.strikeThroughPrice);
-            data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
-            BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_trigger_sku_component, BuriedPointConstant.name_tap_sku_card, data, getPath());
         });
         mAdapter.setOnAddShoppingListener((item, position) -> {
             AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
@@ -572,29 +576,30 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                         () -> detailsViewModel.addCart(SearchAllFragment.this, params),
                         AddToCartAnimator.TYPE_SEARCH
                 );
-
-                RecommendService recommendService = new RecommendService();
-                if (item.recommendService != null) {
-                    recommendService.setAlg_id(item.recommendService.algId);
-                    recommendService.setRequest_id(item.recommendService.requestId);
-                    recommendService.setTrace_id(item.recommendService.traceId);
+                if (item.isRecommendedType == 0) {
+                    RecommendService recommendService = new RecommendService();
+                    if (item.recommendService != null) {
+                        recommendService.setAlg_id(item.recommendService.algId);
+                        recommendService.setRequest_id(item.recommendService.requestId);
+                        recommendService.setTrace_id(item.recommendService.traceId);
+                    }
+                    ParamExt data = new ParamExt();
+                    data.setComponent_id("search_goods_result");
+                    data.setComponent_name("商品搜索结果");
+                    data.setKeyword(mKeyword);
+                    data.setSearch_type(searchType);
+                    data.setUpc(item.code);
+                    data.setUpc_name(item.mpName);
+                    data.setUpc_index(String.valueOf(position + 1));
+                    data.setUpc_type(item.deliveryType);
+                    data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
+                    data.setSpu_id(item.spuId);
+                    data.setSpu_name(item.spuName);
+                    data.setRecommend_service(recommendService);
+                    data.setOriginal_price(item.strikeThroughPrice);
+                    data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
+                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_add_to_cart, BuriedPointConstant.name_add_to_cart, data, getPath());
                 }
-                ParamExt data = new ParamExt();
-                data.setComponent_id("search_goods_result");
-                data.setComponent_name("商品搜索结果");
-                data.setKeyword(mKeyword);
-                data.setSearch_type(searchType);
-                data.setUpc(item.code);
-                data.setUpc_name(item.mpName);
-                data.setUpc_index(String.valueOf(position + 1));
-                data.setUpc_type(item.deliveryType);
-                data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
-                data.setSpu_id(item.spuId);
-                data.setSpu_name(item.spuName);
-                data.setRecommend_service(recommendService);
-                data.setOriginal_price(item.strikeThroughPrice == null ? null : item.strikeThroughPrice);
-                data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_add_to_cart, BuriedPointConstant.name_add_to_cart, data, getPath());
             });
         });
 
@@ -603,7 +608,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             if (viewModel.isHaveNext) {
                 Log.e("index", "2PageReady= " + params.getPageNum() + "");
                 isStartReadyLoad = true;
-                params.nextPage();
+
                 if (searchMode) {
                     search(false);
                 } else {
@@ -717,15 +722,15 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         });
 
         viewModel.searchData.observe(getViewLifecycleOwner(), data -> {
-            if (!ObjectUtils.isEmpty(data)) {
+//            if (!ObjectUtils.isEmpty(data)) {
                 if (params.getPageNum() == 1) {
                     mAdapter.setNewData(data);
                 } else {
                     mAdapter.addData(data);
                 }
-            }
+//            }
             refreshLayout.finishLoadMore();
-            new Handler().postDelayed(() ->  getVisiblePosition(), 100);
+            new Handler().postDelayed(() -> getVisiblePosition(), 100);
         });
 
         viewModel.recommendedData.observe(getViewLifecycleOwner(), data -> {
@@ -741,7 +746,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             if (viewModel.isHaveNext) {
                 refreshLayout.finishLoadMore();
             }
-            new Handler().postDelayed(() ->  getVisiblePosition(), 100);
+//            new Handler().postDelayed(() -> getVisiblePosition(), 100);
         });
 
         viewModel.defaultDelivery.observe(getViewLifecycleOwner(), data -> {
@@ -783,7 +788,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         });
         detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
             if (success) {
-                showToast("已加入购物车");
+//                showToast("已加入购物车");
                 detailsViewModel.getCartCount(SearchAllFragment.this);
             } else {
                 showToast("操作失败，请再次尝试");
@@ -811,29 +816,30 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         if (firstVisibleItemPosition > -1 && firstVisibleItemPosition < lastVisibleItemPosition && lastVisibleItemPosition < mAdapter.getItemCount()) {
             for (int position = firstVisibleItemPosition; position < lastVisibleItemPosition; position++) {
                 CategoryProductEntity item = mAdapter.getItem(position);
-
-                RecommendService recommendService = new RecommendService();
-                if (item.recommendService != null) {
-                    recommendService.setAlg_id(item.recommendService.algId);
-                    recommendService.setRequest_id(item.recommendService.requestId);
-                    recommendService.setTrace_id(item.recommendService.traceId);
+                if (item != null && item.isRecommendedType != null && item.isRecommendedType == 0) {
+                    RecommendService recommendService = new RecommendService();
+                    if (item.recommendService != null) {
+                        recommendService.setAlg_id(item.recommendService.algId);
+                        recommendService.setRequest_id(item.recommendService.requestId);
+                        recommendService.setTrace_id(item.recommendService.traceId);
+                    }
+                    ParamExt data = new ParamExt();
+                    data.setComponent_id("search_goods_result");
+                    data.setComponent_name("商品搜索结果");
+                    data.setKeyword(mKeyword);
+                    data.setSearch_type(searchType);//"manual"
+                    data.setUpc(item.code);
+                    data.setUpc_name(item.mpName);
+                    data.setUpc_index(String.valueOf(position + 1));
+                    data.setUpc_type(item.deliveryType);
+                    data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
+                    data.setSpu_id(item.spuId);
+                    data.setSpu_name(item.spuName);
+                    data.setRecommend_service(recommendService);
+                    data.setOriginal_price(item.strikeThroughPrice);
+                    data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
+                    BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, data, getPath());
                 }
-                ParamExt data = new ParamExt();
-                data.setComponent_id("search_goods_result");
-                data.setComponent_name("商品搜索结果");
-                data.setKeyword(mKeyword);
-                data.setSearch_type(searchType);//"manual"
-                data.setUpc(item.code);
-                data.setUpc_name(item.mpName);
-                data.setUpc_index(String.valueOf(position + 1));
-                data.setUpc_type(item.deliveryType);
-                data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
-                data.setSpu_id(item.spuId);
-                data.setSpu_name(item.spuName);
-                data.setRecommend_service(recommendService);
-                data.setOriginal_price(item.strikeThroughPrice == null ? null : item.strikeThroughPrice);
-                data.setCurrent_price((item.hermesPrice != null && item.hermesPrice > 0) ? item.hermesPrice : item.salePriceWithTax);
-                BuriedPointUtil.getInstance().addPoint(BuriedPointConstant.type_expose_sku_component, BuriedPointConstant.name_view_sku_card, data, getPath());
             }
         }
     }
@@ -1139,9 +1145,9 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
     private void resetDataAndMode() {
         searchMode = true;
-        mAdapter.setNewData(new ArrayList<>());
-        viewModel.searchData.setValue(new ArrayList<>());
-        viewModel.recommendedData.setValue(new ArrayList<>());
+//        mAdapter.setNewData(new ArrayList<>());
+//        viewModel.searchData.setValue(new ArrayList<>());
+//        viewModel.recommendedData.setValue(new ArrayList<>());
         noDataLayout.setVisibility(View.GONE);
     }
 
@@ -1157,7 +1163,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         Log.e("indexPage", "1onLoadMore=" + params.getPageNum() + "");
         if (!isStartReadyLoad && viewModel.isHaveNext) {
             Log.e("indexPage", "2onLoadMore=" + params.getPageNum() + "");
-            params.nextPage();
+//            params.nextPage();
             if (searchMode) {
                 search(false);
             } else {
@@ -1377,9 +1383,9 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         } else if (params.getSortBy() == 1 && params.getSortBy().equals("saleNum")) {
             soryBy = "销量";
         } else if (params.getSortBy() == 1 && params.getSortBy().equals("price")) {
-            soryBy = "价格-升序";
-        } else if (params.getSortBy() == 0 && params.getSortBy().equals("price")) {
             soryBy = "价格-降序";
+        } else if (params.getSortBy() == 0 && params.getSortBy().equals("price")) {
+            soryBy = "价格-升序";
         } else {
             soryBy = "";
         }
