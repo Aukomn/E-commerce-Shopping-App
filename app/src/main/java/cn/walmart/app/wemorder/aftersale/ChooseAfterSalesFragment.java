@@ -427,7 +427,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
                                 .imageEngine(new NewGlideEngine())
                                 .showSingleMediaType(true)
                                 .originalEnable(true)
-                                .maxOriginalSize(2)
+//                                .maxOriginalSize(2)
                                 .autoHideToolbarOnSingleTap(true)
                                 .forResult(Constant.CHOOSE_REQUEST);
                     }else {
@@ -460,7 +460,7 @@ public class ChooseAfterSalesFragment extends BaseFragment implements EasyPermis
                                                             .imageEngine(new NewGlideEngine())
                                                             .showSingleMediaType(true)
                                                             .originalEnable(true)
-                                                            .maxOriginalSize(2)
+//                                                            .maxOriginalSize(2)
                                                             .autoHideToolbarOnSingleTap(true)
                                                             .forResult(Constant.CHOOSE_REQUEST);
 //
@@ -1109,7 +1109,7 @@ private List<Uri> mCurrentSelecteduri = new ArrayList<>();//图片集合
                     .imageEngine(new NewGlideEngine())
                     .showSingleMediaType(true)
                     .originalEnable(true)
-                    .maxOriginalSize(2)
+//                    .maxOriginalSize(2)
                     .autoHideToolbarOnSingleTap(true)
                     .forResult(Constant.CHOOSE_REQUEST);
         }
