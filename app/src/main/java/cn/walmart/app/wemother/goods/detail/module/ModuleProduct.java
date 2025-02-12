@@ -219,7 +219,7 @@ public class ModuleProduct {
             for (GoodsBannerBean goodsBannerBean : goodsBannerBeanList) {
                 if (goodsBannerBean.type != 7 && goodsBannerBean.type != 4) {
                     Glide.with(fragment.getContext())
-                            .load(AppCommonValueUtils.bigImageUrl(goodsBannerBean.pictureUrl))
+                            .load(goodsBannerBean.url1300)
                             .preload();
                 }
             }
@@ -570,7 +570,7 @@ public class ModuleProduct {
     }
 
     private void startToImageActivity(ArrayList<GoodsBannerBean> list, int index) {
-        fragment.start(GoodsImageFragment.newInstance(new ArrayList<>(list.stream().map(it -> it.pictureUrl).limit(maxPictureCount).collect(Collectors.toList())), index));
+        fragment.start(GoodsImageFragment.newInstance(new ArrayList<>(list.stream().map(it -> it.url1300).limit(maxPictureCount).collect(Collectors.toList())), index));
     }
 
 

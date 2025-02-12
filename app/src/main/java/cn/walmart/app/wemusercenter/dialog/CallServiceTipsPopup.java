@@ -31,6 +31,7 @@ import razerdp.basepopup.BasePopupWindow;
 public class CallServiceTipsPopup extends BasePopupWindow implements EasyPermissions.PermissionCallbacks {
 
     private Fragment context;
+    public TextView tv_call_phone;
 
     public CallServiceTipsPopup(Fragment context) {
         super(context);
@@ -44,8 +45,8 @@ public class CallServiceTipsPopup extends BasePopupWindow implements EasyPermiss
         return createPopupById(R.layout.dialog_service);
     }
 
-    private void initView() {
-        TextView tv_call_phone = findViewById(R.id.tv_call_phone);
+    protected void initView() {
+         tv_call_phone = findViewById(R.id.tv_call_phone);
         TextView cancel = findViewById(R.id.cancel);
         cancel.setOnClickListener(view -> dismiss());
         tv_call_phone.setOnClickListener(v -> {

@@ -720,18 +720,20 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             TextView mAddressTextView = helper.getView(R.id.address);
             String detail = "";
             if (!TextUtils.isEmpty(item.getDetailAddress())) {
-                detail = getShortDetailAddress(item.getDetailAddress());
+                /*detail = getShortDetailAddress(item.getDetailAddress());
                 if (TextUtils.isEmpty(detail) && !TextUtils.isEmpty(item.getExactAddress())) {
                     detail = getShortDetailAddress(item.getExactAddress());
                 }
                 if (TextUtils.isEmpty(detail)) {
                     detail = item.getDetailAddress();
-                }
+                }*/
+                detail = item.getDetailAddress();
             } else if (!TextUtils.isEmpty(item.getExactAddress())) {
-                detail = getShortDetailAddress(item.getExactAddress());
+                /*detail = getShortDetailAddress(item.getExactAddress());
                 if (TextUtils.isEmpty(detail)) {
                     detail = item.getExactAddress();
-                }
+                }*/
+                detail = item.getExactAddress();
             }
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
             if (item.getIsDefault() == 1) {

@@ -1,6 +1,5 @@
 package cn.walmart.app.wemorder.order.platform.dialog;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -12,6 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.blankj.utilcode.util.ScreenUtils;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 import java.util.List;
 
@@ -20,7 +20,7 @@ import cn.walmart.app.databinding.DialogCancelOrderReasonBinding;
 import cn.walmart.app.wemorder.order.platform.adapter.CancelOrderReasonAdapter;
 import cn.walmart.app.wemorder.order.platform.bean.CancelOrderReason;
 
-public class CancelOrderReasonDialog extends Dialog {
+public class CancelOrderReasonDialog extends BottomSheetDialog {
     private final DialogCancelOrderReasonBinding binding = DialogCancelOrderReasonBinding.inflate(LayoutInflater.from(getContext()));
 
     private CancelOrderReason reason;
@@ -28,7 +28,7 @@ public class CancelOrderReasonDialog extends Dialog {
 
 
     public CancelOrderReasonDialog(@NonNull Context context, List<CancelOrderReason> list,int orderSource) {
-        super(context, R.style.custom_dialog2);
+        super(context, R.style.AppBottomSheetDialogTheme);
         setContentView(binding.getRoot());
         setCancelable(false);
         setCanceledOnTouchOutside(false);

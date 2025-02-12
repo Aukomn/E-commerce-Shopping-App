@@ -24,6 +24,7 @@ public class AddressListItem implements Parcelable, PopTextBean {
     private String createUsername;
     private String detailAddress;
     private String exactAddress;
+    private String exactAddressNew;
     private String id;
     private String identityCardNumber;
     //1 在配送范围内，其他超出配送范围
@@ -167,6 +168,14 @@ public class AddressListItem implements Parcelable, PopTextBean {
 
     public String getExactAddress() {
         return exactAddress;
+    }
+
+    public String getExactAddressNew() {
+        return exactAddressNew;
+    }
+
+    public void setExactAddressNew(String exactAddressNew) {
+        this.exactAddressNew = exactAddressNew;
     }
 
     public void setId(String id) {
@@ -376,6 +385,7 @@ public class AddressListItem implements Parcelable, PopTextBean {
         dest.writeString(this.createUsername);
         dest.writeString(this.detailAddress);
         dest.writeString(this.exactAddress);
+        dest.writeString(this.exactAddressNew);
         dest.writeString(this.id);
         dest.writeString(this.identityCardNumber);
         dest.writeString(this.isAvailable);
@@ -421,6 +431,7 @@ public class AddressListItem implements Parcelable, PopTextBean {
         this.createUsername = in.readString();
         this.detailAddress = in.readString();
         this.exactAddress = in.readString();
+        this.exactAddressNew = in.readString();
         this.id = in.readString();
         this.identityCardNumber = in.readString();
         this.isAvailable = in.readString();

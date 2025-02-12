@@ -19,6 +19,7 @@
         android:alpha="0.05"
         android:background="@drawable/shape_000000_8"
         android:layout_width="64dp"
-        android:layout_height="64dp"/>
+        android:layout_height="64dp"
+        android:visibility="gone"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
