@@ -1,7 +1,5 @@
 package cn.walmart.app.wemorder.allorder.fragment;
 
-import static cn.walmart.app.wemutil.PermissionsUtils.PERMISSION_CALL_PHONE;
-
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ClipData;
@@ -101,6 +99,7 @@ import cn.walmart.app.wemorder.allorder.bean.OrderListBean;
 import cn.walmart.app.wemorder.allorder.bean.SoVerificationCodeBean;
 import cn.walmart.app.wemorder.allorder.fragment.Invoicing.InvoicingNewFragment;
 import cn.walmart.app.wemorder.allorder.fragment.Invoicing.LookInvoiceFragment;
+import cn.walmart.app.wemorder.dialog.PopupWindowCall;
 import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSaleDetailsFragment;
 import cn.walmart.app.wemorder.order.aftersales.fragment.ApplySaleListsFragment;
 import cn.walmart.app.wemorder.order.comment.fragment.AddToCommentFragment;
@@ -117,7 +116,6 @@ import cn.walmart.app.wemutil.BigDecimalUtils;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.GetBitmapUtil;
 import cn.walmart.app.wemutil.GlideUtils;
-import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ShareWXHelper;
 import cn.walmart.app.wemutil.StringUtil;
@@ -701,77 +699,84 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         popupWindowShop.showAtLocation(getActivity().findViewById(R.id.all_linyout),
                 Gravity.CENTER, 0, 0);
     }
-    private PopupWindow popupWindowCall;
+    private PopupWindowCall popupWindowCall;
     private String phoneCall;
     private void ShowCallDialog(String typetitle,String phone){
         if(popupWindowCall!=null){
             if(popupWindowCall.isShowing()){
+                popupWindowCall.update(typetitle,phone);
                 return;
             }
         }
-        View inflateCard = View.inflate(getActivity(), R.layout.show_bottom_calllayout, null);
-        popupWindowCall = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
-        popupWindowCall.setFocusable(true);
-        popupWindowCall.setOutsideTouchable(true);
-        popupWindowCall.setAnimationStyle(R.style.anim_menu_bottombar);
-        WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
-        lp.alpha = 0.8f;
-        getActivity().getWindow().setAttributes(lp);
-        TextView tv_callPhone=inflateCard.findViewById(R.id.tv_callPhone);
-        TextView tv_lianxititle=inflateCard.findViewById(R.id.tv_lianxititle);
 
-        switch (typetitle){
-            case "1":
-                tv_lianxititle.setText("联系客服");
-                break;
-            case "2":
-                inflateCard.findViewById(R.id.tv_titlevalue).setVisibility(View.GONE);
-//                tv_lianxititle.setText("联系骑手");
-                tv_lianxititle.setVisibility(View.GONE);
-                break;
-        }
-        tv_callPhone.setText("呼叫 "+phone);
-        phoneCall=phone;
-        popupWindowCall.setOnDismissListener(new PopupWindow.OnDismissListener() {
-            @Override
-            public void onDismiss() {
-                WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
-                lp.alpha = 1f;
-                getActivity().getWindow().setAttributes(lp);
-            }
-        });
-        inflateCard.findViewById(R.id.tv_callPhone).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if(checkStoragePermission(getContext())){
-                    AppUtil.makeSafePhoneCall(getContext(), phoneCall);
-                }else {
-                    PermissionsUtils.getInstance(PlatformOrderDetailFragment.this, new PermissionsUtils.OnPermissionListener() {
-                        @Override
-                        public void isResult(boolean isSuccess) {
-                            Log.d("===isSuccess=","=="+isSuccess);
+        popupWindowCall= new PopupWindowCall(this);
+        popupWindowCall.update(typetitle,phone);
+        popupWindowCall.showPopupWindow();
 
-                            if(isSuccess){
-                                AppUtil.makeSafePhoneCall(getContext(), phoneCall);
-                            }else {
-                                if(popupWindowCall!=null){
-                                    popupWindowCall.dismiss();
-                                }
-                            }
-                        }
-                    }).showPermissionDialog(PERMISSION_CALL_PHONE);
-                }
 
-            }
-        });
-        inflateCard.findViewById(R.id.tv_cancleBtn).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                popupWindowCall.dismiss();
-            }
-        });
-        popupWindowCall.showAtLocation(getActivity().findViewById(R.id.all_linyout),
-                Gravity.BOTTOM, 0, 0);
+//        View inflateCard = View.inflate(getActivity(), R.layout.show_bottom_calllayout, null);
+//        popupWindowCall = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+//        popupWindowCall.setFocusable(true);
+//        popupWindowCall.setOutsideTouchable(true);
+//        popupWindowCall.setAnimationStyle(R.style.anim_menu_bottombar);
+//        WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+//        lp.alpha = 0.8f;
+//        getActivity().getWindow().setAttributes(lp);
+//        TextView tv_callPhone=inflateCard.findViewById(R.id.tv_callPhone);
+//        TextView tv_lianxititle=inflateCard.findViewById(R.id.tv_lianxititle);
+//
+//        switch (typetitle){
+//            case "1":
+//                tv_lianxititle.setText("联系客服");
+//                break;
+//            case "2":
+//                inflateCard.findViewById(R.id.tv_titlevalue).setVisibility(View.GONE);
+////                tv_lianxititle.setText("联系骑手");
+//                tv_lianxititle.setVisibility(View.GONE);
+//                break;
+//        }
+//        tv_callPhone.setText("呼叫 "+phone);
+//        phoneCall=phone;
+//        popupWindowCall.setOnDismissListener(new PopupWindow.OnDismissListener() {
+//            @Override
+//            public void onDismiss() {
+//                WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+//                lp.alpha = 1f;
+//                getActivity().getWindow().setAttributes(lp);
+//            }
+//        });
+//        inflateCard.findViewById(R.id.tv_callPhone).setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                if(checkStoragePermission(getContext())){
+//                    AppUtil.makeSafePhoneCall(getContext(), phoneCall);
+//                }else {
+//                    PermissionsUtils.getInstance(PlatformOrderDetailFragment.this, new PermissionsUtils.OnPermissionListener() {
+//                        @Override
+//                        public void isResult(boolean isSuccess) {
+//                            Log.d("===isSuccess=","=="+isSuccess);
+//
+//                            if(isSuccess){
+//                                AppUtil.makeSafePhoneCall(getContext(), phoneCall);
+//                            }else {
+//                                if(popupWindowCall!=null){
+//                                    popupWindowCall.dismiss();
+//                                }
+//                            }
+//                        }
+//                    }).showPermissionDialog(PERMISSION_CALL_PHONE);
+//                }
+//
+//            }
+//        });
+//        inflateCard.findViewById(R.id.tv_cancleBtn).setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                popupWindowCall.dismiss();
+//            }
+//        });
+//        popupWindowCall.showAtLocation(getActivity().findViewById(R.id.all_linyout),
+//                Gravity.BOTTOM, 0, 0);
     }
     private PopupWindow popupWindowCard;
     private int isxuanzheShop;

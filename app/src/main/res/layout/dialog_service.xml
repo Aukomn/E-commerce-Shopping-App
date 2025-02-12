@@ -17,6 +17,7 @@
             android:layout_marginTop="@dimen/dp_12"
             android:gravity="center_horizontal"
             android:text="联系客服"
+            android:id="@+id/tv_lianxititle"
             android:textColor="@color/main_tv_color"
             android:textSize="@dimen/sp_16"
             android:textStyle="bold" />
@@ -26,6 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/dp_6"
             android:gravity="center"
+            android:id="@+id/tv_titlevalue"
             android:text="服务时间：周一至周日 08:00-22:30"
             android:textColor="@color/color_5c6163"
             android:textSize="@dimen/sp_14" />
