@@ -608,7 +608,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             if (viewModel.isHaveNext) {
                 Log.e("index", "2PageReady= " + params.getPageNum() + "");
                 isStartReadyLoad = true;
-                params.nextPage();
+
                 if (searchMode) {
                     search(false);
                 } else {
@@ -1163,7 +1163,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         Log.e("indexPage", "1onLoadMore=" + params.getPageNum() + "");
         if (!isStartReadyLoad && viewModel.isHaveNext) {
             Log.e("indexPage", "2onLoadMore=" + params.getPageNum() + "");
-            params.nextPage();
+//            params.nextPage();
             if (searchMode) {
                 search(false);
             } else {

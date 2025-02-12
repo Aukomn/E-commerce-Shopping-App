@@ -483,7 +483,7 @@ public class CouponListFragment extends BaseFragment {
             CheckBox checkBox = helper.getView(R.id.cb_item_choice);
             checkBox.setChecked(item.getChecked() == 1);//1为选中
             //helper.setText(R.id.tv_coupons_title, item.getTitle());
-            helper.setText(R.id.tv_coupons_time, formatData(item));
+            helper.setText(R.id.tv_coupons_time, DateUtil.formatData(item.getStartTime(), item.getEndTime()));
             //helper.setText(R.id.tv_coupons_face, PriceUtils.zHuan2(item.getFaceValue()));
             TextView tv_coupons_face = helper.getView(R.id.tv_coupons_face);
             tv_coupons_face.setTypeface(OtfUtil.getBogleBold());
