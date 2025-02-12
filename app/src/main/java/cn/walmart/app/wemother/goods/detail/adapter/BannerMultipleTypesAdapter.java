@@ -15,7 +15,6 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.wemmodel.GoodsBannerBean;
-import cn.walmart.app.wemutil.AppCommonValueUtils;
 
 
 public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, RecyclerView.ViewHolder> {
@@ -51,10 +50,10 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
     public void onBindView(RecyclerView.ViewHolder holder, GoodsBannerBean data, int position, int size) {
         if (holder.getItemViewType() == 7 || holder.getItemViewType() == 4) {
             BannerVideoHolder videoHolder = (BannerVideoHolder) holder;
-            videoHolder.player.setUp(data.pictureUrl, true, null);
+            videoHolder.player.setUp(data.url1300, true, null);
 
             ImageView imageView = new ImageView(context);
-            Glide.with(imageView).load(data.pictureUrl).centerCrop().into(imageView);
+            Glide.with(imageView).load(data.url1300).centerCrop().into(imageView);
             videoHolder.player.setThumbImageView(imageView);
             imageView.setOnClickListener(v -> {
                 fullWindowsListener.click(data.pictureUrl);
@@ -76,7 +75,7 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
                 ;
             } else {
                 Glide.with(imageHolder.imageView)
-                        .load(AppCommonValueUtils.bigImageUrl(data.pictureUrl))
+                        .load(data.url1300)
                         .placeholder(R.drawable.ic_goods_detail_default_svg)
                         .error(R.drawable.ic_goods_detail_default_svg)
                         .centerCrop()
