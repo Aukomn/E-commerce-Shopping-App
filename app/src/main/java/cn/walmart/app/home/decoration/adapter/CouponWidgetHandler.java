@@ -10,6 +10,7 @@ import com.google.gson.Gson;
 import java.util.ArrayList;
 import java.util.List;
 
+import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.home.decoration.base.DecorationBaseInterFace;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
@@ -20,9 +21,9 @@ import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 
 public class CouponWidgetHandler {
     private BaseQuickAdapter<?, ?> serviceAdapter;
-    private HyperBaseFragment mFragment;
+    private BaseFragment mFragment;
     private DecorationViewModel mViewModel;
-    public CouponWidgetHandler(HyperBaseFragment fragment, DecorationViewModel viewModel) {
+    public CouponWidgetHandler(BaseFragment fragment, DecorationViewModel viewModel) {
         this.mFragment = fragment;
         this.mViewModel = viewModel;
 

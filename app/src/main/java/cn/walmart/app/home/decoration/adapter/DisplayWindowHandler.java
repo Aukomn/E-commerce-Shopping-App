@@ -16,9 +16,9 @@ import cn.walmart.app.wemwidget.LinkBean;
 
 public class DisplayWindowHandler {
     private BaseQuickAdapter<?, ?> serviceAdapter;
-    private HyperBaseFragment mFragment;
+    private BaseFragment mFragment;
     private DecorationViewModel mViewModel;
-    public DisplayWindowHandler(HyperBaseFragment fragment, DecorationViewModel viewModel) {
+    public DisplayWindowHandler(BaseFragment fragment, DecorationViewModel viewModel) {
         this.mFragment = fragment;
         this.mViewModel = viewModel;
 
@@ -32,7 +32,7 @@ public class DisplayWindowHandler {
         adapter.setLister(new DecorationBaseInterFace() {
             @Override
             public void setClickListener(View view, Object item, int position) {
-                LinkDataUtil.setLinkClick((BaseFragment) mFragment.getParentFragment(), (LinkBean) item);
+                LinkDataUtil.setLinkClick(mFragment, (LinkBean) item);
             }
 
             @Override

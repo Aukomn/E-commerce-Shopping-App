@@ -9,6 +9,7 @@ import com.chad.library.adapter4.BaseQuickAdapter;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
+import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.home.decoration.utils.IOThreadUtil;
 import cn.walmart.app.home.decoration.DecorationViewModel;
@@ -27,10 +28,10 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 public class TwoColumnHandler {
 
     private TwoColumnAdapter serviceAdapter;
-    private HyperBaseFragment mFragment;
+    private BaseFragment mFragment;
     private DecorationViewModel mViewModel;
 
-    public TwoColumnHandler(HyperBaseFragment fragment, DecorationViewModel viewModel) {
+    public TwoColumnHandler(BaseFragment fragment, DecorationViewModel viewModel) {
         this.mFragment = fragment;
         this.mViewModel = viewModel;
 

@@ -36,6 +36,7 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
+import cn.walmart.app.base.launcher.push.PushViewModel;
 import cn.walmart.app.databinding.FragmentHomeDcBinding;
 import cn.walmart.app.home.decoration.DecorationWidget;
 import cn.walmart.app.home.decoration.listener.MotionLayoutTransitionListener;
@@ -47,6 +48,7 @@ import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
+import cn.walmart.app.wemmodel.event.UserInfoSavedEvent;
 import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.wemother.address.model.AddressListItem;
@@ -75,6 +77,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
 
 
     private AddressViewModel mAddressViewModel;
+    private PushViewModel mPushViewModel;
     private static final int REQUEST_CODE_OPEN_GPS = 2;//之后写到公共配置里
     //手动点击关闭定位提醒
     private static final String MANUAL_CLOSE_LOCATION_KEY = "manualCloseLocation";
@@ -95,12 +98,16 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
         initView();
         initContainer();
         initData();
+        if (AccountHelper.getInstance().isLogin()) {
+            mPushViewModel.bindUser(this);
+        }
     }
 
     private void initViewModel() {
         viewModel = new ViewModelProvider(this).get(HomeDcViewModel.class);
         initBaseViewModel(viewModel);
         mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
+        mPushViewModel = new ViewModelProvider(this).get(PushViewModel.class);
         mAddressViewModel.addressInfosLiveData.observe(this, new Observer<List<AddressListItem>>() {
             @Override
             public void onChanged(List<AddressListItem> infos) {
@@ -208,8 +215,6 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 }
             }
         }, 3000);
-        viewModel.requestDeliveryTime();
-        viewModel.requestUnreadMsgCount();
     }
 
     @Override
@@ -219,6 +224,8 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 .titleBar(binding.flTitleBar)
                 .statusBarDarkFont(statusBarDarkFont)
                 .init();
+        viewModel.requestDeliveryTime();
+        viewModel.requestUnreadMsgCount();
     }
 
     @Override
@@ -501,5 +508,9 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 }
                 break;
         }
+    }
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onUserInfoSaved(UserInfoSavedEvent event) {
+        mPushViewModel.bindUser(this);
     }
 }

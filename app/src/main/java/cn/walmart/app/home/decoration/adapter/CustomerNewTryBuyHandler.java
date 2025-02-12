@@ -7,6 +7,7 @@ import android.view.View;
 import com.chad.library.adapter4.BaseQuickAdapter;
 
 import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.home.decoration.base.DecorationBaseInterFace;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
@@ -19,10 +20,10 @@ import cn.walmart.app.wemwidget.LinkBean;
 
 public class CustomerNewTryBuyHandler {
     private BaseQuickAdapter<?, ?> serviceAdapter;
-    private HyperBaseFragment mFragment;
+    private BaseFragment mFragment;
     private DecorationViewModel mViewModel;
 
-    public CustomerNewTryBuyHandler(HyperBaseFragment fragment, DecorationViewModel viewModel) {
+    public CustomerNewTryBuyHandler(BaseFragment fragment, DecorationViewModel viewModel) {
         this.mFragment = fragment;
         this.mViewModel = viewModel;
 

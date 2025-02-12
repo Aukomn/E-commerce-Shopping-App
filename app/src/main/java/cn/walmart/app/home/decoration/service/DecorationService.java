@@ -7,6 +7,7 @@ import com.chad.library.adapter4.BaseSingleItemAdapter;
 import java.util.ArrayList;
 import java.util.List;
 
+import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.home.decoration.adapter.CategoryTabHandler;
 import cn.walmart.app.home.decoration.adapter.CouponWidgetHandler;
@@ -26,32 +27,40 @@ public class DecorationService {
     private ServiceType serviceType;
 
     public DecorationService(HyperBaseFragment fragment, DecorationViewModel viewModel) {
-        serviceAdapter = new TwoColumnHandler(fragment, viewModel).build();
+        BaseFragment mFragment = fragment;
+        if (fragment.getClass().getName().contains("HomeDcFragment")){
+            mFragment = (BaseFragment)fragment.getParentFragment();
+        }
+        serviceAdapter = new TwoColumnHandler(mFragment, viewModel).build();
     }
 
     public DecorationService(ServiceType type, List<? extends EngineEntity> list, HyperBaseFragment fragment, DecorationViewModel viewModel) {
         serviceType = type;
+        BaseFragment mFragment = fragment;
+        if (fragment.getClass().getName().contains("HomeDcFragment")){
+            mFragment = (BaseFragment)fragment.getParentFragment();
+        }
         switch (type) {
             case SERVICE_BANNER:
-                serviceAdapter = new MainNavigationHandler(fragment, viewModel).build();
+                serviceAdapter = new MainNavigationHandler(mFragment, viewModel).build();
                 break;
             case SERVICE_HEAT:
-                serviceAdapter = new HotPictureHandler(fragment, viewModel).build();
+                serviceAdapter = new HotPictureHandler(mFragment, viewModel).build();
                 break;
             case SERVICE_TABS:
-                serviceAdapter = new CategoryTabHandler(fragment, viewModel).build();
+                serviceAdapter = new CategoryTabHandler(mFragment, viewModel).build();
                 break;
             case SERVICE_COUPON:
-                serviceAdapter = new CouponWidgetHandler(fragment, viewModel).build();
+                serviceAdapter = new CouponWidgetHandler(mFragment, viewModel).build();
                 break;
             case SERVICE_WINDOW:
-                serviceAdapter = new DisplayWindowHandler(fragment, viewModel).build();
+                serviceAdapter = new DisplayWindowHandler(mFragment, viewModel).build();
                 break;
             case SERVICE_NEW_TRY:
-                serviceAdapter = new CustomerNewTryBuyHandler(fragment, viewModel).build();
+                serviceAdapter = new CustomerNewTryBuyHandler(mFragment, viewModel).build();
                 break;
             case SERVICE_TWO_COLUMN:
-                serviceAdapter = new TwoColumnHandler(fragment, viewModel).build();
+                serviceAdapter = new TwoColumnHandler(mFragment, viewModel).build();
                 break;
         }
         initServiceData(list);
