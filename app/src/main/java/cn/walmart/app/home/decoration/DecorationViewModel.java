@@ -40,6 +40,8 @@ import timber.log.Timber;
 public class DecorationViewModel extends HyperBaseViewModel {
 
     public final MutableLiveData<String> decorationModuleName = new MutableLiveData<>();
+    public final MutableLiveData<String> decorationBackground = new MutableLiveData<>();
+    public final MutableLiveData<String> decorationBgColor = new MutableLiveData<>();
     public final MutableLiveData<Pagination> engineMainListPagination = new MutableLiveData<>();
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListInit = new MutableLiveData<>();
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListLoad = new MutableLiveData<>();
@@ -66,6 +68,12 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 .map(result -> {
                     if (TextUtils.isEmpty(result.getDisplayTitle())) {
                         result.setDisplayTitle("营销页");
+                    }
+                    if (!TextUtils.isEmpty(result.getBgImg())) {
+                        decorationBackground.setValue(result.getBgImg());
+                    }
+                    if (!TextUtils.isEmpty(result.getBgColor())) {
+                        decorationBgColor.setValue(result.getBgColor());
                     }
                     decorationModuleName.setValue(result.getDisplayTitle());
                     if (result.getModuleList().isEmpty()) {

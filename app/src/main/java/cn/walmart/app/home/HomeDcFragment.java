@@ -1,5 +1,7 @@
 package cn.walmart.app.home;
 
+import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
+
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
@@ -23,6 +25,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.azhon.appupdate.config.UpdateConfiguration;
 import com.azhon.appupdate.manager.DownloadManager;
 import com.azhon.appupdate.utils.LogUtil;
+import com.bumptech.glide.Glide;
 import com.gyf.immersionbar.ImmersionBar;
 
 import org.greenrobot.eventbus.EventBus;
@@ -60,6 +63,7 @@ import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.PreferenceUtil;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.popup.CommonPopup;
@@ -201,7 +205,18 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
         Bundle args = new Bundle();
         args.putString("type", "1");
         setArguments(args);
+        startSkeletonScreen();
         decorationWidget.onCreatedView();
+        decorationWidget.getViewModel().decorationBackground.observe(this, bgImage -> {
+            Glide.with(this).load(bgImage + getImageWebpUrl() + ScreenUtils.getScreenWidth()).into(binding.ivBackgroundTop);
+        });
+        decorationWidget.getViewModel().decorationBgColor.observe(this, bgColor -> {
+            binding.motionLayout.setBackgroundColor(Color.parseColor(bgColor));
+        });
+        decorationWidget.getViewModel().engineDecorationList.observe(this, list -> {
+            if (list.isEmpty()) return;
+            hideSkeletonScreen();
+        });
     }
 
     private void initData() {
