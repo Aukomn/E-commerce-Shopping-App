@@ -5,6 +5,7 @@ import android.content.Context;
 import android.util.Log;
 
 import com.igexin.sdk.GTIntentService;
+import com.igexin.sdk.PushManager;
 import com.igexin.sdk.message.GTCmdMessage;
 import com.igexin.sdk.message.GTNotificationMessage;
 import com.igexin.sdk.message.GTTransmitMessage;
@@ -12,6 +13,11 @@ import com.igexin.sdk.message.GTTransmitMessage;
 import org.greenrobot.eventbus.EventBus;
 
 import cn.walmart.app.wemmodel.event.PushOnlineEvent;
+import cn.walmart.app.wemutil.AppUtil;
+import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.PreferenceUtil;
+import cn.walmart.app.wemutil.SharedPreferencesUtils;
+import cn.walmart.app.wemutil.constant.Constant;
 
 /**
  * @author j0d0pdy
@@ -38,6 +44,11 @@ public class WalmartPushIntentService extends GTIntentService {
         String messageId = gtTransmitMessage.getMessageId();
 
         EventBus.getDefault().post(new PushOnlineEvent(data, taskId, messageId));
+
+        int badgeNum = CacheUtil.loadPrefsInt(context, Constant.prefs.KEY_APP_BADGENUM, 0);
+        badgeNum += 1;
+        CacheUtil.savePrefs(context, Constant.prefs.KEY_APP_BADGENUM, badgeNum);
+        PushManager.getInstance().setBadgeNum(context, badgeNum);
     }
 
     // 通知到达，只有个推通道下发的通知会回调此方法

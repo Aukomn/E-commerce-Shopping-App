@@ -153,6 +153,7 @@ public interface Constant {
         String KEY_ENVIRONMENT_SWITCHING = "KEY_ENVIRONMENT_SWITCHING";
 
         String KEY_APP_VERSION = "key_app_version";
+        String KEY_APP_BADGENUM = "badgeNum";
 
     }
 

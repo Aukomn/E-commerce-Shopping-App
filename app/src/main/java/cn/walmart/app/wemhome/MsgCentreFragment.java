@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gyf.immersionbar.ImmersionBar;
+import com.igexin.sdk.PushManager;
 
 import java.util.Calendar;
 
@@ -28,6 +29,7 @@ import cn.walmart.app.wemother.messagecenter.utils.NotificationPermissionHelper;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
 /**
@@ -134,6 +136,9 @@ public class MsgCentreFragment extends BaseFragment {
                 .showLastDivider()
                 .build());
         mViewBinding.msgListRv.setAdapter(msgListAdapter);
+
+        CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_APP_BADGENUM, 0);
+        PushManager.getInstance().setBadgeNum(getContext(), 0);
     }
 
     private boolean needShowHint() {

@@ -15,6 +15,7 @@ import androidx.annotation.Nullable;
 import com.chinapay.mobilepayment.global.ResultInfo;
 import com.chinapay.mobilepayment.utils.Utils;
 import com.huawei.hms.framework.common.NetworkUtil;
+import com.igexin.sdk.PushManager;
 import com.tencent.bugly.crashreport.CrashReport;
 import com.zhihu.matisse.Matisse;
 
@@ -195,6 +196,13 @@ public class MainActivity extends BaseActivity {
             final String messageId = getIntent().getStringExtra(PushAction.PUSH_ONLINE_MSG_ID_KEY);
 
             EventBus.getDefault().postSticky(new PushEvent(payload, taskId, messageId));
+
+            int badgeNum = CacheUtil.loadPrefsInt(this, Constant.prefs.KEY_APP_BADGENUM, 0);
+            if (badgeNum > 0) {
+                badgeNum -= 1;
+                CacheUtil.savePrefs(this, Constant.prefs.KEY_APP_BADGENUM, badgeNum);
+                PushManager.getInstance().setBadgeNum(this, badgeNum);
+            }
         }
     }
 
