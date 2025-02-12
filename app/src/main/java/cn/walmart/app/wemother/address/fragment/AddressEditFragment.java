@@ -365,12 +365,12 @@ public class AddressEditFragment extends BaseFragment {
                 mMaleTextView.setSelected(true);
                 mFemaleTextView.setSelected(false);
             }
-            if (!StringUtil.isEmpty(mAddressInfo.exactAddress)) {
+            if (!StringUtil.isEmpty(mAddressInfo.exactAddressNew)) {
                 if (et_address_title != null) {
-                    et_address_title.setText(mAddressInfo.detailAddress.replace(mAddressInfo.exactAddress,""));
+                    et_address_title.setText(mAddressInfo.detailAddress.replace(mAddressInfo.exactAddressNew,""));
                 }
                 if (mAddressDetailET != null) {
-                    mAddressDetailET.setText(mAddressInfo.exactAddress);
+                    mAddressDetailET.setText(mAddressInfo.exactAddressNew);
                 }
             }else {
                 if (!StringUtil.isEmpty(mAddressInfo.detailAddress)) {
@@ -791,6 +791,7 @@ public class AddressEditFragment extends BaseFragment {
         options.put("regionName", info.regionName);
         options.put("regionCode", info.regionCode);
         options.put("detailAddress", info.detailAddress);
+        options.put("exactAddress", info.exactAddress);
         options.put("latitude", info.latitude);
         options.put("longitude", info.longitude);
         options.put("isDefault", info.isDefault);
