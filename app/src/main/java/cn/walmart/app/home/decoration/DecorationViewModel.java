@@ -6,6 +6,8 @@ import android.util.Pair;
 
 import androidx.lifecycle.MutableLiveData;
 
+import com.chad.library.adapter4.BaseSingleItemAdapter;
+
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.ArrayList;
@@ -27,13 +29,13 @@ import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemmodel.AddCartReq;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
+import cn.walmart.app.wemmodel.MainCouponResultBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -183,6 +185,26 @@ public class DecorationViewModel extends HyperBaseViewModel {
         loadMainListData(areaCode, position);
     }
 
+    public void getCouponById(DecorationService service, int position, String couponId) {
+        Disposable subscribe = fetchCouponById(couponId)
+                .subscribe(
+                        result -> {
+                            //noinspection unchecked
+                            PlatformPageMultiItem item = ((BaseSingleItemAdapter<PlatformPageMultiItem, ?>) service.getAdapter()).getItem();
+                            if (item == null) return;
+                            //noinspection unchecked
+                            List<CouponInfo.CouponItem> engineList = (List<CouponInfo.CouponItem>) item.getEngineList();
+                            CouponInfo.CouponItem couponItem = engineList.get(position);
+                            couponItem.setCouponStatus(result.getCouponStatus());
+                            service.getAdapter().notifyItemChanged(0);
+                        },
+                        throwable -> {
+                            Timber.e(throwable);
+                            showToast(throwable.getMessage());
+                        }
+                );
+    }
+
     public void addProductToCart(DecorationService service, int position, String locationPosition, String mpId, int itemType, int[] rlAddLocation) {
         Disposable subscribe = addGoodsCart(mpId, itemType, rlAddLocation)
                 .flatMap(result -> requestProductCartCount(mpId, locationPosition)
@@ -200,7 +222,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
                         }))
                 .subscribe(
                         result -> {
-                            if (service == null){
+                            if (service == null) {
                                 return;
                             }
                             //noinspection unchecked
@@ -243,7 +265,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
         // TODO: 2025/2/12 埋点 
-                //.doOnNext(it -> BuriedPointUtil.getInstance().setPageId(String.valueOf(it.getId())));
+        //.doOnNext(it -> BuriedPointUtil.getInstance().setPageId(String.valueOf(it.getId())));
     }
 
     private Observable<List<GoodsListItemBean>> requestMainListData(String sequenceId, String moduleId, String areaCode, String position) {
@@ -320,13 +342,13 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 }
                 bean.setDeliveryType(data.getDeliveryType());
                 String goodsUrl = "";
-                if (!TextUtils.isEmpty(data.getUrl300())){
+                if (!TextUtils.isEmpty(data.getUrl300())) {
                     goodsUrl = data.getUrl300();
-                }else if (!TextUtils.isEmpty(data.getUrl600())){
+                } else if (!TextUtils.isEmpty(data.getUrl600())) {
                     goodsUrl = data.getUrl600();
-                }else if (!TextUtils.isEmpty(data.getUrl1300())){
+                } else if (!TextUtils.isEmpty(data.getUrl1300())) {
                     goodsUrl = data.getUrl1300();
-                }else {
+                } else {
                     goodsUrl = data.getPicUrl();
                 }
                 bean.setPictureUrl(goodsUrl);
@@ -575,28 +597,21 @@ public class DecorationViewModel extends HyperBaseViewModel {
     }
 
     //领取优惠券
-    public void getCouponById(String couponId) {
-//        Map<String, Object> options = new HashMap<>();
-//        options.put("id", couponId);
-//        options.put("activityPlatform", 1);
-//        RetrofitClient.getInstance()
-//                .getNewApiService()
-//                .receiveCouponById(options)
-//                .map(new ResultCodeTransformFunction<>())
-//                .observeOn(AndroidSchedulers.mainThread())
-//                .subscribeOn(Schedulers.io())
-//                .subscribe(result -> {
-//                    /*mFragment.showToast("领取成功");
-//                    for (CouponInfo.CouponItem item : adapter.getData()) {
-//                        if (couponId.equals(String.valueOf(item.getId()))) {
-//                            item.setCouponStatus(result.getData().getCouponStatus());
-//                            break;
-//                        }
-//                    }
-//                    adapter.notifyDataSetChanged();*/
-//                }, throwable -> {
-//                    //"领取失败"
-//                });
+    private Observable<MainCouponResultBean> fetchCouponById(String couponId) {
+        Map<String, Object> options = new HashMap<>();
+        options.put("id", couponId);
+        options.put("activityPlatform", 1);
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .receiveCouponById(options)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .flatMap(result -> {
+                    if (result.isSuccessful()) {
+                        return Observable.just(result.getData());
+                    }
+                    return Observable.error(new RuntimeException(result.getMsg()));
+                });
     }
 
 }

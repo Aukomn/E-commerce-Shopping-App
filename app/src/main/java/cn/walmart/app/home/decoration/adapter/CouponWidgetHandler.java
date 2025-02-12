@@ -11,35 +11,41 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.fragment.HyperBaseFragment;
+import cn.walmart.app.home.decoration.DecorationViewModel;
 import cn.walmart.app.home.decoration.base.DecorationBaseInterFace;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
-import cn.walmart.app.home.decoration.DecorationViewModel;
+import cn.walmart.app.home.decoration.service.DecorationService;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExtCoupon;
 import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 
 public class CouponWidgetHandler {
+
+    private final DecorationService decorationService;
+
     private BaseQuickAdapter<?, ?> serviceAdapter;
-    private BaseFragment mFragment;
-    private DecorationViewModel mViewModel;
-    public CouponWidgetHandler(BaseFragment fragment, DecorationViewModel viewModel) {
+    private final BaseFragment mFragment;
+    private final DecorationViewModel mViewModel;
+
+    public CouponWidgetHandler(BaseFragment fragment, DecorationViewModel viewModel, DecorationService decorationService) {
         this.mFragment = fragment;
         this.mViewModel = viewModel;
-
+        this.decorationService = decorationService;
     }
-    public BaseQuickAdapter<?, ?> build(){
+
+    public BaseQuickAdapter<?, ?> build() {
         serviceAdapter = new CouponWidgetAdapter(SERVICE_COUPON.getItemType());
-        setListener((DecorationSingleAdapter)serviceAdapter);
+        setListener((DecorationSingleAdapter) serviceAdapter);
         return serviceAdapter;
     }
-    private void setListener(DecorationSingleAdapter adapter){
+
+    private void setListener(DecorationSingleAdapter adapter) {
         adapter.setLister(new DecorationBaseInterFace() {
             @Override
             public void setClickListener(View view, Object item, int position) {
-                CouponInfo.CouponItem data = (CouponInfo.CouponItem)item;
+                CouponInfo.CouponItem data = (CouponInfo.CouponItem) item;
                 if (data.getCouponStatus() == 1) {  //  去领取
-                    mViewModel.getCouponById(String.valueOf(data.getId()));
+                    mViewModel.getCouponById(decorationService, position, String.valueOf(data.getId()));
                 } else if (data.getCouponStatus() == 2) {  //  去使用
                     toCouponGoods(data.getId() + "", data.getType() + "",
                             data.getTitle(), data.getDescZh());
@@ -65,7 +71,7 @@ public class CouponWidgetHandler {
         paramExtCoupon.setCoupon_name(tagName);
         paramExtCoupons.add(paramExtCoupon);
         String strParamExtCoupon = new Gson().toJson(paramExtCoupons);
-        mFragment.start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType, tagName, strParamExtCoupon,null));
+        mFragment.start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType, tagName, strParamExtCoupon, null));
     }
 
 }

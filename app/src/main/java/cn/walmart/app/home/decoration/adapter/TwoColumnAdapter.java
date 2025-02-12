@@ -6,7 +6,6 @@ import static cn.walmart.app.wemutil.AppCommonValueUtils.getNearestEven;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Color;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -450,6 +449,7 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
     protected EngineViewHolder onCreateViewHolder(@NonNull Context context, @NonNull ViewGroup viewGroup, int viewType) {
         return new EngineViewHolder(R.layout.wem_widgets_goods_list_item, viewGroup);
     }
+
     private void createPriceSpan(GoodsListItemBean item,TextView tvPrice){
         String icon = "";
         if (item.getPriceTags() != null && item.getPriceTags().size() > 0) {

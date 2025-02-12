@@ -51,7 +51,7 @@ public class DecorationService {
                 serviceAdapter = new CategoryTabHandler(mFragment, viewModel).build();
                 break;
             case SERVICE_COUPON:
-                serviceAdapter = new CouponWidgetHandler(mFragment, viewModel).build();
+                serviceAdapter = new CouponWidgetHandler(mFragment, viewModel, this).build();
                 break;
             case SERVICE_WINDOW:
                 serviceAdapter = new DisplayWindowHandler(mFragment, viewModel).build();
@@ -83,6 +83,13 @@ public class DecorationService {
             if (list.isEmpty()) return;
             ((BaseSingleItemAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).setItem(list.stream().findFirst().get());
         } else {
+//            int size = ((BaseQuickAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).getItems().size();
+//            if (size > 0) {
+//                ((BaseQuickAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).getItems().clear();
+//                serviceAdapter.notifyItemRangeRemoved(0, size);
+//            }
+//            ((BaseQuickAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).setItems(list);
+//            serviceAdapter.notifyItemRangeInserted(0, list.size());
             ((BaseQuickAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).submitList(list);
         }
     }

@@ -12,7 +12,7 @@ public abstract class HyperBaseFragment extends BaseFragment implements Lifecycl
         return 0;
     }
 
-    protected void initBaseViewModel(HyperBaseViewModel model) {
+    public void initBaseViewModel(HyperBaseViewModel model) {
         model.loading.observe(this, it -> {
             if (it) showLoading();
             else hideLoading();

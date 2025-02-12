@@ -38,6 +38,7 @@ public class DecorationWidget {
         this.fragment = fragment;
         this.binding = binding;
         this.viewModel = new ViewModelProvider(fragment).get(DecorationViewModel.class);
+        fragment.initBaseViewModel(viewModel);
     }
 
     public void onCreatedView() {
