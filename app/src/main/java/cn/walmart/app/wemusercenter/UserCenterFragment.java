@@ -68,6 +68,7 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.home.decoration.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemcategory.model.CategoryProductEntity;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemhome.MsgCentreFragment;
@@ -112,7 +113,6 @@ import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
@@ -122,7 +122,6 @@ import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.RefBean;
-import cn.walmart.app.wemwidget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemwidget.indicator.MyRectangleIndicator;
 import cn.walmart.app.wemwidget.recyclerview.CategoryRefreshNextFooter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -1618,7 +1617,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                     boolean isHavaCard = false;
                     for (CategoryProductsPriceEntity.CouponTag coupon : data.getCouponTagList()) {
                         if (count > 0) {
-                            GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
+                            GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean.GoodsCouponItemBean();
                             if (coupon.isInterestCard == 1) {
                                 isHavaCard = true;
                                 option.setType(1);
@@ -1639,7 +1638,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
                     count = 2 - couponList.size();
                     for (CategoryProductsPriceEntity.OptionTag optionTag : data.optionTagList) {
                         if (count > 0) {
-                            GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean().new GoodsCouponItemBean();
+                            GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean.GoodsCouponItemBean();
                             option.setType(3);
                             option.setId(optionTag.id);
                             option.setDesc(optionTag.tagDesc);
