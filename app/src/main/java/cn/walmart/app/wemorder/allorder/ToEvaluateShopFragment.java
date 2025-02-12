@@ -696,7 +696,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                                                 .imageEngine(new NewGlideEngine())
                                                 .showSingleMediaType(true)
                                                 .originalEnable(true)
-                                                .maxOriginalSize(1)
+                                                .maxOriginalSize(2)
                                                 .autoHideToolbarOnSingleTap(true)
                                                 .forResult(Constant.CHOOSE_REQUEST);
                                     }else {
@@ -729,7 +729,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                                                                             .imageEngine(new NewGlideEngine())
                                                                             .showSingleMediaType(true)
                                                                             .originalEnable(true)
-                                                                            .maxOriginalSize(1)
+                                                                            .maxOriginalSize(2)
                                                                             .autoHideToolbarOnSingleTap(true)
                                                                             .forResult(Constant.CHOOSE_REQUEST);
 //
@@ -1555,7 +1555,7 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
                     .imageEngine(new NewGlideEngine())
                     .showSingleMediaType(true)
                     .originalEnable(true)
-                    .maxOriginalSize(1)
+                    .maxOriginalSize(2)
                     .autoHideToolbarOnSingleTap(true)
                     .forResult(Constant.CHOOSE_REQUEST);
         }
