@@ -2,6 +2,8 @@ package cn.walmart.app.home;
 
 import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
 
+import static cn.walmart.app.wemutil.PermissionsUtils.necessaryPermissions;
+
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
@@ -199,6 +201,15 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 ((SupportFragment) getParentFragment()).start(new MsgCentreFragment());
             });
         });
+        binding.rlNewLocation.tvLocationOpen.setOnClickListener(v->{
+            locationDialog();
+        });
+        binding.rlNewLocation.locationViewClose.setOnClickListener(v->{
+            if (binding.rlNewLocation.rlLocationView.getVisibility() == View.VISIBLE) {
+                binding.rlNewLocation.rlLocationView.setVisibility(View.GONE);
+                PreferenceUtil.putLong(requireContext(), MANUAL_CLOSE_LOCATION_KEY, System.currentTimeMillis());
+            }
+        });
     }
 
     private void initContainer() {
@@ -220,7 +231,17 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
     }
 
     private void initData() {
-        startLocationByEnable();
+        if (locationEnable() && isGpsOPen(getContext())) {
+            homePageLocation();
+        } else {
+            //自动弹位置授权
+            boolean isFirstCome = PreferenceUtil.getBoolean(getContext(), "first_come", true);
+            if (isFirstCome) {
+                binding.rlNewLocation.tvLocationOpen.performClick();
+                PreferenceUtil.putBoolean(getContext(), "first_come", false);
+            }
+            homePageLocation();
+        }
         viewModel.updateAPKData();
         new Handler().postDelayed(new Runnable() {
             @Override
@@ -239,6 +260,10 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 .titleBar(binding.flTitleBar)
                 .statusBarDarkFont(statusBarDarkFont)
                 .init();
+        if (locationEnable()){
+            startLocationByEnable();
+        }
+        setRlNewLocationVisible();
         viewModel.requestDeliveryTime();
         viewModel.requestUnreadMsgCount();
     }
@@ -346,6 +371,10 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 .setApkDescription(describe)
                 .download();
     }
+    //判断是否可以定位
+    public boolean locationEnable() {
+        return EasyPermissions.hasPermissions(getContext(), necessaryPermissions());
+    }
 
     /**
      * 获取定位权限提示弹窗
@@ -409,10 +438,10 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
             });
             return;
         }
-        homePageLocation(false);
+        homePageLocation();
     }
 
-    public void homePageLocation(boolean reqAddress) {
+    public void homePageLocation() {
         binding.tvLocationName.setText("获取地址中...");
         mAddressViewModel.initAddress(2, this, LocationManager.getInstance().locationAndGpsEnable());
     }
@@ -517,12 +546,24 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 if (binding.tvLocationName != null) {
                     binding.tvLocationName.setText(info.getAddress());
                 }
-                //setRlNewLocationVisible();
+                setRlNewLocationVisible();
                 if (isVisible()) {
                     requestHomeData();
                 }
                 break;
         }
+    }
+    /**
+     * 开启定位是否显示
+     */
+    private void setRlNewLocationVisible() {
+        long manualCloseLocationDate = PreferenceUtil.getLong(getContext(), MANUAL_CLOSE_LOCATION_KEY, 0);
+        if (DateUtil.isToday(manualCloseLocationDate)) {
+            binding.rlNewLocation.rlLocationView.setVisibility(View.GONE);
+            return;
+        }
+        binding.rlNewLocation.rlLocationView.setVisibility((locationEnable() && isGpsOPen(getContext())) ? View.GONE : View.VISIBLE);
+
     }
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onUserInfoSaved(UserInfoSavedEvent event) {

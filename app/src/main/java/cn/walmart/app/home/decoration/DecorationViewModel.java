@@ -6,6 +6,10 @@ import android.util.Pair;
 
 import androidx.lifecycle.MutableLiveData;
 
+import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.greenrobot.eventbus.EventBus;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -21,11 +25,14 @@ import cn.walmart.app.home.decoration.service.ServiceType;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
+import cn.walmart.app.wemmodel.AddCartReq;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemusercenter.UserCenterFragment;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
@@ -519,5 +526,34 @@ public class DecorationViewModel extends HyperBaseViewModel {
 //                }, throwable -> {
 //                    //"领取失败"
 //                });
+    }
+
+    //加入购物车
+    private Observable<BaseReq<String>> addGoodsCart(String mpId,int itemType,int[] rlAddLocation){
+        AddCartReq params = AddCartReq.getParams();
+        AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(
+                itemType, 1, mpId
+        );
+        params.detail = req;
+        params.positioner = ShareInfo.getInstance().getPositioner();
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .addCart2(params)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
+                /*.subscribe(result -> {
+                    *//*if (result.isSuccess()) {
+                        if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
+                            mFragment.showToast("成功加入购物车");
+                        }
+                        CartNumberEvent event = new CartNumberEvent();
+                        event.setStartLocation(rlAddLocation);
+                        EventBus.getDefault().post(event);
+                    } else {
+                        mFragment.showToast(result.getMessage());
+                    }*//*
+                }, throwable -> {
+                    //mFragment.showToast("加入购物车失败"+throwable.getMessage());
+                });*/
     }
 }
