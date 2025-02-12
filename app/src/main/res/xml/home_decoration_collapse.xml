@@ -86,6 +86,16 @@
             app:layout_constraintBottom_toBottomOf="@id/fl_search_layout"
             app:layout_constraintEnd_toEndOf="@id/fl_search_layout"
             app:layout_constraintTop_toTopOf="@id/fl_search_layout" />
+        <Constraint android:id="@id/tv_delivery_time">
+            <PropertySet
+                app:applyMotionScene="false"
+                app:visibilityMode="ignore" />
+        </Constraint>
+        <Constraint android:id="@id/rl_new_location">
+            <PropertySet
+                app:applyMotionScene="false"
+                app:visibilityMode="ignore" />
+        </Constraint>
     </ConstraintSet>
 
 
@@ -162,6 +172,16 @@
             app:layout_constraintBottom_toBottomOf="@id/fl_search_layout"
             app:layout_constraintEnd_toEndOf="@id/fl_search_layout"
             app:layout_constraintTop_toTopOf="@id/fl_search_layout" />
+        <Constraint android:id="@id/tv_delivery_time">
+            <PropertySet
+                app:applyMotionScene="false"
+                app:visibilityMode="ignore" />
+        </Constraint>
+        <Constraint android:id="@id/rl_new_location">
+            <PropertySet
+                app:applyMotionScene="false"
+                app:visibilityMode="ignore" />
+        </Constraint>
     </ConstraintSet>
 
 </MotionScene>

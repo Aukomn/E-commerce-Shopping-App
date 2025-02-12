@@ -201,10 +201,10 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 ((SupportFragment) getParentFragment()).start(new MsgCentreFragment());
             });
         });
-        binding.rlNewLocation.tvLocationOpen.setOnClickListener(v->{
+        binding.rlNewLocation.tvLocationOpen.setOnClickListener(v -> {
             locationDialog();
         });
-        binding.rlNewLocation.locationViewClose.setOnClickListener(v->{
+        binding.rlNewLocation.locationViewClose.setOnClickListener(v -> {
             if (binding.rlNewLocation.rlLocationView.getVisibility() == View.VISIBLE) {
                 binding.rlNewLocation.rlLocationView.setVisibility(View.GONE);
                 PreferenceUtil.putLong(requireContext(), MANUAL_CLOSE_LOCATION_KEY, System.currentTimeMillis());
@@ -260,7 +260,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 .titleBar(binding.flTitleBar)
                 .statusBarDarkFont(statusBarDarkFont)
                 .init();
-        if (locationEnable()){
+        if (locationEnable()) {
             startLocationByEnable();
         }
         setRlNewLocationVisible();
@@ -371,6 +371,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 .setApkDescription(describe)
                 .download();
     }
+
     //判断是否可以定位
     public boolean locationEnable() {
         return EasyPermissions.hasPermissions(getContext(), necessaryPermissions());
@@ -553,6 +554,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 break;
         }
     }
+
     /**
      * 开启定位是否显示
      */
@@ -565,6 +567,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
         binding.rlNewLocation.rlLocationView.setVisibility((locationEnable() && isGpsOPen(getContext())) ? View.GONE : View.VISIBLE);
 
     }
+
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onUserInfoSaved(UserInfoSavedEvent event) {
         mPushViewModel.bindUser(this);

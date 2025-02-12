@@ -6,8 +6,6 @@ import android.util.Pair;
 
 import androidx.lifecycle.MutableLiveData;
 
-import com.trello.rxlifecycle3.android.FragmentEvent;
-
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.ArrayList;
@@ -32,7 +30,6 @@ import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 import cn.walmart.app.wemother.login.AccountHelper;
-import cn.walmart.app.wemusercenter.UserCenterFragment;
 import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
@@ -50,6 +47,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
     public final MutableLiveData<String> decorationBackground = new MutableLiveData<>();
     public final MutableLiveData<String> decorationBgColor = new MutableLiveData<>();
     public final MutableLiveData<Pagination> engineMainListPagination = new MutableLiveData<>();
+    public final MutableLiveData<Pair<Integer, String>> engineMainListAddCart = new MutableLiveData<>();
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListInit = new MutableLiveData<>();
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListLoad = new MutableLiveData<>();
     public final MutableLiveData<List<PlatformPageMultiItem>> engineDecorationList = new MutableLiveData<>();
@@ -182,6 +180,16 @@ public class DecorationViewModel extends HyperBaseViewModel {
         fetchPagination().init();
         fetchPagination().moduleId = moduleId;
         loadMainListData(areaCode, position);
+    }
+
+    public void addProductToCart(int position, String mpId, int itemType, int[] rlAddLocation) {
+        Disposable subscribe = addGoodsCart(mpId, itemType, rlAddLocation)
+                .subscribe(result -> {
+                    engineMainListAddCart.setValue(new Pair<>(position, result));
+                }, throwable -> {
+                    Timber.e(throwable);
+                    showToast(throwable.getMessage());
+                });
     }
 
     public void loadMainListData(String areaCode, String position) {
@@ -529,7 +537,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
     }
 
     //加入购物车
-    private Observable<BaseReq<String>> addGoodsCart(String mpId,int itemType,int[] rlAddLocation){
+    private Observable<String> addGoodsCart(String mpId, int itemType, int[] rlAddLocation) {
         AddCartReq params = AddCartReq.getParams();
         AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(
                 itemType, 1, mpId
@@ -540,20 +548,15 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 .getNewApiService()
                 .addCart2(params)
                 .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread());
-                /*.subscribe(result -> {
-                    *//*if (result.isSuccess()) {
-                        if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
-                            mFragment.showToast("成功加入购物车");
-                        }
+                .observeOn(AndroidSchedulers.mainThread())
+                .doOnNext(result -> {
+                    if (result.isSuccess()) {
                         CartNumberEvent event = new CartNumberEvent();
                         event.setStartLocation(rlAddLocation);
                         EventBus.getDefault().post(event);
                     } else {
-                        mFragment.showToast(result.getMessage());
-                    }*//*
-                }, throwable -> {
-                    //mFragment.showToast("加入购物车失败"+throwable.getMessage());
-                });*/
+                        showToast(result.getMessage());
+                    }
+                }).map(BaseReq::getData);
     }
 }

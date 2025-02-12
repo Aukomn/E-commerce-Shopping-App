@@ -2,7 +2,7 @@ package cn.walmart.app.home.decoration.listener;
 
 import androidx.constraintlayout.motion.widget.MotionLayout;
 
-public class MotionLayoutTransitionListener implements MotionLayout.TransitionListener{
+public class MotionLayoutTransitionListener implements MotionLayout.TransitionListener {
 
     @Override
     public void onTransitionStarted(MotionLayout motionLayout, int startId, int endId) {

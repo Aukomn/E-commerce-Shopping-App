@@ -24,6 +24,7 @@ import cn.walmart.app.home.decoration.service.DecorationService;
 import cn.walmart.app.home.decoration.service.ServiceType;
 import cn.walmart.app.home.decoration.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemwidget.GoodsListItemBean;
 import kotlin.Unit;
 
 public class DecorationWidget {
@@ -73,6 +74,13 @@ public class DecorationWidget {
             engine.getMainService().loadServiceData(loadList);
         });
 
+        viewModel.engineMainListAddCart.observe(fragment, pair -> {
+            List<GoodsListItemBean> items = (List<GoodsListItemBean>) engine.getMainService().getAdapter().getItems();
+            GoodsListItemBean goodsListItemBean = items.get(pair.first);
+            goodsListItemBean.setAddNum(Integer.parseInt(pair.second));
+            engine.getMainService().getAdapter().notifyItemChanged(pair.first);
+        });
+
         viewModel.engineMainListPagination.observe(fragment, pagination -> {
             if (pagination.throwable != null) {
                 engine.setLoadState(new LoadState.Error(pagination.throwable));
@@ -82,8 +90,8 @@ public class DecorationWidget {
         });
 
         viewModel.engineDecorationList.observe(fragment, decoration -> {
-            if(decoration.isEmpty()) return;
-            if(binding.refreshLayout.isRefreshing()){
+            if (decoration.isEmpty()) return;
+            if (binding.refreshLayout.isRefreshing()) {
                 binding.refreshLayout.finishRefresh();
             }
             engine.registerDecorationService(decoration.stream()
