@@ -2,7 +2,6 @@ package cn.walmart.app.home.decoration.adapter;
 
 import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
 import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
-import static cn.walmart.app.wemutil.LinkDataUtil.getLinkPageId;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -460,11 +459,11 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
         paramExt.setElement_name(title);
         if (linkBean != null) {
             paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(linkBean));
-            paramExt.setTarget_page_id(LinkDataUtil.getLinkPageId(linkBean));
+            paramExt.setTarget_page_id(LinkDataUtil.getLinkValue(linkBean,"hermesId"));
             if ("1".equals(linkBean.getType())){
                 ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
                 ActivityInfo info = new ActivityInfo();
-                info.setActivity_id(getLinkPageId(linkBean));
+                info.setActivity_id(LinkDataUtil.getLinkValue(linkBean,"hermesId"));
                 info.setActivity_name("");
                 info.setActivity_type("1");
                 activityInfos.add(info);
@@ -473,18 +472,23 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
         }
 
 
-        Path path = new Path();
         // TODO: 2025/1/16 埋点判断是首页还是营销页
+        Path path = new Path();
         /*if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
             path.path = BuriedPointConstantPath.decorate;
             path.referPath = BuriedPointConstantPath.homePage;
             path.referPageName = "首页";
             path.pageName = "装修活动页";
+            path.pageId = BuriedPointUtil.getInstance().getContainerPageId();
+            path.referPageId = BuriedPointUtil.getInstance().getHomePageId();
+            path.pageUrl = "cn.walmart.app.wemhome.HomeContainerFragment";
+            path.referPageUrl="cn.walmart.app.wemhome.PlatformHomeFragment";
         }else {*/
             path.path = BuriedPointConstantPath.homePage;
             path.pageName = "首页";
+            path.pageId = BuriedPointUtil.getInstance().getHomePageId();
+            path.pageUrl = "cn.walmart.app.wemhome.PlatformHomeFragment";
         //}
-        path.pageId = BuriedPointUtil.getInstance().getPageId();
         BuriedPointUtil.getInstance().addPoint(type,
                 type + "_" + BuriedHomeComponent.module_kitchen,
                 paramExt, path);

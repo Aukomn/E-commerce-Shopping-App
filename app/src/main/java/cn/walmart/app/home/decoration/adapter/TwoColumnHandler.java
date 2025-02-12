@@ -126,7 +126,7 @@ public class TwoColumnHandler {
             path.path = BuriedPointConstantPath.homePage;
             path.pageName = "首页";
         }
-        path.pageId = BuriedPointUtil.getInstance().getPageId();
+        //path.pageId = BuriedPointUtil.getInstance().getPageId();
 
         BuriedPointUtil.getInstance().addPoint(eventType, eventName, paramExt, path);
     }

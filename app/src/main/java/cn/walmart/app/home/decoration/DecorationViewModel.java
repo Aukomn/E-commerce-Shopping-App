@@ -200,6 +200,9 @@ public class DecorationViewModel extends HyperBaseViewModel {
                         }))
                 .subscribe(
                         result -> {
+                            if (service == null){
+                                return;
+                            }
                             //noinspection unchecked
                             List<GoodsListItemBean> items = (List<GoodsListItemBean>) service.getAdapter().getItems();
                             GoodsListItemBean goodsListItemBean = items.get(position);
@@ -238,8 +241,9 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 .fetchDecorationData("zh_CN", type, cityCode, areaCode, longitude, latitude, position, id, null, null)
                 .map(new ResultCodeTransformFunction<>())
                 .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .doOnNext(it -> BuriedPointUtil.getInstance().setPageId(String.valueOf(it.getId())));
+                .observeOn(AndroidSchedulers.mainThread());
+        // TODO: 2025/2/12 埋点 
+                //.doOnNext(it -> BuriedPointUtil.getInstance().setPageId(String.valueOf(it.getId())));
     }
 
     private Observable<List<GoodsListItemBean>> requestMainListData(String sequenceId, String moduleId, String areaCode, String position) {

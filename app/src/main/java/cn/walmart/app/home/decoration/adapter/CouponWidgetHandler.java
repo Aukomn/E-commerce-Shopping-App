@@ -65,7 +65,7 @@ public class CouponWidgetHandler {
         paramExtCoupon.setCoupon_name(tagName);
         paramExtCoupons.add(paramExtCoupon);
         String strParamExtCoupon = new Gson().toJson(paramExtCoupons);
-        mFragment.start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType, tagName, strParamExtCoupon));
+        mFragment.start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType, tagName, strParamExtCoupon,null));
     }
 
 }

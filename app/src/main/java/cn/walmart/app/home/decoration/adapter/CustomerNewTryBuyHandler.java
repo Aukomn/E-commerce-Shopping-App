@@ -13,6 +13,7 @@ import cn.walmart.app.home.decoration.base.DecorationBaseInterFace;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.DecorationViewModel;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemutil.LinkDataUtil;
@@ -48,10 +49,10 @@ public class CustomerNewTryBuyHandler {
                             AccountHelper.getInstance().doLoginIfNeed(mFragment, null);
                         } else {
                             WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                            int[] location = new int[2];
-                            view.getLocationOnScreen(location);
+                            int[] rlAddLocation = new int[2];
+                            view.getLocationOnScreen(rlAddLocation);
                             //增加加购动效需点击位置
-                            widgetsGoodsCommonsHelper.addCartNew(data.getMpId(), location, data.getHermesType());
+                            mViewModel.addProductToCart(null, position, ShareInfo.getInstance().getPositioner(), data.getMpId(), "1400".equals(data.getHermesType()) ? 8 : 0, rlAddLocation);
                         }
                         break;
                     case R.id.ll_new_customer_item:
