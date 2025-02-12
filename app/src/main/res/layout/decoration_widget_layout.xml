@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.scwang.smart.refresh.layout.SmartRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/refreshLayout"
     android:layout_width="match_parent"
-    android:layout_height="0dp">
+    android:layout_height="0dp"
+    app:srlEnableAutoLoadMore="false"
+    app:srlEnableLoadMore="false">
 
     <cn.walmart.app.home.decoration.widget.HomeDcRefreshHeader
         android:layout_width="match_parent"

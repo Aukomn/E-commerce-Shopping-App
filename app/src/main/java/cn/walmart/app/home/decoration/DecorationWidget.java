@@ -12,6 +12,7 @@ import com.chad.library.adapter4.loadState.LoadState;
 import com.chad.library.adapter4.loadState.trailing.TrailingLoadStateAdapter;
 import com.github.panpf.recycler.sticky.StickyItemDecorationExtensionsKt;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -43,10 +44,6 @@ public class DecorationWidget {
         initArguments();
         initViewModel();
         initView();
-        initData();
-    }
-
-    public void onRefreshView() {
         initData();
     }
 
@@ -85,6 +82,10 @@ public class DecorationWidget {
         });
 
         viewModel.engineDecorationList.observe(fragment, decoration -> {
+            if(decoration.isEmpty()) return;
+            if(binding.refreshLayout.isRefreshing()){
+                binding.refreshLayout.finishRefresh();
+            }
             engine.registerDecorationService(decoration.stream()
                     .map(it -> {
                         if (it.getServiceType() == ServiceType.SERVICE_TWO_COLUMN) {
@@ -108,6 +109,9 @@ public class DecorationWidget {
                     return Unit.INSTANCE;
                 }
         );
+        binding.refreshLayout.setOnRefreshListener(refreshLayout -> {
+            onRefreshView();
+        });
     }
 
     @NonNull
@@ -131,6 +135,7 @@ public class DecorationWidget {
     }
 
     private void initData() {
+        engine.setLoadState(LoadState.None.INSTANCE);
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         double longitude = 114.012133;
         double latitude = 22.544656;
@@ -138,17 +143,31 @@ public class DecorationWidget {
             longitude = latLng.longitude;
             latitude = latLng.latitude;
         }
-        viewModel.initDecorationPage(getTypeParams(), getIdParams(), ShareInfo.getInstance().getCityCode(), ShareInfo.getInstance().getAreaCode(), longitude, latitude, ShareInfo.getInstance().getPositioner());
+        viewModel.initDecorationPage(
+                getTypeParams(),
+                getIdParams(),
+                ShareInfo.getInstance().getCityCode(),
+                ShareInfo.getInstance().getAreaCode(),
+                longitude, latitude,
+                ShareInfo.getInstance().getPositioner()
+        );
+    }
+
+    public void onRefreshView() {
+        engine.clearAllService();
+        engine.getMainService().initServiceData(Collections.emptyList());
+        viewModel.fetchPagination().init();
+        initData();
+    }
+
+    public DecorationViewModel getViewModel() {
+        return viewModel;
     }
 
     public void onDestroyView() {
         fragment = null;
         viewModel = null;
         binding = null;
-    }
-
-    public DecorationViewModel getViewModel() {
-        return viewModel;
     }
 
 }
