@@ -39,6 +39,7 @@ import timber.log.Timber;
 
 public class DecorationViewModel extends HyperBaseViewModel {
 
+    public final MutableLiveData<String> decorationModuleName = new MutableLiveData<>();
     public final MutableLiveData<Pagination> engineMainListPagination = new MutableLiveData<>();
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListInit = new MutableLiveData<>();
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListLoad = new MutableLiveData<>();
@@ -63,6 +64,10 @@ public class DecorationViewModel extends HyperBaseViewModel {
     public void initDecorationPage(String type, String id, String cityCode, String areaCode, double longitude, double latitude, String position) {
         Disposable subscribe = requestDecorationData(type, id, cityCode, areaCode, longitude, latitude, position)
                 .map(result -> {
+                    if (TextUtils.isEmpty(result.getDisplayTitle())) {
+                        result.setDisplayTitle("营销页");
+                    }
+                    decorationModuleName.setValue(result.getDisplayTitle());
                     if (result.getModuleList().isEmpty()) {
                         return Collections.<PlatformPageMultiItem>emptyList();
                     }
@@ -106,9 +111,11 @@ public class DecorationViewModel extends HyperBaseViewModel {
                                             });
                                 }
                                 if (it.getServiceType() == ServiceType.SERVICE_TWO_COLUMN) {
-                                    // TODO 需要配合
-                                    it.setEngineList(Collections.emptyList());
-                                    return Observable.just(it);
+                                    return requestMainListData("", String.valueOf(it.getModuleListBean().getId()), areaCode, position)
+                                            .flatMap(result -> {
+                                                it.setEngineList(result);
+                                                return Observable.just(it);
+                                            });
                                 }
                                 return Observable.just(it);
                             })
@@ -140,7 +147,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
                     if (item.getServiceType() == ServiceType.SERVICE_TABS) {
                         fetchPagination().moduleId = String.valueOf(item.getModuleListBean().getTemplateVariable().getTabs().get(0).getModules().get(0).getId());
                     }
-                    return requestMainListData(areaCode, position);
+                    return requestMainListData(fetchPagination().sequenceId, fetchPagination().moduleId, areaCode, position);
                 })
                 .subscribe(
                         result -> {
@@ -163,7 +170,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
     }
 
     public void loadMainListData(String areaCode, String position) {
-        Disposable subscribe = requestMainListData(areaCode, position)
+        Disposable subscribe = requestMainListData(fetchPagination().sequenceId, fetchPagination().moduleId, areaCode, position)
                 .subscribe(
                         result -> {
                             if (fetchPagination().pageNum == 2) {
@@ -191,10 +198,10 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 .doOnNext(it -> BuriedPointUtil.getInstance().setPageId(String.valueOf(it.getId())));
     }
 
-    private Observable<List<GoodsListItemBean>> requestMainListData(String areaCode, String position) {
+    private Observable<List<GoodsListItemBean>> requestMainListData(String sequenceId, String moduleId, String areaCode, String position) {
         Map<String, Object> params = new ArrayMap<>();
-        params.put("sequenceId", fetchPagination().sequenceId);
-        params.put("moduleId", fetchPagination().moduleId);
+        params.put("sequenceId", sequenceId);
+        params.put("moduleId", moduleId);
         params.put("positioner", position);
         params.put("currentPage", fetchPagination().pageNum);
         params.put("itemsPerPage", fetchPagination().pageSize);

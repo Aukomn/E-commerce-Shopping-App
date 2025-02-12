@@ -8,6 +8,8 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.gyf.immersionbar.ImmersionBar;
+
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentFloorDcBinding;
 import cn.walmart.app.home.decoration.DecorationWidget;
@@ -42,10 +44,20 @@ public class FloorDcFragment extends HyperBaseFragment {
 
     private void initView() {
         decorationWidget = new DecorationWidget(this, binding.decorationWidget);
+        binding.ivBack.setOnClickListener(v -> pop());
     }
 
     private void initContainer() {
         decorationWidget.onCreatedView();
+        decorationWidget.getViewModel().decorationModuleName.observe(this, name -> {
+            binding.tvToolbarTitle.setText(name);
+        });
+    }
+
+    @Override
+    public void onSupportVisible() {
+        super.onSupportVisible();
+        ImmersionBar.with(this).titleBar(binding.toolbar).statusBarDarkFont(true).init();
     }
 
     @Override

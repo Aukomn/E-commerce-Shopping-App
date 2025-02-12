@@ -147,4 +147,8 @@ public class DecorationWidget {
         binding = null;
     }
 
+    public DecorationViewModel getViewModel() {
+        return viewModel;
+    }
+
 }
