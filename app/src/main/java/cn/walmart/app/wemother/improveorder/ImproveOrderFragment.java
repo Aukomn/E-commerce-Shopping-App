@@ -401,7 +401,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         });
         detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
             if (success) {
-                showToast("已加入购物车");
+//                showToast("已加入购物车");
                 detailsViewModel.getCartCount(ImproveOrderFragment.this);
             } else {
                 showToast("操作失败，请再次尝试");
