@@ -536,11 +536,10 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
     public void onPositionerSuccess(AddressChangeSuccessEvent event) {
         if (event.getType() == AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS) {
             binding.tvLocationName.setText(R.string.str_locating);
-            ShareInfo info = ShareInfo.getInstance();
-            binding.tvLocationName.setText(info.getAddress());
-            setRlNewLocationVisible();
+            binding.tvLocationName.setText(ShareInfo.getInstance().getAddress());
             viewModel.requestDeliveryTime();
             viewModel.requestUnreadMsgCount();
+            setRlNewLocationVisible();
             if (isVisible() || !isInitOver) {
                 requestHomeData();
             }

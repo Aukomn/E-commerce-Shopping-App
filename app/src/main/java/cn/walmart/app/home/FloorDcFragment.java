@@ -45,6 +45,7 @@ public class FloorDcFragment extends HyperBaseFragment {
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
         initView();
         initContainer();
+        initData();
     }
 
     private void initView() {
@@ -63,6 +64,10 @@ public class FloorDcFragment extends HyperBaseFragment {
         decorationWidget.getViewModel().decorationBgColor.observe(this, bgColor -> {
             binding.constraintLayout.setBackgroundColor(Color.parseColor(bgColor));
         });
+    }
+
+    private void initData(){
+        decorationWidget.initData();
     }
 
     @Override

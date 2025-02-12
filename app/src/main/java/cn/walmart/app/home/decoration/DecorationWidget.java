@@ -134,7 +134,7 @@ public class DecorationWidget {
         return loadMoreAdapter;
     }
 
-    private void initData() {
+    public void initData() {
         engine.setLoadState(LoadState.None.INSTANCE);
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         double longitude = 114.012133;
