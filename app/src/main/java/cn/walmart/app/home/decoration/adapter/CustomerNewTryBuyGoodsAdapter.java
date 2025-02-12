@@ -19,6 +19,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
@@ -39,6 +40,7 @@ import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.StringUtil;
@@ -55,16 +57,28 @@ public class CustomerNewTryBuyGoodsAdapter extends BaseQuickAdapter<GoodModuleDa
 
     @Override
     protected void convert(@NonNull BaseViewHolderExt holder, GoodModuleDataBean.ListObj item) {
+        CardView itemView = holder.getView(R.id.cv_new_customer_card);
+        if (item.getItemRadius() > 0) {
+            itemView.setRadius(ScreenUtils.dp2px(item.getItemRadius()));
+        }
         ImageView imageView = holder.getView(R.id.ivPicture);
+        int width = DisplayUtil.dip2px(mContext, 104);
+        String goodsUrl = "";
+        if (!TextUtils.isEmpty(item.getUrl300())){
+            goodsUrl = item.getUrl300();
+        }else if (!TextUtils.isEmpty(item.getUrl600())){
+            goodsUrl = item.getUrl600();
+        }else if (!TextUtils.isEmpty(item.getUrl1300())){
+            goodsUrl = item.getUrl1300();
+        }else {
+            goodsUrl = item.getPicUrl();
+        }
 
-        int width= DisplayUtil.dip2px(mContext,104);
-        if (null != item.getPicUrl() && !"null".equals(item.getPicUrl())) {
-            if (item.getPicRadius() > 0) {
-                RequestOptions options = new RequestOptions().transform(new RoundedCorners(item.getPicRadius()));
-                Glide.with(mContext).applyDefaultRequestOptions(options).load(item.getPicUrl() + getImageUrl() + width).override(width,width).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
-            } else {
-                Glide.with(mContext).load(item.getPicUrl() + getImageUrl() + width).override(width,width).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
-            }
+        if (item.getPicRadius() > 0) {
+            RequestOptions options = new RequestOptions().transform(new RoundedCorners(item.getPicRadius()));
+            Glide.with(mContext).applyDefaultRequestOptions(options).load(AppCommonValueUtils.smallImageUrl(goodsUrl)).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
+        } else {
+            Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(goodsUrl)).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
         }
         ImageView ivAddCart = holder.getView(R.id.ivAddBack);
         if (!TextUtils.isEmpty(item.getAddButtonColor())) {

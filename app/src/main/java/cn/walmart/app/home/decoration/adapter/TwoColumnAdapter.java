@@ -11,6 +11,7 @@ import android.graphics.PorterDuff;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.style.ImageSpan;
@@ -25,7 +26,12 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.CustomTarget;
+import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 
 import java.util.Objects;
@@ -101,19 +107,14 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
         LinearLayout llCoupon2 = holder.getView(R.id.llCoupon2);
         TextView tvCouponHead2 = holder.getView(R.id.tvCouponHead2);
         TextView tvCouponName2 = holder.getView(R.id.tvCouponName2);
-        ImageView ivPriceTag = holder.getView(R.id.ivPriceTag);
         TextView tvPrice = holder.getView(R.id.tvPrice);
-        TextView tvStickPrice = holder.getView(R.id.tvStickPrice);
-        TextView tvStickPrice2 = holder.getView(R.id.tvStickPrice2);
-        TextView tvGoodsUnit = holder.getView(R.id.tvGoodsUnit);
-        TextView tvGoodsUnit2 = holder.getView(R.id.tvGoodsUnit2);
         ImageView ivAddBtn = holder.getView(R.id.ivAddBtn);
         Glide.with(getContext()).load(item.getPictureUrl() + getImageUrl() + getNearestEven(itemWidth))
                 .centerCrop()
                 .placeholder(R.drawable.wem_image_product_placeholder)
                 .error(R.drawable.wem_image_product_placeholder).into(ivPic);
-        setImage(ivIconTL, item.getIconTL());//左上角标
-        setImage(ivIconTR, item.getIconTR());//右上角标
+        setImage2(ivIconTL, item.getIconTL());//左上角标
+        setImage2(ivIconTR, item.getIconTR());//右上角标
         ivIconBL.setVisibility(item.isMoreStyle() ? View.VISIBLE : View.GONE);//左下，多款可选
         setGoodsTitle(tvTitle, item);//名称
         setText(tvSecondTitle, item.getSellingPoints());//描述
@@ -155,7 +156,8 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
             llCoupon1.setVisibility(View.GONE);
             llCoupon2.setVisibility(View.GONE);
         }
-        if (item.getPriceTags() != null && !item.getPriceTags().isEmpty()) {
+        createPriceSpan(item,tvPrice);
+        /*if (item.getPriceTags() != null && !item.getPriceTags().isEmpty()) {
             setImage(ivPriceTag, item.getPriceTags().get(0));
         } else {
             ivPriceTag.setVisibility(View.GONE);
@@ -209,7 +211,7 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
         } else {
             tvStickPrice2.setVisibility(View.GONE);
             tvGoodsUnit2.setVisibility(View.GONE);
-        }
+        }*/
         if (item.getStockNum() > 0) {
             ivAddBtn.setAlpha(1f);
             holder.setGone(R.id.tvNoStock, true);
@@ -349,6 +351,45 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
             iv.setVisibility(View.VISIBLE);
         }
     }
+    private void setImage2(ImageView iv, String str) {
+        if (TextUtils.isEmpty(str)) {
+            iv.setVisibility(View.GONE);
+        } else {
+            Glide.with(iv).load(str).diskCacheStrategy(DiskCacheStrategy.ALL).centerInside().into(iv);
+            iv.setVisibility(View.VISIBLE);
+        }
+        if (TextUtils.isEmpty(str)) {
+            iv.setVisibility(View.GONE);
+        } else {
+            iv.setVisibility(View.VISIBLE);
+            Glide.with(getContext()).load(str).diskCacheStrategy(DiskCacheStrategy.ALL)
+                    .placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder)
+                    .addListener(new RequestListener<Drawable>() {
+                        @Override
+                        public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
+                            return false;
+                        }
+
+                        @Override
+                        public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
+                            int width = resource.getIntrinsicWidth();
+                            int height = resource.getIntrinsicHeight();
+                            //Log.e(TAG, "onResourceReady: "+width+"---"+height );
+                            if (width < 280){
+                                width = 280;
+                            }
+                            if (height < 280){
+                                height = 280;
+                            }
+                            ViewGroup.LayoutParams lp = iv.getLayoutParams();
+                            lp.width = width/2;
+                            lp.height = height/2;
+                            iv.setLayoutParams(lp);
+                            return false;
+                        }
+                    }).into(iv);
+        }
+    }
 
     private void setText(TextView tv, String str) {
         if (TextUtils.isEmpty(str)) {
@@ -408,6 +449,73 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
     @Override
     protected EngineViewHolder onCreateViewHolder(@NonNull Context context, @NonNull ViewGroup viewGroup, int viewType) {
         return new EngineViewHolder(R.layout.wem_widgets_goods_list_item, viewGroup);
+    }
+    private void createPriceSpan(GoodsListItemBean item,TextView tvPrice){
+        String icon = "";
+        if (item.getPriceTags() != null && item.getPriceTags().size() > 0) {
+            icon = item.getPriceTags().get(0);
+        }
+        String price = PriceUtils.zHuan2(item.getPrice());
+        String unit = "";
+        if (!TextUtils.isEmpty(item.getGoodsUnit())) {
+            unit = "/" +item.getGoodsUnit();
+        }
+        String stickPrice = "";
+        if (0 < item.getStrikePrice()) {
+            stickPrice = PriceUtils.zHuan2(item.getStrikePrice());
+        }
+        SpannableStringBuilder builder = new SpannableStringBuilder();
+        if (!TextUtils.isEmpty(icon)){
+            String finalUnit = unit;
+            String finalStickPrice = stickPrice;
+            Glide.with(getContext())
+                    .asBitmap()
+                    .load(icon)
+                    .into(new CustomTarget<Bitmap>() {
+                        @Override
+                        public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
+                            BitmapDrawable drawable = new BitmapDrawable(getContext().getResources(), resource);
+                            int h = drawable.getIntrinsicHeight();
+                            int w = drawable.getIntrinsicWidth() * ( ScreenUtils.dp2px(18) / h);
+                            drawable.setBounds(0, 0, w, ScreenUtils.dp2px(18));
+                            ImageSpan imageSpan = new ImageSpan(drawable, ImageSpan.ALIGN_BASELINE);
+                            SpannableString imageSpannable = new SpannableString(" ");
+                            imageSpannable.setSpan(imageSpan, 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                            builder.append(imageSpannable);
+                            createPriceTxtSpan(builder,price, finalUnit, finalStickPrice);
+                            tvPrice.setText(builder);
+                        }
+
+                        @Override
+                        public void onLoadCleared(@Nullable Drawable placeholder) {
+                        }
+                    });
+        }else {
+            createPriceTxtSpan(builder,price, unit, stickPrice);
+            tvPrice.setText(builder);
+        }
+    }
+    private void createPriceTxtSpan(SpannableStringBuilder builder, String price, String unit, String stickPrice) {
+        if (!TextUtils.isEmpty(price)) {
+            MySpannableString mySpan = new MySpannableString(getContext(), "￥" + price);
+            mySpan.size(24).bold().textColor(R.color.color_ff1621);
+            mySpan.first("￥").size(16);
+            if (price.contains(".")) {
+                mySpan.first(price.substring(price.indexOf("."))).size(16);
+            }
+            mySpan.fontLocal(OtfUtil.getBogleBold());
+            builder.append(mySpan);
+        }
+        if (!TextUtils.isEmpty(unit)) {
+            MySpannableString mySpan = new MySpannableString(getContext(), " " + unit);
+            mySpan.size(14).textColor(R.color.color_c9cdcf);
+            builder.append(mySpan);
+        }
+        if (!TextUtils.isEmpty(stickPrice)) {
+            MySpannableString mySpan = new MySpannableString(getContext(), " " + stickPrice);
+            mySpan.size(12).textColor(R.color.color_999999).strikethrough();
+            builder.append(mySpan);
+        }
     }
 
 }

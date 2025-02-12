@@ -319,7 +319,17 @@ public class DecorationViewModel extends HyperBaseViewModel {
                     bean.setSellingPoints(data.getSellingPoints().get(0));
                 }
                 bean.setDeliveryType(data.getDeliveryType());
-                bean.setPictureUrl(data.getPicUrl());
+                String goodsUrl = "";
+                if (!TextUtils.isEmpty(data.getUrl300())){
+                    goodsUrl = data.getUrl300();
+                }else if (!TextUtils.isEmpty(data.getUrl600())){
+                    goodsUrl = data.getUrl600();
+                }else if (!TextUtils.isEmpty(data.getUrl1300())){
+                    goodsUrl = data.getUrl1300();
+                }else {
+                    goodsUrl = data.getPicUrl();
+                }
+                bean.setPictureUrl(goodsUrl);
                 if (!TextUtils.isEmpty(data.getPrice())) {
                     bean.setPrice(Double.parseDouble(data.getPrice()));
                 }
