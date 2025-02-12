@@ -788,7 +788,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         });
         detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
             if (success) {
-                showToast("已加入购物车");
+//                showToast("已加入购物车");
                 detailsViewModel.getCartCount(SearchAllFragment.this);
             } else {
                 showToast("操作失败，请再次尝试");
