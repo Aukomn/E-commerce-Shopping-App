@@ -24,7 +24,6 @@ import cn.walmart.app.home.decoration.service.DecorationService;
 import cn.walmart.app.home.decoration.service.ServiceType;
 import cn.walmart.app.home.decoration.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemwidget.GoodsListItemBean;
 import kotlin.Unit;
 
 public class DecorationWidget {
@@ -45,7 +44,6 @@ public class DecorationWidget {
         initArguments();
         initViewModel();
         initView();
-        initData();
     }
 
     private void initArguments() {
@@ -72,13 +70,6 @@ public class DecorationWidget {
 
         viewModel.engineMainListLoad.observe(fragment, loadList -> {
             engine.getMainService().loadServiceData(loadList);
-        });
-
-        viewModel.engineMainListAddCart.observe(fragment, pair -> {
-            List<GoodsListItemBean> items = (List<GoodsListItemBean>) engine.getMainService().getAdapter().getItems();
-            GoodsListItemBean goodsListItemBean = items.get(pair.first);
-            goodsListItemBean.setAddNum(Integer.parseInt(pair.second));
-            engine.getMainService().getAdapter().notifyItemChanged(pair.first);
         });
 
         viewModel.engineMainListPagination.observe(fragment, pagination -> {
@@ -108,6 +99,7 @@ public class DecorationWidget {
 
     private void initView() {
         engine = new DecorationEngine(new DecorationService(fragment, viewModel), getHyperLoadMoreAdapter());
+        binding.recyclerView.setItemAnimator(null);
         binding.recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, OrientationHelper.VERTICAL));
         binding.recyclerView.setAdapter(engine.getDecorationEngine());
         binding.recyclerView.addItemDecoration(new StaggeredDividerItemDecoration(8, Color.TRANSPARENT));

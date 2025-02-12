@@ -13,12 +13,14 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.home.decoration.entity.Pagination;
+import cn.walmart.app.home.decoration.service.DecorationService;
 import cn.walmart.app.home.decoration.service.ServiceType;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
@@ -47,7 +49,6 @@ public class DecorationViewModel extends HyperBaseViewModel {
     public final MutableLiveData<String> decorationBackground = new MutableLiveData<>();
     public final MutableLiveData<String> decorationBgColor = new MutableLiveData<>();
     public final MutableLiveData<Pagination> engineMainListPagination = new MutableLiveData<>();
-    public final MutableLiveData<Pair<Integer, String>> engineMainListAddCart = new MutableLiveData<>();
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListInit = new MutableLiveData<>();
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListLoad = new MutableLiveData<>();
     public final MutableLiveData<List<PlatformPageMultiItem>> engineDecorationList = new MutableLiveData<>();
@@ -182,14 +183,34 @@ public class DecorationViewModel extends HyperBaseViewModel {
         loadMainListData(areaCode, position);
     }
 
-    public void addProductToCart(int position, String mpId, int itemType, int[] rlAddLocation) {
+    public void addProductToCart(DecorationService service, int position, String locationPosition, String mpId, int itemType, int[] rlAddLocation) {
         Disposable subscribe = addGoodsCart(mpId, itemType, rlAddLocation)
-                .subscribe(result -> {
-                    engineMainListAddCart.setValue(new Pair<>(position, result));
-                }, throwable -> {
-                    Timber.e(throwable);
-                    showToast(throwable.getMessage());
-                });
+                .flatMap(result -> requestProductCartCount(mpId, locationPosition)
+                        .flatMap(item -> {
+                            if (item.isSuccess()) {
+                                return Observable.just(item.getData());
+                            }
+                            return Observable.error(new RuntimeException(item.getMessage()));
+                        })
+                        .flatMap(map -> {
+                            if (!map.containsKey(mpId) || map.get(mpId) == null) {
+                                return Observable.just(0);
+                            }
+                            return Observable.just(Objects.requireNonNull(map.get(mpId)));
+                        }))
+                .subscribe(
+                        result -> {
+                            //noinspection unchecked
+                            List<GoodsListItemBean> items = (List<GoodsListItemBean>) service.getAdapter().getItems();
+                            GoodsListItemBean goodsListItemBean = items.get(position);
+                            goodsListItemBean.setAddNum(result);
+                            service.getAdapter().notifyItemChanged(position);
+                        },
+                        throwable -> {
+                            Timber.e(throwable);
+                            showToast(throwable.getMessage());
+                        }
+                );
     }
 
     public void loadMainListData(String areaCode, String position) {
@@ -511,6 +532,34 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 .subscribeOn(Schedulers.io());
     }
 
+
+    //加入购物车
+    private Observable<String> addGoodsCart(String mpId, int itemType, int[] rlAddLocation) {
+        AddCartReq params = AddCartReq.getParams();
+        params.detail = new AddCartReq.GoodsReq(
+                itemType, 1, mpId
+        );
+        params.positioner = ShareInfo.getInstance().getPositioner();
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .addCart2(params)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .flatMap(result -> {
+                    if (result.isSuccess()) {
+                        return Observable.just(result);
+                    }
+                    showToast(result.getMessage());
+                    return Observable.error(new RuntimeException(result.getMessage()));
+                })
+                .doOnNext(result -> {
+                    CartNumberEvent event = new CartNumberEvent();
+                    event.setStartLocation(rlAddLocation);
+                    EventBus.getDefault().post(event);
+                })
+                .flatMap(result -> Observable.just(mpId));
+    }
+
     //领取优惠券
     public void getCouponById(String couponId) {
 //        Map<String, Object> options = new HashMap<>();
@@ -536,27 +585,4 @@ public class DecorationViewModel extends HyperBaseViewModel {
 //                });
     }
 
-    //加入购物车
-    private Observable<String> addGoodsCart(String mpId, int itemType, int[] rlAddLocation) {
-        AddCartReq params = AddCartReq.getParams();
-        AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(
-                itemType, 1, mpId
-        );
-        params.detail = req;
-        params.positioner = ShareInfo.getInstance().getPositioner();
-        return RetrofitClient.getInstance()
-                .getNewApiService()
-                .addCart2(params)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .doOnNext(result -> {
-                    if (result.isSuccess()) {
-                        CartNumberEvent event = new CartNumberEvent();
-                        event.setStartLocation(rlAddLocation);
-                        EventBus.getDefault().post(event);
-                    } else {
-                        showToast(result.getMessage());
-                    }
-                }).map(BaseReq::getData);
-    }
 }

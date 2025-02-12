@@ -1,7 +1,6 @@
 package cn.walmart.app.home;
 
 import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageWebpUrl;
-
 import static cn.walmart.app.wemutil.PermissionsUtils.necessaryPermissions;
 
 import android.content.Context;
@@ -12,7 +11,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.provider.Settings;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -81,6 +79,8 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
 
     private boolean statusBarDarkFont = false;
 
+    private boolean isInitOver = false;
+    private boolean requestLocationStepStart = false;
 
     private AddressViewModel mAddressViewModel;
     private PushViewModel mPushViewModel;
@@ -226,6 +226,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
         });
         decorationWidget.getViewModel().engineDecorationList.observe(this, list -> {
             if (list.isEmpty()) return;
+            isInitOver = true;
             hideSkeletonScreen();
         });
     }
@@ -260,12 +261,14 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 .titleBar(binding.flTitleBar)
                 .statusBarDarkFont(statusBarDarkFont)
                 .init();
-        if (locationEnable()) {
+        if (locationEnable() && isInitOver && !requestLocationStepStart) {
             startLocationByEnable();
         }
+        if (isInitOver) {
+            viewModel.requestDeliveryTime();
+            viewModel.requestUnreadMsgCount();
+        }
         setRlNewLocationVisible();
-        viewModel.requestDeliveryTime();
-        viewModel.requestUnreadMsgCount();
     }
 
     @Override
@@ -381,17 +384,9 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
      * 获取定位权限提示弹窗
      */
     private void locationDialog() {
-        PermissionsUtils.getInstance(this, new PermissionsUtils.OnPermissionListener() {
-            @Override
-            public void isResult(boolean isSuccess) {
-                if (isSuccess) {
-                    if (isGpsOPen(getContext())) {
-                        startLocationByEnable();
-                    } else {
-                        Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
-                        startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
-                    }
-                }
+        PermissionsUtils.getInstance(this, isSuccess -> {
+            if (isSuccess) {
+                requestLocationStepStart = true;
             }
         }).showPermissionDialog(PermissionsUtils.PERMISSION_LOCATION);
     }
@@ -449,6 +444,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
 
     @Override
     public void onPermissionsGranted(int requestCode, @NonNull List<String> perms) {
+        new Handler().postDelayed(() -> requestLocationStepStart = false, 500);
         if (isGpsOPen(getContext())) {
             startLocationByEnable();
         } else {
@@ -459,6 +455,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
 
     @Override
     public void onPermissionsDenied(int requestCode, @NonNull List<String> perms) {
+        new Handler().postDelayed(() -> requestLocationStepStart = false, 500);
         if (!isGpsOPen(getContext())) {
             Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
             startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
@@ -537,21 +534,16 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
      */
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPositionerSuccess(AddressChangeSuccessEvent event) {
-        hideSkeletonScreen();
-        switch (event.getType()) {
-            case AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS:
-                //修改地址成功
-                Log.v("结算页", "修改地址成功");
-                binding.tvLocationName.setText(R.string.str_locating);
-                ShareInfo info = ShareInfo.getInstance();
-                if (binding.tvLocationName != null) {
-                    binding.tvLocationName.setText(info.getAddress());
-                }
-                setRlNewLocationVisible();
-                if (isVisible()) {
-                    requestHomeData();
-                }
-                break;
+        if (event.getType() == AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS) {
+            binding.tvLocationName.setText(R.string.str_locating);
+            ShareInfo info = ShareInfo.getInstance();
+            binding.tvLocationName.setText(info.getAddress());
+            setRlNewLocationVisible();
+            viewModel.requestDeliveryTime();
+            viewModel.requestUnreadMsgCount();
+            if (isVisible() || !isInitOver) {
+                requestHomeData();
+            }
         }
     }
 

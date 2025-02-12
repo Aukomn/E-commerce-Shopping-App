@@ -99,6 +99,7 @@ public class PermissionsUtils {
                 dialog.dismiss();
             });
             confirmButton.setOnClickListener(v -> {
+                listener.isResult(true);
                 EasyPermissions.requestPermissions(mFragment,desc,9001,getPermission(type));
                 dialog.dismiss();
             });

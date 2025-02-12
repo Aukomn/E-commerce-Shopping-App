@@ -28,17 +28,17 @@ public class DecorationService {
 
     public DecorationService(HyperBaseFragment fragment, DecorationViewModel viewModel) {
         BaseFragment mFragment = fragment;
-        if (fragment.getClass().getName().contains("HomeDcFragment")){
-            mFragment = (BaseFragment)fragment.getParentFragment();
+        if (fragment.getClass().getName().contains("HomeDcFragment")) {
+            mFragment = (BaseFragment) fragment.getParentFragment();
         }
-        serviceAdapter = new TwoColumnHandler(mFragment, viewModel).build();
+        serviceAdapter = new TwoColumnHandler(mFragment, viewModel, this).build();
     }
 
     public DecorationService(ServiceType type, List<? extends EngineEntity> list, HyperBaseFragment fragment, DecorationViewModel viewModel) {
         serviceType = type;
         BaseFragment mFragment = fragment;
-        if (fragment.getClass().getName().contains("HomeDcFragment")){
-            mFragment = (BaseFragment)fragment.getParentFragment();
+        if (fragment.getClass().getName().contains("HomeDcFragment")) {
+            mFragment = (BaseFragment) fragment.getParentFragment();
         }
         switch (type) {
             case SERVICE_BANNER:
@@ -60,7 +60,7 @@ public class DecorationService {
                 serviceAdapter = new CustomerNewTryBuyHandler(mFragment, viewModel).build();
                 break;
             case SERVICE_TWO_COLUMN:
-                serviceAdapter = new TwoColumnHandler(mFragment, viewModel).build();
+                serviceAdapter = new TwoColumnHandler(mFragment, viewModel, this).build();
                 break;
         }
         initServiceData(list);

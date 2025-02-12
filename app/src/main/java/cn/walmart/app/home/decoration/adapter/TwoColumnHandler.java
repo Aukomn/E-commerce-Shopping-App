@@ -11,7 +11,9 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.home.decoration.DecorationViewModel;
+import cn.walmart.app.home.decoration.service.DecorationService;
 import cn.walmart.app.home.decoration.utils.IOThreadUtil;
+import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
@@ -26,13 +28,16 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 
 public class TwoColumnHandler {
 
-    private TwoColumnAdapter serviceAdapter;
-    private BaseFragment mFragment;
-    private DecorationViewModel mViewModel;
+    private final DecorationService decorationService;
 
-    public TwoColumnHandler(BaseFragment fragment, DecorationViewModel viewModel) {
+    private TwoColumnAdapter serviceAdapter;
+    private final BaseFragment mFragment;
+    private final DecorationViewModel mViewModel;
+
+    public TwoColumnHandler(BaseFragment fragment, DecorationViewModel viewModel, DecorationService decorationService) {
         this.mFragment = fragment;
         this.mViewModel = viewModel;
+        this.decorationService = decorationService;
     }
 
     public BaseQuickAdapter<?, ?> build() {
@@ -50,7 +55,7 @@ public class TwoColumnHandler {
                     IOThreadUtil.runIOThread(() -> addPoint("add", i, bean));
                     int[] rlAddLocation = new int[2];
                     view.getLocationOnScreen(rlAddLocation);
-                    mViewModel.addProductToCart(i, String.valueOf(bean.getId()), bean.isShowNewCustomer() ? 8 : 0, rlAddLocation);
+                    mViewModel.addProductToCart(decorationService, i, ShareInfo.getInstance().getPositioner(), String.valueOf(bean.getId()), bean.isShowNewCustomer() ? 8 : 0, rlAddLocation);
                 } else {
                     // 暂时使用 Activity 跳转（Fragment）
                     final Activity activity = App.getInstance().getTopActivity();
