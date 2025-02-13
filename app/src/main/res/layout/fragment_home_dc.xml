@@ -86,7 +86,6 @@
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@id/iv_location_message"
         app:layout_constraintStart_toStartOf="@id/iv_location_message"
-        tools:text="9"
         tools:visibility="visible" />
 
     <TextView
