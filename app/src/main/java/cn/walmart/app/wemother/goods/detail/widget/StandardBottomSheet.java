@@ -4,7 +4,9 @@ import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -46,8 +48,6 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
     private StandardAdapter adapter;
     private int stepValue=1;
 
-    private int defaultHeight=0;
-
     public StandardBottomSheet(GoodsDetailViewModel viewModel) {
         this.viewModel = viewModel;
     }
@@ -82,39 +82,29 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
             }
         });
 
-        binding.recycler.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false){
-            @Override
-            public boolean canScrollVertically() {
-                return false;
-            }
-        });
+        binding.recycler.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
         binding.recycler.addItemDecoration(
                 new HorizontalDividerItemDecoration.Builder(getActivity())
                         .color(Color.parseColor("#ffffffff"))
                         .size(getResources().getDimensionPixelSize(R.dimen.dp_24))
                         .build()
         );
+        binding.ivImageView.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                if (event.getAction() == MotionEvent.ACTION_DOWN){
+                    startY = event.getY();
+                    return true;
+                }else if(event.getAction() == MotionEvent.ACTION_MOVE){
+                    float h = startY - event.getY();
+                    Log.e("motion", "onTouch: "+h );
+                    if (h > 15){//
+                        binding.motionLayout.transitionToEnd();
+                    }
+                    return true;
+                }
+                    return true;
 
-        binding.ivImageView.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-            if (bottom>defaultHeight){
-                defaultHeight=bottom;
-            }
-            if (binding.view.getLayoutParams().height<200){
-                binding.view.getLayoutParams().height=bottom+binding.constraintLayoutTop.getMeasuredHeight();
-                binding.view.requestLayout();
-            }
-            int moveHeight=0;
-            if (bottom!=defaultHeight){
-                moveHeight=bottom-defaultHeight+binding.constraintLayoutTop.getMeasuredHeight();
-            }
-            binding.recycler.setTranslationY(moveHeight);
-
-        });
-
-        binding.view.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-            if (bottom<=0){
-                binding.view.getLayoutParams().height=100;
-                binding.view.requestLayout();
             }
         });
 
@@ -137,6 +127,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
 
         viewModel.standardUI.observe(this, it -> {
             if (it == null) return;
+
             Glide.with(this)
                     .load(it.getBindingImage())
                     .transform(new RoundedCorners((int) (12 * getResources().getDisplayMetrics().density)))
@@ -155,6 +146,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
             } catch (Exception e) {
 
             }
+
         });
 
     }

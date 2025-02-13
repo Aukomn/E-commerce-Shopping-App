@@ -12,28 +12,37 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:contentDescription="@string/app_name"
-        android:maxHeight="500dp"
         android:scaleType="centerCrop"
+        android:maxHeight="500dp"
         app:layout_constraintDimensionRatio="1:1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-
+    <ImageView
+        android:id="@+id/iv_close"
+        android:layout_width="24dp"
+        android:layout_height='24dp'
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/ic_goods_standard_close"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
+        android:text=""
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:maxEms="30"
+        android:layout_marginHorizontal="8dp"
         android:id="@+id/tv_standard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="8dp"
         android:background="@drawable/shape_goods_detail_111314_99dp"
-        android:ellipsize="end"
-        android:maxEms="30"
-        android:maxLines="1"
-        android:paddingVertical="6dp"
         android:paddingStart="10dp"
+        android:paddingVertical="6dp"
         android:paddingEnd="10dp"
-        android:text=""
         android:textColor="@color/white"
         android:textSize="12dp"
         app:layout_constraintBottom_toBottomOf="@id/iv_image_view"
@@ -52,13 +61,13 @@
         app:layout_constraintTop_toBottomOf="@id/iv_image_view">
 
         <TextView
+            android:textStyle="bold"
             android:id="@+id/tv_price"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:textColor="#ED220B"
             android:textSize="28dp"
-            android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -74,46 +83,20 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/nested_scroll_view"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="12dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingStart="16dp"
+        android:paddingEnd="0dp"
         app:layout_constraintBottom_toTopOf="@id/constraint_layout_bottom"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:id="@+id/linear_l">
-            <View android:layout_width="match_parent"
-                android:layout_height="0dp"
-                app:layout_constraintTop_toTopOf="parent"
-                android:id="@+id/view"/>
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recycler"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:clickable="true"
-                android:focusable="true"
-                android:paddingStart="16dp"
-                android:paddingTop="8dp"
-                android:paddingEnd="0dp"
-                app:layout_constraintTop_toBottomOf="@+id/view"
-                android:paddingBottom="12dp" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-    </androidx.core.widget.NestedScrollView>
-
-    <ImageView
-        android:id="@+id/iv_close"
-        android:layout_width="24dp"
-        android:layout_height='24dp'
-        android:layout_marginTop="12dp"
-        android:layout_marginEnd="16dp"
-        android:contentDescription="@string/app_name"
-        android:src="@drawable/ic_goods_standard_close"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/constraint_layout_top" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraint_layout_bottom"
