@@ -73,8 +73,6 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
             smoothScrollToPos(i);
             setSelectTab(allCate.get(i).getTitle());
             templateVariableBean.setDefaultTab(i);
-            //refreshThreeColumns(tabsBean);
-            // TODO: 2025/1/16 DC Home  更新首页分栏和对应商品瀑布流
             addClickEvent(view, tabs.get(i).getModules().get(0).getId(), i);
         });
         rvCategoryFilter.setAdapter(mCategoryAdapter);
