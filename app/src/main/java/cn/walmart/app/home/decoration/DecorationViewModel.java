@@ -145,6 +145,12 @@ public class DecorationViewModel extends HyperBaseViewModel {
                                 if (it.getServiceType() == ServiceType.SERVICE_TWO_COLUMN) {
                                     return requestMainListData("", String.valueOf(it.getModuleListBean().getId()), areaCode, position)
                                             .flatMap(result -> {
+                                                boolean isShowHer = it.getModuleListBean().getTemplateVariable().isShowHermesLabel();
+                                                String addBtnColor = it.getModuleListBean().getTemplateVariable().getBuyButtonColor();
+                                                result.forEach(bean->{
+                                                    bean.setShowHer(isShowHer);
+                                                    bean.setBtnColor(addBtnColor);
+                                                });
                                                 it.setEngineList(result);
                                                 return Observable.just(it);
                                             });

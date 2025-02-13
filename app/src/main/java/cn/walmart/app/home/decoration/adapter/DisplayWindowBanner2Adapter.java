@@ -1,8 +1,5 @@
 package cn.walmart.app.home.decoration.adapter;
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getNearestEven;
-
 import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
@@ -18,12 +15,13 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.wemhome.bean.DisplayWindowBannerDataBean;
 import cn.walmart.app.wemhome.bean.MagicCubeDataBean;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.MySpannableString;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.PriceUtils;
-import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.RatioImageView;
+
 /**
  * 橱窗组件的子adapter--两个商品的bannerAdapter
  */
@@ -56,16 +54,8 @@ class DisplayWindowBanner2Adapter extends BannerAdapter<DisplayWindowBannerDataB
         RatioImageView imageView2 = holder.getView(R.id.ivImage2);
         setTextPrice(holder.getView(R.id.tvValue1), data.getPrice1());
         setTextPrice(holder.getView(R.id.tvValue2), data.getPrice2());
-        Glide.with(mContext).load(data.getPicUrl1() + getImageUrl() + getNearestEven(ScreenUtil.dp2px(78))).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView1);
-        Glide.with(mContext).load(data.getPicUrl2() + getImageUrl() + getNearestEven(ScreenUtil.dp2px(78))).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView2);
-        /*clItem.setOnClickListener(v -> {
-            if (magicCubeDataBean != null) {
-                // TODO: 2025/1/16
-//                addPoint(BuriedPointConstant.type_tap, index, magicCubeDataBean.getTitleName(), magicCubeDataBean.getLink());
-//                LinkDataUtil.setLinkClick(mFragment, magicCubeDataBean.getLink());
-            }
-        });
-        holder.addOnClickListener(R.id.clItem);*/
+        Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(data.getPicUrl1())).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView1);
+        Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(data.getPicUrl2())).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView2);
         clItem.setClickable(false);
     }
 

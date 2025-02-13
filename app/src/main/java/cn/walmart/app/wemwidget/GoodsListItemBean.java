@@ -33,6 +33,8 @@ public class GoodsListItemBean implements EngineEntity{
     private String spuId;
     private String spuName;
     private RecommendService recommendService;
+    private boolean isShowHer;//是否展示营销标签
+    private String btnColor;//加车按钮颜色
 
     public String getSpuId() {
         return spuId;
@@ -224,6 +226,22 @@ public class GoodsListItemBean implements EngineEntity{
 
     public void setAddAction(boolean addAction) {
         isAddAction = addAction;
+    }
+
+    public boolean isShowHer() {
+        return isShowHer;
+    }
+
+    public void setShowHer(boolean showHer) {
+        isShowHer = showHer;
+    }
+
+    public String getBtnColor() {
+        return btnColor;
+    }
+
+    public void setBtnColor(String btnColor) {
+        this.btnColor = btnColor;
     }
 
     public static class GoodsCouponItemBean implements EngineEntity {

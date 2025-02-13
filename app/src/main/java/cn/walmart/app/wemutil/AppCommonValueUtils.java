@@ -6,6 +6,7 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Build;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -190,7 +191,8 @@ public class AppCommonValueUtils {
         }
     }
     public static String getImageUrl(){
-        if (android.os.Build.VERSION.SDK_INT >android.os.Build.VERSION_CODES.S){
+        String manufacturer = Build.MANUFACTURER;//魅族手机不支持avif
+        if (!"meizu".equalsIgnoreCase(manufacturer) && android.os.Build.VERSION.SDK_INT >android.os.Build.VERSION_CODES.S){
             return "?eo-img.format=AVIF&eo-img.resize=w/";
         }else {
             return getImageWebpUrl();
