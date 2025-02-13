@@ -6,13 +6,14 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
+
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.wemutil.DateUtil;
-import cn.walmart.app.wemwidget.StateButton;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-
-import java.util.List;
+import cn.walmart.app.wemwidget.StateButton;
 
 /**
  * @author : 张海清

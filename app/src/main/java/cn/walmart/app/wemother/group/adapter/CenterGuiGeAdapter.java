@@ -6,12 +6,6 @@ import android.view.View;
 import androidx.annotation.NonNull;
 
 import com.chad.library.adapter.base.BaseSectionQuickAdapter;
-import cn.walmart.app.R;
-import cn.walmart.app.wemmodel.GuiGeBean;
-import cn.walmart.app.wemmodel.GuiGePriceBean;
-import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -20,6 +14,13 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+
+import cn.walmart.app.R;
+import cn.walmart.app.wemmodel.GuiGeBean;
+import cn.walmart.app.wemmodel.GuiGePriceBean;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.recyclerview.itementity.SectionEntityImpl;
 
 /**
  * 规格适配器

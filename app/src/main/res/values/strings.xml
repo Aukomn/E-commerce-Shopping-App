@@ -14,27 +14,18 @@
     <string name="str_immediate_experience">立即开启</string>
     <string name="str_search_for_products_on_the_platform">搜索平台内商品</string>
     <string name="str_search_for_products_on_the_platform_shop">搜索店铺内商品</string>
-    <string name="str_supermarket_home">超市到家</string>
 
     <string name="str_exclusive_recommendation_for_new_members">新人专属推荐</string>
     <string name="str_more">更多</string>
 
     <!-- 个人中心 -->
-    <string name="str_discount">%s折</string>
-    <string name="str_rush_to_purchase">立即抢购</string>
     <string name="str_login_register">登录/注册 ></string>
-    <string name="str_vip">贵宾会员</string>
-    <string name="str_rebate_vouchers">返利券</string>
-    <string name="str_gift_card">电子购物卡</string>
 
-    <string name="str_recharge">点击可充值</string>
     <string name="str_myself_order">我的订单</string>
-    <string name="str_pre_payment">待付款</string>
     <string name="str_ready_pay">待支付</string>
     <string name="str_ready_send">待发货</string>
 
     <string name="str_refund_after_sales">退款/售后</string>
-    <string name="str_myself_service">我的服务</string>
 
     <!-- 首页 -->
 
@@ -102,10 +93,6 @@
     <!--loading-->
 
     <!--ImageLoader-->
-    <string-array name="tabs_global_shop_home">
-        <item>商品分类</item>
-        <item>联系商家</item>
-    </string-array>
     <string-array name="tabs_group_home">
         <item>联盛团</item>
         <item>购物车</item>
@@ -145,4 +132,11 @@
         仅供参考。具体成交价格可能因商品参加活动、优惠券等发生变化，最终成交价格以订单结算页为准。</string>
     <string name="already_best_coupon_group">已选最佳优惠组合</string>
     <string name="already_best_coupon">已选最佳优惠</string>
+
+    <string name="home_search">搜索</string>
+    <string name="home_search_default_title">请输入搜索商品</string>
+    <string name="home_location_default_name">印力中心</string>
+    <string name="home_not_more">没有更多内容了</string>
+    <string name="home_load_more_retry">加载失败,请点击重试!</string>
+
 </resources>

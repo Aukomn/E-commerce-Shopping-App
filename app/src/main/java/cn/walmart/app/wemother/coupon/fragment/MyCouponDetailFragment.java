@@ -14,6 +14,13 @@ import androidx.cardview.widget.CardView;
 
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -24,13 +31,6 @@ import cn.walmart.app.wemother.search.fragment.classify.CouponGoodsFragment;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.GetBitmapUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 

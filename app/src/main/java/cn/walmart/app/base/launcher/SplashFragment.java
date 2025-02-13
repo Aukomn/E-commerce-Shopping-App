@@ -1,7 +1,5 @@
 package cn.walmart.app.base.launcher;
 
-import static cn.walmart.app.base.launcher.LauncherFragment.DELAYS;
-
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,20 +11,16 @@ import androidx.annotation.Nullable;
 import com.bumptech.glide.Glide;
 import com.gyf.immersionbar.BarHide;
 import com.gyf.immersionbar.ImmersionBar;
-import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.youth.banner.Banner;
 import com.youth.banner.adapter.BannerAdapter;
 import com.youth.banner.indicator.CircleIndicator;
 
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.ADInfoPhp;
 import cn.walmart.app.wemmodel.ShareInfo;
@@ -35,10 +29,6 @@ import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.listener.OnSimplePageChangeListener;
-import io.reactivex.Observable;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
-import timber.log.Timber;
 
 public class SplashFragment extends BaseFragment {
 

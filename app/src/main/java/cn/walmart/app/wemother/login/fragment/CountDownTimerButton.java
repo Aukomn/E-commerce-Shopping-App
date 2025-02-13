@@ -9,10 +9,10 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.widget.TextView;
 
-import cn.walmart.app.wemutil.StringUtil;
-
 import java.util.Timer;
 import java.util.TimerTask;
+
+import cn.walmart.app.wemutil.StringUtil;
 
 @SuppressLint("AppCompatCustomView")
 public class CountDownTimerButton extends TextView implements View.OnClickListener {

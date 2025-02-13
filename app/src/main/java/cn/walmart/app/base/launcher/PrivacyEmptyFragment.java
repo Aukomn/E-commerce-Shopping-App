@@ -19,7 +19,6 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.wemmodel.viewmodel.PrivacyViewModel;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.ImageLoaderUtil;
-import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.dialog.PrivacyDialog;
 import cn.walmart.app.wemwidget.keyboad.KeyboardVisibilityObserver;
@@ -48,7 +47,7 @@ public class PrivacyEmptyFragment extends BaseFragment {
         viewModel.termsLiveData.observe(getViewLifecycleOwner(), entryTerms -> {
             Log.d("===main==",LauncherFragment.isNeedShow(getContext(),entryTerms)+"==isNeedShow=="+new Gson().toJson(entryTerms));
 
-            if (null == entryTerms || entryTerms.size() == 0) {
+            if (null == entryTerms || entryTerms.isEmpty()) {
                 viewModel.getPrivacy(this);
                 return;
             }
@@ -81,11 +80,7 @@ public class PrivacyEmptyFragment extends BaseFragment {
     }
 
     //同意隐私后，再初始化第三方sdk
-    public void initThirdPartySDK() {
-//        JCollectionAuth.setAuth(App.getInstance(), true);
-//        JCollectionAuth.enableAutoWakeup(App.getInstance(), false);
-//        JPushInterface.init(App.getInstance());
-//        JPushInterface.setDebugMode(BuildConfig.DEBUG);
+    private void initThirdPartySDK() {
         PushManager.getInstance().preInit(App.getInstance());
         PushManager.getInstance().initialize(App.getInstance());
 

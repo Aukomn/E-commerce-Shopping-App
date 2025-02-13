@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<cn.walmart.app.wemwidget.RatioImageView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/iv_banner_picture"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:scaleType="fitXY"/>

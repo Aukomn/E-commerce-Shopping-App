@@ -2,6 +2,8 @@ package cn.walmart.app.wemorder.order.platform.bean;
 
 import java.util.List;
 
+import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
+
 /**
  * 首页优惠券信息
  */
@@ -12,7 +14,7 @@ public class CouponInfo {
     private List<CouponItem> listObj;
     private int total;
 
-   public static class CouponItem{
+   public static class CouponItem implements EngineEntity {
         private long id;
 
         private String title;

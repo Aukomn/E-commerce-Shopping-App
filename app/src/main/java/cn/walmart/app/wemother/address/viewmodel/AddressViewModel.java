@@ -39,6 +39,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.functions.Function;
 import io.reactivex.schedulers.Schedulers;
+import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 public class AddressViewModel extends BaseViewModel {
@@ -63,7 +64,7 @@ public class AddressViewModel extends BaseViewModel {
 
     /** 初始化地址 */
     @SuppressLint("CheckResult")
-    public void initAddress(int source, BaseFragment fragment, boolean isOpenLocation) {
+    public void initAddress(int source, SupportFragment fragment, boolean isOpenLocation) {
         LogUtils.i(TAG, "initAddress source:" + source);
         hasDefaultAddress = false;
         //默认收货地址>实时地址>最近一次历史实物订单地址>最近一次地址薄登记地址>临时地址>平台兜底地址
@@ -95,7 +96,7 @@ public class AddressViewModel extends BaseViewModel {
     }
 
     /** 定位 */
-    private void startLocation(BaseFragment fragment, boolean isOpenLocation, List<AddressListItem> addressInfos) {
+    private void startLocation(SupportFragment fragment, boolean isOpenLocation, List<AddressListItem> addressInfos) {
         if (!isOpenLocation) {//未开启定位
             locationFail(fragment, addressInfos);
             return;
@@ -137,7 +138,7 @@ public class AddressViewModel extends BaseViewModel {
     }
 
     //定位失败
-    public void locationFail(BaseFragment fragment, List<AddressListItem> addressInfos) {
+    public void locationFail(SupportFragment fragment, List<AddressListItem> addressInfos) {
         //最近一次的添加地址
         AddressListItem recentAddress = getRecentAddress(addressInfos);
         if (recentAddress != null) {
@@ -200,7 +201,7 @@ public class AddressViewModel extends BaseViewModel {
     }
 
     /** 更改定位,拉取商铺信息,同时发送通知 */
-    public void callAddressChange(int source, BaseFragment fragment, LocationAddressInfo locationAddressInfo,
+    public void callAddressChange(int source, SupportFragment fragment, LocationAddressInfo locationAddressInfo,
                                   CurrentAddressInfo currentAddressInfo) {
         LogUtils.e(TAG, "callAddressChange source:" + source);
         LocationAddressInfo defaultLocationAddressInfo = LocationAddressInfo.buildDefault();
@@ -296,10 +297,9 @@ public class AddressViewModel extends BaseViewModel {
     }
 
     /** 地址列表请求 */
-    private Observable<List<AddressListItem>> getAddressInfosObservable(BaseFragment fragment) {
+    private Observable<List<AddressListItem>> getAddressInfosObservable(SupportFragment fragment) {
         return RetrofitClient.getInstance().getNewApiService()
                 .getAddressList()
-                .compose(fragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .flatMap((Function<AddressListBean, ObservableSource<List<AddressListItem>>>) result -> {

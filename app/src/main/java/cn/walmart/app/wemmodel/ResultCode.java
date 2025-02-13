@@ -6,7 +6,7 @@ public class ResultCode<T> {
 
     public int code;
 
-    private String message;
+    public String message;
     private String errorMessage;
 
     @SerializedName(value = "data", alternate = {"data"})

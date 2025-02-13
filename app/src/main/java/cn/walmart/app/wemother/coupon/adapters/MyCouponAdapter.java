@@ -4,18 +4,19 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
 import com.azhon.appupdate.utils.DensityUtil;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
-
-import java.util.List;
-
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 
 /**
  * @author : 张海清

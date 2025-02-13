@@ -26,8 +26,8 @@ import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.Constants;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.TagHelper;
-import cn.walmart.app.wemwidget.TagTextView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.TagTextView;
 
 /**
  * ClassName: GoodSearchAdapter

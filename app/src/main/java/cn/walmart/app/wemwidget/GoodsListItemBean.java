@@ -5,7 +5,9 @@ import androidx.annotation.Nullable;
 
 import java.util.List;
 
-public class GoodsListItemBean {
+import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
+
+public class GoodsListItemBean implements EngineEntity{
     private long id;
     private String code;//upc编码
     private String firstName;
@@ -224,7 +226,7 @@ public class GoodsListItemBean {
         isAddAction = addAction;
     }
 
-    public class GoodsCouponItemBean {
+    public static class GoodsCouponItemBean implements EngineEntity {
         private long id;
         private int type;
         private String name;

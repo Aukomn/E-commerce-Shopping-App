@@ -168,25 +168,30 @@ public class ShareInfo {
     public String getAddress(boolean needDetailAddress) {
         if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
             String detail = mAddressInfo.deliveryAddressInfo.detailAddress;
-            if (!needDetailAddress){
-                detail = mAddressInfo.deliveryAddressInfo.detailAddress.replace(mAddressInfo.deliveryAddressInfo.exactAddressNew,"");
-            }
-            /*if (detail != null) {
-                String[] arrs = detail.split(" ");
-                if (arrs.length >= 3) {
-                    if (needDetailAddress) {
-                        detail = arrs[1] + arrs[2];
-                    } else {
-                        detail = arrs[1];
-                    }
-                } else if (arrs.length == 2) {
-                    if (needDetailAddress) {
-                        detail = arrs[0] + arrs[1];
-                    } else {
-                        detail = arrs[0];
+            if (TextUtils.isEmpty(mAddressInfo.deliveryAddressInfo.exactAddressNew)){
+                if (detail != null) {
+                    String[] arrs = detail.split(" ");
+                    if (arrs.length >= 3) {
+                        if (needDetailAddress) {
+                            detail = arrs[1] + arrs[2];
+                        } else {
+                            detail = arrs[1];
+                        }
+                    } else if (arrs.length == 2) {
+                        if (needDetailAddress) {
+                            detail = arrs[0] + arrs[1];
+                        } else {
+                            detail = arrs[0];
+                        }
                     }
                 }
-            }*/
+            }else {
+                if (!needDetailAddress){
+                    detail = mAddressInfo.deliveryAddressInfo.detailAddress.replace(mAddressInfo.deliveryAddressInfo.exactAddressNew,"");
+                }
+            }
+
+
             return TextUtils.isEmpty(detail) ? "未获取到地址" : detail;
         } else if (mLocationAddressInfo != null) {
             return mLocationAddressInfo.address;

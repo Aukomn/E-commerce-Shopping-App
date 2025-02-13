@@ -4,10 +4,10 @@ import android.graphics.Color;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import java.util.List;
+
 import cn.walmart.app.base.network.CouponBean;
 import cn.walmart.app.wemutil.ColorUtil;
-
-import java.util.List;
 
 /**
  * 创建时间：2021/8/4

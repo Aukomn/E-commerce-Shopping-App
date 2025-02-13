@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/llTabs"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#F3F5F6"
+    android:orientation="horizontal">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvCategoryFilter"
+        android:layout_width="@dimen/dp_0"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:overScrollMode="never"
+        android:paddingTop="@dimen/dp_12"
+        android:paddingHorizontal="@dimen/dp_6"
+        android:paddingBottom="@dimen/dp_12"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:itemCount="12" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivTabArrow"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/dp_30"
+        android:layout_gravity="center_vertical"
+        android:paddingHorizontal="@dimen/dp_12"
+        android:src="@mipmap/tab_arrow" />
+
+</LinearLayout>

@@ -3,6 +3,7 @@ package cn.walmart.app.wemhome;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -43,7 +44,7 @@ public class MsgCentreFragment extends BaseFragment {
     private MsgCentreViewModel mViewModel;
 
     private MsgListAdapter msgListAdapter;
-    private boolean isFirst=true;
+    private boolean isFirst = true;
 
 
     @Override
@@ -67,7 +68,7 @@ public class MsgCentreFragment extends BaseFragment {
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.white)
                 .init();
-        BuriedPointUtil.getInstance().addPageViewPoint(isFirst,getPath(),null);
+        BuriedPointUtil.getInstance().addPageViewPoint(isFirst, getPath(), null);
 
     }
 
@@ -76,7 +77,8 @@ public class MsgCentreFragment extends BaseFragment {
         super.onResume();
         setNotifiHintView();
     }
-    private void setNotifiHintView(){
+
+    private void setNotifiHintView() {
         NotificationPermissionHelper permissionHelper = new NotificationPermissionHelper(requireContext());
 //        Log.d("====Notif==","==11="+needShowHint());
         final long current = System.currentTimeMillis();
@@ -121,12 +123,8 @@ public class MsgCentreFragment extends BaseFragment {
             } else if (item.messageType == PrivateMsgType.MARKETING.value) {
                 start(new MarketingMsgFragment());
             }
-            new Handler().postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    mViewModel.getUnreadMsgList(MsgCentreFragment.this);
-                }
-            },1000);
+            new Handler(Looper.getMainLooper()).postDelayed(
+                    () -> mViewModel.getUnreadMsgList(MsgCentreFragment.this), 1000);
         });
         mViewBinding.msgListRv.setLayoutManager(new LinearLayoutManager(getContext()));
         mViewBinding.msgListRv.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
@@ -178,7 +176,7 @@ public class MsgCentreFragment extends BaseFragment {
 
     @Override
     public Path getPath() {
-        Path path=super.getPath();
+        Path path = super.getPath();
         path.pageUrl = getClass().getName();
         path.path = BuriedPointConstantPath.messageCenter;
         path.pageName = "消息中心";
@@ -189,7 +187,7 @@ public class MsgCentreFragment extends BaseFragment {
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
-        isFirst=false;
-        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(),null);
+        isFirst = false;
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), null);
     }
 }

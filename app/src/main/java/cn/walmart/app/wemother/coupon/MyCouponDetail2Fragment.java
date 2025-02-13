@@ -8,7 +8,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
-import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.blankj.utilcode.util.GsonUtils;
 import com.bumptech.glide.Glide;
@@ -24,11 +23,11 @@ import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.coupon.bean.MyCouponDetail2Bean;
 import cn.walmart.app.wemother.coupon.event.OnCouponDetailPauseEvent;
 import cn.walmart.app.wemutil.AmountUtil;
-import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.StringUtil;

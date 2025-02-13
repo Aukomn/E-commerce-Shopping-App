@@ -11,12 +11,11 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.wemother.search.adapter.SortAdapter;
 import cn.walmart.app.wemother.search.bean.GoodsSearchBean;
-
-import java.util.List;
-
 import razerdp.basepopup.BasePopupWindow;
 
 public class SortPop extends BasePopupWindow {

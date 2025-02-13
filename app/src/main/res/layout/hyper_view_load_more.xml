@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/dp_52">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/load_more_loading"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageView
+            android:id="@+id/iv_loading_body"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="@string/app_name"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/load_more_failure"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tv_load_more_body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/home_load_more_retry"
+            android:textColor="#AFB4B6"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/load_more_completed"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <View
+            android:layout_width="88dp"
+            android:layout_height="1dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/shape_goods_detail_line_0"
+            app:layout_constraintBottom_toBottomOf="@id/tv_not_more_body"
+            app:layout_constraintEnd_toStartOf="@id/tv_not_more_body"
+            app:layout_constraintTop_toTopOf="@id/tv_not_more_body" />
+
+        <TextView
+            android:id="@+id/tv_not_more_body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawablePadding="8dp"
+            android:text="@string/home_not_more"
+            android:textColor="#AFB4B6"
+            android:textSize="12sp"
+            app:drawableEndCompat="@drawable/home_walmart_min_logo"
+            app:drawableStartCompat="@drawable/home_walmart_min_logo"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:layout_width="88dp"
+            android:layout_height="1dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/shape_goods_detail_line_180"
+            app:layout_constraintBottom_toBottomOf="@id/tv_not_more_body"
+            app:layout_constraintStart_toEndOf="@id/tv_not_more_body"
+            app:layout_constraintTop_toTopOf="@id/tv_not_more_body" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</FrameLayout>

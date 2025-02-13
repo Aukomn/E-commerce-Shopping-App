@@ -117,7 +117,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     }
 
     @Override
-    protected void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
+    public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
         starShimmerLayout();
         initArguments();
         initViewModel();

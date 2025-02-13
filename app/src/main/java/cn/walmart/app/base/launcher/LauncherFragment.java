@@ -13,19 +13,14 @@ import com.gyf.immersionbar.BarHide;
 import com.gyf.immersionbar.ImmersionBar;
 import com.huawei.hms.framework.common.NetworkUtil;
 import com.igexin.sdk.PushManager;
-import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
-import cn.walmart.app.wemmodel.ADInfoPhp;
 import cn.walmart.app.wemmodel.EntryTerm;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.viewmodel.PrivacyViewModel;
@@ -38,11 +33,7 @@ import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemwidget.dialog.PrivacyDialog;
 import cn.walmart.app.wemwidget.dialog.PrivacyPolicyDialog;
 import cn.walmart.app.wemwidget.keyboad.KeyboardVisibilityObserver;
-import io.reactivex.Observable;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.anim.DefaultNoAnimator;
-import timber.log.Timber;
 
 public class LauncherFragment extends BaseFragment {
 

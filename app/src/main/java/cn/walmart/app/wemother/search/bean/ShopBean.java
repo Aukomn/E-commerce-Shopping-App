@@ -1,9 +1,9 @@
 package cn.walmart.app.wemother.search.bean;
 
+import java.util.List;
+
 import cn.walmart.app.wemother.coupon.bean.CouponItemBean;
 import cn.walmart.app.wemother.shop.shopdetails.bean.PromotionIcon;
-
-import java.util.List;
 
 public class ShopBean {
     public boolean isExpandAll = false;

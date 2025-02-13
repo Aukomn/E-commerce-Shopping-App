@@ -11,5 +11,6 @@ public class UpgradeBean {
     public String obtainUrl;
     public int updateFlag;
     public int platformType;
+    public boolean isGetDesc;
 
 }

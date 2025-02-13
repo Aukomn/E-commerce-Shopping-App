@@ -10,8 +10,8 @@ import java.util.List;
 
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.home.FloorDcFragment;
 import cn.walmart.app.wemcategory.CategoryBackFragment;
-import cn.walmart.app.wemhome.HomeContainerFragment;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemhome.MsgCentreFragment;
 import cn.walmart.app.wemmodel.ShareInfo;
@@ -100,7 +100,7 @@ public class LinkDataUtil {
                     mFragment.showToast("pageId为空");
                     return;
                 }
-                mFragment.start(HomeContainerFragment.newInstance(pageId));
+                mFragment.start(FloorDcFragment.newInstance(pageId));
                 break;
             case "7"://任务组（不清楚是什么）
                 break;

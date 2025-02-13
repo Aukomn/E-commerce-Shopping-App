@@ -14,16 +14,14 @@ import androidx.annotation.Nullable;
 
 import com.gyf.immersionbar.ImmersionBar;
 
-import cn.walmart.app.R;
-import cn.walmart.app.wemmodel.event.LoginSuccessEvent;
-import cn.walmart.app.wemother.login.AccountHelper;
-//import cn.walmart.app.utils.PushUtils;
-
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import butterknife.BindView;
+import cn.walmart.app.R;
+import cn.walmart.app.wemmodel.event.LoginSuccessEvent;
+import cn.walmart.app.wemother.login.AccountHelper;
 //import cn.jpush.android.api.JPushInterface;
 
 
