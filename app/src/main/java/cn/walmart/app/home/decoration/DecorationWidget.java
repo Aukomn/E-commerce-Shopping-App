@@ -82,6 +82,10 @@ public class DecorationWidget {
             }
         });
 
+        viewModel.decorationTabBgColor.observe(fragment, bgColor -> {
+            binding.mainStickyContainerLayout.setBackgroundColor(Color.parseColor(bgColor));
+        });
+
         viewModel.engineDecorationList.observe(fragment, decoration -> {
             if (decoration.isEmpty()) return;
             if (binding.refreshLayout.isRefreshing()) {
