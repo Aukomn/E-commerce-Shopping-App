@@ -65,6 +65,8 @@ import cn.walmart.app.wemutil.PermissionsUtils;
 import cn.walmart.app.wemutil.PreferenceUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.popup.CommonPopup;
 import cn.walmart.app.wemwidget.popup.HomeAdPopup;
@@ -261,6 +263,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 .titleBar(binding.flTitleBar)
                 .statusBarDarkFont(statusBarDarkFont)
                 .init();
+        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), null);
         if (locationEnable() && isInitOver && !requestLocationStepStart) {
             startLocationByEnable();
         }
@@ -269,6 +272,12 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
             viewModel.requestUnreadMsgCount();
         }
         setRlNewLocationVisible();
+    }
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), null);
     }
 
     @Override
@@ -490,18 +499,10 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
     @Override
     public Path getPath() {
         Path path = super.getPath();
-        /*if (isHomeModel){
-            path.path = BuriedPointConstantPath.homePage;
-            path.pageName = "首页";
-            path.pageId = BuriedPointUtil.getInstance().getPageId();
-        }else {
-            path.path = BuriedPointConstantPath.decorate;
-            path.pageName = "装修活动页";
-            path.pageId = id;
-            path.referPath = BuriedPointConstantPath.homePage;
-            path.referPageName = "首页";
-        }*/
-
+        path.path = BuriedPointConstantPath.homePage;
+        path.pageName = "首页";
+        path.pageId = BuriedPointUtil.getInstance().getHomePageId();
+        path.pageUrl = "cn.walmart.app.home.HomeDcFragment";
         return path;
     }
 

@@ -23,6 +23,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.DataSource;
@@ -442,6 +443,11 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
         // TODO DC HOME
 //        BuriedPointUtil.getInstance().addPoint("expose_sku_component", "view_sku_card",
 //                paramExt, mPath);
+    }
+
+    @Override
+    public void onViewAttachedToWindow(@NonNull RecyclerView.ViewHolder holder) {
+        super.onViewAttachedToWindow(holder);
     }
 
     @NonNull

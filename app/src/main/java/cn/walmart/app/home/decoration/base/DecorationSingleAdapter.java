@@ -24,18 +24,19 @@ public abstract class DecorationSingleAdapter<T extends EngineEntity, VH extends
         setHasStableIds(true);
     }
 
-    public void setLister(DecorationBaseInterFace lister){
+    public void setLister(DecorationBaseInterFace lister) {
         this.lister = lister;
     }
 
-    public void addClickEvent(View view, Object item, int position){
-        if (lister != null){
-            lister.setClickListener(view,item,position);
+    public void addClickEvent(View view, Object item, int position) {
+        if (lister != null) {
+            lister.setClickListener(view, item, position);
         }
     }
-    public void addBuriedPointEvent(View view, Object item, int position){
-        if (lister != null){
-            lister.setBuriedPointListener(view,item,position);
+
+    public void addBuriedPointEvent(View view, Object item, int parentPosition, int childPosition, boolean isClick) {
+        if (lister != null) {
+            lister.setBuriedPointListener(view, item, parentPosition, childPosition, isClick);
         }
     }
 

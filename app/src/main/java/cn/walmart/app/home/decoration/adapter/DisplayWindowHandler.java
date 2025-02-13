@@ -36,7 +36,7 @@ public class DisplayWindowHandler {
             }
 
             @Override
-            public void setBuriedPointListener(View view, Object item, int position) {
+            public void setBuriedPointListener(View view, Object item, int parentPosition, int childPosition, boolean isClick) {
 
             }
         });

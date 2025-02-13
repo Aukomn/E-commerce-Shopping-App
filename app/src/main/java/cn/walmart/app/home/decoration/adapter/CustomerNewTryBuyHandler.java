@@ -16,6 +16,7 @@ import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemwidget.LinkBean;
 
@@ -40,15 +41,10 @@ public class CustomerNewTryBuyHandler {
         adapter.setLister(new DecorationBaseInterFace() {
             @Override
             public void setClickListener(View view, Object item, int position) {
-                //todo 点击刷新对应的商品瀑布流
                 switch (view.getId()) {
                     case R.id.rlAdd:
                         GoodModuleDataBean.ListObj data = (GoodModuleDataBean.ListObj)item;
-                        if (!AccountHelper.getInstance().isLogin()) {
-                            // 登录/注册
-                            AccountHelper.getInstance().doLoginIfNeed(mFragment, null);
-                        } else {
-                            WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
+                        if (AppCommonValueUtils.userIsLoginClick()){
                             int[] rlAddLocation = new int[2];
                             view.getLocationOnScreen(rlAddLocation);
                             //增加加购动效需点击位置
@@ -67,7 +63,7 @@ public class CustomerNewTryBuyHandler {
             }
 
             @Override
-            public void setBuriedPointListener(View view, Object item, int position) {
+            public void setBuriedPointListener(View view, Object item, int parentPosition, int childPosition, boolean isClick) {
 
             }
         });
