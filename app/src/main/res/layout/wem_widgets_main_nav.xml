@@ -12,7 +12,7 @@
         android:id="@+id/rlHeadView"
         android:layout_width="match_parent"
         android:layout_height="40dp"
-        android:background="@mipmap/bg_top_main_nav_head"
+        android:background="@drawable/home_main_nav_top_bg"
         android:contentDescription="@string/app_name"
         android:paddingHorizontal="16dp"
         android:paddingTop="@dimen/dp_6" />
@@ -37,6 +37,7 @@
                 android:id="@+id/ivMainNavBg"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:contentDescription="@string/app_name"
                 android:scaleType="fitXY" />
 
             <LinearLayout
@@ -68,6 +69,7 @@
                             tools:itemCount="6"
                             tools:listitem="@layout/wem_item_widgets_main_nav" />
                     </LinearLayout>
+
                 </HorizontalScrollView>
 
                 <androidx.recyclerview.widget.RecyclerView
@@ -76,13 +78,17 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:overScrollMode="never"
-                    android:paddingLeft="@dimen/dp_12"
+                    android:paddingStart="@dimen/dp_12"
+                    android:paddingEnd="0dp"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     tools:itemCount="2"
                     tools:listitem="@layout/wem_item_widgets_main_nav_small" />
+
             </LinearLayout>
+
         </RelativeLayout>
 
     </androidx.cardview.widget.CardView>
+
 </RelativeLayout>
 
