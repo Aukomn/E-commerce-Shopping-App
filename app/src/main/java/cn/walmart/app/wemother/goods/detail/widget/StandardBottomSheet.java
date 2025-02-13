@@ -4,9 +4,7 @@ import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -46,7 +44,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
     private final GoodsDetailViewModel viewModel;
 
     private StandardAdapter adapter;
-    private int stepValue=1;
+    private int stepValue = 1;
 
     public StandardBottomSheet(GoodsDetailViewModel viewModel) {
         this.viewModel = viewModel;
@@ -58,7 +56,11 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
         binding = LayoutStandardBottomSheetBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
+
     private float startY = 0f;
+    private int defaultHeight=0;
+
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -89,24 +91,23 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
                         .size(getResources().getDimensionPixelSize(R.dimen.dp_24))
                         .build()
         );
-        binding.ivImageView.setOnTouchListener(new View.OnTouchListener() {
+
+        binding.ivImageView.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
             @Override
-            public boolean onTouch(View v, MotionEvent event) {
-                if (event.getAction() == MotionEvent.ACTION_DOWN){
-                    startY = event.getY();
-                    return true;
-                }else if(event.getAction() == MotionEvent.ACTION_MOVE){
-                    float h = startY - event.getY();
-                    Log.e("motion", "onTouch: "+h );
-                    if (h > 15){//
-                        binding.motionLayout.transitionToEnd();
-                    }
-                    return true;
+            public void onLayoutChange(View v, int left, int top, int right, int bottom, int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                if (bottom>defaultHeight){
+                    defaultHeight=bottom;
                 }
-                    return true;
+
+                binding.recycler.setPadding(binding.recycler.getPaddingLeft(), bottom+binding.constraintLayoutTop.getMeasuredHeight(),
+                        binding.recycler.getPaddingRight(), binding.recycler.getPaddingBottom());
+                if (defaultHeight==bottom){
+                    binding.recycler.scrollToPosition(0);
+                }
 
             }
         });
+
 
         viewModel.productVO.observe(this, it -> {
             if (it.canSale != null && it.canSale == 0) {
@@ -200,7 +201,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onAddCartEvent(StandardStepView stepView) {
-        stepValue=stepView.getValue();
+        stepValue = stepView.getValue();
     }
 
 
