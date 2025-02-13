@@ -80,18 +80,9 @@ public class UserCenterGoodsItemAdapter extends BaseQuickAdapter<GoodsListItemBe
         TextView tvPrice = holder.getView(R.id.tvPrice);
         ImageView ivAddBtn = holder.getView(R.id.ivAddBtn);
 
-        ViewGroup.LayoutParams params = ivPic.getLayoutParams();
-        params.width = itemWidth;
-        params.height = itemWidth;
-        ivPic.setLayoutParams(params);
         Glide.with(mContext).load(AppCommonValueUtils.middleImageUrl(item.getPictureUrl()))
-//                .override(itemWidth, itemWidth)
                 .placeholder(R.drawable.wem_image_product_placeholder)
                 .error(R.drawable.wem_image_product_placeholder).into(ivPic);
-//            ivPic.setLayoutParams(params);
-//        } else {
-//            Glide.with(mContext).load(R.drawable.image_product_placeholder).override(itemWidth, itemWidth).into(ivPic);
-//        }
         setImage2(ivIconTL, item.getIconTL());//左上角标
         setImage2(ivIconTR, item.getIconTR());//右上角标
         ivIconBL.setVisibility(item.isMoreStyle() ? View.VISIBLE : View.GONE);//左下，多款可选

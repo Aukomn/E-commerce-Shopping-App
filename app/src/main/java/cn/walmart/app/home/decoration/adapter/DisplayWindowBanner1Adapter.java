@@ -1,8 +1,5 @@
 package cn.walmart.app.home.decoration.adapter;
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getNearestEven;
-
 import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,12 +13,13 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.wemhome.bean.MagicCubeDataBean;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.MySpannableString;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.PriceUtils;
-import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.RatioImageView;
+
 /**
  * 橱窗组件的子adapter--单个商品的bannerAdapter
  */
@@ -30,7 +28,7 @@ class DisplayWindowBanner1Adapter extends BannerAdapter<GoodModuleDataBean.ListO
     private int index;
     private Context mContext;
 
-    public DisplayWindowBanner1Adapter(Context context,List<GoodModuleDataBean.ListObj> list, MagicCubeDataBean magicCubeDataBean, int index) {
+    public DisplayWindowBanner1Adapter(Context context, List<GoodModuleDataBean.ListObj> list, MagicCubeDataBean magicCubeDataBean, int index) {
         super(list);
         mContext = context;
         this.magicCubeDataBean = magicCubeDataBean;
@@ -51,16 +49,8 @@ class DisplayWindowBanner1Adapter extends BannerAdapter<GoodModuleDataBean.ListO
     public void onBindView(BaseViewHolderExt holder, GoodModuleDataBean.ListObj data, int position, int size) {
         setTextPrice(holder.getView(R.id.tvValue), data.getPrice());
         RatioImageView imageView = holder.getView(R.id.ivImage);
-        Glide.with(mContext).load(data.getPicUrl() + getImageUrl() + getNearestEven(ScreenUtil.dp2px(78))).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView);
-        /*imageView.setOnClickListener(v -> {
-            if (magicCubeDataBean != null) {
-                // TODO: 2025/1/16
-//                addPoint(BuriedPointConstant.type_tap, index, magicCubeDataBean.getTitleName(), magicCubeDataBean.getLink());
-//                LinkDataUtil.setLinkClick(mFragment, magicCubeDataBean.getLink());
-            }
-        });*/
+        Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(data.getPicUrl())).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView);
         imageView.setClickable(false);
-        //holder.addOnClickListener(R.id.ivImage);
     }
 
     private void setTextPrice(TextView tv, String price) {
