@@ -1713,13 +1713,14 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
     public void onNetWorkConnect(NetworkEvent event) {
         Log.e("network---", event.isOld()+"onNetWorkConnect: 网络发生变化了"+event.isNow() );
         if (!event.isOld() && event.isNow()){//old  为false ，now 为true  代表无网到有网 这时候更新接口
-            isPositionerSuccess = true;
-            sequenceId = "";
-            smartRefreshLayout.setEnableLoadMore(true);
-            mPageNum = 1;
-            getUserCenterAdInfo();
-            getMoneySaveCardInfo(false);
-            refreshCarInfo();
+//            isPositionerSuccess = true;
+//            sequenceId = "";
+//            smartRefreshLayout.setEnableLoadMore(true);
+//            mPageNum = 1;
+//            getUserCenterAdInfo();
+//            getMoneySaveCardInfo(false);
+//            refreshCarInfo();
+            onSupportVisible();
         }
     }
 }

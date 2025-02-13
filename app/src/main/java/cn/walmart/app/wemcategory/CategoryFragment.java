@@ -74,6 +74,7 @@ import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemutil.network.NetworkEvent;
 import cn.walmart.app.wemwidget.LinkBean;
 import cn.walmart.app.wemwidget.YJGEmptyView;
 import cn.walmart.app.wemwidget.recyclerview.CategoryRefreshNextFooter;
@@ -153,6 +154,7 @@ public class CategoryFragment extends BaseFragment {
                 .color(R.color.color_F3F5F6)
                 .show();
     }
+
     private void starShimmerShangPinLayout() {
         skeletonScreen2 = Skeleton.bind(binding.rvProduct)
                 .load(R.layout.layout_fenlei_layout_shangpin_skeleton)
@@ -1396,9 +1398,9 @@ public class CategoryFragment extends BaseFragment {
 //            new Handler().postDelayed(new Runnable() {
 //                @Override
 //                public void run() {
-                    if (skeletonScreen2 != null) {
-                        skeletonScreen2.hide();
-                    }
+            if (skeletonScreen2 != null) {
+                skeletonScreen2.hide();
+            }
 //                }
 //            }, 500);
         });
@@ -1641,5 +1643,21 @@ public class CategoryFragment extends BaseFragment {
             }
         }
         mViewModel.getGoodsCount(this, ids);
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onNetWorkConnect(NetworkEvent event) {
+        Log.e("network---", event.isOld() + "onNetWorkConnect: 网络发生变化了" + event.isNow());
+        if (!event.isOld() && event.isNow()) {//old  为false ，now 为true  代表无网到有网 这时候更新接口
+            mViewModel.isHaveNext = 0;
+            mViewModel.isNewProduct = 1;
+            mViewModel.sequenceId = "";
+            params.setSequenceId("");
+            firstIndex = 0;
+            secondIndex = -1;
+            threeIndex = -1;
+            mViewModel.getCateList(this);
+            searchViewModel.getFilter(this);
+        }
     }
 }
