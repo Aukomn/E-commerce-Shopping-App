@@ -15,7 +15,6 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -160,10 +159,10 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
         });
         viewModel.unReadMsgCount.observe(this, count -> {
             if (count > 0) {
-                binding.tvMessageBadgeStyleA.setVisibility(View.VISIBLE);
-                binding.tvMessageBadgeStyleA.setText(String.valueOf(count));
+                binding.tvMessageBadge.setVisibility(View.VISIBLE);
+                binding.tvMessageBadge.setText(String.valueOf(count));
             } else {
-                binding.tvMessageBadgeStyleA.setVisibility(View.GONE);
+                binding.tvMessageBadge.setVisibility(View.GONE);
             }
         });
         viewModel.upgradeBean.observe(this, result -> {
@@ -194,7 +193,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 statusBarDarkFont = currentId == R.id.end;
             }
         });
-        binding.vLocationAddress.setOnClickListener(v -> {
+        binding.viewLocationAddress.setOnClickListener(v -> {
             ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
         });
         binding.flSearchLayout.setOnClickListener(v -> {
