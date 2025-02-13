@@ -74,6 +74,7 @@ public class DecorationWidget {
         });
 
         viewModel.engineMainListPagination.observe(fragment, pagination -> {
+            if (viewModel.engineDecorationList.getValue() == null) return;
             if (pagination.throwable != null) {
                 engine.setLoadState(new LoadState.Error(pagination.throwable));
             } else {
@@ -88,10 +89,8 @@ public class DecorationWidget {
             }
             engine.registerDecorationService(decoration.stream()
                     .map(it -> {
-                        if (it.getServiceType() == ServiceType.SERVICE_TWO_COLUMN) {
-                            return new DecorationService(it.getServiceType(), it.getEngineList(), fragment, viewModel);
-                        }
-                        return new DecorationService(it.getServiceType(), List.of(it), fragment, viewModel);
+                        boolean isTowColumn = it.getServiceType() == ServiceType.SERVICE_TWO_COLUMN;
+                        return new DecorationService(it.getServiceType(), isTowColumn ? it.getEngineList() : List.of(it), fragment, viewModel);
                     })
                     .collect(Collectors.toList())
             );
@@ -100,6 +99,8 @@ public class DecorationWidget {
 
     private void initView() {
         engine = new DecorationEngine(new DecorationService(fragment, viewModel), getHyperLoadMoreAdapter());
+        engine.setAutoLoadMore(true);
+        engine.setPreloadSize(viewModel.fetchPagination().pageSize);
         binding.recyclerView.setItemAnimator(null);
         binding.recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, OrientationHelper.VERTICAL));
         binding.recyclerView.setAdapter(engine.getDecorationEngine());
@@ -130,8 +131,6 @@ public class DecorationWidget {
                 viewModel.loadMainListData(ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner());
             }
         });
-        loadMoreAdapter.setAutoLoadMore(true);
-        loadMoreAdapter.setPreloadSize(20);
         return loadMoreAdapter;
     }
 

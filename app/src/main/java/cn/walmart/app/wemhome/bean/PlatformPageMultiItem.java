@@ -12,15 +12,15 @@ public class PlatformPageMultiItem implements EngineEntity {
 
     //cms页面类型
     private int cmsPageType;
-    //是否最后一个挂件
-    private boolean isLastWidgets;
 
     private int itemType;
     private ServiceType serviceType;
 
     private ReleasePageBean.ModuleListBean module;
 
+    private int engineIndex;
     private List<? extends EngineEntity> engineList;
+    private boolean isLastWidgets;
 
     public PlatformPageMultiItem(ServiceType serviceType, ReleasePageBean.ModuleListBean module) {
         this.serviceType = serviceType;
@@ -48,6 +48,14 @@ public class PlatformPageMultiItem implements EngineEntity {
         return serviceType;
     }
 
+    public int getEngineIndex() {
+        return engineIndex;
+    }
+
+    public void setEngineIndex(int engineIndex) {
+        this.engineIndex = engineIndex;
+    }
+
     public List<? extends EngineEntity> getEngineList() {
         return engineList;
     }
@@ -56,20 +64,20 @@ public class PlatformPageMultiItem implements EngineEntity {
         this.engineList = engineList;
     }
 
-    public int getCmsPageType() {
-        return cmsPageType;
-    }
-
-    public void setItemType(int itemType) {
-        this.itemType = itemType;
-    }
-
     public void setIsLastWidgets(boolean isLastWidgets) {
         this.isLastWidgets = isLastWidgets;
     }
 
     public boolean getIsLastWidgets() {
         return isLastWidgets;
+    }
+
+    public int getCmsPageType() {
+        return cmsPageType;
+    }
+
+    public void setItemType(int itemType) {
+        this.itemType = itemType;
     }
 
     public ReleasePageBean.ModuleListBean getModuleListBean() {
