@@ -44,9 +44,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
     private final GoodsDetailViewModel viewModel;
 
     private StandardAdapter adapter;
-    private int stepValue=1;
-
-    private int defaultHeight=0;
+    private int stepValue = 1;
 
     public StandardBottomSheet(GoodsDetailViewModel viewModel) {
         this.viewModel = viewModel;
@@ -58,7 +56,11 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
         binding = LayoutStandardBottomSheetBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
+
     private float startY = 0f;
+    private int defaultHeight=0;
+
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -82,12 +84,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
             }
         });
 
-        binding.recycler.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false){
-            @Override
-            public boolean canScrollVertically() {
-                return false;
-            }
-        });
+        binding.recycler.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
         binding.recycler.addItemDecoration(
                 new HorizontalDividerItemDecoration.Builder(getActivity())
                         .color(Color.parseColor("#ffffffff"))
@@ -95,28 +92,22 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
                         .build()
         );
 
-        binding.ivImageView.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-            if (bottom>defaultHeight){
-                defaultHeight=bottom;
-            }
-            if (binding.view.getLayoutParams().height<200){
-                binding.view.getLayoutParams().height=bottom+binding.constraintLayoutTop.getMeasuredHeight();
-                binding.view.requestLayout();
-            }
-            int moveHeight=0;
-            if (bottom!=defaultHeight){
-                moveHeight=bottom-defaultHeight+binding.constraintLayoutTop.getMeasuredHeight();
-            }
-            binding.recycler.setTranslationY(moveHeight);
+        binding.ivImageView.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(View v, int left, int top, int right, int bottom, int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                if (bottom>defaultHeight){
+                    defaultHeight=bottom;
+                }
 
+                binding.recycler.setPadding(binding.recycler.getPaddingLeft(), bottom+binding.constraintLayoutTop.getMeasuredHeight(),
+                        binding.recycler.getPaddingRight(), binding.recycler.getPaddingBottom());
+                if (defaultHeight==bottom){
+                    binding.recycler.scrollToPosition(0);
+                }
+
+            }
         });
 
-        binding.view.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-            if (bottom<=0){
-                binding.view.getLayoutParams().height=100;
-                binding.view.requestLayout();
-            }
-        });
 
         viewModel.productVO.observe(this, it -> {
             if (it.canSale != null && it.canSale == 0) {
@@ -137,6 +128,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
 
         viewModel.standardUI.observe(this, it -> {
             if (it == null) return;
+
             Glide.with(this)
                     .load(it.getBindingImage())
                     .transform(new RoundedCorners((int) (12 * getResources().getDisplayMetrics().density)))
@@ -155,6 +147,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
             } catch (Exception e) {
 
             }
+
         });
 
     }
@@ -208,7 +201,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onAddCartEvent(StandardStepView stepView) {
-        stepValue=stepView.getValue();
+        stepValue = stepView.getValue();
     }
 
 
