@@ -98,6 +98,7 @@ import cn.walmart.app.wemother.improveorder.ImproveOrderFragment;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
+import cn.walmart.app.wemutil.ClickUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.FastClickUtils;
 import cn.walmart.app.wemutil.MoneyTextUtils;
@@ -308,6 +309,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         cb_item_choice.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                if (!ClickUtil.getInstance().canViewClick(view)){
+                    return;
+                }
+
                 doChoiceAll(-1, cb_item_choice.isChecked());
 
             }
@@ -2099,6 +2104,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             cb_all_cart_type_choice.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
+                    if (!ClickUtil.getInstance().canViewClick(v)){
+                        return;
+                    }
+
                     boolean isChecked = cb_all_cart_type_choice.isChecked();
                     if (isChecked) {
                         checkedList.add(itemListBean.getItemId());

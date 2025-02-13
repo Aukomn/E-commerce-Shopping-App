@@ -22,6 +22,7 @@ import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.wemutil.ClickUtil;
 
 /**
  * @author : LiChao
@@ -262,6 +263,10 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
     public void onClick(View view) {
         int id = view.getId();
         if (id == R.id.ic_plus) {
+            if (!ClickUtil.getInstance().canViewClick(view)){
+                return;
+            }
+
             // 加
             isAdd = true;
             if (inputValue < Math.min(mBuyMax, inventory)) {
@@ -297,6 +302,9 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
                 warningForBuyMax();
             }
         } else if (id == R.id.ic_minus) {
+            if (!ClickUtil.getInstance().canViewClick(view)){
+                return;
+            }
             // 减
             isAdd = false;
             if (inputValue > mBuyMin) {
