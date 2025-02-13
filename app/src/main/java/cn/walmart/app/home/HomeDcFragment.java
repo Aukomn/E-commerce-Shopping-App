@@ -15,6 +15,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -159,10 +160,10 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
         });
         viewModel.unReadMsgCount.observe(this, count -> {
             if (count > 0) {
-                //badgeValueTextView.setVisibility(View.VISIBLE);
-                //badgeValueTextView.setText(String.valueOf(count), TextView.BufferType.NORMAL);
+                binding.tvMessageBadgeStyleA.setVisibility(View.VISIBLE);
+                binding.tvMessageBadgeStyleA.setText(String.valueOf(count));
             } else {
-                //badgeValueTextView.setVisibility(View.GONE);
+                binding.tvMessageBadgeStyleA.setVisibility(View.GONE);
             }
         });
         viewModel.upgradeBean.observe(this, result -> {
@@ -193,7 +194,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 statusBarDarkFont = currentId == R.id.end;
             }
         });
-        binding.tvLocationName.setOnClickListener(v -> {
+        binding.vLocationAddress.setOnClickListener(v -> {
             ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
         });
         binding.flSearchLayout.setOnClickListener(v -> {
@@ -569,7 +570,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onNetWorkConnect(NetworkEvent event) {
         Log.e("network---", event.isOld()+"onNetWorkConnect: 网络发生变化了"+event.isNow() );
-        if (!isInitOver && !event.isOld() && event.isNow()){//无网到有网，更新首页
+        if (!isInitOver && !event.isOld() && event.isNow()){//old  为false ，now 为true  代表无网到有网 这时候更新接口
             homePageLocation();
         }
     }

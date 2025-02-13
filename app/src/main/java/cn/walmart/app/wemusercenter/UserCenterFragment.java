@@ -117,6 +117,7 @@ import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
 import cn.walmart.app.wemutil.constant.SysGlobal;
+import cn.walmart.app.wemutil.network.NetworkEvent;
 import cn.walmart.app.wemwidget.BadgeValueTextView;
 import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
@@ -1707,5 +1708,18 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         EasyPermissions.onRequestPermissionsResult(requestCode, permissions, grantResults, this);
         Log.e("onPermissions", "onRequestPermissionsResult requestCode=" + requestCode);
+    }
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onNetWorkConnect(NetworkEvent event) {
+        Log.e("network---", event.isOld()+"onNetWorkConnect: 网络发生变化了"+event.isNow() );
+        if (!event.isOld() && event.isNow()){//old  为false ，now 为true  代表无网到有网 这时候更新接口
+            isPositionerSuccess = true;
+            sequenceId = "";
+            smartRefreshLayout.setEnableLoadMore(true);
+            mPageNum = 1;
+            getUserCenterAdInfo();
+            getMoneySaveCardInfo(false);
+            refreshCarInfo();
+        }
     }
 }
