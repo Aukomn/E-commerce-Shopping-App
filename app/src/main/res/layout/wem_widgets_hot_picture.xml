@@ -10,7 +10,8 @@
         android:id="@+id/ivPic"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:scaleType="fitCenter"
-        android:layout_marginHorizontal="@dimen/dp_8"/>
+        android:layout_marginHorizontal="@dimen/dp_4"
+        android:contentDescription="@string/app_name"
+        android:scaleType="fitCenter" />
 
 </LinearLayout>
