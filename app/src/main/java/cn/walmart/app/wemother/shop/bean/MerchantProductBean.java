@@ -314,6 +314,11 @@ public class MerchantProductBean {
         public Object barCode;
         public Object types;
         public Integer startItem;
+
+        public String compressPictureUrl;
+        public String url300;
+        public String url600;
+        public String url1300;
     }
 
     public static class AttributeDTO {
