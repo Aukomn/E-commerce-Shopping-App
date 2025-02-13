@@ -12,6 +12,7 @@ import org.greenrobot.eventbus.EventBus;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -42,7 +43,6 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
-import io.reactivex.functions.Consumer;
 import io.reactivex.plugins.RxJavaPlugins;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -52,17 +52,16 @@ public class DecorationViewModel extends HyperBaseViewModel {
     public final MutableLiveData<String> decorationModuleName = new MutableLiveData<>();
     public final MutableLiveData<String> decorationBackground = new MutableLiveData<>();
     public final MutableLiveData<String> decorationBgColor = new MutableLiveData<>();
+    public final MutableLiveData<String> decorationTabBgColor = new MutableLiveData<>();
     public final MutableLiveData<Pagination> engineMainListPagination = new MutableLiveData<>();
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListInit = new MutableLiveData<>();
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListLoad = new MutableLiveData<>();
     public final MutableLiveData<List<PlatformPageMultiItem>> engineDecorationList = new MutableLiveData<>();
 
     public DecorationViewModel() {
-        RxJavaPlugins.setErrorHandler(new Consumer<Throwable>() {
-            @Override
-            public void accept(Throwable throwable) throws Exception {
-                throwable.printStackTrace();
-            }
+        RxJavaPlugins.setErrorHandler(throwable -> {
+            Timber.e(throwable);
+            showToast(throwable.getMessage());
         });
     }
 
@@ -94,25 +93,32 @@ public class DecorationViewModel extends HyperBaseViewModel {
                     if (result.getModuleList().isEmpty()) {
                         return Collections.<PlatformPageMultiItem>emptyList();
                     }
-                    if (TextUtils.isEmpty(id)){//为空说明不是首页
+                    if (TextUtils.isEmpty(id)) {
                         BuriedPointUtil.getInstance().setHomePageId(String.valueOf(result.getId()));
                     }
                     return result.getModuleList().stream()
                             .filter(it -> serviceTypeMapping(it.getTemplateCode()) != ServiceType.SERVICE_UNKNOWN)
                             .map(it -> {
                                 ServiceType serviceType = serviceTypeMapping(it.getTemplateCode());
+                                if (serviceType == ServiceType.SERVICE_TABS) {
+                                    decorationTabBgColor.setValue(it.getTemplateVariable().getBackgroundColor());
+                                }
                                 return new PlatformPageMultiItem(serviceType, it);
                             })
                             .collect(Collectors.toList());
                 })
                 .flatMap(list -> {
                     if (list.isEmpty()) {
-                        engineDecorationList.setValue(list);
                         return Observable.empty();
                     }
-                    list.forEach(it -> it.setEngineList(List.of(it)));
                     return Observable.fromIterable(list)
-                            .concatMap(it -> {
+                            .zipWith(Observable.range(0, Integer.MAX_VALUE), (item, index) -> {
+                                item.setEngineList(List.of(item));
+                                item.setEngineIndex(index);
+                                item.setIsLastWidgets(index == list.size() - 1);
+                                return item;
+                            })
+                            .flatMap(it -> {
                                 if (it.getServiceType() == ServiceType.SERVICE_COUPON) {
                                     return requestCouponListData(String.valueOf(it.getModuleListBean().getId()), position)
                                             .flatMap(item -> {
@@ -145,7 +151,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
                                 }
                                 return Observable.just(it);
                             })
-                            .toList()
+                            .toSortedList(Comparator.comparingInt(PlatformPageMultiItem::getEngineIndex))
                             .toObservable();
                 })
                 .flatMap(list -> {

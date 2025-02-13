@@ -96,6 +96,11 @@
                 app:applyMotionScene="false"
                 app:visibilityMode="ignore" />
         </Constraint>
+        <Constraint android:id="@id/tv_message_badge_style_A">
+            <PropertySet
+                app:applyMotionScene="false"
+                app:visibilityMode="ignore" />
+        </Constraint>
     </ConstraintSet>
 
 
@@ -178,6 +183,11 @@
                 app:visibilityMode="ignore" />
         </Constraint>
         <Constraint android:id="@id/rl_new_location">
+            <PropertySet
+                app:applyMotionScene="false"
+                app:visibilityMode="ignore" />
+        </Constraint>
+        <Constraint android:id="@id/tv_message_badge_style_A">
             <PropertySet
                 app:applyMotionScene="false"
                 app:visibilityMode="ignore" />

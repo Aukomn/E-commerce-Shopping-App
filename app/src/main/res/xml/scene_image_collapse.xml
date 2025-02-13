@@ -64,9 +64,10 @@
         app:constraintSetEnd="@id/end"
         app:duration="300">
         <OnSwipe
-            app:touchAnchorId="@id/recycler"
+            app:touchAnchorId="@id/nested_scroll_view"
             app:touchAnchorSide="top"
-            app:dragDirection="dragUp" />
+            app:dragDirection="dragDown" />
+        <OnClick />
     </Transition>
 
 </MotionScene>

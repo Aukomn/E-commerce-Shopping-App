@@ -1,5 +1,6 @@
 package cn.walmart.app.home.decoration.adapter;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Color;
 import android.view.ViewGroup;
@@ -72,8 +73,6 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
             smoothScrollToPos(i);
             setSelectTab(allCate.get(i).getTitle());
             templateVariableBean.setDefaultTab(i);
-            //refreshThreeColumns(tabsBean);
-            // TODO: 2025/1/16 DC Home  更新首页分栏和对应商品瀑布流
             addClickEvent(view, tabs.get(i).getModules().get(0).getId(), i);
         });
         rvCategoryFilter.setAdapter(mCategoryAdapter);
@@ -93,20 +92,19 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
     }
 
     //改变选中的tab
+    @SuppressLint("NotifyDataSetChanged")
     public void setSelectTab(String title) {
         if (rvCategoryFilter != null && mCategoryAdapter != null) {
             for (int i = 0; i < mCategoryAdapter.getData().size(); i++) {
                 ThreeColumnsTitle tab = mCategoryAdapter.getData().get(i);
                 if (tab.getCheck() && !title.equals(tab.getTitle())) {
                     tab.setCheck(false);
-                    mCategoryAdapter.notifyItemChanged(i);
                 }
                 if (title.equals(tab.getTitle())) {
                     tab.setCheck(true);
-                    mCategoryAdapter.notifyItemChanged(i);
                 }
             }
-
+            notifyDataSetChanged();
         }
     }
 

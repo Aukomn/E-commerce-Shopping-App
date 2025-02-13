@@ -74,11 +74,19 @@ public class DecorationWidget {
         });
 
         viewModel.engineMainListPagination.observe(fragment, pagination -> {
+            if (viewModel.engineDecorationList.getValue() == null) return;
             if (pagination.throwable != null) {
+                if (binding.refreshLayout.isRefreshing()) {
+                    binding.refreshLayout.finishRefresh();
+                }
                 engine.setLoadState(new LoadState.Error(pagination.throwable));
             } else {
                 engine.setLoadState(new LoadState.NotLoading(!pagination.hasMore));
             }
+        });
+
+        viewModel.decorationTabBgColor.observe(fragment, bgColor -> {
+            binding.mainStickyContainerLayout.setBackgroundColor(Color.parseColor(bgColor));
         });
 
         viewModel.engineDecorationList.observe(fragment, decoration -> {
@@ -86,12 +94,14 @@ public class DecorationWidget {
             if (binding.refreshLayout.isRefreshing()) {
                 binding.refreshLayout.finishRefresh();
             }
+            if (!engine.getDecorationList().isEmpty()) {
+                engine.clearAllService();
+                engine.getMainService().initServiceData(Collections.emptyList());
+            }
             engine.registerDecorationService(decoration.stream()
                     .map(it -> {
-                        if (it.getServiceType() == ServiceType.SERVICE_TWO_COLUMN) {
-                            return new DecorationService(it.getServiceType(), it.getEngineList(), fragment, viewModel);
-                        }
-                        return new DecorationService(it.getServiceType(), List.of(it), fragment, viewModel);
+                        boolean isTowColumn = it.getServiceType() == ServiceType.SERVICE_TWO_COLUMN;
+                        return new DecorationService(it.getServiceType(), isTowColumn ? it.getEngineList() : List.of(it), fragment, viewModel);
                     })
                     .collect(Collectors.toList())
             );
@@ -100,19 +110,23 @@ public class DecorationWidget {
 
     private void initView() {
         engine = new DecorationEngine(new DecorationService(fragment, viewModel), getHyperLoadMoreAdapter());
+        engine.setAutoLoadMore(true);
+        engine.setPreloadSize(viewModel.fetchPagination().pageSize);
+        binding.recyclerView.setAdapter(engine.getDecorationEngine());
         binding.recyclerView.setItemAnimator(null);
         binding.recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, OrientationHelper.VERTICAL));
-        binding.recyclerView.setAdapter(engine.getDecorationEngine());
         binding.recyclerView.addItemDecoration(new StaggeredDividerItemDecoration(8, Color.TRANSPARENT));
+        binding.refreshLayout.setOnRefreshListener(refreshLayout -> onRefreshView());
+        addStickyItemDecorationWithItemType();
+    }
+
+    private void addStickyItemDecorationWithItemType() {
         StickyItemDecorationExtensionsKt.addStickyItemDecorationWithItemType(binding.recyclerView, new int[]{ServiceType.SERVICE_TABS.getItemType()},
                 builder -> {
                     builder.showInContainer(binding.mainStickyContainerLayout);
                     return Unit.INSTANCE;
                 }
         );
-        binding.refreshLayout.setOnRefreshListener(refreshLayout -> {
-            onRefreshView();
-        });
     }
 
     @NonNull
@@ -130,8 +144,6 @@ public class DecorationWidget {
                 viewModel.loadMainListData(ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner());
             }
         });
-        loadMoreAdapter.setAutoLoadMore(true);
-        loadMoreAdapter.setPreloadSize(20);
         return loadMoreAdapter;
     }
 
@@ -155,8 +167,6 @@ public class DecorationWidget {
     }
 
     public void onRefreshView() {
-        engine.clearAllService();
-        engine.getMainService().initServiceData(Collections.emptyList());
         viewModel.fetchPagination().init();
         initData();
     }

@@ -7,6 +7,7 @@ import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
+import android.net.ConnectivityManager;
 import android.text.TextUtils;
 import android.util.Log;
 
@@ -38,6 +39,7 @@ import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.Constant;
+import cn.walmart.app.wemutil.network.NetworkChangeReceiver;
 import cn.walmart.app.wemwidget.keyboad.KeyboardVisibilityObserver;
 import cn.walmart.app.wemwidget.refresh.HomeRefreshHeader;
 import me.yokeyword.fragmentation.Fragmentation;
@@ -57,6 +59,7 @@ public class App extends Application {
 
     private static App sApp;
     private ApplicationLifecycleListener mListener;
+    private NetworkChangeReceiver networkChangeReceiver;
 
     public static App getInstance() {
         return sApp;
@@ -126,6 +129,10 @@ public class App extends Application {
         }
 
         random16();
+        //注册网络状态监听
+        networkChangeReceiver = new NetworkChangeReceiver();
+        IntentFilter intentFilter = new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION);
+        registerReceiver(networkChangeReceiver, intentFilter);
 
         initBuriedPointUtil();
         installPoint();
@@ -231,5 +238,11 @@ public class App extends Application {
                     , BuriedPointConstant.app_install
                     , paramExt, null);
         }
+    }
+
+    @Override
+    public void onTerminate() {
+        super.onTerminate();
+        unregisterReceiver(networkChangeReceiver);
     }
 }
