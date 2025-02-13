@@ -1269,7 +1269,7 @@ public class CategoryFragment extends BaseFragment {
                         skeletonScreen.hide();
                     }
                 }
-            }, 1500);
+            }, 500);
         });
 
         detailsViewModel.addCartGoods.observe(getViewLifecycleOwner(), result -> {

@@ -35,7 +35,7 @@ public class GoodsDetailsViewModel extends BaseViewModel {
 
 
     public void addCart(BaseFragment context, AddCartReq params) {
-        showLoading(context.requireContext());
+//        showLoading(context.requireContext());
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .addCart2(params)
