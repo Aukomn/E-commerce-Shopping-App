@@ -369,7 +369,7 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
     @Override
     public void onViewAttachedToWindow(@NonNull RecyclerView.ViewHolder holder) {
         super.onViewAttachedToWindow(holder);
-        GoodsListItemBean item = getItems().get(holder.getLayoutPosition());
+        GoodsListItemBean item = getItem(holder.getLayoutPosition());
         IOThreadUtil.runIOThread(() -> addPoint(holder.getLayoutPosition(), item));
     }
 

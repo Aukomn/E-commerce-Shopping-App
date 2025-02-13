@@ -33,7 +33,7 @@ public class GoodsListItemBean implements EngineEntity{
     private String spuId;
     private String spuName;
     private RecommendService recommendService;
-    private boolean isShowHer;//是否展示营销标签
+    private boolean isShowHer = true;//是否展示营销标签
     private String btnColor;//加车按钮颜色
 
     public String getSpuId() {

@@ -28,6 +28,7 @@ import cn.walmart.app.home.decoration.service.ServiceType;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
+import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemmodel.AddCartReq;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.MainCouponResultBean;
@@ -57,6 +58,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListInit = new MutableLiveData<>();
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListLoad = new MutableLiveData<>();
     public final MutableLiveData<List<PlatformPageMultiItem>> engineDecorationList = new MutableLiveData<>();
+    public final MutableLiveData<List<ThreeColumnsTitle>> engineTabsList = new MutableLiveData<>();
 
     public DecorationViewModel() {
         RxJavaPlugins.setErrorHandler(throwable -> {
@@ -286,8 +288,6 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 .map(new ResultCodeTransformFunction<>())
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
-        // TODO: 2025/2/12 埋点 
-        //.doOnNext(it -> BuriedPointUtil.getInstance().setPageId(String.valueOf(it.getId())));
     }
 
     private Observable<List<GoodsListItemBean>> requestMainListData(String sequenceId, String moduleId, String areaCode, String position) {
@@ -357,6 +357,8 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 if (!TextUtils.isEmpty(data.getMpId())) {
                     bean.setId(Long.parseLong(data.getMpId()));
                 }
+                bean.setShowHer(data.isShowHermesLabel());
+                bean.setAddBtnColor(data.getAddButtonColor());
                 bean.setFirstName(data.getMpName());
                 bean.setSecondName(data.getSubtitle());
                 if (data.getSellingPoints() != null && !data.getSellingPoints().isEmpty()) {

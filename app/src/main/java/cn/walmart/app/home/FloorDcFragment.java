@@ -17,6 +17,7 @@ import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentFloorDcBinding;
 import cn.walmart.app.home.decoration.DecorationWidget;
+import cn.walmart.app.home.decoration.utils.IOThreadUtil;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
@@ -78,13 +79,13 @@ public class FloorDcFragment extends HyperBaseFragment {
     public void onSupportVisible() {
         super.onSupportVisible();
         ImmersionBar.with(this).titleBar(binding.toolbar).statusBarDarkFont(true).init();
-        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), null);
+        IOThreadUtil.runIOThread(()->BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), null));
     }
 
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
-        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), null);
+        IOThreadUtil.runIOThread(()->BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), null));
     }
 
     @Override
