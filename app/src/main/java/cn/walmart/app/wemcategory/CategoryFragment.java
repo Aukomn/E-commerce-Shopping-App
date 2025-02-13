@@ -140,6 +140,7 @@ public class CategoryFragment extends BaseFragment {
     }
 
     private SkeletonScreen skeletonScreen;
+    private SkeletonScreen skeletonScreen2;
 
     //骨架屏
     private void starShimmerLayout(View view) {
@@ -151,7 +152,17 @@ public class CategoryFragment extends BaseFragment {
                 .duration(1200)
                 .color(R.color.color_F3F5F6)
                 .show();
-
+    }
+    private void starShimmerShangPinLayout() {
+        skeletonScreen2 = Skeleton.bind(binding.rvProduct)
+                .load(R.layout.layout_fenlei_layout_shangpin_skeleton)
+                .adapter(productAdapter)
+                .angle(0)
+                .shimmer(false)
+                .frozen(false)
+                .duration(1200)
+                .color(R.color.color_F3F5F6)
+                .show();
     }
 
     @Override
@@ -188,6 +199,7 @@ public class CategoryFragment extends BaseFragment {
         } else {
             starShimmerLayout(relaViewlayout);
         }
+        starShimmerShangPinLayout();
         Log.d("===分类==", "==" + skeletonScreen);
 
         binding.btnBack.setVisibility(showBack ? View.VISIBLE : View.GONE);
@@ -288,7 +300,7 @@ public class CategoryFragment extends BaseFragment {
                 } else {
                     binding.sortSaleNumName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
                 }
-
+                skeletonScreen2.show();
                 params.setField(fieldType);
                 params.setSortBy(sortType);
                 Log.i("sortType", "sortType= " + params.getSortBy() + "  name=" + name + "  fieldType=" + params.getField());
@@ -314,7 +326,7 @@ public class CategoryFragment extends BaseFragment {
                 } else {
                     binding.filterPriceName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
                 }
-
+                skeletonScreen2.show();
                 params.firstPage();
                 params.setPriceRange(priceRange);
                 getProducts(false);
@@ -323,6 +335,7 @@ public class CategoryFragment extends BaseFragment {
 
         binding.ivDown.setOnClickListener(v -> CategoryPopup.showAllThreeCategory(requireContext(),
                 binding.topLine, threeCategoryAdapter.getData(), (item, position) -> {
+                    skeletonScreen2.show();
                     threeIndex = position;
                     updateThreeData();
                     long id = threeCategoryAdapter.getItem(position).getId();
@@ -376,7 +389,7 @@ public class CategoryFragment extends BaseFragment {
 //
 //                binding.rvCategory.post(() -> mViewModel.getNextLevelCateList(CategoryFragment.this, item.getId()));
 
-
+                skeletonScreen2.show();
                 //获取分类刷新筛选标签
                 setSelectTagNewStatue();
                 //  刷新二级分类列表、三级分类列表 、 商品列表数据
@@ -430,6 +443,7 @@ public class CategoryFragment extends BaseFragment {
             BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
             binding.refreshLayout.setEnableAutoLoadMore(false);
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
+            skeletonScreen2.show();
             //获取分类刷新筛选标签
             setSelectTagNewStatue();
             //  刷新二级分类列表、三级分类列表 、 商品列表数据
@@ -470,6 +484,7 @@ public class CategoryFragment extends BaseFragment {
         secondaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setEnableAutoLoadMore(false);
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
+            skeletonScreen2.show();
             //获取分类刷新筛选标签
             setSelectTagNewStatue();
             mViewModel.isNewProduct = 1;
@@ -551,6 +566,7 @@ public class CategoryFragment extends BaseFragment {
         threeCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setEnableAutoLoadMore(false);
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
+            skeletonScreen2.show();
             mViewModel.isNewProduct = 1;
             mViewModel.isHaveNext = 0;
             mViewModel.sequenceId = "";
@@ -714,6 +730,7 @@ public class CategoryFragment extends BaseFragment {
                     getProducts(false);
                     return;
                 }
+                skeletonScreen2.show();
                 new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition(0), 500);
                 BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
                 binding.refreshLayout.setEnableAutoLoadMore(false);
@@ -955,6 +972,7 @@ public class CategoryFragment extends BaseFragment {
     private void refresh(@NonNull RefreshLayout refreshLayout) {
         mViewModel.isNewProduct = 1;
         mViewModel.isHaveNext = 0;
+        skeletonScreen2.show();
         // 下拉刷新时，加载前一个三级分类数据，如果没有三级分类或者三级分类已加载完，
         // 就加载二级分类前一个类的数据（此时三级分类默认加载第一个）
         //如果二级分类加载完就加载一级分类前一个分类的数据
@@ -1375,6 +1393,14 @@ public class CategoryFragment extends BaseFragment {
             if (isOnSupportVisible) {
                 getVisiblePosition();
             }
+//            new Handler().postDelayed(new Runnable() {
+//                @Override
+//                public void run() {
+                    if (skeletonScreen2 != null) {
+                        skeletonScreen2.hide();
+                    }
+//                }
+//            }, 500);
         });
 
         mViewModel.refreshOrLoadMore.observe(getViewLifecycleOwner(), aBoolean -> {

@@ -52,6 +52,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
     public final MutableLiveData<String> decorationModuleName = new MutableLiveData<>();
     public final MutableLiveData<String> decorationBackground = new MutableLiveData<>();
     public final MutableLiveData<String> decorationBgColor = new MutableLiveData<>();
+    public final MutableLiveData<String> decorationTabBgColor = new MutableLiveData<>();
     public final MutableLiveData<Pagination> engineMainListPagination = new MutableLiveData<>();
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListInit = new MutableLiveData<>();
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListLoad = new MutableLiveData<>();
@@ -99,6 +100,9 @@ public class DecorationViewModel extends HyperBaseViewModel {
                             .filter(it -> serviceTypeMapping(it.getTemplateCode()) != ServiceType.SERVICE_UNKNOWN)
                             .map(it -> {
                                 ServiceType serviceType = serviceTypeMapping(it.getTemplateCode());
+                                if (serviceType == ServiceType.SERVICE_TABS) {
+                                    decorationTabBgColor.setValue(it.getTemplateVariable().getBackgroundColor());
+                                }
                                 return new PlatformPageMultiItem(serviceType, it);
                             })
                             .collect(Collectors.toList());

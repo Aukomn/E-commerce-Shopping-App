@@ -62,11 +62,16 @@ public class DecorationEngine {
     }
 
     public void clearAllService() {
+        itemService.clear();
         engineHelper.clearBeforeAdapters();
     }
 
     public ConcatAdapter getDecorationEngine() {
         return engineHelper.getAdapter();
+    }
+
+    public List<DecorationService> getDecorationList() {
+        return itemService;
     }
 
     public DecorationService getMainService() {
