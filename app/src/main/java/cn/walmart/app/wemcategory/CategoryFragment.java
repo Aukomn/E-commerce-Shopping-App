@@ -1141,6 +1141,7 @@ public class CategoryFragment extends BaseFragment {
         } else {
             if (showBack) {
                 mViewModel.getCateList(this);
+                searchViewModel.getFilter(CategoryFragment.this);
             }
             if (AccountHelper.getInstance().isLogin()) {
                 mViewModel.updateCartCount();
@@ -1424,8 +1425,6 @@ public class CategoryFragment extends BaseFragment {
         if (AccountHelper.getInstance().isLogin() && showBack) {
             detailsViewModel.getCartCount(CategoryFragment.this);
         }
-        searchViewModel.getFilter(CategoryFragment.this);
-
     }
 
     private void setThreeCategoryData(List<SecondaryCategoryEntity> data) {
