@@ -36,6 +36,8 @@ import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
 import cn.walmart.app.wemorder.order.platform.bean.CouponInfo;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -72,6 +74,11 @@ public class DecorationViewModel extends HyperBaseViewModel {
     }
 
     public void initDecorationPage(String type, String id, String cityCode, String areaCode, double longitude, double latitude, String position) {
+        if (TextUtils.isEmpty(id)) {
+            BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.homePage);
+        } else {
+            BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.decorate);
+        }
         Disposable subscribe = requestDecorationData(type, id, cityCode, areaCode, longitude, latitude, position)
                 .map(result -> {
                     if (TextUtils.isEmpty(result.getDisplayTitle())) {
@@ -86,6 +93,9 @@ public class DecorationViewModel extends HyperBaseViewModel {
                     decorationModuleName.setValue(result.getDisplayTitle());
                     if (result.getModuleList().isEmpty()) {
                         return Collections.<PlatformPageMultiItem>emptyList();
+                    }
+                    if (TextUtils.isEmpty(id)){//为空说明不是首页
+                        BuriedPointUtil.getInstance().setHomePageId(String.valueOf(result.getId()));
                     }
                     return result.getModuleList().stream()
                             .filter(it -> serviceTypeMapping(it.getTemplateCode()) != ServiceType.SERVICE_UNKNOWN)

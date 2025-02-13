@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:overScrollMode="never"
-        android:padding="@dimen/dp_8"
+        android:padding="@dimen/dp_4"
         tools:listitem="@layout/fragment_new_user_single_coupon_item" />
 
 </LinearLayout>

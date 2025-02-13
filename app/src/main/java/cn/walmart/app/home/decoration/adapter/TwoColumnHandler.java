@@ -1,6 +1,7 @@
 package cn.walmart.app.home.decoration.adapter;
 
 import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_TWO_COLUMN;
+import static cn.walmart.app.wemutil.AppCommonValueUtils.userIsLoginClick;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -51,21 +52,11 @@ public class TwoColumnHandler {
         serviceAdapter.addOnItemChildClickListener(R.id.ivAddBtn, (baseQuickAdapter, view, i) -> {
             GoodsListItemBean bean = serviceAdapter.getItem(i);
             if (bean.getStockNum() > 0) {
-                if (AccountHelper.getInstance().isLogin()) {
+                if (userIsLoginClick()){
                     IOThreadUtil.runIOThread(() -> addPoint("add", i, bean));
                     int[] rlAddLocation = new int[2];
                     view.getLocationOnScreen(rlAddLocation);
                     mViewModel.addProductToCart(decorationService, i, ShareInfo.getInstance().getPositioner(), String.valueOf(bean.getId()), bean.isShowNewCustomer() ? 8 : 0, rlAddLocation);
-                } else {
-                    // 暂时使用 Activity 跳转（Fragment）
-                    final Activity activity = App.getInstance().getTopActivity();
-                    //防止连点两次登录
-                    if (activity instanceof LoginBaseActivity) {
-                        return;
-                    }
-                    if (activity != null) {
-                        activity.startActivity(new Intent(activity, LoginActivity.class));
-                    }
                 }
             }
         });
@@ -75,28 +66,34 @@ public class TwoColumnHandler {
     /**
      * 添加埋点--点击--推荐商品
      */
-    private void addPoint(String type, int index, GoodsListItemBean bean) {
+    private void addPoint(String type, int index, GoodsListItemBean bean){
         ParamExt paramExt = new ParamExt();
         paramExt.setComponent_id(BuriedHomeComponent.module_recommend_goods);
         paramExt.setComponent_name(BuriedHomeComponent.module_name_recommend_goods);
-        //paramExt.setComponent_index(mPosition+1);
-        //paramExt.setComponent_title(componentName);
-        paramExt.setUpc(bean.getId() + "");
+        /*paramExt.setComponent_index(mPosition+2);
+        paramExt.setComponent_title(componentName);
+        paramExt.setTab_1(tabs.get(curTabPos).getTitle());
+        paramExt.setTab_1_index(curTabPos+1);*/
+        paramExt.setUpc(bean.getCode());
         paramExt.setUpc_name(bean.getFirstName());
-        paramExt.setUpc_index((index + 1) + "");
+        paramExt.setUpc_index((index+1)+"");
         int upcType = 1;//上架
-        if (bean.getStockNum() == 0) {
+        if (bean.getStockNum() == 0){
             upcType = 3;//售罄
-        } else if (bean.getStockNum() < 0) {
+        }else if (bean.getStockNum() < 0){
             upcType = 4;//超配
         }
         paramExt.setUpc_type(upcType);//售卖状态
-        paramExt.setUpc_biztype(bean.getDeliveryType() + "");
+        paramExt.setUpc_biztype(bean.getDeliveryType()+"");
         paramExt.setSpu_id(bean.getSpuId());
         paramExt.setSpu_name(bean.getSpuName());
-        paramExt.setOriginal_price(bean.getStrikePrice());
-        paramExt.setCurrent_price(bean.getPrice());
-        if (bean.getRecommendService() != null) {
+        if (bean.getStrikePrice() > 0){
+            paramExt.setOriginal_price(bean.getStrikePrice());
+        }
+        if (bean.getPrice() > 0){
+            paramExt.setCurrent_price(bean.getPrice());
+        }
+        if (bean.getRecommendService() != null){
             RecommendService rs = new RecommendService();
             rs.setRequest_id(bean.getRecommendService().getRequestId());
             rs.setTrace_id(bean.getRecommendService().getTraceId());
@@ -106,29 +103,34 @@ public class TwoColumnHandler {
 
         String eventType = "";
         String eventName = "";
-        if ("tap".equals(type)) {
+        if ("tap".equals(type)){
             eventType = "trigger_sku_component";
             eventName = "tap_sku_card";
-        } else if ("add".equals(type)) {
+        }else if ("add".equals(type)){
             eventType = "add_to_cart";
             eventName = "add_to_cart";
-        } else {
+        }else {
             eventType = "expose_sku_component";
             eventName = "view_sku_card";
         }
         Path path = new Path();
-        if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())) {
+        if ("FloorDcFragment".equals(mFragment.getClass().getSimpleName())){
             path.path = BuriedPointConstantPath.decorate;
             path.referPath = BuriedPointConstantPath.homePage;
             path.referPageName = "首页";
             path.pageName = "装修活动页";
-        } else {
+            path.pageId = BuriedPointUtil.getInstance().getContainerPageId();
+            path.referPageId = BuriedPointUtil.getInstance().getHomePageId();
+            path.pageUrl = "cn.walmart.app.home.FloorDcFragment";
+            path.referPageUrl="cn.walmart.app.home.HomeDcFragment";
+        }else {
             path.path = BuriedPointConstantPath.homePage;
             path.pageName = "首页";
+            path.pageId = BuriedPointUtil.getInstance().getHomePageId();
+            path.pageUrl = "cn.walmart.app.home.HomeDcFragment";
         }
-        //path.pageId = BuriedPointUtil.getInstance().getPageId();
-
-        BuriedPointUtil.getInstance().addPoint(eventType, eventName, paramExt, path);
+        BuriedPointUtil.getInstance().addPoint(eventType, eventName,
+                paramExt,path);
     }
 
 }

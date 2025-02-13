@@ -35,6 +35,7 @@ import com.youth.banner.Banner;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import cn.walmart.app.R;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
@@ -67,7 +68,6 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
 
     private List<Banner> bannerList;
     private int mPosition;
-    private String componentName = "橱窗";
     public DisplayWindowAdapter(int viewType) {
         super(viewType);
     }
@@ -77,9 +77,7 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
     protected void onBindViewHolder(@NonNull EngineViewHolder holder, @Nullable PlatformPageMultiItem item) {
 
         if (item != null && !item.getEngineList().isEmpty() && item.getEngineList().size() > 4){
-
             List<GoodModuleDataBean.ListObj> mGoodsList = (List<GoodModuleDataBean.ListObj>) item.getEngineList();
-
             ReleasePageBean.ModuleListBean module = item.getModuleListBean();
             TemplateVariableBean temp = module.getTemplateVariable();
             int moduleType = temp.getStyle();
@@ -116,6 +114,7 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
                 //处理数据，大区，数据必须是双的，每个区必须满足最低商品数量，否则整个橱窗组件不显示
                 //动态添加view
                 ArrayList<MagicCubeDataBean> pointList = new ArrayList<>();
+                Map<Integer,View> childViews = new HashMap<>();
                 for (int i = 0; i < map.size(); i++) {
                     int pageML = 8;
                     int pageMR = 8;
@@ -137,15 +136,18 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
                         if (goodsSize >= 2) {
                             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
                             lp.setMargins(pageML, 0, pageMR, 0);
+                            View view = null;
                             if (goodsSize % 2 == 0) {
-                                llItem.addView(setWindowView2(magicCubes.get(i), moduleData, radiusStyle, radius, i), lp);
+                                view = setWindowView2(magicCubes.get(i), moduleData, radiusStyle, radius, i);
                             } else {//单数,移除最后一个
-                                llItem.addView(setWindowView2(magicCubes.get(i), moduleData.subList(0, goodsSize - 1), radiusStyle, radius, i), lp);
+                                view = setWindowView2(magicCubes.get(i), moduleData.subList(0, goodsSize - 1), radiusStyle, radius, i);
                             }
+                            llItem.addView(view, lp);
                             if (magicCubes.get(i).getDataList() != null && magicCubes.get(i).getDataList().size() > 0) {
                                 MagicCubeDataBean magic = magicCubes.get(i).getDataList().get(0);
                                 magic.setIndex(i);
                                 pointList.add(magic);
+                                childViews.put(i,view);
                             }
                         } else {
                             //移除橱窗
@@ -157,15 +159,18 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
                             if (goodsSize >= 2) {
                                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
                                 lp.setMargins(pageML, 0, pageMR, 0);
+                                View view = null;
                                 if (goodsSize % 2 == 0) {
-                                    llItem.addView(setWindowView2(magicCubes.get(i), moduleData, radiusStyle, radius, i), lp);
+                                    view = setWindowView2(magicCubes.get(i), moduleData, radiusStyle, radius, i);
                                 } else {//单数,移除最后一个
-                                    llItem.addView(setWindowView2(magicCubes.get(i), moduleData.subList(0, goodsSize - 1), radiusStyle, radius, i), lp);
+                                    view = setWindowView2(magicCubes.get(i), moduleData.subList(0, goodsSize - 1), radiusStyle, radius, i);
                                 }
+                                llItem.addView(view, lp);
                                 if (magicCubes.get(i).getDataList() != null && magicCubes.get(i).getDataList().size() > 0) {
                                     MagicCubeDataBean magic = magicCubes.get(i).getDataList().get(0);
                                     magic.setIndex(i);
                                     pointList.add(magic);
+                                    childViews.put(i,view);
                                 }
                             } else {
                                 //移除橱窗
@@ -176,11 +181,13 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
                             if (goodsSize > 0) {
                                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
                                 lp.setMargins(pageML, 0, pageMR, 0);
-                                llItem.addView(setWindowView1(magicCubes.get(i), moduleData, radiusStyle, radius, i), lp);
+                                View view = setWindowView1(magicCubes.get(i), moduleData, radiusStyle, radius, i);
+                                llItem.addView(view, lp);
                                 if (magicCubes.get(i).getDataList() != null && magicCubes.get(i).getDataList().size() > 0) {
                                     MagicCubeDataBean magic = magicCubes.get(i).getDataList().get(0);
                                     magic.setIndex(i);
                                     pointList.add(magic);
+                                    childViews.put(i,view);
                                 }
                             } else {
                                 //移除橱窗
@@ -192,12 +199,13 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
                         if (goodsSize > 0) {
                             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
                             lp.setMargins(pageML, 0, pageMR, 0);
-                            llItem.addView(setWindowView1(magicCubes.get(i), moduleData, radiusStyle, radius, i), lp);
+                            View view = setWindowView1(magicCubes.get(i), moduleData, radiusStyle, radius, i);
+                            llItem.addView(view, lp);
                             if (magicCubes.get(i).getDataList() != null && magicCubes.get(i).getDataList().size() > 0) {
                                 MagicCubeDataBean magic = magicCubes.get(i).getDataList().get(0);
+                                magic.setIndex(i);
                                 pointList.add(magic);
-                                int finalI = i;
-                                IOThreadUtil.runIOThread(() -> addPoint(BuriedPointConstant.type_view, finalI, magic.getTitleName(), magic.getLink()));
+                                childViews.put(i,view);
                             }
                         } else {
                             //移除橱窗
@@ -207,9 +215,16 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
                     }
                 }
                 mPosition = holder.getLayoutPosition();
-                componentName = temp.getCustomName();
                 for (MagicCubeDataBean magic : pointList){
-                    IOThreadUtil.runIOThread(() -> addPoint(BuriedPointConstant.type_view, magic.getIndex(), magic.getTitleName(), magic.getLink()));
+                    View v = childViews.get(magic.getIndex());
+                    if (v != null){
+                        int[] location = new int[2];
+                        v.getLocationOnScreen(location);
+                        if (location[1]>0 && location[1] < ScreenUtils.getScreenHeight()){
+                            addBuriedPointEvent(null,magic,mPosition,magic.getIndex(),false);
+                            childViews.remove(magic.getIndex());
+                        }
+                    }
                 }
                 for (Banner b : bannerList) {
                     b.isAutoLoop(true);
@@ -292,7 +307,7 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
         MagicCubeDataBean finalBean = bean;
         v.setOnClickListener(v1 -> {
             if (finalBean != null) {
-                IOThreadUtil.runIOThread(() -> addPoint(BuriedPointConstant.type_tap, index, finalBean.getTitleName(), finalBean.getLink()));
+                addBuriedPointEvent(null,finalBean,mPosition,index,true);
                 addClickEvent(v1,finalBean.getLink(),0);
             }
         });
@@ -418,7 +433,7 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
         MagicCubeDataBean finalBean = bean;
         v.setOnClickListener(v1 -> {
             if (finalBean != null) {
-                IOThreadUtil.runIOThread(() -> addPoint(BuriedPointConstant.type_tap, index, finalBean.getTitleName(), finalBean.getLink()));
+                addBuriedPointEvent(null,finalBean,mPosition,index,true);
                 addClickEvent(v1,finalBean.getLink(),0);
             }
         });
@@ -445,55 +460,6 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
                     });
         }
     }
-
-    /**
-     * 添加埋点
-     */
-    private void addPoint(String type, int index, String title, LinkBean linkBean) {
-        ParamExt paramExt = new ParamExt();
-        paramExt.setComponent_id(BuriedHomeComponent.module_kitchen);
-        paramExt.setComponent_name(BuriedHomeComponent.module_name_kitchen);
-        paramExt.setComponent_index(mPosition + 1);
-        paramExt.setComponent_title(componentName);
-        paramExt.setElement_index(index + 1);
-        paramExt.setElement_name(title);
-        if (linkBean != null) {
-            paramExt.setTarget_path(LinkDataUtil.getLinkPagePath(linkBean));
-            paramExt.setTarget_page_id(LinkDataUtil.getLinkValue(linkBean,"hermesId"));
-            if ("1".equals(linkBean.getType())){
-                ArrayList<ActivityInfo> activityInfos = new ArrayList<>();
-                ActivityInfo info = new ActivityInfo();
-                info.setActivity_id(LinkDataUtil.getLinkValue(linkBean,"hermesId"));
-                info.setActivity_name("");
-                info.setActivity_type("1");
-                activityInfos.add(info);
-                paramExt.setActivity_info(activityInfos);
-            }
-        }
-
-
-        // TODO: 2025/1/16 埋点判断是首页还是营销页
-        Path path = new Path();
-        /*if ("HomeContainerFragment".equals(mFragment.getClass().getSimpleName())){
-            path.path = BuriedPointConstantPath.decorate;
-            path.referPath = BuriedPointConstantPath.homePage;
-            path.referPageName = "首页";
-            path.pageName = "装修活动页";
-            path.pageId = BuriedPointUtil.getInstance().getContainerPageId();
-            path.referPageId = BuriedPointUtil.getInstance().getHomePageId();
-            path.pageUrl = "cn.walmart.app.wemhome.HomeContainerFragment";
-            path.referPageUrl="cn.walmart.app.wemhome.PlatformHomeFragment";
-        }else {*/
-            path.path = BuriedPointConstantPath.homePage;
-            path.pageName = "首页";
-            path.pageId = BuriedPointUtil.getInstance().getHomePageId();
-            path.pageUrl = "cn.walmart.app.wemhome.PlatformHomeFragment";
-        //}
-        BuriedPointUtil.getInstance().addPoint(type,
-                type + "_" + BuriedHomeComponent.module_kitchen,
-                paramExt, path);
-    }
-
     @NonNull
     @Override
     protected EngineViewHolder onCreateViewHolder(@NonNull Context context, @NonNull ViewGroup viewGroup, int viewType) {

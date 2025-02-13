@@ -5,6 +5,7 @@ import static com.blankj.utilcode.util.SnackbarUtils.getView;
 import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -16,6 +17,10 @@ import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 
 import cn.walmart.app.R;
+import cn.walmart.app.base.App;
+import cn.walmart.app.wemother.login.AccountHelper;
+import cn.walmart.app.wemother.login.LoginActivity;
+import cn.walmart.app.wemother.login.fragment.LoginBaseActivity;
 import cn.walmart.app.wemwidget.popup.PromptPopup;
 
 /**
@@ -225,6 +230,24 @@ public class AppCommonValueUtils {
 
     public static String bigWebpImageUrl(String url){
         return url+getImageWebpUrl()+1300;
+    }
+
+    public static boolean userIsLoginClick(){
+        boolean isLogin = AccountHelper.getInstance().isLogin();
+        if (isLogin){
+            return true;
+        }else {
+            // 暂时使用 Activity 跳转（Fragment）
+            final Activity activity = App.getInstance().getTopActivity();
+            //防止连点两次登录
+            if (activity instanceof LoginBaseActivity) {
+                return false;
+            }
+            if (activity != null) {
+                activity.startActivity(new Intent(activity, LoginActivity.class));
+            }
+            return false;
+        }
     }
 
 }

@@ -1,6 +1,7 @@
 package cn.walmart.app.home.decoration.adapter;
 
 import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_COUPON;
+import static cn.walmart.app.wemutil.AppCommonValueUtils.userIsLoginClick;
 
 import android.view.View;
 
@@ -45,7 +46,9 @@ public class CouponWidgetHandler {
             public void setClickListener(View view, Object item, int position) {
                 CouponInfo.CouponItem data = (CouponInfo.CouponItem) item;
                 if (data.getCouponStatus() == 1) {  //  去领取
-                    mViewModel.getCouponById(decorationService, position, String.valueOf(data.getId()));
+                    if (userIsLoginClick()) {
+                        mViewModel.getCouponById(decorationService, position, String.valueOf(data.getId()));
+                    }
                 } else if (data.getCouponStatus() == 2) {  //  去使用
                     toCouponGoods(data.getId() + "", data.getType() + "",
                             data.getTitle(), data.getDescZh());
@@ -53,7 +56,7 @@ public class CouponWidgetHandler {
             }
 
             @Override
-            public void setBuriedPointListener(View view, Object item, int position) {
+            public void setBuriedPointListener(View view, Object item, int parentPosition, int childPosition, boolean isClick) {
 
             }
         });

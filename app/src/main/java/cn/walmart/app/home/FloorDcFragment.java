@@ -17,7 +17,10 @@ import com.gyf.immersionbar.ImmersionBar;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentFloorDcBinding;
 import cn.walmart.app.home.decoration.DecorationWidget;
+import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemutil.ScreenUtils;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 
 public class FloorDcFragment extends HyperBaseFragment {
 
@@ -31,6 +34,7 @@ public class FloorDcFragment extends HyperBaseFragment {
         args.putString("id", id);
         FloorDcFragment fragment = new FloorDcFragment();
         fragment.setArguments(args);
+        BuriedPointUtil.getInstance().setContainerPageId(id);
         return fragment;
     }
 
@@ -74,6 +78,13 @@ public class FloorDcFragment extends HyperBaseFragment {
     public void onSupportVisible() {
         super.onSupportVisible();
         ImmersionBar.with(this).titleBar(binding.toolbar).statusBarDarkFont(true).init();
+        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), null);
+    }
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), null);
     }
 
     @Override
@@ -81,5 +92,18 @@ public class FloorDcFragment extends HyperBaseFragment {
         super.onDestroyView();
         decorationWidget.onDestroyView();
         binding = null;
+    }
+    @Override
+    public Path getPath() {
+        Path path = super.getPath();
+        path.path = BuriedPointConstantPath.decorate;
+        path.pageName = "装修活动页";
+        path.referPath = BuriedPointConstantPath.homePage;
+        path.referPageName = "首页";
+        path.pageId = BuriedPointUtil.getInstance().getContainerPageId();
+        path.referPageId = BuriedPointUtil.getInstance().getHomePageId();
+        path.pageUrl = "cn.walmart.app.home.FloorDcFragment";
+        path.referPageUrl = "cn.walmart.app.home.HomeDcFragment";
+        return path;
     }
 }
