@@ -83,14 +83,13 @@ public class DecorationService {
             if (list.isEmpty()) return;
             ((BaseSingleItemAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).setItem(list.stream().findFirst().get());
         } else {
-//            int size = ((BaseQuickAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).getItems().size();
-//            if (size > 0) {
-//                ((BaseQuickAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).getItems().clear();
-//                serviceAdapter.notifyItemRangeRemoved(0, size);
-//            }
-//            ((BaseQuickAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).setItems(list);
-//            serviceAdapter.notifyItemRangeInserted(0, list.size());
-            ((BaseQuickAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).submitList(list);
+            int size = ((BaseQuickAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).getItems().size();
+            if (size > 0) {
+                ((BaseQuickAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).getItems().clear();
+                serviceAdapter.notifyItemRangeRemoved(0, size);
+            }
+            ((BaseQuickAdapter<EngineEntity, EngineViewHolder>) serviceAdapter).setItems(list);
+            serviceAdapter.notifyItemRangeInserted(0, list.size());
         }
     }
 
