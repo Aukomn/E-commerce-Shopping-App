@@ -1,6 +1,7 @@
 package cn.walmart.app.wemother.goods.detail.adapter;
 
 import android.content.Context;
+import android.text.TextUtils;
 import android.util.SparseArray;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -50,10 +51,10 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
     public void onBindView(RecyclerView.ViewHolder holder, GoodsBannerBean data, int position, int size) {
         if (holder.getItemViewType() == 7 || holder.getItemViewType() == 4) {
             BannerVideoHolder videoHolder = (BannerVideoHolder) holder;
-            videoHolder.player.setUp(data.url1300, true, null);
+            videoHolder.player.setUp(TextUtils.isEmpty(data.url1300)?data.pictureUrl:data.url1300, true, null);
 
             ImageView imageView = new ImageView(context);
-            Glide.with(imageView).load(data.url1300).centerCrop().into(imageView);
+            Glide.with(imageView).load(TextUtils.isEmpty(data.url1300)?data.pictureUrl:data.url1300).centerCrop().into(imageView);
             videoHolder.player.setThumbImageView(imageView);
             imageView.setOnClickListener(v -> {
                 fullWindowsListener.click(data.pictureUrl);
@@ -63,11 +64,11 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
             BannerImageHolder imageHolder = (BannerImageHolder) holder;
             if (position == 0) {
                 Glide.with(imageHolder.imageView)
-                        .load(data.url1300)
+                        .load(TextUtils.isEmpty(data.url1300)?data.pictureUrl:data.url1300)
                         .error(R.drawable.ic_goods_detail_default_svg)
                         .centerCrop()
                         .thumbnail(Glide.with(imageHolder.imageView)
-                                .load(isMiddle ? data.url600 : data.url300)
+                                .load(isMiddle ? data.url600 : TextUtils.isEmpty(data.url1300)?data.pictureUrl:data.url1300)
                         ) // 加载缩略图
                         .into(imageHolder.imageView);
 
@@ -75,7 +76,7 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
                 ;
             } else {
                 Glide.with(imageHolder.imageView)
-                        .load(data.url1300)
+                        .load(TextUtils.isEmpty(data.url1300)?data.pictureUrl:data.url1300)
                         .placeholder(R.drawable.ic_goods_detail_default_svg)
                         .error(R.drawable.ic_goods_detail_default_svg)
                         .centerCrop()

@@ -109,6 +109,7 @@ import cn.walmart.app.wemutil.StringUtil;
 import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemutil.network.NetworkEvent;
 import cn.walmart.app.wemwidget.SoftKeyBoardListener;
 import cn.walmart.app.wemwidget.business.BuyWidgetCart;
 import cn.walmart.app.wemwidget.popup.PromptCartWeightPopup;
@@ -2341,5 +2342,14 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         path.pageName = "购物车"; // 页面名称
         path.pageId = ""; // 页面ID
         return path;
+    }
+
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onNetWorkConnect(NetworkEvent event) {
+        Log.e("network---", event.isOld()+"onNetWorkConnect: 网络发生变化了"+event.isNow() );
+        if (!event.isOld() && event.isNow()){//old  为false ，now 为true  代表无网到有网 这时候更新接口
+            getShopcarInfo();
+        }
     }
 }

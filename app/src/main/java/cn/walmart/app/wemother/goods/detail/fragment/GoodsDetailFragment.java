@@ -6,6 +6,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -51,6 +52,7 @@ import cn.walmart.app.wemutil.AddToCartAnimator;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
+import cn.walmart.app.wemutil.network.NetworkEvent;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class GoodsDetailFragment extends HyperBaseFragment {
@@ -478,5 +480,14 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         EventBus.getDefault().unregister(this);
         GSYVideoManager.releaseAllVideos();
         binding = null;
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onNetWorkConnect(NetworkEvent event) {
+        Log.e("network---", event.isOld()+"onNetWorkConnect: 网络发生变化了"+event.isNow() );
+        if (!event.isOld() && event.isNow()){//old  为false ，now 为true  代表无网到有网 这时候更新接口
+            viewModel.refresh.observe(this, it -> viewModel.fetchProductInfo(it));
+            viewModel.fetchProductInfo(getGoodsId());
+        }
     }
 }
