@@ -1658,6 +1658,9 @@ public class CategoryFragment extends BaseFragment {
             threeIndex = -1;
             mViewModel.getCateList(this);
             searchViewModel.getFilter(this);
+            if (AccountHelper.getInstance().isLogin() && showBack) {
+                detailsViewModel.getCartCount(CategoryFragment.this);
+            }
         }
     }
 }

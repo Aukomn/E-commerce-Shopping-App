@@ -1,6 +1,7 @@
 package cn.walmart.app.home.decoration;
 
 import android.graphics.Color;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
@@ -23,7 +24,9 @@ import cn.walmart.app.home.decoration.engine.DecorationEngine;
 import cn.walmart.app.home.decoration.service.DecorationService;
 import cn.walmart.app.home.decoration.service.ServiceType;
 import cn.walmart.app.home.decoration.widget.StaggeredDividerItemDecoration;
+import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemwidget.AllkindTabsPopuWinsow;
 import kotlin.Unit;
 
 public class DecorationWidget {
@@ -106,6 +109,9 @@ public class DecorationWidget {
                     .collect(Collectors.toList())
             );
         });
+        viewModel.engineTabsList.observe(fragment,tabs->{
+            //showAllKindTabsWindow(tabs);
+        });
     }
 
     private void initView() {
@@ -180,5 +186,16 @@ public class DecorationWidget {
         viewModel = null;
         binding = null;
     }
+    // TODO: 2025/2/13 弹窗位置还需调整
+    /*private void showAllKindTabsWindow(List<ThreeColumnsTitle> allCates) {
+        if (!AllkindTabsPopuWinsow.isShowing() && allCates != null && !allCates.isEmpty()) {
+            AllkindTabsPopuWinsow.createPopupWindow(fragment.getActivity(), allCates, fragment.getActivity().getWindow());
+            int[] location = new int[2];
+            binding.getRoot().getLocationOnScreen(location); // 获取参照View的位置
+            int x = location[0]; // X坐标
+            int y = location[1];
+            AllkindTabsPopuWinsow.showPopupWindowAtLocation(binding.getRoot(),y);
+        }
+    }*/
 
 }

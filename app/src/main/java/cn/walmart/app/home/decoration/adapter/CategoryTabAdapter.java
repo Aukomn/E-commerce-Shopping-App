@@ -49,9 +49,7 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
         if (!StringUtil.isEmpty(pageBgColor)) {
             llTabs.setBackgroundColor(Color.parseColor(pageBgColor));
         }
-        ivTabArrow.setOnClickListener(v -> {
-            // TODO: 2025/1/16 显示首页顶部分栏
-        });
+
         //默认选中的tab项
         int defaultTab = templateVariableBean.getDefaultTab();
         List<TabsBean> tabs = templateVariableBean.getTabs();
@@ -67,7 +65,9 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
             threeColumnsTitle.setPic(tabs.get(i).getPic());
             allCate.add(threeColumnsTitle);
         }
-
+        ivTabArrow.setOnClickListener(v -> {
+            addClickEvent(ivTabArrow,allCate,-1);
+        });
         mCategoryAdapter = new CategoryTabItemAdapter(allCate);
         mCategoryAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             smoothScrollToPos(i);

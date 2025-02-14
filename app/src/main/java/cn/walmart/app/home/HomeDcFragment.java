@@ -44,6 +44,7 @@ import cn.walmart.app.base.launcher.push.PushViewModel;
 import cn.walmart.app.databinding.FragmentHomeDcBinding;
 import cn.walmart.app.home.decoration.DecorationWidget;
 import cn.walmart.app.home.decoration.listener.MotionLayoutTransitionListener;
+import cn.walmart.app.home.decoration.utils.IOThreadUtil;
 import cn.walmart.app.shimmerlayout.Skeleton;
 import cn.walmart.app.shimmerlayout.SkeletonScreen;
 import cn.walmart.app.wemhome.MsgCentreFragment;
@@ -265,7 +266,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 .titleBar(binding.flTitleBar)
                 .statusBarDarkFont(statusBarDarkFont)
                 .init();
-        BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), null);
+        IOThreadUtil.runIOThread(()->BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), null));
         if (locationEnable() && isInitOver && !requestLocationStepStart) {
             startLocationByEnable();
         }
@@ -279,7 +280,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
-        BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), null);
+        IOThreadUtil.runIOThread(()->BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), null));
     }
 
     @Override

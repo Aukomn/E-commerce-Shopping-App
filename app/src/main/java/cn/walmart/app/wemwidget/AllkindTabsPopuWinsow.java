@@ -132,6 +132,11 @@ public class AllkindTabsPopuWinsow {
             popupWindow.showAsDropDown(triggerView);
         }
     }
+    public static void showPopupWindowAtLocation(View triggerView,int y) {
+        if (popupWindow!= null) {
+            popupWindow.showAtLocation(triggerView,Gravity.NO_GRAVITY,0,y);
+        }
+    }
 
     // 关闭PopupWindow的方法
     public static void dismissPopupWindow() {
