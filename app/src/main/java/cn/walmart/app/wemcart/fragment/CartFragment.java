@@ -15,6 +15,7 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.ImageView;
@@ -1202,7 +1203,14 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         });
                         firstItemAdapter.addHeaderView(head_chooseaftersales);
                         int[] positionHeight = new int[5];
-                        move(scroll.getScrollY(), scroll.getScrollY(),positionHeight);
+                        rvListOne.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+                            @Override
+                            public void onGlobalLayout() {
+                                rvListOne.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                                move(scroll.getScrollY(), scroll.getScrollY(),positionHeight);
+
+                            }
+                        });
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                             scroll.setOnScrollChangeListener((View.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
                                 if (mList.size() > 0) {
@@ -1334,22 +1342,32 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             if (positionHeight[0] == 0) {
                 positionHeight[0] = itemView.getHeight() + layoutParams.topMargin;
                 for (int i = 1; i < firstItemAdapter.getItemCount(); i++) {
-                    itemView = Objects.requireNonNull(rvListOne.findViewHolderForAdapterPosition(i)).itemView;
-                    layoutParams = (RecyclerView.LayoutParams) itemView.getLayoutParams();
-                    positionHeight[i] = positionHeight[i - 1] + itemView.getHeight() + layoutParams.topMargin;
+                    RecyclerView.ViewHolder holder1 = rvListOne.findViewHolderForAdapterPosition(i);
+                    if (holder1 != null) {
+                        itemView = holder1.itemView;
+                        layoutParams = (RecyclerView.LayoutParams) itemView.getLayoutParams();
+                        positionHeight[i] = positionHeight[i - 1] + itemView.getHeight() + layoutParams.topMargin;
+                    }
                 }
             }
 
             int firstVisiblePosition = 0;
-            while (scrollY > positionHeight[firstVisiblePosition]) {
-                if (firstVisiblePosition < positionHeight.length - 1) {
-                    firstVisiblePosition++;
+            for (;firstVisiblePosition<positionHeight.length;firstVisiblePosition++){
+                if (scrollY > positionHeight[firstVisiblePosition]){
+                    continue;
+                }else {
+                    break;
                 }
             }
 
             if (firstVisiblePosition > 0) {
+                RecyclerView.ViewHolder holder1=rvListOne.findViewHolderForAdapterPosition(firstVisiblePosition);
 
-                itemView = rvListOne.findViewHolderForAdapterPosition(firstVisiblePosition).itemView;
+                if (holder1==null){
+                    return;
+                }
+                itemView = holder1.itemView;
+
 
                 View moveView = itemView.findViewById(R.id.rl_store_type);
                 View tv_over_weight = itemView.findViewById(R.id.tv_over_weight);
@@ -1357,7 +1375,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 if (moveView != null) {
                     moveView.bringToFront();
                     if (firstVisiblePosition > 0) {
-
 
                         if (scrollY - positionHeight[firstVisiblePosition - 1] < layoutParams.topMargin) {
                             moveView.setTranslationY(scrollY - positionHeight[firstVisiblePosition - 1] - tv_over_weight.getHeight());
@@ -1404,7 +1421,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 skeletonScreen.hide();
                 isSkeletonScreenShowing = false;
 
-            }, 1000);
+            }, 1);
         }
     }
 
