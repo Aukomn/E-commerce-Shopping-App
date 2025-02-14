@@ -68,7 +68,6 @@ public class TwoColumnHandler {
      */
     private void addPoint(String type, int index, GoodsListItemBean bean){
         if (bean == null) {
-            mFragment.showToast("bean  is  null  111");
             return;
         }
         ParamExt paramExt = new ParamExt();

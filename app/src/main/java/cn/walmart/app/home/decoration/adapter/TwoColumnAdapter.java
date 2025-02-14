@@ -150,9 +150,9 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
             holder.setGone(R.id.tvNoStock, false);
             holder.setGone(R.id.noStockView, false);
         }
-        if (!TextUtils.isEmpty(item.getBtnColor())) {
+        if (!TextUtils.isEmpty(item.getAddBtnColor())) {
             ivAddBtn.setImageResource(R.drawable.wem_bg_text_good_count);
-            ivAddBtn.setColorFilter(Color.parseColor(item.getBtnColor()), PorterDuff.Mode.SRC_IN);
+            ivAddBtn.setColorFilter(Color.parseColor(item.getAddBtnColor()), PorterDuff.Mode.SRC_IN);
             holder.setGone(R.id.ivAddCart, false);
         } else {
             ivAddBtn.setImageResource(R.mipmap.wem_add_cart);
@@ -424,12 +424,12 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
     private void createPriceTxtSpan(SpannableStringBuilder builder, String price, String unit, String stickPrice) {
         if (!TextUtils.isEmpty(price)) {
             MySpannableString mySpan = new MySpannableString(getContext(), "￥" + price);
-            mySpan.size(24).bold().textColor(R.color.color_ff1621);
+            mySpan.size(24).textColor(R.color.color_ff1621);
             mySpan.first("￥").size(16);
             if (price.contains(".")) {
                 mySpan.first(price.substring(price.indexOf("."))).size(16);
             }
-            mySpan.fontLocal(OtfUtil.getBogleBold());
+            mySpan.first(price).fontLocal(OtfUtil.getBogleBold());
             builder.append(mySpan);
         }
         if (!TextUtils.isEmpty(unit)) {

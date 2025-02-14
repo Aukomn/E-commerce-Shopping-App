@@ -65,6 +65,7 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
             threeColumnsTitle.setPic(tabs.get(i).getPic());
             threeColumnsTitle.setId(tabs.get(i).getId());
             threeColumnsTitle.setModuleId(tabs.get(i).getModules().get(0).getId());
+            threeColumnsTitle.setTemplateVariableBean(tabs.get(i).getModules().get(0).getTemplateVariable());
             allCate.add(threeColumnsTitle);
         }
         ivTabArrow.setOnClickListener(v -> {
@@ -77,7 +78,7 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
                 return;
             }
             selectTab(i);
-            addClickEvent(view, bean.getModuleId(), i);
+            addClickEvent(view, bean, i);
         });
         rvCategoryFilter.setAdapter(mCategoryAdapter);
         smoothScrollToPos(defaultTab);

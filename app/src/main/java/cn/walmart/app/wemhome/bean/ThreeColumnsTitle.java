@@ -16,6 +16,7 @@ public class ThreeColumnsTitle implements EngineEntity {
     private int width;
     private String id;
     private long moduleId;
+    private TemplateVariableBean templateVariableBean;
 
     public ThreeColumnsTitle(String title, String name, boolean check) {
         this.title = title;
@@ -77,5 +78,13 @@ public class ThreeColumnsTitle implements EngineEntity {
 
     public void setModuleId(long moduleId) {
         this.moduleId = moduleId;
+    }
+
+    public TemplateVariableBean getTemplateVariableBean() {
+        return templateVariableBean;
+    }
+
+    public void setTemplateVariableBean(TemplateVariableBean templateVariableBean) {
+        this.templateVariableBean = templateVariableBean;
     }
 }

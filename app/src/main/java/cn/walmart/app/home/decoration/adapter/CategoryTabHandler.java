@@ -49,7 +49,12 @@ public class CategoryTabHandler {
                 if (position == -1){
                     mViewModel.engineTabsList.postValue((List<ThreeColumnsTitle>)item);
                 }else {
-                    IOThreadUtil.runIOThread(()-> mViewModel.loadNewMainListData(String.valueOf(item), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner()));
+                    if (item instanceof ThreeColumnsTitle){
+                        mViewModel.engineGoodsStyle.put(((ThreeColumnsTitle) item).getModuleId(),((ThreeColumnsTitle) item).getTemplateVariableBean());
+                        IOThreadUtil.runIOThread(()-> mViewModel.loadNewMainListData(String.valueOf(((ThreeColumnsTitle) item).getModuleId()),
+                                ShareInfo.getInstance().getAreaCode(),
+                                ShareInfo.getInstance().getPositioner()));
+                    }
                 }
                 HomeTabSelectEvent event = new HomeTabSelectEvent(position,2);
                 event.setV(view);
