@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.provider.Settings;
@@ -19,10 +20,14 @@ import android.view.ViewTreeObserver;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.constraintlayout.motion.widget.MotionLayout;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.azhon.appupdate.config.UpdateConfiguration;
 import com.azhon.appupdate.manager.DownloadManager;
@@ -184,7 +189,8 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
             }
         });
     }
-
+    private int topHeightMin = 0;
+    private int topHeightMax = 0;
     private void initView() {
         decorationWidget = new DecorationWidget(this, binding.decorationWidget);
         binding.motionLayout.setTransitionListener(new MotionLayoutTransitionListener() {
@@ -195,6 +201,20 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                         .statusBarDarkFont(currentId == R.id.end)
                         .init();
                 statusBarDarkFont = currentId == R.id.end;
+
+            }
+        });
+        binding.topBg.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            topHeightMax = Math.max(topHeightMax,bottom);
+            if (topHeightMin == 0){
+                topHeightMin = topHeightMax;
+            }
+            topHeightMin = Math.min(topHeightMin,bottom);
+            //Log.e("decoration", topHeightMax+"--onScrolled: "+ bottom+"--"+topHeightMin+"--"+oldBottom);
+            if (bottom == topHeightMin){
+                binding.decorationWidget.refreshLayout.setEnableRefresh(false);
+            }else if (bottom == topHeightMax){
+                binding.decorationWidget.refreshLayout.setEnableRefresh(true);
             }
         });
         binding.viewLocationAddress.setOnClickListener(v -> {
