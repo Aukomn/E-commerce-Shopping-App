@@ -140,28 +140,26 @@ public class CategoryFragment extends BaseFragment {
         return R.layout.fragment_category;
     }
 
-    private SkeletonScreen skeletonScreen;
+//    private SkeletonScreen skeletonScreen;
     private SkeletonScreen skeletonScreen2;
 
     //骨架屏
-    private void starShimmerLayout(View view) {
-//        StatusTopBar(true);
-        skeletonScreen = Skeleton.bind(view)
-                .load(R.layout.layout_fenlei_layout_skeleton)
-                .angle(0)
-                .shimmer(false)
-                .duration(1200)
-                .color(R.color.color_F3F5F6)
-                .show();
-    }
+//    private void starShimmerLayout(View view) {
+////        StatusTopBar(true);
+//        skeletonScreen = Skeleton.bind(view)
+//                .load(R.layout.layout_fenlei_layout_skeleton)
+//                .angle(0)
+//                .shimmer(false)
+//                .duration(1200)
+//                .color(R.color.color_F3F5F6)
+//                .show();
+//    }
 
     private void starShimmerShangPinLayout() {
-        skeletonScreen2 = Skeleton.bind(binding.rvProduct)
+        skeletonScreen2 = Skeleton.bind(binding.fragmentProduct)
                 .load(R.layout.layout_fenlei_layout_shangpin_skeleton)
-                .adapter(productAdapter)
                 .angle(0)
                 .shimmer(false)
-                .frozen(false)
                 .duration(1200)
                 .color(R.color.color_F3F5F6)
                 .show();
@@ -189,7 +187,7 @@ public class CategoryFragment extends BaseFragment {
 //        RelativeLayout relaViewl=view.findViewById(R.id.relaView);
         if (!showBack) {
             StatusTopBar(true);
-            starShimmerLayout(binding.relaView);
+//            starShimmerLayout(binding.relaView);
 //            if(skeletonScreen!=null){
 //                new Handler().postDelayed(new Runnable() {
 //                    @Override
@@ -199,10 +197,10 @@ public class CategoryFragment extends BaseFragment {
 //                },2000);
 //            }
         } else {
-            starShimmerLayout(relaViewlayout);
+//            starShimmerLayout(relaViewlayout);
         }
         starShimmerShangPinLayout();
-        Log.d("===分类==", "==" + skeletonScreen);
+//        Log.d("===分类==", "==" + skeletonScreen);
 
         binding.btnBack.setVisibility(showBack ? View.VISIBLE : View.GONE);
         binding.gotoCartLayout.setVisibility(showBack ? View.VISIBLE : View.GONE);
@@ -733,7 +731,6 @@ public class CategoryFragment extends BaseFragment {
                     return;
                 }
                 skeletonScreen2.show();
-                new Handler().postDelayed(() -> linearLayoutManager.scrollToPosition(0), 500);
                 BuriedPointUtil.getInstance().cleanByPath(BuriedPointConstantPath.classification);
                 binding.refreshLayout.setEnableAutoLoadMore(false);
                 binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
@@ -1283,14 +1280,14 @@ public class CategoryFragment extends BaseFragment {
                 productAdapter.getEmptyView().findViewById(R.id.noDataLayout).setVisibility(View.VISIBLE);
             }
 
-            new Handler().postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    if (skeletonScreen != null) {
-                        skeletonScreen.hide();
-                    }
-                }
-            }, 500);
+//            new Handler().postDelayed(new Runnable() {
+//                @Override
+//                public void run() {
+//                    if (skeletonScreen != null) {
+//                        skeletonScreen.hide();
+//                    }
+//                }
+//            }, 350);
         });
 
         detailsViewModel.addCartGoods.observe(getViewLifecycleOwner(), result -> {
