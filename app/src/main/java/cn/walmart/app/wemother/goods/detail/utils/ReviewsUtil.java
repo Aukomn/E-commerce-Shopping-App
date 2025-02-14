@@ -82,7 +82,7 @@ public class ReviewsUtil {
         };
         binding.recycler.setAdapter(adapter);
         adapter.setOnItemClickListener((baseQuickAdapter, view, position) -> {
-            fragment.start(GoodsImageFragment.newInstance(isDetail ? new ArrayList<>(getUrlList(data)) : new ArrayList<>(adapter.getData()), position));
+            fragment.start(GoodsImageFragment.newInstance(null,isDetail ? new ArrayList<>(getUrlList(data)) : new ArrayList<>(adapter.getData()), position));
         });
     }
 

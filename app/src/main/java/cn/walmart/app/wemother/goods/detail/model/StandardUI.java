@@ -101,7 +101,7 @@ public class StandardUI {
         if (secondary == null) return;
         revertSecondaryData(standard);
         secondary.getList().stream()
-                .filter(it -> !it.isStockZero())
+//                .filter(it -> !it.isStockZero())
                 .filter(Standard::isEnable)
                 .findFirst()
                 .get()

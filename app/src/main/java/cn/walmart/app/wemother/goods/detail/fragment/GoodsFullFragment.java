@@ -21,10 +21,11 @@ import me.yokeyword.fragmentation.SupportFragment;
 
 public class GoodsFullFragment extends HyperBaseFragment {
 
-    public static SupportFragment newInstance(String videoUrl, ArrayList<String> images, int type, int index) {
+    public static SupportFragment newInstance(String videoUrl, ArrayList<String> smallImages,ArrayList<String> images, int type, int index) {
         GoodsFullFragment fragment = new GoodsFullFragment();
         Bundle bundle = new Bundle();
         bundle.putString("videoUrl", videoUrl);
+        bundle.putStringArrayList("smallImages", smallImages);
         bundle.putStringArrayList("images", images);
         bundle.putInt("type", type);
         bundle.putInt("index", index);
@@ -46,6 +47,11 @@ public class GoodsFullFragment extends HyperBaseFragment {
     private String getVideoUrl() {
         if (getArguments() == null) return null;
         return getArguments().getString("videoUrl", null);
+    }
+
+    private ArrayList<String> getSmallImages() {
+        if (getArguments() == null) return null;
+        return getArguments().getStringArrayList("smallImages");
     }
 
     private ArrayList<String> getImages() {
@@ -78,7 +84,7 @@ public class GoodsFullFragment extends HyperBaseFragment {
     }
 
     private void initView() {
-        binding.viewPager.setAdapter(new GoodsFullAdapter(this, getVideoUrl(), getImages(), getIndex()));
+        binding.viewPager.setAdapter(new GoodsFullAdapter(this, getVideoUrl(), getSmallImages(),getImages(), getIndex()));
         binding.viewPager.setUserInputEnabled(false);
         new TabLayoutMediator(binding.tabLayout, binding.viewPager,
                 (tab, position) -> {

@@ -572,12 +572,16 @@ public class ModuleProduct {
 
     private void videoFullWindows(String videoUrl) {
         if (viewModel.bannerList.getValue() == null) return;
-        ArrayList<String> images = new ArrayList<>(viewModel.bannerList.getValue().stream().limit(maxPictureCount).filter(it -> it.type != 7).map(it -> it.pictureUrl).collect(Collectors.toList()));
-        fragment.start(GoodsFullFragment.newInstance(videoUrl, images, 0, 0));
+        ArrayList<String> smallImages = new ArrayList<>(viewModel.bannerList.getValue().stream().limit(maxPictureCount).filter(it -> it.type != 7).map(it -> it.url300).collect(Collectors.toList()));
+
+        ArrayList<String> images = new ArrayList<>(viewModel.bannerList.getValue().stream().limit(maxPictureCount).filter(it -> it.type != 7).map(it -> TextUtils.isEmpty(it.url1300)?it.pictureUrl:it.url1300).collect(Collectors.toList()));
+        fragment.start(GoodsFullFragment.newInstance(videoUrl, smallImages,images, 0, 0));
     }
 
     private void startToImageActivity(ArrayList<GoodsBannerBean> list, int index) {
-        fragment.start(GoodsImageFragment.newInstance(new ArrayList<>(list.stream().map(it -> TextUtils.isEmpty(it.url1300)?it.pictureUrl:it.url1300).limit(maxPictureCount).collect(Collectors.toList())), index));
+        ArrayList<String> smallImages =new ArrayList<>(list.stream().map(it -> it.url300).limit(maxPictureCount).collect(Collectors.toList()));
+        ArrayList<String> images =new ArrayList<>(list.stream().map(it -> TextUtils.isEmpty(it.url1300)?it.pictureUrl:it.url1300).limit(maxPictureCount).collect(Collectors.toList()));
+        fragment.start(GoodsImageFragment.newInstance(smallImages,images, index));
     }
 
 

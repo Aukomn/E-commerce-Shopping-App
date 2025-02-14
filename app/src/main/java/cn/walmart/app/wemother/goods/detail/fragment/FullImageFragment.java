@@ -16,9 +16,10 @@ import cn.walmart.app.wemother.goods.detail.adapter.ImageAdapter;
 
 public class FullImageFragment extends Fragment {
 
-    public static Fragment newInstance(ArrayList<String> images, int index) {
+    public static Fragment newInstance(ArrayList<String> smallImages,ArrayList<String> images, int index) {
         FullImageFragment fragment = new FullImageFragment();
         Bundle bundle = new Bundle();
+        bundle.putStringArrayList("smallImages", smallImages);
         bundle.putStringArrayList("images", images);
         bundle.putInt("index", index);
         fragment.setArguments(bundle);
@@ -37,8 +38,13 @@ public class FullImageFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        binding.viewPager.setAdapter(new ImageAdapter(getImages()));
+        binding.viewPager.setAdapter(new ImageAdapter(getSmallImages(),getImages()));
         binding.viewPager.setCurrentItem(getIndex(), false);
+    }
+
+    private ArrayList<String> getSmallImages() {
+        if (getArguments() == null) return null;
+        return getArguments().getStringArrayList("smallImages");
     }
 
     private ArrayList<String> getImages() {

@@ -13,12 +13,15 @@ import me.yokeyword.fragmentation.SupportFragment;
 public class GoodsFullAdapter extends FragmentStateAdapter {
 
     private final String videoUrl;
+    private final ArrayList<String> smallImages;
+
     private final ArrayList<String> images;
     private final int index;
 
-    public GoodsFullAdapter(@NonNull SupportFragment fragmentActivity, String videoUrl, ArrayList<String> images, int index) {
+    public GoodsFullAdapter(@NonNull SupportFragment fragmentActivity, String videoUrl, ArrayList<String> smallImages,ArrayList<String> images, int index) {
         super(fragmentActivity);
         this.videoUrl = videoUrl;
+        this.smallImages=smallImages;
         this.images = images;
         this.index = index;
     }
@@ -27,7 +30,7 @@ public class GoodsFullAdapter extends FragmentStateAdapter {
     @Override
     public Fragment createFragment(int position) {
         if (position == 1) {
-            return FullImageFragment.newInstance(images, index);
+            return FullImageFragment.newInstance(smallImages,images, index);
         }
         return FullVideoFragment.newInstance(videoUrl);
     }

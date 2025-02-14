@@ -11,7 +11,6 @@ import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -64,7 +63,6 @@ import org.greenrobot.eventbus.ThreadMode;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.io.InputStream;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -1542,23 +1540,23 @@ public class ToEvaluateShopFragment extends BaseFragment implements EasyPermissi
     @Override
     public void onPermissionsGranted(int requestCode, List<String> perms) {
         Log.d("===perms=1=",checkStoragePermission(getContext())+"=qq="+perms.toString());
-        if(perms.toString().contains("android.permission.READ_MEDIA_IMAGES")||perms.toString().contains("android.permission.CAMERA")){
-            Matisse.from(this)
-                    .choose(MimeType.ofImage(), false)
-                    .countable(true)
-                    .capture(true)//相机是否使用
-                    .theme(R.style.Matisse_Dracula)
-                    .captureStrategy(new CaptureStrategy(true, "cn.walmart.app.fileprovider", "test"))
-                    .maxSelectable(7- orderlist.get(Phootoposition).getSelectList().size())
-                    .restrictOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
-                    .thumbnailScale(0.85f)
-                    .imageEngine(new NewGlideEngine())
-                    .showSingleMediaType(true)
-                    .originalEnable(true)
-//                    .maxOriginalSize(2)
-                    .autoHideToolbarOnSingleTap(true)
-                    .forResult(Constant.CHOOSE_REQUEST);
-        }
+//        if(perms.toString().contains("android.permission.READ_MEDIA_IMAGES")||perms.toString().contains("android.permission.CAMERA")){
+//            Matisse.from(this)
+//                    .choose(MimeType.ofImage(), false)
+//                    .countable(true)
+//                    .capture(true)//相机是否使用
+//                    .theme(R.style.Matisse_Dracula)
+//                    .captureStrategy(new CaptureStrategy(true, "cn.walmart.app.fileprovider", "test"))
+//                    .maxSelectable(7- orderlist.get(Phootoposition).getSelectList().size())
+//                    .restrictOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
+//                    .thumbnailScale(0.85f)
+//                    .imageEngine(new NewGlideEngine())
+//                    .showSingleMediaType(true)
+//                    .originalEnable(true)
+////                    .maxOriginalSize(2)
+//                    .autoHideToolbarOnSingleTap(true)
+//                    .forResult(Constant.CHOOSE_REQUEST);
+//        }
         if (checkStoragePermission(getActivity())) {
             Log.d("===perms=2=","=qq="+perms.toString());
 

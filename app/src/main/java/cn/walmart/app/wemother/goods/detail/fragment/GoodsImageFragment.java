@@ -23,9 +23,10 @@ import me.yokeyword.fragmentation.SupportFragment;
 
 public class GoodsImageFragment extends HyperBaseFragment {
 
-    public static SupportFragment newInstance(ArrayList<String> images, int index) {
+    public static SupportFragment newInstance(ArrayList<String> smallImages,ArrayList<String> images, int index) {
         GoodsImageFragment fragment = new GoodsImageFragment();
         Bundle bundle = new Bundle();
+        bundle.putStringArrayList("smallImages", smallImages);
         bundle.putStringArrayList("images", images);
         bundle.putInt("index", index);
         fragment.setArguments(bundle);
@@ -57,6 +58,10 @@ public class GoodsImageFragment extends HyperBaseFragment {
         }
     }
 
+    private ArrayList<String> getSmallImages() {
+        if (getArguments() == null) return null;
+        return getArguments().getStringArrayList("smallImages");
+    }
     private ArrayList<String> getImages() {
         if (getArguments() == null) return null;
         return getArguments().getStringArrayList("images");
@@ -68,7 +73,7 @@ public class GoodsImageFragment extends HyperBaseFragment {
     }
 
     private void initView() {
-        binding.viewPager.setAdapter(new ImageAdapter(getImages()));
+        binding.viewPager.setAdapter(new ImageAdapter(getSmallImages(),getImages()));
         binding.viewPager.setCurrentItem(getIndex(), false);
         binding.viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
