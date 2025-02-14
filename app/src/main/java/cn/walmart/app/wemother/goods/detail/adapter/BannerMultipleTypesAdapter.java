@@ -80,6 +80,8 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
                         .placeholder(R.drawable.ic_goods_detail_default_svg)
                         .error(R.drawable.ic_goods_detail_default_svg)
                         .centerCrop()
+                        .thumbnail(Glide.with(imageHolder.imageView)
+                                .load(data.url300))
                         .into(imageHolder.imageView);
             }
 

@@ -215,6 +215,13 @@ public class ModuleProduct {
             BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list, this::videoFullWindows, isMiddle);
             banner.setAdapter(adapter);
 
+            for (GoodsBannerBean goodsBannerBean : goodsBannerBeanList) {
+                if (goodsBannerBean.type != 7 && goodsBannerBean.type != 4) {
+                    Glide.with(fragment.getContext())
+                            .load(isMiddle ? goodsBannerBean.url600 : goodsBannerBean.url300)
+                            .preload();
+                }
+            }
 
             for (GoodsBannerBean goodsBannerBean : goodsBannerBeanList) {
                 if (goodsBannerBean.type != 7 && goodsBannerBean.type != 4) {
@@ -495,7 +502,7 @@ public class ModuleProduct {
                     ToastUtil.alertCenter(view.getContext(), errorToast);
                 }
                 if (item.isCheck()) return;
-                if (item.isStockZero()) return;
+//                if (item.isStockZero()) return;
                 if (!item.isEnable()) return;
                 viewModel.standardUI.getValue().setCheck(item);
                 adapter.notifyDataSetChanged();
