@@ -14,6 +14,8 @@ public class ThreeColumnsTitle implements EngineEntity {
     private String pic;
 
     private int width;
+    private String id;
+    private long moduleId;
 
     public ThreeColumnsTitle(String title, String name, boolean check) {
         this.title = title;
@@ -59,5 +61,21 @@ public class ThreeColumnsTitle implements EngineEntity {
 
     public void setWidth(int width) {
         this.width = width;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public long getModuleId() {
+        return moduleId;
+    }
+
+    public void setModuleId(long moduleId) {
+        this.moduleId = moduleId;
     }
 }

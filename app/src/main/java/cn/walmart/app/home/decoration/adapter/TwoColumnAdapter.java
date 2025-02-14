@@ -262,16 +262,6 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
         return w;
     }
 
-    private void setImage(ImageView iv, String str) {
-        Glide.with(iv).clear(iv);
-        if (TextUtils.isEmpty(str)) {
-            iv.setVisibility(View.GONE);
-        } else {
-            Glide.with(iv).load(str).into(iv);
-            iv.setVisibility(View.VISIBLE);
-        }
-    }
-
     private void setImage2(ImageView iv, String str) {
         if (TextUtils.isEmpty(str)) {
             iv.setVisibility(View.GONE);
@@ -370,6 +360,7 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
     public void onViewAttachedToWindow(@NonNull RecyclerView.ViewHolder holder) {
         super.onViewAttachedToWindow(holder);
         GoodsListItemBean item = getItem(holder.getLayoutPosition());
+        //todo view曝光埋点
         IOThreadUtil.runIOThread(() -> addPoint(holder.getLayoutPosition(), item));
     }
 

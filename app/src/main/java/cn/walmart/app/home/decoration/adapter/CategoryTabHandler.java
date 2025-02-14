@@ -2,9 +2,14 @@ package cn.walmart.app.home.decoration.adapter;
 
 import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_TABS;
 
+import android.util.Log;
 import android.view.View;
 
 import com.chad.library.adapter4.BaseQuickAdapter;
+
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.List;
 
@@ -12,10 +17,13 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.home.decoration.base.DecorationBaseInterFace;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
+import cn.walmart.app.home.decoration.entity.HomeTabSelectEvent;
 import cn.walmart.app.home.decoration.utils.IOThreadUtil;
 import cn.walmart.app.home.decoration.DecorationViewModel;
 import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.event.TabSelectEvent;
+import cn.walmart.app.wemutil.network.NetworkEvent;
 import cn.walmart.app.wemwidget.AllkindTabsPopuWinsow;
 
 public class CategoryTabHandler {
@@ -25,7 +33,9 @@ public class CategoryTabHandler {
     public CategoryTabHandler(BaseFragment fragment, DecorationViewModel viewModel) {
         this.mFragment = fragment;
         this.mViewModel = viewModel;
-
+        if (!EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().register(this);
+        }
     }
     public BaseQuickAdapter<?, ?> build(){
         serviceAdapter = new CategoryTabAdapter(SERVICE_TABS.getItemType());
@@ -48,6 +58,13 @@ public class CategoryTabHandler {
 
             }
         });
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onNetWorkConnect(HomeTabSelectEvent event) {
+        if (serviceAdapter != null){
+            ((CategoryTabAdapter)serviceAdapter).selectTab(event.getIndex());
+        }
     }
 
 }

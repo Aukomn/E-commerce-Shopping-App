@@ -5,6 +5,7 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.OrientationHelper;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
@@ -12,6 +13,8 @@ import com.amap.api.maps2d.model.LatLng;
 import com.chad.library.adapter4.loadState.LoadState;
 import com.chad.library.adapter4.loadState.trailing.TrailingLoadStateAdapter;
 import com.github.panpf.recycler.sticky.StickyItemDecorationExtensionsKt;
+
+import org.greenrobot.eventbus.EventBus;
 
 import java.util.Collections;
 import java.util.List;
@@ -21,12 +24,13 @@ import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.DecorationWidgetLayoutBinding;
 import cn.walmart.app.home.decoration.base.HyperLoadMoreAdapter;
 import cn.walmart.app.home.decoration.engine.DecorationEngine;
+import cn.walmart.app.home.decoration.entity.HomeTabSelectEvent;
 import cn.walmart.app.home.decoration.service.DecorationService;
 import cn.walmart.app.home.decoration.service.ServiceType;
 import cn.walmart.app.home.decoration.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemwidget.AllkindTabsPopuWinsow;
+import cn.walmart.app.wemother.shop.shopdetails.adapter.AllKindsTabAdapter;
 import kotlin.Unit;
 
 public class DecorationWidget {
@@ -109,8 +113,8 @@ public class DecorationWidget {
                     .collect(Collectors.toList())
             );
         });
-        viewModel.engineTabsList.observe(fragment,tabs->{
-            //showAllKindTabsWindow(tabs);
+        viewModel.engineTabsList.observe(fragment, tabs -> {
+            setAllKindTabsWindow(tabs);
         });
     }
 
@@ -186,16 +190,32 @@ public class DecorationWidget {
         viewModel = null;
         binding = null;
     }
-    // TODO: 2025/2/13 弹窗位置还需调整
-    /*private void showAllKindTabsWindow(List<ThreeColumnsTitle> allCates) {
-        if (!AllkindTabsPopuWinsow.isShowing() && allCates != null && !allCates.isEmpty()) {
-            AllkindTabsPopuWinsow.createPopupWindow(fragment.getActivity(), allCates, fragment.getActivity().getWindow());
-            int[] location = new int[2];
-            binding.getRoot().getLocationOnScreen(location); // 获取参照View的位置
-            int x = location[0]; // X坐标
-            int y = location[1];
-            AllkindTabsPopuWinsow.showPopupWindowAtLocation(binding.getRoot(),y);
+
+    private AllKindsTabAdapter mAllKindsAdapter;
+
+    private void setAllKindTabsWindow(List<ThreeColumnsTitle> allCate) {
+        if (mAllKindsAdapter == null) {
+            binding.allKindTabs.rvAllTabs.setLayoutManager(new GridLayoutManager(fragment.getContext(), 3));
+            mAllKindsAdapter = new AllKindsTabAdapter(allCate);
+            binding.allKindTabs.rvAllTabs.setAdapter(mAllKindsAdapter);
+            mAllKindsAdapter.setOnItemClickListener((baseQuickAdapter, view, selectPos) -> {
+                ThreeColumnsTitle bean = mAllKindsAdapter.getData().get(selectPos);
+                if (bean.getCheck()) {
+                    return;
+                }
+                mAllKindsAdapter.getData().forEach(item -> item.setCheck(false));
+                bean.setCheck(true);
+                mAllKindsAdapter.notifyDataSetChanged();
+                EventBus.getDefault().post(new HomeTabSelectEvent(selectPos));
+                viewModel.loadNewMainListData(String.valueOf(bean.getModuleId()), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner());
+                binding.allKindTabs.layoutAllKinds.setVisibility(View.GONE);
+            });
+            binding.allKindTabs.ivClose.setOnClickListener(v -> binding.allKindTabs.layoutAllKinds.setVisibility(View.GONE));
+            binding.allKindTabs.emptyArea.setOnClickListener(v -> binding.allKindTabs.layoutAllKinds.setVisibility(View.GONE));
+        } else {
+            mAllKindsAdapter.setNewData(allCate);
         }
-    }*/
+        binding.allKindTabs.layoutAllKinds.setVisibility(View.VISIBLE);
+    }
 
 }
