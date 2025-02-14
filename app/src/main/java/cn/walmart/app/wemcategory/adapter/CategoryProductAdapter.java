@@ -478,15 +478,12 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                 return;
             }
         }
-
         CategoryProductEntity.ScriptsDTO tag = findTag(item.scripts, 4);
         if (tag != null && tag.scriptIconUrl != null) {
-            int width = imageView.getWidth() > 0 ? imageView.getWidth() : ScreenUtils.dp2px(36);
-            Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(tag.scriptIconUrl)).centerInside().into(imageView);
+            Glide.with(mContext).load(tag.scriptIconUrl).into(imageView);
             imageView.setVisibility(View.VISIBLE);
             return;
         }
-
         imageView.setVisibility(View.GONE);
     }
 

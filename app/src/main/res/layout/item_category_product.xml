@@ -370,11 +370,10 @@
 
                 <ImageView
                     android:id="@+id/iv_label_price"
-                    android:layout_width="@dimen/dp_36"
+                    android:layout_width="wrap_content"
                     android:layout_height="@dimen/dp_15"
                     android:layout_marginTop="@dimen/dp_5"
                     android:layout_marginBottom="@dimen/dp_2"
-                    android:scaleType="centerCrop"
                     android:src="@drawable/ic_instant_price"
                     android:visibility="gone"
                     tools:visibility="visible" />
