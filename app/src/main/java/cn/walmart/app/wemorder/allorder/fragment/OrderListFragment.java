@@ -134,7 +134,6 @@ public class OrderListFragment extends BaseFragment {
     private OrderViewModel viewModel;
     private final OrderReq params = new OrderReq();
 
-
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onOrderEvent(OrderEvent event) {
         if (event.getType() == OrderEvent.TYPE_UPDATE_DATA) {
@@ -168,6 +167,7 @@ public class OrderListFragment extends BaseFragment {
         super.onDestroy();
         TipsClass.position = 0;
     }
+
     @Override
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
         super.onLazyInitViewExt(savedInstanceState);
@@ -184,34 +184,36 @@ public class OrderListFragment extends BaseFragment {
         getOrderList(true);
 
         mRefreshLy.setEnableRefresh(true);
-        mRefreshLy.setEnableLoadMore(true);
+        mRefreshLy.setEnableLoadMore(false);
         mRefreshLy.setOnRefreshListener(refreshLayout -> {
+            if (mAdapter.getFooterLayoutCount() > 0) {
+                mAdapter.removeAllFooterView();
+            }
             params.firstPage();
-            mRefreshLy.setEnableLoadMore(true);
             getOrderList(false);
         });
         YJGEmptyView yjgEmptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_ORDER_GO);
         mAdapter.setEmptyView(yjgEmptyView);
         mAdapter.setLoadMoreView(new YJGLoadMoreView());
         mAdapter.setEnableLoadMore(true);
-        mAdapter.setUpFetchEnable(true);
+//        mAdapter.setUpFetchEnable(true);
 
         retry.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Log.d("===重新加载==","===");
+                Log.d("===重新加载==", "===");
                 params.nextPage();
-                mRefreshLy.setEnableLoadMore(true);
+//                mRefreshLy.setEnableLoadMore(true);
                 getOrderList(false);
             }
         });
-        mRefreshLy.setOnLoadMoreListener(new OnLoadMoreListener() {
-            @Override
-            public void onLoadMore(RefreshLayout refreshLayout) {
-                params.nextPage();
-                getOrderList(false);
-            }
-        });
+//        mRefreshLy.setOnLoadMoreListener(new OnLoadMoreListener() {
+//            @Override
+//            public void onLoadMore(RefreshLayout refreshLayout) {
+//                params.nextPage();
+//                getOrderList(false);
+//            }
+//        });
         mAdapter.setOnLoadMoreListener(() -> {
             params.nextPage();
             getOrderList(false);
@@ -237,18 +239,18 @@ public class OrderListFragment extends BaseFragment {
         yjgEmptyView.findViewById(R.id.tv_goguangguang).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                ((SupportFragment) getParentFragment()). pop();
+                ((SupportFragment) getParentFragment()).pop();
                 EventBus.getDefault().post(new TabBarEvent()
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
                         .setIndex(MainFragment.TAB_INDEX_HOME));
-                ((SupportFragment) getParentFragment()). popTo(MainFragment.class, false);//跳转到一级菜单的购物车
+                ((SupportFragment) getParentFragment()).popTo(MainFragment.class, false);//跳转到一级菜单的购物车
             }
         });
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             // TODO 进入订单详情
             String orderId = mAdapter.getItem(i).orderCode;
-            ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstanceMD(orderId, false,BuriedPointConstantPath.orderList,"订单列表"));
+            ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstanceMD(orderId, false, BuriedPointConstantPath.orderList, "订单列表"));
 
         });
         mAdapter.setOnActionListener(new OrderAdapter.OnActionListener() {
@@ -267,10 +269,10 @@ public class OrderListFragment extends BaseFragment {
             }
 
             @Override
-            public void goMakeInvoice(OrderListEntity item, int position,boolean iszaiciOpeng) {
-                if(iszaiciOpeng){
+            public void goMakeInvoice(OrderListEntity item, int position, boolean iszaiciOpeng) {
+                if (iszaiciOpeng) {
                     ((SupportFragment) getParentFragment()).start(InvoicingNewFragment.newInstance(item.orderCode, "2"));
-                }else {
+                } else {
                     ((SupportFragment) getParentFragment()).start(InvoicingNewFragment.newInstance(item.orderCode, "1"));
                 }
 
@@ -285,58 +287,63 @@ public class OrderListFragment extends BaseFragment {
             public void onCommon(OrderListEntity item, int position) {//去评价
 //                String orderId = item.orderCode;
                 String orderId = mAdapter.getItem(position).orderCode;
-                ((SupportFragment) getParentFragment()).start(ToEvaluateShopFragment.newInstance(orderId, item.storeId + "",BuriedPointConstantPath.orderList,"订单列表"));
+                ((SupportFragment) getParentFragment()).start(ToEvaluateShopFragment.newInstance(orderId, item.storeId + "", BuriedPointConstantPath.orderList, "订单列表"));
 
             }
 
             @Override
             public void onCancel(OrderListEntity item, int position) {
 //                cancelOrder(item.orderCode, true);
-                if(!TextUtils.isEmpty(item.parentOrderCode)&&!item.parentOrderCode.equals("0")){
-                    if(item.orderStatus==1010){
-                        getGoodList(item.parentOrderCode,false);//合并取消
-                    }else {
-                        getCancelReason(item.orderCode,item.orderSource);
+                if (!TextUtils.isEmpty(item.parentOrderCode) && !item.parentOrderCode.equals("0")) {
+                    if (item.orderStatus == 1010) {
+                        getGoodList(item.parentOrderCode, false);//合并取消
+                    } else {
+                        getCancelReason(item.orderCode, item.orderSource);
                     }
-                }else {
-                    getCancelReason(item.orderCode,item.orderSource);
+                } else {
+                    getCancelReason(item.orderCode, item.orderSource);
                 }
             }
 
             @Override
             public void onRemoveOrder(OrderListEntity item, int position) {
-                doDeleteOrder(position,item.orderCode);
+                doDeleteOrder(position, item.orderCode);
 
             }
+
             @Override
             public void onSHOrder(OrderListEntity item, int position) {//申请售后
                 getmyorderdetailOrderCode(item.orderCode);
 
             }
+
             @Override
             public void onImageClick(int itempos) {
                 String orderId = mAdapter.getItem(itempos).orderCode;
-                ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstanceMD(orderId, false,BuriedPointConstantPath.orderList,"订单列表"));
+                ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstanceMD(orderId, false, BuriedPointConstantPath.orderList, "订单列表"));
             }
+
             @Override
             public void onLookInvoiceClick(OrderListEntity item) {//查看开票
                 ((SupportFragment) getParentFragment()).start(LookInvoiceFragment.newInstance(item.orderCode, ""));
             }
+
             @Override
             public void onOpenInvoiceClick(OrderListEntity item) {//再次开票
-                ((SupportFragment) getParentFragment()).start(InvoicingNewFragment.newInstance(item.orderCode,"2"));
+                ((SupportFragment) getParentFragment()).start(InvoicingNewFragment.newInstance(item.orderCode, "2"));
             }
+
             @Override
             public void onMoreIsShowDialog(int itempos) {
-                Log.d("====itempos==",viewModel.orderList.getValue().size()+"=="+itempos+"===");
+                Log.d("====itempos==", viewModel.orderList.getValue().size() + "==" + itempos + "===");
 
-                for (int i=0;i< mAdapter.getData().size();i++){
+                for (int i = 0; i < mAdapter.getData().size(); i++) {
 
-                    if(itempos==i){
-                        OrderListEntity itementiy=mAdapter.getData().get(i);
+                    if (itempos == i) {
+                        OrderListEntity itementiy = mAdapter.getData().get(i);
 
                         itementiy.setSelectMore(!itementiy.isSelectMore());
-                    }else {
+                    } else {
                         mAdapter.getData().get(i).setSelectMore(false);
                     }
 
@@ -355,20 +362,27 @@ public class OrderListFragment extends BaseFragment {
         viewModel.orderList.observe(getViewLifecycleOwner(), data -> {
             if (mRefreshLy != null) {
                 mRefreshLy.finishRefresh();
-                mRefreshLy.finishLoadMore();
+//                mRefreshLy.finishLoadMore();
+                mAdapter.loadMoreComplete();
             }
             networkErrorLayout.setVisibility(View.GONE);
             mOrderListRV.setVisibility(View.VISIBLE);
             if (params.getCurrentPage() == 1) {
                 mAdapter.setNewData(data);
                 return;
-            }else {
+            } else {
                 mAdapter.addData(data);
             }
-            if(data.size()==0){
-                mAdapter.loadMoreEnd();
 
+            if (mAdapter.getData().size() >= viewModel.total) {
+//                mRefreshLy.setEnableLoadMore(false);
+                mAdapter.loadMoreEnd();
             }
+
+//            if(data.size()==0){
+//                mAdapter.loadMoreEnd();
+//
+//            }
         });
         viewModel.firstPageSuccess.observe(getViewLifecycleOwner(), success -> {
             if (success) {
@@ -379,7 +393,6 @@ public class OrderListFragment extends BaseFragment {
             }
         });
     }
-
 
 
     private final List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDts = new ArrayList<>();
@@ -403,7 +416,7 @@ public class OrderListFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    Log.d("=====result==", result.data.itemList.size()+"==" +new Gson().toJson(result) );
+                    Log.d("=====result==", result.data.itemList.size() + "==" + new Gson().toJson(result));
                     hideLoading();
                     if (result != null && result.code.equals("0")) {
                         if (result.data.itemList != null && result.data.itemList.size() > 0) {
@@ -430,13 +443,13 @@ public class OrderListFragment extends BaseFragment {
     private int isxuanzheShop;
 
     //再次购买
-    private void ShowCarPayDialog(List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS){
-        if(popupWindowCard!=null){
-            if(popupWindowCard.isShowing()){
+    private void ShowCarPayDialog(List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS) {
+        if (popupWindowCard != null) {
+            if (popupWindowCard.isShowing()) {
                 return;
             }
         }
-        isxuanzheShop=0;
+        isxuanzheShop = 0;
         View inflateCard = View.inflate(getActivity(), R.layout.show_activity_carlayout, null);
         popupWindowCard = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
 //        if(itemListDTOS.size()>=4){
@@ -464,26 +477,26 @@ public class OrderListFragment extends BaseFragment {
                 popupWindowCard.dismiss();
             }
         });
-        RecyclerView recyclerView_shop=inflateCard.findViewById(R.id.recyclerView_shop);
-        recyclerView_shop.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
-        ImageView checkbox_shopAll=inflateCard.findViewById(R.id.checkbox_shopAll);
+        RecyclerView recyclerView_shop = inflateCard.findViewById(R.id.recyclerView_shop);
+        recyclerView_shop.setLayoutManager(new LinearLayoutManager(getActivity(), LinearLayoutManager.VERTICAL, false));
+        ImageView checkbox_shopAll = inflateCard.findViewById(R.id.checkbox_shopAll);
 
-        TextView tv_yixuanNum=inflateCard.findViewById(R.id.tv_yixuanNum);
+        TextView tv_yixuanNum = inflateCard.findViewById(R.id.tv_yixuanNum);
 
         inflateCard.findViewById(R.id.btn_submit_shop).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                int image=0;
-                for (int i=0;i<itemListDTOS.size();i++){
-                    if(itemListDTOS.get(i).isCheckBox==1) {
+                int image = 0;
+                for (int i = 0; i < itemListDTOS.size(); i++) {
+                    if (itemListDTOS.get(i).isCheckBox == 1) {
                         image++;
                     }
                 }
-                if(image==0){
+                if (image == 0) {
                     showToast("请选择加入购物车的商品");
                     return;
                 }
-                isIntentCat=true;
+                isIntentCat = true;
                 addCart();
             }
         });
@@ -494,7 +507,7 @@ public class OrderListFragment extends BaseFragment {
 //
 //            }
 //        }
-        BaseRVAdapter baseRVAdapter1= new BaseRVAdapter(getActivity(),itemListDTOS) {
+        BaseRVAdapter baseRVAdapter1 = new BaseRVAdapter(getActivity(), itemListDTOS) {
             @Override
             public int getLayoutId(int viewType) {
                 return R.layout.item_item_order_reason;
@@ -502,34 +515,34 @@ public class OrderListFragment extends BaseFragment {
 
             @Override
             public void onBind(BaseViewHolder holder, int position2) {
-                TextView tv_price_shop=holder.getTextView(R.id.tv_price_shop);
-                SpannableString spanprice= StringUtil.changTVsize("￥" + itemListDTOS.get(position2).price, 0.9f);
+                TextView tv_price_shop = holder.getTextView(R.id.tv_price_shop);
+                SpannableString spanprice = StringUtil.changTVsize("￥" + itemListDTOS.get(position2).price, 0.9f);
                 tv_price_shop.setText(spanprice);
-                ImageView iv_picture_shop=holder.getImageView(R.id.iv_picture_shop);
-                TextView tv_title_shop=holder.getTextView(R.id.tv_title_shop);
-                TextView tv_count_shop=holder.getTextView(R.id.tv_count_shop);
+                ImageView iv_picture_shop = holder.getImageView(R.id.iv_picture_shop);
+                TextView tv_title_shop = holder.getTextView(R.id.tv_title_shop);
+                TextView tv_count_shop = holder.getTextView(R.id.tv_count_shop);
                 Glide.with(mContext)
                         .load(itemListDTOS.get(position2).picUrl)
                         .apply(GlideUtils.circleCrop(8))
                         .into(iv_picture_shop);
                 tv_title_shop.setText(itemListDTOS.get(position2).chineseName);
-                ImageView checkbox_shop=holder.getView(R.id.checkbox_shop);
-                tv_count_shop.setText("x"+itemListDTOS.get(position2).num);
-                TextView tv_shopstatus=holder.getTextView(R.id.tv_shopstatus);
+                ImageView checkbox_shop = holder.getView(R.id.checkbox_shop);
+                tv_count_shop.setText("x" + itemListDTOS.get(position2).num);
+                TextView tv_shopstatus = holder.getTextView(R.id.tv_shopstatus);
                 tv_shopstatus.setVisibility(View.VISIBLE);
-                View view_mengceng=holder.getView(R.id.view_mengceng);
-                switch (itemListDTOS.get(position2).status){//商品状态 1-正常，2-无货，3-库存紧张，4-失效
+                View view_mengceng = holder.getView(R.id.view_mengceng);
+                switch (itemListDTOS.get(position2).status) {//商品状态 1-正常，2-无货，3-库存紧张，4-失效
                     case 1:
-                        if(itemListDTOS.get(position2).isCheckBox==-1){
-                            itemListDTOS.get(position2).isCheckBox=1;
+                        if (itemListDTOS.get(position2).isCheckBox == -1) {
+                            itemListDTOS.get(position2).isCheckBox = 1;
                         }
                         checkbox_shop.setImageResource(R.drawable.ic_checked);
                         tv_shopstatus.setVisibility(View.GONE);
                         view_mengceng.setVisibility(View.GONE);
                         break;
                     case 2:
-                        if(itemListDTOS.get(position2).isCheckBox==-1){
-                            itemListDTOS.get(position2).isCheckBox=2;
+                        if (itemListDTOS.get(position2).isCheckBox == -1) {
+                            itemListDTOS.get(position2).isCheckBox = 2;
                         }
                         tv_shopstatus.setText("无货");
                         checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
@@ -537,8 +550,8 @@ public class OrderListFragment extends BaseFragment {
 
                         break;
                     case 3:
-                        if(itemListDTOS.get(position2).isCheckBox==-1){
-                            itemListDTOS.get(position2).isCheckBox=0;
+                        if (itemListDTOS.get(position2).isCheckBox == -1) {
+                            itemListDTOS.get(position2).isCheckBox = 0;
                         }
                         tv_shopstatus.setText("库存紧张");
                         checkbox_shop.setImageResource(R.mipmap.icon_uncheck);
@@ -546,8 +559,8 @@ public class OrderListFragment extends BaseFragment {
 
                         break;
                     case 4:
-                        if(itemListDTOS.get(position2).isCheckBox==-1){
-                            itemListDTOS.get(position2).isCheckBox=2;
+                        if (itemListDTOS.get(position2).isCheckBox == -1) {
+                            itemListDTOS.get(position2).isCheckBox = 2;
                         }
                         tv_shopstatus.setText("已失效");
                         checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
@@ -555,20 +568,20 @@ public class OrderListFragment extends BaseFragment {
 
                         break;
                 }
-                if(itemListDTOS.get(position2).isCheckBox==1){
+                if (itemListDTOS.get(position2).isCheckBox == 1) {
                     isxuanzheShop++;
                     checkbox_shop.setImageResource(R.drawable.ic_checked);
-                }else  if(itemListDTOS.get(position2).isCheckBox==0){
+                } else if (itemListDTOS.get(position2).isCheckBox == 0) {
                     checkbox_shop.setImageResource(R.mipmap.icon_uncheck);
                     isxuanzheShop--;
-                }else {
+                } else {
                     checkbox_shop.setImageResource(R.mipmap.pay_enabled_icon);
                 }
 
-                if(isxuanzheShop>0){
+                if (isxuanzheShop > 0) {
                     checkbox_shopAll.setSelected(true);
-                    tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
-                }else {
+                    tv_yixuanNum.setText("已选" + isxuanzheShop + "件");
+                } else {
                     checkbox_shopAll.setSelected(false);
                     tv_yixuanNum.setText("已选0件");
                 }
@@ -576,31 +589,31 @@ public class OrderListFragment extends BaseFragment {
                 holder.getView(R.id.ll_itemOnclick).setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        if(itemListDTOS.get(position2).status==4){
+                        if (itemListDTOS.get(position2).status == 4) {
                             showToast("商品已失效");
-                            itemListDTOS.get(position2).isCheckBox=2;
+                            itemListDTOS.get(position2).isCheckBox = 2;
                             return;
-                        }else if(itemListDTOS.get(position2).status==2){
+                        } else if (itemListDTOS.get(position2).status == 2) {
                             showToast("商品库存不足");
-                            itemListDTOS.get(position2).isCheckBox=2;
+                            itemListDTOS.get(position2).isCheckBox = 2;
                             return;
                         }
 
-                        if(itemListDTOS.get(position2).isCheckBox==1){
+                        if (itemListDTOS.get(position2).isCheckBox == 1) {
 //                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
-                            isxuanzheShop=isxuanzheShop-1;
+                            isxuanzheShop = isxuanzheShop - 1;
                             checkbox_shop.setImageResource(R.mipmap.icon_uncheck);
-                            itemListDTOS.get(position2).isCheckBox=0;
-                        }else if(itemListDTOS.get(position2).isCheckBox==0){
+                            itemListDTOS.get(position2).isCheckBox = 0;
+                        } else if (itemListDTOS.get(position2).isCheckBox == 0) {
 //                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
-                            isxuanzheShop=isxuanzheShop+1;
+                            isxuanzheShop = isxuanzheShop + 1;
                             checkbox_shop.setImageResource(R.drawable.ic_checked);
-                            itemListDTOS.get(position2).isCheckBox=1;
+                            itemListDTOS.get(position2).isCheckBox = 1;
                         }
-                        if(isxuanzheShop>0){
+                        if (isxuanzheShop > 0) {
                             checkbox_shopAll.setSelected(true);
-                            tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
-                        }else {
+                            tv_yixuanNum.setText("已选" + isxuanzheShop + "件");
+                        } else {
                             checkbox_shopAll.setSelected(false);
                             tv_yixuanNum.setText("已选0件");
                         }
@@ -612,28 +625,28 @@ public class OrderListFragment extends BaseFragment {
         inflateCard.findViewById(R.id.ll_allXZ).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                isxuanzheShop=0;
-                if(checkbox_shopAll.isSelected()){
+                isxuanzheShop = 0;
+                if (checkbox_shopAll.isSelected()) {
                     checkbox_shopAll.setSelected(false);
-                    for (int i=0;i<itemListDTOS.size();i++){
-                        if(itemListDTOS.get(i).status==1){
-                            itemListDTOS.get(i).isCheckBox=0;
-                        }else if(itemListDTOS.get(i).status==3){
-                            itemListDTOS.get(i).isCheckBox=0;
-                        }else {
-                            itemListDTOS.get(i).isCheckBox=2;
+                    for (int i = 0; i < itemListDTOS.size(); i++) {
+                        if (itemListDTOS.get(i).status == 1) {
+                            itemListDTOS.get(i).isCheckBox = 0;
+                        } else if (itemListDTOS.get(i).status == 3) {
+                            itemListDTOS.get(i).isCheckBox = 0;
+                        } else {
+                            itemListDTOS.get(i).isCheckBox = 2;
                         }
                     }
 
-                }else {
+                } else {
                     checkbox_shopAll.setSelected(true);
-                    for (int i=0;i<itemListDTOS.size();i++){
-                        if(itemListDTOS.get(i).status==1){
-                            itemListDTOS.get(i).isCheckBox=1;
-                        }else if(itemListDTOS.get(i).status==3){
-                            itemListDTOS.get(i).isCheckBox=0;
-                        }else {
-                            itemListDTOS.get(i).isCheckBox=2;
+                    for (int i = 0; i < itemListDTOS.size(); i++) {
+                        if (itemListDTOS.get(i).status == 1) {
+                            itemListDTOS.get(i).isCheckBox = 1;
+                        } else if (itemListDTOS.get(i).status == 3) {
+                            itemListDTOS.get(i).isCheckBox = 0;
+                        } else {
+                            itemListDTOS.get(i).isCheckBox = 2;
                         }
                     }
 
@@ -648,10 +661,12 @@ public class OrderListFragment extends BaseFragment {
                 Gravity.BOTTOM, 0, 0);
 
     }
+
     private PopupWindow popupWindowNull;
-    private void ShowDialogShopNull(){
-        if(popupWindowNull!=null){
-            if(popupWindowNull.isShowing()){
+
+    private void ShowDialogShopNull() {
+        if (popupWindowNull != null) {
+            if (popupWindowNull.isShowing()) {
                 return;
             }
         }
@@ -680,7 +695,7 @@ public class OrderListFragment extends BaseFragment {
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
                         .setIndex(MainFragment.TAB_INDEX_HOME));
-                ((SupportFragment) getParentFragment()).popTo(MainFragment.class,false);
+                ((SupportFragment) getParentFragment()).popTo(MainFragment.class, false);
 
 
             }
@@ -688,20 +703,22 @@ public class OrderListFragment extends BaseFragment {
         popupWindowNull.showAtLocation(getActivity().findViewById(R.id.ly_pull_refresh),
                 Gravity.CENTER, 0, 0);
     }
+
     private boolean isIntentCat;
+
     public void addCart() {
         showLoading();
         AddCartReq params = AddCartReq.getParams();
-        List<AddCartReq.GoodsReq> goodsReqList=new ArrayList<>();
-        for (int i=0;i<itemListDts.size();i++){
-            if(itemListDts.get(i).isCheckBox==1){
+        List<AddCartReq.GoodsReq> goodsReqList = new ArrayList<>();
+        for (int i = 0; i < itemListDts.size(); i++) {
+            if (itemListDts.get(i).isCheckBox == 1) {
                 AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(
-                        0, itemListDts.get(i).num, itemListDts.get(i).storeMpId+""
+                        0, itemListDts.get(i).num, itemListDts.get(i).storeMpId + ""
                 );
                 goodsReqList.add(req);
             }
         }
-        params.details =goodsReqList;
+        params.details = goodsReqList;
         params.positioner = ShareInfo.getInstance().getPositioner();
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -711,14 +728,14 @@ public class OrderListFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     hideLoading();
-                    if(result.isSuccess()){
-                        if(isxuanzheShop>0){
-                            showToast("已有"+isxuanzheShop+"件商品加入购物车");
-                        }else {
-                            showToast("已有"+isxuanzheShopAdd+"件商品加入购物车");
+                    if (result.isSuccess()) {
+                        if (isxuanzheShop > 0) {
+                            showToast("已有" + isxuanzheShop + "件商品加入购物车");
+                        } else {
+                            showToast("已有" + isxuanzheShopAdd + "件商品加入购物车");
 
                         }
-                        if(isIntentCat){//再次购买 加入购物车时跳转购物车
+                        if (isIntentCat) {//再次购买 加入购物车时跳转购物车
                             EventBus.getDefault().post(new TabBarEvent()
                                     .setPageType(TabBarEvent.PAGE_HOME)
                                     .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
@@ -726,7 +743,7 @@ public class OrderListFragment extends BaseFragment {
                             ((SupportFragment) getParentFragment()).popTo(MainFragment.class, false);
 
                         }
-                        if(popupWindowCard!=null){
+                        if (popupWindowCard != null) {
                             popupWindowCard.dismiss();
                         }
                     } else {
@@ -829,16 +846,17 @@ public class OrderListFragment extends BaseFragment {
         if (viewModel == null) {
             return;
         }
-        Log.d("===params==","=="+ params);
+        Log.d("===params==", "==" + params);
         viewModel.getOrderList(OrderListFragment.this, params, loading);
 
     }
-    private final List<OrderListBean.Orders>  orderList1=new ArrayList<>();
-    private final List<OrderListBean.Orders>  orderList2=new ArrayList<>();
-    private final List<OrderListBean.Orders>  orderList3=new ArrayList<>();
+
+    private final List<OrderListBean.Orders> orderList1 = new ArrayList<>();
+    private final List<OrderListBean.Orders> orderList2 = new ArrayList<>();
+    private final List<OrderListBean.Orders> orderList3 = new ArrayList<>();
 
     //订单详情
-    private void getGoodList(String orderCode2,boolean isPayOrcancle) {
+    private void getGoodList(String orderCode2, boolean isPayOrcancle) {
         Map<String, Object> options = new HashMap<>();
 //        options.put("flag", "fdpimcsr");
 //        options.put("orderCode", orderCode);
@@ -846,7 +864,7 @@ public class OrderListFragment extends BaseFragment {
         options.put("flag", "fdpimcsro");
         options.put("orderCode", orderCode2);
         options.put("platformId", 3);
-        Log.d("==参数==","=="+ options);
+        Log.d("==参数==", "==" + options);
         showLoading();
         RetrofitClient.getInstance().getNewApiService()
                 .getOrderDetails(options)
@@ -859,22 +877,22 @@ public class OrderListFragment extends BaseFragment {
                     orderList1.clear();
                     orderList2.clear();
                     orderList3.clear();
-                    for (int i=0;i<result.getOrders().size();i++){
-                        OrderListBean.Orders orders=result.getOrders().get(i);
-                        if(orders.getExtField1().equals("1")){
+                    for (int i = 0; i < result.getOrders().size(); i++) {
+                        OrderListBean.Orders orders = result.getOrders().get(i);
+                        if (orders.getExtField1().equals("1")) {
                             orderList1.add(orders);
                         }
-                        if(orders.getExtField1().equals("2")){
+                        if (orders.getExtField1().equals("2")) {
                             orderList2.add(orders);
                         }
-                        if(orders.getExtField1().equals("3")){
+                        if (orders.getExtField1().equals("3")) {
                             orderList3.add(orders);
                         }
                     }
 
 
-                    Log.d("====orderlist==",result.getExtField1()+"=="+result.getOrders().size());
-                    orderListShow(orderCode2,result,isPayOrcancle);
+                    Log.d("====orderlist==", result.getExtField1() + "==" + result.getOrders().size());
+                    orderListShow(orderCode2, result, isPayOrcancle);
 
                 }, throwable -> {
                     hideLoading();
@@ -885,16 +903,16 @@ public class OrderListFragment extends BaseFragment {
     private PopupWindow popupWindowOrder;
 
     //拆单支付Ot 取消订单
-    private void orderListShow( String orderCode2,OrderListBean.Data result, boolean isPayOrcancle){
-        if(popupWindowOrder!=null){
-            if(popupWindowOrder.isShowing()){
+    private void orderListShow(String orderCode2, OrderListBean.Data result, boolean isPayOrcancle) {
+        if (popupWindowOrder != null) {
+            if (popupWindowOrder.isShowing()) {
                 return;
             }
         }
         View inflateCard = View.inflate(getActivity(), R.layout.show_order_cdan_carlayout, null);
         popupWindowOrder = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
-        int listitem=orderList1.size()+orderList2.size()+orderList3.size();
-        if(listitem>3){
+        int listitem = orderList1.size() + orderList2.size() + orderList3.size();
+        if (listitem > 3) {
             int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 540, getResources().getDisplayMetrics());
             popupWindowOrder.setHeight(heightInPx);
         }
@@ -912,32 +930,32 @@ public class OrderListFragment extends BaseFragment {
                 getActivity().getWindow().setAttributes(lp);
             }
         });
-        TextView tv_titleEG=inflateCard.findViewById(R.id.tv_titleEG);
-        TextView tv_Title=inflateCard.findViewById(R.id.tv_Title);
-        Button btn_cancle_shop=inflateCard.findViewById(R.id.btn_cancle_shop);
-        Button btn_GoPai_shop=inflateCard.findViewById(R.id.btn_GoPai_shop);
+        TextView tv_titleEG = inflateCard.findViewById(R.id.tv_titleEG);
+        TextView tv_Title = inflateCard.findViewById(R.id.tv_Title);
+        Button btn_cancle_shop = inflateCard.findViewById(R.id.btn_cancle_shop);
+        Button btn_GoPai_shop = inflateCard.findViewById(R.id.btn_GoPai_shop);
 
-        if(isPayOrcancle){
+        if (isPayOrcancle) {
             tv_Title.setText("合并支付");
             tv_titleEG.setText("由于以下订单是合并下单的订单，需要一起支付");
             btn_cancle_shop.setText("暂不支付");
             btn_GoPai_shop.setText("继续支付");
-        }else {
+        } else {
             tv_Title.setText("合并取消");
             tv_titleEG.setText("由于以下订单是合并下单的订单，需要一起取消");
             btn_cancle_shop.setText("暂不取消");
             btn_GoPai_shop.setText("继续取消");
         }
 
-        RecyclerView recyclerView_CDshop=inflateCard.findViewById(R.id.recyclerView_CDshop);
-        RecyclerView recyclerView_CDshop2=inflateCard.findViewById(R.id.recyclerView_CDshop2);
-        RecyclerView recyclerView_CDshop3=inflateCard.findViewById(R.id.recyclerView_CDshop3);
+        RecyclerView recyclerView_CDshop = inflateCard.findViewById(R.id.recyclerView_CDshop);
+        RecyclerView recyclerView_CDshop2 = inflateCard.findViewById(R.id.recyclerView_CDshop2);
+        RecyclerView recyclerView_CDshop3 = inflateCard.findViewById(R.id.recyclerView_CDshop3);
 
-        recyclerView_CDshop.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
-        recyclerView_CDshop2.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
-        recyclerView_CDshop3.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
+        recyclerView_CDshop.setLayoutManager(new LinearLayoutManager(getActivity(), LinearLayoutManager.VERTICAL, false));
+        recyclerView_CDshop2.setLayoutManager(new LinearLayoutManager(getActivity(), LinearLayoutManager.VERTICAL, false));
+        recyclerView_CDshop3.setLayoutManager(new LinearLayoutManager(getActivity(), LinearLayoutManager.VERTICAL, false));
 
-        Log.d("====","==orderList=="+orderList1.size()+"==="+orderList2.size()+"=="+orderList3.size());
+        Log.d("====", "==orderList==" + orderList1.size() + "===" + orderList2.size() + "==" + orderList3.size());
         recyclerView_CDshop.setAdapter(setRecyaAdpter(orderList1));
         recyclerView_CDshop2.setAdapter(setRecyaAdpter(orderList2));
         recyclerView_CDshop3.setAdapter(setRecyaAdpter(orderList3));
@@ -957,10 +975,10 @@ public class OrderListFragment extends BaseFragment {
             @Override
             public void onClick(View view) {
                 popupWindowOrder.dismiss();
-                if(isPayOrcancle){
+                if (isPayOrcancle) {
                     showPaymentPopup(orderCode2, result.getPaymentAmount(), true);
-                }else {
-                     getCancelReason(result.getOrderCode(),result.getOrderSource());
+                } else {
+                    getCancelReason(result.getOrderCode(), result.getOrderSource());
                 }
 
             }
@@ -968,8 +986,9 @@ public class OrderListFragment extends BaseFragment {
         popupWindowOrder.showAtLocation(getActivity().findViewById(R.id.ly_pull_refresh),
                 Gravity.BOTTOM, 0, 0);
     }
-    private  BaseRVAdapter setRecyaAdpter(List<OrderListBean.Orders> orders){
-        BaseRVAdapter baseRVAdapter=new BaseRVAdapter(getActivity(),orders) {
+
+    private BaseRVAdapter setRecyaAdpter(List<OrderListBean.Orders> orders) {
+        BaseRVAdapter baseRVAdapter = new BaseRVAdapter(getActivity(), orders) {
             @Override
             public int getLayoutId(int viewType) {
                 return R.layout.recy_order_cd_item_layout;
@@ -977,32 +996,32 @@ public class OrderListFragment extends BaseFragment {
 
             @Override
             public void onBind(BaseViewHolder holder, int position) {
-                ConstraintLayout consrarLayout=holder.getView(R.id.consrarLayout);
-                ImageView iv_delivery_type=holder.getImageView(R.id.iv_delivery_type);
-                TextView tv_chadanTitle=holder.getTextView(R.id.tv_chadanTitle);
-                tv_chadanTitle.setText("配送单"+(position+1));
-                RecyclerView rv_pictureView=holder.getView(R.id.rv_pictureView);
-                TextView tv_count=holder.getTextView(R.id.tv_count);
-                TextView tv_price=holder.getTextView(R.id.tv_price);
-                int num=0;
+                ConstraintLayout consrarLayout = holder.getView(R.id.consrarLayout);
+                ImageView iv_delivery_type = holder.getImageView(R.id.iv_delivery_type);
+                TextView tv_chadanTitle = holder.getTextView(R.id.tv_chadanTitle);
+                tv_chadanTitle.setText("配送单" + (position + 1));
+                RecyclerView rv_pictureView = holder.getView(R.id.rv_pictureView);
+                TextView tv_count = holder.getTextView(R.id.tv_count);
+                TextView tv_price = holder.getTextView(R.id.tv_price);
+                int num = 0;
 //                double shifu=0;
-                for (int i=0;i<orders.get(position).getItems().size();i++){
-                    num=num+orders.get(position).getItems().get(i).getProductItemNum();
+                for (int i = 0; i < orders.get(position).getItems().size(); i++) {
+                    num = num + orders.get(position).getItems().get(i).getProductItemNum();
 //                    shifu=shifu+orders.get(position).getItems().get(i).getProductItemAmount();
                 }
-                if(position==0){
+                if (position == 0) {
                     iv_delivery_type.setVisibility(View.VISIBLE);
 
-                }else {
+                } else {
                     iv_delivery_type.setVisibility(View.GONE);
                 }
 //                iv_delivery_type.setVisibility(View.VISIBLE);
-                tv_count.setText("共"+num+"件");
+                tv_count.setText("共" + num + "件");
                 SpannableString span6 = StringUtil.changTVsize("￥" + orders.get(position).getPaymentAmount(), 0.7f);
                 tv_price.setText(span6);
 
-                rv_pictureView.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.HORIZONTAL,false));
-                rv_pictureView.setAdapter(new BaseRVAdapter(getActivity(),orders.get(position).getItems()) {
+                rv_pictureView.setLayoutManager(new LinearLayoutManager(getActivity(), LinearLayoutManager.HORIZONTAL, false));
+                rv_pictureView.setAdapter(new BaseRVAdapter(getActivity(), orders.get(position).getItems()) {
                     @Override
                     public int getLayoutId(int viewType) {
                         return R.layout.item_order_image_new;
@@ -1018,7 +1037,7 @@ public class OrderListFragment extends BaseFragment {
                     }
 
                 });
-                switch (orders.get(position).getExtField1()){//1-极速达 2-准时达 3-全城配
+                switch (orders.get(position).getExtField1()) {//1-极速达 2-准时达 3-全城配
                     case "1":
                         consrarLayout.setVisibility(View.VISIBLE);
                         iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
@@ -1041,6 +1060,7 @@ public class OrderListFragment extends BaseFragment {
         };
         return baseRVAdapter;
     }
+
     /**
      * 查询物流弹窗
      *
@@ -1070,10 +1090,11 @@ public class OrderListFragment extends BaseFragment {
      * @param needPaymentAmount 需要支付的金钱
      */
     private void showPaymentPopup(String orderCode, double needPaymentAmount, boolean isRecharge) {
-        getPayGatewayNew(orderCode,needPaymentAmount);
+        getPayGatewayNew(orderCode, needPaymentAmount);
 
     }
-    public void getPayGatewayNew(String orderCode,double needPaymentAmount) {
+
+    public void getPayGatewayNew(String orderCode, double needPaymentAmount) {
         showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -1082,9 +1103,9 @@ public class OrderListFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    mPaymentPopup = new PaymentPopup(getContext(),result, (BaseFragment) getParentFragment(),orderCode,needPaymentAmount+"");
+                    mPaymentPopup = new PaymentPopup(getContext(), result, (BaseFragment) getParentFragment(), orderCode, needPaymentAmount + "");
                     mPaymentPopup.setOnPaymentListener(() -> {
-                        Log.d("===支付==","===");
+                        Log.d("===支付==", "===");
                         params.firstPage();
                         params.setOrderStatus(orderTradeType);
                         getOrderList(true);
@@ -1092,17 +1113,16 @@ public class OrderListFragment extends BaseFragment {
                     payOrder = orderCode;
 //                    mPaymentPopup.setOrderNoWithPaymentAmount(orderCode, needPaymentAmount);
                     mPaymentPopup.showPopupWindow();
-                    if(!result.getCode().equals("0")){
+                    if (!result.getCode().equals("0")) {
                         showToast(result.getMessage());
                     }
-                   hideLoading();
+                    hideLoading();
                 }, throwable -> {
                     hideLoading();
 //                    showToast("系统异常："+throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
-
 
 
     /**
@@ -1129,7 +1149,7 @@ public class OrderListFragment extends BaseFragment {
                             .subscribeOn(Schedulers.io())
                             .subscribe(result -> {
                                 DialogUtil.dismissYJGLoadingDialog();
-                                Log.d("===删除===",orderNo+"=="+result.toString());
+                                Log.d("===删除===", orderNo + "==" + result.toString());
                                 if (result.getCode() == 0) {
                                     mAdapter.remove(position);
                                     showToast("删除订单成功");
@@ -1137,7 +1157,7 @@ public class OrderListFragment extends BaseFragment {
                             }, throwable -> {
                                 DialogUtil.dismissYJGLoadingDialog();
                                 showToast(throwable.getMessage());
-                                Log.d("===删除===",orderNo+"=="+throwable.getMessage());
+                                Log.d("===删除===", orderNo + "==" + throwable.getMessage());
 
                                 Timber.e(throwable, throwable.getMessage());
                             });
@@ -1162,7 +1182,7 @@ public class OrderListFragment extends BaseFragment {
                     .setRightText("确定")
                     .withRightClick(v -> {
                         DialogUtil.showYJGLoadingDialog(this.getContext());
-                        getCancelReason(orderNo,0);
+                        getCancelReason(orderNo, 0);
 //                        Map<String, Object> options = new HashMap<>();
 //                        options.put("orderCanceOperateType", "0");
 //                        options.put("orderCancelReasonId", "4");
@@ -1223,8 +1243,9 @@ public class OrderListFragment extends BaseFragment {
         }
 
     }
+
     @SuppressLint("CheckResult")
-    private void getCancelReason(String orderNo,int orderSource) {
+    private void getCancelReason(String orderNo, int orderSource) {
         List<String> list = new ArrayList<>();
         list.add("ORDER_CANCEL_REASON_NEW");
         Map<String, Object> params = new ArrayMap<>();
@@ -1239,7 +1260,7 @@ public class OrderListFragment extends BaseFragment {
                 .subscribe(result -> {
                     hideLoading();
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
-                        showCancelDialog(orderNo, result.getData().getCancelReasonList(),orderSource);
+                        showCancelDialog(orderNo, result.getData().getCancelReasonList(), orderSource);
                     }
                 }, throwable -> {
                     hideLoading();
@@ -1247,9 +1268,11 @@ public class OrderListFragment extends BaseFragment {
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
+
     private String orderCode;
     private int isxuanzheShopAdd;
-    private void getCartAgainPayNew(){
+
+    private void getCartAgainPayNew() {
         Map<String, Object> option = new HashMap<>();
         option.put("orderCode", orderCode);
         AddCartReq.AddressReq params = AddCartReq.createAddress();
@@ -1267,42 +1290,43 @@ public class OrderListFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    Log.d("=====result==","=="+result.data.itemList.size());
+                    Log.d("=====result==", "==" + result.data.itemList.size());
                     hideLoading();
                     if (result != null && result.code.equals("0")) {
-                        if(result.data.itemList!=null&&result.data.itemList.size()>0){
+                        if (result.data.itemList != null && result.data.itemList.size() > 0) {
                             itemListDts.clear();
                             itemListDts.addAll(result.data.itemList);
-                            isxuanzheShopAdd=0;
-                            for (int i=0;i<itemListDts.size();i++){
-                                itemListDts.get(i).isCheckBox=1;
+                            isxuanzheShopAdd = 0;
+                            for (int i = 0; i < itemListDts.size(); i++) {
+                                itemListDts.get(i).isCheckBox = 1;
 //                                isxuanzheShopAdd=isxuanzheShopAdd+itemListDTOS.get(i).num;
-                                isxuanzheShopAdd=isxuanzheShopAdd+1;
+                                isxuanzheShopAdd = isxuanzheShopAdd + 1;
 
                             }
                             addCart();
-                        }else {
+                        } else {
                             ShowDialogShopNull();
                         }
                     }
                 }, throwable -> {
                     hideLoading();
-                    Log.e("=====resultgetMessage==","=="+throwable.getMessage());
+                    Log.e("=====resultgetMessage==", "==" + throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
 
-    private boolean isCheckedAdd=true;
+    private boolean isCheckedAdd = true;
+
     @SuppressLint("CheckResult")
-    private void showCancelDialog(String orderNo, List<CancelOrderReason> list,int orderSource) {
-        orderCode=orderNo;
-        CancelOrderReasonDialog.newInstance(getContext(), list,orderSource)
+    private void showCancelDialog(String orderNo, List<CancelOrderReason> list, int orderSource) {
+        orderCode = orderNo;
+        CancelOrderReasonDialog.newInstance(getContext(), list, orderSource)
                 .setOnCheckListener(new CancelOrderReasonDialog.OnCheckListener() {
                     @Override
                     public void onCheck(CancelOrderReason item) {
-                        Log.d("===isCheckedAdd==","=="+isCheckedAdd);
-                        if(orderSource!=19){//省钱卡订单 不加购物车
-                            if(isCheckedAdd){
+                        Log.d("===isCheckedAdd==", "==" + isCheckedAdd);
+                        if (orderSource != 19) {//省钱卡订单 不加购物车
+                            if (isCheckedAdd) {
                                 getCartAgainPayNew();
                             }
                         }
@@ -1320,7 +1344,7 @@ public class OrderListFragment extends BaseFragment {
                                 .subscribe(result -> {
                                     hideLoading();
                                     EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, orderNo));
-                                    if(!isCheckedAdd){
+                                    if (!isCheckedAdd) {
 //                                        showToast(result.getMessage());
                                         showToast("订单已取消");
 
@@ -1334,7 +1358,7 @@ public class OrderListFragment extends BaseFragment {
 
                     @Override
                     public void onISAddCheck(boolean isChecked) {
-                        isCheckedAdd=isChecked;
+                        isCheckedAdd = isChecked;
                     }
                 }).show();
     }
@@ -1803,10 +1827,11 @@ public class OrderListFragment extends BaseFragment {
 
 
     String storeId;
+
     @SuppressLint("CheckResult")
     public void getmyorderdetailOrderCode(String orderdetailCode) {
-        List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList=new ArrayList<>();
-        List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> salefinshList=new ArrayList<>();
+        List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList = new ArrayList<>();
+        List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> salefinshList = new ArrayList<>();
 
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -1819,18 +1844,18 @@ public class OrderListFragment extends BaseFragment {
                         String results = result.string();
                         MyorderdetailOrderBean myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
                         if (myorderdetailOrderBean.getCode().equals("0")) {
-                            storeId=myorderdetailOrderBean.getData().getStoreId();
-                            returnFlag=myorderdetailOrderBean.getData().getOrders().get(0).getReturnFlag();
-                            List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO>  ordersDTOItems = myorderdetailOrderBean.getData().getOrders().get(0).getItems();
-                            for(int index=0;index<ordersDTOItems.size();index++){
-                                if(ordersDTOItems.get(index).getSupportedReturnTypes().isEmpty()){
+                            storeId = myorderdetailOrderBean.getData().getStoreId();
+                            returnFlag = myorderdetailOrderBean.getData().getOrders().get(0).getReturnFlag();
+                            List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> ordersDTOItems = myorderdetailOrderBean.getData().getOrders().get(0).getItems();
+                            for (int index = 0; index < ordersDTOItems.size(); index++) {
+                                if (ordersDTOItems.get(index).getSupportedReturnTypes().isEmpty()) {
                                     salefinshList.add(ordersDTOItems.get(index));
-                                }else {
+                                } else {
                                     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO> supportedReturnTypes = ordersDTOItems.get(index).getSupportedReturnTypes();
-                                    for(int kkk=0;kkk<supportedReturnTypes.size();kkk++){
-                                        if(supportedReturnTypes.get(kkk).getType().equals("2")){
+                                    for (int kkk = 0; kkk < supportedReturnTypes.size(); kkk++) {
+                                        if (supportedReturnTypes.get(kkk).getType().equals("2")) {
                                             itemsDTOList.add(ordersDTOItems.get(index));
-                                            if(BigDecimalUtils.compareBig1(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum(),"0")){
+                                            if (BigDecimalUtils.compareBig1(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum(), "0")) {
                                                 ordersDTOItems.get(index).setApplynum(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum());
                                                 salefinshList.add(ordersDTOItems.get(index));
                                             }
@@ -1838,38 +1863,39 @@ public class OrderListFragment extends BaseFragment {
                                     }
                                 }
                             }
-                            for(int index=0;index<itemsDTOList.size();index++){
+                            for (int index = 0; index < itemsDTOList.size(); index++) {
                                 List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO> supportedReturnTypes = itemsDTOList.get(index).getSupportedReturnTypes();
-                                for(int kkk=0;kkk<supportedReturnTypes.size();kkk++){
+                                for (int kkk = 0; kkk < supportedReturnTypes.size(); kkk++) {
                                     BigDecimal bigDecimal = new BigDecimal(supportedReturnTypes.get(kkk).getAvailableReturnProductItemNum()).setScale(0, RoundingMode.DOWN);
                                     itemsDTOList.get(index).setApplynum(bigDecimal.toString());
                                 }
                             }
-                            if(itemsDTOList.size()==1){
-                                if(BigDecimalUtils.compareBig2(itemsDTOList.get(0).getSupportedReturnTypes().get(0).getAvailableReturnProductItemNum(),"1")==0){
-                                    Log.d("====申请售后===","===订单列表=="+myorderdetailOrderBean.getData().getOrders().get(0).getExtField1());
-                                    if(salefinshList.size()==0){
-                                        ((SupportFragment) getParentFragment()).start(ChooseAfterSalesFragment.newInstance(orderdetailCode, new Gson().toJson(itemsDTOList),storeId,"1",myorderdetailOrderBean.getData().getOrders().get(0).getExtField1()));
-                                    }else {
+                            if (itemsDTOList.size() == 1) {
+                                if (BigDecimalUtils.compareBig2(itemsDTOList.get(0).getSupportedReturnTypes().get(0).getAvailableReturnProductItemNum(), "1") == 0) {
+                                    Log.d("====申请售后===", "===订单列表==" + myorderdetailOrderBean.getData().getOrders().get(0).getExtField1());
+                                    if (salefinshList.size() == 0) {
+                                        ((SupportFragment) getParentFragment()).start(ChooseAfterSalesFragment.newInstance(orderdetailCode, new Gson().toJson(itemsDTOList), storeId, "1", myorderdetailOrderBean.getData().getOrders().get(0).getExtField1()));
+                                    } else {
                                         ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(orderdetailCode));
                                     }
-                                }else {
+                                } else {
                                     ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(orderdetailCode));
                                 }
-                            }else {
+                            } else {
                                 ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(orderdetailCode));
                             }
 
                         }
                     } catch (Exception e) {
                         e.printStackTrace();
-                        Log.v("--->Exception","getMessage="+e.getMessage());
+                        Log.v("--->Exception", "getMessage=" + e.getMessage());
                     }
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
 
                 });
     }
+
     String returnFlag;
 
 }

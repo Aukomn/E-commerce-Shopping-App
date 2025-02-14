@@ -20,6 +20,7 @@ import io.reactivex.schedulers.Schedulers;
 public class OrderViewModel extends BaseViewModel {
     public MutableLiveData<List<OrderListEntity>> orderList = new MutableLiveData<>();
     public final MutableLiveData<Boolean> firstPageSuccess = new MutableLiveData<>();
+    public int total = 0;
 
     public void getOrderList(BaseFragment context, OrderReq data, boolean loading) {
         if (loading) {
@@ -33,31 +34,34 @@ public class OrderViewModel extends BaseViewModel {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    if (result!=null&&result.isSuccess()) {
+                    if (result != null && result.isSuccess()) {
                         if (result.getData() != null) {
                             orderList.setValue(result.getData());
 //                            onDataRefreshListener.upDataRefresh();
                         }
-                    }else {
-                        if(data.getCurrentPage()==1){
+                        total = result.getTotal();
+                    } else {
+                        if (data.getCurrentPage() == 1) {
                             firstPageSuccess.setValue(false);
                         }
 
                     }
                 }, throwable -> {
-                    if(data.getCurrentPage()==1){
+                    if (data.getCurrentPage() == 1) {
                         firstPageSuccess.setValue(false);
                     }
                     hideLoading();
 
                 });
     }
+
     private OnDataRefreshListener onDataRefreshListener;
 
-    public void setDataRefreshListener(OnDataRefreshListener onActionListener){
+    public void setDataRefreshListener(OnDataRefreshListener onActionListener) {
         this.onDataRefreshListener = onActionListener;
     }
+
     public interface OnDataRefreshListener {
-        void  upDataRefresh();
+        void upDataRefresh();
     }
 }
