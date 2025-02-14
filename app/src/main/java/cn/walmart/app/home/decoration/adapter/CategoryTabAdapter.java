@@ -33,6 +33,7 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
 
     private RecyclerView rvCategoryFilter;
     private CategoryTabItemAdapter mCategoryAdapter;
+    private TemplateVariableBean templateVariableBean;
 
     public CategoryTabAdapter(int viewType) {
         super(viewType);
@@ -44,7 +45,7 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
         rvCategoryFilter = holder.getView(R.id.rvCategoryFilter);
         AppCompatImageView ivTabArrow = holder.getView(R.id.ivTabArrow);
         ReleasePageBean.ModuleListBean module = item.getModuleListBean();
-        TemplateVariableBean templateVariableBean = module.getTemplateVariable();
+        templateVariableBean = module.getTemplateVariable();
         String pageBgColor = templateVariableBean.getBackgroundColor();
         if (!StringUtil.isEmpty(pageBgColor)) {
             llTabs.setBackgroundColor(Color.parseColor(pageBgColor));
@@ -63,6 +64,8 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
         for (int i = 0; i < tabs.size(); i++) {
             ThreeColumnsTitle threeColumnsTitle = new ThreeColumnsTitle(tabs.get(i).getTitle(), tabs.get(i).getSubtitle(), i == defaultTab);
             threeColumnsTitle.setPic(tabs.get(i).getPic());
+            threeColumnsTitle.setId(tabs.get(i).getId());
+            threeColumnsTitle.setModuleId(tabs.get(i).getModules().get(0).getId());
             allCate.add(threeColumnsTitle);
         }
         ivTabArrow.setOnClickListener(v -> {
@@ -70,14 +73,26 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
         });
         mCategoryAdapter = new CategoryTabItemAdapter(allCate);
         mCategoryAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
-            smoothScrollToPos(i);
-            setSelectTab(allCate.get(i).getTitle());
-            templateVariableBean.setDefaultTab(i);
-            addClickEvent(view, tabs.get(i).getModules().get(0).getId(), i);
+            ThreeColumnsTitle bean = mCategoryAdapter.getData().get(i);
+            if (bean.getCheck()){
+                return;
+            }
+            selectTab(i);
+            addClickEvent(view, bean.getModuleId(), i);
         });
         rvCategoryFilter.setAdapter(mCategoryAdapter);
         smoothScrollToPos(defaultTab);
 
+    }
+
+    public void selectTab(int i){
+        if (mCategoryAdapter != null && mCategoryAdapter.getData() != null && mCategoryAdapter.getData().size() > i){
+            smoothScrollToPos(i);
+            mCategoryAdapter.getData().forEach(data-> data.setCheck(false));
+            mCategoryAdapter.getData().get(i).setCheck(true);
+            templateVariableBean.setDefaultTab(i);
+            mCategoryAdapter.notifyDataSetChanged();
+        }
     }
 
     private void smoothScrollToPos(int pos) {
