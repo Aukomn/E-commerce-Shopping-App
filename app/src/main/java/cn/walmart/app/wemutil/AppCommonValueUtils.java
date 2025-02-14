@@ -218,6 +218,9 @@ public class AppCommonValueUtils {
     public static String smallWebpImageUrl(String url){
         return url+getImageWebpUrl()+300;
     }
+    public static String middleWebpImageUrl(String url){
+        return url+getImageWebpUrl()+600;
+    }
     public static String smallImageUrl(String url){
         return url+getImageUrl()+300;
     }

@@ -67,6 +67,10 @@ public class TwoColumnHandler {
      * 添加埋点--点击--推荐商品
      */
     private void addPoint(String type, int index, GoodsListItemBean bean){
+        if (bean == null) {
+            mFragment.showToast("bean  is  null  111");
+            return;
+        }
         ParamExt paramExt = new ParamExt();
         paramExt.setComponent_id(BuriedHomeComponent.module_recommend_goods);
         paramExt.setComponent_name(BuriedHomeComponent.module_name_recommend_goods);

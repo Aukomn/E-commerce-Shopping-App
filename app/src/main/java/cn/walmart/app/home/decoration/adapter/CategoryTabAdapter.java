@@ -1,6 +1,5 @@
 package cn.walmart.app.home.decoration.adapter;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Color;
 import android.view.ViewGroup;
@@ -69,12 +68,12 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
             allCate.add(threeColumnsTitle);
         }
         ivTabArrow.setOnClickListener(v -> {
-            addClickEvent(ivTabArrow,allCate,-1);
+            addClickEvent(ivTabArrow, mCategoryAdapter.getData(), -1);
         });
         mCategoryAdapter = new CategoryTabItemAdapter(allCate);
         mCategoryAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             ThreeColumnsTitle bean = mCategoryAdapter.getData().get(i);
-            if (bean.getCheck()){
+            if (bean.getCheck()) {
                 return;
             }
             selectTab(i);
@@ -85,13 +84,22 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
 
     }
 
-    public void selectTab(int i){
-        if (mCategoryAdapter != null && mCategoryAdapter.getData() != null && mCategoryAdapter.getData().size() > i){
-            smoothScrollToPos(i);
-            mCategoryAdapter.getData().forEach(data-> data.setCheck(false));
-            mCategoryAdapter.getData().get(i).setCheck(true);
-            templateVariableBean.setDefaultTab(i);
-            mCategoryAdapter.notifyDataSetChanged();
+    public void selectTab(int index) {
+        if (mCategoryAdapter != null && mCategoryAdapter.getData() != null && mCategoryAdapter.getData().size() > index) {
+            int lastIndex = 0;
+            for (int i = 0; i < mCategoryAdapter.getData().size(); i++) {
+                if (mCategoryAdapter.getData().get(i).getCheck()) {
+                    lastIndex = i;
+                    mCategoryAdapter.getData().get(i).setCheck(false);
+                }
+                if (i == index) {
+                    mCategoryAdapter.getData().get(i).setCheck(true);
+                }
+            }
+            templateVariableBean.setDefaultTab(index);
+            mCategoryAdapter.notifyItemChanged(lastIndex);
+            mCategoryAdapter.notifyItemChanged(index);
+            smoothScrollToPos(index);
         }
     }
 
@@ -103,23 +111,6 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
             if (layoutManager instanceof RecyclerView.SmoothScroller.ScrollVectorProvider) {
                 layoutManager.startSmoothScroll(scroller);
             }
-        }
-    }
-
-    //改变选中的tab
-    @SuppressLint("NotifyDataSetChanged")
-    public void setSelectTab(String title) {
-        if (rvCategoryFilter != null && mCategoryAdapter != null) {
-            for (int i = 0; i < mCategoryAdapter.getData().size(); i++) {
-                ThreeColumnsTitle tab = mCategoryAdapter.getData().get(i);
-                if (tab.getCheck() && !title.equals(tab.getTitle())) {
-                    tab.setCheck(false);
-                }
-                if (title.equals(tab.getTitle())) {
-                    tab.setCheck(true);
-                }
-            }
-            notifyDataSetChanged();
         }
     }
 

@@ -15,6 +15,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -43,6 +44,8 @@ import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.base.launcher.push.PushViewModel;
 import cn.walmart.app.databinding.FragmentHomeDcBinding;
 import cn.walmart.app.home.decoration.DecorationWidget;
+import cn.walmart.app.home.decoration.adapter.CategoryTabAdapter;
+import cn.walmart.app.home.decoration.entity.HomeTabSelectEvent;
 import cn.walmart.app.home.decoration.listener.MotionLayoutTransitionListener;
 import cn.walmart.app.home.decoration.utils.IOThreadUtil;
 import cn.walmart.app.shimmerlayout.Skeleton;
@@ -572,6 +575,22 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
         Log.e("network---", event.isOld()+"onNetWorkConnect: 网络发生变化了"+event.isNow() );
         if (!isInitOver && !event.isOld() && event.isNow()){//old  为false ，now 为true  代表无网到有网 这时候更新接口
             homePageLocation();
+        }
+    }
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void clickTabScrollTop(HomeTabSelectEvent event) {
+        if (event.getType() == 2 && event.getV() != null){
+            binding.motionLayout.transitionToEnd();
+            int[] location = new int[2];
+            event.getV().getLocationOnScreen(location);
+            /*binding.decorationWidget.recyclerView.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+                @Override
+                public void onGlobalLayout() {
+                    binding.decorationWidget.recyclerView.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                    binding.decorationWidget.recyclerView.scrollBy(0,location[1] - event.getV().getMeasuredHeight());
+                }
+            });*/
+
         }
     }
 }

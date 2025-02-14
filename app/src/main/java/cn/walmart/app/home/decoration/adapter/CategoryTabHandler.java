@@ -51,6 +51,9 @@ public class CategoryTabHandler {
                 }else {
                     IOThreadUtil.runIOThread(()-> mViewModel.loadNewMainListData(String.valueOf(item), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner()));
                 }
+                HomeTabSelectEvent event = new HomeTabSelectEvent(position,2);
+                event.setV(view);
+                EventBus.getDefault().post(event);
             }
 
             @Override
@@ -61,8 +64,8 @@ public class CategoryTabHandler {
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
-    public void onNetWorkConnect(HomeTabSelectEvent event) {
-        if (serviceAdapter != null){
+    public void onSelectTab(HomeTabSelectEvent event) {
+        if (event.getType() == 1 && serviceAdapter != null){
             ((CategoryTabAdapter)serviceAdapter).selectTab(event.getIndex());
         }
     }

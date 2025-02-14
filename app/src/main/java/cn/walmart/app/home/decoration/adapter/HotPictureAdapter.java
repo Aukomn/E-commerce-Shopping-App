@@ -30,6 +30,7 @@ import cn.walmart.app.wemhome.bean.HeatMapDataBean;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
+import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.ToastUtil;
@@ -72,9 +73,9 @@ public class HotPictureAdapter extends DecorationSingleAdapter<PlatformPageMulti
             params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
             params2.height = itemWidth * height / width;
             ivPic.setLayoutParams(params2);
-            Glide.with(getContext()).load(bgimgUrl + getImageWebpUrl() + itemWidth).centerCrop().into(ivPic);
+            Glide.with(getContext()).load(AppCommonValueUtils.bigWebpImageUrl(bgimgUrl)).centerCrop().into(ivPic);
         } else {
-            Glide.with(getContext()).asBitmap().load(bgimgUrl + getImageWebpUrl() + itemWidth).into(new SimpleTarget<Bitmap>() {
+            Glide.with(getContext()).asBitmap().load(AppCommonValueUtils.bigWebpImageUrl(bgimgUrl)).into(new SimpleTarget<Bitmap>() {
                 @Override
                 public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                     int width = resource.getWidth();
@@ -83,7 +84,7 @@ public class HotPictureAdapter extends DecorationSingleAdapter<PlatformPageMulti
                     params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
                     params2.height = itemWidth * height / width;
                     ivPic.setLayoutParams(params2);
-                    Glide.with(getContext()).load(bgimgUrl + getImageWebpUrl() + itemWidth).centerCrop().into(ivPic);
+                    Glide.with(getContext()).load(AppCommonValueUtils.bigWebpImageUrl(bgimgUrl)).centerCrop().into(ivPic);
                 }
             });
         }

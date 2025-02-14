@@ -16,6 +16,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -47,6 +48,7 @@ import cn.walmart.app.wemutil.MySpannableString;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ScreenUtils;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 
@@ -92,7 +94,7 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
         TextView tvPrice = holder.getView(R.id.tvPrice);
         ImageView ivAddBtn = holder.getView(R.id.ivAddBtn);
         if (item == null) return;
-        Glide.with(getContext()).load(AppCommonValueUtils.middleImageUrl(item.getPictureUrl()))
+        Glide.with(getContext()).load(AppCommonValueUtils.middleWebpImageUrl(item.getPictureUrl()))
                 .placeholder(R.drawable.wem_image_product_placeholder)
                 .error(R.drawable.wem_image_product_placeholder).into(ivPic);
         setImage2(ivIconTL, item.getIconTL());//左上角标
@@ -315,6 +317,9 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
      * 添加埋点--曝光--推荐商品
      */
     private void addPoint(int index, GoodsListItemBean bean) {
+        if (bean == null) {
+            return;
+        }
         ParamExt paramExt = new ParamExt();
         paramExt.setComponent_id(BuriedHomeComponent.module_recommend_goods);
         paramExt.setComponent_name(BuriedHomeComponent.module_name_recommend_goods);

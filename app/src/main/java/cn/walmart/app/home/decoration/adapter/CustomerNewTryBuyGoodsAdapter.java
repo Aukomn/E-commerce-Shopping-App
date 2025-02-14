@@ -1,6 +1,5 @@
 package cn.walmart.app.home.decoration.adapter;
 
-import static cn.walmart.app.wemutil.AppCommonValueUtils.getImageUrl;
 import static cn.walmart.app.wemutil.AppCommonValueUtils.setTextPriceNoUnit;
 
 import android.graphics.Bitmap;
@@ -38,8 +37,6 @@ import cn.walmart.app.R;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
-import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
-import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
@@ -64,13 +61,13 @@ public class CustomerNewTryBuyGoodsAdapter extends BaseQuickAdapter<GoodModuleDa
         ImageView imageView = holder.getView(R.id.ivPicture);
         int width = DisplayUtil.dip2px(mContext, 104);
         String goodsUrl = "";
-        if (!TextUtils.isEmpty(item.getUrl300())){
+        if (!TextUtils.isEmpty(item.getUrl300())) {
             goodsUrl = item.getUrl300();
-        }else if (!TextUtils.isEmpty(item.getUrl600())){
+        } else if (!TextUtils.isEmpty(item.getUrl600())) {
             goodsUrl = item.getUrl600();
-        }else if (!TextUtils.isEmpty(item.getUrl1300())){
+        } else if (!TextUtils.isEmpty(item.getUrl1300())) {
             goodsUrl = item.getUrl1300();
-        }else {
+        } else {
             goodsUrl = item.getPicUrl();
         }
 
@@ -126,10 +123,10 @@ public class CustomerNewTryBuyGoodsAdapter extends BaseQuickAdapter<GoodModuleDa
             for (GoodModuleDataBean.ListObj.ScriptBean beans : scriptBeans) {
                 switch (beans.getDisplayType()) {
                     case 1://左上
-                        setImageUri(ivLeftTop, beans.getScriptIconUrl(),item.isShowCorner());
+                        setImageUri(ivLeftTop, beans.getScriptIconUrl(), item.isShowCorner());
                         break;
                     case 2://右上
-                        setImageUri(ivRightTop, beans.getScriptIconUrl(),item.isShowCorner());
+                        setImageUri(ivRightTop, beans.getScriptIconUrl(), item.isShowCorner());
                         break;
                     case 4://价格前,此组件不显示
                         //setImageUri(priceTag, beans.getScriptIconUrl(),true);
@@ -216,7 +213,7 @@ public class CustomerNewTryBuyGoodsAdapter extends BaseQuickAdapter<GoodModuleDa
         }
         //标签
         if (item.isShowHermesLabel()) {
-            setDeliveryAndCouponLayout(holder,item);
+            setDeliveryAndCouponLayout(holder, item);
         }
         //新人尝鲜价没有，极速达业态标签
             /*ImageView tv_send_type_new = holder.getView(R.id.tv_send_type_new);
@@ -238,7 +235,7 @@ public class CustomerNewTryBuyGoodsAdapter extends BaseQuickAdapter<GoodModuleDa
         setTextPriceNoUnit(mContext, tvPrice, realPrice, 18, 13);
 
         /*holder.setOnClickListener(R.id.ll_new_customer_item, v -> {
-            *//*WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
+         *//*WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
             widgetsGoodsCommonsHelper.clickItem(item.getMpId());*//*
         }).setOnClickListener(R.id.rlAdd, v -> {
             *//*if (!AccountHelper.getInstance().isLogin()) {
@@ -259,10 +256,10 @@ public class CustomerNewTryBuyGoodsAdapter extends BaseQuickAdapter<GoodModuleDa
         } else {
             tvPrice2.setVisibility(View.GONE);
         }
-        holder.addOnClickListener(R.id.rlAdd,R.id.ll_new_customer_item);
+        holder.addOnClickListener(R.id.rlAdd, R.id.ll_new_customer_item);
     }
 
-    private void setImageUri(ImageView iv, String uri,boolean isShow) {
+    private void setImageUri(ImageView iv, String uri, boolean isShow) {
         if (isShow) {
             if (!StringUtil.isEmpty(uri)) {
                 iv.setVisibility(View.VISIBLE);
@@ -319,14 +316,15 @@ public class CustomerNewTryBuyGoodsAdapter extends BaseQuickAdapter<GoodModuleDa
             GoodsListItemBean.GoodsCouponItemBean coupon = couponList.get(1);
             w2 = setCouponView(coupon, holder.getView(R.id.llCoupon2), holder.getView(R.id.tvCouponHead2), holder.getView(R.id.tvCouponName2));
         }
-        if ( w1 + w2 > itemWidth- ScreenUtils.dp2px(10)) {
+        if (w1 + w2 > itemWidth - ScreenUtils.dp2px(10)) {
             holder.getView(R.id.llCoupon2).setVisibility(View.GONE);
         }
-        if ( w1 > itemWidth- ScreenUtils.dp2px(10)) {
+        if (w1 > itemWidth - ScreenUtils.dp2px(10)) {
             holder.getView(R.id.llCoupon1).setVisibility(View.GONE);
         }
 
     }
+
     private ArrayList<GoodsListItemBean.GoodsCouponItemBean> fixCouponData(GoodModuleDataBean.ListObj data) {
         ArrayList<GoodsListItemBean.GoodsCouponItemBean> couponList = new ArrayList<>();
         int count = 2;//最多显示2张券
