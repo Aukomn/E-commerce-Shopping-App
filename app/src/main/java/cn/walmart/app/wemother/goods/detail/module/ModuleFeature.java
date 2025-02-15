@@ -3,6 +3,7 @@ package cn.walmart.app.wemother.goods.detail.module;
 import android.text.TextUtils;
 import android.view.View;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.LinearLayout;
 
 import java.util.List;
@@ -32,9 +33,7 @@ public class ModuleFeature {
         viewModel.goodsFeature.observe(fragment, it -> {
             showWeb();
         });
-        viewModel.productInfoVO.observe(fragment, it -> {
-            showWeb();
-        });
+
     }
 
     private void showWeb() {
@@ -42,7 +41,7 @@ public class ModuleFeature {
 
         binding.webFeatureLayout.removeAllViews();
         List<String> goodsFeature = viewModel.goodsFeature.getValue();
-        StringBuilder builder = new StringBuilder("<head><style>img{max-width: 100%; width:auto; height: auto;} div{text-align: center; width: 100%; word-wrap: break-word;}</style></head>");
+        StringBuilder builder = new StringBuilder("<head><style>img{max-width: 100%; width:100%; height: auto;} div{text-align: center; width: 100%; word-wrap: break-word;}</style></head>");
 
         if (goodsFeature == null || goodsFeature.isEmpty()) {
             binding.groupGoodsFeature.setVisibility(View.GONE);
@@ -52,7 +51,7 @@ public class ModuleFeature {
                 if (!content.contains("<p>") && !content.contains("<img>") && (content.contains(".jpg") || content.contains(".png") || content.contains(".jpeg"))) {
                     builder.append(String.format(Locale.getDefault(), "<img src='%s' />", content));
                 } else {
-                    builder.append(content.replaceAll("<p>", "").replaceAll("</p>", ""));
+                    builder.append(content);
                 }
                 builder.append("<br/>");
             }
@@ -74,6 +73,26 @@ public class ModuleFeature {
         }
         if (binding.groupGoodsFeature.getVisibility() == View.VISIBLE) {
             WebView webView = new WebView(fragment.getContext());
+            webView.setWebViewClient(new WebViewClient() {
+                @Override
+                public void onPageFinished(WebView view, String url) {
+                    super.onPageFinished(view, url);
+                    // 注入 JavaScript 代码控制图片最小高度
+                    int minHeight = 50; // 最小高度，单位为像素
+                    String js = "javascript:(function() {" +
+                            "var images = document.getElementsByTagName('img');" +
+                            "for (var i = 0; i < images.length; i++) {" +
+                            "    if (images[i].height < " + minHeight + ") {" +
+                            "        images[i].height = " + minHeight + ";" +
+                            "        ImageLoader.loadImage(images[i].src);" +
+                            "    }" +
+                            "}" +
+                            "})()";
+
+                    webView.loadUrl(js);
+                }
+            });
+
             webView.loadDataWithBaseURL(null, builder.toString(), "text/html", "UTF-8", null);
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -1);
             webView.setLayoutParams(params);
