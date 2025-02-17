@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/homeEmptyView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <ImageView
+        android:id="@+id/ivLocationIconBlack"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="10dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/home_location_black"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <TextView
+        android:id="@+id/tvLocationName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="2dp"
+        android:ellipsize="end"
+        android:maxWidth="180dp"
+        android:maxLines="1"
+        android:text="@string/home_location_default_name"
+        android:textColor="@color/color_111314"
+        android:textSize="16dp"
+        app:layout_constraintBottom_toBottomOf="@id/ivLocationIconBlack"
+        app:layout_constraintStart_toEndOf="@id/ivLocationIconBlack"
+        app:layout_constraintTop_toTopOf="@id/ivLocationIconBlack" />
+
+    <ImageView
+        android:id="@+id/ivArrowDown"
+        android:layout_width="10dp"
+        android:layout_height="12dp"
+        android:layout_gravity="center"
+        android:layout_marginStart="@dimen/dp_4"
+        android:contentDescription="@string/app_name"
+        android:src="@mipmap/arrow_down_black"
+        app:layout_constraintBottom_toBottomOf="@id/tvLocationName"
+        app:layout_constraintStart_toEndOf="@id/tvLocationName"
+        app:layout_constraintTop_toTopOf="@id/tvLocationName" />
+
+    <View
+        android:id="@+id/viewLocationAddress"
+        android:layout_width="@dimen/dp_0"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="@id/tvLocationName"
+        app:layout_constraintEnd_toEndOf="@id/ivArrowDown"
+        app:layout_constraintStart_toStartOf="@id/ivLocationIconBlack"
+        app:layout_constraintTop_toTopOf="@id/tvLocationName" />
+
+    <ImageView
+        android:id="@+id/ivLocationMessage"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="16dp"
+        android:contentDescription="@string/app_name"
+        android:src="@mipmap/iv_message_black"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <cn.walmart.app.wemwidget.BadgeValueTextView
+        android:id="@+id/tvMessageBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/dp_13"
+        android:layout_marginBottom="@dimen/dp_13"
+        android:background="@color/color_ff1621"
+        android:textColor="@color/color_white"
+        android:textSize="@dimen/dp_10"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/ivLocationMessage"
+        app:layout_constraintStart_toStartOf="@id/ivLocationMessage"
+        tools:visibility="visible" />
+
+    <ImageView
+        android:id="@+id/ivEmptyImage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@mipmap/img_empty_not_found"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/tvRegret"/>
+
+    <TextView
+        android:id="@+id/tvRegret"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_8"
+        android:gravity="center"
+        android:text="当前地址无法服务"
+        android:textColor="@color/color_111314"
+        android:textSize="@dimen/sp_16"
+        tools:visibility="visible"
+        app:layout_constraintTop_toBottomOf="@id/ivEmptyImage"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/tvEmptyDescription"/>
+
+    <TextView
+        android:id="@+id/tvEmptyDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_4"
+        android:gravity="center"
+        android:text="换个地址看看"
+        android:textColor="#888E91"
+        android:textSize="@dimen/sp_14"
+        app:layout_constraintTop_toBottomOf="@id/tvRegret"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/btnEmptyAction"/>
+
+    <cn.walmart.app.wemwidget.StateButton
+        android:id="@+id/btnEmptyAction"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/dp_16"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingStart="@dimen/dp_32"
+        android:paddingTop="@dimen/dp_9"
+        android:paddingEnd="@dimen/dp_32"
+        android:paddingBottom="@dimen/dp_9"
+        android:text="切换地址"
+        android:textSize="@dimen/dp_16"
+        app:normalBackgroundColor="@color/white"
+        app:normalStrokeColor="@color/color_c9cdcf"
+        app:normalStrokeWidth="0.5dp"
+        app:normalTextColor="@color/color_111314"
+        app:radius="999dp"
+        tools:visibility="visible"
+        app:layout_constraintTop_toBottomOf="@id/tvEmptyDescription"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

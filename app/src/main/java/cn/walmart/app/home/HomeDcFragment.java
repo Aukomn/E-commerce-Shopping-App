@@ -7,7 +7,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.provider.Settings;
@@ -20,15 +19,13 @@ import android.view.ViewTreeObserver;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.constraintlayout.motion.widget.MotionLayout;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.amap.api.maps2d.model.LatLng;
 import com.azhon.appupdate.config.UpdateConfiguration;
 import com.azhon.appupdate.manager.DownloadManager;
 import com.azhon.appupdate.utils.LogUtil;
@@ -49,7 +46,6 @@ import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.base.launcher.push.PushViewModel;
 import cn.walmart.app.databinding.FragmentHomeDcBinding;
 import cn.walmart.app.home.decoration.DecorationWidget;
-import cn.walmart.app.home.decoration.adapter.CategoryTabAdapter;
 import cn.walmart.app.home.decoration.entity.HomeTabSelectEvent;
 import cn.walmart.app.home.decoration.listener.MotionLayoutTransitionListener;
 import cn.walmart.app.home.decoration.utils.IOThreadUtil;
@@ -170,8 +166,11 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
             if (count > 0) {
                 binding.tvMessageBadge.setVisibility(View.VISIBLE);
                 binding.tvMessageBadge.setText(String.valueOf(count));
+                binding.clHomeEmpty.tvMessageBadge.setVisibility(View.VISIBLE);
+                binding.clHomeEmpty.tvMessageBadge.setText(String.valueOf(count));
             } else {
                 binding.tvMessageBadge.setVisibility(View.GONE);
+                binding.clHomeEmpty.tvMessageBadge.setVisibility(View.GONE);
             }
         });
         viewModel.upgradeBean.observe(this, result -> {
@@ -189,9 +188,12 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
             }
         });
     }
+
     private int topHeightMin = 0;
     private int topHeightMax = 0;
+
     private void initView() {
+        binding.clHomeEmpty.homeEmptyView.setVisibility(View.GONE);
         decorationWidget = new DecorationWidget(this, binding.decorationWidget);
         binding.motionLayout.setTransitionListener(new MotionLayoutTransitionListener() {
             @Override
@@ -205,15 +207,15 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
             }
         });
         binding.topBg.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-            topHeightMax = Math.max(topHeightMax,bottom);
-            if (topHeightMin == 0){
+            topHeightMax = Math.max(topHeightMax, bottom);
+            if (topHeightMin == 0) {
                 topHeightMin = topHeightMax;
             }
-            topHeightMin = Math.min(topHeightMin,bottom);
+            topHeightMin = Math.min(topHeightMin, bottom);
             //Log.e("decoration", topHeightMax+"--onScrolled: "+ bottom+"--"+topHeightMin+"--"+oldBottom);
-            if (bottom == topHeightMin){
+            if (bottom == topHeightMin) {
                 binding.decorationWidget.refreshLayout.setEnableRefresh(false);
-            }else if (bottom == topHeightMax){
+            } else if (bottom == topHeightMax) {
                 binding.decorationWidget.refreshLayout.setEnableRefresh(true);
             }
         });
@@ -231,6 +233,21 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
         });
         binding.rlNewLocation.tvLocationOpen.setOnClickListener(v -> {
             locationDialog();
+        });
+        binding.clHomeEmpty.viewLocationAddress.setOnClickListener(v->{
+            ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
+        });
+        binding.clHomeEmpty.btnEmptyAction.setOnClickListener(v->{
+            ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
+        });
+        binding.clHomeEmpty.ivLocationMessage.setOnClickListener(v->{
+            //跳转到消息中心
+            AccountHelper.getInstance().doLoginIfNeed(null, (currentFragment) -> {
+                ((SupportFragment) getParentFragment()).start(new MsgCentreFragment());
+            });
+        });
+        binding.clHomeEmpty.homeEmptyView.setOnClickListener(v->{
+
         });
         binding.rlNewLocation.locationViewClose.setOnClickListener(v -> {
             if (binding.rlNewLocation.rlLocationView.getVisibility() == View.VISIBLE) {
@@ -253,9 +270,14 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
             binding.motionLayout.setBackgroundColor(Color.parseColor(bgColor));
         });
         decorationWidget.getViewModel().engineDecorationList.observe(this, list -> {
-            if (list.isEmpty()) return;
-            isInitOver = true;
-            hideSkeletonScreen();
+            if (list.isEmpty()) {
+                binding.motionLayout.transitionToEnd();
+                binding.clHomeEmpty.homeEmptyView.setVisibility(View.VISIBLE);
+            }else {
+                binding.clHomeEmpty.homeEmptyView.setVisibility(View.GONE);
+                isInitOver = true;
+                hideSkeletonScreen();
+            }
         });
     }
 
@@ -289,7 +311,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 .titleBar(binding.flTitleBar)
                 .statusBarDarkFont(statusBarDarkFont)
                 .init();
-        IOThreadUtil.runIOThread(()->BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), null));
+        IOThreadUtil.runIOThread(() -> BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), null));
         if (locationEnable() && isInitOver && !requestLocationStepStart) {
             startLocationByEnable();
         }
@@ -303,7 +325,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
-        IOThreadUtil.runIOThread(()->BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), null));
+        IOThreadUtil.runIOThread(() -> BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), null));
     }
 
     @Override
@@ -320,6 +342,15 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
      * 获取/切换地址后，才可以请求首页组件和送达时间
      */
     private void requestHomeData() {
+        String positioner = ShareInfo.getInstance().getPositioner();
+        LatLng latLng = ShareInfo.getInstance().getLatLng();
+        String cityCode = ShareInfo.getInstance().getCityCode();
+        String areaCode = ShareInfo.getInstance().getAreaCode();
+        if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
+            binding.motionLayout.transitionToEnd();
+            binding.clHomeEmpty.homeEmptyView.setVisibility(View.VISIBLE);
+            return;
+        }
         decorationWidget.onRefreshView();
     }
 
@@ -564,6 +595,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
         if (event.getType() == AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS) {
             binding.tvLocationName.setText(R.string.str_locating);
             binding.tvLocationName.setText(ShareInfo.getInstance().getAddress());
+            binding.clHomeEmpty.tvLocationName.setText(ShareInfo.getInstance().getAddress());
             viewModel.requestDeliveryTime();
             viewModel.requestUnreadMsgCount();
             setRlNewLocationVisible();
@@ -590,16 +622,18 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
     public void onUserInfoSaved(UserInfoSavedEvent event) {
         mPushViewModel.bindUser(this);
     }
+
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onNetWorkConnect(NetworkEvent event) {
-        Log.e("network---", event.isOld()+"onNetWorkConnect: 网络发生变化了"+event.isNow() );
-        if (!isInitOver && !event.isOld() && event.isNow()){//old  为false ，now 为true  代表无网到有网 这时候更新接口
+        Log.e("network---", event.isOld() + "onNetWorkConnect: 网络发生变化了" + event.isNow());
+        if (!isInitOver && !event.isOld() && event.isNow()) {//old  为false ，now 为true  代表无网到有网 这时候更新接口
             homePageLocation();
         }
     }
+
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void clickTabScrollTop(HomeTabSelectEvent event) {
-        if (event.getType() == 2 && event.getV() != null){
+        if (event.getType() == 2 && event.getV() != null) {
             binding.motionLayout.transitionToEnd();
             int[] location = new int[2];
             event.getV().getLocationOnScreen(location);
@@ -607,7 +641,9 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
                 @Override
                 public void onGlobalLayout() {
                     binding.decorationWidget.recyclerView.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                    binding.decorationWidget.recyclerView.scrollBy(0,location[1] - event.getV().getMeasuredHeight());
+                    new Handler().postDelayed(() ->
+                            binding.decorationWidget.recyclerView.smoothScrollBy(0, location[1] - event.getV().getMeasuredHeight()),
+                            500);
                 }
             });*/
 
