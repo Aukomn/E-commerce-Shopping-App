@@ -271,7 +271,8 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
             if (list.isEmpty()) {
                 binding.motionLayout.transitionToEnd();
                 binding.clHomeEmpty.homeEmptyView.setVisibility(View.VISIBLE);
-            } else {
+            }else {
+                binding.motionLayout.transitionToStart();
                 binding.clHomeEmpty.homeEmptyView.setVisibility(View.GONE);
                 isInitOver = true;
                 hideSkeletonScreen();

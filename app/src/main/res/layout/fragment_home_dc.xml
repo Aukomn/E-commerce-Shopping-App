@@ -228,7 +228,7 @@
         layout="@layout/layout_home_empty_view"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_0"
-        android:visibility="visible"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/fl_title_bar"/>
 </androidx.constraintlayout.motion.widget.MotionLayout>
