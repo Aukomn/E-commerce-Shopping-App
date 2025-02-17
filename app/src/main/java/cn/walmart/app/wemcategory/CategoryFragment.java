@@ -431,7 +431,7 @@ public class CategoryFragment extends BaseFragment {
         binding.rvCategory.addItemDecoration(
                 new VerticalDividerItemDecoration.Builder(getContext())
                         .color(Color.TRANSPARENT)
-                        .size(getResources().getDimensionPixelSize(R.dimen.dp_2))
+                        .size(getResources().getDimensionPixelSize(R.dimen.dp_1))
                         .showFirstDivider()
                         .showLastDivider()
                         .build()
