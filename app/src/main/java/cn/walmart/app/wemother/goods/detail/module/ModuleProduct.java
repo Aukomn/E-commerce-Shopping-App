@@ -75,7 +75,6 @@ import cn.walmart.app.wemutil.MoneyTextUtils;
 import cn.walmart.app.wemutil.PriceTextUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ThreadUtil;
-import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.listener.OnSimplePageChangeListener;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -499,7 +498,7 @@ public class ModuleProduct {
                 Standard item = ((Standard) baseQuickAdapter.getData().get(position));
                 String errorToast = viewModel.standardUI.getValue().showErrorToast(item);
                 if (errorToast != null) {
-                    ToastUtil.alertCenter(view.getContext(), errorToast);
+//                    ToastUtil.alertCenter(view.getContext(), errorToast);
                 }
                 if (item.isCheck()) return;
 //                if (item.isStockZero()) return;

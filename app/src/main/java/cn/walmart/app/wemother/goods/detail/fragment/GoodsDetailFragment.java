@@ -51,6 +51,7 @@ import cn.walmart.app.wemother.goods.detail.widget.StandardBottomSheet;
 import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemother.login.LoginActivity;
 import cn.walmart.app.wemutil.AddToCartAnimator;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
@@ -206,11 +207,14 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 
             if (it.canSale != null && it.canSale == 0) {
                 binding.btnAddCart.setEnabled(false);
+                binding.btnAddCart.setCanShow(false);
                 binding.btnAddCart.setText("商品已下架");
             } else if (it.stockNum != null && it.stockNum == 0) {
-                binding.btnAddCart.setEnabled(false);
+                binding.btnAddCart.setEnabled(true);
+                binding.btnAddCart.setCanShow(false);
                 binding.btnAddCart.setText("商品补货中");
             } else {
+                binding.btnAddCart.setCanShow(true);
                 binding.btnAddCart.setEnabled(true);
                 binding.btnAddCart.setText("加入购物车");
             }
@@ -344,6 +348,12 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         });
         binding.fab.setOnClickListener(v -> binding.nestedScrollView.smoothScrollTo(0, productTop));
         binding.btnAddCart.setOnClickListener(v -> {
+
+            if (!binding.btnAddCart.isCanShow()){
+                ToastUtil.alertCenter(getContext(), "商品补货中");
+                return;
+            }
+
             if (AccountHelper.getInstance().isLogin()) {
                 if (viewModel.standardUI.getValue() != null) {
                     StandardBottomSheet bottomSheet = new StandardBottomSheet(viewModel);
