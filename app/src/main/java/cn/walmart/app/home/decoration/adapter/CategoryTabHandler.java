@@ -2,8 +2,9 @@ package cn.walmart.app.home.decoration.adapter;
 
 import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_TABS;
 
-import android.util.Log;
 import android.view.View;
+
+import android.util.Pair;
 
 import com.chad.library.adapter4.BaseQuickAdapter;
 
@@ -14,7 +15,6 @@ import org.greenrobot.eventbus.ThreadMode;
 import java.util.List;
 
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.home.decoration.base.DecorationBaseInterFace;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.entity.HomeTabSelectEvent;
@@ -22,9 +22,6 @@ import cn.walmart.app.home.decoration.utils.IOThreadUtil;
 import cn.walmart.app.home.decoration.DecorationViewModel;
 import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemmodel.ShareInfo;
-import cn.walmart.app.wemmodel.event.TabSelectEvent;
-import cn.walmart.app.wemutil.network.NetworkEvent;
-import cn.walmart.app.wemwidget.AllkindTabsPopuWinsow;
 
 public class CategoryTabHandler {
     private BaseQuickAdapter<?, ?> serviceAdapter;
@@ -46,8 +43,18 @@ public class CategoryTabHandler {
         adapter.setLister(new DecorationBaseInterFace() {
             @Override
             public void setClickListener(View view, Object item, int position) {
+                if (position == -2){
+                    mViewModel.engineTabsTop.postValue((Pair<List<ThreeColumnsTitle>,String>)item);
+                    return;
+                }
                 if (position == -1){
                     mViewModel.engineTabsList.postValue((List<ThreeColumnsTitle>)item);
+                    /*if (mViewModel.engineTabsTop.getValue() == null){
+                        mViewModel.engineTabsTop.postValue(new Pair<>((List<ThreeColumnsTitle>)item,""));
+                    }else {
+                        mViewModel.engineTabsTop.getValue().first.clear();
+                        mViewModel.engineTabsTop.getValue().first.addAll((List<ThreeColumnsTitle>)item);
+                    }*/
                 }else {
                     if (item instanceof ThreeColumnsTitle){
                         mViewModel.engineGoodsStyle.put(((ThreeColumnsTitle) item).getModuleId(),((ThreeColumnsTitle) item).getTemplateVariableBean());

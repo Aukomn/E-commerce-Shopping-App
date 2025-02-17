@@ -36,6 +36,11 @@
 
     </com.scwang.smart.refresh.layout.SmartRefreshLayout>
     <include
+        android:id="@+id/allKindTabsTop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        layout="@layout/wem_widgets_tabs_top"/>
+    <include
         android:id="@+id/allKindTabs"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

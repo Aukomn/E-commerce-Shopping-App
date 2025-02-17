@@ -73,9 +73,9 @@ public class CustomerNewTryBuyGoodsAdapter extends BaseQuickAdapter<GoodModuleDa
 
         if (item.getPicRadius() > 0) {
             RequestOptions options = new RequestOptions().transform(new RoundedCorners(item.getPicRadius()));
-            Glide.with(mContext).applyDefaultRequestOptions(options).load(AppCommonValueUtils.smallImageUrl(goodsUrl)).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
+            Glide.with(mContext).applyDefaultRequestOptions(options).load(AppCommonValueUtils.smallWebpImageUrl(goodsUrl)).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
         } else {
-            Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(goodsUrl)).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
+            Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(goodsUrl)).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
         }
         ImageView ivAddCart = holder.getView(R.id.ivAddBack);
         if (!TextUtils.isEmpty(item.getAddButtonColor())) {
