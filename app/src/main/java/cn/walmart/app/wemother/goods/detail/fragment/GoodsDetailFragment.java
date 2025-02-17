@@ -15,6 +15,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.core.widget.NestedScrollView;
+import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.tabs.TabLayout;
@@ -26,6 +27,7 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
+import java.util.List;
 import java.util.Objects;
 
 import cn.walmart.app.R;
@@ -53,6 +55,7 @@ import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstant;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.network.NetworkEvent;
+import me.yokeyword.fragmentation.ISupportFragment;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class GoodsDetailFragment extends HyperBaseFragment {
@@ -69,11 +72,36 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     private boolean hasUpc;
 
     public static void startFragment(SupportFragment supportFragment, String goodsId) {
-        GoodsDetailFragment fragment = new GoodsDetailFragment();
-        Bundle bundle = new Bundle();
-        bundle.putString("goodsId", goodsId);
-        fragment.setArguments(bundle);
-        supportFragment.start(fragment);
+
+        List<Fragment> list = supportFragment.getFragmentManager().getFragments();
+        Fragment fragment1 = null;
+        if (list == null) {
+            GoodsDetailFragment fragment = new GoodsDetailFragment();
+            Bundle bundle = new Bundle();
+            bundle.putString("goodsId", goodsId);
+            fragment.setArguments(bundle);
+            supportFragment.start(fragment);
+        } else {
+            for (int i = list.size() - 1; i >= 0; i--) {
+
+                if (list.get(i) instanceof GoodsDetailFragment) {
+                    fragment1 = list.get(i);
+                    break;
+                }
+            }
+            if (fragment1 == null) {
+                GoodsDetailFragment fragment = new GoodsDetailFragment();
+                Bundle bundle = new Bundle();
+                bundle.putString("goodsId", goodsId);
+                fragment.setArguments(bundle);
+                supportFragment.start(fragment);
+            } else {
+                Bundle bundle = new Bundle();
+                bundle.putString("goodsId", goodsId);
+                fragment1.setArguments(bundle);
+                supportFragment.start((ISupportFragment) fragment1, SINGLETASK);
+            }
+        }
     }
 
     public static SupportFragment newInstance(String goodsId) {
@@ -97,6 +125,14 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         EventBus.getDefault().register(this);
+    }
+
+    @Override
+    public void onNewBundle(Bundle args) {
+        super.onNewBundle(args);
+        if (getArguments() == null)
+            return;
+        viewModel.fetchProductInfo(getArguments().getString("goodsId"));
     }
 
     private SkeletonScreen skeletonScreen;
@@ -338,7 +374,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onAddCartEvent(AddCartSuccessEvent event) {
         binding.viewCartIcon.startAnimation();
-        ParamExt paramExt1= getNewParamExt();
+        ParamExt paramExt1 = getNewParamExt();
         paramExt1.setComponent_id("product_details_add_to_cart");
         paramExt1.setComponent_name("商详页加车");
 
@@ -484,8 +520,8 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onNetWorkConnect(NetworkEvent event) {
-        Log.e("network---", event.isOld()+"onNetWorkConnect: 网络发生变化了"+event.isNow() );
-        if (!event.isOld() && event.isNow()){//old  为false ，now 为true  代表无网到有网 这时候更新接口
+        Log.e("network---", event.isOld() + "onNetWorkConnect: 网络发生变化了" + event.isNow());
+        if (!event.isOld() && event.isNow()) {//old  为false ，now 为true  代表无网到有网 这时候更新接口
             viewModel.refresh.observe(this, it -> viewModel.fetchProductInfo(it));
             viewModel.fetchProductInfo(getGoodsId());
         }
