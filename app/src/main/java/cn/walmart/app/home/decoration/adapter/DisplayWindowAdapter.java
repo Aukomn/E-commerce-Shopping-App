@@ -65,7 +65,7 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
     @Override
     protected void onBindViewHolder(@NonNull EngineViewHolder holder, @Nullable PlatformPageMultiItem item) {
 
-        if (item != null && !item.getEngineList().isEmpty() && item.getEngineList().size() > 4) {
+        if (item != null && item.getEngineList() != null && !item.getEngineList().isEmpty() && item.getEngineList().size() > 4) {
             List<GoodModuleDataBean.ListObj> mGoodsList = (List<GoodModuleDataBean.ListObj>) item.getEngineList();
             ReleasePageBean.ModuleListBean module = item.getModuleListBean();
             TemplateVariableBean temp = module.getTemplateVariable();
