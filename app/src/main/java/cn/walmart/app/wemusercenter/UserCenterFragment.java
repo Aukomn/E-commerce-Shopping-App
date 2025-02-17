@@ -109,6 +109,7 @@ import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.CacheUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.GlideUtils;
+import cn.walmart.app.wemutil.H5WebFragment;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemutil.LogUtils;
 import cn.walmart.app.wemutil.OtfUtil;
@@ -328,11 +329,8 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
 
                 break;
             case R.id.ly_pre_service:
-
                 placementLocationTipsPopup.showPopupWindow();
-//                ServiceDialog serviceDialog = new ServiceDialog(getActivity());
-//                serviceDialog.setBackgroundColor(CornerRound.Top, 12, getResources().getColor(R.color.white));
-//                serviceDialog.show();
+//                ((SupportFragment) getParentFragment()).start(H5WebFragment.getInstance("https://wlmart-imgdata-1258994470.file.myqcloud.com/walmart/kefu/prod/kefu-online-230906.6.html?h5QueryData={%22wid%22:224412160,%22unionid%22:%22owKUrw1bs1FjNkU0Nc0nYhwBIrNs%22,%22nickName%22:%22Frank%22,%22mobile%22:%2215618525807%22,%22avatar%22:%22https://wx.qlogo.cn/mmopen/vi_32/ajNVdqHZLLB61eHw7NjYZYKfXwDdljS3RDpXK5V7IW54d0eEpDaOEbc5c3sD6pibKPAQyw81B7KvrRf6zmN3YEw/132%22,%22identityNameList%22:[%22%E8%80%81%E5%AE%A2%22,%22%E6%96%B0%E4%B8%8B%E5%8D%95%E5%AE%A2%E6%88%B7%22,%2290%E5%A4%A9%E6%96%B0%E5%AE%A2%22,%22%E9%9D%9E%E9%A6%96%E5%8D%95%E7%94%A8%E6%88%B7%22,%22180%E5%A4%A9%E6%96%B0%E5%AE%A2%22,%222%E5%8D%95%E6%96%B0%E5%AE%A2%22],%22createTime%22:%222019-09-20%2023:40:39%22,%22city%22:%22%22}"));
                 break;
             case R.id.clCardView:
                 goToMoneyCardPage();
