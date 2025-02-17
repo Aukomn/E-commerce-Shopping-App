@@ -206,7 +206,7 @@ public class DecorationWidget {
                 mAllKindsAdapter.getData().forEach(item -> item.setCheck(false));
                 bean.setCheck(true);
                 mAllKindsAdapter.notifyDataSetChanged();
-                EventBus.getDefault().post(new HomeTabSelectEvent(selectPos,1));
+                EventBus.getDefault().post(new HomeTabSelectEvent(selectPos, 1));
                 viewModel.loadNewMainListData(String.valueOf(bean.getModuleId()), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner());
                 binding.allKindTabs.layoutAllKinds.setVisibility(View.GONE);
             });

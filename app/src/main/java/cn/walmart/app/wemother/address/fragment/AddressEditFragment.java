@@ -721,7 +721,7 @@ public class AddressEditFragment extends BaseFragment {
         //如果重新选了定位
         if (mAutoAddressBean != null) {
             mAddressInfo.detailAddress = mAutoAddressBean.getTitle() + " " + mAddressDetailET.getText().toString().replaceAll(" ", "");
-            mAddressInfo.exactAddress = mAddressDetailET.getText().toString().replaceAll(" ", "");
+            mAddressInfo.exactAddress = mAddressDetailET.getText().toString();
             mAddressInfo.latitude = mAutoAddressBean.getLatLng().latitude;
             mAddressInfo.longitude = mAutoAddressBean.getLatLng().longitude;
             mAddressInfo.provinceName = mAutoAddressBean.getProvinceName();
