@@ -48,6 +48,7 @@ public class DecorationWidget {
     private DecorationViewModel viewModel;
 
     private DecorationEngine engine;
+    private int tabIndex = -1;
 
     public DecorationWidget(HyperBaseFragment fragment, DecorationWidgetLayoutBinding binding) {
         this.fragment = fragment;
@@ -116,6 +117,9 @@ public class DecorationWidget {
             engine.registerDecorationService(decoration.stream()
                     .map(it -> {
                         boolean isTowColumn = it.getServiceType() == ServiceType.SERVICE_TWO_COLUMN;
+                        if (it.getServiceType() == ServiceType.SERVICE_TABS){
+                            tabIndex = it.getEngineIndex();
+                        }
                         return new DecorationService(it.getServiceType(), isTowColumn ? it.getEngineList() : List.of(it), fragment, viewModel);
                     })
                     .collect(Collectors.toList())
@@ -128,8 +132,6 @@ public class DecorationWidget {
             setAllKindTopTabs(tabs);
         });
     }
-
-    private int scrollH = 0;
 
     private void initView() {
         engine = new DecorationEngine(new DecorationService(fragment, viewModel), getHyperLoadMoreAdapter());
@@ -145,9 +147,10 @@ public class DecorationWidget {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
                 super.onScrolled(recyclerView, dx, dy);
-                scrollH += dy;
-                int homeTabTop = PreferenceUtil.getInt(fragment.getContext(), "homeTabTop", -1);
-                if (homeTabTop > 0 && scrollH >= homeTabTop) {
+                StaggeredGridLayoutManager staggeredGridLayoutManager = (StaggeredGridLayoutManager)binding.recyclerView.getLayoutManager();
+                int[] position = staggeredGridLayoutManager.findFirstVisibleItemPositions(null);
+                Log.e("topTabs1111", "onScrolled: "+"--"+position[0] );
+                if (tabIndex != -1 &&position[0] >= 3){
                     binding.allKindTabsTop.llTabs.setVisibility(View.VISIBLE);
                 }else {
                     binding.allKindTabsTop.llTabs.setVisibility(View.GONE);
@@ -237,8 +240,10 @@ public class DecorationWidget {
                 if (mAllKindsTopAdapter != null) {
                     mAllKindsTopAdapter.notifyDataSetChanged();
                 }
+                viewModel.engineGoodsStyle.put(bean.getModuleId(),bean.getTemplateVariableBean());
                 EventBus.getDefault().post(new HomeTabSelectEvent(selectPos, 1));
                 viewModel.loadNewMainListData(String.valueOf(bean.getModuleId()), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner());
+                EventBus.getDefault().post(new HomeTabSelectEvent(0,2));
                 binding.allKindTabs.layoutAllKinds.setVisibility(View.GONE);
             });
             binding.allKindTabs.ivClose.setOnClickListener(v -> binding.allKindTabs.layoutAllKinds.setVisibility(View.GONE));
@@ -247,7 +252,6 @@ public class DecorationWidget {
             mAllKindsAdapter.setNewData(allCate);
         }
         binding.allKindTabs.layoutAllKinds.setVisibility(View.VISIBLE);
-        binding.allKindTabsTop.llTabs.setVisibility(View.VISIBLE);
     }
 
     private void setAllKindTopTabs(Pair<List<ThreeColumnsTitle>,String> data) {
@@ -270,6 +274,7 @@ public class DecorationWidget {
                 mAllKindsTopAdapter.getData().forEach(item -> item.setCheck(false));
                 bean.setCheck(true);
                 mAllKindsTopAdapter.notifyDataSetChanged();
+                viewModel.engineGoodsStyle.put(bean.getModuleId(),bean.getTemplateVariableBean());
                 EventBus.getDefault().post(new HomeTabSelectEvent(selectPos, 1));
                 smoothScrollToPos(selectPos);
                 viewModel.loadNewMainListData(String.valueOf(bean.getModuleId()), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner());
@@ -277,6 +282,9 @@ public class DecorationWidget {
             topTabsLayoutManager = new CenterLinearLayoutManager(fragment.getContext(), RecyclerView.HORIZONTAL, false);
             binding.allKindTabsTop.rvCategoryFilter.setLayoutManager(topTabsLayoutManager);
             binding.allKindTabsTop.rvCategoryFilter.setAdapter(mAllKindsTopAdapter);
+            binding.allKindTabsTop.ivTabArrow.setOnClickListener(v->{
+                setAllKindTabsWindow(mAllKindsTopAdapter.getData());
+            });
         }else {
             mAllKindsTopAdapter.setNewData(allCate);
         }
@@ -303,6 +311,11 @@ public class DecorationWidget {
                     smoothScrollToPos(i);
                 }
             }
+        }
+        if (binding.allKindTabsTop.llTabs.getVisibility() == View.GONE){
+            StaggeredGridLayoutManager staggeredGridLayoutManager = (StaggeredGridLayoutManager)binding.recyclerView.getLayoutManager();
+            View view1 = staggeredGridLayoutManager.getChildAt(tabIndex);
+            binding.recyclerView.smoothScrollBy(0,view1.getTop());
         }
     }
 

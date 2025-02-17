@@ -20,4 +20,11 @@
         android:paddingBottom="@dimen/dp_12"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:itemCount="12" />
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivTabArrow"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/dp_30"
+        android:layout_gravity="center_vertical"
+        android:paddingHorizontal="@dimen/dp_12"
+        android:src="@mipmap/tab_arrow" />
 </LinearLayout>

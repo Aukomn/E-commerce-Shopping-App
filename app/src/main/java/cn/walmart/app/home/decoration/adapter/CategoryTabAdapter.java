@@ -74,9 +74,9 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
             allCate.add(threeColumnsTitle);
         }
         ivTabArrow.setOnClickListener(v -> {
-            addClickEvent(rvCategoryFilter, mCategoryAdapter.getData(), -1);
+            addClickEvent(llTabs, mCategoryAdapter.getData(), -1);
         });
-        addClickEvent(rvCategoryFilter, new Pair(allCate, pageBgColor), -2);
+        addClickEvent(llTabs, new Pair(allCate, pageBgColor), -2);
         mCategoryAdapter = new CategoryTabItemAdapter(allCate);
         mCategoryAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             ThreeColumnsTitle bean = mCategoryAdapter.getData().get(i);
@@ -84,25 +84,12 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
                 return;
             }
             selectTab(i);
-            addClickEvent(rvCategoryFilter, bean, i);
+            addClickEvent(llTabs, bean, i);
         });
         rvLayoutManager = new CenterLinearLayoutManager(getContext(), RecyclerView.HORIZONTAL, false);
         rvCategoryFilter.setLayoutManager(rvLayoutManager);
         rvCategoryFilter.setAdapter(mCategoryAdapter);
         smoothScrollToPos(defaultTab);
-        PreferenceUtil.putInt(getContext(), "homeTabTop", 0);
-        rvCategoryFilter.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
-            @Override
-            public void onGlobalLayout() {
-                rvCategoryFilter.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                int[] location = new int[2];
-                rvCategoryFilter.getLocationOnScreen(location);
-                int homeTabTop = PreferenceUtil.getInt(getContext(), "homeTabTop", -1);
-                if (homeTabTop <= 0){
-                    PreferenceUtil.putInt(getContext(), "homeTabTop", location[1]);
-                }
-            }
-        });
     }
 
     public void selectTab(int index) {

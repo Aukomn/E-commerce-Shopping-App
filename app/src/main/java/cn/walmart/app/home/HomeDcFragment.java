@@ -636,21 +636,23 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void clickTabScrollTop(HomeTabSelectEvent event) {
-        if (event.getType() == 2 && event.getV() != null) {
+        if (event.getType() == 2) {
             binding.motionLayout.transitionToEnd();
-            int[] location = new int[2];
+            decorationWidget.refreshTopTabs();
+            /*int[] location = new int[2];
             event.getV().getLocationOnScreen(location);
             binding.decorationWidget.recyclerView.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
                 @Override
                 public void onGlobalLayout() {
                     binding.decorationWidget.recyclerView.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                    new Handler().postDelayed(() ->
-                            binding.decorationWidget.recyclerView.smoothScrollBy(0, location[1] - event.getV().getMeasuredHeight()),
-                            500);
-                    decorationWidget.refreshTopTabs();
-                    binding.decorationWidget.allKindTabsTop.llTabs.setVisibility(View.VISIBLE);
+                    new Handler().postDelayed(() ->{
+                                binding.decorationWidget.recyclerView.smoothScrollBy(0, location[1] - event.getV().getMeasuredHeight());
+                                decorationWidget.refreshTopTabs();
+                                binding.decorationWidget.allKindTabsTop.llTabs.setVisibility(View.VISIBLE);
+                            },
+                            300);
                 }
-            });
+            });*/
 
         }
     }
