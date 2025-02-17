@@ -402,8 +402,8 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
                         public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
                             BitmapDrawable drawable = new BitmapDrawable(getContext().getResources(), resource);
                             int h = drawable.getIntrinsicHeight();
-                            int w = drawable.getIntrinsicWidth() * (ScreenUtils.dp2px(15) / h);
-                            drawable.setBounds(0, 0, w, ScreenUtils.dp2px(15));
+                            int w = drawable.getIntrinsicWidth() * (ScreenUtils.dp2px(17) / h);
+                            drawable.setBounds(0, 0, w, ScreenUtils.dp2px(17));
                             ImageSpan imageSpan = new ImageSpan(drawable, ImageSpan.ALIGN_BASELINE);
                             SpannableString imageSpannable = new SpannableString(" ");
                             imageSpannable.setSpan(imageSpan, 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
