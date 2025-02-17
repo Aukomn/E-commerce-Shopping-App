@@ -15,7 +15,6 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -23,7 +22,6 @@ import androidx.constraintlayout.motion.widget.MotionLayout;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.amap.api.maps2d.model.LatLng;
 import com.azhon.appupdate.config.UpdateConfiguration;
@@ -234,19 +232,19 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
         binding.rlNewLocation.tvLocationOpen.setOnClickListener(v -> {
             locationDialog();
         });
-        binding.clHomeEmpty.viewLocationAddress.setOnClickListener(v->{
+        binding.clHomeEmpty.viewLocationAddress.setOnClickListener(v -> {
             ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
         });
-        binding.clHomeEmpty.btnEmptyAction.setOnClickListener(v->{
+        binding.clHomeEmpty.btnEmptyAction.setOnClickListener(v -> {
             ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
         });
-        binding.clHomeEmpty.ivLocationMessage.setOnClickListener(v->{
+        binding.clHomeEmpty.ivLocationMessage.setOnClickListener(v -> {
             //跳转到消息中心
             AccountHelper.getInstance().doLoginIfNeed(null, (currentFragment) -> {
                 ((SupportFragment) getParentFragment()).start(new MsgCentreFragment());
             });
         });
-        binding.clHomeEmpty.homeEmptyView.setOnClickListener(v->{
+        binding.clHomeEmpty.homeEmptyView.setOnClickListener(v -> {
 
         });
         binding.rlNewLocation.locationViewClose.setOnClickListener(v -> {
@@ -273,7 +271,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
             if (list.isEmpty()) {
                 binding.motionLayout.transitionToEnd();
                 binding.clHomeEmpty.homeEmptyView.setVisibility(View.VISIBLE);
-            }else {
+            } else {
                 binding.clHomeEmpty.homeEmptyView.setVisibility(View.GONE);
                 isInitOver = true;
                 hideSkeletonScreen();
@@ -331,7 +329,10 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        decorationWidget.onDestroyView();
+        if (decorationWidget != null) {
+            decorationWidget.onDestroyView();
+            decorationWidget = null;
+        }
         binding = null;
         if (EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().unregister(this);
