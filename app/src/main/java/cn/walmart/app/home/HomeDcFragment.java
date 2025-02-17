@@ -15,6 +15,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -639,15 +640,17 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
             binding.motionLayout.transitionToEnd();
             int[] location = new int[2];
             event.getV().getLocationOnScreen(location);
-            /*binding.decorationWidget.recyclerView.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            binding.decorationWidget.recyclerView.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
                 @Override
                 public void onGlobalLayout() {
                     binding.decorationWidget.recyclerView.getViewTreeObserver().removeOnGlobalLayoutListener(this);
                     new Handler().postDelayed(() ->
                             binding.decorationWidget.recyclerView.smoothScrollBy(0, location[1] - event.getV().getMeasuredHeight()),
                             500);
+                    decorationWidget.refreshTopTabs();
+                    binding.decorationWidget.allKindTabsTop.llTabs.setVisibility(View.VISIBLE);
                 }
-            });*/
+            });
 
         }
     }

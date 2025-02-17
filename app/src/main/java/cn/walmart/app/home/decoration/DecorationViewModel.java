@@ -60,6 +60,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListLoad = new MutableLiveData<>();
     public final MutableLiveData<List<PlatformPageMultiItem>> engineDecorationList = new MutableLiveData<>();
     public final MutableLiveData<List<ThreeColumnsTitle>> engineTabsList = new MutableLiveData<>();
+    public final MutableLiveData<Pair<List<ThreeColumnsTitle>, String>> engineTabsTop = new MutableLiveData();
     public final Map<Long,TemplateVariableBean> engineGoodsStyle = new HashMap<>();//所有的商品瀑布流对应的样式数据
 
     public DecorationViewModel() {
