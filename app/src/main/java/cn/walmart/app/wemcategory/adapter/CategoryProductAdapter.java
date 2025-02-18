@@ -488,7 +488,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         }
         CategoryProductEntity.ScriptsDTO tag = findTag(item.scripts, 4);
         if (tag != null && tag.scriptIconUrl != null) {
-            Glide.with(mContext).load(tag.scriptIconUrl).into(imageView);
+            Glide.with(mContext).load(tag.scriptIconUrl).apply(RequestOptions.fitCenterTransform()).into(imageView);
             imageView.setVisibility(View.VISIBLE);
             return;
         }

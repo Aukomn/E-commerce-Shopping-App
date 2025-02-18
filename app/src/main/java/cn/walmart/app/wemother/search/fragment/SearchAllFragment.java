@@ -85,6 +85,7 @@ import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemwidget.BadgeValueTextView;
+import cn.walmart.app.wemwidget.recyclerview.CategoryRefreshNextFooter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -617,6 +618,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             }
         });
         refreshLayout.setEnableRefresh(false);
+        refreshLayout.setRefreshFooter(new CategoryRefreshNextFooter(getContext()));
         refreshLayout.setOnLoadMoreListener(this);
 
         //监听滑动的距离，判断"滑动到顶部"的按钮是否显示
@@ -665,13 +667,13 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                         count = staggeredGridLayoutManager.findFirstVisibleItemPositions(count);
                         firstVisibleItemPosition = findMax(count);
                     }
-                    if (firstVisibleItemPosition < searchResultCount + 1) {
-                        overall_choice_title_search.setVisibility(View.VISIBLE);
-                        overall_choice_title_guess_like.setVisibility(View.GONE);
-                    } else {
-                        overall_choice_title_search.setVisibility(View.GONE);
-                        overall_choice_title_guess_like.setVisibility(View.VISIBLE);
-                    }
+//                    if (firstVisibleItemPosition < searchResultCount + 1) {
+//                        overall_choice_title_search.setVisibility(View.VISIBLE);
+//                        overall_choice_title_guess_like.setVisibility(View.GONE);
+//                    } else {
+//                        overall_choice_title_search.setVisibility(View.GONE);
+//                        overall_choice_title_guess_like.setVisibility(View.VISIBLE);
+//                    }
 
                 } catch (Exception e) {
                     e.printStackTrace();
