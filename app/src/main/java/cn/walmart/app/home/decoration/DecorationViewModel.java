@@ -3,6 +3,7 @@ package cn.walmart.app.home.decoration;
 import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.Pair;
+import android.view.View;
 
 import androidx.lifecycle.MutableLiveData;
 

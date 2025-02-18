@@ -47,25 +47,19 @@ public class CategoryTabHandler {
                     mViewModel.engineTabsTop.postValue((Pair<List<ThreeColumnsTitle>,String>)item);
                     return;
                 }
-                if (position == -1){
+                if (position == -1){//显示全部
                     mViewModel.engineTabsList.postValue((List<ThreeColumnsTitle>)item);
-                    /*if (mViewModel.engineTabsTop.getValue() == null){
-                        mViewModel.engineTabsTop.postValue(new Pair<>((List<ThreeColumnsTitle>)item,""));
-                    }else {
-                        mViewModel.engineTabsTop.getValue().first.clear();
-                        mViewModel.engineTabsTop.getValue().first.addAll((List<ThreeColumnsTitle>)item);
-                    }*/
-                }else {
+                }else {//item点击
                     if (item instanceof ThreeColumnsTitle){
                         mViewModel.engineGoodsStyle.put(((ThreeColumnsTitle) item).getModuleId(),((ThreeColumnsTitle) item).getTemplateVariableBean());
                         IOThreadUtil.runIOThread(()-> mViewModel.loadNewMainListData(String.valueOf(((ThreeColumnsTitle) item).getModuleId()),
                                 ShareInfo.getInstance().getAreaCode(),
                                 ShareInfo.getInstance().getPositioner()));
                     }
+                    HomeTabSelectEvent event = new HomeTabSelectEvent(position,2);
+                    //event.setV(view);
+                    EventBus.getDefault().post(event);
                 }
-                HomeTabSelectEvent event = new HomeTabSelectEvent(position,2);
-                event.setV(view);
-                EventBus.getDefault().post(event);
             }
 
             @Override
