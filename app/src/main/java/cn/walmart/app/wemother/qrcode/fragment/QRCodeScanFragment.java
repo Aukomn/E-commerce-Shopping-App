@@ -29,17 +29,25 @@ import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 
+import java.io.UnsupportedEncodingException;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Hashtable;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.fragment.ScanFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.home.FloorDcFragment;
 import cn.walmart.app.wemother.CmsFormatFragment;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemother.group.bean.ZiTiScanResult;
@@ -81,6 +89,7 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
     public static final int TYPE_UNKNOWN = 0;
     public static final int TYPE_WULIU = 6;
     public static final int TYPE_OTHER = 7;
+    public static final int TYPE_PREVIEW = 8;
 
     /**
      * 商品详情
@@ -121,6 +130,12 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
 
     private BaseFragment mFragment;
 
+    /**
+     * 营销页和首页预览
+     */
+    public static final String TYPE_PAGE_Floor= "marketing.html";
+    public static final String TYPE_PAGE_HOME= "index.html";
+
     public QRCodeScanFragment setBaseFragment(BaseFragment mFragment){
         this.mFragment = mFragment;
         return this;
@@ -151,6 +166,12 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
             mScanBackgroundView.setScanType(scanType);
         }
         mOnScanResultListener = getExtraParcelableFromBundle(EXTRA_CALLBACK);
+        ImmersionBar.with(this)
+                .titleBarMarginTop(R.id.nav)
+                .autoDarkModeEnable(false)
+                .statusBarColor(R.color.color_transparent)
+                .keyboardMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN)
+                .init();
     }
 
     @Override
@@ -163,6 +184,7 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
                 //.keyboardEnable(true)
                 .keyboardMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN)
                 .init();
+        resumeCamera();
     }
 
     @Override
@@ -214,6 +236,10 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
 
         album_select = mContainer.findViewById(R.id.album_select);
         album_select.setOnClickListener(this);
+
+        if (getExtraIntFromBundle(EXTRA_SCAN_TYPE, TYPE_UNKNOWN) == TYPE_PREVIEW){
+            mContainer.findViewById(R.id.llOtherAction).setVisibility(View.GONE);
+        }
 
         setShouldActivityResult(true);
 
@@ -323,32 +349,7 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
                 }
                 startGoodsDetailPage(result);
                 return;
-
-
-//            } else if (isUrl(result)) {
-//                if (mOnScanResultListener != null) {
-//                    mOnScanResultListener.onScanResult(TYPE_INNER_URL, result);
-//                }
-//
-//                startWebPage(result);
-//            } else if (!TextUtils.isDigitsOnly(result)) {
-//                if (mOnScanResultListener != null) {
-//                    mOnScanResultListener.onScanResult(TYPE_COUPONS, result);
-//                }
-//
-//                activeCoupon(result);
             }
-//        } else if (scanType == TYPE_COUPONS) {
-//            if (mOnScanResultListener != null) {
-//                mOnScanResultListener.onScanResult(TYPE_COUPONS, result);
-//            }
-//            back();
-////            activeCoupon(result);
-//        } else if (scanType == TYPE_LOGISTICS) {
-//            if (mOnScanResultListener != null) {
-//                mOnScanResultListener.onScanResult(TYPE_LOGISTICS, result);
-//            }
-//            back();
             Toast.makeText(getActivity(), "没有商品", Toast.LENGTH_SHORT).show();
         } else if (scanType == TYPE_WULIU) {
             QRCodeUtils.qrcode = result;
@@ -359,9 +360,23 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
                 pauseCamera();
                 resumeCamera();
             }
+        }else if (result.contains(TYPE_PAGE_Floor)){
+            String id = getPreviewPageId(result);
+            id="2502120000693959";
+            start(FloorDcFragment.newInstance(id));
+        }else if (result.contains(TYPE_PAGE_HOME)){
+            String id = getPreviewPageId(result);
+            start(FloorDcFragment.newInstance(id));
         }
-
-
+    }
+    private String getPreviewPageId(String urlString){
+        String id = "";
+        if (urlString.contains("id=")){
+            String first = urlString.substring(urlString.indexOf("id=")+3);
+            String[] arr = first.split("&");
+            id = arr[0];
+        }
+        return id;
     }
 
     PromptNewPopup promptNewPopup;

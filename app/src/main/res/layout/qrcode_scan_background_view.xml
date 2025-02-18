@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <cn.walmart.app.wemother.qrcode.widget.QRCodeScanBackgroundView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/scan_background"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -48,12 +49,13 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_marginTop="10dp"
-            android:text="请扫收款二维码付款买单"
+            tools:text="请扫收款二维码付款买单"
             android:textColor="@color/white"
             android:textSize="14sp" />
 
 
         <LinearLayout
+            android:id="@+id/llOtherAction"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"

@@ -244,6 +244,8 @@ public class QRCodeScanBackgroundView extends FrameLayout {
         if(tip != null){
             if(scanType == TYPE_OTHER){
                 tip.setText("请扫描券码核销");
+            }else {
+                tip.setText("请扫描");
             }
         }
     }
