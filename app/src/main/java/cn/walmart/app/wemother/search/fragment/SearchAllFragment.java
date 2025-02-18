@@ -667,13 +667,13 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                         count = staggeredGridLayoutManager.findFirstVisibleItemPositions(count);
                         firstVisibleItemPosition = findMax(count);
                     }
-                    if (firstVisibleItemPosition < searchResultCount + 1) {
-                        overall_choice_title_search.setVisibility(View.VISIBLE);
-                        overall_choice_title_guess_like.setVisibility(View.GONE);
-                    } else {
-                        overall_choice_title_search.setVisibility(View.GONE);
-                        overall_choice_title_guess_like.setVisibility(View.VISIBLE);
-                    }
+//                    if (firstVisibleItemPosition < searchResultCount + 1) {
+//                        overall_choice_title_search.setVisibility(View.VISIBLE);
+//                        overall_choice_title_guess_like.setVisibility(View.GONE);
+//                    } else {
+//                        overall_choice_title_search.setVisibility(View.GONE);
+//                        overall_choice_title_guess_like.setVisibility(View.VISIBLE);
+//                    }
 
                 } catch (Exception e) {
                     e.printStackTrace();
