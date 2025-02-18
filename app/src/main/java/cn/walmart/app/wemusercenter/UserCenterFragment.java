@@ -363,7 +363,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
 
-        callServiceTipsTwoPopup = new CallServiceTipsTwoPopup(UserCenterFragment.this);
+        callServiceTipsTwoPopup = new CallServiceTipsTwoPopup(this.getParentFragment());
         smartRefreshLayout.setRefreshFooter(new CategoryRefreshNextFooter(getContext()));
         smartRefreshLayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {
             @Override

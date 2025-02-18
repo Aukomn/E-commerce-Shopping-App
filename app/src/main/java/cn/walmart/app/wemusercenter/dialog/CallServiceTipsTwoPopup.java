@@ -142,7 +142,7 @@ public class CallServiceTipsTwoPopup extends BasePopupWindow implements EasyPerm
                     } catch (JSONException e) {
                         throw new RuntimeException(e);
                     }
-                    ((SupportFragment) context.getParentFragment()).start(H5WebFragment.getInstance("https://h5-qa-happ.walmartmobile.cn/customer_service/index.html?h5QueryData=" + result.toString()));
+                    ((SupportFragment) context).start(H5WebFragment.getInstance("https://h5-qa-happ.walmartmobile.cn/customer_service/index.html?h5QueryData=" + result.toString()));
                     dismiss();
                 } else {
                     // 登录/注册

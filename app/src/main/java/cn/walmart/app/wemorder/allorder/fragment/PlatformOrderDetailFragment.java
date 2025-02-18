@@ -109,6 +109,8 @@ import cn.walmart.app.wemorder.order.platform.bean.ShopMessageDataBean;
 import cn.walmart.app.wemorder.order.platform.dialog.CancelOrderReasonDialog;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemother.pay.bean.PaymentResultPopBean;
+import cn.walmart.app.wemusercenter.UserCenterFragment;
+import cn.walmart.app.wemusercenter.dialog.CallServiceTipsTwoPopup;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.AppUtil;
@@ -590,7 +592,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
                 doDeleteOrder(detailInfo.getOrderCode());
                 break;
             case R.id.iv_kefuBtn://客服
-                ShowCallDialog("1","400-830-1366");
+                callServiceTipsTwoPopup.showPopupWindow();
                 break;
             case R.id.iv_MenDianIcon://省钱卡门店
                 getShopData(ordersList.get(0).getStoreId()+"");
@@ -700,6 +702,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
                 Gravity.CENTER, 0, 0);
     }
     private PopupWindowCall popupWindowCall;
+    private CallServiceTipsTwoPopup callServiceTipsTwoPopup;
     private String phoneCall;
     private void ShowCallDialog(String typetitle,String phone){
         if(popupWindowCall!=null){
@@ -1182,7 +1185,7 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
         codeList = getArguments().getStringArrayList(EXTRA_PACKAGE_CODE_LIST);
         isGroup = getArguments().getBoolean(EXTRA_ORDER_GROUP);
         isJdStore = getArguments().getBoolean(EXTRA_JD_STORE);
-
+        callServiceTipsTwoPopup = new CallServiceTipsTwoPopup(PlatformOrderDetailFragment.this);
         NoScrollLayoutManager layoutManager = new NoScrollLayoutManager(getActivity());
         layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
         tv_goods_list.setLayoutManager(layoutManager);
@@ -2654,6 +2657,9 @@ public class PlatformOrderDetailFragment extends BaseFragment implements EasyPer
     public void onPermissionsDenied(int requestCode, List<String> perms) {
         if(popupWindowCall!=null&&popupWindowCall.isShowing()){
             popupWindowCall.dismiss();
+        }
+        if(callServiceTipsTwoPopup!=null&&callServiceTipsTwoPopup.isShowing()){
+            callServiceTipsTwoPopup.dismiss();
         }
         final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
                                         .with(getView(), "权限被拒绝，请授权后使用")
