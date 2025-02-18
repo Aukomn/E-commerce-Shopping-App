@@ -57,7 +57,6 @@ public class CategoryTabHandler {
                                 ShareInfo.getInstance().getPositioner()));
                     }
                     HomeTabSelectEvent event = new HomeTabSelectEvent(position,2);
-                    //event.setV(view);
                     EventBus.getDefault().post(event);
                 }
             }

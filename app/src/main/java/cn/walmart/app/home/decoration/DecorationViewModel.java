@@ -466,8 +466,12 @@ public class DecorationViewModel extends HyperBaseViewModel {
                             GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean.GoodsCouponItemBean();
                             option.setType(3);
                             option.setId(optionTag.id);
-                            option.setDesc(optionTag.tagDesc);
                             option.setName(optionTag.tagName);
+                            if (TextUtils.isEmpty(optionTag.firstLevelTagDesc)){
+                                option.setDesc(optionTag.tagDesc);
+                            }else {
+                                option.setDesc(optionTag.firstLevelTagDesc);
+                            }
                             couponList.add(option);
                             count++;
                         } else {

@@ -57,6 +57,7 @@ import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemmodel.event.AddressChangeSuccessEvent;
 import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemmodel.event.UserInfoSavedEvent;
+import cn.walmart.app.wemmodel.event.WindowEvent;
 import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemother.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.wemother.address.model.AddressListItem;
@@ -95,6 +96,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
     private static final int REQUEST_CODE_OPEN_GPS = 2;//之后写到公共配置里
     //手动点击关闭定位提醒
     private static final String MANUAL_CLOSE_LOCATION_KEY = "manualCloseLocation";
+    private boolean isVisible = false;
 
     @Nullable
     @Override
@@ -231,6 +233,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
             });
         });
         binding.rlNewLocation.tvLocationOpen.setOnClickListener(v -> {
+            setRlNewLocationVisible();
             locationDialog();
         });
         binding.clHomeEmpty.viewLocationAddress.setOnClickListener(v -> {
@@ -307,6 +310,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
+        isVisible = true;
         ImmersionBar.with(this)
                 .titleBar(binding.flTitleBar)
                 .statusBarDarkFont(statusBarDarkFont)
@@ -325,6 +329,7 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
+        isVisible = false;
         IOThreadUtil.runIOThread(() -> BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), null));
     }
 
@@ -636,24 +641,13 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void clickTabScrollTop(HomeTabSelectEvent event) {
-        if (event.getType() == 2) {
+        if (isVisible && event.getType() == 2) {
             binding.motionLayout.transitionToEnd();
             decorationWidget.refreshTopTabs();
-            /*int[] location = new int[2];
-            event.getV().getLocationOnScreen(location);
-            binding.decorationWidget.recyclerView.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
-                @Override
-                public void onGlobalLayout() {
-                    binding.decorationWidget.recyclerView.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                    new Handler().postDelayed(() ->{
-                                binding.decorationWidget.recyclerView.smoothScrollBy(0, location[1] - event.getV().getMeasuredHeight());
-                                decorationWidget.refreshTopTabs();
-                                binding.decorationWidget.allKindTabsTop.llTabs.setVisibility(View.VISIBLE);
-                            },
-                            300);
-                }
-            });*/
-
         }
+    }
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void clickTabScrollTop(WindowEvent event) {
+        setRlNewLocationVisible();
     }
 }

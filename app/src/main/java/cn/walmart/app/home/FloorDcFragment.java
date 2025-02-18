@@ -14,9 +14,14 @@ import androidx.annotation.Nullable;
 import com.bumptech.glide.Glide;
 import com.gyf.immersionbar.ImmersionBar;
 
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentFloorDcBinding;
 import cn.walmart.app.home.decoration.DecorationWidget;
+import cn.walmart.app.home.decoration.entity.HomeTabSelectEvent;
 import cn.walmart.app.home.decoration.utils.IOThreadUtil;
 import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemutil.ScreenUtils;
@@ -28,6 +33,7 @@ public class FloorDcFragment extends HyperBaseFragment {
     private FragmentFloorDcBinding binding;
 
     private DecorationWidget decorationWidget;
+    boolean isVisible = false;
 
     public static FloorDcFragment newInstance(String id) {
         Bundle args = new Bundle();
@@ -48,6 +54,9 @@ public class FloorDcFragment extends HyperBaseFragment {
 
     @Override
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
+        if (!EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().register(this);
+        }
         initView();
         initContainer();
         initData();
@@ -78,6 +87,7 @@ public class FloorDcFragment extends HyperBaseFragment {
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
+        isVisible = true;
         ImmersionBar.with(this).titleBar(binding.toolbar).statusBarDarkFont(true).init();
         IOThreadUtil.runIOThread(()->BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), null));
     }
@@ -85,6 +95,7 @@ public class FloorDcFragment extends HyperBaseFragment {
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
+        isVisible = false;
         IOThreadUtil.runIOThread(()->BuriedPointUtil.getInstance().addPageLeavePoint(getPath(), null));
     }
 
@@ -96,6 +107,9 @@ public class FloorDcFragment extends HyperBaseFragment {
             decorationWidget = null;
         }
         binding = null;
+        if (EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().unregister(this);
+        }
     }
     @Override
     public Path getPath() {
@@ -109,5 +123,11 @@ public class FloorDcFragment extends HyperBaseFragment {
         path.pageUrl = "cn.walmart.app.home.FloorDcFragment";
         path.referPageUrl = "cn.walmart.app.home.HomeDcFragment";
         return path;
+    }
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void clickTabScrollTop(HomeTabSelectEvent event) {
+        if (isVisible && event.getType() == 2) {
+            decorationWidget.refreshTopTabs();
+        }
     }
 }

@@ -149,8 +149,7 @@ public class DecorationWidget {
                 super.onScrolled(recyclerView, dx, dy);
                 StaggeredGridLayoutManager staggeredGridLayoutManager = (StaggeredGridLayoutManager)binding.recyclerView.getLayoutManager();
                 int[] position = staggeredGridLayoutManager.findFirstVisibleItemPositions(null);
-                Log.e("topTabs1111", "onScrolled: "+"--"+position[0] );
-                if (tabIndex != -1 &&position[0] >= 3){
+                if (tabIndex != -1 &&position[0] >= tabIndex){
                     binding.allKindTabsTop.llTabs.setVisibility(View.VISIBLE);
                 }else {
                     binding.allKindTabsTop.llTabs.setVisibility(View.GONE);
@@ -298,8 +297,7 @@ public class DecorationWidget {
     private void smoothScrollToPos(int pos) {
         if (binding.allKindTabsTop.rvCategoryFilter != null && pos != RecyclerView.NO_POSITION) {
             new Handler().postDelayed(
-                    () ->
-                            topTabsLayoutManager.smoothScrollToPosition(binding.allKindTabsTop.rvCategoryFilter, new RecyclerView.State(), pos),
+                    () -> topTabsLayoutManager.smoothScrollToPosition(binding.allKindTabsTop.rvCategoryFilter, new RecyclerView.State(), pos),
                     500);
         }
     }
