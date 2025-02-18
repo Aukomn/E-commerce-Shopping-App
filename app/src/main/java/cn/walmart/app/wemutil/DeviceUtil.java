@@ -96,13 +96,13 @@ public class DeviceUtil {
         String deviceId = "";
         if (context != null && context.getContentResolver() != null) {
             deviceId = Settings.Secure.getString(context.getContentResolver(), Settings.Secure.ANDROID_ID);
-        }
-        if (TextUtils.isEmpty(deviceId)) {
-            SharedPreferences sp = context.getSharedPreferences("SHARE_NAME", Context.MODE_PRIVATE);
-            deviceId = sp.getString(deviceIdKey, "");
             if (TextUtils.isEmpty(deviceId)) {
-                deviceId = UUID.randomUUID().toString().replace("-", "");
-                sp.edit().putString(deviceIdKey, deviceId).commit();
+                SharedPreferences sp = context.getSharedPreferences("SHARE_NAME", Context.MODE_PRIVATE);
+                deviceId = sp.getString(deviceIdKey, "");
+                if (TextUtils.isEmpty(deviceId)) {
+                    deviceId = UUID.randomUUID().toString().replace("-", "");
+                    sp.edit().putString(deviceIdKey, deviceId).commit();
+                }
             }
         }
         return deviceId;
