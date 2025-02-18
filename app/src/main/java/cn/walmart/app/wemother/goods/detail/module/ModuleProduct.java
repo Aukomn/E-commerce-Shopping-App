@@ -214,13 +214,13 @@ public class ModuleProduct {
             BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list, this::videoFullWindows, isMiddle);
             banner.setAdapter(adapter);
 
-            for (GoodsBannerBean goodsBannerBean : goodsBannerBeanList) {
-                if (goodsBannerBean.type != 7 && goodsBannerBean.type != 4) {
-                    Glide.with(fragment.getContext())
-                            .load(isMiddle ? goodsBannerBean.url600 : goodsBannerBean.url300)
-                            .preload();
-                }
-            }
+//            for (GoodsBannerBean goodsBannerBean : goodsBannerBeanList) {
+//                if (goodsBannerBean.type != 7 && goodsBannerBean.type != 4) {
+//                    Glide.with(fragment.getContext())
+//                            .load(isMiddle ? goodsBannerBean.url600 : goodsBannerBean.url300)
+//                            .preload();
+//                }
+//            }
 
             for (GoodsBannerBean goodsBannerBean : goodsBannerBeanList) {
                 if (goodsBannerBean.type != 7 && goodsBannerBean.type != 4) {

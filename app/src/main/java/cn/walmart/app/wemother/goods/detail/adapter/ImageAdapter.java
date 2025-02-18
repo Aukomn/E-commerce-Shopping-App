@@ -35,18 +35,18 @@ public class ImageAdapter extends RecyclerView.Adapter<ImageAdapter.ImageViewHol
     @Override
     public void onBindViewHolder(@NonNull ImageViewHolder holder, int position) {
 
-        if (smallImageUrls != null) {
+//        if (smallImageUrls != null) {
+//            Glide.with(holder.itemView.getContext())
+//                    .load(imageUrls.get(position))
+//                    .thumbnail(Glide.with(holder.itemView.getContext())
+//                            .load(smallImageUrls.get(position))
+//                    )
+//                    .into(holder.photoView);
+//        } else {
             Glide.with(holder.itemView.getContext())
                     .load(imageUrls.get(position))
-                    .thumbnail(Glide.with(holder.itemView.getContext())
-                            .load(smallImageUrls.get(position))
-                    )
                     .into(holder.photoView);
-        } else {
-            Glide.with(holder.itemView.getContext())
-                    .load(imageUrls.get(position))
-                    .into(holder.photoView);
-        }
+//        }
 
     }
 
