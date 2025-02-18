@@ -156,7 +156,7 @@ public class CustomerNewTryBuyGoodsAdapter extends BaseQuickAdapter<GoodModuleDa
                     R.mipmap.icon_home_new_customer_notice));
             drawable.setBounds(0, 0, drawable.getMinimumWidth(), drawable.getMinimumHeight());
             //imageSpan使用drawable
-            ImageSpan imageSpan = new ImageSpan(drawable);
+            ImageSpan imageSpan = new ImageSpan(drawable,ImageSpan.ALIGN_BASELINE);
             sb.setSpan(imageSpan, 0, 1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
             if (!TextUtils.isEmpty(nameHeadTag)) {
                 Glide.with(mContext)
