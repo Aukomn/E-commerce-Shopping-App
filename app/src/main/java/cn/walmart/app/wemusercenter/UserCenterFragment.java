@@ -98,7 +98,7 @@ import cn.walmart.app.wemusercenter.about.fragment.CardRechargeFragment;
 import cn.walmart.app.wemusercenter.adapter.UserCenterGoodsItemAdapter;
 import cn.walmart.app.wemusercenter.adapter.UserCenterNoticeAdAdapter;
 import cn.walmart.app.wemusercenter.adapter.UserMoneyCardListAdapter;
-import cn.walmart.app.wemusercenter.dialog.CallServiceTipsPopup;
+import cn.walmart.app.wemusercenter.dialog.CallServiceTipsTwoPopup;
 import cn.walmart.app.wemusercenter.dialog.MoneyCardDialogCard;
 import cn.walmart.app.wemusercenter.dialog.PromptNewPopup;
 import cn.walmart.app.wemusercenter.usercenter.bean.MoneyCardItemBean;
@@ -107,6 +107,7 @@ import cn.walmart.app.wemusercenter.usercenter.fragment.CommentCenterFragment;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.AppUtil;
 import cn.walmart.app.wemutil.CacheUtil;
+import cn.walmart.app.wemutil.DateUtil;
 import cn.walmart.app.wemutil.DialogUtil;
 import cn.walmart.app.wemutil.GlideUtils;
 import cn.walmart.app.wemutil.H5WebFragment;
@@ -236,7 +237,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
     private StaggeredGridLayoutManager layoutManager;
     CmsHomeAdapter cmsHomeAdapter;
     private boolean canLoadMore;
-    private CallServiceTipsPopup placementLocationTipsPopup;
+    private CallServiceTipsTwoPopup callServiceTipsTwoPopup;
 
     private boolean isFirst = true;
 
@@ -329,8 +330,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
 
                 break;
             case R.id.ly_pre_service:
-                placementLocationTipsPopup.showPopupWindow();
-//                ((SupportFragment) getParentFragment()).start(H5WebFragment.getInstance("https://wlmart-imgdata-1258994470.file.myqcloud.com/walmart/kefu/prod/kefu-online-230906.6.html?h5QueryData={%22wid%22:224412160,%22unionid%22:%22owKUrw1bs1FjNkU0Nc0nYhwBIrNs%22,%22nickName%22:%22Frank%22,%22mobile%22:%2215618525807%22,%22avatar%22:%22https://wx.qlogo.cn/mmopen/vi_32/ajNVdqHZLLB61eHw7NjYZYKfXwDdljS3RDpXK5V7IW54d0eEpDaOEbc5c3sD6pibKPAQyw81B7KvrRf6zmN3YEw/132%22,%22identityNameList%22:[%22%E8%80%81%E5%AE%A2%22,%22%E6%96%B0%E4%B8%8B%E5%8D%95%E5%AE%A2%E6%88%B7%22,%2290%E5%A4%A9%E6%96%B0%E5%AE%A2%22,%22%E9%9D%9E%E9%A6%96%E5%8D%95%E7%94%A8%E6%88%B7%22,%22180%E5%A4%A9%E6%96%B0%E5%AE%A2%22,%222%E5%8D%95%E6%96%B0%E5%AE%A2%22],%22createTime%22:%222019-09-20%2023:40:39%22,%22city%22:%22%22}"));
+                callServiceTipsTwoPopup.showPopupWindow();
                 break;
             case R.id.clCardView:
                 goToMoneyCardPage();
@@ -363,7 +363,7 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
 
-        placementLocationTipsPopup = new CallServiceTipsPopup(UserCenterFragment.this);
+        callServiceTipsTwoPopup = new CallServiceTipsTwoPopup(UserCenterFragment.this);
         smartRefreshLayout.setRefreshFooter(new CategoryRefreshNextFooter(getContext()));
         smartRefreshLayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {
             @Override
@@ -1680,8 +1680,8 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
 
     @Override
     public void onPermissionsDenied(int requestCode, @NonNull List<String> perms) {
-        if (placementLocationTipsPopup != null && placementLocationTipsPopup.isShowing()) {
-            placementLocationTipsPopup.dismiss();
+        if (callServiceTipsTwoPopup != null && callServiceTipsTwoPopup.isShowing()) {
+            callServiceTipsTwoPopup.dismiss();
         }
         Log.e("onPermissions", "onPermissionsDenied requestCode=" + requestCode);
         final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
@@ -1707,10 +1707,11 @@ public class UserCenterFragment extends BaseFragment implements EasyPermissions.
         EasyPermissions.onRequestPermissionsResult(requestCode, permissions, grantResults, this);
         Log.e("onPermissions", "onRequestPermissionsResult requestCode=" + requestCode);
     }
+
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onNetWorkConnect(NetworkEvent event) {
-        Log.e("network---", event.isOld()+"onNetWorkConnect: 网络发生变化了"+event.isNow() );
-        if (!event.isOld() && event.isNow()){//old  为false ，now 为true  代表无网到有网 这时候更新接口
+        Log.e("network---", event.isOld() + "onNetWorkConnect: 网络发生变化了" + event.isNow());
+        if (!event.isOld() && event.isNow()) {//old  为false ，now 为true  代表无网到有网 这时候更新接口
 //            isPositionerSuccess = true;
 //            sequenceId = "";
 //            smartRefreshLayout.setEnableLoadMore(true);
