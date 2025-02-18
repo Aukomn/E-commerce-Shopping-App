@@ -100,7 +100,15 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
     private static final int REQUEST_CODE_OPEN_GPS = 2;//之后写到公共配置里
     //手动点击关闭定位提醒
     private static final String MANUAL_CLOSE_LOCATION_KEY = "manualCloseLocation";
-
+    public static HomeDcFragment newInstance(String id) {
+        Bundle args = new Bundle();
+        if (!TextUtils.isEmpty(id)) {
+            args.putString("id", id);
+        }
+        HomeDcFragment fragment = new HomeDcFragment();
+        fragment.setArguments(args);
+        return fragment;
+    }
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -196,10 +204,12 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
         binding.motionLayout.setTransitionListener(new MotionLayoutTransitionListener() {
             @Override
             public void onTransitionCompleted(MotionLayout motionLayout, int currentId) {
-                ImmersionBar.with(HomeDcFragment.this)
-                        .titleBar(binding.flTitleBar)
-                        .statusBarDarkFont(currentId == R.id.end)
-                        .init();
+                if (TextUtils.isEmpty(getArguments().getString("id"))) {
+                    ImmersionBar.with(HomeDcFragment.this)
+                            .titleBar(binding.flTitleBar)
+                            .statusBarDarkFont(currentId == R.id.end)
+                            .init();
+                }
                 statusBarDarkFont = currentId == R.id.end;
 
             }
@@ -243,6 +253,15 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
     private void initContainer() {
         Bundle args = new Bundle();
         args.putString("type", "1");
+        String pageId = getArguments().getString("id");
+        if (!TextUtils.isEmpty(pageId)) {
+            args.putString("id", pageId);
+            BuriedPointUtil.getInstance().setContainerPageId(pageId);
+            binding.appBar.setVisibility(View.VISIBLE);
+            binding.ivBack.setOnClickListener(v-> pop());
+        }else {
+            binding.appBar.setVisibility(View.GONE);
+        }
         setArguments(args);
         startSkeletonScreen();
         decorationWidget.onCreatedView();
@@ -285,10 +304,17 @@ public class HomeDcFragment extends HyperBaseFragment implements EasyPermissions
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
-        ImmersionBar.with(this)
-                .titleBar(binding.flTitleBar)
-                .statusBarDarkFont(statusBarDarkFont)
-                .init();
+        if (!TextUtils.isEmpty(getArguments().getString("id"))) {
+            ImmersionBar.with(this)
+                    .titleBar(binding.appBar)
+                    .statusBarDarkFont(statusBarDarkFont)
+                    .init();
+        }else {
+            ImmersionBar.with(this)
+                    .titleBar(binding.flTitleBar)
+                    .statusBarDarkFont(statusBarDarkFont)
+                    .init();
+        }
         IOThreadUtil.runIOThread(()->BuriedPointUtil.getInstance().addPageViewPoint(true, getPath(), null));
         if (locationEnable() && isInitOver && !requestLocationStepStart) {
             startLocationByEnable();

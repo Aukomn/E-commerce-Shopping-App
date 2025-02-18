@@ -110,6 +110,11 @@
                 app:applyMotionScene="false"
                 app:visibilityMode="ignore" />
         </Constraint>
+        <Constraint android:id="@id/appBar">
+            <PropertySet
+                app:applyMotionScene="false"
+                app:visibilityMode="ignore" />
+        </Constraint>
     </ConstraintSet>
 
 
@@ -206,6 +211,11 @@
                 app:visibilityMode="ignore" />
         </Constraint>
         <Constraint android:id="@id/tv_message_badge">
+            <PropertySet
+                app:applyMotionScene="false"
+                app:visibilityMode="ignore" />
+        </Constraint>
+        <Constraint android:id="@id/appBar">
             <PropertySet
                 app:applyMotionScene="false"
                 app:visibilityMode="ignore" />

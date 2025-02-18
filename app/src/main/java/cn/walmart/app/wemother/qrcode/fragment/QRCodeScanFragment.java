@@ -29,18 +29,11 @@ import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 
-import java.io.UnsupportedEncodingException;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Hashtable;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
@@ -48,6 +41,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.fragment.ScanFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.home.FloorDcFragment;
+import cn.walmart.app.home.HomeDcFragment;
 import cn.walmart.app.wemother.CmsFormatFragment;
 import cn.walmart.app.wemother.goods.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.wemother.group.bean.ZiTiScanResult;
@@ -133,10 +127,10 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
     /**
      * 营销页和首页预览
      */
-    public static final String TYPE_PAGE_Floor= "marketing.html";
-    public static final String TYPE_PAGE_HOME= "index.html";
+    public static final String TYPE_PAGE_Floor = "marketing.html";
+    public static final String TYPE_PAGE_HOME = "index.html";
 
-    public QRCodeScanFragment setBaseFragment(BaseFragment mFragment){
+    public QRCodeScanFragment setBaseFragment(BaseFragment mFragment) {
         this.mFragment = mFragment;
         return this;
     }
@@ -162,7 +156,7 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
     protected void initialize(LayoutInflater inflater, ViewGroup container, Bundle saveInstanceState) {
         super.initialize(inflater, container, saveInstanceState);
         scanType = getExtraIntFromBundle(EXTRA_SCAN_TYPE, TYPE_UNKNOWN);
-        if(mScanBackgroundView != null){
+        if (mScanBackgroundView != null) {
             mScanBackgroundView.setScanType(scanType);
         }
         mOnScanResultListener = getExtraParcelableFromBundle(EXTRA_CALLBACK);
@@ -237,7 +231,7 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
         album_select = mContainer.findViewById(R.id.album_select);
         album_select.setOnClickListener(this);
 
-        if (getExtraIntFromBundle(EXTRA_SCAN_TYPE, TYPE_UNKNOWN) == TYPE_PREVIEW){
+        if (getExtraIntFromBundle(EXTRA_SCAN_TYPE, TYPE_UNKNOWN) == TYPE_PREVIEW) {
             mContainer.findViewById(R.id.llOtherAction).setVisibility(View.GONE);
         }
 
@@ -354,25 +348,27 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
         } else if (scanType == TYPE_WULIU) {
             QRCodeUtils.qrcode = result;
             back();
-        }else if(scanType==TYPE_OTHER){
+        } else if (scanType == TYPE_OTHER) {
             if (mOnScanResultListener != null) {
                 startSearch(result);
                 pauseCamera();
                 resumeCamera();
             }
-        }else if (result.contains(TYPE_PAGE_Floor)){
+        } else if (result.contains(TYPE_PAGE_Floor)) {
             String id = getPreviewPageId(result);
-            id="2502120000693959";
+            id = "2502120000693959";
             start(FloorDcFragment.newInstance(id));
-        }else if (result.contains(TYPE_PAGE_HOME)){
+        } else if (result.contains(TYPE_PAGE_HOME)) {
             String id = getPreviewPageId(result);
-            start(FloorDcFragment.newInstance(id));
+            id="2502170000104751";
+            start(HomeDcFragment.newInstance(id));
         }
     }
-    private String getPreviewPageId(String urlString){
+
+    private String getPreviewPageId(String urlString) {
         String id = "";
-        if (urlString.contains("id=")){
-            String first = urlString.substring(urlString.indexOf("id=")+3);
+        if (urlString.contains("id=")) {
+            String first = urlString.substring(urlString.indexOf("id=") + 3);
             String[] arr = first.split("&");
             id = arr[0];
         }
@@ -380,6 +376,7 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
     }
 
     PromptNewPopup promptNewPopup;
+
     public void startSearch(String result) {
         List<String> option = new ArrayList<>();
         option.add(result);
@@ -390,15 +387,15 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
                 .subscribe(restut -> {
                     if (null != restut && null != restut.getData() && restut.getData().size() == 1) {
                         startWithPop(ZiTiOrderDetailFragment.getInstance(restut.getData().get(0).getOrderCode()));
-                    } else if(null != restut && null != restut.getData() && restut.getData().size() > 1){
-                        if(promptNewPopup == null){
+                    } else if (null != restut && null != restut.getData() && restut.getData().size() > 1) {
+                        if (promptNewPopup == null) {
                             SupportFragment preFragment = (SupportFragment) getPreFragment();
                             ArrayList<String> orderCodeList = new ArrayList<>();
                             String mobile = restut.getData().get(0).getMobile();
                             String currentOrder = "";
-                            for (ZiTiScanResult.DataBean dataBean : restut.getData()){
+                            for (ZiTiScanResult.DataBean dataBean : restut.getData()) {
                                 orderCodeList.add(dataBean.getOrderCode());
-                                if(dataBean.getIsAvailable() == 1){
+                                if (dataBean.getIsAvailable() == 1) {
                                     currentOrder = dataBean.getOrderCode();
                                 }
                             }
@@ -410,7 +407,7 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
                                     .withLeftClick(new View.OnClickListener() {
                                         @Override
                                         public void onClick(View v) {
-                                            if(StringUtil.isEmpty(finalCurrentOrder)){
+                                            if (StringUtil.isEmpty(finalCurrentOrder)) {
                                                 new PromptNewPopup(preFragment.getContext()).setImg()
                                                         .setContent("该笔订单暂无")
                                                         .setRightText("确认")
@@ -422,7 +419,7 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
                                     }).withRightClick(new View.OnClickListener() {
                                         @Override
                                         public void onClick(View v) {
-                                            preFragment.start(ZiTiMoreOrderDetailFragment.getInstance(orderCodeList,mobile));
+                                            preFragment.start(ZiTiMoreOrderDetailFragment.getInstance(orderCodeList, mobile));
                                         }
                                     });
                             promptNewPopup.showPopupWindow();
@@ -431,7 +428,7 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
                     } else {
                         if (null != restut && null != restut.getData() && restut.getData().size() == 0) {
                             mOnScanResultListener.onScanResult(TYPE_OTHER, "没有可以核销的订单");
-                        }else {
+                        } else {
                             mOnScanResultListener.onScanResult(TYPE_OTHER, restut.getMessage());
                         }
                     }
@@ -477,7 +474,7 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
             String[] split = result.split(",");
             if (split.length == 2) {
                 start(CmsFormatFragment.newInstance(String.valueOf(split[1])));
-            } else if(split.length > 2){
+            } else if (split.length > 2) {
                 start(CmsFormatFragment.newInstance(String.valueOf(split[1]), String.valueOf(split[2])));
             }
         } else {
@@ -490,13 +487,13 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
      */
     private void startH5(String result) {
         if (result.contains("isNeedUT=1")) {
-            if(mFragment != null){
+            if (mFragment != null) {
                 AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
                     String token = AccountHelper.getInstance().getToken();
                     String mobile = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
                     startWithPop(H5WebFragment.getInstance(result + "&ut=" + token + "&mobile=" + mobile));
                 });
-            }else {
+            } else {
                 startWithPop(H5WebFragment.getInstance(result));
             }
         } else {
@@ -584,6 +581,7 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
     }
 
     PermissionExplainPopup permissionExplainPopup;
+
     private void doChoicePhotoWithVerifyPermissions() {
         String[] permissions = neededPermissions();
         if (!EasyPermissions.hasPermissions(getActivity(), permissions)) {
@@ -598,7 +596,7 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
                     @Override
                     public void onPermissionsChecked(MultiplePermissionsReport report) {
                         super.onPermissionsChecked(report);
-                        if(permissionExplainPopup != null && permissionExplainPopup.isShowing()){
+                        if (permissionExplainPopup != null && permissionExplainPopup.isShowing()) {
                             permissionExplainPopup.dismiss();
                         }
                         if (report.areAllPermissionsGranted()) {
