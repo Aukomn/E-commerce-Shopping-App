@@ -162,12 +162,12 @@ public class MainNavigationAdapter extends DecorationSingleAdapter<PlatformPageM
                 @Override
                 public void onClick(MainNavAdapterBean bean, int position) {
                     addClickEvent(null, bean.getLink(), position);
-                    addBuriedPointEvent(null, bean, mPosition,position,true);
+                    addBuriedPointEvent(null, bean, mPosition, position, true);
                 }
 
                 @Override
                 public void onAttach(MainNavAdapterBean bean, int position) {
-                    addBuriedPointEvent(null, bean, mPosition,position,false);
+                    addBuriedPointEvent(null, bean, mPosition, position, false);
                 }
             });
             rvBig.setLayoutManager(new NoScrollLayoutManager(getContext()));
@@ -201,7 +201,7 @@ public class MainNavigationAdapter extends DecorationSingleAdapter<PlatformPageM
             AdapterViewAttachedToWindow viewListener = new AdapterViewAttachedToWindow() {
                 @Override
                 public void onAttach(Object bean, int position) {
-                    addBuriedPointEvent(null, bean, mPosition,bigListSize + position,false);
+                    addBuriedPointEvent(null, bean, mPosition, bigListSize + position, false);
                 }
             };
             if (smallList.size() > 5) {
@@ -211,13 +211,16 @@ public class MainNavigationAdapter extends DecorationSingleAdapter<PlatformPageM
             } else {
                 GridLayoutManager lm = new GridLayoutManager(getContext(), smallList.size(), RecyclerView.VERTICAL, false);
                 rvSmall.setLayoutManager(lm);
+                if (rvSmall.getItemDecorationCount() > 0) {
+                    rvSmall.removeItemDecorationAt(0);
+                }
                 GridItemDecoration itemDecoration = new GridItemDecoration(getHorizontalSpace(smallList.size()), 0);
                 rvSmall.addItemDecoration(itemDecoration);
                 smallAdapter = new MainNavItemAdapter(R.layout.wem_item_widgets_main_nav_small, viewListener);
             }
             smallAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
                 MainNavAdapterBean bean = smallAdapter.getData().get(i);
-                addBuriedPointEvent(null, bean, mPosition,bigListSize + i,true);
+                addBuriedPointEvent(null, bean, mPosition, bigListSize + i, true);
                 addClickEvent(view, bean.getLink(), i);
             });
             rvSmall.setAdapter(smallAdapter);
