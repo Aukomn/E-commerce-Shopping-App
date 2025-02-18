@@ -80,7 +80,7 @@ public class UserCenterGoodsItemAdapter extends BaseQuickAdapter<GoodsListItemBe
         TextView tvPrice = holder.getView(R.id.tvPrice);
         ImageView ivAddBtn = holder.getView(R.id.ivAddBtn);
 
-        Glide.with(mContext).load(AppCommonValueUtils.middleImageUrl(item.getPictureUrl()))
+        Glide.with(mContext).load(item.getPictureUrl())
                 .placeholder(R.drawable.wem_image_product_placeholder)
                 .error(R.drawable.wem_image_product_placeholder).into(ivPic);
         setImage2(ivIconTL, item.getIconTL());//左上角标
