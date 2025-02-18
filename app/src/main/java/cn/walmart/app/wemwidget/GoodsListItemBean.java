@@ -240,6 +240,7 @@ public class GoodsListItemBean implements EngineEntity{
         private int type;
         private String name;
         private String desc;
+        private String firstLevelTagDesc;
         private String url;
 
         public long getId() {
@@ -272,6 +273,14 @@ public class GoodsListItemBean implements EngineEntity{
 
         public void setDesc(String desc) {
             this.desc = desc;
+        }
+
+        public String getFirstLevelTagDesc() {
+            return firstLevelTagDesc;
+        }
+
+        public void setFirstLevelTagDesc(String firstLevelTagDesc) {
+            this.firstLevelTagDesc = firstLevelTagDesc;
         }
 
         public String getUrl() {

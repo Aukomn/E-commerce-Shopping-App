@@ -75,6 +75,7 @@ public class CategoryProductsPriceEntity implements Serializable {
         public int subType;
         public String tagDesc;
         public String tagName;
+        public String firstLevelTagDesc;
         public int type;
     }
 
@@ -94,6 +95,7 @@ public class CategoryProductsPriceEntity implements Serializable {
         public String tagName;
         // 标签描述
         public String tagDesc;
+        public String firstLevelTagDesc;
         // 促销类型
         public int type;
     }
