@@ -91,7 +91,10 @@ public class FloorDcFragment extends HyperBaseFragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        decorationWidget.onDestroyView();
+        if(decorationWidget != null){
+            decorationWidget.onDestroyView();
+            decorationWidget = null;
+        }
         binding = null;
     }
     @Override

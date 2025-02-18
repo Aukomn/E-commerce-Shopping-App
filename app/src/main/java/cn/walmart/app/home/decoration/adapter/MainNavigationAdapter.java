@@ -15,7 +15,6 @@ import android.widget.RelativeLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
-import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -32,16 +31,12 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
 import cn.walmart.app.home.decoration.listener.AdapterViewAttachedToWindow;
-import cn.walmart.app.wemhome.adapter.MainNavAdapter;
-import cn.walmart.app.wemhome.adapter.MainNavigationListAdapter;
 import cn.walmart.app.wemhome.bean.ListBean;
 import cn.walmart.app.wemhome.bean.MainNavAdapterBean;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
-import cn.walmart.app.wemmodel.buriedpoint.Path;
 import cn.walmart.app.wemutil.ColorUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
-import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemwidget.GridItemDecoration;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
 
@@ -216,10 +211,8 @@ public class MainNavigationAdapter extends DecorationSingleAdapter<PlatformPageM
             } else {
                 GridLayoutManager lm = new GridLayoutManager(getContext(), smallList.size(), RecyclerView.VERTICAL, false);
                 rvSmall.setLayoutManager(lm);
-                if (rvSmall.getItemDecorationCount() == 0) {
-                    GridItemDecoration itemDecoration = new GridItemDecoration(getHorizontalSpace(smallList.size()), 0);
-                    rvSmall.addItemDecoration(itemDecoration);
-                }
+                GridItemDecoration itemDecoration = new GridItemDecoration(getHorizontalSpace(smallList.size()), 0);
+                rvSmall.addItemDecoration(itemDecoration);
                 smallAdapter = new MainNavItemAdapter(R.layout.wem_item_widgets_main_nav_small, viewListener);
             }
             smallAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
@@ -240,7 +233,7 @@ public class MainNavigationAdapter extends DecorationSingleAdapter<PlatformPageM
         int itemWidth = getContext().getResources().getDimensionPixelSize(R.dimen.dp_50);
         //RecyclerView左右间距的宽度
         int spaceWidth = getContext().getResources().getDimensionPixelSize(R.dimen.dp_40);
-        int screenWidth = ScreenUtils.getScreenWidth();
+        int screenWidth = ScreenUtils.getScreenWidthNew();
         //除以2是3个item，2个空白间距
         return (screenWidth - count * itemWidth - 2 * spaceWidth) / (count - 1);
     }

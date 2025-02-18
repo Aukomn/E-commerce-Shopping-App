@@ -15,6 +15,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.home.decoration.listener.AdapterViewAttachedToWindow;
 import cn.walmart.app.wemhome.bean.MainNavAdapterBean;
 import cn.walmart.app.wemutil.ScreenUtil;
+import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemwidget.HorizontalGridLayoutDecoration;
 import cn.walmart.app.wemwidget.NoScrollLayoutManager;
 
@@ -33,7 +34,7 @@ public class MainNavigationBigAdapter extends BaseQuickAdapter<List<MainNavAdapt
         RecyclerView childList = holder.getView(R.id.rvMainNav);
         if (data != null && data.size() > 0) {
             //计算item的间距
-            int screenW = ScreenUtil.getDisplayWidth();
+            int screenW = ScreenUtils.getScreenWidthNew();
             int space = 0;
             if (clown > 5) {//UI显示五个半
                 space = (int) ((screenW - ScreenUtil.dp2px(30f) - (5.5 * ScreenUtil.dp2px(55f))) / 5);
@@ -70,6 +71,9 @@ public class MainNavigationBigAdapter extends BaseQuickAdapter<List<MainNavAdapt
                 mAdapter = new MainNavItemAdapter(R.layout.wem_item_widgets_main_nav2, viewListener);
             } else {
                 mAdapter = new MainNavItemAdapter(R.layout.wem_item_widgets_main_nav, viewListener);
+            }
+            if (childList.getItemDecorationCount() > 0) {
+                childList.removeItemDecorationAt(0);
             }
             childList.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(12f), space));
             mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
