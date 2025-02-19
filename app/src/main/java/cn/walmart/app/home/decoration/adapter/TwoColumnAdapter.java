@@ -11,13 +11,11 @@ import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.style.ImageSpan;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -40,18 +38,12 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.home.decoration.base.DecorationQuickAdapter;
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
 import cn.walmart.app.home.decoration.listener.AdapterViewAttachedToWindow;
-import cn.walmart.app.home.decoration.utils.IOThreadUtil;
 import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
-import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
-import cn.walmart.app.wemmodel.buriedpoint.Path;
-import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.MySpannableString;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ScreenUtils;
-import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 
 /**
@@ -67,7 +59,8 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
         int screenWidth = ScreenUtils.getScreenWidthNew();
         itemWidth = (screenWidth - DisplayUtil.dip2px(App.getInstance(), 24)) / 2;
     }
-    public void setAttachListener(AdapterViewAttachedToWindow listener){
+
+    public void setAttachListener(AdapterViewAttachedToWindow listener) {
         attachListener = listener;
     }
 
@@ -313,8 +306,8 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
         super.onViewAttachedToWindow(holder);
         GoodsListItemBean item = getItem(holder.getLayoutPosition());
         if (item == null) return;
-        if (attachListener != null){
-            attachListener.onAttach(item,holder.getLayoutPosition());
+        if (attachListener != null) {
+            attachListener.onAttach(item, holder.getLayoutPosition());
         }
     }
 
