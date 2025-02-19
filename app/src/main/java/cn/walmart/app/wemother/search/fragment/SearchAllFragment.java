@@ -549,8 +549,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 data.setUpc(item.code);
                 data.setUpc_name(item.mpName);
                 data.setUpc_index(String.valueOf(position + 1));
-                data.setUpc_type(item.deliveryType);
-                data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
+                data.setUpc_type(1);
+                data.setUpc_biztype(String.valueOf(item.deliveryType));
                 data.setSpu_id(item.spuId);
                 data.setSpu_name(item.spuName);
                 data.setRecommend_service(recommendService);
@@ -592,8 +592,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     data.setUpc(item.code);
                     data.setUpc_name(item.mpName);
                     data.setUpc_index(String.valueOf(position + 1));
-                    data.setUpc_type(item.deliveryType);
-                    data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
+                    data.setUpc_type(1);
+                    data.setUpc_biztype(String.valueOf(item.deliveryType));
                     data.setSpu_id(item.spuId);
                     data.setSpu_name(item.spuName);
                     data.setRecommend_service(recommendService);
@@ -725,11 +725,11 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
         viewModel.searchData.observe(getViewLifecycleOwner(), data -> {
 //            if (!ObjectUtils.isEmpty(data)) {
-                if (params.getPageNum() == 1) {
-                    mAdapter.setNewData(data);
-                } else {
-                    mAdapter.addData(data);
-                }
+            if (params.getPageNum() == 1) {
+                mAdapter.setNewData(data);
+            } else {
+                mAdapter.addData(data);
+            }
 //            }
             refreshLayout.finishLoadMore();
             new Handler().postDelayed(() -> getVisiblePosition(), 100);
@@ -833,8 +833,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     data.setUpc(item.code);
                     data.setUpc_name(item.mpName);
                     data.setUpc_index(String.valueOf(position + 1));
-                    data.setUpc_type(item.deliveryType);
-                    data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
+                    data.setUpc_type(1);
+                    data.setUpc_biztype(String.valueOf(item.deliveryType));
                     data.setSpu_id(item.spuId);
                     data.setSpu_name(item.spuName);
                     data.setRecommend_service(recommendService);
