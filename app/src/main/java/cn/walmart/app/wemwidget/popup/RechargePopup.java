@@ -450,6 +450,12 @@ public class RechargePopup extends PopupWindow {
         final long channelId = choicePaymentChannelVO.getPaymentConfigId();
         String appId = choicePaymentChannelVO.getApp_id();
         int platformId = choicePaymentChannelVO.getPlatformId();
+        if(platformId == 3) {
+            if (!AppUtil.isUnionPayInstalled(context)) {
+                mFragment.showToast("请先安装云闪付APP");
+                return;
+            }
+        }
         final String mobile = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
         Map<String, Object> options = new HashMap<>();
         options.put("screen", choicePaymentChannelVO.getPaymentGateway());

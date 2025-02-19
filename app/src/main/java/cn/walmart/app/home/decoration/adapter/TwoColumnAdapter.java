@@ -11,13 +11,11 @@ import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.style.ImageSpan;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -39,18 +37,13 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.home.decoration.base.DecorationQuickAdapter;
 import cn.walmart.app.home.decoration.engine.EngineViewHolder;
-import cn.walmart.app.home.decoration.utils.IOThreadUtil;
+import cn.walmart.app.home.decoration.listener.AdapterViewAttachedToWindow;
 import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
-import cn.walmart.app.wemmodel.buriedpoint.ParamExt;
-import cn.walmart.app.wemmodel.buriedpoint.Path;
-import cn.walmart.app.wemmodel.buriedpoint.RecommendService;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.MySpannableString;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.PriceUtils;
 import cn.walmart.app.wemutil.ScreenUtils;
-import cn.walmart.app.wemutil.ToastUtil;
-import cn.walmart.app.wemutil.buriedpoint.BuriedHomeComponent;
 import cn.walmart.app.wemwidget.GoodsListItemBean;
 
 /**
@@ -59,10 +52,7 @@ import cn.walmart.app.wemwidget.GoodsListItemBean;
 public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, EngineViewHolder> {
 
     private int itemWidth;
-    private int layoutIndex;
-    private String layoutName;
-    private int tabIndex;
-    private String tabTitle;
+    private AdapterViewAttachedToWindow attachListener;
 
     public TwoColumnAdapter(int viewType) {
         super(viewType);
@@ -70,11 +60,8 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
         itemWidth = (screenWidth - DisplayUtil.dip2px(App.getInstance(), 24)) / 2;
     }
 
-    public void setBuriedPointData(int layoutIndex, String layoutName, int tabIndex, String tabTitle) {
-        this.layoutIndex = layoutIndex;
-        this.layoutName = layoutName;
-        this.tabIndex = tabIndex;
-        this.tabTitle = tabTitle;
+    public void setAttachListener(AdapterViewAttachedToWindow listener) {
+        attachListener = listener;
     }
 
     @Override
@@ -95,7 +82,7 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
         TextView tvPrice = holder.getView(R.id.tvPrice);
         ImageView ivAddBtn = holder.getView(R.id.ivAddBtn);
         if (item == null) return;
-        Glide.with(getContext()).load(AppCommonValueUtils.middleWebpImageUrl(item.getPictureUrl()))
+        Glide.with(getContext()).load(item.getPictureUrl())
                 .placeholder(R.drawable.wem_image_product_placeholder)
                 .error(R.drawable.wem_image_product_placeholder).into(ivPic);
         setImage2(ivIconTL, item.getIconTL());//左上角标
@@ -314,60 +301,14 @@ public class TwoColumnAdapter extends DecorationQuickAdapter<GoodsListItemBean, 
         }
     }
 
-    /**
-     * 添加埋点--曝光--推荐商品
-     */
-    private void addPoint(int index, GoodsListItemBean bean) {
-        if (bean == null) {
-            return;
-        }
-        ParamExt paramExt = new ParamExt();
-        paramExt.setComponent_id(BuriedHomeComponent.module_recommend_goods);
-        paramExt.setComponent_name(BuriedHomeComponent.module_name_recommend_goods);
-        paramExt.setComponent_title(layoutName);
-        if (tabIndex != -1) {//分栏下的推荐商品组件
-            paramExt.setTab_1_index(tabIndex + 1);
-            paramExt.setComponent_index(layoutIndex + 2);
-        } else {
-            paramExt.setComponent_index(layoutIndex + 1);
-        }
-        if (!TextUtils.isEmpty(tabTitle)) {
-            paramExt.setTab_1(tabTitle);
-        }
-        paramExt.setUpc(bean.getId() + "");
-        paramExt.setUpc_name(bean.getFirstName());
-        paramExt.setUpc_index((index + 1) + "");
-        int upcType = 1;//上架
-        if (bean.getStockNum() == 0) {
-            upcType = 3;//售罄
-        } else if (bean.getStockNum() < 0) {
-            upcType = 4;//超配
-        }
-        paramExt.setUpc_type(upcType);
-        paramExt.setUpc_biztype(bean.getDeliveryType() + "");
-        paramExt.setSpu_id(bean.getSpuId());
-        paramExt.setSpu_name(bean.getSpuName());
-        paramExt.setOriginal_price(bean.getStrikePrice());
-        paramExt.setCurrent_price(bean.getPrice());
-        if (bean.getRecommendService() != null) {
-            RecommendService rs = new RecommendService();
-            rs.setRequest_id(bean.getRecommendService().getRequestId());
-            rs.setTrace_id(bean.getRecommendService().getTraceId());
-            rs.setAlg_id(bean.getRecommendService().getAlgId());
-            paramExt.setRecommend_service(rs);
-        }
-
-        // TODO DC HOME
-//        BuriedPointUtil.getInstance().addPoint("expose_sku_component", "view_sku_card",
-//                paramExt, mPath);
-    }
-
     @Override
     public void onViewAttachedToWindow(@NonNull RecyclerView.ViewHolder holder) {
         super.onViewAttachedToWindow(holder);
         GoodsListItemBean item = getItem(holder.getLayoutPosition());
-        //todo view曝光埋点
-        IOThreadUtil.runIOThread(() -> addPoint(holder.getLayoutPosition(), item));
+        if (item == null) return;
+        if (attachListener != null) {
+            attachListener.onAttach(item, holder.getLayoutPosition());
+        }
     }
 
     @NonNull

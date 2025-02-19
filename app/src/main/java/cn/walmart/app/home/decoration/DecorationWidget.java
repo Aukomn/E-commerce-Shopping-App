@@ -147,6 +147,7 @@ public class DecorationWidget {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
                 super.onScrolled(recyclerView, dx, dy);
+                if (binding.recyclerView == null) return;
                 StaggeredGridLayoutManager staggeredGridLayoutManager = (StaggeredGridLayoutManager)binding.recyclerView.getLayoutManager();
                 int[] position = staggeredGridLayoutManager.findFirstVisibleItemPositions(null);
                 if (tabIndex != -1 &&position[0] >= tabIndex){
@@ -311,8 +312,12 @@ public class DecorationWidget {
             }
         }
         if (binding.allKindTabsTop.llTabs.getVisibility() == View.GONE){
+            if (binding.recyclerView == null){
+                return;
+            }
             StaggeredGridLayoutManager staggeredGridLayoutManager = (StaggeredGridLayoutManager)binding.recyclerView.getLayoutManager();
-            View view1 = staggeredGridLayoutManager.getChildAt(tabIndex);
+            int[] position = staggeredGridLayoutManager.findFirstVisibleItemPositions(null);
+            View view1 = staggeredGridLayoutManager.getChildAt(tabIndex - position[0]);
             binding.recyclerView.smoothScrollBy(0,view1.getTop());
         }
     }

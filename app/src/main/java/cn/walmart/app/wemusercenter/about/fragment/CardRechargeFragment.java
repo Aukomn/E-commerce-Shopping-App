@@ -423,6 +423,12 @@ public class CardRechargeFragment extends BaseFragment implements View.OnClickLi
         final long channelId = choicePaymentChannelVO.getPaymentConfigId();
         String appId = choicePaymentChannelVO.getApp_id();
         int platformId = choicePaymentChannelVO.getPlatformId();
+        if(platformId == 3) {
+            if (!AppUtil.isUnionPayInstalled(getContext())) {
+                showToast("请先安装云闪付APP");
+                return;
+            }
+        }
         Map<String, Object> options = new HashMap<>();
         options.put("screen", choicePaymentChannelVO.getPaymentGateway());
         options.put("payOrderType", "4");
