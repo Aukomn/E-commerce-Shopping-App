@@ -639,11 +639,11 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         TextView title = inflateCard.findViewById(R.id.policy_title);
         title.setText(tagDialogTitle);
         TextView bold = inflateCard.findViewById(R.id.policy_bold);
-        if (tagDialogBold == null || tagDialogBold.isEmpty()) {
+//        if (tagDialogBold == null || tagDialogBold.isEmpty()) {
             bold.setVisibility(View.GONE);
-        } else {
-            bold.setText(tagDialogBold);
-        }
+//        } else {
+//            bold.setText(tagDialogBold);
+//        }
         TextView content = inflateCard.findViewById(R.id.policy_content);
         content.setText(tagDialogContent);
         inflateCard.findViewById(R.id.policy_close).setOnClickListener(v -> bottomSheetDialog.dismiss());

@@ -223,6 +223,7 @@ public class CategoryProductReq {
         if (!TextUtils.isEmpty(sequenceId)) {
             params.put("sequenceId", sequenceId);
         }
+        params.put("deliveryType", deliveryCode);
         return params;
     }
 
@@ -241,6 +242,7 @@ public class CategoryProductReq {
         params.put("keyword", keyword);
         params.put("searchRequestType", 3);
         params.put("is_point_mp", 0);
+        params.put("deliveryType", deliveryCode);
         return params;
     }
 
@@ -265,6 +267,7 @@ public class CategoryProductReq {
         if (!TextUtils.isEmpty(sequenceId)) {
             params.put("sequenceId", sequenceId);
         }
+        params.put("deliveryType", deliveryCode);
         return params;
     }
 
@@ -315,6 +318,7 @@ public class CategoryProductReq {
         if (!TextUtils.isEmpty(sequenceId)) {
             params.put("sequenceId", sequenceId);
         }
+        params.put("deliveryType", deliveryCode);
         return params;
     }
 
