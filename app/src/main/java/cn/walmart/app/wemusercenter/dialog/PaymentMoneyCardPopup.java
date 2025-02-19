@@ -316,18 +316,14 @@ public class PaymentMoneyCardPopup extends BasePopupWindow {
             long paymentConfigId = choiceOuterChannel.getPaymentConfigId();
             choiceOuterAppId = choiceOuterChannel.getPayChannel();
             if (PaymentChannelVO.TYPE_DD_YL_YSF.equals(choiceOuterAppId)) {
-                if (AppUtil.isUnionPayInstalled(getContext())) {
-                    options.put("paymentConfigId", paymentConfigId);
-                } else {
+                if (!AppUtil.isUnionPayInstalled(getContext())) {
                     if(mFragment!=null){
                         mFragment.showToast("请先安装云闪付APP");
                     }
                     return;
                 }
-            }else {
-                options.put("paymentConfigId", paymentConfigId);
             }
-
+            options.put("paymentConfigId", paymentConfigId);
         }
         DialogUtil.showYJGLoadingDialog(getContext());
         options.put("activityPlatform", "1");

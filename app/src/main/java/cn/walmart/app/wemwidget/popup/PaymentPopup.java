@@ -127,6 +127,14 @@ public class PaymentPopup extends BasePopupWindow {
             payDialog();
             return;
         }
+        if (PaymentChannelVO.TYPE_DD_YL_YSF.equals(mRechargeChannelItemAdapter.getChoiceOuterChannel().getPayChannel())) {
+            if (!AppUtil.isUnionPayInstalled(getContext())) {
+                if(mFragment!=null){
+                    mFragment.showToast("请先安装云闪付APP");
+                }
+                return;
+            }
+        }
         getItemCateData();
     }
 
