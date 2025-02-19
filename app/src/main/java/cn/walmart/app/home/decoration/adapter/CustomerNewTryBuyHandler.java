@@ -2,20 +2,24 @@ package cn.walmart.app.home.decoration.adapter;
 
 import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_NEW_TRY;
 
+import android.text.TextUtils;
 import android.view.View;
 
 import com.chad.library.adapter4.BaseQuickAdapter;
 
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.fragment.HyperBaseFragment;
+import cn.walmart.app.home.decoration.DecorationViewModel;
 import cn.walmart.app.home.decoration.base.DecorationBaseInterFace;
 import cn.walmart.app.home.decoration.base.DecorationSingleAdapter;
-import cn.walmart.app.home.decoration.DecorationViewModel;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
 import cn.walmart.app.wemmodel.ShareInfo;
+import cn.walmart.app.wemmodel.event.CartNumberEvent;
 import cn.walmart.app.wemother.WidgetsGoodsCommonsHelper;
-import cn.walmart.app.wemother.login.AccountHelper;
 import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.LinkDataUtil;
 import cn.walmart.app.wemwidget.LinkBean;
@@ -28,7 +32,9 @@ public class CustomerNewTryBuyHandler {
     public CustomerNewTryBuyHandler(BaseFragment fragment, DecorationViewModel viewModel) {
         this.mFragment = fragment;
         this.mViewModel = viewModel;
-
+        if (!EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().register(this);
+        }
     }
 
     public BaseQuickAdapter<?, ?> build() {
@@ -43,8 +49,8 @@ public class CustomerNewTryBuyHandler {
             public void setClickListener(View view, Object item, int position) {
                 switch (view.getId()) {
                     case R.id.rlAdd:
-                        GoodModuleDataBean.ListObj data = (GoodModuleDataBean.ListObj)item;
-                        if (AppCommonValueUtils.userIsLoginClick()){
+                        GoodModuleDataBean.ListObj data = (GoodModuleDataBean.ListObj) item;
+                        if (AppCommonValueUtils.userIsLoginClick()) {
                             int[] rlAddLocation = new int[2];
                             view.getLocationOnScreen(rlAddLocation);
                             //增加加购动效需点击位置
@@ -52,7 +58,7 @@ public class CustomerNewTryBuyHandler {
                         }
                         break;
                     case R.id.ll_new_customer_item:
-                        GoodModuleDataBean.ListObj data1 = (GoodModuleDataBean.ListObj)item;
+                        GoodModuleDataBean.ListObj data1 = (GoodModuleDataBean.ListObj) item;
                         WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                         widgetsGoodsCommonsHelper.clickItem(data1.getMpId());
                         break;
@@ -67,6 +73,31 @@ public class CustomerNewTryBuyHandler {
 
             }
         });
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onSelectTab(CartNumberEvent event) {
+        if (event.getStartLocation() != null || TextUtils.isEmpty(event.getIds())) {//动画
+            return;
+        }
+        if (serviceAdapter != null) {
+            CustomerNewTryBuyGoodsAdapter goodsAdapter = ((CustomerNewTryBuyAdapter) serviceAdapter).getGoodsAdapter();
+            if (goodsAdapter != null && goodsAdapter.getData() != null) {
+                String id = event.getIds();
+                String[] idList = id.split(",");
+                for (int i = 0; i < goodsAdapter.getData().size(); i++) {
+                    String goodsId = goodsAdapter.getData().get(i).getMpId();
+                    for (String mpId : idList) {
+                        if (mpId.equals(goodsId)) {
+                            goodsAdapter.getData().get(i).setQuantityInCart(event.getNum());
+                            goodsAdapter.notifyItemChanged(i);
+                            return;
+                        }
+                    }
+                }
+
+            }
+        }
     }
 
 }

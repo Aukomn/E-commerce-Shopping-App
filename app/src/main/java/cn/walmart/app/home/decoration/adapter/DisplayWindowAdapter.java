@@ -242,7 +242,9 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
             View bgTop = v.findViewById(R.id.bgTop);
             TextView tvTitle = v.findViewById(R.id.tvName);
             ImageView ivName = v.findViewById(R.id.ivName);
-            TextView tvSlogan = v.findViewById(R.id.tvSlogan);
+            TextView tvTab = v.findViewById(R.id.tvTab);
+            View tvTabBg = v.findViewById(R.id.tvTabBg);
+            ImageView vTab = v.findViewById(R.id.vTab);
             bean = listBean.get(0);
             isScroll = (bean.getMoveStyle() == 1);
             if (bean.getBgStyle() == 1) {
@@ -271,8 +273,30 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
                 tvTitle.setText(bean.getTitleName());
                 tvTitle.setTextColor(Color.parseColor(bean.getTitleColor()));
             }
-            tvSlogan.setText(bean.getSubTitleName());
-            tvSlogan.setTextColor(Color.parseColor(bean.getSubTitleNameColor()));
+            //标题后边的标签
+            if (bean.getAirStyle() == 1) {
+                vTab.setVisibility(View.GONE);
+                if (bean.getAirTitle().isEmpty()) {
+                    tvTab.setVisibility(View.GONE);
+                } else {
+                    tvTab.setVisibility(View.VISIBLE);
+                    tvTab.setText(bean.getAirTitle());
+                    tvTab.setTextColor(Color.parseColor(bean.getAirTitleColor()));
+                    if (bean.getAirColor().contains("linear-gradient")) {
+                        Drawable drw = ColorUtil.parseLinearGradient(bean.getAirColor());
+                        tvTabBg.setBackgroundDrawable(drw);
+                    } else {
+                        tvTabBg.setBackgroundColor(Color.parseColor(bean.getAirColor()));
+                    }
+                }
+            } else {
+                if (bean.getAirImg().isEmpty()) {
+                    vTab.setVisibility(View.GONE);
+                } else {
+                    vTab.setVisibility(View.VISIBLE);
+                    setViewBg(vTab, "", bean.getAirImg(), 2);
+                }
+            }
             moveCount = bean.getMoveCount();
         }
         List<GoodModuleDataBean.ListObj> goodList = new ArrayList<>();
@@ -324,7 +348,7 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
             TextView tvSlogan = v.findViewById(R.id.tvSlogan);
             TextView tvTab = v.findViewById(R.id.tvTab);
             View tvTabBg = v.findViewById(R.id.tvTabBg);
-            View vTab = v.findViewById(R.id.vTab);
+            ImageView vTab = v.findViewById(R.id.vTab);
             CardView cardTab = v.findViewById(R.id.cardTab);
             bean = listBean.get(0);
             isScroll = (bean.getMoveStyle() == 1);

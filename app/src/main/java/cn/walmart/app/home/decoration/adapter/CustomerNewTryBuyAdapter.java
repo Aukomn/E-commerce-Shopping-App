@@ -44,6 +44,10 @@ public class CustomerNewTryBuyAdapter extends DecorationSingleAdapter<PlatformPa
         super(viewType);
     }
 
+    public CustomerNewTryBuyGoodsAdapter getGoodsAdapter(){
+        return mGoodsAdapter;
+    }
+
     @Override
     protected void onBindViewHolder(@NonNull EngineViewHolder holder, @Nullable PlatformPageMultiItem item) {
         if (item != null && !item.getEngineList().isEmpty() ){
@@ -66,6 +70,7 @@ public class CustomerNewTryBuyAdapter extends DecorationSingleAdapter<PlatformPa
                 rvList.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(12f), ScreenUtil.dp2px(4f),row));
             }
             mGoodsAdapter = new CustomerNewTryBuyGoodsAdapter(mGoodsList);
+            rvList.setItemAnimator(null);
             mGoodsAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
                 @Override
                 public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {

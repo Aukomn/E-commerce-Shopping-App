@@ -1,5 +1,7 @@
 package cn.walmart.app.home.decoration;
 
+import static cn.walmart.app.home.decoration.service.ServiceType.SERVICE_NEW_TRY;
+
 import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.Pair;
@@ -248,6 +250,10 @@ public class DecorationViewModel extends HyperBaseViewModel {
                             if (!map.containsKey(mpId) || map.get(mpId) == null) {
                                 return Observable.just(0);
                             }
+                            CartNumberEvent event = new CartNumberEvent();
+                            event.setNum(map.get(mpId));
+                            event.setIds(mpId);
+                            EventBus.getDefault().post(event);
                             return Observable.just(Objects.requireNonNull(map.get(mpId)));
                         }))
                 .subscribe(
@@ -322,7 +328,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
                                         (result1, result2) -> new Pair<>(result1.getData(), result2.getData())
                                 )
                                 .flatMap(it -> {
-                                    GoodModuleDataBean bean = priceMapping(result, it.first);
+                                    GoodModuleDataBean bean = priceMapping(result, it.first,it.second);
                                     return Observable.just(goodsListItemMapping(moduleId,bean.getListObj(), it.second));
                                 });
                     } else {
@@ -502,7 +508,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
 
     }
 
-    private GoodModuleDataBean priceMapping(GoodModuleDataBean result, List<CategoryProductsPriceEntity> productsPrice) {
+    private GoodModuleDataBean priceMapping(GoodModuleDataBean result, List<CategoryProductsPriceEntity> productsPrice,Map<String,Integer> countMap) {
         for (GoodModuleDataBean.ListObj obj : result.getListObj()) {
             String id = obj.getMpId();
             for (CategoryProductsPriceEntity entity : productsPrice) {
@@ -517,6 +523,9 @@ public class DecorationViewModel extends HyperBaseViewModel {
                     obj.setUnit(entity.unit);
                     if (entity.strikeThroughPrice != null) {
                         obj.setStrikeThroughPrice(String.valueOf(entity.strikeThroughPrice));
+                    }
+                    if (countMap!= null && countMap.containsKey(id2)){
+                        obj.setQuantityInCart(countMap.get(id2));
                     }
                     break;
                 }
@@ -560,7 +569,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
                         String ids = String.join(",", result.getListObj().stream().map(GoodModuleDataBean.ListObj::getMpId).collect(Collectors.toList()));
                         return requestProductPrice(ids, ShareInfo.getInstance().getAreaCode(), position)
                                 .flatMap(it -> {
-                                    GoodModuleDataBean bean = priceMapping(result, it.getData());
+                                    GoodModuleDataBean bean = priceMapping(result, it.getData(),null);
                                     return Observable.just(bean.getListObj());
                                 });
                     } else {
@@ -580,9 +589,13 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 .flatMap(result -> {
                     if (!result.getListObj().isEmpty()) {
                         String ids = String.join(",", result.getListObj().stream().map(GoodModuleDataBean.ListObj::getMpId).collect(Collectors.toList()));
-                        return requestProductPrice(ids, ShareInfo.getInstance().getAreaCode(), position)
+                        return Observable.zip(
+                                        requestProductPrice(ids, ShareInfo.getInstance().getAreaCode(), position),
+                                        requestProductCartCount(ids, position),
+                                        (result1, result2) -> new Pair<>(result1.getData(), result2.getData())
+                                )
                                 .flatMap(it -> {
-                                    GoodModuleDataBean bean = priceMapping(result, it.getData());
+                                    GoodModuleDataBean bean = priceMapping(result, it.first,it.second);
                                     return Observable.just(bean.getListObj());
                                 });
                     } else {
