@@ -1,12 +1,16 @@
 package cn.walmart.app.home.decoration;
 
 import android.graphics.Color;
+import android.os.Handler;
+import android.util.Log;
+import android.util.Pair;
 import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.OrientationHelper;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.amap.api.maps2d.model.LatLng;
@@ -22,6 +26,7 @@ import java.util.stream.Collectors;
 
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.DecorationWidgetLayoutBinding;
+import cn.walmart.app.home.decoration.adapter.CategoryTabItemAdapter;
 import cn.walmart.app.home.decoration.base.HyperLoadMoreAdapter;
 import cn.walmart.app.home.decoration.engine.DecorationEngine;
 import cn.walmart.app.home.decoration.entity.HomeTabSelectEvent;
@@ -31,6 +36,9 @@ import cn.walmart.app.home.decoration.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemother.shop.shopdetails.adapter.AllKindsTabAdapter;
+import cn.walmart.app.wemutil.PreferenceUtil;
+import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemwidget.recyclerview.CenterLinearLayoutManager;
 import kotlin.Unit;
 
 public class DecorationWidget {
@@ -40,6 +48,7 @@ public class DecorationWidget {
     private DecorationViewModel viewModel;
 
     private DecorationEngine engine;
+    private int tabIndex = -1;
 
     public DecorationWidget(HyperBaseFragment fragment, DecorationWidgetLayoutBinding binding) {
         this.fragment = fragment;
@@ -108,6 +117,9 @@ public class DecorationWidget {
             engine.registerDecorationService(decoration.stream()
                     .map(it -> {
                         boolean isTowColumn = it.getServiceType() == ServiceType.SERVICE_TWO_COLUMN;
+                        if (it.getServiceType() == ServiceType.SERVICE_TABS){
+                            tabIndex = it.getEngineIndex();
+                        }
                         return new DecorationService(it.getServiceType(), isTowColumn ? it.getEngineList() : List.of(it), fragment, viewModel);
                     })
                     .collect(Collectors.toList())
@@ -115,6 +127,9 @@ public class DecorationWidget {
         });
         viewModel.engineTabsList.observe(fragment, tabs -> {
             setAllKindTabsWindow(tabs);
+        });
+        viewModel.engineTabsTop.observe(fragment, tabs -> {
+            setAllKindTopTabs(tabs);
         });
     }
 
@@ -127,7 +142,21 @@ public class DecorationWidget {
         binding.recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, OrientationHelper.VERTICAL));
         binding.recyclerView.addItemDecoration(new StaggeredDividerItemDecoration(8, Color.TRANSPARENT));
         binding.refreshLayout.setOnRefreshListener(refreshLayout -> onRefreshView());
-        addStickyItemDecorationWithItemType();
+        //addStickyItemDecorationWithItemType();
+        binding.recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+                if (binding.recyclerView == null) return;
+                StaggeredGridLayoutManager staggeredGridLayoutManager = (StaggeredGridLayoutManager)binding.recyclerView.getLayoutManager();
+                int[] position = staggeredGridLayoutManager.findFirstVisibleItemPositions(null);
+                if (tabIndex != -1 &&position[0] >= tabIndex){
+                    binding.allKindTabsTop.llTabs.setVisibility(View.VISIBLE);
+                }else {
+                    binding.allKindTabsTop.llTabs.setVisibility(View.GONE);
+                }
+            }
+        });
     }
 
     private void addStickyItemDecorationWithItemType() {
@@ -192,6 +221,8 @@ public class DecorationWidget {
     }
 
     private AllKindsTabAdapter mAllKindsAdapter;
+    private CategoryTabItemAdapter mAllKindsTopAdapter;
+    private CenterLinearLayoutManager topTabsLayoutManager;
 
     private void setAllKindTabsWindow(List<ThreeColumnsTitle> allCate) {
         if (mAllKindsAdapter == null) {
@@ -206,8 +237,13 @@ public class DecorationWidget {
                 mAllKindsAdapter.getData().forEach(item -> item.setCheck(false));
                 bean.setCheck(true);
                 mAllKindsAdapter.notifyDataSetChanged();
-                EventBus.getDefault().post(new HomeTabSelectEvent(selectPos,1));
+                if (mAllKindsTopAdapter != null) {
+                    mAllKindsTopAdapter.notifyDataSetChanged();
+                }
+                viewModel.engineGoodsStyle.put(bean.getModuleId(),bean.getTemplateVariableBean());
+                EventBus.getDefault().post(new HomeTabSelectEvent(selectPos, 1));
                 viewModel.loadNewMainListData(String.valueOf(bean.getModuleId()), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner());
+                EventBus.getDefault().post(new HomeTabSelectEvent(0,2));
                 binding.allKindTabs.layoutAllKinds.setVisibility(View.GONE);
             });
             binding.allKindTabs.ivClose.setOnClickListener(v -> binding.allKindTabs.layoutAllKinds.setVisibility(View.GONE));
@@ -216,6 +252,74 @@ public class DecorationWidget {
             mAllKindsAdapter.setNewData(allCate);
         }
         binding.allKindTabs.layoutAllKinds.setVisibility(View.VISIBLE);
+    }
+
+    private void setAllKindTopTabs(Pair<List<ThreeColumnsTitle>,String> data) {
+        List<ThreeColumnsTitle> allCate = data.first;
+        if (allCate == null || allCate.size()==0){
+            binding.allKindTabsTop.llTabs.setVisibility(View.GONE);
+            return;
+        }
+        String backColor = data.second;
+        if (!StringUtil.isEmpty(backColor)) {
+            binding.allKindTabsTop.llTabs.setBackgroundColor(Color.parseColor(backColor));
+        }
+        if (mAllKindsTopAdapter == null) {
+            mAllKindsTopAdapter = new CategoryTabItemAdapter(allCate);
+            mAllKindsTopAdapter.setOnItemClickListener((baseQuickAdapter, view, selectPos) -> {
+                ThreeColumnsTitle bean = mAllKindsTopAdapter.getData().get(selectPos);
+                if (bean.getCheck()) {
+                    return;
+                }
+                mAllKindsTopAdapter.getData().forEach(item -> item.setCheck(false));
+                bean.setCheck(true);
+                mAllKindsTopAdapter.notifyDataSetChanged();
+                viewModel.engineGoodsStyle.put(bean.getModuleId(),bean.getTemplateVariableBean());
+                EventBus.getDefault().post(new HomeTabSelectEvent(selectPos, 1));
+                smoothScrollToPos(selectPos);
+                viewModel.loadNewMainListData(String.valueOf(bean.getModuleId()), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner());
+            });
+            topTabsLayoutManager = new CenterLinearLayoutManager(fragment.getContext(), RecyclerView.HORIZONTAL, false);
+            binding.allKindTabsTop.rvCategoryFilter.setLayoutManager(topTabsLayoutManager);
+            binding.allKindTabsTop.rvCategoryFilter.setAdapter(mAllKindsTopAdapter);
+            binding.allKindTabsTop.ivTabArrow.setOnClickListener(v->{
+                setAllKindTabsWindow(mAllKindsTopAdapter.getData());
+            });
+        }else {
+            mAllKindsTopAdapter.setNewData(allCate);
+        }
+        for (int i = 0; i< allCate.size();i++){
+            if (allCate.get(i).getCheck()){
+                smoothScrollToPos(i);
+            }
+        }
+    }
+
+    private void smoothScrollToPos(int pos) {
+        if (binding.allKindTabsTop.rvCategoryFilter != null && pos != RecyclerView.NO_POSITION) {
+            new Handler().postDelayed(
+                    () -> topTabsLayoutManager.smoothScrollToPosition(binding.allKindTabsTop.rvCategoryFilter, new RecyclerView.State(), pos),
+                    500);
+        }
+    }
+    public void refreshTopTabs(){
+        if (mAllKindsTopAdapter!= null){
+            mAllKindsTopAdapter.notifyDataSetChanged();
+            for (int i = 0; i< mAllKindsTopAdapter.getData().size();i++){
+                if (mAllKindsTopAdapter.getData().get(i).getCheck()){
+                    smoothScrollToPos(i);
+                }
+            }
+        }
+        if (binding.allKindTabsTop.llTabs.getVisibility() == View.GONE){
+            if (binding.recyclerView == null){
+                return;
+            }
+            StaggeredGridLayoutManager staggeredGridLayoutManager = (StaggeredGridLayoutManager)binding.recyclerView.getLayoutManager();
+            int[] position = staggeredGridLayoutManager.findFirstVisibleItemPositions(null);
+            View view1 = staggeredGridLayoutManager.getChildAt(tabIndex - position[0]);
+            binding.recyclerView.smoothScrollBy(0,view1.getTop());
+        }
     }
 
 }

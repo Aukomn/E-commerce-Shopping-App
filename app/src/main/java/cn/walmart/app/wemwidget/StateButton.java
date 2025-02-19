@@ -47,11 +47,13 @@ public class StateButton extends AppCompatButton {
 
     private GradientDrawable mNormalBackground;
     private GradientDrawable mPressedBackground;
-    private GradientDrawable mUnableBackground;
+    protected GradientDrawable mUnableBackground;
 
     private int[][] states;
 
     StateListDrawable mStateBackground;
+
+    private boolean canShow=true;
 
     public StateButton(Context context) {
         this(context, null);
@@ -135,12 +137,29 @@ public class StateButton extends AppCompatButton {
         //set background
         mStateBackground.addState(states[0], mPressedBackground);
         mStateBackground.addState(states[1], mPressedBackground);
+        addState();
         mStateBackground.addState(states[3], mUnableBackground);
         mStateBackground.addState(states[2], mNormalBackground);
         setBackgroundDrawable(mStateBackground);
         a.recycle();
     }
 
+    public void addState(){
+
+    }
+
+    public boolean isCanShow() {
+        return canShow;
+    }
+
+    public void setCanShow(boolean canShow) {
+        this.canShow = canShow;
+        if (canShow){
+            setBackgroundDrawable(mStateBackground);
+        }else {
+            setBackgroundDrawable(mUnableBackground);
+        }
+    }
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {

@@ -24,6 +24,11 @@ public class ScreenUtils {
         return wm.getDefaultDisplay().getWidth();
     }
 
+    public static int getScreenWidth(Context context) {
+        WindowManager windowManager = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
+        return windowManager.getDefaultDisplay().getWidth();
+    }
+
     public static int getScreenWidthNew() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             WindowManager windowManager = (WindowManager) sContext.getSystemService(Context.WINDOW_SERVICE);

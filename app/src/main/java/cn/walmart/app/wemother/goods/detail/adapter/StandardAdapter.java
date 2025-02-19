@@ -105,13 +105,13 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
                     Standard item = ((Standard) baseQuickAdapter.getData().get(p));
                     String errorToast = viewModel.standardUI.getValue().showErrorToast(item);
                     if (errorToast != null) {
-                        ToastUtil.alertCenter(v.getContext(), errorToast);
+//                        ToastUtil.alertCenter(v.getContext(), errorToast);
                     }
                     if (item.isCheck()){
                         ToastUtil.alertCenter(v.getContext(), "至少选择一个项");
                         return;
                     }
-                    if (item.isStockZero()) return;
+//                    if (item.isStockZero()) return;
                     if (!item.isEnable()) return;
                     viewModel.standardUI.getValue().setCheck(item);
 

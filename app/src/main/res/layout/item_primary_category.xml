@@ -19,7 +19,7 @@
 
     <CheckedTextView
         android:id="@+id/tv_title"
-        android:layout_width="60dp"
+        android:layout_width="58dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/dp_3"
         android:background="@drawable/select_bg_blue_transparent"
@@ -29,6 +29,6 @@
         android:singleLine="true"
         android:textAlignment="center"
         android:textColor="@drawable/select_text_color_white_323638"
-        android:textSize="12sp"
-        tools:text="生鲜果蔬" />
+        android:textSize="11sp"
+        tools:text="生鲜果蔬菜" />
 </LinearLayout>

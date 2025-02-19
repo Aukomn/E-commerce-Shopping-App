@@ -65,7 +65,7 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
     @Override
     protected void onBindViewHolder(@NonNull EngineViewHolder holder, @Nullable PlatformPageMultiItem item) {
 
-        if (item != null && !item.getEngineList().isEmpty() && item.getEngineList().size() > 4) {
+        if (item != null && item.getEngineList() != null && !item.getEngineList().isEmpty() && item.getEngineList().size() > 4) {
             List<GoodModuleDataBean.ListObj> mGoodsList = (List<GoodModuleDataBean.ListObj>) item.getEngineList();
             ReleasePageBean.ModuleListBean module = item.getModuleListBean();
             TemplateVariableBean temp = module.getTemplateVariable();
@@ -419,15 +419,23 @@ public class DisplayWindowAdapter extends DecorationSingleAdapter<PlatformPageMu
             List<DisplayWindowBannerDataBean> bannerList = new ArrayList<>();
             for (int i = 0; i < goodList.size(); i++) {
                 GoodModuleDataBean.ListObj obj = goodList.get(i);
+                String goodsUrl = obj.getPicUrl();
+                if (!TextUtils.isEmpty(obj.getUrl300())) {
+                    goodsUrl = obj.getUrl300();
+                } else if (!TextUtils.isEmpty(obj.getUrl600())) {
+                    goodsUrl = obj.getUrl600();
+                } else if (!TextUtils.isEmpty(obj.getUrl1300())) {
+                    goodsUrl = obj.getUrl1300();
+                }
                 if (i % 2 == 0) {
                     DisplayWindowBannerDataBean bd = new DisplayWindowBannerDataBean();
-                    bd.setPicUrl1(obj.getPicUrl());
+                    bd.setPicUrl1(goodsUrl);
                     bd.setPrice1(obj.getPrice());
                     bd.setId1(obj.getMpId());
                     bannerList.add(bd);
                 } else {
                     DisplayWindowBannerDataBean bd = bannerList.get(i / 2);
-                    bd.setPicUrl2(obj.getPicUrl());
+                    bd.setPicUrl2(goodsUrl);
                     bd.setPrice2(obj.getPrice());
                     bd.setId2(obj.getMpId());
                 }

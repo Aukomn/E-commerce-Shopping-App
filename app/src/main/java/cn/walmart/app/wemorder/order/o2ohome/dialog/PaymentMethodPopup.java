@@ -343,9 +343,16 @@ public class PaymentMethodPopup extends BasePopupWindow {
         final PaymentChannelVO choiceOuterChannel = mRechargeChannelItemAdapter.getChoiceOuterChannel();
         if (choiceOuterChannel != null) {
             long paymentConfigId = choiceOuterChannel.getPaymentConfigId();
-            //options.put("paymentConfigId", "24100814354639");
+            choiceOuterAppId = choiceOuterChannel.getPayChannel();
+            if (PaymentChannelVO.TYPE_DD_YL_YSF.equals(choiceOuterAppId)) {
+                if (!AppUtil.isUnionPayInstalled(getContext())) {
+                    if(mFragment!=null){
+                        mFragment.showToast("请先安装云闪付APP");
+                    }
+                    return;
+                }
+            }
             options.put("paymentConfigId", paymentConfigId);
-            choiceOuterAppId = choiceOuterChannel.getApp_id();
         }
         options.put("activityPlatform", "1");
         options.put("orderCode", orderCode);

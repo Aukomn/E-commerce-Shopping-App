@@ -10,6 +10,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.ImageView;
@@ -152,6 +153,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                     option.setId(coupon.id);
                     option.setDesc(coupon.tagDesc);
                     option.setName(coupon.tagName);
+                    option.setFirstLevelTagDesc(coupon.firstLevelTagDesc);
                     couponList.add(option);
                     count--;
                 } else {
@@ -168,6 +170,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                     option.setId(optionTag.id);
                     option.setDesc(optionTag.tagDesc);
                     option.setName(optionTag.tagName);
+                    option.setFirstLevelTagDesc(optionTag.firstLevelTagDesc);
                     couponList.add(option);
                     count++;
                 } else {
@@ -223,7 +226,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     }
 
     private float setCouponView(GoodsListItemBean.GoodsCouponItemBean bean, LinearLayout llCoupon, TextView tvCouponHead, TextView tvCouponName) {
-        float w = tvCouponName.getPaint().measureText(bean.getDesc());
+        float w = tvCouponName.getPaint().measureText(StringUtil.isEmpty(bean.getFirstLevelTagDesc())? bean.getDesc():bean.getFirstLevelTagDesc());
         if (bean.getType() == 1) {
             w += ScreenUtils.dp2px(51);
             tvCouponHead.setText("");
@@ -247,7 +250,12 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             tvCouponName.setTextColor(Color.parseColor("#ed220b"));
             tvCouponHead.setVisibility(View.GONE);
         }
-        tvCouponName.setText(bean.getDesc());
+        Log.e("firstLevelTagDesc", "firstLevelTagDesc=" + bean.getFirstLevelTagDesc() + " desc=" + bean.getDesc());
+        if (StringUtil.isEmpty(bean.getFirstLevelTagDesc())) {
+            tvCouponName.setText(bean.getDesc());
+        } else {
+            tvCouponName.setText(bean.getFirstLevelTagDesc());
+        }
         llCoupon.setVisibility(View.VISIBLE);
         return w;
     }
@@ -480,7 +488,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         }
         CategoryProductEntity.ScriptsDTO tag = findTag(item.scripts, 4);
         if (tag != null && tag.scriptIconUrl != null) {
-            Glide.with(mContext).load(tag.scriptIconUrl).into(imageView);
+            Glide.with(mContext).load(tag.scriptIconUrl).apply(RequestOptions.fitCenterTransform()).into(imageView);
             imageView.setVisibility(View.VISIBLE);
             return;
         }

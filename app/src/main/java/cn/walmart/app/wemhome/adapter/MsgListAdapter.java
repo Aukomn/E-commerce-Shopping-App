@@ -52,7 +52,6 @@ public class MsgListAdapter extends BaseMultiItemQuickAdapter<UnreadMsg, BaseVie
 
         if (unreadMsg.getItemType() == UnreadMsg.TYPE_NORMAL) {
             baseViewHolder.setText(R.id.content_tv, unreadMsg.msgContent);
-            baseViewHolder.setGone(R.id.content_iv, !TextUtils.isEmpty(unreadMsg.msgContent));
         }
 
         if (unreadMsg.unReadMsgCount > 0) {

@@ -85,6 +85,7 @@ import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import cn.walmart.app.wemutil.buriedpoint.BuriedPointUtil;
 import cn.walmart.app.wemutil.constant.SysGlobal;
 import cn.walmart.app.wemwidget.BadgeValueTextView;
+import cn.walmart.app.wemwidget.recyclerview.CategoryRefreshNextFooter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -548,8 +549,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 data.setUpc(item.code);
                 data.setUpc_name(item.mpName);
                 data.setUpc_index(String.valueOf(position + 1));
-                data.setUpc_type(item.deliveryType);
-                data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
+                data.setUpc_type(1);
+                data.setUpc_biztype(String.valueOf(item.deliveryType));
                 data.setSpu_id(item.spuId);
                 data.setSpu_name(item.spuName);
                 data.setRecommend_service(recommendService);
@@ -591,8 +592,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     data.setUpc(item.code);
                     data.setUpc_name(item.mpName);
                     data.setUpc_index(String.valueOf(position + 1));
-                    data.setUpc_type(item.deliveryType);
-                    data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
+                    data.setUpc_type(1);
+                    data.setUpc_biztype(String.valueOf(item.deliveryType));
                     data.setSpu_id(item.spuId);
                     data.setSpu_name(item.spuName);
                     data.setRecommend_service(recommendService);
@@ -617,6 +618,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             }
         });
         refreshLayout.setEnableRefresh(false);
+        refreshLayout.setRefreshFooter(new CategoryRefreshNextFooter(getContext()));
         refreshLayout.setOnLoadMoreListener(this);
 
         //监听滑动的距离，判断"滑动到顶部"的按钮是否显示
@@ -665,13 +667,13 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                         count = staggeredGridLayoutManager.findFirstVisibleItemPositions(count);
                         firstVisibleItemPosition = findMax(count);
                     }
-                    if (firstVisibleItemPosition < searchResultCount + 1) {
-                        overall_choice_title_search.setVisibility(View.VISIBLE);
-                        overall_choice_title_guess_like.setVisibility(View.GONE);
-                    } else {
-                        overall_choice_title_search.setVisibility(View.GONE);
-                        overall_choice_title_guess_like.setVisibility(View.VISIBLE);
-                    }
+//                    if (firstVisibleItemPosition < searchResultCount + 1) {
+//                        overall_choice_title_search.setVisibility(View.VISIBLE);
+//                        overall_choice_title_guess_like.setVisibility(View.GONE);
+//                    } else {
+//                        overall_choice_title_search.setVisibility(View.GONE);
+//                        overall_choice_title_guess_like.setVisibility(View.VISIBLE);
+//                    }
 
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -723,11 +725,11 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
         viewModel.searchData.observe(getViewLifecycleOwner(), data -> {
 //            if (!ObjectUtils.isEmpty(data)) {
-                if (params.getPageNum() == 1) {
-                    mAdapter.setNewData(data);
-                } else {
-                    mAdapter.addData(data);
-                }
+            if (params.getPageNum() == 1) {
+                mAdapter.setNewData(data);
+            } else {
+                mAdapter.addData(data);
+            }
 //            }
             refreshLayout.finishLoadMore();
             new Handler().postDelayed(() -> getVisiblePosition(), 100);
@@ -831,8 +833,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     data.setUpc(item.code);
                     data.setUpc_name(item.mpName);
                     data.setUpc_index(String.valueOf(position + 1));
-                    data.setUpc_type(item.deliveryType);
-                    data.setUpc_biztype(item.deliveryTags != null && item.deliveryTags.size() > 0 ? item.deliveryTags.get(0) : "");
+                    data.setUpc_type(1);
+                    data.setUpc_biztype(String.valueOf(item.deliveryType));
                     data.setSpu_id(item.spuId);
                     data.setSpu_name(item.spuName);
                     data.setRecommend_service(recommendService);

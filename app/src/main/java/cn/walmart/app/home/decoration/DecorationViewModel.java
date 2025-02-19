@@ -24,12 +24,14 @@ import java.util.stream.Collectors;
 import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.home.decoration.entity.GoodsListPointData;
 import cn.walmart.app.home.decoration.entity.Pagination;
 import cn.walmart.app.home.decoration.service.DecorationService;
 import cn.walmart.app.home.decoration.service.ServiceType;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemhome.bean.PlatformPageMultiItem;
 import cn.walmart.app.wemhome.bean.ReleasePageBean;
+import cn.walmart.app.wemhome.bean.TabsBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
 import cn.walmart.app.wemmodel.AddCartReq;
@@ -62,7 +64,9 @@ public class DecorationViewModel extends HyperBaseViewModel {
     public final MutableLiveData<List<GoodsListItemBean>> engineMainListLoad = new MutableLiveData<>();
     public final MutableLiveData<List<PlatformPageMultiItem>> engineDecorationList = new MutableLiveData<>();
     public final MutableLiveData<List<ThreeColumnsTitle>> engineTabsList = new MutableLiveData<>();
-    public final Map<Long,TemplateVariableBean> engineGoodsStyle = new HashMap<>();//所有的商品瀑布流对应的样式数据
+    public final MutableLiveData<Pair<List<ThreeColumnsTitle>, String>> engineTabsTop = new MutableLiveData();
+    public final Map<Long, TemplateVariableBean> engineGoodsStyle = new HashMap<>();//所有的商品瀑布流对应的样式数据
+    public final Map<Long, GoodsListPointData> engineGoodsPointDataList = new HashMap<>();//所有的商品瀑布流对应的module数据
 
     public DecorationViewModel() {
         RxJavaPlugins.setErrorHandler(throwable -> {
@@ -102,6 +106,31 @@ public class DecorationViewModel extends HyperBaseViewModel {
                     }
                     if (TextUtils.isEmpty(id)) {
                         BuriedPointUtil.getInstance().setHomePageId(String.valueOf(result.getId()));
+                    }
+                    engineGoodsPointDataList.clear();
+                    for (int i = 0; i < result.getModuleList().size(); i++) {
+                        ReleasePageBean.ModuleListBean moduleListBean = result.getModuleList().get(i);
+                        ServiceType serviceType = serviceTypeMapping(moduleListBean.getTemplateCode());
+                        if (serviceType == ServiceType.SERVICE_TABS) {
+                            if (moduleListBean.getTemplateVariable().getTabs() != null) {
+                                for (int j = 0; j < moduleListBean.getTemplateVariable().getTabs().size(); j++) {
+                                    TabsBean tabs = moduleListBean.getTemplateVariable().getTabs().get(j);
+                                    GoodsListPointData pointData = new GoodsListPointData();
+                                    pointData.setIndex(i+1);//页签下的商品瀑布流，index+1
+                                    pointData.setTitle(moduleListBean.getTemplateVariable().getCustomName());
+                                    pointData.setModuleId(String.valueOf(tabs.getModules().get(0).getId()));
+                                    pointData.setTabsIndex(j+1);
+                                    pointData.setTabsTitle(tabs.getTitle());
+                                    engineGoodsPointDataList.put(tabs.getModules().get(0).getId(), pointData);
+                                }
+                            }
+                        } else if (serviceType == ServiceType.SERVICE_TWO_COLUMN) {
+                            GoodsListPointData pointData = new GoodsListPointData();
+                            pointData.setIndex(i);
+                            pointData.setTitle(moduleListBean.getTemplateVariable().getCustomName());
+                            pointData.setModuleId(String.valueOf(moduleListBean.getId()));
+                            engineGoodsPointDataList.put(moduleListBean.getId(), pointData);
+                        }
                     }
                     return result.getModuleList().stream()
                             .filter(it -> serviceTypeMapping(it.getTemplateCode()) != ServiceType.SERVICE_UNKNOWN)
@@ -150,15 +179,9 @@ public class DecorationViewModel extends HyperBaseViewModel {
                                             });
                                 }
                                 if (it.getServiceType() == ServiceType.SERVICE_TWO_COLUMN) {
-                                    engineGoodsStyle.put(it.getModuleListBean().getId(),it.getModuleListBean().getTemplateVariable());
+                                    engineGoodsStyle.put(it.getModuleListBean().getId(), it.getModuleListBean().getTemplateVariable());
                                     return requestMainListData("", String.valueOf(it.getModuleListBean().getId()), areaCode, position)
                                             .flatMap(result -> {
-                                                boolean isShowHer = it.getModuleListBean().getTemplateVariable().isShowHermesLabel();
-                                                String addBtnColor = it.getModuleListBean().getTemplateVariable().getBuyButtonColor();
-                                                result.forEach(bean->{
-                                                    bean.setShowHer(isShowHer);
-                                                    bean.setAddBtnColor(addBtnColor);
-                                                });
                                                 it.setEngineList(result);
                                                 return Observable.just(it);
                                             });
@@ -193,7 +216,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
                     if (item.getServiceType() == ServiceType.SERVICE_TABS) {
                         ReleasePageBean.ModuleListBean firstModuleList = item.getModuleListBean().getTemplateVariable().getTabs().get(0).getModules().get(0);
                         fetchPagination().moduleId = String.valueOf(firstModuleList.getId());
-                        engineGoodsStyle.put(firstModuleList.getId(),firstModuleList.getTemplateVariable());
+                        engineGoodsStyle.put(firstModuleList.getId(), firstModuleList.getTemplateVariable());
                     }
                     return requestMainListData(fetchPagination().sequenceId, fetchPagination().moduleId, areaCode, position);
                 })
@@ -360,9 +383,10 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 .subscribeOn(Schedulers.io());
     }
 
-    private List<GoodsListItemBean> goodsListItemMapping(String moduleId,List<GoodModuleDataBean.ListObj> listObj, Map<String, Integer> cartCountMap) {
+    private List<GoodsListItemBean> goodsListItemMapping(String moduleId, List<GoodModuleDataBean.ListObj> listObj, Map<String, Integer> cartCountMap) {
         ArrayList<GoodsListItemBean> goodsList = new ArrayList<>();
         TemplateVariableBean temp = engineGoodsStyle.get(Long.parseLong(moduleId));
+        GoodsListPointData pointData = engineGoodsPointDataList.get(Long.parseLong(moduleId));
         if (listObj != null) {
             for (int i = 0; i < listObj.size(); i++) {
                 GoodModuleDataBean.ListObj data = listObj.get(i);
@@ -370,9 +394,16 @@ public class DecorationViewModel extends HyperBaseViewModel {
                 if (!TextUtils.isEmpty(data.getMpId())) {
                     bean.setId(Long.parseLong(data.getMpId()));
                 }
-                if (temp != null){
+                bean.setModuleId(moduleId);
+                if (temp != null) {
                     bean.setShowHer(temp.isShowHermesLabel());
                     bean.setAddBtnColor(temp.getBuyButtonColor());
+                }
+                if (pointData != null) {
+                    bean.setIndex(pointData.getIndex());
+                    bean.setTitle(pointData.getTitle());
+                    bean.setTabsIndex(pointData.getTabsIndex());
+                    bean.setTabsTitle(pointData.getTabsTitle());
                 }
                 bean.setFirstName(data.getMpName());
                 bean.setSecondName(data.getSubtitle());
@@ -380,8 +411,11 @@ public class DecorationViewModel extends HyperBaseViewModel {
                     bean.setSellingPoints(data.getSellingPoints().get(0));
                 }
                 bean.setDeliveryType(data.getDeliveryType());
-                String goodsUrl = "";
-                if (!TextUtils.isEmpty(data.getUrl300())) {
+                String goodsUrl = data.getPicUrl();
+                if (!TextUtils.isEmpty(data.getUrl600())) {
+                    goodsUrl = data.getUrl600();
+                }
+                /*if (!TextUtils.isEmpty(data.getUrl300())) {
                     goodsUrl = data.getUrl300();
                 } else if (!TextUtils.isEmpty(data.getUrl600())) {
                     goodsUrl = data.getUrl600();
@@ -389,7 +423,7 @@ public class DecorationViewModel extends HyperBaseViewModel {
                     goodsUrl = data.getUrl1300();
                 } else {
                     goodsUrl = data.getPicUrl();
-                }
+                }*/
                 bean.setPictureUrl(goodsUrl);
                 if (!TextUtils.isEmpty(data.getPrice())) {
                     bean.setPrice(Double.parseDouble(data.getPrice()));
@@ -470,8 +504,12 @@ public class DecorationViewModel extends HyperBaseViewModel {
                             GoodsListItemBean.GoodsCouponItemBean option = new GoodsListItemBean.GoodsCouponItemBean();
                             option.setType(3);
                             option.setId(optionTag.id);
-                            option.setDesc(optionTag.tagDesc);
                             option.setName(optionTag.tagName);
+                            if (TextUtils.isEmpty(optionTag.firstLevelTagDesc)) {
+                                option.setDesc(optionTag.tagDesc);
+                            } else {
+                                option.setDesc(optionTag.firstLevelTagDesc);
+                            }
                             couponList.add(option);
                             count++;
                         } else {
