@@ -2,12 +2,16 @@ package cn.walmart.app.home;
 
 import android.annotation.SuppressLint;
 import android.text.TextUtils;
+import android.view.View;
 
 import androidx.lifecycle.MutableLiveData;
+
+import java.util.List;
 
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.wemhome.bean.HomePopupADListBean;
+import cn.walmart.app.wemhome.bean.StoreIdTypeBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.UpgradeBean;
 import cn.walmart.app.wemmodel.viewmodel.HyperBaseViewModel;
@@ -41,6 +45,11 @@ public class HomeDcViewModel extends HyperBaseViewModel {
 
     }
     public void requestDeliveryTime() {
+        List<StoreIdTypeBean> storeType = ShareInfo.getInstance().getStoreIdTypeList();
+        if (storeType == null || storeType.size() == 0) {//没有店铺不显示预计时间
+            deliveryTime.postValue("");
+            return;
+        }
         RetrofitClient.getInstance().getNewApiService()
                 .getDeliveryTime(ShareInfo.getInstance().getPositioner() ,"")
                 .map(new ResultCodeTransformFunction<>())

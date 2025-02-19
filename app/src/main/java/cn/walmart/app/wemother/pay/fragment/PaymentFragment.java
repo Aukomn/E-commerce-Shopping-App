@@ -500,9 +500,15 @@ public class PaymentFragment extends BaseFragment {
         final PaymentChannelVO choiceOuterChannel = mPaymentChannelOuterAdapter.getChoiceOuterChannel();
         if (choiceOuterChannel != null) {
             long paymentConfigId = choiceOuterChannel.getPaymentConfigId();
+            choiceOuterAppId = choiceOuterChannel.getApp_id();
+            if (PaymentChannelVO.TYPE_DD_YL_YSF.equals(choiceOuterAppId)) {
+                if (!AppUtil.isUnionPayInstalled(getContext())) {
+                    showToast("请先安装云闪付APP");
+                    return;
+                }
+            }
             options.put("paymentConfigId", paymentConfigId);
             options.put("screen", choiceOuterChannel.getPaymentGateway());
-            choiceOuterAppId = choiceOuterChannel.getApp_id();
         }
 
         options.put("orderCode", orderCode);

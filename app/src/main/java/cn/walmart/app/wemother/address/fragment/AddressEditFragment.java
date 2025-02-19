@@ -45,28 +45,28 @@ import java.util.regex.Pattern;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.wemother.address.viewmodel.AddressViewModel;
-import cn.walmart.app.wemother.address.model.AddressInfo;
-import cn.walmart.app.wemother.address.model.AddressListItem;
-import cn.walmart.app.wemother.address.model.AutoAddressBean;
-import cn.walmart.app.wemother.address.dialog.DiyAddressTagDialog;
-import cn.walmart.app.wemother.address.model.PoiInfo;
-import cn.walmart.app.wemother.address.widget.ZpPhoneEditText;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.wemhome.bean.StoreIdTypeBean;
 import cn.walmart.app.wemmodel.ShareInfo;
 import cn.walmart.app.wemmodel.location.CurrentAddressInfo;
 import cn.walmart.app.wemmodel.location.LocationAddressInfo;
-import cn.walmart.app.wemother.LocationManager;
 import cn.walmart.app.wemorder.order.o2ohome.model.LocationNameBean;
-import cn.walmart.app.wemhome.bean.StoreIdTypeBean;
-import cn.walmart.app.wemwidget.popup.ListPopup;
+import cn.walmart.app.wemother.LocationManager;
+import cn.walmart.app.wemother.address.dialog.DiyAddressTagDialog;
+import cn.walmart.app.wemother.address.model.AddressInfo;
+import cn.walmart.app.wemother.address.model.AddressListItem;
+import cn.walmart.app.wemother.address.model.AutoAddressBean;
+import cn.walmart.app.wemother.address.model.PoiInfo;
+import cn.walmart.app.wemother.address.viewmodel.AddressViewModel;
+import cn.walmart.app.wemother.address.widget.ZpPhoneEditText;
 import cn.walmart.app.wemutil.FastClickUtils;
 import cn.walmart.app.wemutil.RSAEncryption;
 import cn.walmart.app.wemutil.StringUtil;
+import cn.walmart.app.wemwidget.BaseViewHolderExt;
 import cn.walmart.app.wemwidget.SeaEditText;
 import cn.walmart.app.wemwidget.StateButton;
-import cn.walmart.app.wemwidget.BaseViewHolderExt;
+import cn.walmart.app.wemwidget.popup.ListPopup;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -118,7 +118,9 @@ public class AddressEditFragment extends BaseFragment {
     CheckBox cb_item_choice;
     @BindView(R.id.et_address_title)
     EditText et_address_title;
-    /** 极速达提示语 */
+    /**
+     * 极速达提示语
+     */
     @BindView(R.id.tv_delivery_tip)
     TextView tv_delivery_tip;
 
@@ -129,9 +131,13 @@ public class AddressEditFragment extends BaseFragment {
 
     private int sexInt = 1;
     private AutoAddressBean mAutoAddressBean;
-    /** 标签值 */
+    /**
+     * 标签值
+     */
     private String labelLocation;
-    /** 是否保存当前的地址定位到全局定位 */
+    /**
+     * 是否保存当前的地址定位到全局定位
+     */
     private boolean isSaveLocation;
 
     List<LocationNameBean> locationTags = new ArrayList<>();
@@ -140,7 +146,9 @@ public class AddressEditFragment extends BaseFragment {
     private AddressInfo resultInfo;
     private ListPopup nameListPopup;
     private ListPopup locationPopup;
-    /** 是否可删除地址 */
+    /**
+     * 是否可删除地址
+     */
     private boolean isCheckout;
 
     public static AddressEditFragment newInstance(@Nullable AddressInfo addressInfo) {
@@ -367,12 +375,12 @@ public class AddressEditFragment extends BaseFragment {
             }
             if (!StringUtil.isEmpty(mAddressInfo.exactAddressNew)) {
                 if (et_address_title != null) {
-                    et_address_title.setText(mAddressInfo.detailAddress.replace(mAddressInfo.exactAddressNew,""));
+                    et_address_title.setText(replaceExactAddress(mAddressInfo.detailAddress,mAddressInfo.exactAddressNew));
                 }
                 if (mAddressDetailET != null) {
                     mAddressDetailET.setText(mAddressInfo.exactAddressNew);
                 }
-            }else {
+            } else {
                 if (!StringUtil.isEmpty(mAddressInfo.detailAddress)) {
                     String[] addressArr = mAddressInfo.detailAddress.split(" ");
                     if (addressArr.length >= 3) {
@@ -638,9 +646,9 @@ public class AddressEditFragment extends BaseFragment {
      * 认证按钮状态
      */
     private void verifyInput() {
-        final String nickname = mNicknameET.getText().toString().trim();
+        final String nickname = mNicknameET.getText().toString();
         final String phone = mMobileET.getPhoneText();
-        final String addressDetail = mAddressDetailET.getText().toString().trim();
+        final String addressDetail = mAddressDetailET.getText().toString();
 
         if (TextUtils.isEmpty(nickname)) {
             mActionBtn.setEnabled(false);
@@ -667,11 +675,11 @@ public class AddressEditFragment extends BaseFragment {
 
     //检测地址信息
     private void checkAddress() {
-        final String nickname = mNicknameET.getText().toString().trim();
+        final String nickname = mNicknameET.getText().toString();
         final String phone = mMobileET.getPhoneText();
-        final String addressDetail = mAddressDetailET.getText().toString().trim();
+        final String addressDetail = mAddressDetailET.getText().toString();
 
-        final String location = et_address_title.getText().toString().trim();
+        final String location = et_address_title.getText().toString();
         if (TextUtils.isEmpty(location)) {
             showToast("请选择收货地址");
             return;
@@ -702,7 +710,7 @@ public class AddressEditFragment extends BaseFragment {
 //        if (!TextUtils.isEmpty(shopId)) {
 //            checkIsIntersection(info);
 //        } else {
-        if (FastClickUtils.isCanClick()){
+        if (FastClickUtils.isCanClick()) {
             saveAddress();
         }
 //        }
@@ -718,10 +726,11 @@ public class AddressEditFragment extends BaseFragment {
         }
         mAddressInfo.userName = mNicknameET.getText().toString();
         mAddressInfo.mobile = mMobileET.getPhoneText();
+        String exactAddress = mAddressDetailET.getText().toString();
         //如果重新选了定位
-        if (mAutoAddressBean != null) {
-            mAddressInfo.detailAddress = mAutoAddressBean.getTitle() + " " + mAddressDetailET.getText().toString().replaceAll(" ", "");
-            mAddressInfo.exactAddress = mAddressDetailET.getText().toString().replaceAll(" ", "");
+        if (mAutoAddressBean != null) {//是否选择定位
+            mAddressInfo.detailAddress = mAutoAddressBean.getTitle() + " " + exactAddress;
+            mAddressInfo.exactAddress = exactAddress;
             mAddressInfo.latitude = mAutoAddressBean.getLatLng().latitude;
             mAddressInfo.longitude = mAutoAddressBean.getLatLng().longitude;
             mAddressInfo.provinceName = mAutoAddressBean.getProvinceName();
@@ -731,14 +740,20 @@ public class AddressEditFragment extends BaseFragment {
             mAddressInfo.cityCode = mAutoAddressBean.getCityCode();
             mAddressInfo.regionCode = mAutoAddressBean.getAdCode();
         } else {
-            if (!TextUtils.isEmpty(mAddressInfo.detailAddress)) {
+            if (!TextUtils.isEmpty(mAddressInfo.exactAddressNew)) {
+                mAddressInfo.detailAddress = replaceExactAddress(mAddressInfo.detailAddress,mAddressInfo.exactAddressNew)+" " + exactAddress;
+            } else {
+                mAddressInfo.detailAddress = mAddressInfo.detailAddress + " " + exactAddress;
+            }
+            mAddressInfo.exactAddress = exactAddress;
+            /*if (!TextUtils.isEmpty(mAddressInfo.detailAddress)) {
                 String[] split = mAddressInfo.detailAddress.split(" ");
                 if (split.length >= 3) {
-                    mAddressInfo.detailAddress = split[0] + " " + split[1] + " " + mAddressDetailET.getText().toString().replaceAll(" ", "");
+                    mAddressInfo.detailAddress = split[0] + " " + split[1] + " " + mAddressDetailET.getText().toString();
                 } else if (split.length == 2) {
-                    mAddressInfo.detailAddress = split[0] + " " + mAddressDetailET.getText().toString().replaceAll(" ", "");
+                    mAddressInfo.detailAddress = split[0] + " " + mAddressDetailET.getText().toString();
                 }
-            }
+            }*/
         }
         mAddressInfo.addressLabel = StringUtil.isEmpty(labelLocation) ? "" : labelLocation;
         mAddressInfo.isDefault = cb_item_choice.isChecked() ? 1 : 0;
@@ -772,6 +787,18 @@ public class AddressEditFragment extends BaseFragment {
                         hideLoading();
                         Timber.e(throwable, throwable.getMessage());
                     });
+        }
+    }
+    private String replaceExactAddress(String detail,String exact){
+        // 找到最后一次出现的 "测试" 的位置
+        int lastIndex = detail.lastIndexOf(exact);
+        if (lastIndex != -1) {
+            // 使用 StringBuilder 进行高效操作
+            StringBuilder sb = new StringBuilder(detail);
+            sb.replace(lastIndex, lastIndex + exact.length(), "");
+            return sb.toString().trim();
+        } else {
+            return detail.trim();
         }
     }
 

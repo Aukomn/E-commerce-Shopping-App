@@ -879,6 +879,12 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         return;
                     }
                 }
+                if (PaymentChannelVO.TYPE_DD_YL_YSF.equals(choiceOuterChannel.getApp_id())) {
+                    if (!AppUtil.isUnionPayInstalled(getContext())) {
+                        showToast("请先安装云闪付APP");
+                        return;
+                    }
+                }
                 submitorderPost();
                 //getItemCateData();
                 break;

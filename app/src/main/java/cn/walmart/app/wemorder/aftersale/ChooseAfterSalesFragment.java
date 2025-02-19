@@ -1096,23 +1096,23 @@ private List<Uri> mCurrentSelecteduri = new ArrayList<>();//图片集合
 
     @Override
     public void onPermissionsGranted(int requestCode, List<String> perms) {
-        if(perms.toString().contains("android.permission.READ_MEDIA_IMAGES")||perms.toString().contains("android.permission.CAMERA")){
-            Matisse.from(this)
-                    .choose(MimeType.ofImage(), false)
-                    .countable(true)
-                    .capture(true)//相机是否使用
-                    .theme(R.style.Matisse_Dracula)
-                    .captureStrategy(new CaptureStrategy(true, "cn.walmart.app.fileprovider", "test"))
-                    .maxSelectable(7- returnPicList.size())
-                    .restrictOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
-                    .thumbnailScale(0.85f)
-                    .imageEngine(new NewGlideEngine())
-                    .showSingleMediaType(true)
-                    .originalEnable(true)
-//                    .maxOriginalSize(2)
-                    .autoHideToolbarOnSingleTap(true)
-                    .forResult(Constant.CHOOSE_REQUEST);
-        }
+//        if(perms.toString().contains("android.permission.READ_MEDIA_IMAGES")||perms.toString().contains("android.permission.CAMERA")){
+//            Matisse.from(this)
+//                    .choose(MimeType.ofImage(), false)
+//                    .countable(true)
+//                    .capture(true)//相机是否使用
+//                    .theme(R.style.Matisse_Dracula)
+//                    .captureStrategy(new CaptureStrategy(true, "cn.walmart.app.fileprovider", "test"))
+//                    .maxSelectable(7- returnPicList.size())
+//                    .restrictOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
+//                    .thumbnailScale(0.85f)
+//                    .imageEngine(new NewGlideEngine())
+//                    .showSingleMediaType(true)
+//                    .originalEnable(true)
+////                    .maxOriginalSize(2)
+//                    .autoHideToolbarOnSingleTap(true)
+//                    .forResult(Constant.CHOOSE_REQUEST);
+//        }
     }
 
     @Override

@@ -9,6 +9,7 @@ import cn.walmart.app.home.decoration.engine.inf.EngineEntity;
 
 public class GoodsListItemBean implements EngineEntity{
     private long id;
+    private String moduleId;//商品瀑布流 moduleId
     private String code;//upc编码
     private String firstName;
     private String secondName;
@@ -33,6 +34,12 @@ public class GoodsListItemBean implements EngineEntity{
     private String spuId;
     private String spuName;
     private RecommendService recommendService;
+
+    //埋点需要的数据
+    private String title;
+    private int index;
+    private String tabsTitle;
+    private int tabsIndex;
     private boolean isShowHer = true;//是否展示营销标签
 
     public String getSpuId() {
@@ -235,11 +242,52 @@ public class GoodsListItemBean implements EngineEntity{
         isShowHer = showHer;
     }
 
+    public String getModuleId() {
+        return moduleId;
+    }
+
+    public void setModuleId(String moduleId) {
+        this.moduleId = moduleId;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public int getIndex() {
+        return index;
+    }
+
+    public void setIndex(int index) {
+        this.index = index;
+    }
+
+    public String getTabsTitle() {
+        return tabsTitle;
+    }
+
+    public void setTabsTitle(String tabsTitle) {
+        this.tabsTitle = tabsTitle;
+    }
+
+    public int getTabsIndex() {
+        return tabsIndex;
+    }
+
+    public void setTabsIndex(int tabsIndex) {
+        this.tabsIndex = tabsIndex;
+    }
+
     public static class GoodsCouponItemBean implements EngineEntity {
         private long id;
         private int type;
         private String name;
         private String desc;
+        private String firstLevelTagDesc;
         private String url;
 
         public long getId() {
@@ -272,6 +320,14 @@ public class GoodsListItemBean implements EngineEntity{
 
         public void setDesc(String desc) {
             this.desc = desc;
+        }
+
+        public String getFirstLevelTagDesc() {
+            return firstLevelTagDesc;
+        }
+
+        public void setFirstLevelTagDesc(String firstLevelTagDesc) {
+            this.firstLevelTagDesc = firstLevelTagDesc;
         }
 
         public String getUrl() {

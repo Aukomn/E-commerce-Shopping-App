@@ -2,7 +2,10 @@ package cn.walmart.app.home.decoration.adapter;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.os.Handler;
+import android.util.Pair;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
@@ -21,8 +24,9 @@ import cn.walmart.app.wemhome.bean.ReleasePageBean;
 import cn.walmart.app.wemhome.bean.TabsBean;
 import cn.walmart.app.wemhome.bean.TemplateVariableBean;
 import cn.walmart.app.wemhome.bean.ThreeColumnsTitle;
+import cn.walmart.app.wemutil.PreferenceUtil;
 import cn.walmart.app.wemutil.StringUtil;
-import cn.walmart.app.wemwidget.CenterSmoothScroller;
+import cn.walmart.app.wemwidget.recyclerview.CenterLinearLayoutManager;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
 
 /**
@@ -33,6 +37,7 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
     private RecyclerView rvCategoryFilter;
     private CategoryTabItemAdapter mCategoryAdapter;
     private TemplateVariableBean templateVariableBean;
+    private CenterLinearLayoutManager rvLayoutManager;
 
     public CategoryTabAdapter(int viewType) {
         super(viewType);
@@ -69,8 +74,9 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
             allCate.add(threeColumnsTitle);
         }
         ivTabArrow.setOnClickListener(v -> {
-            addClickEvent(ivTabArrow, mCategoryAdapter.getData(), -1);
+            addClickEvent(llTabs, mCategoryAdapter.getData(), -1);
         });
+        addClickEvent(llTabs, new Pair(allCate, pageBgColor), -2);
         mCategoryAdapter = new CategoryTabItemAdapter(allCate);
         mCategoryAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             ThreeColumnsTitle bean = mCategoryAdapter.getData().get(i);
@@ -78,11 +84,12 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
                 return;
             }
             selectTab(i);
-            addClickEvent(view, bean, i);
+            addClickEvent(llTabs, bean, i);
         });
+        rvLayoutManager = new CenterLinearLayoutManager(getContext(), RecyclerView.HORIZONTAL, false);
+        rvCategoryFilter.setLayoutManager(rvLayoutManager);
         rvCategoryFilter.setAdapter(mCategoryAdapter);
         smoothScrollToPos(defaultTab);
-
     }
 
     public void selectTab(int index) {
@@ -98,20 +105,22 @@ public class CategoryTabAdapter extends DecorationSingleAdapter<PlatformPageMult
                 }
             }
             templateVariableBean.setDefaultTab(index);
-            mCategoryAdapter.notifyItemChanged(lastIndex);
-            mCategoryAdapter.notifyItemChanged(index);
+//            mCategoryAdapter.notifyItemChanged(lastIndex);
+//            mCategoryAdapter.notifyItemChanged(index);
+            mCategoryAdapter.notifyDataSetChanged();
             smoothScrollToPos(index);
         }
     }
 
     private void smoothScrollToPos(int pos) {
         if (rvCategoryFilter != null && pos != RecyclerView.NO_POSITION) {
-            CenterSmoothScroller scroller = new CenterSmoothScroller(rvCategoryFilter.getContext());
+            new Handler().postDelayed(() -> rvLayoutManager.smoothScrollToPosition(rvCategoryFilter, new RecyclerView.State(), pos), 500);
+            /*CenterSmoothScroller scroller = new CenterSmoothScroller(rvCategoryFilter.getContext());
             scroller.setTargetPosition(pos);
             RecyclerView.LayoutManager layoutManager = rvCategoryFilter.getLayoutManager();
             if (layoutManager instanceof RecyclerView.SmoothScroller.ScrollVectorProvider) {
                 layoutManager.startSmoothScroll(scroller);
-            }
+            }*/
         }
     }
 

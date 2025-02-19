@@ -23,9 +23,11 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.wemhome.MainFragment;
 import cn.walmart.app.wemmodel.event.TabBarEvent;
 import cn.walmart.app.wemorder.allorder.fragment.PlatformOrderDetailFragment;
+import cn.walmart.app.wemorder.order.aftersales.fragment.AfterSaleDetailsFragment;
 import cn.walmart.app.wemother.MyCouponFragment;
 import cn.walmart.app.wemother.messagecenter.model.entity.MsgItem;
 import cn.walmart.app.wemutil.ToastUtil;
+import cn.walmart.app.wemutil.buriedpoint.BuriedPointConstantPath;
 import me.yokeyword.fragmentation.SupportFragment;
 
 /**
@@ -128,8 +130,6 @@ public final class PushAction {
             case 10:
             case 11:
             case 12:
-            case 13:
-            case 14:
                 if (TextUtils.isEmpty(msgItem.appUrl)) {
                     ToastUtil.alertCenter(App.getInstance(), "订单信息错误");
                     return;
@@ -148,6 +148,24 @@ public final class PushAction {
                 }
 
                 fragment.start(PlatformOrderDetailFragment.newInstance(orderId, false));
+                break;
+            // 去售后详情
+            case 13:
+            case 14:
+                if (TextUtils.isEmpty(msgItem.appUrl)) {
+                    ToastUtil.alertCenter(App.getInstance(), "订单信息错误");
+                    return;
+                }
+
+                String[] orderData2 = msgItem.appUrl.split("=");
+
+                String orderId2 = orderData2[1];
+                if (TextUtils.isEmpty(orderId2)) {
+                    ToastUtil.alertCenter(App.getInstance(), "订单信息错误");
+                    return;
+                }
+                fragment.start(AfterSaleDetailsFragment.newInstance(orderId2, BuriedPointConstantPath.orderMessage, "订单信息"));
+
                 break;
 
             case 15:

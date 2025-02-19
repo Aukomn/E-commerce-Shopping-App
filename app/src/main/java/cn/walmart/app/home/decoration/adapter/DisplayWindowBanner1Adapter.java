@@ -1,6 +1,7 @@
 package cn.walmart.app.home.decoration.adapter;
 
 import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -13,7 +14,6 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.wemhome.bean.MagicCubeDataBean;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
-import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.MySpannableString;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.PriceUtils;
@@ -49,7 +49,15 @@ class DisplayWindowBanner1Adapter extends BannerAdapter<GoodModuleDataBean.ListO
     public void onBindView(BaseViewHolderExt holder, GoodModuleDataBean.ListObj data, int position, int size) {
         setTextPrice(holder.getView(R.id.tvValue), data.getPrice());
         RatioImageView imageView = holder.getView(R.id.ivImage);
-        Glide.with(mContext).load(AppCommonValueUtils.smallWebpImageUrl(data.getPicUrl())).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView);
+        String goodsUrl = data.getPicUrl();
+        if (!TextUtils.isEmpty(data.getUrl300())) {
+            goodsUrl = data.getUrl300();
+        } else if (!TextUtils.isEmpty(data.getUrl600())) {
+            goodsUrl = data.getUrl600();
+        } else if (!TextUtils.isEmpty(data.getUrl1300())) {
+            goodsUrl = data.getUrl1300();
+        }
+        Glide.with(mContext).load(goodsUrl).placeholder(R.drawable.wem_image_product_placeholder).error(R.drawable.wem_image_product_placeholder).into(imageView);
         imageView.setClickable(false);
     }
 

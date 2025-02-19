@@ -36,6 +36,7 @@ import cn.walmart.app.base.receiver.ApplicationLifecycleListener;
 import cn.walmart.app.wemhome.selectcity.utils.ToastUtils;
 import cn.walmart.app.wemmodel.event.PayEvent;
 import cn.walmart.app.wemmodel.event.PushEvent;
+import cn.walmart.app.wemmodel.event.WindowEvent;
 import cn.walmart.app.wemorder.allorder.bean.ImageLocalMedia;
 import cn.walmart.app.wemorder.orderbean.LocalMedia;
 import cn.walmart.app.wemutil.CacheUtil;
@@ -65,6 +66,7 @@ public class MainActivity extends BaseActivity {
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
+        EventBus.getDefault().post(new WindowEvent());
         if (hasFocus) {
             List<String> clipboardStrs = ClipboardManagerUtil.getClipboardStrs(this);
             for (String str : clipboardStrs) {
@@ -113,9 +115,9 @@ public class MainActivity extends BaseActivity {
         Log.d("极光推送registrationID", registrationID);*/
 //        JPushInterface.setBadgeNumber(this, 0);
         // bugly区分QA和生产环境
-        if (Constant.Env.QA.equals(BuildConfig.FLAVOR)){
+        if (Constant.Env.QA.equals(BuildConfig.FLAVOR)) {
             CrashReport.initCrashReport(this, "2fcd91acd3", true);
-        }else {
+        } else {
             CrashReport.initCrashReport(this, "4b4bf6c189", true);
         }
     }
@@ -273,10 +275,10 @@ public class MainActivity extends BaseActivity {
         if (intent != null && intent.getAction() != null && "android.intent.action.VIEW".equals(intent.getAction()) &&
                 intent.getData() != null && intent.getData().getScheme() != null) {
             // 应用是被浏览器拉起的
-            ApplicationLifecycleListener.from= BuriedPointConstant.deeplink;
+            ApplicationLifecycleListener.from = BuriedPointConstant.deeplink;
         } else {
             // 可能是从桌面等其他方式启动的
-            ApplicationLifecycleListener.from= BuriedPointConstant.desktop;
+            ApplicationLifecycleListener.from = BuriedPointConstant.desktop;
 
         }
     }

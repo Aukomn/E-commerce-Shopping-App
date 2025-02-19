@@ -36,6 +36,7 @@ import cn.walmart.app.wemother.goods.detail.model.StandardUI;
 import cn.walmart.app.wemother.goods.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.wemutil.AmountUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
+import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.HorizontalDividerItemDecoration;
 
 public class StandardBottomSheet extends BottomSheetDialogFragment {
@@ -74,6 +75,10 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
         });
 
         binding.btnAddCart.setOnClickListener(v -> {
+            if (!binding.btnAddCart.isCanShow()){
+                ToastUtil.alertCenter(view.getContext(), "商品补货中");
+                return;
+            }
             if (viewModel.standardUI.getValue() != null) {
                 StandardUI mStandardUI = viewModel.standardUI.getValue();
                 mStandardUI.step.setValue(stepValue);
@@ -112,11 +117,16 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
         viewModel.productVO.observe(this, it -> {
             if (it.canSale != null && it.canSale == 0) {
                 binding.btnAddCart.setEnabled(false);
+                binding.btnAddCart.setCanShow(false);
+
                 binding.btnAddCart.setText("商品已下架");
             } else if (it.stockNum != null && it.stockNum == 0) {
-                binding.btnAddCart.setEnabled(false);
+                binding.btnAddCart.setEnabled(true);
+                binding.btnAddCart.setCanShow(false);
+
                 binding.btnAddCart.setText("商品补货中");
             } else {
+                binding.btnAddCart.setCanShow(true);
                 binding.btnAddCart.setEnabled(true);
                 binding.btnAddCart.setText("加入购物车");
             }

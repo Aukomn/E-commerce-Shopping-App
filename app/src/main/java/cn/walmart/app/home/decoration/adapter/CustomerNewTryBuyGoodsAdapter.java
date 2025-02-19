@@ -37,7 +37,6 @@ import cn.walmart.app.R;
 import cn.walmart.app.wemcategory.model.CategoryProductsPriceEntity;
 import cn.walmart.app.wemhome.selectcity.utils.DisplayUtil;
 import cn.walmart.app.wemmodel.GoodModuleDataBean;
-import cn.walmart.app.wemutil.AppCommonValueUtils;
 import cn.walmart.app.wemutil.OtfUtil;
 import cn.walmart.app.wemutil.ScreenUtils;
 import cn.walmart.app.wemutil.StringUtil;
@@ -60,22 +59,20 @@ public class CustomerNewTryBuyGoodsAdapter extends BaseQuickAdapter<GoodModuleDa
         }
         ImageView imageView = holder.getView(R.id.ivPicture);
         int width = DisplayUtil.dip2px(mContext, 104);
-        String goodsUrl = "";
+        String goodsUrl = item.getPicUrl();
         if (!TextUtils.isEmpty(item.getUrl300())) {
             goodsUrl = item.getUrl300();
         } else if (!TextUtils.isEmpty(item.getUrl600())) {
             goodsUrl = item.getUrl600();
         } else if (!TextUtils.isEmpty(item.getUrl1300())) {
             goodsUrl = item.getUrl1300();
-        } else {
-            goodsUrl = item.getPicUrl();
         }
 
         if (item.getPicRadius() > 0) {
             RequestOptions options = new RequestOptions().transform(new RoundedCorners(item.getPicRadius()));
-            Glide.with(mContext).applyDefaultRequestOptions(options).load(AppCommonValueUtils.smallImageUrl(goodsUrl)).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
+            Glide.with(mContext).applyDefaultRequestOptions(options).load(goodsUrl).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
         } else {
-            Glide.with(mContext).load(AppCommonValueUtils.smallImageUrl(goodsUrl)).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
+            Glide.with(mContext).load(goodsUrl).placeholder(R.drawable.wem_image_product_placeholder).into(imageView);
         }
         ImageView ivAddCart = holder.getView(R.id.ivAddBack);
         if (!TextUtils.isEmpty(item.getAddButtonColor())) {
@@ -156,7 +153,7 @@ public class CustomerNewTryBuyGoodsAdapter extends BaseQuickAdapter<GoodModuleDa
                     R.mipmap.icon_home_new_customer_notice));
             drawable.setBounds(0, 0, drawable.getMinimumWidth(), drawable.getMinimumHeight());
             //imageSpan使用drawable
-            ImageSpan imageSpan = new ImageSpan(drawable);
+            ImageSpan imageSpan = new ImageSpan(drawable,ImageSpan.ALIGN_BASELINE);
             sb.setSpan(imageSpan, 0, 1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
             if (!TextUtils.isEmpty(nameHeadTag)) {
                 Glide.with(mContext)

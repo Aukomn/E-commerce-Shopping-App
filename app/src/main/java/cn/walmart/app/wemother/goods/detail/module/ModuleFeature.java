@@ -66,7 +66,7 @@ public class ModuleFeature {
             if (!TextUtils.isEmpty(viewModel.productInfoVO.getValue().specialProductDescUrl)) {
                 builder.append(String.format(Locale.getDefault(), "<div style=\"font-size: "
                         + ScreenUtil.dp2px(6)
-                        + "px; color: rgb(136, 142, 145);\"><b>%s</b></div>", AppCommonValueUtils.bigImageUrl(viewModel.productInfoVO.getValue().specialProductDescUrl)));
+                        + "px; color: rgb(136, 142, 145);\"><b>%s</b></div>", viewModel.productInfoVO.getValue().specialProductDescUrl));
                 binding.groupGoodsFeature.setVisibility(View.VISIBLE);
             }
 

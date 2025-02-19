@@ -201,7 +201,9 @@ public class MoneyCardFragment extends BaseFragment {
             @Override
             public void onScrollChange(View v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
                 if (llBottom == null) return;
-                if (scrollY > 600) {
+                int[] location = new int[2];
+                llLogin.getLocationInWindow(location);
+                if (location[1] <= 0) {
                     if (status != 1) {
                         llBottom.setVisibility(View.VISIBLE);
                     }

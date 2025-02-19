@@ -75,7 +75,6 @@ import cn.walmart.app.wemutil.MoneyTextUtils;
 import cn.walmart.app.wemutil.PriceTextUtil;
 import cn.walmart.app.wemutil.ScreenUtil;
 import cn.walmart.app.wemutil.ThreadUtil;
-import cn.walmart.app.wemutil.ToastUtil;
 import cn.walmart.app.wemwidget.listener.OnSimplePageChangeListener;
 import cn.walmart.app.wemwidget.recyclerview.itemdecoration.VerticalDividerItemDecoration;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -215,13 +214,13 @@ public class ModuleProduct {
             BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list, this::videoFullWindows, isMiddle);
             banner.setAdapter(adapter);
 
-            for (GoodsBannerBean goodsBannerBean : goodsBannerBeanList) {
-                if (goodsBannerBean.type != 7 && goodsBannerBean.type != 4) {
-                    Glide.with(fragment.getContext())
-                            .load(isMiddle ? goodsBannerBean.url600 : goodsBannerBean.url300)
-                            .preload();
-                }
-            }
+//            for (GoodsBannerBean goodsBannerBean : goodsBannerBeanList) {
+//                if (goodsBannerBean.type != 7 && goodsBannerBean.type != 4) {
+//                    Glide.with(fragment.getContext())
+//                            .load(isMiddle ? goodsBannerBean.url600 : goodsBannerBean.url300)
+//                            .preload();
+//                }
+//            }
 
             for (GoodsBannerBean goodsBannerBean : goodsBannerBeanList) {
                 if (goodsBannerBean.type != 7 && goodsBannerBean.type != 4) {
@@ -499,7 +498,7 @@ public class ModuleProduct {
                 Standard item = ((Standard) baseQuickAdapter.getData().get(position));
                 String errorToast = viewModel.standardUI.getValue().showErrorToast(item);
                 if (errorToast != null) {
-                    ToastUtil.alertCenter(view.getContext(), errorToast);
+//                    ToastUtil.alertCenter(view.getContext(), errorToast);
                 }
                 if (item.isCheck()) return;
 //                if (item.isStockZero()) return;

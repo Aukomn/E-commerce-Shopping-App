@@ -50,7 +50,7 @@ public class CustomerNewTryBuyAdapter extends DecorationSingleAdapter<PlatformPa
 
     @Override
     protected void onBindViewHolder(@NonNull EngineViewHolder holder, @Nullable PlatformPageMultiItem item) {
-        if (item != null && !item.getEngineList().isEmpty() ){
+        if (item != null && item.getEngineList() != null && !item.getEngineList().isEmpty()) {
 
             List<GoodModuleDataBean.ListObj> mGoodsList = (List<GoodModuleDataBean.ListObj>) item.getEngineList();
 
@@ -62,12 +62,12 @@ public class CustomerNewTryBuyAdapter extends DecorationSingleAdapter<PlatformPa
             if (!StringUtil.isEmpty(pageBgColor)) {
                 llTabs.setBackgroundColor(Color.parseColor(pageBgColor));
             }
-            setProviderTitle(holder,templateVariableBean);
+            setProviderTitle(holder, templateVariableBean);
             int row = templateVariableBean.getRowNum();
-            GridLayoutManager gridLayoutManager = new GridLayoutManager(getContext(),row,RecyclerView.HORIZONTAL,false);
+            GridLayoutManager gridLayoutManager = new GridLayoutManager(getContext(), row, RecyclerView.HORIZONTAL, false);
             rvList.setLayoutManager(gridLayoutManager);
             if (rvList.getItemDecorationCount() == 0) {
-                rvList.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(12f), ScreenUtil.dp2px(4f),row));
+                rvList.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(12f), ScreenUtil.dp2px(4f), row));
             }
             mGoodsAdapter = new CustomerNewTryBuyGoodsAdapter(mGoodsList);
             rvList.setItemAnimator(null);
@@ -75,12 +75,13 @@ public class CustomerNewTryBuyAdapter extends DecorationSingleAdapter<PlatformPa
                 @Override
                 public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                     GoodModuleDataBean.ListObj item = mGoodsAdapter.getData().get(i);
-                    addClickEvent(view,item,i);
+                    addClickEvent(view, item, i);
                 }
             });
             rvList.setAdapter(mGoodsAdapter);
         }
     }
+
     /**
      * 设置标题
      */
@@ -88,11 +89,11 @@ public class CustomerNewTryBuyAdapter extends DecorationSingleAdapter<PlatformPa
         if (helper == null || templateVariableBean == null) return;
         LinearLayout ll_shop_list_bg = helper.getView(R.id.ll_shop_list_bg);
         try {
-            int bgMarginTop = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getMarginTop()))? "0":templateVariableBean.getMarginTop());
-            int bgMarginBottom = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getMarginBottom()))? "0":templateVariableBean.getMarginBottom());
-            int bgMarginHor = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getPageMargin()))? "0":templateVariableBean.getPageMargin());//左右边距
-            ll_shop_list_bg.setPadding(0, ScreenUtil.dp2px(bgMarginTop),0,ScreenUtil.dp2px(bgMarginBottom));
-        }catch (Exception e){
+            int bgMarginTop = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getMarginTop())) ? "0" : templateVariableBean.getMarginTop());
+            int bgMarginBottom = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getMarginBottom())) ? "0" : templateVariableBean.getMarginBottom());
+            int bgMarginHor = Integer.parseInt((TextUtils.isEmpty(templateVariableBean.getPageMargin())) ? "0" : templateVariableBean.getPageMargin());//左右边距
+            ll_shop_list_bg.setPadding(0, ScreenUtil.dp2px(bgMarginTop), 0, ScreenUtil.dp2px(bgMarginBottom));
+        } catch (Exception e) {
             e.printStackTrace();
         }
         boolean isShowTitle = templateVariableBean.getShowTitle();//是否显示标题
@@ -125,7 +126,7 @@ public class CustomerNewTryBuyAdapter extends DecorationSingleAdapter<PlatformPa
                 tvMore.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-                        addClickEvent(v,linkBean,0);
+                        addClickEvent(v, linkBean, 0);
                     }
                 });
                 tvMore.setVisibility(View.VISIBLE);

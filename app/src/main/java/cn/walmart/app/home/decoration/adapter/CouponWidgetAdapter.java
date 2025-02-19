@@ -56,7 +56,7 @@ public class CouponWidgetAdapter extends DecorationSingleAdapter<PlatformPageMul
     @Override
     protected void onBindViewHolder(@NonNull EngineViewHolder holder, @Nullable PlatformPageMultiItem item) {
         LinearLayout llItem = holder.getView(R.id.llItem);
-        if (item != null && !item.getEngineList().isEmpty()) {
+        if (item != null && item.getEngineList() != null && !item.getEngineList().isEmpty()) {
 
             List<CouponInfo.CouponItem> mCouponList = (List<CouponInfo.CouponItem>) item.getEngineList();
 
@@ -114,7 +114,7 @@ public class CouponWidgetAdapter extends DecorationSingleAdapter<PlatformPageMul
                     @Override
                     public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                         CouponInfo.CouponItem item = mAdapter.getData().get(i);
-                        addClickEvent(view,item,i);
+                        addClickEvent(view, item, i);
                     }
                 });
                 rvCoupon.setAdapter(mAdapter);
@@ -129,7 +129,7 @@ public class CouponWidgetAdapter extends DecorationSingleAdapter<PlatformPageMul
                     @Override
                     public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                         CouponInfo.CouponItem item = mAdapter.getData().get(i);
-                        addClickEvent(view,item,i);
+                        addClickEvent(view, item, i);
                     }
                 });
                 rvCoupon.setAdapter(mAdapter);
