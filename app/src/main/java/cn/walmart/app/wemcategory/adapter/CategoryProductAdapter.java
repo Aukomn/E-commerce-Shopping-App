@@ -226,7 +226,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     }
 
     private float setCouponView(GoodsListItemBean.GoodsCouponItemBean bean, LinearLayout llCoupon, TextView tvCouponHead, TextView tvCouponName) {
-        float w = tvCouponName.getPaint().measureText(bean.getDesc());
+        float w = tvCouponName.getPaint().measureText(StringUtil.isEmpty(bean.getFirstLevelTagDesc())? bean.getDesc():bean.getFirstLevelTagDesc());
         if (bean.getType() == 1) {
             w += ScreenUtils.dp2px(51);
             tvCouponHead.setText("");
