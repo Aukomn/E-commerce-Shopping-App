@@ -356,11 +356,11 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
             }
         } else if (result.contains(TYPE_PAGE_Floor)) {
             String id = getPreviewPageId(result);
-            id = "2502120000693959";
+            //id = "2502120000693959";
             start(FloorDcFragment.newInstance(id));
         } else if (result.contains(TYPE_PAGE_HOME)) {
             String id = getPreviewPageId(result);
-            id="2502170000104751";
+            //id="2502170000104751";
             start(HomeDcFragment.newInstance(id));
         }
     }

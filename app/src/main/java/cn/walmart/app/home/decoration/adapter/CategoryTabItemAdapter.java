@@ -7,6 +7,7 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -37,6 +38,12 @@ public class CategoryTabItemAdapter extends BaseQuickAdapter<ThreeColumnsTitle, 
     @Override
     protected void convert(@NonNull BaseViewHolder holder, ThreeColumnsTitle tabsBean) {
         try {
+            LinearLayout llTab = holder.getView(R.id.llTab);
+            if (getData().size()<=4){
+                llTab.getLayoutParams().width = LinearLayout.LayoutParams.MATCH_PARENT;
+            }else {
+                llTab.getLayoutParams().width = LinearLayout.LayoutParams.WRAP_CONTENT;
+            }
             ImageView tabIcon = holder.getView(R.id.ivTabIcon);
             TextView tvTitle = holder.getView(R.id.tvTabTitle);
             TextView tvSecondTitle = holder.getView(R.id.tvTabSecondTitle);
